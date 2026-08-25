@@ -1,5 +1,6 @@
 import "@typespec/rest";
 import "@typespec/http";
+import "@typespec/versioning";
 import "@azure-tools/typespec-azure-resource-manager";
 import "@azure-tools/typespec-azure-core";
 
@@ -478,7 +479,7 @@ enum ChangeType {
   /**
    * The resource is not supported by What-If.
    */
-  Unsupported,
+  Unsupported
 }
 
 /**
@@ -509,7 +510,7 @@ enum PropertyChangeType {
   /**
    * The property will not be set or updated.
    */
-  NoEffect,
+  NoEffect
 }
 
 /**
@@ -1724,6 +1725,18 @@ model WhatIfPropertyChange {
    */
   @identifiers(#["path"])
   children?: WhatIfPropertyChange[];
+
+  /**
+   * The index of the property before the deployment is executed.
+   */
+  @added(Versions.v2026_09_01)
+  beforeIndex?: int32;
+
+  /**
+   * The index of the property after the deployment is executed.
+   */
+  @added(Versions.v2026_09_01)
+  afterIndex?: int32;
 }
 
 /**
