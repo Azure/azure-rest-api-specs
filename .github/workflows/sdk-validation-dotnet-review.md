@@ -26,6 +26,11 @@ on:
             run_id: context.payload.workflow_run.id,
             per_page: 100,
           });
+          const runAttempt = context.payload.workflow_run.run_attempt;
+          if (!Number.isSafeInteger(runAttempt) || runAttempt < 1) {
+            throw new Error(`Invalid workflow run attempt: ${JSON.stringify(runAttempt)}`);
+          }
+          const attemptSuffix = `-attempt-${runAttempt}`;
           const artifacts = response.data.artifacts.filter(
             (artifact) =>
               !artifact.expired &&
@@ -77,7 +82,7 @@ steps:
   - name: Upload trusted publication context
     uses: actions/upload-artifact@v7
     with:
-      name: sdk-review-publication-context-${{ github.event.workflow_run.id }}
+      name: sdk-review-publication-context-${{ github.event.workflow_run.id }}-attempt-${{ github.run_attempt }}
       path: /tmp/gh-aw/sdk-review-input/typespec-review-context.json
       if-no-files-found: error
       retention-days: 7
