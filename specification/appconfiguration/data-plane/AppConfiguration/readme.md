@@ -120,6 +120,13 @@ csharp:
   clear-output-folder: true
   add-credentials: true
 ```
+## Rust SDK
+
+Rust SDK generation uses the TypeSpec configuration in [tspconfig.yaml](./tspconfig.yaml)
+to produce the `azure_data_appconfiguration` crate, version `0.1.0`, under
+`sdk/appconfiguration/azure_data_appconfiguration` in the SDK output directory.
+Rust-specific client customizations are defined in [client.tsp](./client.tsp).
+
 ## Suppression
 
 ``` yaml

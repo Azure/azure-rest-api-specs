@@ -90,3 +90,40 @@ union PutKeyValueRequestContentTypeGo {
 );
 @@access(PutKeyValueRequestContentTypeGo, Access.internal, "!go");
 @@scope(PutKeyValueRequestContentTypeGo, "go");
+
+// Rust specific customizations
+@@clientName(AzureAppConfiguration, "AppConfiguration", "rust");
+
+@doc("Supported content types for writing a key-value.")
+#suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "Matches the existing service contract."
+union PutKeyValueRequestContentTypeRust {
+  @doc("An App Configuration key-value.")
+  applicationVndMicrosoftAppconfigKvJson: "application/vnd.microsoft.appconfig.kv+json",
+
+  @doc("An App Configuration key-value collection.")
+  applicationVndMicrosoftAppconfigKvsetJson: "application/vnd.microsoft.appconfig.kvset+json",
+
+  @doc("JSON content.")
+  applicationJson: "application/json",
+
+  @doc("JSON text.")
+  textJson: "text/json",
+
+  @doc("Content with a JSON media type suffix.")
+  applicationAnyJson: "application/*+json",
+
+  @doc("A JSON Patch document.")
+  applicationJsonPatchJson: "application/json-patch+json",
+}
+@@clientName(
+  PutKeyValueRequestContentTypeRust,
+  "PutKeyValueRequestContentType",
+  "rust"
+);
+@@alternateType(
+  PutKeyValueRequestContentType.contentType,
+  PutKeyValueRequestContentTypeRust,
+  "rust"
+);
+@@access(PutKeyValueRequestContentTypeRust, Access.internal, "!rust");
+@@scope(PutKeyValueRequestContentTypeRust, "rust");
