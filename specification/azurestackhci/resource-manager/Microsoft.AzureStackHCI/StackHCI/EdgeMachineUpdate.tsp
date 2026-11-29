@@ -11,7 +11,8 @@ using Azure.ResourceManager;
 namespace Microsoft.AzureStackHCI;
 
 /** EdgeMachine Update resource that stores validated update configurations for an edge machine. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 @parentResource(EdgeMachine)
 model EdgeMachineUpdate
   is Azure.ResourceManager.ProxyResource<EdgeMachineUpdateProperties> {
@@ -26,7 +27,8 @@ model EdgeMachineUpdate
 /**
  * Operations for EdgeMachine Update.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 @armResourceOperations
 interface EdgeMachineUpdates {
   /**

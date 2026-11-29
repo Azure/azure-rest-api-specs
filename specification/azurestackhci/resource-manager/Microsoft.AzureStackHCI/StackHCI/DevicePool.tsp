@@ -14,7 +14,8 @@ namespace Microsoft.AzureStackHCI;
 /**
  * DevicePool details.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model DevicePool
   is Azure.ResourceManager.TrackedResource<DevicePoolProperties> {
   ...ResourceNameParameter<
@@ -26,7 +27,8 @@ model DevicePool
   ...ManagedServiceIdentityProperty;
 }
 
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 @armResourceOperations
 interface DevicePools {
   /**

@@ -11,7 +11,8 @@ using Azure.ResourceManager;
 namespace Microsoft.AzureStackHCI;
 
 /** Proxy configuration for an Edge Machine. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 @parentResource(EdgeMachine)
 @singleton("default")
 model ProxyConfiguration
@@ -25,7 +26,8 @@ model ProxyConfiguration
 }
 
 /** Read operations for Edge Machine Proxy Configuration. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 @armResourceOperations
 interface ProxyConfigurations {
   /** Get the proxy configuration of an Edge Machine. */
@@ -36,7 +38,8 @@ interface ProxyConfigurations {
 }
 
 /** A job that mutates the proxy configuration on an edge machine. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 @parentResource(ProxyConfiguration)
 model ProxyConfigurationJob
   is Azure.ResourceManager.ProxyResource<ProxyConfigurationJobProperties> {
@@ -51,7 +54,8 @@ model ProxyConfigurationJob
 /**
  * CRUD operations for Proxy Configuration Jobs.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 @armResourceOperations
 interface ProxyConfigurationJobs {
   /** Get a specific proxy configuration job. */

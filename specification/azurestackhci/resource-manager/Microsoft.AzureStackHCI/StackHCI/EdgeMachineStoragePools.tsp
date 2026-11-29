@@ -11,7 +11,8 @@ using Azure.ResourceManager;
 namespace Microsoft.AzureStackHCI;
 
 /** Storage pool reported by an Edge Machine. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 @parentResource(EdgeMachine)
 model EdgeMachineStoragePool
   is Azure.ResourceManager.ProxyResource<EdgeMachineStoragePoolProperties> {
@@ -24,7 +25,8 @@ model EdgeMachineStoragePool
 }
 
 /** Read-only operations for storage pools on an Edge Machine. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 @armResourceOperations
 interface EdgeMachineStoragePools {
   /** Get a storage pool on an Edge Machine. */

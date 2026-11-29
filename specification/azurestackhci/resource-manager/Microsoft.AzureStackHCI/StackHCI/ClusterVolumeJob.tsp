@@ -12,7 +12,8 @@ using Azure.ResourceManager;
 namespace Microsoft.AzureStackHCI;
 
 /** Job for a cluster volume. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 @parentResource(ClusterVolume)
 model ClusterVolumeJob is ProxyResource<ClusterVolumeJobProperties> {
   ...ResourceNameParameter<
@@ -24,7 +25,8 @@ model ClusterVolumeJob is ProxyResource<ClusterVolumeJobProperties> {
 }
 
 /** Operations for cluster volume jobs. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 @armResourceOperations
 interface ClusterVolumeJobs {
   /** Get a specific cluster volume job. */

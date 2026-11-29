@@ -13,7 +13,8 @@ namespace Microsoft.AzureStackHCI;
  * Represents a kubernetes version resource.
  */
 @parentResource(SubscriptionLocationResource)
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model KubernetesVersion
   is Azure.ResourceManager.ProxyResource<KubernetesVersionProperties> {
   ...ResourceNameParameter<
@@ -23,7 +24,8 @@ model KubernetesVersion
 }
 
 @armResourceOperations
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 interface KubernetesVersions {
   /**
    * List all kubernetes versions.

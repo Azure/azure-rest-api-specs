@@ -13,7 +13,8 @@ namespace Microsoft.AzureStackHCI;
  * Represents a platform update resource.
  */
 @parentResource(SubscriptionLocationResource)
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model PlatformUpdate
   is Azure.ResourceManager.ProxyResource<PlatformUpdateProperties> {
   ...ResourceNameParameter<
@@ -23,7 +24,8 @@ model PlatformUpdate
 }
 
 @armResourceOperations
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 interface PlatformUpdates {
   /**
    * Get a platform update.

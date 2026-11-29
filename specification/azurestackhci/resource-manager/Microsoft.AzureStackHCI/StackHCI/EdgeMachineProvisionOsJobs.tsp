@@ -13,7 +13,8 @@ using Azure.ResourceManager;
 namespace Microsoft.AzureStackHCI;
 
 /** Provision OS jobs resource of an edge machine. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 @parentResource(EdgeMachine)
 model ProvisionOsJobs
   is Azure.ResourceManager.ProxyResource<EdgeMachineProvisionOsJobProperties> {
@@ -31,7 +32,8 @@ model ProvisionOsJobs
 );
 
 /** Operations for edge machine provision OS job history. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 @armResourceOperations
 interface ProvisionOsJobOperations {
   /** Get a provision OS job, including its job properties. */

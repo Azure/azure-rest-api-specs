@@ -13,7 +13,8 @@ namespace Microsoft.AzureStackHCI;
  * Represents a update content.
  */
 @parentResource(SubscriptionLocationResource)
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model UpdateContent
   is Azure.ResourceManager.ProxyResource<UpdateContentProperties> {
   ...ResourceNameParameter<
@@ -23,7 +24,8 @@ model UpdateContent
 }
 
 @armResourceOperations
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 interface UpdateContents {
   /**
    * Gets content for an update.

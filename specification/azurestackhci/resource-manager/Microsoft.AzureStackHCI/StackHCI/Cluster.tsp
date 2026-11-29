@@ -131,7 +131,8 @@ interface Clusters {
   /**
    * Changes ring of a cluster
    */
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   changeRing is ArmResourceActionAsync<Cluster, ChangeRingRequest, Cluster>;
 
   /**

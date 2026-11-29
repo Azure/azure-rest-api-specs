@@ -23,15 +23,18 @@ union HciJobType {
   RepairServer: "RepairServer",
 
   /** Job to synchronize the cluster volumes. */
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   SyncVolume: "SyncVolume",
 
   /** Job to enable AKS Arc deployment during a subsequent solution update. */
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   EnableAksArcDeployment: "EnableAksArcDeployment",
 
   /** Job to configure Arc Gateway for the cluster. */
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   ConfigureArcGateway: "ConfigureArcGateway",
 
   /** Job to create GPU partitions for the cluster. */
@@ -39,7 +42,8 @@ union HciJobType {
   GpuCreatePartition: "GpuCreatePartition",
 
   /** Job to configure the confidential computing mode for the GPUs in the cluster. */
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   ConfigureGpuConfidentialComputeMode: "ConfigureGpuConfidentialComputeMode",
 
   /**
@@ -54,11 +58,13 @@ union HciJobType {
   ConfigureSdnIntegration: "ConfigureSdnIntegration",
 
   /** Job to open port to enable RDP Connection */
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   VmConnectProvision: "VmConnectProvision",
 
   /** Job to close port to disable RDP Connection */
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   VmConnectRemove: "VmConnectRemove",
 
   /** Job to configure local availability zones for the cluster. */
@@ -464,7 +470,8 @@ union ConnectivityStatus {
 /**
  * Status of the Azure Arc Gateway on the cluster.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union ArcGatewayStatus {
   string,
 
@@ -1249,7 +1256,8 @@ union UpdateRunPropertiesState {
 /**
  * Differentiates the purpose of an update run so that clients can represent it correctly.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union UpdateRunType {
   string,
 
@@ -1390,13 +1398,15 @@ union State {
   /**
    * The update is scheduled to be installed at a later time.
    */
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   ScheduledToInstall: "ScheduledToInstall",
 
   /**
    * The update is currently being installed as part of a scheduled installation.
    */
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   InstallingPerSchedule: "InstallingPerSchedule",
 }
 
@@ -2129,7 +2139,8 @@ model ReconcileArcSettingsRequestProperties {
 model ClusterList is Azure.Core.Page<Cluster>;
 
 /** Management cluster type. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union ManagementClusterType {
   string,
 
@@ -2172,7 +2183,8 @@ model ClusterProperties {
    * The ring to which this cluster belongs to.
    */
   @visibility(Lifecycle.Read)
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   ring?: string;
 
   /**
@@ -2212,7 +2224,8 @@ model ClusterProperties {
   isManagementCluster?: boolean;
 
   /** Management cluster type. */
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   @visibility(Lifecycle.Read)
   managementClusterType?: ManagementClusterType;
 
@@ -2324,7 +2337,8 @@ model ClusterProperties {
   /**
    * Azure Arc Gateway properties of the cluster.
    */
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   @visibility(Lifecycle.Read)
   arcGatewayProperties?: ArcGatewayProperties;
 
@@ -2357,7 +2371,8 @@ model ClusterProperties {
   /**
    * Indicates whether to deploy AKS enabled by Azure Arc for the cluster. After an EnableAksArcDeployment job succeeds, this reflects the deployment intent acknowledged by the device, not whether AKS Arc is installed.
    */
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   @visibility(Lifecycle.Read)
   deployAksArc?: boolean;
 }
@@ -2365,7 +2380,8 @@ model ClusterProperties {
 /**
  * Azure Arc Gateway properties of the cluster.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model ArcGatewayProperties {
   /**
    * Status of the Azure Arc Gateway on the cluster.
@@ -3044,7 +3060,8 @@ model SoftwareAssuranceChangeRequestProperties {
 /**
  * Request body for the change-ring action on a cluster.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model ChangeRingRequest {
   /** Properties of the change-ring request. */
   properties: ChangeRingRequestProperties;
@@ -3053,7 +3070,8 @@ model ChangeRingRequest {
 /**
  * Properties for the change-ring request.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model ChangeRingRequestProperties {
   /**
    * The target ring for the cluster.
@@ -3261,7 +3279,8 @@ model DeploymentData {
   isManagementCluster?: boolean;
 
   /** Management cluster type. */
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   managementClusterType?: ManagementClusterType;
 
   /**
@@ -4190,7 +4209,8 @@ model OptionalServices {
   /**
    * Indicates whether to deploy AKS enabled by Azure Arc for the cluster. After an EnableAksArcDeployment job succeeds, this reflects the deployment intent acknowledged by the device, not whether AKS Arc is installed.
    */
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   @visibility(Lifecycle.Read)
   deployAksArc?: boolean;
 }
@@ -4959,7 +4979,8 @@ model UpdateRunProperties {
   /**
    * Differentiates the purpose of an update run so that clients can represent it correctly.
    */
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   updateRunType?: UpdateRunType;
 }
 
@@ -7112,7 +7133,8 @@ model HciRepairServerJobProperties extends ClusterJobProperties {
 }
 
 /** Properties for synchronizing the cluster volumes. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model HciSyncVolumeJobProperties extends ClusterJobProperties {
   /** Cluster job type for synchronizing the cluster volumes. */
   jobType: HciJobType.SyncVolume;
@@ -7126,7 +7148,8 @@ model HciSyncVolumeJobProperties extends ClusterJobProperties {
  * Request for Add/Remove Devices to the pool.
  */
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model ListOfDevicesRequest {
   /**
    * List of resource ids of the devices to be modified
@@ -7137,7 +7160,8 @@ model ListOfDevicesRequest {
 /**
  * Request for claiming devices of the pool.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model ClaimDeviceRequest {
   /**
    * List of resource ids of the devices to be modified
@@ -7153,7 +7177,8 @@ model ClaimDeviceRequest {
 /**
  * Request for releasing devices of the pool.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model ReleaseDeviceRequest {
   /**
    * List of resource ids of the devices to be modified
@@ -7164,7 +7189,8 @@ model ReleaseDeviceRequest {
 /**
  * Properties for device pool.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model DevicePoolProperties {
   /**
    * The provisioning state of a resource.
@@ -7211,7 +7237,8 @@ model DevicePoolProperties {
 /**
  * Properties for patching Device Pool.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model DevicePoolPatch {
   ...Azure.ResourceManager.Foundations.ArmTagsProperty;
   ...Azure.ResourceManager.ManagedServiceIdentityProperty;
@@ -7220,7 +7247,8 @@ model DevicePoolPatch {
 /**
  * Device details.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model DeviceDetail {
   /**
    * Resource Id of the device.
@@ -7446,7 +7474,8 @@ model ProvisioningDetails {
  * key and the duration range; username derivation and validity defaults describe
  * intended issuance behavior and are not implemented yet.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model EdgeMachineSshCertificateRequest {
   /** Required nonblank SSH public key in OpenSSH format. */
   userPublicKey: string;
@@ -7479,7 +7508,8 @@ model EdgeMachineSshCertificateRequest {
  * Intended success response for the role-specific SSH certificate actions.
  * Issuance is not implemented; the current endpoints return HTTP 501 without a body.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model EdgeMachineSshCertificateResponse {
   /** SSH username authorized by the signatures. */
   @visibility(Lifecycle.Read)
@@ -7508,7 +7538,8 @@ model EdgeMachineSshCertificateResponse {
 ////////////////////////////////////////////////////////////////
 
 /** SSH trust anchor public keys for an edge machine. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model EdgeMachineSshTrustAnchorResponse {
   /** SSH public keys in OpenSSH public-key format. Multiple key algorithms are supported. */
   @visibility(Lifecycle.Read)
@@ -9182,7 +9213,8 @@ model TargetDeviceConfiguration {
   /**
    * Volume configuration.
    */
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   volume?: ProvisionOsVolumeConfiguration;
 }
 
@@ -9212,7 +9244,8 @@ model StorageConfiguration {
 /**
  * Volume configuration for device provisioning.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model ProvisionOsVolumeConfiguration {
   /**
    * List of volume details.
@@ -9224,7 +9257,8 @@ model ProvisionOsVolumeConfiguration {
 /**
  * Details of a volume to be configured on the device.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model VolumeDetails {
   /**
    * Size of the volume in bytes.
@@ -9393,7 +9427,8 @@ model TimeConfiguration {
  * Represents properties of a kubernetes version.
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "KubernetesVersion is a read-only catalog proxy resource exposing available versions; it has no lifecycle and therefore no provisioningState."
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model KubernetesVersionProperties {
   /**
    * Represents kubernetes version.
@@ -9448,7 +9483,8 @@ model ClusterJobProperties {
 model ClusterJobListResult is Azure.Core.Page<ClusterJob>;
 
 /** Properties for configuring Arc Gateway for a cluster. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model HciConfigureArcGatewayJobProperties extends ClusterJobProperties {
   /** ClusterJob Type to support polymorphic resource. */
   jobType: HciJobType.ConfigureArcGateway;
@@ -9457,7 +9493,8 @@ model HciConfigureArcGatewayJobProperties extends ClusterJobProperties {
 /**
  * Enables AKS Arc deployment intent on the device. Only Deploy mode is supported, enforced by service-side validation. This job does not install AKS Arc or start a solution update; a subsequent applicable solution update installs AKS Arc if it is absent.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model HciEnableAksArcDeploymentJobProperties extends ClusterJobProperties {
   /** Cluster job type for enabling AKS Arc deployment intent. */
   @visibility(Lifecycle.Create, Lifecycle.Read)
@@ -9520,7 +9557,8 @@ model OsImageProperties {
  * Represents properties of a platform update resource.
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "PlatformUpdate is a read-only catalog proxy resource exposing available platform updates; it has no lifecycle and therefore no provisioningState."
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model PlatformUpdateProperties {
   /**
    * Represents applicable platform updates.
@@ -9532,7 +9570,8 @@ model PlatformUpdateProperties {
 /**
  * Represents details of a specific platform update.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model PlatformUpdateDetails {
   /**
    * Represents validated solution recipe version of a platform update.
@@ -9554,7 +9593,8 @@ model PlatformUpdateDetails {
 /**
  * Represents details of a specific platform update payload.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model PlatformPayload {
   /**
    * Represents url of a platform update payload.
@@ -9685,7 +9725,8 @@ union OwnershipVoucherValidationStatus {
  * Represents properties of a update content resource.
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "UpdateContent is a read-only catalog proxy resource exposing update payloads; it has no lifecycle and therefore no provisioningState."
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model UpdateContentProperties {
   /**
    * Represents the payloads of a update content resource.
@@ -9697,7 +9738,8 @@ model UpdateContentProperties {
 /**
  * Represents details of a specific update content payload.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model ContentPayload {
   /**
    * Represents url of a update payload.
@@ -9736,7 +9778,8 @@ model ContentPayload {
 }
 
 /** Represents an available update for an edge machine. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model EdgeMachineUpdateInfo {
   /** The VSR version of the update. */
   vsrVersion: string;
@@ -9764,7 +9807,8 @@ model EdgeMachineUpdateInfo {
 }
 
 /** Properties for EdgeMachineUpdate resource. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model EdgeMachineUpdateProperties {
   /** The solution type for the available updates. */
   solutionType?: ProvisioningOsType;
@@ -9803,7 +9847,8 @@ model GpuCreatePartitionJobProperties extends ClusterJobProperties {
 /**
  * Properties for configuring the confidential computing mode for the GPUs in the cluster.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model ConfigureGpuConfidentialComputeModeClusterJobProperties
   extends ClusterJobProperties {
   /** ClusterJob Type to support polymorphic resource. */
@@ -9897,7 +9942,7 @@ model EdgeMachineGpuProperties {
   /**
    * The confidential computing status of the GPU. Reports Unsupported when the GPU does not support confidential computing, otherwise the mode the GPU is currently in.
    */
-  @added(Versions.v2027_01_15_preview)
+  @removed(Versions.v2027_01_01)
   @visibility(Lifecycle.Read)
   confidentialComputingModeStatus?: ConfidentialComputingModeStatus;
 
@@ -10218,14 +10263,16 @@ union EdgeMachineGpuJobType {
   /**
    * Configure the confidential computing mode on the GPU.
    */
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   ConfigureConfidentialComputeMode: "ConfigureConfidentialComputeMode",
 }
 
 /**
  * Confidential computing modes supported on a GPU.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union ConfidentialComputingMode {
   string,
 
@@ -10248,7 +10295,8 @@ union ConfidentialComputingMode {
 /**
  * Confidential computing status of a GPU, reporting either that the GPU cannot support confidential computing or the mode it is currently in.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union ConfidentialComputingModeStatus {
   string,
 
@@ -10292,7 +10340,8 @@ model CreatePartitionGpuJobProperties extends EdgeMachineGpuJobProperties {
 /**
  * Properties for configuring the confidential computing mode on the GPU.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model ConfigureConfidentialComputeModeGpuJobProperties
   extends EdgeMachineGpuJobProperties {
   /**
@@ -10309,7 +10358,8 @@ model ConfigureConfidentialComputeModeGpuJobProperties
 /**
  * Details of vm connect job.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model VmConnectJobDetails {
   /** Name of the VM. */
   vmName: string;
@@ -10322,7 +10372,8 @@ model VmConnectJobDetails {
 }
 
 /** Properties for enabling VM Connect. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model VmConnectProvisionJobProperties extends ClusterJobProperties {
   /** ClusterJob Type to support polymorphic resource. */
   jobType: HciJobType.VmConnectProvision;
@@ -10333,7 +10384,8 @@ model VmConnectProvisionJobProperties extends ClusterJobProperties {
 }
 
 /** Properties for disabling VM Connect. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model VmConnectRemoveJobProperties extends ClusterJobProperties {
   /** ClusterJob Type to support polymorphic resource. */
   jobType: HciJobType.VmConnectRemove;
@@ -10914,7 +10966,8 @@ model NetworkAdapterDeploymentStep {
 /**
  * Read-only properties of a storage pool on an Edge Machine.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model EdgeMachineStoragePoolProperties {
   /** Type of the storage pool reported by the device. */
   @visibility(Lifecycle.Read)
@@ -10930,7 +10983,8 @@ model EdgeMachineStoragePoolProperties {
 }
 
 /** Actual state of a storage pool reported by the device. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model EdgeMachineStoragePoolReportedProperties {
   /** OS-level pool name, which is the volume group name on Linux. This may differ from the ARM resource name. */
   @visibility(Lifecycle.Read)
@@ -10946,7 +11000,8 @@ model EdgeMachineStoragePoolReportedProperties {
 }
 
 /** Storage pool technologies for Edge Machines. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union EdgeMachineStoragePoolType {
   string,
 
@@ -11657,7 +11712,8 @@ model HciConfigureLocalAvailabilityZoneJobProperties
 ////////////////////////////////////////////////////////////////
 
 /** Properties of a cluster volume. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model ClusterVolumeProperties {
   /** The authoritative desired configuration for the cluster volume. Contains only the properties that can be set by the caller. */
   configuration?: ClusterVolumeConfiguration;
@@ -11672,14 +11728,16 @@ model ClusterVolumeProperties {
 }
 
 /** The writable configuration for a cluster volume. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model ClusterVolumeConfiguration {
   /** Placement mode for the volume. */
   placementMode?: ClusterVolumePlacementMode;
 }
 
 /** Properties of the cluster volume job. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 @discriminator("jobType")
 model ClusterVolumeJobProperties {
   /** Type of operation. */
@@ -11719,7 +11777,8 @@ model ClusterVolumeJobProperties {
 }
 
 /** Type of cluster volume job operation. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union ClusterVolumeJobType {
   string,
 
@@ -11728,7 +11787,8 @@ union ClusterVolumeJobType {
 }
 
 /** Properties for applying the desired configuration to the cluster volume. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model ApplyVolumeConfigurationClusterVolumeJobProperties
   extends ClusterVolumeJobProperties {
   /** Job type. */
@@ -11740,7 +11800,8 @@ model ApplyVolumeConfigurationClusterVolumeJobProperties
 }
 
 /** Reported properties for the cluster volume job. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model ClusterVolumeJobReportedProperties {
   /** The percentage of the job that is complete. */
   @visibility(Lifecycle.Read)
@@ -11752,7 +11813,8 @@ model ClusterVolumeJobReportedProperties {
 }
 
 /** The actual state of the cluster volume as reported by the cluster. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model ClusterVolumeReportedProperties {
   /** Volume GUID. Primary identifier for the cluster volume. */
   @visibility(Lifecycle.Read)
@@ -11836,7 +11898,8 @@ model ClusterVolumeReportedProperties {
 }
 
 /** Health roll-up status category for a cluster volume. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union ClusterVolumeStatusCategory {
   string,
 
@@ -11857,7 +11920,8 @@ union ClusterVolumeStatusCategory {
 }
 
 /** Volume resiliency type. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union ClusterVolumeResiliency {
   string,
 
@@ -11884,7 +11948,8 @@ union ClusterVolumeResiliency {
 }
 
 /** Dominant media type for a cluster volume. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union ClusterVolumeMediaType {
   string,
 
@@ -11905,7 +11970,8 @@ union ClusterVolumeMediaType {
 }
 
 /** Fault domain awareness level for a cluster volume. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union ClusterVolumeFaultDomainAwareness {
   string,
 
@@ -11929,7 +11995,8 @@ union ClusterVolumeFaultDomainAwareness {
 }
 
 /** Provisioning type for a cluster volume. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union ClusterVolumeProvisioningType {
   string,
 
@@ -11941,7 +12008,8 @@ union ClusterVolumeProvisioningType {
 }
 
 /** Placement mode for a cluster volume. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union ClusterVolumePlacementMode {
   string,
 
@@ -11959,7 +12027,8 @@ union ClusterVolumePlacementMode {
 }
 
 /** The desired proxy configuration captured in a network profile snapshot. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model ProxyConfigurationDetail {
   /** Connection URI of the proxy server. Required when isEnabled is true. */
   connectionUri?: string;
@@ -11975,7 +12044,8 @@ model ProxyConfigurationDetail {
 }
 
 /** Properties of a proxy configuration resource. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model ProxyConfigurationProperties {
   /**
    * The intended proxy configuration as set from the cloud.
@@ -12002,7 +12072,8 @@ model ProxyConfigurationProperties {
  * The actual proxy configuration as last reported by the device.
  * Written by the RP data path; read-only for customers.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model ProxyConfigurationReportedDetail {
   /** Connection URI as reported by the device. */
   @visibility(Lifecycle.Read)
@@ -12026,7 +12097,8 @@ model ProxyConfigurationReportedDetail {
 }
 
 /** Indicates whether the desired and reported proxy configurations are in sync. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union ProxyConfigurationState {
   string,
 
@@ -12040,7 +12112,8 @@ union ProxyConfigurationState {
 /**
  * Base properties for a proxy configuration job.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 @discriminator("jobType")
 model ProxyConfigurationJobProperties {
   /** Type of proxy configuration job. Determines the polymorphic subtype. */
@@ -12075,7 +12148,8 @@ model ProxyConfigurationJobProperties {
 /**
  * Type of proxy configuration job.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union ProxyConfigurationJobType {
   string,
 
@@ -12089,7 +12163,8 @@ union ProxyConfigurationJobType {
 /**
  * Properties for an Apply job that pushes a new proxy configuration to the device.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model ApplyProxyConfigurationJobProperties
   extends ProxyConfigurationJobProperties {
   /** Type of proxy configuration job. */
@@ -12111,7 +12186,8 @@ model ApplyProxyConfigurationJobProperties
 /**
  * Properties for a Sync job that reconciles configuration drift.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model SyncProxyConfigurationJobProperties
   extends ProxyConfigurationJobProperties {
   /** Type of proxy configuration job. */
@@ -12124,7 +12200,8 @@ model SyncProxyConfigurationJobProperties
 /**
  * Direction of a proxy configuration sync operation.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union ProxySyncDirection {
   string,
 
@@ -12143,7 +12220,8 @@ union ProxySyncDirection {
  * Network Profile properties. The resource is a service hydrated projection that merges the
  * desired networking configuration of the cluster with the state observed on the nodes.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model NetworkProfileProperties {
   /**
    * Lifecycle state of the network profile projection.
@@ -12183,7 +12261,8 @@ model NetworkProfileProperties {
  * uniform. Per node varying data such as NIC MAC and IP addresses, storage adapter IP addresses,
  * and node heartbeat lives on the edgeDevices resource and is intentionally omitted here.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model NetworkProfileReportedProperties {
   /**
    * Cluster identity, management IP and subnet, topology pattern, and live migration policy.
@@ -12241,7 +12320,8 @@ model NetworkProfileReportedProperties {
 /**
  * Cluster identity values that are identical regardless of which node reports them.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model NetworkProfileClusterIdentity {
   /**
    * Cluster name.
@@ -12277,7 +12357,8 @@ model NetworkProfileClusterIdentity {
 /**
  * Live migration policy configured at cluster scope and applied uniformly to every node.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model NetworkProfileLiveMigrationPolicy {
   /**
    * Whether the network used for virtual machine live migration is selected automatically.
@@ -12309,7 +12390,8 @@ model NetworkProfileLiveMigrationPolicy {
 /**
  * A Network ATC intent applied identically on every node of the cluster.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model NetworkProfileIntent {
   /**
    * Name of the network intent, for example Management_Compute or Storage.
@@ -12376,7 +12458,8 @@ model NetworkProfileIntent {
 /**
  * Management network adapter details reported by the cluster.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model NetworkProfileManagementNetwork {
   /**
    * Name of the management network adapter.
@@ -12398,7 +12481,8 @@ model NetworkProfileManagementNetwork {
  * Storage network details reported by the cluster. Per adapter storage IP addresses differ per
  * node and live on the edgeDevices resource.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model NetworkProfileStorageNetwork {
   /**
    * Name of the storage network adapter bound to the storage network, for example SMB1.
@@ -12419,7 +12503,8 @@ model NetworkProfileStorageNetwork {
 /**
  * Cluster wide infrastructure networking reported by the cluster.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model NetworkProfileInfrastructureNetwork {
   /**
    * Subnet mask that matches the management IP address space.
@@ -12467,7 +12552,8 @@ model NetworkProfileInfrastructureNetwork {
 /**
  * Arc gateway connectivity policy applied uniformly across the cluster.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model NetworkProfileArcGateway {
   /**
    * Azure resource ID of the Arc gateway.
@@ -12497,7 +12583,8 @@ model NetworkProfileArcGateway {
 /**
  * Snapshot of the desired networking configuration used as the baseline for drift detection.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model NetworkProfileDesiredSnapshot {
   /**
    * Host network configuration captured from the deployment settings of the cluster.
@@ -12523,7 +12610,8 @@ model NetworkProfileDesiredSnapshot {
 /**
  * Outcome of the last network profile reconciliation pass.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union NetworkProfileSyncStatus {
   string,
 
@@ -12540,7 +12628,8 @@ union NetworkProfileSyncStatus {
 /**
  * Network traffic type carried by a Network ATC intent.
  */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union NetworkProfileTrafficType {
   string,
 
@@ -13446,11 +13535,13 @@ model CapacitySettingPatchProperties {
 }
 
 /** A page of provision OS job resources. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model ProvisionOsJobListResult is Azure.Core.Page<ProvisionOsJobs>;
 
 /** Type of operation performed by provision OS jobs. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union ProvisionOsJobOperationType {
   string,
 
@@ -13465,7 +13556,8 @@ union ProvisionOsJobOperationType {
 }
 
 /** Final status of a provision OS job. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union ProvisionOsJobStatus {
   string,
 
@@ -13477,7 +13569,8 @@ union ProvisionOsJobStatus {
 }
 
 /** Target operating system type of the provision OS job. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 union TargetOsType {
   string,
 
@@ -13492,7 +13585,8 @@ union TargetOsType {
 }
 
 /** Properties of the provision OS jobs resource. */
-@added(Versions.v2027_01_15_preview)
+@added(Versions.v2026_11_01_preview)
+@removed(Versions.v2027_01_01)
 model EdgeMachineProvisionOsJobProperties {
   /** The UTC date and time at which the job started. */
   startedAt?: utcDateTime;

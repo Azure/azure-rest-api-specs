@@ -76,7 +76,8 @@ interface EdgeMachines {
    * validates required public-key and duration fields, then returns HTTP 501 without a body.
    * Certificate issuance and role-specific authorization are not implemented yet.
    */
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   issueSshCertificateForAdmin is ArmResourceActionSync<
     EdgeMachine,
     EdgeMachineSshCertificateRequest,
@@ -89,7 +90,8 @@ interface EdgeMachines {
    * validates required public-key and duration fields, then returns HTTP 501 without a body.
    * Certificate issuance and role-specific authorization are not implemented yet.
    */
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   issueSshCertificateForContributor is ArmResourceActionSync<
     EdgeMachine,
     EdgeMachineSshCertificateRequest,
@@ -101,7 +103,8 @@ interface EdgeMachines {
    * HTTP 200 describes the approved eventual success contract. Key retrieval is
    * not implemented yet; the current implementation returns HTTP 501 without a body.
    */
-  @added(Versions.v2027_01_15_preview)
+  @added(Versions.v2026_11_01_preview)
+  @removed(Versions.v2027_01_01)
   getSshTrustAnchor is ArmResourceActionSync<
     EdgeMachine,
     void,
