@@ -555,7 +555,7 @@ union RoutingChoice {
 }
 
 /**
- * Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.0 for this property. Minimum TLS version 1.3 version is not supported.
+ * Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.0 for this property.
  */
 union MinimumTlsVersion {
   string,
@@ -565,7 +565,8 @@ union MinimumTlsVersion {
   TLS1_1: "TLS1_1",
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   TLS1_2: "TLS1_2",
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+
+  /** Minimum api-version: 2026-12-01. */
   TLS1_3: "TLS1_3",
 }
 
@@ -3257,7 +3258,7 @@ model StorageAccountPropertiesCreateParameters {
   allowBlobPublicAccess?: boolean;
 
   /**
-   * Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.0 for this property. Minimum TLS version 1.3 version is not supported.
+   * Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.0 for this property.
    */
   minimumTlsVersion?: MinimumTlsVersion;
 
@@ -3997,7 +3998,7 @@ model StorageAccountProperties {
   allowBlobPublicAccess?: boolean;
 
   /**
-   * Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.0 for this property. Minimum TLS version 1.3 version is not supported.
+   * Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.0 for this property.
    */
   minimumTlsVersion?: MinimumTlsVersion;
 
@@ -4667,7 +4668,7 @@ model StorageAccountPropertiesUpdateParameters {
   allowBlobPublicAccess?: boolean;
 
   /**
-   * Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.0 for this property. Minimum TLS version 1.3 version is not supported.
+   * Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.0 for this property.
    */
   minimumTlsVersion?: MinimumTlsVersion;
 
