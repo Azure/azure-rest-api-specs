@@ -267,13 +267,14 @@ model ScenarioAction {
   parameters?: KeyValuePair[];
 
   /**
-   * Action-specific target selectors evaluated during execution. When provided,
-   * the collection must contain either `logicalZone` and `location`, or `physicalZone`.
+   * Action-specific target selectors evaluated during execution. An omitted or empty
+   * collection means the action has no selectors. Whether selectors are required is
+   * determined by the action metadata. A nonempty collection must contain either
+   * `logicalZone` and `location`, or `physicalZone`.
    * Selector names must be unique, the two modes cannot be combined, and the service
    * enforces the cross-item combination at runtime.
    */
   @added(Microsoft.Chaos.Versions.v2026_11_01)
-  @minItems(1)
   @maxItems(2)
   @identifiers(#["name"])
   selectors?: ScenarioActionSelector[];

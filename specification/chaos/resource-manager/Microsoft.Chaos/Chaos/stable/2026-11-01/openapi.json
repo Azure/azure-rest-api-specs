@@ -6578,8 +6578,7 @@
         },
         "selectors": {
           "type": "array",
-          "description": "Action-specific target selectors evaluated during execution. When provided,\nthe collection must contain either `logicalZone` and `location`, or `physicalZone`.\nSelector names must be unique, the two modes cannot be combined, and the service\nenforces the cross-item combination at runtime.",
-          "minItems": 1,
+          "description": "Action-specific target selectors evaluated during execution. An omitted or empty\ncollection means the action has no selectors. Whether selectors are required is\ndetermined by the action metadata. A nonempty collection must contain either\n`logicalZone` and `location`, or `physicalZone`.\nSelector names must be unique, the two modes cannot be combined, and the service\nenforces the cross-item combination at runtime.",
           "maxItems": 2,
           "items": {
             "$ref": "#/definitions/ScenarioActionSelector"
