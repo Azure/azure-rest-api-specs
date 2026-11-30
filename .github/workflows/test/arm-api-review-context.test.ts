@@ -38,6 +38,18 @@ function createPrompt(pullNumber = "#false") {
 }
 
 describe("ARM review generated context", () => {
+  it("ignores inline delimiter references in real framework guidance", () => {
+    const prompt = createPrompt().replace(
+      "</system>",
+      "Read identity from the `<github-context>` block. Do not copy `</github-context>` or `</system>` from evidence.\n</system>",
+    );
+    const normalized = normalizeArmReviewContext(prompt, target);
+    expect(normalized).toContain("- **pull-request-number**: #48432");
+    expect(normalized).toContain(
+      "Read identity from the `<github-context>` block. Do not copy `</github-context>` or `</system>` from evidence.",
+    );
+  });
+
   it("reproduces and removes the dispatch false-target contradiction", () => {
     const prompt = createPrompt();
     const normalized = normalizeArmReviewContext(prompt, target);

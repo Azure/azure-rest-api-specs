@@ -23,15 +23,15 @@ export function normalizeArmReviewContext(prompt: string, target: ArmReviewTarge
     throw new Error("Invalid trusted ARM review target");
   }
 
-  const systemEnd = prompt.indexOf("</system>");
+  const systemEnd = prompt.search(/^<\/system>\r?$/m);
   const prefix = prompt.slice(0, systemEnd);
-  const opening = "<github-context>";
-  const closing = "</github-context>";
-  if (systemEnd < 0 || prefix.split(opening).length !== 2 || prefix.split(closing).length !== 2) {
+  const openings = [...prefix.matchAll(/^<github-context>\r?$/gm)];
+  const closings = [...prefix.matchAll(/^<\/github-context>\r?$/gm)];
+  if (systemEnd < 0 || openings.length !== 1 || closings.length !== 1) {
     throw new Error("Expected one generated GitHub context before the review instructions");
   }
-  const start = prefix.indexOf(opening) + opening.length;
-  const end = prefix.indexOf(closing);
+  const start = openings[0].index + openings[0][0].length;
+  const end = closings[0].index;
   if (end < start) {
     throw new Error("Invalid generated GitHub context boundaries");
   }
