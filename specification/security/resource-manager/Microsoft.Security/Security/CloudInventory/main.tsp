@@ -13,13 +13,13 @@ using Azure.ResourceManager;
 using TypeSpec.Versioning;
 
 /**
- * API spec for Microsoft.Security (Microsoft Defender for Cloud) CloudInventory RP Lite resource type.
+ * API spec for Microsoft.Security (Microsoft Defender for Cloud) Cloud Inventory resource provider.
  */
 @armProviderNamespace("Microsoft.Security")
 @service(#{ title: "Microsoft Defender for Cloud" })
 @versioned(Versions)
 @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v6)
-namespace CloudInventoryApi;
+namespace Microsoft.Security;
 
 interface Operations extends Azure.ResourceManager.Operations {}
 
@@ -28,7 +28,7 @@ interface Operations extends Azure.ResourceManager.Operations {}
  */
 enum Versions {
   /**
-   * The 2024-01-01 API version (matches DSagArgPublisher ArgApiVersion).
+   * The 2024-01-01 API version.
    */
   v2024_01_01: "2024-01-01",
 }

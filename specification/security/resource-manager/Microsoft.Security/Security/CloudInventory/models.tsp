@@ -5,10 +5,11 @@ import "@azure-tools/typespec-azure-resource-manager";
 
 using TypeSpec.Rest;
 using TypeSpec.Http;
+using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Foundations;
 
-namespace CloudInventoryApi;
+namespace Microsoft.Security;
 
 /**
  * Singleton resource name for Microsoft.Security/cloudInventory.
@@ -86,7 +87,7 @@ model CloudInventoryList {
 }
 
 /**
- * Properties of a Microsoft.Security/cloudInventory resource (read-only RP Lite projection from Defender CloudMap / DSag).
+ * Properties of a Microsoft.Security/cloudInventory resource.
  */
 model CloudInventoryProperties {
   /**
@@ -96,10 +97,10 @@ model CloudInventoryProperties {
   provisioningState?: ResourceProvisioningState;
 
   /**
-   * The ARM resource identifier of the inventoried entity.
+   * The Azure Resource Manager resource identifier of the inventoried entity.
    */
   @visibility(Lifecycle.Read)
-  resourceId?: string;
+  resourceId?: Azure.Core.armResourceIdentifier;
 
   /**
    * The display name of the inventoried entity.
@@ -123,7 +124,7 @@ model CloudInventoryProperties {
    * The cloud or source environment of the inventoried entity.
    */
   @visibility(Lifecycle.Read)
-  environments?: CloudInventoryEnvironment;
+  environment?: CloudInventoryEnvironment;
 
   /**
    * The resource group of the inventoried entity, when applicable.
@@ -132,8 +133,12 @@ model CloudInventoryProperties {
   resourceGroup?: string;
 
   /**
-   * The Microsoft.Security/securityConnectors ARM resource ID that onboarded the entity, when applicable.
+   * The Microsoft.Security/securityConnectors Azure Resource Manager resource ID that onboarded the entity, when applicable.
    */
   @visibility(Lifecycle.Read)
-  securityConnectorId?: string;
+  securityConnectorId?: Azure.Core.armResourceIdentifier<[
+    {
+      type: "Microsoft.Security/securityConnectors";
+    }
+  ]>;
 }

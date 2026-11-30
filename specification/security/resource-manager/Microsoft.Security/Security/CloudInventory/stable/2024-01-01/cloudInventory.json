@@ -3,7 +3,7 @@
   "info": {
     "title": "Microsoft Defender for Cloud",
     "version": "2024-01-01",
-    "description": "API spec for Microsoft.Security (Microsoft Defender for Cloud) CloudInventory RP Lite resource type.",
+    "description": "API spec for Microsoft.Security (Microsoft Defender for Cloud) Cloud Inventory resource provider.",
     "x-typespec-generated": [
       {
         "emitter": "@azure-tools/typespec-autorest"
@@ -227,7 +227,7 @@
     },
     "CloudInventory": {
       "type": "object",
-      "description": "The Cloud Inventory extension resource published to Azure Resource Graph (RP Lite, read-only).",
+      "description": "The Cloud Inventory extension resource published to Azure Resource Graph.",
       "properties": {
         "properties": {
           "$ref": "#/definitions/CloudInventoryProperties",
@@ -352,7 +352,7 @@
     },
     "CloudInventoryProperties": {
       "type": "object",
-      "description": "Properties of a Microsoft.Security/cloudInventory resource (read-only RP Lite projection from Defender CloudMap / DSag).",
+      "description": "Properties of a Microsoft.Security/cloudInventory resource.",
       "properties": {
         "provisioningState": {
           "$ref": "#/definitions/Azure.ResourceManager.ResourceProvisioningState",
@@ -361,7 +361,8 @@
         },
         "resourceId": {
           "type": "string",
-          "description": "The ARM resource identifier of the inventoried entity.",
+          "format": "arm-id",
+          "description": "The Azure Resource Manager resource identifier of the inventoried entity.",
           "readOnly": true
         },
         "resourceName": {
@@ -379,7 +380,7 @@
           "description": "The classification label of the inventoried entity in the security graph (for example, 'compute, virtual-machine' or 'kubernetes-pod').",
           "readOnly": true
         },
-        "environments": {
+        "environment": {
           "$ref": "#/definitions/CloudInventoryEnvironment",
           "description": "The cloud or source environment of the inventoried entity.",
           "readOnly": true
@@ -391,8 +392,16 @@
         },
         "securityConnectorId": {
           "type": "string",
-          "description": "The Microsoft.Security/securityConnectors ARM resource ID that onboarded the entity, when applicable.",
-          "readOnly": true
+          "format": "arm-id",
+          "description": "The Microsoft.Security/securityConnectors Azure Resource Manager resource ID that onboarded the entity, when applicable.",
+          "readOnly": true,
+          "x-ms-arm-id-details": {
+            "allowedResources": [
+              {
+                "type": "Microsoft.Security/securityConnectors"
+              }
+            ]
+          }
         }
       }
     }

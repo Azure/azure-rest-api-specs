@@ -9,10 +9,10 @@ using Azure.ResourceManager;
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
 
-namespace CloudInventoryApi;
+namespace Microsoft.Security;
 
 /**
- * The Cloud Inventory extension resource published to Azure Resource Graph (RP Lite, read-only).
+ * The Cloud Inventory extension resource published to Azure Resource Graph.
  */
 model CloudInventory
   is Azure.ResourceManager.ExtensionResource<CloudInventoryProperties> {
