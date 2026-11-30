@@ -63,6 +63,20 @@ The `npx tsv .` has a console spew that shows the diff between current and stage
 changes. Once you `git add` all the changed files and run `npx tsv .` again, there should
 no longer be any diffs to show.
 
+### Foundry lint rules
+
+Compiling this folder also runs the
+[Foundry Core lint rules](../../../../libs/foundry-core/docs/linter.md), which check
+the Foundry API patterns for naming, operation and job templates, pagination,
+preview opt-in keys, extensible response values, timestamps, and the documentation
+of defaults and limits. Validation treats their findings as errors.
+
+Fix each finding in the code that you add or change. If a reviewed design deliberately
+departs from a pattern, add a `#suppress` directive that explains why.
+[`linter-baseline.yaml`](linter-baseline.yaml) lists the declarations that predate the
+rules. Remove entries when you fix those declarations, but do not add entries for new
+code.
+
 ## Conversation-level trace data generation
 
 Data generation jobs use the public `generation_configuration` request shape.

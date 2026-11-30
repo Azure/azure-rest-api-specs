@@ -53,6 +53,9 @@ linter:
   extends:
     - "@azure-tools/typespec-azure-rulesets/data-plane"
     - "@azure-tools/typespec-azure-rulesets/client-sdk"
+    # Foundry API pattern rules; the baseline lists declarations that predate them.
+    - "@azure-tools/typespec-foundry-core/data-plane"
+    - "file:./linter-baseline.yaml"
   disable:
     "@azure-tools/typespec-azure-core/casing-style": "Since we have many names in the form XxxxAIXxxx"
     "@azure-tools/typespec-azure-core/no-string-discriminator": "Use an extensible union instead of a plain string"
