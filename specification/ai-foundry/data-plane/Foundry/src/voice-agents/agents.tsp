@@ -592,7 +592,6 @@ union VoiceConversationEngineType {
   hosted_agent: "hosted_agent",
 
   /** Use a customer-hosted conversation engine through a project Connection. */
-  @added(Versions.v1)
   external_endpoint: "external_endpoint",
 }
 
@@ -648,7 +647,6 @@ model VoiceAgentSessionSharingPolicy {
  * A customer-hosted conversation engine resolved from an authorized Connection in the voice agent's project.
  * The Connection stores the complete WSS endpoint and its authentication credential; neither is stored in this definition.
  */
-@added(Versions.v1)
 model VoiceExternalEndpointConversationEngine extends VoiceConversationEngine {
   ...Record<never>;
 

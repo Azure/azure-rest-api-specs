@@ -2,7 +2,7 @@
 
 ## External conversation engines
 
-For `v1`, a Realtime Voice Agent can select a customer-hosted conversation engine
+A Realtime Voice Agent can select a customer-hosted conversation engine
 with `conversation_engine.type: external_endpoint` and the required
 `project_connection_id`. Use a Connection name, or a full Connection ARM resource
 ID in the Voice Agent's own project. The supplied reference is preserved on readback.
