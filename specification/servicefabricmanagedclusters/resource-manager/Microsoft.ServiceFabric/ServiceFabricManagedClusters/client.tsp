@@ -32,7 +32,26 @@ namespace Azure.ResourceManager.Models {
   "javascript"
 );
 
-@@clientName(HostEndpointSettings, "ProxyAgentHostEndpointSettings", "csharp");
+@@clientName(
+  HostEndpointSettings,
+  "ServiceFabricManagedProxyAgentHostEndpointSettings",
+  "csharp"
+);
+@@clientName(
+  ProxyAgentSettings,
+  "ServiceFabricManagedProxyAgentSettings",
+  "csharp"
+);
+@@clientName(
+  HostEndpointSettings.inVMAccessControlProfileReferenceId,
+  "InVmAccessControlProfileReferenceId",
+  "csharp"
+);
+@@alternateType(
+  HostEndpointSettings.inVMAccessControlProfileReferenceId,
+  armResourceIdentifier,
+  "csharp"
+);
 @@clientName(
   SfmcOperationStatus,
   "ServiceFabricManagedClusterOperationStatus",
@@ -40,7 +59,43 @@ namespace Azure.ResourceManager.Models {
 );
 @@clientName(
   FaultSimulationContentWrapper,
-  "StartFaultSimulationContent",
+  "ServiceFabricManagedStartFaultSimulationContent",
+  "csharp"
+);
+@@clientName(FaultSimulation, "ServiceFabricManagedFaultSimulation", "csharp");
+@@clientName(
+  FaultSimulationContent,
+  "ServiceFabricManagedFaultSimulationContent",
+  "csharp"
+);
+@@clientName(
+  FaultSimulationDetails,
+  "ServiceFabricManagedFaultSimulationDetails",
+  "csharp"
+);
+@@clientName(
+  FaultSimulationIdContent,
+  "ServiceFabricManagedFaultSimulationIdContent",
+  "csharp"
+);
+@@clientName(
+  FaultSimulationStatus,
+  "ServiceFabricManagedFaultSimulationStatus",
+  "csharp"
+);
+@@clientName(
+  NodeTypeFaultSimulation,
+  "ServiceFabricManagedNodeTypeFaultSimulation",
+  "csharp"
+);
+@@clientName(
+  ZoneFaultSimulationContent,
+  "ServiceFabricManagedZoneFaultSimulationContent",
+  "csharp"
+);
+@@clientName(
+  ScaleInPolicyMode,
+  "ServiceFabricManagedNodeTypeScaleInPolicyMode",
   "csharp"
 );
 @@clientName(SkuProfile, "ServiceFabricManagedNodeTypeSkuProfile", "csharp");
@@ -448,7 +503,11 @@ namespace Azure.ResourceManager.Models {
 @@clientName(FrontendConfiguration.ipAddressType, "IPAddressType", "csharp");
 @@clientName(NodeTypeActionParameters, "NodeTypeActionContent", "csharp");
 @@clientName(NodeTypeActionParameters.force, "IsForced", "csharp");
-@@clientName(ReimageAllDisksParameters, "ReimageAllDisksContent", "csharp");
+@@clientName(
+  ReimageAllDisksParameters,
+  "ServiceFabricManagedNodeTypeReimageAllDisksContent",
+  "csharp"
+);
 @@clientName(ReimageAllDisksParameters.force, "IsForced", "csharp");
 @@clientName(FaultSimulationContent.force, "IsForced", "csharp");
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "@Azure.ClientGenerator.Core.Legacy.hierarchyBuilding decorator for backwards compatibility with existing spec"
@@ -611,8 +670,13 @@ namespace Azure.ResourceManager.Models {
 @@clientName(DiskType.StandardSSD_LRS, "StandardSsdLrs", "csharp");
 @@clientName(DiskType.Premium_LRS, "PremiumLrs", "csharp");
 @@clientName(DiskType.PremiumV2_LRS, "PremiumV2Lrs", "csharp");
-@@clientName(DiskType.StandardSSD_ZRS, "StandardSsdZrs", "csharp");
-@@clientName(DiskType.Premium_ZRS, "PremiumZrs", "csharp");
+// Preserve the distinct wire values exposed by the .NET 1.3.0 GA members.
+@@clientName(DiskType.StandardSSD_ZRS, "PremiumZrs", "csharp");
+@@clientName(
+  DiskType.Premium_ZRS,
+  Azure.ClientGenerator.Core.exact("PremiumZRS"),
+  "csharp"
+);
 
 @@clientName(
   SecurityEncryptionType,
@@ -785,7 +849,7 @@ namespace Azure.ResourceManager.Models {
 );
 @@clientName(
   ApplyMaintenanceWindowRequest,
-  "ApplyMaintenanceWindowContent",
+  "ServiceFabricManagedClusterApplyMaintenanceWindowContent",
   "csharp"
 );
 @@clientName(Applications.fetchHealth::parameters.body, "content", "csharp");
