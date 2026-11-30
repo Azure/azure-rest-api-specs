@@ -40,7 +40,7 @@ modelerfour:
 ```yaml
 directive:
   - suppress: PostResponseCodes
-    from: preview/2026-11-12-preview/devopsinfrastructure.json
+    from: devopsinfrastructure.json
     where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevOpsInfrastructure/pools/{poolName}/purge"].post
     reason: Pools_Purge is a synchronous action and the service returns 200 with no body on success. Declaring 204 instead would cause generated clients to reject the service's actual response.
 ```
