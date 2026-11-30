@@ -327,6 +327,9 @@
         "x-ms-examples": {
           "Creates a Fleet resource with a long running operation.": {
             "$ref": "./examples/Fleets_CreateOrUpdate.json"
+          },
+          "Creates or updates a Fleet with customer-specified outbound public IP addresses.": {
+            "$ref": "./examples/Fleets_CreateOrUpdateWithPublicIP.json"
           }
         },
         "x-ms-long-running-operation-options": {
@@ -4265,6 +4268,33 @@
         }
       }
     },
+    "FleetHubNetworkingProfile": {
+      "type": "object",
+      "description": "Networking settings for the Fleet hub.",
+      "properties": {
+        "egressPublicIpResourceIds": {
+          "type": "array",
+          "description": "The resource IDs of the public IP addresses used for outbound traffic from the Fleet hub. At most one public IP address is supported. If omitted or empty, the service creates a managed outbound public IP address.",
+          "maxItems": 1,
+          "items": {
+            "type": "string",
+            "format": "arm-id",
+            "description": "A type definition that refers the id to an Azure Resource Manager resource.",
+            "x-ms-arm-id-details": {
+              "allowedResources": [
+                {
+                  "type": "Microsoft.Network/publicIPAddresses"
+                }
+              ]
+            }
+          },
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        }
+      }
+    },
     "FleetHubProfile": {
       "type": "object",
       "description": "The FleetHubProfile configures the fleet hub.",
@@ -4291,6 +4321,14 @@
         "agentProfile": {
           "$ref": "#/definitions/AgentProfile",
           "description": "The agent profile for the Fleet hub.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        },
+        "networkingProfile": {
+          "$ref": "#/definitions/FleetHubNetworkingProfile",
+          "description": "The networking configuration for the Fleet hub.",
           "x-ms-mutability": [
             "read",
             "create"
