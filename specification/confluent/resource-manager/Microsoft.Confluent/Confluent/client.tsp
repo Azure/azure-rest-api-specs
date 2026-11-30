@@ -347,4 +347,8 @@ using Microsoft.Confluent;
   "IsSubscriptionLogSendingEnabled",
   "csharp"
 );
-@@clientName(LogRules.sendActivityLogs, "IsActivityLogSendingEnabled", "csharp");
+@@clientName(
+  LogRules.sendActivityLogs,
+  "IsActivityLogSendingEnabled",
+  "csharp"
+);
