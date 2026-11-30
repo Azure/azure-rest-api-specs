@@ -359,6 +359,21 @@ namespace JavaScriptToolCompatibility {
   "subagentType",
   "javascript"
 );
+@@clientName(
+  ManagedAgentVersionDefinitionBase.definition_source,
+  "definitionSource",
+  "javascript"
+);
+@@clientName(
+  ManagedAgentVersionDefinition.definition_source,
+  "definitionSource",
+  "javascript"
+);
+@@clientName(
+  ManagedAgentSessionSourceDefinition.definition_source,
+  "definitionSource",
+  "javascript"
+);
 
 // Python emitter creates enum values ENUM_1_G = "1g", ENUM_4_G = "4g" etc. Override it here as below.
 @@clientName(OpenAI.ContainerMemoryLimit.`1g`, exact("MEMORY_1GB"), "python");
@@ -391,34 +406,6 @@ namespace JavaScriptToolCompatibility {
 // time being we define output item as a generic dictionary.
 @@alternateType(OpenAI.OutputItem, Record<unknown>);
 
-// The shared Session route has no wire discriminator. Give Python a concrete
-// response model without changing either service payload or other SDKs.
-@clientNamespace("azure.ai.projects", "python")
-namespace PythonSessionCompatibility {
-  /**
-   * A Hosted or Managed Session returned by the shared Session operations.
-   * Hosted Sessions expose agent_session_id and version_indicator; Managed
-   * Sessions expose id, agent_reference and agent_definition. Fields absent
-   * from the service response remain unset.
-   */
-  model AgentSessionResult {
-    ...PickProperties<Session, "status" | "created_at" | "last_accessed_at">;
-    ...OptionalProperties<OmitProperties<
-      Session,
-      "status" | "created_at" | "last_accessed_at"
-    >>;
-    ...OptionalProperties<OmitProperties<
-      AgentSessionResource,
-      "status" | "created_at" | "last_accessed_at" | "expires_at"
-    >>;
-  }
-}
-
-@@alternateType(
-  AgentSession,
-  PythonSessionCompatibility.AgentSessionResult,
-  "python"
-);
 @@usage(AgentSessionResource, Usage.output | Usage.json, "python");
 @@access(AgentSessionResource, Access.public, "python");
 

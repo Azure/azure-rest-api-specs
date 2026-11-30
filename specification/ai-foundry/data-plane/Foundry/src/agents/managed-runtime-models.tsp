@@ -372,7 +372,7 @@ model SessionCreatedEvent extends SessionEventBase {
   >;
 
   /** The current Managed Session, including pending actions. */
-  session: Session;
+  session: ManagedAgentSessionResource;
 }
 
 /** agent.session.idle. */
@@ -384,7 +384,7 @@ model SessionIdleEvent extends SessionEventBase {
   >;
 
   /** The current Managed Session, including pending actions. */
-  session: Session;
+  session: ManagedAgentSessionResource;
 }
 
 /** agent.session.in_progress. */
@@ -396,7 +396,7 @@ model SessionInProgressEvent extends SessionEventBase {
   >;
 
   /** The current Managed Session, including pending actions. */
-  session: Session;
+  session: ManagedAgentSessionResource;
 }
 
 /** agent.session.requires_action. */
@@ -408,7 +408,7 @@ model SessionRequiresActionEvent extends SessionEventBase {
   >;
 
   /** The current Managed Session, including pending actions. */
-  session: Session;
+  session: ManagedAgentSessionResource;
 }
 
 /** agent.session.failed. */
@@ -420,7 +420,7 @@ model SessionFailedEvent extends SessionEventBase {
   >;
 
   /** The current Managed Session, including pending actions. */
-  session: Session;
+  session: ManagedAgentSessionResource;
 }
 
 /** agent.session.turn.created. */

@@ -14,13 +14,15 @@ const ManagedAgentsConditionalPreviews = #{
 };
 
 /**
- * The complete Managed definition, using the existing Agent definition base.
+ * The complete Managed definition, including the shared Agent definition fields.
  * Inline Sessions do not accept the version-only definition_source property.
  * Mappable model controls stay here. Provider-specific model controls belong in model_configurations;
  * execution-specific settings belong in harness. Shared placement does not guarantee backend support.
  */
 @extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
-model ManagedAgentDefinition extends AgentDefinition {
+model ManagedAgentDefinition {
+  ...OmitProperties<AgentDefinition, "kind">;
+
   /** The definition kind. */
   kind: AgentKind.managed;
 
@@ -65,24 +67,44 @@ model ManagedAgentDefinition extends AgentDefinition {
   skills?: SkillReference[];
 }
 
-/** The complete Managed definition with the source declaration used only by saved versions. */
-@extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
-model ManagedAgentVersionDefinition {
-  ...OmitProperties<ManagedAgentDefinition, "kind">;
+/** Where a saved Managed version obtains its executable definition. */
+union ManagedAgentDefinitionSource {
+  string,
 
-  /** The definition kind, without adding a second Managed subtype to AgentDefinition. */
-  kind: AgentKind.managed;
+  /** The version contains the complete executable definition. */
+  agent: "agent",
 
-  /** The version supplies the full definition. Omission selects agent source. */
-  definition_source?: "agent" = "agent";
+  /** Each Session supplies the complete executable definition. */
+  session: "session",
 }
 
-/** A Managed version that requires a complete inline definition on every Session. No executable defaults are accepted. */
+/** A saved Managed version, discriminated by where its executable definition is supplied. */
+#suppress "@azure-tools/typespec-azure-core/no-multiple-discriminator" "API review requires kind followed by definition_source so SDKs distinguish saved Managed definition sources."
 @extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
-model ManagedAgentSessionSourceDefinition {
+@discriminator("definition_source")
+model ManagedAgentVersionDefinitionBase extends AgentDefinition {
   /** The definition kind. */
   kind: AgentKind.managed;
 
+  /** Whether the version or each Session supplies the complete definition. */
+  definition_source: ManagedAgentDefinitionSource;
+}
+
+/** The complete Managed definition with the source declaration used only by saved versions. */
+#suppress "@azure-tools/typespec-azure-core/no-multiple-discriminator" "The agent-source subtype participates in the API-reviewed kind and definition_source hierarchy."
+@extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
+model ManagedAgentVersionDefinition extends ManagedAgentVersionDefinitionBase {
+  ...OmitProperties<ManagedAgentDefinition, "kind" | "rai_config">;
+
+  /** The version supplies the full definition. */
+  definition_source: "agent";
+}
+
+/** A Managed version that requires a complete inline definition on every Session. No executable defaults are accepted. */
+#suppress "@azure-tools/typespec-azure-core/no-multiple-discriminator" "The session-source subtype participates in the API-reviewed kind and definition_source hierarchy."
+@extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
+model ManagedAgentSessionSourceDefinition
+  extends ManagedAgentVersionDefinitionBase {
   /** Every Session supplies its complete executable definition. */
   definition_source: "session";
 }
@@ -221,24 +243,15 @@ union TextVerbosity {
   high: "high",
 }
 
-/** Claude thinking-mode discriminator. */
-model ThinkingBase {
+/** Claude thinking configuration. Validate model/API/beta support and compatibility with common effort and tool choice. */
+@discriminator("type")
+model Thinking {
   /** The thinking-mode discriminator. */
   type: string;
 }
 
-/** Claude thinking configuration. Validate model/API/beta support and compatibility with common effort and tool choice. */
-@discriminated(#{ envelope: "none", discriminatorPropertyName: "type" })
-union Thinking extends ThinkingBase {
-  adaptive: AdaptiveThinking,
-  enabled: ManualThinking,
-  disabled: DisabledThinking,
-  between_tools: BetweenToolsThinking,
-}
-
 /** Model-selected thinking. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model AdaptiveThinking extends ThinkingBase {
+model AdaptiveThinking extends Thinking {
   /** The thinking-mode discriminator. */
   type: "adaptive";
 
@@ -247,8 +260,7 @@ model AdaptiveThinking extends ThinkingBase {
 }
 
 /** Manual thinking on a compatible Claude model. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model ManualThinking extends ThinkingBase {
+model ManualThinking extends Thinking {
   /** The thinking-mode discriminator. */
   type: "enabled";
 
@@ -261,15 +273,13 @@ model ManualThinking extends ThinkingBase {
 }
 
 /** Disabled thinking, without presentation or budget fields. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model DisabledThinking extends ThinkingBase {
+model DisabledThinking extends Thinking {
   /** The thinking-mode discriminator. */
   type: "disabled";
 }
 
 /** Between-tools thinking on a model that supports it; no budget or display fields. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model BetweenToolsThinking extends ThinkingBase {
+model BetweenToolsThinking extends Thinking {
   /** The thinking-mode discriminator. */
   type: "between_tools";
 }
@@ -447,7 +457,10 @@ union SessionStatus {
 
 /** A Managed Session, returned by creation even when Environment preparation or a turn is still in progress. */
 @extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
-model Session {
+model ManagedAgentSessionResource extends AgentEndpointSession {
+  /** The Session kind. */
+  kind: AgentEndpointSessionKind.managed;
+
   /** Service-generated opaque Session ID used unchanged as the existing session_id route parameter. Callers cannot select or reuse this ID at creation. */
   id: string;
 
@@ -470,34 +483,34 @@ model Session {
   metadata?: Record<string>;
 
   /** The Unix timestamp in seconds when the Session was created. */
-  @encode("unixTimestamp", int64)
   @visibility(Lifecycle.Read)
-  created_at: utcDateTime;
+  created_at: FoundryTimestamp;
 
   /** The Unix timestamp in seconds when the Session was last accessed. */
-  @encode("unixTimestamp", int64)
   @visibility(Lifecycle.Read)
-  last_accessed_at: utcDateTime;
+  last_accessed_at: FoundryTimestamp;
 
   /** The Unix timestamp in seconds when the Session expires, when an expiry is recorded. Omission does not imply the Hosted rolling 30-day policy. */
-  @encode("unixTimestamp", int64)
   @visibility(Lifecycle.Read)
-  expires_at?: utcDateTime;
+  expires_at?: FoundryTimestamp;
 }
 
-/** Existing Agent definitions and the two Managed version definition shapes. definition_source is Managed-version-only. */
-#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "The source-only variant must not inherit executable fields; preserve the existing AgentDefinition hierarchy and omitted agent-source discriminator."
-union AgentVersionDefinition {
-  AgentDefinition,
-  ManagedAgentVersionDefinition,
-  ManagedAgentSessionSourceDefinition,
+/** The kind of Session returned by an Agent endpoint. */
+union AgentEndpointSessionKind {
+  string,
+
+  /** A Hosted Agent Session. */
+  hosted: "hosted",
+
+  /** A Managed Agent Session. */
+  managed: "managed",
 }
 
-/** The existing Hosted response or the Managed response selected by the owning Agent's definition kind. */
-#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Hosted and Managed have different existing resource shapes; the route Agent selects them without a new wire discriminator or Hosted base-model change."
-union AgentSession {
-  AgentSessionResource,
-  Session,
+/** A Hosted or Managed Session returned by an Agent endpoint. */
+@discriminator("kind")
+model AgentEndpointSession {
+  /** The Session kind used to select the response model. */
+  kind: AgentEndpointSessionKind;
 }
 
 /** The request shape selected by the owning Agent's definition kind. */
@@ -513,5 +526,5 @@ model CreatedAgentSession {
   ...Azure.Core.RepeatabilityResponseHeaders;
 
   /** The created Session, not a provisioning job. */
-  @body body: AgentSession;
+  @body body: AgentEndpointSession;
 }

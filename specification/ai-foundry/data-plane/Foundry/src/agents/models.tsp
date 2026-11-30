@@ -69,9 +69,9 @@ namespace Azure.AI.Projects {
     @maxLength(512)
     description?: string;
 
-    @doc("The agent definition. Creating the first Managed version also creates the owning Agent and its default identity if the Agent does not exist. An agent-source Managed version contains the full executable definition; a session-source version declares only its kind and definition_source.")
+    @doc("The agent definition. Creating the first Managed version also creates the owning Agent and its default identity if the Agent does not exist. Managed versions require definition_source: agent-source versions contain the full executable definition, while session-source versions omit executable fields.")
     @extension("x-ms-foundry-meta", AllConditionalAgentDefinitionPreviews)
-    definition: AgentVersionDefinition;
+    definition: AgentDefinition;
 
     @doc("The blueprint reference for the agent.")
     blueprint_reference?: AgentBlueprintReference;
@@ -281,7 +281,7 @@ namespace Azure.AI.Projects {
     created_at: FoundryTimestamp;
 
     @doc("The saved definition, including a Managed version's definition-source choice.")
-    definition: AgentVersionDefinition;
+    definition: AgentDefinition;
 
     @doc("Whether this agent version is a draft (candidate) rather than a release. Draft versions are recorded but excluded from default 'latest' resolution and are not auto-promoted. Defaults to false.")
     @extension(
@@ -1304,7 +1304,10 @@ namespace Azure.AI.Projects {
 
   /** Represents an agent session resource. */
   @doc("An agent session providing a long-lived compute sandbox for hosted agent invocations.")
-  model AgentSessionResource {
+  model AgentSessionResource extends AgentEndpointSession {
+    /** The Session kind. */
+    kind: AgentEndpointSessionKind.hosted;
+
     /** The session identifier. */
     agent_session_id: string;
 

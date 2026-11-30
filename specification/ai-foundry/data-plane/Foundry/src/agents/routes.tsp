@@ -535,7 +535,7 @@ interface Agents {
 
   /**
    * Creates a new session for an agent endpoint.
-   * Hosted keeps its existing version_indicator request and response.
+   * Hosted keeps its existing version_indicator request and response fields; kind identifies the response as hosted or managed.
    * Managed requires an explicit version_indicator for an existing version of the route Agent.
    * It validates the complete definition from that version or the Session according to definition_source,
    * without a merge. Managed rejects caller-supplied id and agent_session_id and always generates the routing ID.
@@ -584,7 +584,7 @@ interface Agents {
       /** The session identifier. */
       @path("session_name") session_id: string;
     },
-    AgentSession
+    AgentEndpointSession
   >;
 
   /**
@@ -659,7 +659,7 @@ interface Agents {
 
       ...CommonPageQueryParameters;
     },
-    AgentsPagedResult<AgentSession>
+    AgentsPagedResult<AgentEndpointSession>
   >;
 
   /**

@@ -12758,7 +12758,7 @@
       "post": {
         "operationId": "Agents_createSession",
         "summary": "Create a session",
-        "description": "Creates a new session for an agent endpoint.\nHosted keeps its existing version_indicator request and response.\nManaged requires an explicit version_indicator for an existing version of the route Agent.\nIt validates the complete definition from that version or the Session according to definition_source,\nwithout a merge. Managed rejects caller-supplied id and agent_session_id and always generates the routing ID.\nManaged creation returns the Session with 201; Environment preparation and turns can proceed asynchronously.\nManaged repeatability is optional: send both Repeatability-Request-ID and Repeatability-First-Sent or neither.\nAn identical retained-ID retry returns the original result and resolved version; changed input conflicts.\nWithout the pair, deduplication is not guaranteed. Hosted behavior is unchanged.\nManaged requests use existing endpoint interact/action authorization and enforce creator isolation.",
+        "description": "Creates a new session for an agent endpoint.\nHosted keeps its existing version_indicator request and response fields; kind identifies the response as hosted or managed.\nManaged requires an explicit version_indicator for an existing version of the route Agent.\nIt validates the complete definition from that version or the Session according to definition_source,\nwithout a merge. Managed rejects caller-supplied id and agent_session_id and always generates the routing ID.\nManaged creation returns the Session with 201; Environment preparation and turns can proceed asynchronously.\nManaged repeatability is optional: send both Repeatability-Request-ID and Repeatability-First-Sent or neither.\nAn identical retained-ID retry returns the original result and resolved version; changed input conflicts.\nWithout the pair, deduplication is not guaranteed. Hosted behavior is unchanged.\nManaged requests use existing endpoint interact/action authorization and enforce creator isolation.",
         "parameters": [
           {
             "name": "Foundry-Features",
@@ -12813,7 +12813,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AgentSession"
+                  "$ref": "#/components/schemas/AgentEndpointSession"
                 }
               }
             }
@@ -12953,7 +12953,7 @@
                     "data": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/AgentSession"
+                        "$ref": "#/components/schemas/AgentEndpointSession"
                       },
                       "description": "The requested list of items."
                     },
@@ -13059,7 +13059,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AgentSession"
+                  "$ref": "#/components/schemas/AgentEndpointSession"
                 }
               }
             }
@@ -42188,7 +42188,7 @@
         },
         "allOf": [
           {
-            "$ref": "#/components/schemas/ThinkingBase"
+            "$ref": "#/components/schemas/Thinking"
           }
         ],
         "description": "Model-selected thinking."
@@ -42627,12 +42627,12 @@
         "discriminator": {
           "propertyName": "kind",
           "mapping": {
-            "managed": "#/components/schemas/ManagedAgentDefinition",
             "hosted": "#/components/schemas/HostedAgentDefinition",
             "prompt": "#/components/schemas/PromptAgentDefinition",
             "workflow": "#/components/schemas/WorkflowAgentDefinition",
             "external": "#/components/schemas/ExternalAgentDefinition",
             "container_app": "#/components/schemas/ContainerAppAgentDefinition",
+            "managed": "#/components/schemas/ManagedAgentVersionDefinitionBase",
             "voice": "#/components/schemas/VoiceAgentBaseDefinition"
           }
         }
@@ -42781,6 +42781,41 @@
             ]
           }
         ]
+      },
+      "AgentEndpointSession": {
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/AgentEndpointSessionKind",
+            "description": "The Session kind used to select the response model."
+          }
+        },
+        "discriminator": {
+          "propertyName": "kind",
+          "mapping": {
+            "managed": "#/components/schemas/ManagedAgentSessionResource",
+            "hosted": "#/components/schemas/AgentSessionResource"
+          }
+        },
+        "description": "A Hosted or Managed Session returned by an Agent endpoint."
+      },
+      "AgentEndpointSessionKind": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "hosted",
+              "managed"
+            ]
+          }
+        ],
+        "description": "The kind of Session returned by an Agent endpoint."
       },
       "AgentEvaluation": {
         "type": "object",
@@ -46556,17 +46591,6 @@
           "usage": "cross-language-sdk-persistence"
         }
       },
-      "AgentSession": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/AgentSessionResource"
-          },
-          {
-            "$ref": "#/components/schemas/Session"
-          }
-        ],
-        "description": "The existing Hosted response or the Managed response selected by the owning Agent's definition kind."
-      },
       "AgentSessionCreateContent": {
         "anyOf": [
           {
@@ -46581,6 +46605,7 @@
       "AgentSessionResource": {
         "type": "object",
         "required": [
+          "kind",
           "agent_session_id",
           "version_indicator",
           "status",
@@ -46589,6 +46614,13 @@
           "expires_at"
         ],
         "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "hosted"
+            ],
+            "description": "The Session kind."
+          },
           "agent_session_id": {
             "type": "string",
             "description": "The session identifier."
@@ -46626,6 +46658,11 @@
             "readOnly": true
           }
         },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AgentEndpointSession"
+          }
+        ],
         "description": "An agent session providing a long-lived compute sandbox for hosted agent invocations."
       },
       "AgentSessionStatus": {
@@ -46782,20 +46819,6 @@
         ],
         "description": "Trace evidence for skill optimization, selected independently of feedback availability."
       },
-      "AgentVersionDefinition": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/AgentDefinition"
-          },
-          {
-            "$ref": "#/components/schemas/ManagedAgentVersionDefinition"
-          },
-          {
-            "$ref": "#/components/schemas/ManagedAgentSessionSourceDefinition"
-          }
-        ],
-        "description": "Existing Agent definitions and the two Managed version definition shapes. definition_source is Managed-version-only."
-      },
       "AgentVersionObject": {
         "type": "object",
         "required": [
@@ -46853,7 +46876,7 @@
             "description": "The Unix timestamp (seconds) when the agent was created."
           },
           "definition": {
-            "$ref": "#/components/schemas/AgentVersionDefinition",
+            "$ref": "#/components/schemas/AgentDefinition",
             "description": "The saved definition, including a Managed version's definition-source choice."
           },
           "draft": {
@@ -48385,7 +48408,7 @@
         },
         "allOf": [
           {
-            "$ref": "#/components/schemas/ThinkingBase"
+            "$ref": "#/components/schemas/Thinking"
           }
         ],
         "description": "Between-tools thinking on a model that supports it; no budget or display fields."
@@ -50011,8 +50034,8 @@
             "description": "A human-readable description of the agent."
           },
           "definition": {
-            "$ref": "#/components/schemas/AgentVersionDefinition",
-            "description": "The agent definition. Creating the first Managed version also creates the owning Agent and its default identity if the Agent does not exist. An agent-source Managed version contains the full executable definition; a session-source version declares only its kind and definition_source.",
+            "$ref": "#/components/schemas/AgentDefinition",
+            "description": "The agent definition. Creating the first Managed version also creates the owning Agent and its default identity if the Agent does not exist. Managed versions require definition_source: agent-source versions contain the full executable definition, while session-source versions omit executable fields.",
             "x-ms-foundry-meta": {
               "conditional_previews": [
                 "A2AAgents=V1Preview",
@@ -50187,8 +50210,8 @@
             "description": "A human-readable description of the agent."
           },
           "definition": {
-            "$ref": "#/components/schemas/AgentVersionDefinition",
-            "description": "The agent definition. Creating the first Managed version also creates the owning Agent and its default identity if the Agent does not exist. An agent-source Managed version contains the full executable definition; a session-source version declares only its kind and definition_source.",
+            "$ref": "#/components/schemas/AgentDefinition",
+            "description": "The agent definition. Creating the first Managed version also creates the owning Agent and its default identity if the Agent does not exist. Managed versions require definition_source: agent-source versions contain the full executable definition, while session-source versions omit executable fields.",
             "x-ms-foundry-meta": {
               "conditional_previews": [
                 "A2AAgents=V1Preview",
@@ -51895,7 +51918,7 @@
         },
         "allOf": [
           {
-            "$ref": "#/components/schemas/ThinkingBase"
+            "$ref": "#/components/schemas/Thinking"
           }
         ],
         "description": "Disabled thinking, without presentation or budget fields."
@@ -57859,6 +57882,10 @@
           "harness"
         ],
         "properties": {
+          "rai_config": {
+            "$ref": "#/components/schemas/RaiConfig",
+            "description": "Configuration for Responsible AI (RAI) content filtering and safety features."
+          },
           "kind": {
             "type": "string",
             "enum": [
@@ -57941,17 +57968,27 @@
             "description": "Authorized versioned Foundry Skill references."
           }
         },
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/AgentDefinition"
-          }
-        ],
-        "description": "The complete Managed definition, using the existing Agent definition base.\nInline Sessions do not accept the version-only definition_source property.\nMappable model controls stay here. Provider-specific model controls belong in model_configurations;\nexecution-specific settings belong in harness. Shared placement does not guarantee backend support.",
+        "description": "The complete Managed definition, including the shared Agent definition fields.\nInline Sessions do not accept the version-only definition_source property.\nMappable model controls stay here. Provider-specific model controls belong in model_configurations;\nexecution-specific settings belong in harness. Shared placement does not guarantee backend support.",
         "x-ms-foundry-meta": {
           "required_previews": [
             "ManagedAgents=V1Preview"
           ]
         }
+      },
+      "ManagedAgentDefinitionSource": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "agent",
+              "session"
+            ]
+          }
+        ],
+        "description": "Where a saved Managed version obtains its executable definition."
       },
       "ManagedAgentIdentityBlueprint": {
         "type": "object",
@@ -58009,11 +58046,16 @@
         },
         "description": "Reasoning settings supported by the selected model and Managed harness."
       },
-      "ManagedAgentSessionSourceDefinition": {
+      "ManagedAgentSessionResource": {
         "type": "object",
         "required": [
           "kind",
-          "definition_source"
+          "id",
+          "agent_reference",
+          "agent_definition",
+          "status",
+          "created_at",
+          "last_accessed_at"
         ],
         "properties": {
           "kind": {
@@ -58021,8 +58063,76 @@
             "enum": [
               "managed"
             ],
-            "description": "The definition kind."
+            "description": "The Session kind."
           },
+          "id": {
+            "type": "string",
+            "description": "Service-generated opaque Session ID used unchanged as the existing session_id route parameter. Callers cannot select or reuse this ID at creation."
+          },
+          "agent_reference": {
+            "$ref": "#/components/schemas/SessionAgentReference",
+            "description": "The owning Agent and resolved requested version. This is not a request selector."
+          },
+          "agent_definition": {
+            "$ref": "#/components/schemas/ManagedAgentDefinition",
+            "description": "The complete effective executable definition, without the version-only definition_source."
+          },
+          "status": {
+            "$ref": "#/components/schemas/SessionStatus",
+            "description": "The current state, independent of Environment allocation state."
+          },
+          "required_actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SessionRequiredAction"
+            },
+            "description": "Pending client actions. When requires_action, inspect these before submitting callbacks; do not infer them from repeated stream events."
+          },
+          "environment": {
+            "$ref": "#/components/schemas/SessionEnvironmentState",
+            "description": "Environment selection and current state, when recorded or available."
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Descriptive Session labels."
+          },
+          "created_at": {
+            "$ref": "#/components/schemas/FoundryTimestamp",
+            "description": "The Unix timestamp in seconds when the Session was created.",
+            "readOnly": true
+          },
+          "last_accessed_at": {
+            "$ref": "#/components/schemas/FoundryTimestamp",
+            "description": "The Unix timestamp in seconds when the Session was last accessed.",
+            "readOnly": true
+          },
+          "expires_at": {
+            "$ref": "#/components/schemas/FoundryTimestamp",
+            "description": "The Unix timestamp in seconds when the Session expires, when an expiry is recorded. Omission does not imply the Hosted rolling 30-day policy.",
+            "readOnly": true
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AgentEndpointSession"
+          }
+        ],
+        "description": "A Managed Session, returned by creation even when Environment preparation or a turn is still in progress.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "ManagedAgents=V1Preview"
+          ]
+        }
+      },
+      "ManagedAgentSessionSourceDefinition": {
+        "type": "object",
+        "required": [
+          "definition_source"
+        ],
+        "properties": {
           "definition_source": {
             "type": "string",
             "enum": [
@@ -58031,6 +58141,11 @@
             "description": "Every Session supplies its complete executable definition."
           }
         },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ManagedAgentVersionDefinitionBase"
+          }
+        ],
         "description": "A Managed version that requires a complete inline definition on every Session. No executable defaults are accepted.",
         "x-ms-foundry-meta": {
           "required_previews": [
@@ -58043,7 +58158,7 @@
         "required": [
           "model",
           "harness",
-          "kind"
+          "definition_source"
         ],
         "properties": {
           "model": {
@@ -58120,27 +58235,58 @@
             },
             "description": "Authorized versioned Foundry Skill references."
           },
-          "rai_config": {
-            "$ref": "#/components/schemas/RaiConfig",
-            "description": "Configuration for Responsible AI (RAI) content filtering and safety features."
-          },
-          "kind": {
-            "type": "string",
-            "enum": [
-              "managed"
-            ],
-            "description": "The definition kind, without adding a second Managed subtype to AgentDefinition."
-          },
           "definition_source": {
             "type": "string",
             "enum": [
               "agent"
             ],
-            "description": "The version supplies the full definition. Omission selects agent source.",
-            "default": "agent"
+            "description": "The version supplies the full definition."
           }
         },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ManagedAgentVersionDefinitionBase"
+          }
+        ],
         "description": "The complete Managed definition with the source declaration used only by saved versions.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "ManagedAgents=V1Preview"
+          ]
+        }
+      },
+      "ManagedAgentVersionDefinitionBase": {
+        "type": "object",
+        "required": [
+          "kind",
+          "definition_source"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "managed"
+            ],
+            "description": "The definition kind."
+          },
+          "definition_source": {
+            "$ref": "#/components/schemas/ManagedAgentDefinitionSource",
+            "description": "Whether the version or each Session supplies the complete definition."
+          }
+        },
+        "discriminator": {
+          "propertyName": "definition_source",
+          "mapping": {
+            "agent": "#/components/schemas/ManagedAgentVersionDefinition",
+            "session": "#/components/schemas/ManagedAgentSessionSourceDefinition"
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AgentDefinition"
+          }
+        ],
+        "description": "A saved Managed version, discriminated by where its executable definition is supplied.",
         "x-ms-foundry-meta": {
           "required_previews": [
             "ManagedAgents=V1Preview"
@@ -58269,7 +58415,7 @@
         },
         "allOf": [
           {
-            "$ref": "#/components/schemas/ThinkingBase"
+            "$ref": "#/components/schemas/Thinking"
           }
         ],
         "description": "Manual thinking on a compatible Claude model."
@@ -116239,77 +116385,6 @@
           ]
         }
       },
-      "Session": {
-        "type": "object",
-        "required": [
-          "id",
-          "agent_reference",
-          "agent_definition",
-          "status",
-          "created_at",
-          "last_accessed_at"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Service-generated opaque Session ID used unchanged as the existing session_id route parameter. Callers cannot select or reuse this ID at creation."
-          },
-          "agent_reference": {
-            "$ref": "#/components/schemas/SessionAgentReference",
-            "description": "The owning Agent and resolved requested version. This is not a request selector."
-          },
-          "agent_definition": {
-            "$ref": "#/components/schemas/ManagedAgentDefinition",
-            "description": "The complete effective executable definition, without the version-only definition_source."
-          },
-          "status": {
-            "$ref": "#/components/schemas/SessionStatus",
-            "description": "The current state, independent of Environment allocation state."
-          },
-          "required_actions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SessionRequiredAction"
-            },
-            "description": "Pending client actions. When requires_action, inspect these before submitting callbacks; do not infer them from repeated stream events."
-          },
-          "environment": {
-            "$ref": "#/components/schemas/SessionEnvironmentState",
-            "description": "Environment selection and current state, when recorded or available."
-          },
-          "metadata": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "string"
-            },
-            "description": "Descriptive Session labels."
-          },
-          "created_at": {
-            "type": "integer",
-            "format": "unixtime",
-            "description": "The Unix timestamp in seconds when the Session was created.",
-            "readOnly": true
-          },
-          "last_accessed_at": {
-            "type": "integer",
-            "format": "unixtime",
-            "description": "The Unix timestamp in seconds when the Session was last accessed.",
-            "readOnly": true
-          },
-          "expires_at": {
-            "type": "integer",
-            "format": "unixtime",
-            "description": "The Unix timestamp in seconds when the Session expires, when an expiry is recorded. Omission does not imply the Hosted rolling 30-day policy.",
-            "readOnly": true
-          }
-        },
-        "description": "A Managed Session, returned by creation even when Environment preparation or a turn is still in progress.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "ManagedAgents=V1Preview"
-          ]
-        }
-      },
       "SessionAffinityConfiguration": {
         "type": "object",
         "properties": {
@@ -118033,7 +118108,7 @@
             "default": "agent.session.created"
           },
           "session": {
-            "$ref": "#/components/schemas/Session",
+            "$ref": "#/components/schemas/ManagedAgentSessionResource",
             "description": "The current Managed Session, including pending actions."
           }
         },
@@ -118709,7 +118784,7 @@
             "default": "agent.session.failed"
           },
           "session": {
-            "$ref": "#/components/schemas/Session",
+            "$ref": "#/components/schemas/ManagedAgentSessionResource",
             "description": "The current Managed Session, including pending actions."
           }
         },
@@ -120758,7 +120833,7 @@
             "default": "agent.session.idle"
           },
           "session": {
-            "$ref": "#/components/schemas/Session",
+            "$ref": "#/components/schemas/ManagedAgentSessionResource",
             "description": "The current Managed Session, including pending actions."
           }
         },
@@ -120786,7 +120861,7 @@
             "default": "agent.session.in_progress"
           },
           "session": {
-            "$ref": "#/components/schemas/Session",
+            "$ref": "#/components/schemas/ManagedAgentSessionResource",
             "description": "The current Managed Session, including pending actions."
           }
         },
@@ -123396,7 +123471,7 @@
             "default": "agent.session.requires_action"
           },
           "session": {
-            "$ref": "#/components/schemas/Session",
+            "$ref": "#/components/schemas/ManagedAgentSessionResource",
             "description": "The current Managed Session, including pending actions."
           }
         },
@@ -127849,20 +127924,15 @@
       },
       "Thinking": {
         "type": "object",
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/AdaptiveThinking"
-          },
-          {
-            "$ref": "#/components/schemas/ManualThinking"
-          },
-          {
-            "$ref": "#/components/schemas/DisabledThinking"
-          },
-          {
-            "$ref": "#/components/schemas/BetweenToolsThinking"
-          }
+        "required": [
+          "type"
         ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "The thinking-mode discriminator."
+          }
+        },
         "discriminator": {
           "propertyName": "type",
           "mapping": {
@@ -127873,19 +127943,6 @@
           }
         },
         "description": "Claude thinking configuration. Validate model/API/beta support and compatibility with common effort and tool choice."
-      },
-      "ThinkingBase": {
-        "type": "object",
-        "required": [
-          "type"
-        ],
-        "properties": {
-          "type": {
-            "type": "string",
-            "description": "The thinking-mode discriminator."
-          }
-        },
-        "description": "Claude thinking-mode discriminator."
       },
       "ThinkingDisplay": {
         "type": "string",
@@ -129147,8 +129204,8 @@
             "description": "A human-readable description of the agent."
           },
           "definition": {
-            "$ref": "#/components/schemas/AgentVersionDefinition",
-            "description": "The agent definition. Creating the first Managed version also creates the owning Agent and its default identity if the Agent does not exist. An agent-source Managed version contains the full executable definition; a session-source version declares only its kind and definition_source.",
+            "$ref": "#/components/schemas/AgentDefinition",
+            "description": "The agent definition. Creating the first Managed version also creates the owning Agent and its default identity if the Agent does not exist. Managed versions require definition_source: agent-source versions contain the full executable definition, while session-source versions omit executable fields.",
             "x-ms-foundry-meta": {
               "conditional_previews": [
                 "A2AAgents=V1Preview",
