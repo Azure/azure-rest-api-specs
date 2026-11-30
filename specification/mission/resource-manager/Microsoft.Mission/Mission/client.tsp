@@ -45,9 +45,10 @@ using Microsoft.Mission;
   "VirtualEnclaveApprovalDeletionCallbackResourceAction",
   "csharp"
 );
+// Retain the type name shipped in Azure.ResourceManager.Enclave 1.0.0.
 @@clientName(
   CommunityPropertiesPolicyOverride,
-  "CommunityPolicyOverride",
+  "CommunityPropertiesPolicyOverride",
   "csharp"
 );
 @@clientName(
@@ -121,6 +122,11 @@ using Microsoft.Mission;
   "VirtualEnclaveLegacyApprovalSettings",
   "csharp"
 );
+@@clientName(
+  LegacyApprovalSettingsPatchProperties,
+  "VirtualEnclaveLegacyApprovalSettingsPatch",
+  "csharp"
+);
 @@clientName(ApprovalStatus, "VirtualEnclaveApprovalStatus", "csharp");
 @@clientName(
   CheckAddressSpaceAvailabilityResponse,
@@ -170,6 +176,8 @@ using Microsoft.Mission;
   "csharp"
 );
 @@clientName(ServiceIdentifier.AKS, "Aks", "csharp");
+@@clientName(SubnetPurpose.AKS, "Aks", "csharp");
+@@clientName(SubnetPurpose.AKSApiServer, "AksApiServer", "csharp");
 @@clientName(
   MaintenanceModeConfigurationModel,
   "VirtualEnclaveMaintenanceModeConfiguration",
