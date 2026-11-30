@@ -40,9 +40,9 @@ enum Versions {
   @armCommonTypesVersion(CommonTypes.Versions.v6)
   v2026_07_03_preview: "2026-07-03-preview",
 
-  /** 2026-11-12 version */
+  /** 2026-11-12-preview version */
   @armCommonTypesVersion(CommonTypes.Versions.v6)
-  v2026_11_12: "2026-11-12",
+  v2026_11_12_preview: "2026-11-12-preview",
 }
 
 model Pool is TrackedResource<PoolProperties> {
@@ -569,7 +569,7 @@ interface Pools {
   >;
 
   @added(Microsoft.DevOpsInfrastructure.Versions.v2025_09_20)
-  @removed(Microsoft.DevOpsInfrastructure.Versions.v2026_11_12)
+  @removed(Microsoft.DevOpsInfrastructure.Versions.v2026_11_12_preview)
   @action("resources")
   @post
   deleteResources is ArmResourceActionSync<
@@ -579,7 +579,7 @@ interface Pools {
   >;
 
   @doc("Purges the specified agents from the pool. Each resource ID must identify an agent in this pool. Their virtual machines are deleted and replaced according to the pool's scaling settings.")
-  @added(Microsoft.DevOpsInfrastructure.Versions.v2026_11_12)
+  @added(Microsoft.DevOpsInfrastructure.Versions.v2026_11_12_preview)
   purge is ArmResourceActionSync<Pool, DeleteResourcesDetails, OkResponse>;
 }
 

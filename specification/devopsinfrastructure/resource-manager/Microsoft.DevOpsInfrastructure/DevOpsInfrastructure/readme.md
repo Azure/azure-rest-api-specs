@@ -27,7 +27,7 @@ These are the global settings for the devopsinfrastructure.
 ```yaml
 openapi-type: arm
 openapi-subtype: providerHub
-tag: package-stable-2026-11-12
+tag: package-2026-11-12-preview
 ```
 
 ``` yaml
@@ -40,18 +40,18 @@ modelerfour:
 ```yaml
 directive:
   - suppress: PostResponseCodes
-    from: devopsinfrastructure.json
+    from: preview/2026-11-12-preview/devopsinfrastructure.json
     where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevOpsInfrastructure/pools/{poolName}/purge"].post
     reason: Pools_Purge is a synchronous action and the service returns 200 with no body on success. Declaring 204 instead would cause generated clients to reject the service's actual response.
 ```
 
-### Tag: package-stable-2026-11-12
+### Tag: package-2026-11-12-preview
 
-These settings apply only when `--tag=package-stable-2026-11-12` is specified on the command line.
+These settings apply only when `--tag=package-2026-11-12-preview` is specified on the command line.
 
-```yaml $(tag) == 'package-stable-2026-11-12'
+```yaml $(tag) == 'package-2026-11-12-preview'
 input-file:
-  - stable/2026-11-12/devopsinfrastructure.json
+  - preview/2026-11-12-preview/devopsinfrastructure.json
 ```
 
 ### Tag: package-preview-2026-07-03
