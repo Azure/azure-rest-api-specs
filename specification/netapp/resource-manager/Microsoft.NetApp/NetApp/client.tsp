@@ -686,6 +686,7 @@ using Microsoft.NetApp;
 // C# enum-member casing fixes (formerly exposed with these spellings)
 @@clientName(ApplicationType.`SAP-HANA`, "SapHana", "csharp");
 @@clientName(ApplicationType.ORACLE, "Oracle", "csharp");
+@@clientName(ApplicationType.CUSTOM, "Custom", "csharp");
 @@clientName(EndpointType.src, "Source", "csharp");
 @@clientName(EndpointType.dst, "Destination", "csharp");
 @@clientName(ServiceLevel.StandardZRS, "StandardZrs", "csharp");
