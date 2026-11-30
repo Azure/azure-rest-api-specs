@@ -87,3 +87,36 @@ using Microsoft.ProfessionalService;
   ProfessionalServiceOperationStatuses.getSubscriptionOperationStatus,
   "!csharp"
 );
+
+@@doc(
+  ProfessionalServiceResourceProperties.purchaserEmail,
+  """
+    The purchaser email. Server-derived from authenticated identity. Read-only.
+    Customer data (PII) is never returned in list, PUT, PATCH, or default point GET
+    responses. It is returned exclusively on single-resource point GET when the
+    caller explicitly passes `$expandCustomerData=true` (per `ARG002`). Callers must
+    have appropriate authorization and handle the value per GDPR requirements.
+    This optional property is on the shared resource model because `RPC-Get-V1-10`
+    requires collection GET `value[]` to use the same schema as point GET.
+    The `@secret` annotation provides SDK secret metadata, but does not redact raw
+    HTTP response bodies in .NET diagnostic content logs. Keep
+    `ArmClientOptions.Diagnostics.IsLoggingContentEnabled` disabled when requesting
+    customer data.
+    """
+);
+@@doc(
+  ProfessionalServicePurchaseValidationProperties.purchaserEmail,
+  """
+    The purchaser email. Server-derived from authenticated identity. Read-only.
+    Customer data (PII) is never returned in list, PUT, PATCH, or default point GET
+    responses. It is returned exclusively on single-resource point GET when the
+    caller explicitly passes `$expandCustomerData=true` (per `ARG002`). Callers must
+    have appropriate authorization and handle the value per GDPR requirements.
+    This optional property is on the shared resource model because `RPC-Get-V1-10`
+    requires collection GET `value[]` to use the same schema as point GET.
+    The `@secret` annotation provides SDK secret metadata, but does not redact raw
+    HTTP response bodies in .NET diagnostic content logs. Keep
+    `ArmClientOptions.Diagnostics.IsLoggingContentEnabled` disabled when requesting
+    customer data.
+    """
+);
