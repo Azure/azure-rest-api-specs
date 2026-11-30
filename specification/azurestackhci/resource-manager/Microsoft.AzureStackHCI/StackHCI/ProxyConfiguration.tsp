@@ -36,37 +36,3 @@ interface ProxyConfigurations {
   /** List proxy configuration resources by Edge Machine. */
   list is ArmResourceListByParent<ProxyConfiguration>;
 }
-
-/** A job that mutates the proxy configuration on an edge machine. */
-@added(Versions.v2026_11_01_preview)
-@removed(Versions.v2027_01_01)
-@parentResource(ProxyConfiguration)
-model ProxyConfigurationJob
-  is Azure.ResourceManager.ProxyResource<ProxyConfigurationJobProperties> {
-  ...ResourceNameParameter<
-    Resource = ProxyConfigurationJob,
-    KeyName = "jobName",
-    SegmentName = "jobs",
-    NamePattern = "^[a-zA-Z0-9_-]{3,63}$"
-  >;
-}
-
-/**
- * CRUD operations for Proxy Configuration Jobs.
- */
-@added(Versions.v2026_11_01_preview)
-@removed(Versions.v2027_01_01)
-@armResourceOperations
-interface ProxyConfigurationJobs {
-  /** Get a specific proxy configuration job. */
-  get is ArmResourceRead<ProxyConfigurationJob>;
-
-  /** List proxy configuration jobs. */
-  list is ArmResourceListByParent<ProxyConfigurationJob>;
-
-  /** Create or update a proxy configuration job. */
-  createOrUpdate is ArmResourceCreateOrUpdateAsync<ProxyConfigurationJob>;
-
-  /** Delete a proxy configuration job. */
-  delete is ArmResourceDeleteWithoutOkAsync<ProxyConfigurationJob>;
-}
