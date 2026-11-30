@@ -2372,8 +2372,8 @@ paths:
           description: |-
             Selects the connection transport. Omit or send `websocket` for the default, where signaling and audio are
             exchanged as JSON events over this WebSocket. Send `webrtc` to negotiate a WebRTC connection: the WebSocket
-            then carries only SDP signaling (`rtc.call.sdp.create` / `rtc.call.sdp.created`) while media and the data
-            channel are peer-to-peer.
+            then carries only SDP signaling (`rtc.call.sdp.create` / `rtc.call.sdp.created`) while media and JSON event
+            messages are exchanged peer-to-peer over the WebRTC data channel.
           schema:
             $ref: '#/components/schemas/VoiceAgentTransport'
           explode: false
@@ -81717,6 +81717,8 @@ components:
           mcp_list_tools.completed: '#/components/schemas/OpenAI.RealtimeServerEventMCPListToolsCompleted'
           mcp_list_tools.failed: '#/components/schemas/OpenAI.RealtimeServerEventMCPListToolsFailed'
           mcp_list_tools.in_progress: '#/components/schemas/OpenAI.RealtimeServerEventMCPListToolsInProgress'
+          output_audio_buffer.started: '#/components/schemas/OpenAI.RealtimeServerEventOutputAudioBufferStarted'
+          output_audio_buffer.stopped: '#/components/schemas/OpenAI.RealtimeServerEventOutputAudioBufferStopped'
           output_audio_buffer.cleared: '#/components/schemas/OpenAI.RealtimeServerEventOutputAudioBufferCleared'
           rate_limits.updated: '#/components/schemas/OpenAI.RealtimeServerEventRateLimitsUpdated'
           response.output_audio.delta: '#/components/schemas/OpenAI.RealtimeServerEventResponseAudioDelta'
@@ -81761,8 +81763,6 @@ components:
           response.video.delta: '#/components/schemas/VoiceAgentServerEventResponseVideoDelta'
           conversation.created: '#/components/schemas/OpenAI.RealtimeServerEventConversationCreated'
           input_audio_buffer.dtmf_event_received: '#/components/schemas/OpenAI.RealtimeServerEventInputAudioBufferDtmfEventReceived'
-          output_audio_buffer.started: '#/components/schemas/OpenAI.RealtimeServerEventOutputAudioBufferStarted'
-          output_audio_buffer.stopped: '#/components/schemas/OpenAI.RealtimeServerEventOutputAudioBufferStopped'
           error: '#/components/schemas/OpenAI.RealtimeServerEventRealtimeServerEventError'
           session.handoff.started: '#/components/schemas/VoiceAgentServerEventSessionHandoffStarted'
       description: A realtime server event.
@@ -103050,6 +103050,8 @@ components:
         - $ref: '#/components/schemas/OpenAI.RealtimeServerEventMCPListToolsCompleted'
         - $ref: '#/components/schemas/OpenAI.RealtimeServerEventMCPListToolsFailed'
         - $ref: '#/components/schemas/OpenAI.RealtimeServerEventMCPListToolsInProgress'
+        - $ref: '#/components/schemas/OpenAI.RealtimeServerEventOutputAudioBufferStarted'
+        - $ref: '#/components/schemas/OpenAI.RealtimeServerEventOutputAudioBufferStopped'
         - $ref: '#/components/schemas/OpenAI.RealtimeServerEventOutputAudioBufferCleared'
         - $ref: '#/components/schemas/OpenAI.RealtimeServerEventRateLimitsUpdated'
         - $ref: '#/components/schemas/OpenAI.RealtimeServerEventResponseAudioDelta'
@@ -103096,7 +103098,7 @@ components:
         - $ref: '#/components/schemas/VoiceAgentServerEventSessionHandoffStarted'
         - $ref: '#/components/schemas/VoiceAgentServerEventSessionHandoffCompleted'
         - $ref: '#/components/schemas/VoiceAgentServerEventSessionHandoffAborted'
-      description: A stable v1 message sent by the service over a voice-agent WebSocket.
+      description: A stable v1 message sent by the service over a voice-agent transport. In WebSocket transport mode, messages are JSON text frames on the WebSocket. In WebRTC transport mode, JSON event messages are exchanged over the peer-to-peer data channel while the signaling WebSocket carries only SDP.
       x-ms-foundry-meta:
         conditional_previews:
           - VoiceAgents=V1Preview
