@@ -59,7 +59,6 @@ interface EdgeMachineGpus {
 /**
  * Details of a GPU Job on an Edge Machine GPU.
  */
-#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" ""
 @added(Versions.v2026_11_01_preview)
 @parentResource(EdgeMachineGpu)
 model EdgeMachineGpuJob
