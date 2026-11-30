@@ -12,17 +12,19 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Images.createImageEditMultipart,
   "x-oaiMeta",
   #{
-    name: "Create image edit",
     group: "images",
     examples: #[
       #{
         title: "Edit image",
         request: #{
           curl: """
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
             curl -s -D >(grep -i x-request-id >&2) \\
               -o >(jq -r '.data[0].b64_json' | base64 --decode > gift-basket.png) \\
-              -X POST "https://api.openai.com/v1/images/edits" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -X POST "https://<foundry-resource>.services.ai.azure.com/openai/v1/images/edits" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -F "model=gpt-image-1.5" \\
               -F "image[]=@body-lotion.png" \\
               -F "image[]=@bath-bomb.png" \\
@@ -32,23 +34,56 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
+            import base64
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for image in client.images.edit(
-                image=b"Example data",
-                prompt="A cute baby sea otter wearing a beret",
-            ):
-              print(image)
+            
+            prompt = \"""
+            Generate a photorealistic image of a gift basket on a white background
+            labeled 'Relax & Unwind' with a ribbon and handwriting-like font,
+            containing all the items in the reference pictures.
+            \"""
+            
+            result = client.images.edit(
+                model="gpt-image-1.5",
+                image=[
+                    open("body-lotion.png", "rb"),
+                    open("bath-bomb.png", "rb"),
+                    open("incense-kit.png", "rb"),
+                    open("soap.png", "rb"),
+                ],
+                prompt=prompt
+            )
+            
+            image_base64 = result.data[0].b64_json
+            image_bytes = base64.b64decode(image_base64)
+            
+            # Save the image to a file
+            with open("gift-basket.png", "wb") as f:
+                f.write(image_bytes)
+            
             """,
           javascript: """
             import fs from "fs";
             import OpenAI, { toFile } from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const client = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             const imageFiles = [
                 "bath-bomb.png",
@@ -77,93 +112,17 @@ namespace Azure.AI.Projects;
             fs.writeFileSync("basket.png", image_bytes);
             
             """,
-          `node.js`: """
-            import fs from 'fs';
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const imagesResponse = await client.images.edit({
-              image: fs.createReadStream('path/to/file'),
-              prompt: 'A cute baby sea otter wearing a beret',
-            });
-            
-            console.log(imagesResponse);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"bytes"
-            	"context"
-            	"fmt"
-            	"io"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	imagesResponse, err := client.Images.Edit(context.TODO(), openai.ImageEditParams{
-            		Image: openai.ImageEditParamsImageUnion{
-            			OfFile: io.Reader(bytes.NewBuffer([]byte("Example data"))),
-            		},
-            		Prompt: "A cute baby sea otter wearing a beret",
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", imagesResponse)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.images.ImageEditParams;
-            import com.openai.models.images.ImagesResponse;
-            import java.io.ByteArrayInputStream;
-            import java.io.InputStream;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    ImageEditParams params = ImageEditParams.builder()
-                        .image(new ByteArrayInputStream("Example data".getBytes()))
-                        .prompt("A cute baby sea otter wearing a beret")
-                        .build();
-                    ImagesResponse imagesResponse = client.images().edit(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            images_response = openai.images.edit(image: StringIO.new("Example data"), prompt: "A cute baby sea otter wearing a beret")
-            
-            puts(images_response)
-            """,
         },
       },
       #{
         title: "Streaming",
         request: #{
           curl: """
-            curl -s -N -X POST "https://api.openai.com/v1/images/edits" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl -s -N -X POST "https://<foundry-resource>.services.ai.azure.com/openai/v1/images/edits" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -F "model=gpt-image-1.5" \\
               -F "image[]=@body-lotion.png" \\
               -F "image[]=@bath-bomb.png" \\
@@ -174,23 +133,53 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for image in client.images.edit(
-                image=b"Example data",
-                prompt="A cute baby sea otter wearing a beret",
-            ):
-              print(image)
+            
+            prompt = \"""
+            Generate a photorealistic image of a gift basket on a white background
+            labeled 'Relax & Unwind' with a ribbon and handwriting-like font,
+            containing all the items in the reference pictures.
+            \"""
+            
+            stream = client.images.edit(
+                model="gpt-image-1.5",
+                image=[
+                    open("body-lotion.png", "rb"),
+                    open("bath-bomb.png", "rb"),
+                    open("incense-kit.png", "rb"),
+                    open("soap.png", "rb"),
+                ],
+                prompt=prompt,
+                stream=True
+            )
+            
+            for event in stream:
+                print(event)
+            
             """,
           javascript: """
             import fs from "fs";
             import OpenAI, { toFile } from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const client = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             const imageFiles = [
                 "bath-bomb.png",
@@ -218,85 +207,6 @@ namespace Azure.AI.Projects;
                 console.log(event);
             }
             
-            """,
-          `node.js`: """
-            import fs from 'fs';
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const imagesResponse = await client.images.edit({
-              image: fs.createReadStream('path/to/file'),
-              prompt: 'A cute baby sea otter wearing a beret',
-            });
-            
-            console.log(imagesResponse);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"bytes"
-            	"context"
-            	"fmt"
-            	"io"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	imagesResponse, err := client.Images.Edit(context.TODO(), openai.ImageEditParams{
-            		Image: openai.ImageEditParamsImageUnion{
-            			OfFile: io.Reader(bytes.NewBuffer([]byte("Example data"))),
-            		},
-            		Prompt: "A cute baby sea otter wearing a beret",
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", imagesResponse)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.images.ImageEditParams;
-            import com.openai.models.images.ImagesResponse;
-            import java.io.ByteArrayInputStream;
-            import java.io.InputStream;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    ImageEditParams params = ImageEditParams.builder()
-                        .image(new ByteArrayInputStream("Example data".getBytes()))
-                        .prompt("A cute baby sea otter wearing a beret")
-                        .build();
-                    ImagesResponse imagesResponse = client.images().edit(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            images_response = openai.images.edit(image: StringIO.new("Example data"), prompt: "A cute baby sea otter wearing a beret")
-            
-            puts(images_response)
             """,
         },
         response: """
@@ -316,17 +226,19 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Images.createImageEditJson,
   "x-oaiMeta",
   #{
-    name: "Create image edit",
     group: "images",
     examples: #[
       #{
         title: "Edit image",
         request: #{
           curl: """
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
             curl -s -D >(grep -i x-request-id >&2) \\
               -o >(jq -r '.data[0].b64_json' | base64 --decode > gift-basket.png) \\
-              -X POST "https://api.openai.com/v1/images/edits" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -X POST "https://<foundry-resource>.services.ai.azure.com/openai/v1/images/edits" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -F "model=gpt-image-1.5" \\
               -F "image[]=@body-lotion.png" \\
               -F "image[]=@bath-bomb.png" \\
@@ -336,23 +248,56 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
+            import base64
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for image in client.images.edit(
-                image=b"Example data",
-                prompt="A cute baby sea otter wearing a beret",
-            ):
-              print(image)
+            
+            prompt = \"""
+            Generate a photorealistic image of a gift basket on a white background
+            labeled 'Relax & Unwind' with a ribbon and handwriting-like font,
+            containing all the items in the reference pictures.
+            \"""
+            
+            result = client.images.edit(
+                model="gpt-image-1.5",
+                image=[
+                    open("body-lotion.png", "rb"),
+                    open("bath-bomb.png", "rb"),
+                    open("incense-kit.png", "rb"),
+                    open("soap.png", "rb"),
+                ],
+                prompt=prompt
+            )
+            
+            image_base64 = result.data[0].b64_json
+            image_bytes = base64.b64decode(image_base64)
+            
+            # Save the image to a file
+            with open("gift-basket.png", "wb") as f:
+                f.write(image_bytes)
+            
             """,
           javascript: """
             import fs from "fs";
             import OpenAI, { toFile } from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const client = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             const imageFiles = [
                 "bath-bomb.png",
@@ -381,93 +326,17 @@ namespace Azure.AI.Projects;
             fs.writeFileSync("basket.png", image_bytes);
             
             """,
-          `node.js`: """
-            import fs from 'fs';
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const imagesResponse = await client.images.edit({
-              image: fs.createReadStream('path/to/file'),
-              prompt: 'A cute baby sea otter wearing a beret',
-            });
-            
-            console.log(imagesResponse);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"bytes"
-            	"context"
-            	"fmt"
-            	"io"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	imagesResponse, err := client.Images.Edit(context.TODO(), openai.ImageEditParams{
-            		Image: openai.ImageEditParamsImageUnion{
-            			OfFile: io.Reader(bytes.NewBuffer([]byte("Example data"))),
-            		},
-            		Prompt: "A cute baby sea otter wearing a beret",
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", imagesResponse)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.images.ImageEditParams;
-            import com.openai.models.images.ImagesResponse;
-            import java.io.ByteArrayInputStream;
-            import java.io.InputStream;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    ImageEditParams params = ImageEditParams.builder()
-                        .image(new ByteArrayInputStream("Example data".getBytes()))
-                        .prompt("A cute baby sea otter wearing a beret")
-                        .build();
-                    ImagesResponse imagesResponse = client.images().edit(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            images_response = openai.images.edit(image: StringIO.new("Example data"), prompt: "A cute baby sea otter wearing a beret")
-            
-            puts(images_response)
-            """,
         },
       },
       #{
         title: "Streaming",
         request: #{
           curl: """
-            curl -s -N -X POST "https://api.openai.com/v1/images/edits" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl -s -N -X POST "https://<foundry-resource>.services.ai.azure.com/openai/v1/images/edits" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -F "model=gpt-image-1.5" \\
               -F "image[]=@body-lotion.png" \\
               -F "image[]=@bath-bomb.png" \\
@@ -478,23 +347,53 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for image in client.images.edit(
-                image=b"Example data",
-                prompt="A cute baby sea otter wearing a beret",
-            ):
-              print(image)
+            
+            prompt = \"""
+            Generate a photorealistic image of a gift basket on a white background
+            labeled 'Relax & Unwind' with a ribbon and handwriting-like font,
+            containing all the items in the reference pictures.
+            \"""
+            
+            stream = client.images.edit(
+                model="gpt-image-1.5",
+                image=[
+                    open("body-lotion.png", "rb"),
+                    open("bath-bomb.png", "rb"),
+                    open("incense-kit.png", "rb"),
+                    open("soap.png", "rb"),
+                ],
+                prompt=prompt,
+                stream=True
+            )
+            
+            for event in stream:
+                print(event)
+            
             """,
           javascript: """
             import fs from "fs";
             import OpenAI, { toFile } from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const client = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             const imageFiles = [
                 "bath-bomb.png",
@@ -523,85 +422,6 @@ namespace Azure.AI.Projects;
             }
             
             """,
-          `node.js`: """
-            import fs from 'fs';
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const imagesResponse = await client.images.edit({
-              image: fs.createReadStream('path/to/file'),
-              prompt: 'A cute baby sea otter wearing a beret',
-            });
-            
-            console.log(imagesResponse);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"bytes"
-            	"context"
-            	"fmt"
-            	"io"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	imagesResponse, err := client.Images.Edit(context.TODO(), openai.ImageEditParams{
-            		Image: openai.ImageEditParamsImageUnion{
-            			OfFile: io.Reader(bytes.NewBuffer([]byte("Example data"))),
-            		},
-            		Prompt: "A cute baby sea otter wearing a beret",
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", imagesResponse)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.images.ImageEditParams;
-            import com.openai.models.images.ImagesResponse;
-            import java.io.ByteArrayInputStream;
-            import java.io.InputStream;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    ImageEditParams params = ImageEditParams.builder()
-                        .image(new ByteArrayInputStream("Example data".getBytes()))
-                        .prompt("A cute baby sea otter wearing a beret")
-                        .build();
-                    ImagesResponse imagesResponse = client.images().edit(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            images_response = openai.images.edit(image: StringIO.new("Example data"), prompt: "A cute baby sea otter wearing a beret")
-            
-            puts(images_response)
-            """,
         },
         response: """
           event: image_edit.partial_image
@@ -620,18 +440,20 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Images.createImage,
   "x-oaiMeta",
   #{
-    name: "Create image",
     group: "images",
     examples: #[
       #{
         title: "Generate image",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/images/generations \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/images/generations \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
-                "model": "gpt-image-1.5",
+                "model": "gpt-image-2.5-flare",
                 "prompt": "A cute baby sea otter",
                 "n": 1,
                 "size": "1024x1024"
@@ -639,25 +461,46 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
+            import base64
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for image in client.images.generate(
+            
+            img = client.images.generate(
+                model="gpt-image-2.5-flare",
                 prompt="A cute baby sea otter",
-            ):
-              print(image)
+                n=1,
+                size="1024x1024"
+            )
+            
+            image_bytes = base64.b64decode(img.data[0].b64_json)
+            with open("output.png", "wb") as f:
+                f.write(image_bytes)
+            
             """,
           javascript: """
             import OpenAI from "openai";
             import { writeFile } from "fs/promises";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const client = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             const img = await client.images.generate({
-              model: "gpt-image-1.5",
+              model: "gpt-image-2.5-flare",
               prompt: "A cute baby sea otter",
               n: 1,
               size: "1024x1024"
@@ -666,73 +509,6 @@ namespace Azure.AI.Projects;
             const imageBuffer = Buffer.from(img.data[0].b64_json, "base64");
             await writeFile("output.png", imageBuffer);
             
-            """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const imagesResponse = await client.images.generate({ prompt: 'A cute baby sea otter' });
-            
-            console.log(imagesResponse);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	imagesResponse, err := client.Images.Generate(context.TODO(), openai.ImageGenerateParams{
-            		Prompt: "A cute baby sea otter",
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", imagesResponse)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.images.ImageGenerateParams;
-            import com.openai.models.images.ImagesResponse;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    ImageGenerateParams params = ImageGenerateParams.builder()
-                        .prompt("A cute baby sea otter")
-                        .build();
-                    ImagesResponse imagesResponse = client.images().generate(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            images_response = openai.images.generate(prompt: "A cute baby sea otter")
-            
-            puts(images_response)
             """,
         },
         response: """
@@ -760,11 +536,14 @@ namespace Azure.AI.Projects;
         title: "Streaming",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/images/generations \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/images/generations \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
-                "model": "gpt-image-1.5",
+                "model": "gpt-image-2.5-flare",
                 "prompt": "A cute baby sea otter",
                 "n": 1,
                 "size": "1024x1024",
@@ -774,24 +553,45 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for image in client.images.generate(
+            
+            stream = client.images.generate(
+                model="gpt-image-2.5-flare",
                 prompt="A cute baby sea otter",
-            ):
-              print(image)
+                n=1,
+                size="1024x1024",
+                stream=True
+            )
+            
+            for event in stream:
+                print(event)
+            
             """,
           javascript: """
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const client = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             const stream = await client.images.generate({
-              model: "gpt-image-1.5",
+              model: "gpt-image-2.5-flare",
               prompt: "A cute baby sea otter",
               n: 1,
               size: "1024x1024",
@@ -802,73 +602,6 @@ namespace Azure.AI.Projects;
               console.log(event);
             }
             
-            """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const imagesResponse = await client.images.generate({ prompt: 'A cute baby sea otter' });
-            
-            console.log(imagesResponse);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	imagesResponse, err := client.Images.Generate(context.TODO(), openai.ImageGenerateParams{
-            		Prompt: "A cute baby sea otter",
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", imagesResponse)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.images.ImageGenerateParams;
-            import com.openai.models.images.ImagesResponse;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    ImageGenerateParams params = ImageGenerateParams.builder()
-                        .prompt("A cute baby sea otter")
-                        .build();
-                    ImagesResponse imagesResponse = client.images().generate(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            images_response = openai.images.generate(prompt: "A cute baby sea otter")
-            
-            puts(images_response)
             """,
         },
         response: """
@@ -888,35 +621,52 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Images.createImageVariation,
   "x-oaiMeta",
   #{
-    name: "Create image variation",
     group: "images",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/images/variations \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/images/variations \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -F image="@otter.png" \\
             -F n=2 \\
             -F size="1024x1024"
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          images_response = client.images.create_variation(
-              image=b"Example data",
+          
+          response = client.images.create_variation(
+            image=open("image_edit_original.png", "rb"),
+            n=2,
+            size="1024x1024"
           )
-          print(images_response.created)
+          
           """,
         javascript: """
           import fs from "fs";
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           async function main() {
             const image = await openai.images.createVariation({
@@ -931,89 +681,31 @@ namespace Azure.AI.Projects;
           using System;
           
           using OpenAI.Images;
+          using Azure.Identity;
+          using OpenAI;
+          using System.ClientModel.Primitives;
+          
+          #pragma warning disable OPENAI001
+          
+          const string deploymentName = "<deployment-name>";
+          const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          
+          BearerTokenPolicy tokenPolicy = new(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
           
           ImageClient client = new(
-              model: "dall-e-2",
-              apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-          );
+              model: deploymentName,
+              authenticationPolicy: tokenPolicy,
+              options: new OpenAIClientOptions()
+              {
+                  Endpoint = new Uri($"{endpoint}"),
+              });
           
           GeneratedImage image = client.GenerateImageVariation(imageFilePath: "otter.png");
           
           Console.WriteLine(image.ImageUri);
           
-          """,
-        `node.js`: """
-          import fs from 'fs';
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const imagesResponse = await client.images.createVariation({
-            image: fs.createReadStream('otter.png'),
-          });
-          
-          console.log(imagesResponse.created);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"bytes"
-          	"context"
-          	"fmt"
-          	"io"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	imagesResponse, err := client.Images.NewVariation(context.TODO(), openai.ImageNewVariationParams{
-          		Image: io.Reader(bytes.NewBuffer([]byte("Example data"))),
-          	})
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", imagesResponse.Created)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.images.ImageCreateVariationParams;
-          import com.openai.models.images.ImagesResponse;
-          import java.io.ByteArrayInputStream;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  ImageCreateVariationParams params = ImageCreateVariationParams.builder()
-                      .image(new ByteArrayInputStream("Example data".getBytes()))
-                      .build();
-                  ImagesResponse imagesResponse = client.images().createVariation(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          images_response = openai.images.create_variation(image: StringIO.new("Example data"))
-          
-          puts(images_response)
           """,
       },
       response: """
