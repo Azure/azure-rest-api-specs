@@ -37,7 +37,7 @@ jobs:
           sparse-checkout: .github
       - name: Discover confirmed quota startup failures
         id: discover
-        uses: actions/github-script@d746ffe35508b1917358783b479e04febd2b8f71 # v9.0.0
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const { findArmQuotaRecoveryRuns } = await import(
@@ -67,14 +67,14 @@ jobs:
           persist-credentials: false
           sparse-checkout: .github
       - name: Download trusted quota evidence
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           github-token: ${{ github.token }}
           run-id: ${{ matrix.source_run }}
           name: arm-review-quota-recovery
           path: ${{ runner.temp }}/arm-review-quota-recovery
       - name: Recover one still-current automatic request
-        uses: actions/github-script@d746ffe35508b1917358783b479e04febd2b8f71 # v9.0.0
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           SOURCE_RUN_ID: ${{ matrix.source_run }}
           RECOVERY_ENABLED: ${{ vars.ARM_QUOTA_RECOVERY_ENABLED }}
