@@ -3,7 +3,7 @@ import { strToU8, zipSync } from "fflate";
 import { marked, type Tokens } from "marked";
 import { describe, expect, it } from "vitest";
 import { execFile } from "../../../shared/src/exec.ts";
-import type { GitHub } from "../../src/github.ts";
+import type { GitHub } from "@azure-tools/github-core/github";
 import {
   createNextStepsComment,
   getCheckInfo,
@@ -14,7 +14,7 @@ import {
   updateLabels,
 } from "../../src/summarize-checks/summarize-checks.ts";
 import summarizeChecks from "../../src/summarize-checks/summarize-checks.ts";
-import { createMockCore, createMockGithub } from "../mocks.ts";
+import { createMockCore, createMockGithub } from "@azure-tools/github-core/test/mocks";
 import { fullGitSha } from "../../../shared/test/examples.ts";
 import { ImpactAssessmentSchema } from "../../src/summarize-checks/labelling.ts";
 
@@ -175,6 +175,52 @@ describe("ARM review label handoff", () => {
         core.setOutput.mock.invocationCallOrder.at(-1) ?? 0,
       );
     });
+
+    it.each([false, true])(
+      "applies data-plane intake from the artifact without redundant API calls: %s",
+      async (hasApiDefinitionChanges) => {
+        const { github, run } = createSummary(["TypeSpec", "data-plane"]);
+        github.rest.actions.downloadArtifact.mockImplementation(() =>
+          Promise.resolve({
+            data: new Response(
+              JSON.stringify({
+                schemaVersion: 2,
+                services: [
+                  {
+                    path: "specification/example",
+                    plane: "data-plane",
+                    changes: ["api"],
+                    hasApiDefinitionChanges,
+                    typeSpec: true,
+                    newApiVersions: [],
+                    suppressionsChanged: false,
+                    resourceProvider: {
+                      newNamespaces: [],
+                      usesRpaas: false,
+                      hasAddedDefinitions: false,
+                      registered: false,
+                    },
+                  },
+                ],
+              }),
+            ).body,
+          }),
+        );
+
+        await run();
+
+        if (hasApiDefinitionChanges) {
+          expect(github.rest.issues.addLabels).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({ labels: ["data-plane-review-requested"] }),
+          );
+        } else {
+          expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+        }
+        expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+        expect(github.rest.pulls.get).toHaveBeenCalledTimes(1);
+        expect(github.rest.issues.listLabelsOnIssue).not.toHaveBeenCalled();
+      },
+    );
 
     it("allows the dispatch job to recover an already-present queue label", async () => {
       const { core, run } = createSummary(["ARMReview", "WaitForARMFeedback"]);
@@ -842,6 +888,27 @@ describe("Summarize Checks Unit Tests", () => {
       expect(completed).not.toContain("Neutral check");
       expect(result.result).toBe("FAILURE");
     });
+
+    it.each([false, true])(
+      "gates existing-version intake on protected signoff, not legacy approval: %s",
+      (signedOff) => {
+        const [comment, status] = summarize({
+          labels: [
+            "data-plane",
+            "PublishToCustomers",
+            "data-plane-review-requested",
+            "APIStewardshipBoard-SignedOff",
+            ...(signedOff ? ["data-plane-review-signoff"] : []),
+          ],
+        });
+        expect(status.result).toBe(signedOff ? "SUCCESS" : "FAILURE");
+        if (!signedOff) {
+          expect(comment).toContain("Data-plane API review");
+          expect(comment).toContain("existing data-plane versions");
+          expect(comment).toContain("data-plane-review-signoff");
+        }
+      },
+    );
 
     it("shows all blocking approvals and failures in the main table regardless of priority", () => {
       const [comment, status] = summarize({
