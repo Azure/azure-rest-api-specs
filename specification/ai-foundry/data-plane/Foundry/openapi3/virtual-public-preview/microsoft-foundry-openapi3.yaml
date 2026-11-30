@@ -2375,8 +2375,8 @@ paths:
           description: |-
             Selects the connection transport. Omit or send `websocket` for the default, where signaling and audio are
             exchanged as JSON events over this WebSocket. Send `webrtc` to negotiate a WebRTC connection: the WebSocket
-            then carries only SDP signaling (`rtc.call.sdp.create` / `rtc.call.sdp.created`) while media and the data
-            channel are peer-to-peer.
+            then carries only SDP signaling (`rtc.call.sdp.create` / `rtc.call.sdp.created`) while media and JSON event
+            messages are exchanged peer-to-peer over the WebRTC data channel.
           schema:
             $ref: '#/components/schemas/VoiceAgentTransport'
           explode: false
@@ -108276,7 +108276,7 @@ components:
         - $ref: '#/components/schemas/VoiceAgentServerEventSessionHandoffStarted'
         - $ref: '#/components/schemas/VoiceAgentServerEventSessionHandoffCompleted'
         - $ref: '#/components/schemas/VoiceAgentServerEventSessionHandoffAborted'
-      description: A stable v1 message sent by the service over a voice-agent WebSocket.
+      description: A stable v1 message sent by the service over a voice-agent transport. In WebSocket transport mode, messages are JSON text frames on the WebSocket. In WebRTC transport mode, JSON event messages are exchanged over the peer-to-peer data channel while the signaling WebSocket carries only SDP.
       x-ms-foundry-meta:
         conditional_previews:
           - VoiceAgents=V1Preview

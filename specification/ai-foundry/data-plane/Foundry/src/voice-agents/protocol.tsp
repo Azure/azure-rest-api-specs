@@ -157,9 +157,9 @@ namespace Azure.AI.Projects {
     rtc_call_sdp_create: VoiceAgentClientEventRtcCallSdpCreate,
   }
 
-  #suppress "@azure-tools/typespec-autorest/union-unsupported" "Server WebSocket messages are selected by their `type` property."
+  #suppress "@azure-tools/typespec-autorest/union-unsupported" "Server transport messages are selected by their `type` property."
   #suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Pre-existing API contract; preserve the existing API and SDK union representation."
-  @doc("A stable v1 message sent by the service over a voice-agent WebSocket.")
+  @doc("A stable v1 message sent by the service over a voice-agent transport. In WebSocket transport mode, messages are JSON text frames on the WebSocket. In WebRTC transport mode, JSON event messages are exchanged over the peer-to-peer data channel while the signaling WebSocket carries only SDP.")
   @usage(VoiceAgentServerEventUsage)
   @oneOf
   @extension("x-foundry-event-direction", "server")
