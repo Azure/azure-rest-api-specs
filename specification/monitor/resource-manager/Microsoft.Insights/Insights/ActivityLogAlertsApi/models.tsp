@@ -16,9 +16,9 @@ namespace ActivityLogAlertsApi;
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model AlertRuleProperties {
   /**
-   * The tenant GUID. Must be provided for tenant-level and management group events rules.
+   * The tenant GUIDs. Must be provided for tenant-level and management group events rules.
    */
-  tenantScope?: string;
+  tenantScope?: string[];
 
   /**
    * A list of resource IDs that will be used as prefixes. The alert will only apply to Activity Log events with resource IDs that fall under one of these prefixes. This list must include at least one item.

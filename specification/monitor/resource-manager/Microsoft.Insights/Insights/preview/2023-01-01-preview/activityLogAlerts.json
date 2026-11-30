@@ -525,8 +525,11 @@
       "description": "An Azure Activity Log Alert rule.",
       "properties": {
         "tenantScope": {
-          "type": "string",
-          "description": "The tenant GUID. Must be provided for tenant-level and management group events rules."
+          "type": "array",
+          "description": "The tenant GUIDs. Must be provided for tenant-level and management group events rules.",
+          "items": {
+            "type": "string"
+          }
         },
         "scopes": {
           "type": "array",
