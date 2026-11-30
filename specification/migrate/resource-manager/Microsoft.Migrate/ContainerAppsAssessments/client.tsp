@@ -46,32 +46,96 @@ using Microsoft.Migrate;
 );
 
 // C# assessment contracts must be unambiguous before the first package release.
-@@clientName(PerformanceData, "ContainerAppsAssessmentPerformanceConfiguration", "csharp");
-@@clientName(AssessmentSettings.performanceData, "performanceConfiguration", "csharp");
-@@clientName(ContainerAppsAssessmentSettings.performanceData, "performanceConfiguration", "csharp");
-@@clientName(PerformanceData.perfDataStartTime, "performanceDataStartsOn", "csharp");
-@@clientName(PerformanceData.perfDataEndTime, "performanceDataEndsOn", "csharp");
+@@clientName(
+  PerformanceData,
+  "ContainerAppsAssessmentPerformanceConfiguration",
+  "csharp"
+);
+@@clientName(
+  AssessmentSettings.performanceData,
+  "performanceConfiguration",
+  "csharp"
+);
+@@clientName(
+  ContainerAppsAssessmentSettings.performanceData,
+  "performanceConfiguration",
+  "csharp"
+);
+@@clientName(
+  PerformanceData.perfDataStartTime,
+  "performanceDataStartsOn",
+  "csharp"
+);
+@@clientName(
+  PerformanceData.perfDataEndTime,
+  "performanceDataEndsOn",
+  "csharp"
+);
 @@clientName(ComputeResource, "ContainerAppsComputeRequirements", "csharp");
 @@clientName(Scope, "ContainerAppsAssessmentScope", "csharp");
 @@clientName(ScopeType, "ContainerAppsAssessmentScopeType", "csharp");
-@@clientName(BillingSettings, "ContainerAppsAssessmentBillingSettings", "csharp");
-@@clientName(CloudSuitabilityCommon, "ContainerAppsAssessmentReadiness", "csharp");
+@@clientName(
+  BillingSettings,
+  "ContainerAppsAssessmentBillingSettings",
+  "csharp"
+);
+@@clientName(
+  CloudSuitabilityCommon,
+  "ContainerAppsAssessmentReadiness",
+  "csharp"
+);
 @@clientName(Configuration, "ContainerAppsAssessmentConfiguration", "csharp");
 @@clientName(CostDetailsCommon, "ContainerAppsAssessmentCostDetails", "csharp");
 @@clientName(CostType, "ContainerAppsAssessmentCostType", "csharp");
-@@clientName(DownloadUrl, "ContainerAppsAssessmentReportDownloadResult", "csharp");
-@@clientName(EnvironmentType, "ContainerAppsAssessmentEnvironmentType", "csharp");
-@@clientName(Microsoft.Migrate.LicensingProgram, "ContainerAppsAssessmentLicensingProgram", "csharp");
+@@clientName(
+  DownloadUrl,
+  "ContainerAppsAssessmentReportDownloadResult",
+  "csharp"
+);
+@@clientName(
+  EnvironmentType,
+  "ContainerAppsAssessmentEnvironmentType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.Migrate.LicensingProgram,
+  "ContainerAppsAssessmentLicensingProgram",
+  "csharp"
+);
 @@clientName(LinkageKind, "ContainerAppsAssessmentLinkageKind", "csharp");
 @@clientName(Linkages, "ContainerAppsAssessmentLinkage", "csharp");
 @@clientName(LinkageType, "ContainerAppsAssessmentLinkageType", "csharp");
-@@clientName(ManagementDetails, "ContainerAppsAssessmentManagementDetails", "csharp");
-@@clientName(MoreInformation, "ContainerAppsAssessmentInformationLink", "csharp");
+@@clientName(
+  ManagementDetails,
+  "ContainerAppsAssessmentManagementDetails",
+  "csharp"
+);
+@@clientName(
+  MoreInformation,
+  "ContainerAppsAssessmentInformationLink",
+  "csharp"
+);
 @@clientName(Percentile, "ContainerAppsAssessmentPercentile", "csharp");
-@@clientName(ProvisioningState, "ContainerAppsAssessmentProvisioningState", "csharp");
-@@clientName(RecommendationResult, "ContainerAppsAssessmentRecommendationResult", "csharp");
-@@clientName(SavingsDetailsCommon, "ContainerAppsAssessmentSavingsDetails", "csharp");
-@@clientName(SavingsSettings, "ContainerAppsAssessmentSavingsSettings", "csharp");
+@@clientName(
+  ProvisioningState,
+  "ContainerAppsAssessmentProvisioningState",
+  "csharp"
+);
+@@clientName(
+  RecommendationResult,
+  "ContainerAppsAssessmentRecommendationResult",
+  "csharp"
+);
+@@clientName(
+  SavingsDetailsCommon,
+  "ContainerAppsAssessmentSavingsDetails",
+  "csharp"
+);
+@@clientName(
+  SavingsSettings,
+  "ContainerAppsAssessmentSavingsSettings",
+  "csharp"
+);
 @@clientName(SavingsType, "ContainerAppsAssessmentSavingsType", "csharp");
 @@clientName(SavingsOptions, "ContainerAppsAssessmentSavingsOption", "csharp");
 @@clientName(SavingsSettings.savingsOptions, "savingsOption", "csharp");
@@ -84,24 +148,60 @@ using Microsoft.Migrate;
 @@clientName(StrategyType, "ContainerAppsAssessmentStrategyType", "csharp");
 @@clientName(SummaryType, "ContainerAppsAssessmentSummaryType", "csharp");
 @@clientName(TargetDetails, "ContainerAppsAssessmentTargetDetails", "csharp");
-@@clientName(TargetSourcePair, "ContainerAppsAssessmentTargetSourceMapping", "csharp");
+@@clientName(
+  TargetSourcePair,
+  "ContainerAppsAssessmentTargetSourceMapping",
+  "csharp"
+);
 @@clientName(TargetSourcePair.sourceRef, "source", "csharp");
 @@clientName(TargetSourcePair.targetRef, "target", "csharp");
 @@clientName(TimeRange, "ContainerAppsAssessmentTimeRange", "csharp");
-@@clientName(ContainerAppsCostDetailOperations.listByParent, "getContainerAppsCostDetails", "csharp");
+@@clientName(
+  ContainerAppsCostDetailOperations.listByParent,
+  "getContainerAppsCostDetails",
+  "csharp"
+);
 
 // Keep service JSON names and values while exposing the corresponding .NET value types.
-@@alternateType(ContainerApp.containerAppId, Azure.Core.armResourceIdentifier, "csharp");
-@@alternateType(ContainerAppsCostDetailProperties.containerAppId, Azure.Core.armResourceIdentifier, "csharp");
+@@alternateType(
+  ContainerApp.containerAppId,
+  Azure.Core.armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  ContainerAppsCostDetailProperties.containerAppId,
+  Azure.Core.armResourceIdentifier,
+  "csharp"
+);
 @@alternateType(Linkages.armId, Azure.Core.armResourceIdentifier, "csharp");
-@@alternateType(Scope.serverGroupId, Azure.Core.armResourceIdentifier, "csharp");
+@@alternateType(
+  Scope.serverGroupId,
+  Azure.Core.armResourceIdentifier,
+  "csharp"
+);
 @@alternateType(DownloadUrl.assessmentReportUrl, TypeSpec.url, "csharp");
 @@alternateType(MoreInformation.url, TypeSpec.url, "csharp");
 @@alternateType(Skus.resourceUri, TypeSpec.url, "csharp");
-@@alternateType(AssessmentSettings.azureLocation, Azure.Core.azureLocation, "csharp");
-@@alternateType(ContainerAppsAssessmentSettings.azureLocation, Azure.Core.azureLocation, "csharp");
-@@alternateType(ContainerAppEnvironment.region, Azure.Core.azureLocation, "csharp");
-@@alternateType(ContainerAppsManagedEnvironmentProperties.region, Azure.Core.azureLocation, "csharp");
+@@alternateType(
+  AssessmentSettings.azureLocation,
+  Azure.Core.azureLocation,
+  "csharp"
+);
+@@alternateType(
+  ContainerAppsAssessmentSettings.azureLocation,
+  Azure.Core.azureLocation,
+  "csharp"
+);
+@@alternateType(
+  ContainerAppEnvironment.region,
+  Azure.Core.azureLocation,
+  "csharp"
+);
+@@alternateType(
+  ContainerAppsManagedEnvironmentProperties.region,
+  Azure.Core.azureLocation,
+  "csharp"
+);
 
 @@clientName(AssessmentSource.IIS, "Iis", "csharp");
 @@clientName(WebServerType.IIS, "Iis", "csharp");
@@ -109,14 +209,22 @@ using Microsoft.Migrate;
 @@clientName(AssessmentSource.MySQLServer, "MySqlServer", "csharp");
 @@clientName(AzureTarget.AKS, "Aks", "csharp");
 @@clientName(AzureTarget.SAPAzureInstance, "SapAzureInstance", "csharp");
-@@clientName(AzureTarget.MySQLAzureFlexServer, "MySqlAzureFlexServer", "csharp");
+@@clientName(
+  AzureTarget.MySQLAzureFlexServer,
+  "MySqlAzureFlexServer",
+  "csharp"
+);
 @@clientName(AzureTarget.AzureSQLVM, "AzureSqlVm", "csharp");
 @@clientName(AzureTarget.AzureVM, "AzureVm", "csharp");
 @@clientName(AzureTarget.OracleIaasVM, "OracleIaasVm", "csharp");
 @@clientName(AzureTarget.SqlMI, "SqlManagedInstance", "csharp");
 @@clientName(AzureTarget.FlexServerPG, "PostgreSqlFlexibleServer", "csharp");
 @@clientName(Microsoft.Migrate.LicensingProgram.MCA, "Mca", "csharp");
-@@clientName(AzureManagementOfferingType.SCOMMI, "ScomManagedInstance", "csharp");
+@@clientName(
+  AzureManagementOfferingType.SCOMMI,
+  "ScomManagedInstance",
+  "csharp"
+);
 @@clientName(AzureManagementOfferingType.AUM, "AzureUpdateManager", "csharp");
 @@clientName(AzureManagementOfferingType.AzMon, "AzureMonitor", "csharp");
 @@clientName(AzureCurrency.USD, "Usd", "csharp");
