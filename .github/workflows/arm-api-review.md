@@ -295,6 +295,33 @@ checkout: false
 engine:
   id: copilot
 model: gpt-5.6-sol?effort=high
+steps:
+  - uses: actions/checkout@v7
+    with:
+      ref: ${{ github.sha }}
+      persist-credentials: false
+      sparse-checkout: |
+        .github/workflows/src
+  - name: Normalize trusted ARM review context
+    uses: actions/github-script@v9.0.0
+    env:
+      ARM_REVIEW_REPOSITORY: ${{ github.repository }}
+      ARM_REVIEW_PR_NUMBER: ${{ needs.pre_activation.outputs.target_pr_number }}
+      ARM_REVIEW_HEAD_SHA: ${{ needs.pre_activation.outputs.target_head_sha }}
+      ARM_REVIEW_RUN_ID: ${{ github.run_id }}
+      ARM_REVIEW_RUN_ATTEMPT: ${{ needs.pre_activation.outputs.run_attempt }}
+    with:
+      script: |
+        const { prepareArmReviewContext } = await import(
+          `${process.env.GITHUB_WORKSPACE}/.github/workflows/src/arm-api-review-context.ts`
+        );
+        await prepareArmReviewContext("/tmp/gh-aw/aw-prompts/prompt.txt", {
+          repository: process.env.ARM_REVIEW_REPOSITORY ?? "",
+          pullNumber: process.env.ARM_REVIEW_PR_NUMBER ?? "",
+          headSha: process.env.ARM_REVIEW_HEAD_SHA ?? "",
+          runId: process.env.ARM_REVIEW_RUN_ID ?? "",
+          runAttempt: process.env.ARM_REVIEW_RUN_ATTEMPT ?? "",
+        });
 tools:
   github:
     # Read-only toolsets only; `safe-outputs` below is the ONLY write channel.
