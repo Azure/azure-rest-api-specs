@@ -12,7 +12,6 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Graders.runGrader,
   "x-oaiMeta",
   #{
-    name: "Run grader",
     beta: true,
     group: "graders",
     examples: #[
@@ -20,9 +19,12 @@ namespace Azure.AI.Projects;
         title: "Score text alignment",
         request: #{
           curl: """
-            curl -X POST https://api.openai.com/v1/fine_tuning/alpha/graders/run \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl -X POST https://<foundry-resource>.services.ai.azure.com/openai/v1/fine_tuning/alpha/graders/run \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
                 "grader": {
                   "type": "score_model",
@@ -57,28 +59,32 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            response = client.fine_tuning.alpha.graders.run(
-                grader={
-                    "input": "input",
-                    "name": "name",
-                    "operation": "eq",
-                    "reference": "reference",
-                    "type": "string_check",
-                },
-                model_sample="model_sample",
-            )
-            print(response.metadata)
+            print(result)
+            
             """,
           javascript: """
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             const result = await openai.fineTuning.alpha.graders.run({
               grader: {
@@ -107,100 +113,6 @@ namespace Azure.AI.Projects;
             });
             console.log(result);
             
-            """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const response = await client.fineTuning.alpha.graders.run({
-              grader: {
-                input: 'input',
-                name: 'name',
-                operation: 'eq',
-                reference: 'reference',
-                type: 'string_check',
-              },
-              model_sample: 'model_sample',
-            });
-            
-            console.log(response.metadata);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	response, err := client.FineTuning.Alpha.Graders.Run(context.TODO(), openai.FineTuningAlphaGraderRunParams{
-            		Grader: openai.FineTuningAlphaGraderRunParamsGraderUnion{
-            			OfStringCheck: &openai.StringCheckGraderParam{
-            				Input:     "input",
-            				Name:      "name",
-            				Operation: openai.StringCheckGraderOperationEq,
-            				Reference: "reference",
-            			},
-            		},
-            		ModelSample: "model_sample",
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", response.Metadata)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.finetuning.alpha.graders.GraderRunParams;
-            import com.openai.models.finetuning.alpha.graders.GraderRunResponse;
-            import com.openai.models.graders.gradermodels.StringCheckGrader;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    GraderRunParams params = GraderRunParams.builder()
-                        .grader(StringCheckGrader.builder()
-                            .input("input")
-                            .name("name")
-                            .operation(StringCheckGrader.Operation.EQ)
-                            .reference("reference")
-                            .build())
-                        .modelSample("model_sample")
-                        .build();
-                    GraderRunResponse response = client.fineTuning().alpha().graders().run(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            response = openai.fine_tuning.alpha.graders.run(
-              grader: {input: "input", name: "name", operation: :eq, reference: "reference", type: :string_check},
-              model_sample: "model_sample"
-            )
-            
-            puts(response)
             """,
         },
         response: """
@@ -233,11 +145,11 @@ namespace Azure.AI.Projects;
                 "completion_tokens": 134,
                 "cached_tokens": 0
               },
-              "sampled_model_name": "gpt-4o-2024-08-06"
+              "sampled_model_name": "gpt-5-mini"
             },
             "sub_rewards": {},
             "model_grader_token_usage_per_model": {
-              "gpt-4o-2024-08-06": {
+              "gpt-5-mini": {
                 "prompt_tokens": 190,
                 "total_tokens": 324,
                 "completion_tokens": 134,
@@ -252,9 +164,12 @@ namespace Azure.AI.Projects;
         title: "Score an image caption",
         request: #{
           curl: """
-            curl -X POST https://api.openai.com/v1/fine_tuning/alpha/graders/run \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl -X POST https://<foundry-resource>.services.ai.azure.com/openai/v1/fine_tuning/alpha/graders/run \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
                 "grader": {
                   "type": "score_model",
@@ -290,128 +205,18 @@ namespace Azure.AI.Projects;
               }'
             
             """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const response = await client.fineTuning.alpha.graders.run({
-              grader: {
-                input: 'input',
-                name: 'name',
-                operation: 'eq',
-                reference: 'reference',
-                type: 'string_check',
-              },
-              model_sample: 'model_sample',
-            });
-            
-            console.log(response.metadata);
-            """,
-          python: """
-            import os
-            from openai import OpenAI
-            
-            client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-            )
-            response = client.fine_tuning.alpha.graders.run(
-                grader={
-                    "input": "input",
-                    "name": "name",
-                    "operation": "eq",
-                    "reference": "reference",
-                    "type": "string_check",
-                },
-                model_sample="model_sample",
-            )
-            print(response.metadata)
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	response, err := client.FineTuning.Alpha.Graders.Run(context.TODO(), openai.FineTuningAlphaGraderRunParams{
-            		Grader: openai.FineTuningAlphaGraderRunParamsGraderUnion{
-            			OfStringCheck: &openai.StringCheckGraderParam{
-            				Input:     "input",
-            				Name:      "name",
-            				Operation: openai.StringCheckGraderOperationEq,
-            				Reference: "reference",
-            			},
-            		},
-            		ModelSample: "model_sample",
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", response.Metadata)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.finetuning.alpha.graders.GraderRunParams;
-            import com.openai.models.finetuning.alpha.graders.GraderRunResponse;
-            import com.openai.models.graders.gradermodels.StringCheckGrader;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    GraderRunParams params = GraderRunParams.builder()
-                        .grader(StringCheckGrader.builder()
-                            .input("input")
-                            .name("name")
-                            .operation(StringCheckGrader.Operation.EQ)
-                            .reference("reference")
-                            .build())
-                        .modelSample("model_sample")
-                        .build();
-                    GraderRunResponse response = client.fineTuning().alpha().graders().run(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            response = openai.fine_tuning.alpha.graders.run(
-              grader: {input: "input", name: "name", operation: :eq, reference: "reference", type: :string_check},
-              model_sample: "model_sample"
-            )
-            
-            puts(response)
-            """,
         },
       },
       #{
         title: "Score an audio response",
         request: #{
           curl: """
-            curl -X POST https://api.openai.com/v1/fine_tuning/alpha/graders/run \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl -X POST https://<foundry-resource>.services.ai.azure.com/openai/v1/fine_tuning/alpha/graders/run \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
                 "grader": {
                   "type": "score_model",
@@ -449,119 +254,6 @@ namespace Azure.AI.Projects;
               }'
             
             """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const response = await client.fineTuning.alpha.graders.run({
-              grader: {
-                input: 'input',
-                name: 'name',
-                operation: 'eq',
-                reference: 'reference',
-                type: 'string_check',
-              },
-              model_sample: 'model_sample',
-            });
-            
-            console.log(response.metadata);
-            """,
-          python: """
-            import os
-            from openai import OpenAI
-            
-            client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-            )
-            response = client.fine_tuning.alpha.graders.run(
-                grader={
-                    "input": "input",
-                    "name": "name",
-                    "operation": "eq",
-                    "reference": "reference",
-                    "type": "string_check",
-                },
-                model_sample="model_sample",
-            )
-            print(response.metadata)
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	response, err := client.FineTuning.Alpha.Graders.Run(context.TODO(), openai.FineTuningAlphaGraderRunParams{
-            		Grader: openai.FineTuningAlphaGraderRunParamsGraderUnion{
-            			OfStringCheck: &openai.StringCheckGraderParam{
-            				Input:     "input",
-            				Name:      "name",
-            				Operation: openai.StringCheckGraderOperationEq,
-            				Reference: "reference",
-            			},
-            		},
-            		ModelSample: "model_sample",
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", response.Metadata)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.finetuning.alpha.graders.GraderRunParams;
-            import com.openai.models.finetuning.alpha.graders.GraderRunResponse;
-            import com.openai.models.graders.gradermodels.StringCheckGrader;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    GraderRunParams params = GraderRunParams.builder()
-                        .grader(StringCheckGrader.builder()
-                            .input("input")
-                            .name("name")
-                            .operation(StringCheckGrader.Operation.EQ)
-                            .reference("reference")
-                            .build())
-                        .modelSample("model_sample")
-                        .build();
-                    GraderRunResponse response = client.fineTuning().alpha().graders().run(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            response = openai.fine_tuning.alpha.graders.run(
-              grader: {input: "input", name: "name", operation: :eq, reference: "reference", type: :string_check},
-              model_sample: "model_sample"
-            )
-            
-            puts(response)
-            """,
         },
       }
     ],
@@ -572,14 +264,16 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Graders.validateGrader,
   "x-oaiMeta",
   #{
-    name: "Validate grader",
     beta: true,
     group: "graders",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/fine_tuning/alpha/graders/validate \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/fine_tuning/alpha/graders/validate \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json" \\
             -d '{
               "grader": {
@@ -591,114 +285,6 @@ namespace Azure.AI.Projects;
               }
             }'
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const response = await client.fineTuning.alpha.graders.validate({
-            grader: {
-              input: 'input',
-              name: 'name',
-              operation: 'eq',
-              reference: 'reference',
-              type: 'string_check',
-            },
-          });
-          
-          console.log(response.grader);
-          """,
-        python: """
-          import os
-          from openai import OpenAI
-          
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          response = client.fine_tuning.alpha.graders.validate(
-              grader={
-                  "input": "input",
-                  "name": "name",
-                  "operation": "eq",
-                  "reference": "reference",
-                  "type": "string_check",
-              },
-          )
-          print(response.grader)
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	response, err := client.FineTuning.Alpha.Graders.Validate(context.TODO(), openai.FineTuningAlphaGraderValidateParams{
-          		Grader: openai.FineTuningAlphaGraderValidateParamsGraderUnion{
-          			OfStringCheckGrader: &openai.StringCheckGraderParam{
-          				Input:     "input",
-          				Name:      "name",
-          				Operation: openai.StringCheckGraderOperationEq,
-          				Reference: "reference",
-          			},
-          		},
-          	})
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", response.Grader)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.finetuning.alpha.graders.GraderValidateParams;
-          import com.openai.models.finetuning.alpha.graders.GraderValidateResponse;
-          import com.openai.models.graders.gradermodels.StringCheckGrader;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  GraderValidateParams params = GraderValidateParams.builder()
-                      .grader(StringCheckGrader.builder()
-                          .input("input")
-                          .name("name")
-                          .operation(StringCheckGrader.Operation.EQ)
-                          .reference("reference")
-                          .build())
-                      .build();
-                  GraderValidateResponse response = client.fineTuning().alpha().graders().validate(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          response = openai.fine_tuning.alpha.graders.validate(
-            grader: {input: "input", name: "name", operation: :eq, reference: "reference", type: :string_check}
-          )
-          
-          puts(response)
           """,
       },
       response: """

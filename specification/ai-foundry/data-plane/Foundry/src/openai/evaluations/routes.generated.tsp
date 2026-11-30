@@ -7,10 +7,13 @@
 import "../../common/models.tsp";
 import "@typespec/http";
 import "@typespec/openapi";
+import "@azure-tools/openai-typespec/models/common";
+import "@azure-tools/openai-typespec/models/evals";
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
 using OpenAI;
 namespace Azure.AI.Projects;
 @route("openai/v1/evals")
 @tag("Evals")
-interface EvalsGenerated {}
+interface EvalsGenerated {
+}

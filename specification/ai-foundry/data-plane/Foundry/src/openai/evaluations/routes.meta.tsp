@@ -12,75 +12,45 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Evals.listEvals,
   "x-oaiMeta",
   #{
-    name: "List evals",
     group: "evals",
     path: "list",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/evals?limit=1 \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/evals?limit=1 \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json"
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          client = OpenAI()
           
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          page = client.evals.list()
-          page = page.data[0]
-          print(page.id)
+          evals = client.evals.list(limit=1)
+          print(evals)
+          
           """,
         javascript: """
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const evals = await openai.evals.list({ limit: 1 });
           console.log(evals);
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          // Automatically fetches more pages as needed.
-          for await (const evalListResponse of client.evals.list()) {
-            console.log(evalListResponse.id);
-          }
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.evals.EvalListPage;
-          import com.openai.models.evals.EvalListParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  EvalListPage page = client.evals().list();
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          page = openai.evals.list
-          
-          puts(page)
           """,
       },
       response: """
@@ -176,14 +146,16 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Evals.createEval,
   "x-oaiMeta",
   #{
-    name: "Create eval",
     group: "evals",
     path: "post",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/evals \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/evals \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json" \\
             -d '{
                   "name": "Sentiment",
@@ -222,37 +194,31 @@ namespace Azure.AI.Projects;
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          eval = client.evals.create(
-              data_source_config={
-                  "item_schema": {
-                      "foo": "bar"
-                  },
-                  "type": "custom",
-              },
-              testing_criteria=[{
-                  "input": [{
-                      "content": "content",
-                      "role": "role",
-                  }],
-                  "labels": ["string"],
-                  "model": "model",
-                  "name": "name",
-                  "passing_labels": ["string"],
-                  "type": "label_model",
-              }],
-          )
-          print(eval.id)
+          print(eval_obj)
+          
           """,
         javascript: """
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const evalObj = await openai.evals.create({
             name: "Sentiment",
@@ -276,87 +242,6 @@ namespace Azure.AI.Projects;
           });
           console.log(evalObj);
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const _eval = await client.evals.create({
-            data_source_config: {
-              item_schema: { foo: 'bar' },
-              type: 'custom',
-            },
-            testing_criteria: [
-              {
-                input: [{ content: 'content', role: 'role' }],
-                labels: ['string'],
-                model: 'model',
-                name: 'name',
-                passing_labels: ['string'],
-                type: 'label_model',
-              },
-            ],
-          });
-          
-          console.log(_eval.id);
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.core.JsonValue;
-          import com.openai.models.evals.EvalCreateParams;
-          import com.openai.models.evals.EvalCreateResponse;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  EvalCreateParams params = EvalCreateParams.builder()
-                      .customDataSourceConfig(EvalCreateParams.DataSourceConfig.Custom.ItemSchema.builder()
-                          .putAdditionalProperty("foo", JsonValue.from("bar"))
-                          .build())
-                      .addTestingCriterion(EvalCreateParams.TestingCriterion.LabelModel.builder()
-                          .addInput(EvalCreateParams.TestingCriterion.LabelModel.Input.SimpleInputMessage.builder()
-                              .content("content")
-                              .role("role")
-                              .build())
-                          .addLabel("string")
-                          .model("model")
-                          .name("name")
-                          .addPassingLabel("string")
-                          .build())
-                      .build();
-                  EvalCreateResponse eval = client.evals().create(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          eval_ = openai.evals.create(
-            data_source_config: {item_schema: {foo: "bar"}, type: :custom},
-            testing_criteria: [
-              {
-                input: [{content: "content", role: "role"}],
-                labels: ["string"],
-                model: "model",
-                name: "name",
-                passing_labels: ["string"],
-                type: :label_model
-              }
-            ]
-          )
-          
-          puts(eval_)
           """,
       },
       response: """
@@ -382,6 +267,7 @@ namespace Azure.AI.Projects;
                 "item",
                 "sample"
               ]
+            }
           },
           "testing_criteria": [
             {
@@ -432,74 +318,44 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Evals.deleteEval,
   "x-oaiMeta",
   #{
-    name: "Delete an eval",
     group: "evals",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/evals/eval_abc123 \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/evals/eval_abc123 \\
             -X DELETE \\
-            -H "Authorization: Bearer $OPENAI_API_KEY"
+            -H "Authorization: Bearer $AZURE_API_KEY"
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          client = OpenAI()
           
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          eval = client.evals.delete(
-              "eval_id",
-          )
-          print(eval.eval_id)
+          deleted = client.evals.delete("eval_abc123")
+          print(deleted)
+          
           """,
         javascript: """
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const deleted = await openai.evals.delete("eval_abc123");
           console.log(deleted);
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const _eval = await client.evals.delete('eval_id');
-          
-          console.log(_eval.eval_id);
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.evals.EvalDeleteParams;
-          import com.openai.models.evals.EvalDeleteResponse;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  EvalDeleteResponse eval = client.evals().delete("eval_id");
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          eval_ = openai.evals.delete("eval_id")
-          
-          puts(eval_)
           """,
       },
       response: """
@@ -518,75 +374,45 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Evals.getEval,
   "x-oaiMeta",
   #{
-    name: "Get an eval",
     group: "evals",
     path: "get",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json"
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          client = OpenAI()
           
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          eval = client.evals.retrieve(
-              "eval_id",
-          )
-          print(eval.id)
+          eval_obj = client.evals.retrieve("eval_67abd54d9b0081909a86353f6fb9317a")
+          print(eval_obj)
+          
           """,
         javascript: """
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const evalObj = await openai.evals.retrieve("eval_67abd54d9b0081909a86353f6fb9317a");
           console.log(evalObj);
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const _eval = await client.evals.retrieve('eval_id');
-          
-          console.log(_eval.id);
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.evals.EvalRetrieveParams;
-          import com.openai.models.evals.EvalRetrieveResponse;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  EvalRetrieveResponse eval = client.evals().retrieve("eval_id");
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          eval_ = openai.evals.retrieve("eval_id")
-          
-          puts(eval_)
           """,
       },
       response: """
@@ -631,7 +457,7 @@ namespace Azure.AI.Projects;
           ],
           "name": "External Data Eval",
           "created_at": 1739314509,
-          "metadata": {},
+          "metadata": {}
         }
         
         """,
@@ -643,34 +469,46 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Evals.updateEval,
   "x-oaiMeta",
   #{
-    name: "Update an eval",
     group: "evals",
     path: "update",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json" \\
             -d '{"name": "Updated Eval", "metadata": {"description": "Updated description"}}'
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          eval = client.evals.update(
-              eval_id="eval_id",
-          )
-          print(eval.id)
+          print(updated_eval)
+          
           """,
         javascript: """
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const updatedEval = await openai.evals.update(
             "eval_67abd54d9b0081909a86353f6fb9317a",
@@ -681,44 +519,6 @@ namespace Azure.AI.Projects;
           );
           console.log(updatedEval);
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const _eval = await client.evals.update('eval_id');
-          
-          console.log(_eval.id);
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.evals.EvalUpdateParams;
-          import com.openai.models.evals.EvalUpdateResponse;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  EvalUpdateResponse eval = client.evals().update("eval_id");
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          eval_ = openai.evals.update("eval_id")
-          
-          puts(eval_)
           """,
       },
       response: """
@@ -763,7 +563,7 @@ namespace Azure.AI.Projects;
           ],
           "name": "Updated Eval",
           "created_at": 1739314509,
-          "metadata": {"description": "Updated description"},
+          "metadata": {"description": "Updated description"}
         }
         
         """,
@@ -775,16 +575,18 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Evals.createEvalRun,
   "x-oaiMeta",
   #{
-    name: "Create eval run",
     group: "evals",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/evals/eval_67e579652b548190aaa83ada4b125f47/runs \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/evals/eval_67e579652b548190aaa83ada4b125f47/runs \\
             -X POST \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json" \\
-            -d '{"name":"gpt-4o-mini","data_source":{"type":"completions","input_messages":{"type":"template","template":[{"role":"developer","content":"Categorize a given news headline into one of the following topics: Technology, Markets, World, Business, or Sports.
+            -d '{"name":"gpt-6-astra","data_source":{"type":"completions","input_messages":{"type":"template","template":[{"role":"developer","content":"Categorize a given news headline into one of the following topics: Technology, Markets, World, Business, or Sports.
           
           # Steps
           
@@ -818,41 +620,40 @@ namespace Azure.AI.Projects;
           
           - If the headline appears to fit into more than one category, choose the most dominant theme.
           - Keywords or phrases such as "stocks", "company acquisition", "match", or technological brands can be good indicators for classification.
-          "} , {"role":"user","content":"{{item.input}}"}]} ,"sampling_params":{"temperature":1,"max_completions_tokens":2048,"top_p":1,"seed":42},"model":"gpt-4o-mini","source":{"type":"file_content","content":[{"item":{"input":"Tech Company Launches Advanced Artificial Intelligence Platform","ground_truth":"Technology"}}]}}'
+          "} , {"role":"user","content":"{{item.input}}"}]} ,"sampling_params":{"max_completions_tokens":2048},"model":"gpt-6-astra","source":{"type":"file_content","content":[{"item":{"input":"Tech Company Launches Advanced Artificial Intelligence Platform","ground_truth":"Technology"}}]}}}'
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          run = client.evals.runs.create(
-              eval_id="eval_id",
-              data_source={
-                  "source": {
-                      "content": [{
-                          "item": {
-                              "foo": "bar"
-                          }
-                      }],
-                      "type": "file_content",
-                  },
-                  "type": "jsonl",
-              },
-          )
-          print(run.id)
+          print(run)
+          
           """,
         javascript: """
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const run = await openai.evals.runs.create(
             "eval_67e579652b548190aaa83ada4b125f47",
             {
-              name: "gpt-4o-mini",
+              name: "gpt-6-astra",
               data_source: {
                 type: "completions",
                 input_messages: {
@@ -903,12 +704,9 @@ namespace Azure.AI.Projects;
                   ]
                 },
                 sampling_params: {
-                  temperature: 1,
-                  max_completions_tokens: 2048,
-                  top_p: 1,
-                  seed: 42
+                  max_completions_tokens: 2048
                 },
-                model: "gpt-4o-mini",
+                model: "gpt-6-astra",
                 source: {
                   type: "file_content",
                   content: [
@@ -926,65 +724,6 @@ namespace Azure.AI.Projects;
           console.log(run);
           
           """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const run = await client.evals.runs.create('eval_id', {
-            data_source: {
-              source: { content: [{ item: { foo: 'bar' } }], type: 'file_content' },
-              type: 'jsonl',
-            },
-          });
-          
-          console.log(run.id);
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.core.JsonValue;
-          import com.openai.models.evals.runs.CreateEvalJsonlRunDataSource;
-          import com.openai.models.evals.runs.RunCreateParams;
-          import com.openai.models.evals.runs.RunCreateResponse;
-          import java.util.List;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  RunCreateParams params = RunCreateParams.builder()
-                      .evalId("eval_id")
-                      .dataSource(CreateEvalJsonlRunDataSource.builder()
-                          .fileContentSource(List.of(CreateEvalJsonlRunDataSource.Source.FileContent.Content.builder()
-                              .item(CreateEvalJsonlRunDataSource.Source.FileContent.Content.Item.builder()
-                                  .putAdditionalProperty("foo", JsonValue.from("bar"))
-                                  .build())
-                              .build()))
-                          .build())
-                      .build();
-                  RunCreateResponse run = client.evals().runs().create(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          run = openai.evals.runs.create(
-            "eval_id",
-            data_source: {source: {content: [{item: {foo: "bar"}}], type: :file_content}, type: :jsonl}
-          )
-          
-          puts(run)
-          """,
       },
       response: """
         {
@@ -993,8 +732,8 @@ namespace Azure.AI.Projects;
           "eval_id": "eval_67e579652b548190aaa83ada4b125f47",
           "report_url": "https://platform.openai.com/evaluations/eval_67e579652b548190aaa83ada4b125f47&run_id=evalrun_67e57965b480819094274e3a32235e4c",
           "status": "queued",
-          "model": "gpt-4o-mini",
-          "name": "gpt-4o-mini",
+          "model": "gpt-6-astra",
+          "name": "gpt-6-astra",
           "created_at": 1743092069,
           "result_counts": {
             "total": 0,
@@ -1072,11 +811,8 @@ namespace Azure.AI.Projects;
                 }
               ]
             },
-            "model": "gpt-4o-mini",
+            "model": "gpt-6-astra",
             "sampling_params": {
-              "seed": 42,
-              "temperature": 1.0,
-              "top_p": 1.0,
               "max_completions_tokens": 2048
             }
           },
@@ -1093,35 +829,46 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Evals.deleteEvalRun,
   "x-oaiMeta",
   #{
-    name: "Delete eval run",
     group: "evals",
     path: "delete",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/evals/eval_123abc/runs/evalrun_abc456 \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/evals/eval_123abc/runs/evalrun_abc456 \\
             -X DELETE \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json"
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          run = client.evals.runs.delete(
-              run_id="run_id",
-              eval_id="eval_id",
-          )
-          print(run.run_id)
+          print(deleted)
+          
           """,
         javascript: """
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const deleted = await openai.evals.runs.delete(
             "eval_123abc",
@@ -1129,48 +876,6 @@ namespace Azure.AI.Projects;
           );
           console.log(deleted);
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const run = await client.evals.runs.delete('run_id', { eval_id: 'eval_id' });
-          
-          console.log(run.run_id);
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.evals.runs.RunDeleteParams;
-          import com.openai.models.evals.runs.RunDeleteResponse;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  RunDeleteParams params = RunDeleteParams.builder()
-                      .evalId("eval_id")
-                      .runId("run_id")
-                      .build();
-                  RunDeleteResponse run = client.evals().runs().delete(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          run = openai.evals.runs.delete("run_id", eval_id: "eval_id")
-          
-          puts(run)
           """,
       },
       response: """
@@ -1189,34 +894,45 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Evals.getEvalRun,
   "x-oaiMeta",
   #{
-    name: "Get an eval run",
     group: "evals",
     path: "get",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/evalrun_67abd54d60ec8190832b46859da808f7 \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/evalrun_67abd54d60ec8190832b46859da808f7 \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json"
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          run = client.evals.runs.retrieve(
-              run_id="run_id",
-              eval_id="eval_id",
-          )
-          print(run.id)
+          print(run)
+          
           """,
         javascript: """
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const run = await openai.evals.runs.retrieve(
             "evalrun_67abd54d60ec8190832b46859da808f7",
@@ -1224,48 +940,6 @@ namespace Azure.AI.Projects;
           );
           console.log(run);
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const run = await client.evals.runs.retrieve('run_id', { eval_id: 'eval_id' });
-          
-          console.log(run.id);
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.evals.runs.RunRetrieveParams;
-          import com.openai.models.evals.runs.RunRetrieveResponse;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  RunRetrieveParams params = RunRetrieveParams.builder()
-                      .evalId("eval_id")
-                      .runId("run_id")
-                      .build();
-                  RunRetrieveResponse run = client.evals().runs().retrieve(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          run = openai.evals.runs.retrieve("run_id", eval_id: "eval_id")
-          
-          puts(run)
           """,
       },
       response: """
@@ -1275,8 +949,8 @@ namespace Azure.AI.Projects;
           "eval_id": "eval_67abd54d9b0081909a86353f6fb9317a",
           "report_url": "https://platform.openai.com/evaluations/eval_67abd54d9b0081909a86353f6fb9317a?run_id=evalrun_67abd54d60ec8190832b46859da808f7",
           "status": "queued",
-          "model": "gpt-4o-mini",
-          "name": "gpt-4o-mini",
+          "model": "gpt-6-astra",
+          "name": "gpt-6-astra",
           "created_at": 1743092069,
           "result_counts": {
             "total": 0,
@@ -1438,11 +1112,8 @@ namespace Azure.AI.Projects;
                 }
               ]
             },
-            "model": "gpt-4o-mini",
+            "model": "gpt-6-astra",
             "sampling_params": {
-              "seed": 42,
-              "temperature": 1.0,
-              "top_p": 1.0,
               "max_completions_tokens": 2048
             }
           },
@@ -1459,35 +1130,46 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Evals.cancelEvalRun,
   "x-oaiMeta",
   #{
-    name: "Cancel eval run",
     group: "evals",
     path: "post",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/evalrun_67abd54d60ec8190832b46859da808f7/cancel \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/evalrun_67abd54d60ec8190832b46859da808f7/cancel \\
             -X POST \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json"
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          response = client.evals.runs.cancel(
-              run_id="run_id",
-              eval_id="eval_id",
-          )
-          print(response.id)
+          print(canceled_run)
+          
           """,
         javascript: """
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const canceledRun = await openai.evals.runs.cancel(
             "evalrun_67abd54d60ec8190832b46859da808f7",
@@ -1495,48 +1177,6 @@ namespace Azure.AI.Projects;
           );
           console.log(canceledRun);
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const response = await client.evals.runs.cancel('run_id', { eval_id: 'eval_id' });
-          
-          console.log(response.id);
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.evals.runs.RunCancelParams;
-          import com.openai.models.evals.runs.RunCancelResponse;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  RunCancelParams params = RunCancelParams.builder()
-                      .evalId("eval_id")
-                      .runId("run_id")
-                      .build();
-                  RunCancelResponse response = client.evals().runs().cancel(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          response = openai.evals.runs.cancel("run_id", eval_id: "eval_id")
-          
-          puts(response)
           """,
       },
       response: """
@@ -1546,8 +1186,8 @@ namespace Azure.AI.Projects;
           "eval_id": "eval_67abd54d9b0081909a86353f6fb9317a",
           "report_url": "https://platform.openai.com/evaluations/eval_67abd54d9b0081909a86353f6fb9317a?run_id=evalrun_67abd54d60ec8190832b46859da808f7",
           "status": "canceled",
-          "model": "gpt-4o-mini",
-          "name": "gpt-4o-mini",
+          "model": "gpt-6-astra",
+          "name": "gpt-6-astra",
           "created_at": 1743092069,
           "result_counts": {
             "total": 0,
@@ -1709,11 +1349,8 @@ namespace Azure.AI.Projects;
                 }
               ]
             },
-            "model": "gpt-4o-mini",
+            "model": "gpt-6-astra",
             "sampling_params": {
-              "seed": 42,
-              "temperature": 1.0,
-              "top_p": 1.0,
               "max_completions_tokens": 2048
             }
           },
@@ -1730,35 +1367,45 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Evals.getEvalRunOutputItems,
   "x-oaiMeta",
   #{
-    name: "Get eval run output items",
     group: "evals",
     path: "get",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/evals/egroup_67abd54d9b0081909a86353f6fb9317a/runs/erun_67abd54d60ec8190832b46859da808f7/output_items \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/evals/egroup_67abd54d9b0081909a86353f6fb9317a/runs/erun_67abd54d60ec8190832b46859da808f7/output_items \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json"
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          page = client.evals.runs.output_items.list(
-              run_id="run_id",
-              eval_id="eval_id",
-          )
-          page = page.data[0]
-          print(page.id)
+          print(output_items)
+          
           """,
         javascript: """
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const outputItems = await openai.evals.runs.outputItems.list(
             "egroup_67abd54d9b0081909a86353f6fb9317a",
@@ -1766,51 +1413,6 @@ namespace Azure.AI.Projects;
           );
           console.log(outputItems);
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          // Automatically fetches more pages as needed.
-          for await (const outputItemListResponse of client.evals.runs.outputItems.list('run_id', {
-            eval_id: 'eval_id',
-          })) {
-            console.log(outputItemListResponse.id);
-          }
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.evals.runs.outputitems.OutputItemListPage;
-          import com.openai.models.evals.runs.outputitems.OutputItemListParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  OutputItemListParams params = OutputItemListParams.builder()
-                      .evalId("eval_id")
-                      .runId("run_id")
-                      .build();
-                  OutputItemListPage page = client.evals().runs().outputItems().list(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          page = openai.evals.runs.output_items.list("run_id", eval_id: "eval_id")
-          
-          puts(page)
           """,
       },
       response: """
@@ -1898,7 +1500,7 @@ namespace Azure.AI.Projects;
                   }
                 ],
                 "finish_reason": "stop",
-                "model": "gpt-4o-mini-2024-07-18",
+                "model": "gpt-6-astra",
                 "usage": {
                   "total_tokens": 325,
                   "completion_tokens": 2,
@@ -1923,41 +1525,55 @@ namespace Azure.AI.Projects;
   }
 );
 
-@@extension(Azure.AI.Projects.Evals.getEvalRunOutputItems, "x-ms-list", true);
+@@extension(
+  Azure.AI.Projects.Evals.getEvalRunOutputItems,
+  "x-ms-list",
+  true
+);
 
 @@extension(
   Azure.AI.Projects.Evals.getEvalRunOutputItem,
   "x-oaiMeta",
   #{
-    name: "Get an output item of an eval run",
     group: "evals",
     path: "get",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/evalrun_67abd54d60ec8190832b46859da808f7/output_items/outputitem_67abd55eb6548190bb580745d5644a33 \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/evalrun_67abd54d60ec8190832b46859da808f7/output_items/outputitem_67abd55eb6548190bb580745d5644a33 \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json"
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          output_item = client.evals.runs.output_items.retrieve(
-              output_item_id="output_item_id",
-              eval_id="eval_id",
-              run_id="run_id",
-          )
-          print(output_item.id)
+          print(output_item)
+          
           """,
         javascript: """
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const outputItem = await openai.evals.runs.outputItems.retrieve(
             "outputitem_67abd55eb6548190bb580745d5644a33",
@@ -1968,52 +1584,6 @@ namespace Azure.AI.Projects;
           );
           console.log(outputItem);
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const outputItem = await client.evals.runs.outputItems.retrieve('output_item_id', {
-            eval_id: 'eval_id',
-            run_id: 'run_id',
-          });
-          
-          console.log(outputItem.id);
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.evals.runs.outputitems.OutputItemRetrieveParams;
-          import com.openai.models.evals.runs.outputitems.OutputItemRetrieveResponse;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  OutputItemRetrieveParams params = OutputItemRetrieveParams.builder()
-                      .evalId("eval_id")
-                      .runId("run_id")
-                      .outputItemId("output_item_id")
-                      .build();
-                  OutputItemRetrieveResponse outputItem = client.evals().runs().outputItems().retrieve(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          output_item = openai.evals.runs.output_items.retrieve("output_item_id", eval_id: "eval_id", run_id: "run_id")
-          
-          puts(output_item)
           """,
       },
       response: """
@@ -2098,7 +1668,7 @@ namespace Azure.AI.Projects;
               }
             ],
             "finish_reason": "stop",
-            "model": "gpt-4o-mini-2024-07-18",
+            "model": "gpt-6-astra",
             "usage": {
               "total_tokens": 325,
               "completion_tokens": 2,

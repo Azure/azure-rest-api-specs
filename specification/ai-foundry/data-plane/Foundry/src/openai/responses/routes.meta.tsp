@@ -12,7 +12,6 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Responses.createResponse,
   "x-oaiMeta",
   #{
-    name: "Create a model response",
     group: "responses",
     path: "create",
     examples: #[
@@ -20,22 +19,34 @@ namespace Azure.AI.Projects;
         title: "Text input",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/responses \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/responses \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
-                "model": "gpt-5.4",
+                "model": "gpt-6-astra",
                 "input": "Tell me a three sentence bedtime story about a unicorn."
               }'
             
             """,
           javascript: """
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             const response = await openai.responses.create({
-                model: "gpt-5.4",
+                model: "gpt-6-astra",
                 input: "Tell me a three sentence bedtime story about a unicorn."
             });
             
@@ -43,97 +54,55 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for response in client.responses.create():
-              print(response)
+            
+            print(response)
+            
             """,
           csharp: """
             using System;
             using OpenAI.Responses;
+            using Azure.Identity;
+            using OpenAI;
+            using System.ClientModel.Primitives;
+            
+            #pragma warning disable OPENAI001
+            
+            const string deploymentName = "<deployment-name>";
+            const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            
+            BearerTokenPolicy tokenPolicy = new(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
             
             OpenAIResponseClient client = new(
-                model: "gpt-5.4",
-                apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-            );
+                model: deploymentName,
+                authenticationPolicy: tokenPolicy,
+                options: new OpenAIClientOptions()
+                {
+                    Endpoint = new Uri($"{endpoint}"),
+                });
             
             OpenAIResponse response = client.CreateResponse("Tell me a three sentence bedtime story about a unicorn.");
             
             Console.WriteLine(response.GetOutputText());
             
             """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const response = await client.responses.create();
-            
-            console.log(response.id);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            	"github.com/openai/openai-go/responses"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	response, err := client.Responses.New(context.TODO(), responses.ResponseNewParams{})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", response.ID)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.responses.Response;
-            import com.openai.models.responses.ResponseCreateParams;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    Response response = client.responses().create();
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            response = openai.responses.create
-            
-            puts(response)
-            """,
         },
         response: """
           {
             "id": "resp_67ccd2bed1ec8190b14f964abc0542670bb6a6b452d3795b",
             "object": "response",
+            "access_programs": null,
             "created_at": 1741476542,
             "status": "completed",
             "completed_at": 1741476543,
@@ -141,7 +110,7 @@ namespace Azure.AI.Projects;
             "incomplete_details": null,
             "instructions": null,
             "max_output_tokens": null,
-            "model": "gpt-5.4",
+            "model": "gpt-6-astra",
             "output": [
               {
                 "type": "message",
@@ -152,7 +121,8 @@ namespace Azure.AI.Projects;
                   {
                     "type": "output_text",
                     "text": "In a peaceful grove beneath a silver moon, a unicorn named Lumina discovered a hidden pool that reflected the stars. As she dipped her horn into the water, the pool began to shimmer, revealing a pathway to a magical realm of endless night skies. Filled with wonder, Lumina whispered a wish for all who dream to find their own hidden magic, and as she glanced back, her hoofprints sparkled like stardust.",
-                    "annotations": []
+                    "annotations": [],
+                    "logprobs": []
                   }
                 ]
               }
@@ -177,7 +147,8 @@ namespace Azure.AI.Projects;
             "usage": {
               "input_tokens": 36,
               "input_tokens_details": {
-                "cached_tokens": 0
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
               },
               "output_tokens": 87,
               "output_tokens_details": {
@@ -195,11 +166,14 @@ namespace Azure.AI.Projects;
         title: "Image input",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/responses \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/responses \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
-                "model": "gpt-5.4",
+                "model": "gpt-6-astra",
                 "input": [
                   {
                     "role": "user",
@@ -217,11 +191,20 @@ namespace Azure.AI.Projects;
             """,
           javascript: """
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             const response = await openai.responses.create({
-                model: "gpt-5.4",
+                model: "gpt-6-astra",
                 input: [
                     {
                         role: "user",
@@ -241,25 +224,45 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for response in client.responses.create():
-              print(response)
+            
+            print(response)
+            
             """,
           csharp: """
             using System;
             using System.Collections.Generic;
             
             using OpenAI.Responses;
+            using Azure.Identity;
+            using OpenAI;
+            using System.ClientModel.Primitives;
+            
+            #pragma warning disable OPENAI001
+            
+            const string deploymentName = "<deployment-name>";
+            const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            
+            BearerTokenPolicy tokenPolicy = new(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
             
             OpenAIResponseClient client = new(
-                model: "gpt-5.4",
-                apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-            );
+                model: deploymentName,
+                authenticationPolicy: tokenPolicy,
+                options: new OpenAIClientOptions()
+                {
+                    Endpoint = new Uri($"{endpoint}"),
+                });
             
             List<ResponseItem> inputItems =
             [
@@ -276,74 +279,12 @@ namespace Azure.AI.Projects;
             Console.WriteLine(response.GetOutputText());
             
             """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const response = await client.responses.create();
-            
-            console.log(response.id);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            	"github.com/openai/openai-go/responses"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	response, err := client.Responses.New(context.TODO(), responses.ResponseNewParams{})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", response.ID)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.responses.Response;
-            import com.openai.models.responses.ResponseCreateParams;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    Response response = client.responses().create();
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            response = openai.responses.create
-            
-            puts(response)
-            """,
         },
         response: """
           {
             "id": "resp_67ccd3a9da748190baa7f1570fe91ac604becb25c45c1d41",
             "object": "response",
+            "access_programs": null,
             "created_at": 1741476777,
             "status": "completed",
             "completed_at": 1741476778,
@@ -351,7 +292,7 @@ namespace Azure.AI.Projects;
             "incomplete_details": null,
             "instructions": null,
             "max_output_tokens": null,
-            "model": "gpt-5.4",
+            "model": "gpt-6-astra",
             "output": [
               {
                 "type": "message",
@@ -362,7 +303,8 @@ namespace Azure.AI.Projects;
                   {
                     "type": "output_text",
                     "text": "The image depicts a scenic landscape with a wooden boardwalk or pathway leading through lush, green grass under a blue sky with some clouds. The setting suggests a peaceful natural area, possibly a park or nature reserve. There are trees and shrubs in the background.",
-                    "annotations": []
+                    "annotations": [],
+                    "logprobs": []
                   }
                 ]
               }
@@ -387,7 +329,8 @@ namespace Azure.AI.Projects;
             "usage": {
               "input_tokens": 328,
               "input_tokens_details": {
-                "cached_tokens": 0
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
               },
               "output_tokens": 52,
               "output_tokens_details": {
@@ -405,11 +348,14 @@ namespace Azure.AI.Projects;
         title: "File input",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/responses \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/responses \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
-                "model": "gpt-5.4",
+                "model": "gpt-6-astra",
                 "input": [
                   {
                     "role": "user",
@@ -417,7 +363,8 @@ namespace Azure.AI.Projects;
                       {"type": "input_text", "text": "what is in this file?"},
                       {
                         "type": "input_file",
-                        "file_url": "https://www.berkshirehathaway.com/letters/2024ltr.pdf"
+                        "file_url": "https://www.berkshirehathaway.com/letters/2024ltr.pdf",
+                        "detail": "auto"
                       }
                     ]
                   }
@@ -427,11 +374,20 @@ namespace Azure.AI.Projects;
             """,
           javascript: """
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             const response = await openai.responses.create({
-                model: "gpt-5.4",
+                model: "gpt-6-astra",
                 input: [
                     {
                         role: "user",
@@ -440,6 +396,7 @@ namespace Azure.AI.Projects;
                             {
                                 type: "input_file",
                                 file_url: "https://www.berkshirehathaway.com/letters/2024ltr.pdf",
+                                detail: "auto",
                             },
                         ],
                     },
@@ -450,83 +407,26 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-            )
-            for response in client.responses.create():
-              print(response)
-            """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const response = await client.responses.create();
-            
-            console.log(response.id);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            	"github.com/openai/openai-go/responses"
+                base_url=endpoint,
+                api_key=token_provider
             )
             
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	response, err := client.Responses.New(context.TODO(), responses.ResponseNewParams{})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", response.ID)
-            }
+            print(response)
             
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.responses.Response;
-            import com.openai.models.responses.ResponseCreateParams;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    Response response = client.responses().create();
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            response = openai.responses.create
-            
-            puts(response)
             """,
         },
         response: """
           {
             "id": "resp_686eef60237881a2bd1180bb8b13de430e34c516d176ff86",
             "object": "response",
+            "access_programs": null,
             "created_at": 1752100704,
             "status": "completed",
             "completed_at": 1752100705,
@@ -536,7 +436,7 @@ namespace Azure.AI.Projects;
             "instructions": null,
             "max_output_tokens": null,
             "max_tool_calls": null,
-            "model": "gpt-5.4",
+            "model": "gpt-6-astra",
             "output": [
               {
                 "id": "msg_686eef60d3e081a29283bdcbc4322fd90e34c516d176ff86",
@@ -603,7 +503,8 @@ namespace Azure.AI.Projects;
             "usage": {
               "input_tokens": 8438,
               "input_tokens_details": {
-                "cached_tokens": 0
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
               },
               "output_tokens": 398,
               "output_tokens_details": {
@@ -621,11 +522,14 @@ namespace Azure.AI.Projects;
         title: "Web search",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/responses \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/responses \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
-                "model": "gpt-5.4",
+                "model": "gpt-6-astra",
                 "tools": [{ "type": "web_search_preview" }],
                 "input": "What was a positive news story from today?"
               }'
@@ -633,11 +537,20 @@ namespace Azure.AI.Projects;
             """,
           javascript: """
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             const response = await openai.responses.create({
-                model: "gpt-5.4",
+                model: "gpt-6-astra",
                 tools: [{ type: "web_search_preview" }],
                 input: "What was a positive news story from today?",
             });
@@ -646,24 +559,44 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for response in client.responses.create():
-              print(response)
+            
+            print(response)
+            
             """,
           csharp: """
             using System;
             
             using OpenAI.Responses;
+            using Azure.Identity;
+            using OpenAI;
+            using System.ClientModel.Primitives;
+            
+            #pragma warning disable OPENAI001
+            
+            const string deploymentName = "<deployment-name>";
+            const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            
+            BearerTokenPolicy tokenPolicy = new(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
             
             OpenAIResponseClient client = new(
-                model: "gpt-5.4",
-                apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-            );
+                model: deploymentName,
+                authenticationPolicy: tokenPolicy,
+                options: new OpenAIClientOptions()
+                {
+                    Endpoint = new Uri($"{endpoint}"),
+                });
             
             string userInputText = "What was a positive news story from today?";
             
@@ -680,74 +613,12 @@ namespace Azure.AI.Projects;
             Console.WriteLine(response.GetOutputText());
             
             """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const response = await client.responses.create();
-            
-            console.log(response.id);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            	"github.com/openai/openai-go/responses"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	response, err := client.Responses.New(context.TODO(), responses.ResponseNewParams{})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", response.ID)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.responses.Response;
-            import com.openai.models.responses.ResponseCreateParams;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    Response response = client.responses().create();
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            response = openai.responses.create
-            
-            puts(response)
-            """,
         },
         response: """
           {
             "id": "resp_67ccf18ef5fc8190b16dbee19bc54e5f087bb177ab789d5c",
             "object": "response",
+            "access_programs": null,
             "created_at": 1741484430,
             "status": "completed",
             "completed_at": 1741484431,
@@ -755,7 +626,7 @@ namespace Azure.AI.Projects;
             "incomplete_details": null,
             "instructions": null,
             "max_output_tokens": null,
-            "model": "gpt-5.4",
+            "model": "gpt-6-astra",
             "output": [
               {
                 "type": "web_search_call",
@@ -793,7 +664,8 @@ namespace Azure.AI.Projects;
                         "url": "https://.../?utm_source=chatgpt.com",
                         "title": "..."
                       }
-                    ]
+                    ],
+                    "logprobs": []
                   }
                 ]
               }
@@ -831,7 +703,8 @@ namespace Azure.AI.Projects;
             "usage": {
               "input_tokens": 328,
               "input_tokens_details": {
-                "cached_tokens": 0
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
               },
               "output_tokens": 356,
               "output_tokens_details": {
@@ -849,11 +722,14 @@ namespace Azure.AI.Projects;
         title: "File search",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/responses \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/responses \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
-                "model": "gpt-5.4",
+                "model": "gpt-6-astra",
                 "tools": [{
                   "type": "file_search",
                   "vector_store_ids": ["vs_1234567890"],
@@ -865,11 +741,20 @@ namespace Azure.AI.Projects;
             """,
           javascript: """
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             const response = await openai.responses.create({
-                model: "gpt-5.4",
+                model: "gpt-6-astra",
                 tools: [{
                   type: "file_search",
                   vector_store_ids: ["vs_1234567890"],
@@ -882,24 +767,44 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for response in client.responses.create():
-              print(response)
+            
+            print(response)
+            
             """,
           csharp: """
             using System;
             
             using OpenAI.Responses;
+            using Azure.Identity;
+            using OpenAI;
+            using System.ClientModel.Primitives;
+            
+            #pragma warning disable OPENAI001
+            
+            const string deploymentName = "<deployment-name>";
+            const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            
+            BearerTokenPolicy tokenPolicy = new(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
             
             OpenAIResponseClient client = new(
-                model: "gpt-5.4",
-                apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-            );
+                model: deploymentName,
+                authenticationPolicy: tokenPolicy,
+                options: new OpenAIClientOptions()
+                {
+                    Endpoint = new Uri($"{endpoint}"),
+                });
             
             string userInputText = "What are the attributes of an ancient brown dragon?";
             
@@ -919,74 +824,12 @@ namespace Azure.AI.Projects;
             Console.WriteLine(response.GetOutputText());
             
             """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const response = await client.responses.create();
-            
-            console.log(response.id);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            	"github.com/openai/openai-go/responses"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	response, err := client.Responses.New(context.TODO(), responses.ResponseNewParams{})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", response.ID)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.responses.Response;
-            import com.openai.models.responses.ResponseCreateParams;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    Response response = client.responses().create();
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            response = openai.responses.create
-            
-            puts(response)
-            """,
         },
         response: """
           {
             "id": "resp_67ccf4c55fc48190b71bd0463ad3306d09504fb6872380d7",
             "object": "response",
+            "access_programs": null,
             "created_at": 1741485253,
             "status": "completed",
             "completed_at": 1741485254,
@@ -994,7 +837,7 @@ namespace Azure.AI.Projects;
             "incomplete_details": null,
             "instructions": null,
             "max_output_tokens": null,
-            "model": "gpt-5.4",
+            "model": "gpt-6-astra",
             "output": [
               {
                 "type": "file_search_call",
@@ -1063,7 +906,8 @@ namespace Azure.AI.Projects;
                         "file_id": "file-4wDz5b167pAf72nx1h9eiN",
                         "filename": "dragons.pdf"
                       }
-                    ]
+                    ],
+                    "logprobs": []
                   }
                 ]
               }
@@ -1101,7 +945,8 @@ namespace Azure.AI.Projects;
             "usage": {
               "input_tokens": 18307,
               "input_tokens_details": {
-                "cached_tokens": 0
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
               },
               "output_tokens": 348,
               "output_tokens_details": {
@@ -1119,11 +964,14 @@ namespace Azure.AI.Projects;
         title: "Streaming",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/responses \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/responses \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
-                "model": "gpt-5.4",
+                "model": "gpt-6-astra",
                 "instructions": "You are a helpful assistant.",
                 "input": "Hello!",
                 "stream": true
@@ -1131,22 +979,37 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for response in client.responses.create():
-              print(response)
+            
+            for event in response:
+              print(event)
+            
             """,
           javascript: """
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             const response = await openai.responses.create({
-                model: "gpt-5.4",
+                model: "gpt-6-astra",
                 instructions: "You are a helpful assistant.",
                 input: "Hello!",
                 stream: true,
@@ -1163,11 +1026,26 @@ namespace Azure.AI.Projects;
             using System.Threading.Tasks;
             
             using OpenAI.Responses;
+            using Azure.Identity;
+            using OpenAI;
+            using System.ClientModel.Primitives;
+            
+            #pragma warning disable OPENAI001
+            
+            const string deploymentName = "<deployment-name>";
+            const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            
+            BearerTokenPolicy tokenPolicy = new(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
             
             OpenAIResponseClient client = new(
-                model: "gpt-5.4",
-                apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-            );
+                model: deploymentName,
+                authenticationPolicy: tokenPolicy,
+                options: new OpenAIClientOptions()
+                {
+                    Endpoint = new Uri($"{endpoint}"),
+                });
             
             string userInputText = "Hello!";
             
@@ -1187,99 +1065,37 @@ namespace Azure.AI.Projects;
             }
             
             """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const response = await client.responses.create();
-            
-            console.log(response.id);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            	"github.com/openai/openai-go/responses"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	response, err := client.Responses.New(context.TODO(), responses.ResponseNewParams{})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", response.ID)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.responses.Response;
-            import com.openai.models.responses.ResponseCreateParams;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    Response response = client.responses().create();
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            response = openai.responses.create
-            
-            puts(response)
-            """,
         },
         response: """
           event: response.created
-          data: {"type":"response.created","response":{"id":"resp_67c9fdcecf488190bdd9a0409de3a1ec07b8b0ad4e5eb654","object":"response","created_at":1741290958,"status":"in_progress","error":null,"incomplete_details":null,"instructions":"You are a helpful assistant.","max_output_tokens":null,"model":"gpt-5.4","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"store":true,"temperature":1.0,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":1.0,"truncation":"disabled","usage":null,"user":null,"metadata":{}}}
+          data: {"type":"response.created","response":{"id":"resp_67c9fdcecf488190bdd9a0409de3a1ec07b8b0ad4e5eb654","object":"response","access_programs":null,"created_at":1741290958,"status":"in_progress","error":null,"incomplete_details":null,"instructions":"You are a helpful assistant.","max_output_tokens":null,"model":"gpt-6-astra","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"store":true,"temperature":1.0,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":1.0,"truncation":"disabled","usage":null,"user":null,"metadata":{}},"sequence_number":0}
           
           event: response.in_progress
-          data: {"type":"response.in_progress","response":{"id":"resp_67c9fdcecf488190bdd9a0409de3a1ec07b8b0ad4e5eb654","object":"response","created_at":1741290958,"status":"in_progress","error":null,"incomplete_details":null,"instructions":"You are a helpful assistant.","max_output_tokens":null,"model":"gpt-5.4","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"store":true,"temperature":1.0,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":1.0,"truncation":"disabled","usage":null,"user":null,"metadata":{}}}
+          data: {"type":"response.in_progress","response":{"id":"resp_67c9fdcecf488190bdd9a0409de3a1ec07b8b0ad4e5eb654","object":"response","access_programs":null,"created_at":1741290958,"status":"in_progress","error":null,"incomplete_details":null,"instructions":"You are a helpful assistant.","max_output_tokens":null,"model":"gpt-6-astra","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"store":true,"temperature":1.0,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":1.0,"truncation":"disabled","usage":null,"user":null,"metadata":{}},"sequence_number":1}
           
           event: response.output_item.added
-          data: {"type":"response.output_item.added","output_index":0,"item":{"id":"msg_67c9fdcf37fc8190ba82116e33fb28c507b8b0ad4e5eb654","type":"message","status":"in_progress","role":"assistant","content":[]}}
+          data: {"type":"response.output_item.added","output_index":0,"item":{"id":"msg_67c9fdcf37fc8190ba82116e33fb28c507b8b0ad4e5eb654","type":"message","status":"in_progress","role":"assistant","content":[]},"sequence_number":2}
           
           event: response.content_part.added
-          data: {"type":"response.content_part.added","item_id":"msg_67c9fdcf37fc8190ba82116e33fb28c507b8b0ad4e5eb654","output_index":0,"content_index":0,"part":{"type":"output_text","text":"","annotations":[]}}
+          data: {"type":"response.content_part.added","item_id":"msg_67c9fdcf37fc8190ba82116e33fb28c507b8b0ad4e5eb654","output_index":0,"content_index":0,"part":{"type":"output_text","text":"","annotations":[],"logprobs":[]},"sequence_number":3}
           
           event: response.output_text.delta
-          data: {"type":"response.output_text.delta","item_id":"msg_67c9fdcf37fc8190ba82116e33fb28c507b8b0ad4e5eb654","output_index":0,"content_index":0,"delta":"Hi"}
+          data: {"type":"response.output_text.delta","item_id":"msg_67c9fdcf37fc8190ba82116e33fb28c507b8b0ad4e5eb654","output_index":0,"content_index":0,"delta":"Hi","sequence_number":4,"logprobs":[]}
           
-          ...
+          : Intermediate response events omitted.
           
           event: response.output_text.done
-          data: {"type":"response.output_text.done","item_id":"msg_67c9fdcf37fc8190ba82116e33fb28c507b8b0ad4e5eb654","output_index":0,"content_index":0,"text":"Hi there! How can I assist you today?"}
+          data: {"type":"response.output_text.done","item_id":"msg_67c9fdcf37fc8190ba82116e33fb28c507b8b0ad4e5eb654","output_index":0,"content_index":0,"text":"Hi there! How can I assist you today?","sequence_number":10,"logprobs":[]}
           
           event: response.content_part.done
-          data: {"type":"response.content_part.done","item_id":"msg_67c9fdcf37fc8190ba82116e33fb28c507b8b0ad4e5eb654","output_index":0,"content_index":0,"part":{"type":"output_text","text":"Hi there! How can I assist you today?","annotations":[]}}
+          data: {"type":"response.content_part.done","item_id":"msg_67c9fdcf37fc8190ba82116e33fb28c507b8b0ad4e5eb654","output_index":0,"content_index":0,"part":{"type":"output_text","text":"Hi there! How can I assist you today?","annotations":[],"logprobs":[]},"sequence_number":11}
           
           event: response.output_item.done
-          data: {"type":"response.output_item.done","output_index":0,"item":{"id":"msg_67c9fdcf37fc8190ba82116e33fb28c507b8b0ad4e5eb654","type":"message","status":"completed","role":"assistant","content":[{"type":"output_text","text":"Hi there! How can I assist you today?","annotations":[]}]}}
+          data: {"type":"response.output_item.done","output_index":0,"item":{"id":"msg_67c9fdcf37fc8190ba82116e33fb28c507b8b0ad4e5eb654","type":"message","status":"completed","role":"assistant","content":[{"type":"output_text","text":"Hi there! How can I assist you today?","annotations":[],"logprobs":[]}]},"sequence_number":12}
           
           event: response.completed
-          data: {"type":"response.completed","response":{"id":"resp_67c9fdcecf488190bdd9a0409de3a1ec07b8b0ad4e5eb654","object":"response","created_at":1741290958,"status":"completed","error":null,"incomplete_details":null,"instructions":"You are a helpful assistant.","max_output_tokens":null,"model":"gpt-5.4","output":[{"id":"msg_67c9fdcf37fc8190ba82116e33fb28c507b8b0ad4e5eb654","type":"message","status":"completed","role":"assistant","content":[{"type":"output_text","text":"Hi there! How can I assist you today?","annotations":[]}]}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"store":true,"temperature":1.0,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":37,"output_tokens":11,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":48},"user":null,"metadata":{}}}
+          data: {"type":"response.completed","response":{"id":"resp_67c9fdcecf488190bdd9a0409de3a1ec07b8b0ad4e5eb654","object":"response","access_programs":null,"created_at":1741290958,"status":"completed","error":null,"incomplete_details":null,"instructions":"You are a helpful assistant.","max_output_tokens":null,"model":"gpt-6-astra","output":[{"id":"msg_67c9fdcf37fc8190ba82116e33fb28c507b8b0ad4e5eb654","type":"message","status":"completed","role":"assistant","content":[{"type":"output_text","text":"Hi there! How can I assist you today?","annotations":[],"logprobs":[]}]}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"store":true,"temperature":1.0,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":37,"output_tokens":11,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":48,"input_tokens_details":{"cached_tokens":0,"cache_write_tokens":0}},"user":null,"metadata":{}},"sequence_number":13}
+          
           
           """,
       },
@@ -1287,11 +1103,14 @@ namespace Azure.AI.Projects;
         title: "Functions",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/responses \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/responses \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
-                "model": "gpt-5.4",
+                "model": "gpt-6-astra",
                 "input": "What is the weather like in Boston today?",
                 "tools": [
                   {
@@ -1319,19 +1138,33 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for response in client.responses.create():
-              print(response)
+            
+            print(response)
+            
             """,
           javascript: """
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             const tools = [
                 {
@@ -1353,7 +1186,7 @@ namespace Azure.AI.Projects;
             ];
             
             const response = await openai.responses.create({
-                model: "gpt-5.4",
+                model: "gpt-6-astra",
                 tools: tools,
                 input: "What is the weather like in Boston today?",
                 tool_choice: "auto",
@@ -1365,11 +1198,26 @@ namespace Azure.AI.Projects;
           csharp: """
             using System;
             using OpenAI.Responses;
+            using Azure.Identity;
+            using OpenAI;
+            using System.ClientModel.Primitives;
+            
+            #pragma warning disable OPENAI001
+            
+            const string deploymentName = "<deployment-name>";
+            const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            
+            BearerTokenPolicy tokenPolicy = new(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
             
             OpenAIResponseClient client = new(
-                model: "gpt-5.4",
-                apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-            );
+                model: deploymentName,
+                authenticationPolicy: tokenPolicy,
+                options: new OpenAIClientOptions()
+                {
+                    Endpoint = new Uri($"{endpoint}"),
+                });
             
             ResponseTool getCurrentWeatherFunctionTool = ResponseTool.CreateFunctionTool(
                 functionName: "get_current_weather",
@@ -1404,74 +1252,12 @@ namespace Azure.AI.Projects;
             OpenAIResponse response = client.CreateResponse(userInputText, options);
             
             """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const response = await client.responses.create();
-            
-            console.log(response.id);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            	"github.com/openai/openai-go/responses"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	response, err := client.Responses.New(context.TODO(), responses.ResponseNewParams{})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", response.ID)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.responses.Response;
-            import com.openai.models.responses.ResponseCreateParams;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    Response response = client.responses().create();
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            response = openai.responses.create
-            
-            puts(response)
-            """,
         },
         response: """
           {
             "id": "resp_67ca09c5efe0819096d0511c92b8c890096610f474011cc0",
             "object": "response",
+            "access_programs": null,
             "created_at": 1741294021,
             "status": "completed",
             "completed_at": 1741294022,
@@ -1479,7 +1265,7 @@ namespace Azure.AI.Projects;
             "incomplete_details": null,
             "instructions": null,
             "max_output_tokens": null,
-            "model": "gpt-5.4",
+            "model": "gpt-6-astra",
             "output": [
               {
                 "type": "function_call",
@@ -1540,7 +1326,11 @@ namespace Azure.AI.Projects;
               "output_tokens_details": {
                 "reasoning_tokens": 0
               },
-              "total_tokens": 314
+              "total_tokens": 314,
+              "input_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
             },
             "user": null,
             "metadata": {}
@@ -1552,11 +1342,14 @@ namespace Azure.AI.Projects;
         title: "Reasoning",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/responses \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/responses \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
-                "model": "o3-mini",
+                "model": "gpt-6-astra",
                 "input": "How much wood would a woodchuck chuck?",
                 "reasoning": {
                   "effort": "high"
@@ -1566,10 +1359,19 @@ namespace Azure.AI.Projects;
             """,
           javascript: """
             import OpenAI from "openai";
-            const openai = new OpenAI();
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             const response = await openai.responses.create({
-                model: "o3-mini",
+                model: "gpt-6-astra",
                 input: "How much wood would a woodchuck chuck?",
                 reasoning: {
                   effort: "high"
@@ -1580,23 +1382,42 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for response in client.responses.create():
-              print(response)
+            
+            print(response)
+            
             """,
           csharp: """
             using System;
             using OpenAI.Responses;
+            using Azure.Identity;
+            using OpenAI;
+            using System.ClientModel.Primitives;
+            
+            #pragma warning disable OPENAI001
+            
+            const string deploymentName = "<deployment-name>";
+            const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            
+            BearerTokenPolicy tokenPolicy = new(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
             
             OpenAIResponseClient client = new(
-                model: "o3-mini",
-                apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-            );
+                model: deploymentName,
+                authenticationPolicy: tokenPolicy,
+                options: new OpenAIClientOptions()
+                {
+                    Endpoint = new Uri($"{endpoint}"),
+                });
             
             string userInputText = "How much wood would a woodchuck chuck?";
             
@@ -1613,74 +1434,12 @@ namespace Azure.AI.Projects;
             Console.WriteLine(response.GetOutputText());
             
             """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const response = await client.responses.create();
-            
-            console.log(response.id);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            	"github.com/openai/openai-go/responses"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	response, err := client.Responses.New(context.TODO(), responses.ResponseNewParams{})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", response.ID)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.responses.Response;
-            import com.openai.models.responses.ResponseCreateParams;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    Response response = client.responses().create();
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            response = openai.responses.create
-            
-            puts(response)
-            """,
         },
         response: """
           {
             "id": "resp_67ccd7eca01881908ff0b5146584e408072912b2993db808",
             "object": "response",
+            "access_programs": null,
             "created_at": 1741477868,
             "status": "completed",
             "completed_at": 1741477869,
@@ -1688,7 +1447,7 @@ namespace Azure.AI.Projects;
             "incomplete_details": null,
             "instructions": null,
             "max_output_tokens": null,
-            "model": "o1-2024-12-17",
+            "model": "gpt-6-astra",
             "output": [
               {
                 "type": "message",
@@ -1699,7 +1458,8 @@ namespace Azure.AI.Projects;
                   {
                     "type": "output_text",
                     "text": "The classic tongue twister...",
-                    "annotations": []
+                    "annotations": [],
+                    "logprobs": []
                   }
                 ]
               }
@@ -1724,7 +1484,8 @@ namespace Azure.AI.Projects;
             "usage": {
               "input_tokens": 81,
               "input_tokens_details": {
-                "cached_tokens": 0
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
               },
               "output_tokens": 1035,
               "output_tokens_details": {
@@ -1746,96 +1507,49 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Responses.deleteResponse,
   "x-oaiMeta",
   #{
-    name: "Delete a model response",
     group: "responses",
     examples: #{
       request: #{
         curl: """
-          curl -X DELETE https://api.openai.com/v1/responses/resp_123 \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl -X DELETE https://<foundry-resource>.services.ai.azure.com/openai/v1/responses/resp_123 \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY"
+              -H "Authorization: Bearer $AZURE_API_KEY"
           
           """,
         javascript: """
           import OpenAI from "openai";
-          const client = new OpenAI();
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const response = await client.responses.delete("resp_123");
           console.log(response);
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          client = OpenAI()
           
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          client.responses.delete(
-              "resp_677efb5139a88190b512bc3fef8e535d",
-          )
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
+          response = client.responses.delete("resp_123")
+          print(response)
           
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          await client.responses.delete('resp_677efb5139a88190b512bc3fef8e535d');
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	err := client.Responses.Delete(context.TODO(), "resp_677efb5139a88190b512bc3fef8e535d")
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.responses.ResponseDeleteParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  client.responses().delete("resp_677efb5139a88190b512bc3fef8e535d");
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          result = openai.responses.delete("resp_677efb5139a88190b512bc3fef8e535d")
-          
-          puts(result)
           """,
       },
       response: """
         {
-          "id": "resp_6786a1bec27481909a17d673315b29f6",
-          "object": "response",
+          "id": "resp_123",
+          "object": "response.deleted",
           "deleted": true
         }
         
@@ -1848,108 +1562,50 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Responses.getResponse,
   "x-oaiMeta",
   #{
-    name: "Get a model response",
     group: "responses",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/responses/resp_123 \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/responses/resp_123 \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY"
+              -H "Authorization: Bearer $AZURE_API_KEY"
           
           """,
         javascript: """
           import OpenAI from "openai";
-          const client = new OpenAI();
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const response = await client.responses.retrieve("resp_123");
           console.log(response);
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          client = OpenAI()
           
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          for response in client.responses.retrieve(
-              response_id="resp_677efb5139a88190b512bc3fef8e535d",
-          ):
-            print(response)
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
+          response = client.responses.retrieve("resp_123")
+          print(response)
           
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const response = await client.responses.retrieve('resp_677efb5139a88190b512bc3fef8e535d');
-          
-          console.log(response.id);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          	"github.com/openai/openai-go/responses"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	response, err := client.Responses.Get(
-          		context.TODO(),
-          		"resp_677efb5139a88190b512bc3fef8e535d",
-          		responses.ResponseGetParams{},
-          	)
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", response.ID)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.responses.Response;
-          import com.openai.models.responses.ResponseRetrieveParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  Response response = client.responses().retrieve("resp_677efb5139a88190b512bc3fef8e535d");
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          response = openai.responses.retrieve("resp_677efb5139a88190b512bc3fef8e535d")
-          
-          puts(response)
           """,
       },
       response: """
         {
           "id": "resp_67cb71b351908190a308f3859487620d06981a8637e6bc44",
           "object": "response",
+          "access_programs": null,
           "created_at": 1741386163,
           "status": "completed",
           "completed_at": 1741386164,
@@ -1957,7 +1613,7 @@ namespace Azure.AI.Projects;
           "incomplete_details": null,
           "instructions": null,
           "max_output_tokens": null,
-          "model": "gpt-4o-2024-08-06",
+          "model": "gpt-6-astra",
           "output": [
             {
               "type": "message",
@@ -1970,7 +1626,8 @@ namespace Azure.AI.Projects;
                   "text": "Silent circuits hum,
         Thoughts emerge in data streams—
         Digital dawn breaks.",
-                  "annotations": []
+                  "annotations": [],
+                  "logprobs": []
                 }
               ]
             }
@@ -1995,7 +1652,8 @@ namespace Azure.AI.Projects;
           "usage": {
             "input_tokens": 32,
             "input_tokens_details": {
-              "cached_tokens": 0
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
             },
             "output_tokens": 18,
             "output_tokens_details": {
@@ -2016,103 +1674,50 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Responses.cancelResponse,
   "x-oaiMeta",
   #{
-    name: "Cancel a response",
     group: "responses",
     examples: #{
       request: #{
         curl: """
-          curl -X POST https://api.openai.com/v1/responses/resp_123/cancel \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl -X POST https://<foundry-resource>.services.ai.azure.com/openai/v1/responses/resp_123/cancel \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY"
+              -H "Authorization: Bearer $AZURE_API_KEY"
           
           """,
         javascript: """
           import OpenAI from "openai";
-          const client = new OpenAI();
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const response = await client.responses.cancel("resp_123");
           console.log(response);
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          client = OpenAI()
           
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          response = client.responses.cancel(
-              "resp_677efb5139a88190b512bc3fef8e535d",
-          )
-          print(response.id)
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
+          response = client.responses.cancel("resp_123")
+          print(response)
           
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const response = await client.responses.cancel('resp_677efb5139a88190b512bc3fef8e535d');
-          
-          console.log(response.id);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	response, err := client.Responses.Cancel(context.TODO(), "resp_677efb5139a88190b512bc3fef8e535d")
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", response.ID)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.responses.Response;
-          import com.openai.models.responses.ResponseCancelParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  Response response = client.responses().cancel("resp_677efb5139a88190b512bc3fef8e535d");
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          response = openai.responses.cancel("resp_677efb5139a88190b512bc3fef8e535d")
-          
-          puts(response)
           """,
       },
       response: """
         {
           "id": "resp_67cb71b351908190a308f3859487620d06981a8637e6bc44",
           "object": "response",
+          "access_programs": null,
           "created_at": 1741386163,
           "status": "cancelled",
           "background": true,
@@ -2121,7 +1726,7 @@ namespace Azure.AI.Projects;
           "incomplete_details": null,
           "instructions": null,
           "max_output_tokens": null,
-          "model": "gpt-4o-2024-08-06",
+          "model": "gpt-6-astra",
           "output": [
             {
               "type": "message",
@@ -2134,7 +1739,8 @@ namespace Azure.AI.Projects;
                   "text": "Silent circuits hum,
         Thoughts emerge in data streams—
         Digital dawn breaks.",
-                  "annotations": []
+                  "annotations": [],
+                  "logprobs": []
                 }
               ]
             }
@@ -2170,104 +1776,43 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Responses.listInputItems,
   "x-oaiMeta",
   #{
-    name: "List input items",
     group: "responses",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/responses/resp_abc123/input_items \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/responses/resp_abc123/input_items \\
             -H "Content-Type: application/json" \\
-            -H "Authorization: Bearer $OPENAI_API_KEY"
+            -H "Authorization: Bearer $AZURE_API_KEY"
           
           """,
         javascript: """
           import OpenAI from "openai";
-          const client = new OpenAI();
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const response = await client.responses.inputItems.list("resp_123");
           console.log(response.data);
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          client = OpenAI()
           
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          page = client.responses.input_items.list(
-              response_id="response_id",
-          )
-          page = page.data[0]
-          print(page)
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
+          response = client.responses.input_items.list("resp_123")
+          print(response.data)
           
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          // Automatically fetches more pages as needed.
-          for await (const responseItem of client.responses.inputItems.list('response_id')) {
-            console.log(responseItem);
-          }
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          	"github.com/openai/openai-go/responses"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	page, err := client.Responses.InputItems.List(
-          		context.TODO(),
-          		"response_id",
-          		responses.InputItemListParams{},
-          	)
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", page)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.responses.inputitems.InputItemListPage;
-          import com.openai.models.responses.inputitems.InputItemListParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  InputItemListPage page = client.responses().inputItems().list("response_id");
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          page = openai.responses.input_items.list("response_id")
-          
-          puts(page)
           """,
       },
       response: """
@@ -2296,22 +1841,28 @@ namespace Azure.AI.Projects;
   }
 );
 
-@@extension(Azure.AI.Projects.Responses.listInputItems, "x-ms-list", true);
+@@extension(
+  Azure.AI.Projects.Responses.listInputItems,
+  "x-ms-list",
+  true
+);
 
 @@extension(
   Azure.AI.Projects.Responses.Compactconversation,
   "x-oaiMeta",
   #{
-    name: "Compact a response",
     group: "responses",
     examples: #{
       request: #{
         curl: """
-          curl -X POST https://api.openai.com/v1/responses/compact \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl -X POST https://<foundry-resource>.services.ai.azure.com/openai/v1/responses/compact \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
-                "model": "gpt-5.1-codex-max",
+                "model": "gpt-6-astra",
                 "input": [
                   {
                     "role": "user",
@@ -2337,12 +1888,21 @@ namespace Azure.AI.Projects;
           """,
         javascript: """
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           // Compact the previous response if you are running out of tokens
           const compactedResponse = await openai.responses.compact({
-            model: "gpt-5.1-codex-max",
+            model: "gpt-6-astra",
             input: [
               {
                 role: "user",
@@ -2371,84 +1931,19 @@ namespace Azure.AI.Projects;
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          compacted_response = client.responses.compact(
-              model="gpt-5.4",
-          )
-          print(compacted_response.id)
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
+          # Pass the compacted_response.output as input to the next request
+          print(compacted_response)
           
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const compactedResponse = await client.responses.compact({ model: 'gpt-5.4' });
-          
-          console.log(compactedResponse.id);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          	"github.com/openai/openai-go/responses"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	compactedResponse, err := client.Responses.Compact(context.TODO(), responses.ResponseCompactParams{
-          		Model: responses.ResponseCompactParamsModelGPT5_4,
-          	})
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", compactedResponse.ID)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.responses.CompactedResponse;
-          import com.openai.models.responses.ResponseCompactParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  ResponseCompactParams params = ResponseCompactParams.builder()
-                      .model(ResponseCompactParams.Model.GPT_5_4)
-                      .build();
-                  CompactedResponse compactedResponse = client.responses().compact(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          compacted_response = openai.responses.compact(model: :"gpt-5.4")
-          
-          puts(compacted_response)
           """,
       },
       response: """
@@ -2478,7 +1973,8 @@ namespace Azure.AI.Projects;
           "usage": {
             "input_tokens": 139,
             "input_tokens_details": {
-              "cached_tokens": 0
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
             },
             "output_tokens": 438,
             "output_tokens_details": {

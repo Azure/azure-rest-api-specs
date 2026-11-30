@@ -12,44 +12,56 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Embeddings.createEmbedding,
   "x-oaiMeta",
   #{
-    name: "Create embeddings",
     group: "embeddings",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/embeddings \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/embeddings \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json" \\
             -d '{
-              "input": "The food was delicious and the waiter...",
-              "model": "text-embedding-ada-002",
-              "encoding_format": "float"
+              "input": "Hello world",
+              "model": "text-embedding-3-small",
+              "encoding_format": "float",
+              "dimensions": 3
             }'
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          create_embedding_response = client.embeddings.create(
-              input="The quick brown fox jumped over the lazy dog",
-              model="text-embedding-3-small",
-          )
-          print(create_embedding_response.data)
+          
           """,
         javascript: """
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           async function main() {
             const embedding = await openai.embeddings.create({
-              model: "text-embedding-ada-002",
-              input: "The quick brown fox jumped over the lazy dog",
+              model: "text-embedding-3-small",
+              input: "Hello world",
               encoding_format: "float",
+              dimensions: 3,
             });
           
             console.log(embedding);
@@ -62,13 +74,29 @@ namespace Azure.AI.Projects;
           using System;
           
           using OpenAI.Embeddings;
+          using Azure.Identity;
+          using OpenAI;
+          using System.ClientModel.Primitives;
+          
+          #pragma warning disable OPENAI001
+          
+          const string deploymentName = "<deployment-name>";
+          const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          
+          BearerTokenPolicy tokenPolicy = new(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
           
           EmbeddingClient client = new(
-              model: "text-embedding-3-small",
-              apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-          );
+              model: deploymentName,
+              authenticationPolicy: tokenPolicy,
+              options: new OpenAIClientOptions()
+              {
+                  Endpoint = new Uri($"{endpoint}"),
+              });
           
-          OpenAIEmbedding embedding = client.GenerateEmbedding(input: "The quick brown fox jumped over the lazy dog");
+          EmbeddingGenerationOptions options = new() { Dimensions = 3 };
+          OpenAIEmbedding embedding = client.GenerateEmbedding(input: "Hello world", options: options);
           ReadOnlyMemory<float> vector = embedding.ToFloats();
           
           for (int i = 0; i < vector.Length; i++)
@@ -76,84 +104,6 @@ namespace Azure.AI.Projects;
               Console.WriteLine($"  [{i,4}] = {vector.Span[i]}");
           }
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const createEmbeddingResponse = await client.embeddings.create({
-            input: 'The quick brown fox jumped over the lazy dog',
-            model: 'text-embedding-3-small',
-          });
-          
-          console.log(createEmbeddingResponse.data);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	createEmbeddingResponse, err := client.Embeddings.New(context.TODO(), openai.EmbeddingNewParams{
-          		Input: openai.EmbeddingNewParamsInputUnion{
-          			OfString: openai.String("The quick brown fox jumped over the lazy dog"),
-          		},
-          		Model: openai.EmbeddingModelTextEmbedding3Small,
-          	})
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", createEmbeddingResponse.Data)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.embeddings.CreateEmbeddingResponse;
-          import com.openai.models.embeddings.EmbeddingCreateParams;
-          import com.openai.models.embeddings.EmbeddingModel;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  EmbeddingCreateParams params = EmbeddingCreateParams.builder()
-                      .input("The quick brown fox jumped over the lazy dog")
-                      .model(EmbeddingModel.TEXT_EMBEDDING_3_SMALL)
-                      .build();
-                  CreateEmbeddingResponse createEmbeddingResponse = client.embeddings().create(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          create_embedding_response = openai.embeddings.create(
-            input: "The quick brown fox jumped over the lazy dog",
-            model: :"text-embedding-3-small"
-          )
-          
-          puts(create_embedding_response)
           """,
       },
       response: """
@@ -163,18 +113,17 @@ namespace Azure.AI.Projects;
             {
               "object": "embedding",
               "embedding": [
-                0.0023064255,
-                -0.009327292,
-                .... (1536 floats total for ada-002)
-                -0.0028842222,
+                0.26726124,
+                0.53452248,
+                0.80178373
               ],
               "index": 0
             }
           ],
-          "model": "text-embedding-ada-002",
+          "model": "text-embedding-3-small",
           "usage": {
-            "prompt_tokens": 8,
-            "total_tokens": 8
+            "prompt_tokens": 2,
+            "total_tokens": 2
           }
         }
         

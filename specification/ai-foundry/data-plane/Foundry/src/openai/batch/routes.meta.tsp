@@ -12,31 +12,39 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Batches.listBatches,
   "x-oaiMeta",
   #{
-    name: "List batches",
     group: "batch",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/batches?limit=2 \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/batches?limit=2 \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json"
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          client = OpenAI()
           
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          page = client.batches.list()
-          page = page.data[0]
-          print(page.id)
+          client.batches.list()
+          
           """,
         javascript: """
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           async function main() {
             const list = await openai.batches.list();
@@ -48,69 +56,6 @@ namespace Azure.AI.Projects;
           
           main();
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          // Automatically fetches more pages as needed.
-          for await (const batch of client.batches.list()) {
-            console.log(batch.id);
-          }
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	page, err := client.Batches.List(context.TODO(), openai.BatchListParams{})
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", page)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.batches.BatchListPage;
-          import com.openai.models.batches.BatchListParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  BatchListPage page = client.batches().list();
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          page = openai.batches.list
-          
-          puts(page)
           """,
       },
       response: """
@@ -143,14 +88,13 @@ namespace Azure.AI.Projects;
               },
               "metadata": {
                 "customer_id": "user_123456789",
-                "batch_description": "Nightly job",
+                "batch_description": "Nightly job"
               }
-            },
-            { ... },
+            }
           ],
           "first_id": "batch_abc123",
-          "last_id": "batch_abc456",
-          "has_more": true
+          "last_id": "batch_abc123",
+          "has_more": false
         }
         
         """,
@@ -164,13 +108,15 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Batches.createBatch,
   "x-oaiMeta",
   #{
-    name: "Create batch",
     group: "batch",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/batches \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/batches \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json" \\
             -d '{
               "input_file_id": "file-abc123",
@@ -180,23 +126,30 @@ namespace Azure.AI.Projects;
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          batch = client.batches.create(
-              completion_window="24h",
-              endpoint="/v1/responses",
-              input_file_id="input_file_id",
-          )
-          print(batch.id)
+          
           """,
         javascript: """
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           async function main() {
             const batch = await openai.batches.create({
@@ -210,85 +163,6 @@ namespace Azure.AI.Projects;
           
           main();
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const batch = await client.batches.create({
-            completion_window: '24h',
-            endpoint: '/v1/responses',
-            input_file_id: 'input_file_id',
-          });
-          
-          console.log(batch.id);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	batch, err := client.Batches.New(context.TODO(), openai.BatchNewParams{
-          		CompletionWindow: openai.BatchNewParamsCompletionWindow24h,
-          		Endpoint:         openai.BatchNewParamsEndpointV1Responses,
-          		InputFileID:      "input_file_id",
-          	})
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", batch.ID)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.batches.Batch;
-          import com.openai.models.batches.BatchCreateParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  BatchCreateParams params = BatchCreateParams.builder()
-                      .completionWindow(BatchCreateParams.CompletionWindow._24H)
-                      .endpoint(BatchCreateParams.Endpoint.V1_RESPONSES)
-                      .inputFileId("input_file_id")
-                      .build();
-                  Batch batch = client.batches().create(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          batch = openai.batches.create(
-            completion_window: :"24h",
-            endpoint: :"/v1/responses",
-            input_file_id: "input_file_id"
-          )
-          
-          puts(batch)
           """,
       },
       response: """
@@ -318,7 +192,7 @@ namespace Azure.AI.Projects;
           },
           "metadata": {
             "customer_id": "user_123456789",
-            "batch_description": "Nightly eval job",
+            "batch_description": "Nightly eval job"
           }
         }
         
@@ -331,32 +205,39 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Batches.retrieveBatch,
   "x-oaiMeta",
   #{
-    name: "Retrieve batch",
     group: "batch",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/batches/batch_abc123 \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/batches/batch_abc123 \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json" \\
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          client = OpenAI()
           
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          batch = client.batches.retrieve(
-              "batch_id",
-          )
-          print(batch.id)
+          client.batches.retrieve("batch_abc123")
+          
           """,
         javascript: """
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           async function main() {
             const batch = await openai.batches.retrieve("batch_abc123");
@@ -366,68 +247,6 @@ namespace Azure.AI.Projects;
           
           main();
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const batch = await client.batches.retrieve('batch_id');
-          
-          console.log(batch.id);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	batch, err := client.Batches.Get(context.TODO(), "batch_id")
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", batch.ID)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.batches.Batch;
-          import com.openai.models.batches.BatchRetrieveParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  Batch batch = client.batches().retrieve("batch_id");
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          batch = openai.batches.retrieve("batch_id")
-          
-          puts(batch)
           """,
       },
       response: """
@@ -457,7 +276,7 @@ namespace Azure.AI.Projects;
           },
           "metadata": {
             "customer_id": "user_123456789",
-            "batch_description": "Nightly eval job",
+            "batch_description": "Nightly eval job"
           }
         }
         
@@ -470,33 +289,40 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Batches.cancelBatch,
   "x-oaiMeta",
   #{
-    name: "Cancel batch",
     group: "batch",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/batches/batch_abc123/cancel \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/batches/batch_abc123/cancel \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json" \\
             -X POST
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          client = OpenAI()
           
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          batch = client.batches.cancel(
-              "batch_id",
-          )
-          print(batch.id)
+          client.batches.cancel("batch_abc123")
+          
           """,
         javascript: """
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           async function main() {
             const batch = await openai.batches.cancel("batch_abc123");
@@ -506,68 +332,6 @@ namespace Azure.AI.Projects;
           
           main();
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const batch = await client.batches.cancel('batch_id');
-          
-          console.log(batch.id);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	batch, err := client.Batches.Cancel(context.TODO(), "batch_id")
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", batch.ID)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.batches.Batch;
-          import com.openai.models.batches.BatchCancelParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  Batch batch = client.batches().cancel("batch_id");
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          batch = openai.batches.cancel("batch_id")
-          
-          puts(batch)
           """,
       },
       response: """
@@ -597,7 +361,7 @@ namespace Azure.AI.Projects;
           },
           "metadata": {
             "customer_id": "user_123456789",
-            "batch_description": "Nightly eval job",
+            "batch_description": "Nightly eval job"
           }
         }
         

@@ -6,6 +6,8 @@
 
 import "../../common/openai-templates.tsp";
 import "@typespec/http";
+import "@azure-tools/openai-typespec/models/responses";
+import "@azure-tools/openai-typespec/models/common";
 import "@typespec/openapi";
 using TypeSpec.Http;
 using OpenAI;
@@ -13,4 +15,5 @@ using TypeSpec.OpenAPI;
 namespace Azure.AI.Projects;
 @route("openai/v1/responses")
 @tag("Responses")
-interface ResponsesGenerated {}
+interface ResponsesGenerated {
+}
