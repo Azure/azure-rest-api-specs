@@ -359,21 +359,6 @@ namespace JavaScriptToolCompatibility {
   "subagentType",
   "javascript"
 );
-@@clientName(
-  ManagedAgentVersionDefinitionBase.definition_source,
-  "definitionSource",
-  "javascript"
-);
-@@clientName(
-  ManagedAgentVersionDefinition.definition_source,
-  "definitionSource",
-  "javascript"
-);
-@@clientName(
-  ManagedAgentSessionSourceDefinition.definition_source,
-  "definitionSource",
-  "javascript"
-);
 
 // Python emitter creates enum values ENUM_1_G = "1g", ENUM_4_G = "4g" etc. Override it here as below.
 @@clientName(OpenAI.ContainerMemoryLimit.`1g`, exact("MEMORY_1GB"), "python");

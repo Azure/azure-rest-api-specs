@@ -49148,12 +49148,12 @@ components:
       discriminator:
         propertyName: kind
         mapping:
+          managed: '#/components/schemas/ManagedAgentDefinition'
           hosted: '#/components/schemas/HostedAgentDefinition'
           prompt: '#/components/schemas/PromptAgentDefinition'
           workflow: '#/components/schemas/WorkflowAgentDefinition'
           external: '#/components/schemas/ExternalAgentDefinition'
           container_app: '#/components/schemas/ContainerAppAgentDefinition'
-          managed: '#/components/schemas/ManagedAgentVersionDefinitionBase'
           voice: '#/components/schemas/VoiceAgentBaseDefinition'
     AgentDefinitionOptInKeys:
       type: string
@@ -52085,6 +52085,12 @@ components:
       allOf:
         - $ref: '#/components/schemas/OptimizationContext'
       description: Trace evidence for skill optimization, selected independently of feedback availability.
+    AgentVersionDefinition:
+      anyOf:
+        - $ref: '#/components/schemas/AgentDefinition'
+        - $ref: '#/components/schemas/ManagedAgentVersionDefinition'
+        - $ref: '#/components/schemas/ManagedAgentSessionSourceDefinition'
+      description: Existing Agent definitions and the two Managed version definition shapes. definition_source is Managed-version-only.
     AgentVersionObject:
       type: object
       required:
@@ -52133,7 +52139,7 @@ components:
           $ref: '#/components/schemas/FoundryTimestamp'
           description: The Unix timestamp (seconds) when the agent was created.
         definition:
-          $ref: '#/components/schemas/AgentDefinition'
+          $ref: '#/components/schemas/AgentVersionDefinition'
           description: The saved definition, including a Managed version's definition-source choice.
         draft:
           type: boolean
@@ -54397,8 +54403,8 @@ components:
           maxLength: 512
           description: A human-readable description of the agent.
         definition:
-          $ref: '#/components/schemas/AgentDefinition'
-          description: 'The agent definition. Creating the first Managed version also creates the owning Agent and its default identity if the Agent does not exist. Managed versions require definition_source: agent-source versions contain the full executable definition, while session-source versions omit executable fields.'
+          $ref: '#/components/schemas/AgentVersionDefinition'
+          description: The agent definition. Creating the first Managed version also creates the owning Agent and its default identity if the Agent does not exist. An agent-source Managed version contains the full executable definition; a session-source version declares only its kind and definition_source.
           x-ms-foundry-meta:
             conditional_previews:
               - A2AAgents=V1Preview
@@ -54547,8 +54553,8 @@ components:
           maxLength: 512
           description: A human-readable description of the agent.
         definition:
-          $ref: '#/components/schemas/AgentDefinition'
-          description: 'The agent definition. Creating the first Managed version also creates the owning Agent and its default identity if the Agent does not exist. Managed versions require definition_source: agent-source versions contain the full executable definition, while session-source versions omit executable fields.'
+          $ref: '#/components/schemas/AgentVersionDefinition'
+          description: The agent definition. Creating the first Managed version also creates the owning Agent and its default identity if the Agent does not exist. An agent-source Managed version contains the full executable definition; a session-source version declares only its kind and definition_source.
           x-ms-foundry-meta:
             conditional_previews:
               - A2AAgents=V1Preview
@@ -60210,9 +60216,6 @@ components:
         - model
         - harness
       properties:
-        rai_config:
-          $ref: '#/components/schemas/RaiConfig'
-          description: Configuration for Responsible AI (RAI) content filtering and safety features.
         kind:
           type: string
           enum:
@@ -60267,22 +60270,16 @@ components:
           items:
             $ref: '#/components/schemas/SkillReference'
           description: Authorized versioned Foundry Skill references.
+      allOf:
+        - $ref: '#/components/schemas/AgentDefinition'
       description: |-
-        The complete Managed definition, including the shared Agent definition fields.
+        The complete Managed definition, using the existing Agent definition base.
         Inline Sessions do not accept the version-only definition_source property.
         Mappable model controls stay here. Provider-specific model controls belong in model_configurations;
         execution-specific settings belong in harness. Shared placement does not guarantee backend support.
       x-ms-foundry-meta:
         required_previews:
           - ManagedAgents=V1Preview
-    ManagedAgentDefinitionSource:
-      anyOf:
-        - type: string
-        - type: string
-          enum:
-            - agent
-            - session
-      description: Where a saved Managed version obtains its executable definition.
     ManagedAgentIdentityBlueprint:
       type: object
       required:
@@ -60379,15 +60376,19 @@ components:
     ManagedAgentSessionSourceDefinition:
       type: object
       required:
+        - kind
         - definition_source
       properties:
+        kind:
+          type: string
+          enum:
+            - managed
+          description: The definition kind.
         definition_source:
           type: string
           enum:
             - session
           description: Every Session supplies its complete executable definition.
-      allOf:
-        - $ref: '#/components/schemas/ManagedAgentVersionDefinitionBase'
       description: A Managed version that requires a complete inline definition on every Session. No executable defaults are accepted.
       x-ms-foundry-meta:
         required_previews:
@@ -60397,7 +60398,7 @@ components:
       required:
         - model
         - harness
-        - definition_source
+        - kind
       properties:
         model:
           type: string
@@ -60448,39 +60449,21 @@ components:
           items:
             $ref: '#/components/schemas/SkillReference'
           description: Authorized versioned Foundry Skill references.
-        definition_source:
-          type: string
-          enum:
-            - agent
-          description: The version supplies the full definition.
-      allOf:
-        - $ref: '#/components/schemas/ManagedAgentVersionDefinitionBase'
-      description: The complete Managed definition with the source declaration used only by saved versions.
-      x-ms-foundry-meta:
-        required_previews:
-          - ManagedAgents=V1Preview
-    ManagedAgentVersionDefinitionBase:
-      type: object
-      required:
-        - kind
-        - definition_source
-      properties:
+        rai_config:
+          $ref: '#/components/schemas/RaiConfig'
+          description: Configuration for Responsible AI (RAI) content filtering and safety features.
         kind:
           type: string
           enum:
             - managed
-          description: The definition kind.
+          description: The definition kind, without adding a second Managed subtype to AgentDefinition.
         definition_source:
-          $ref: '#/components/schemas/ManagedAgentDefinitionSource'
-          description: Whether the version or each Session supplies the complete definition.
-      discriminator:
-        propertyName: definition_source
-        mapping:
-          agent: '#/components/schemas/ManagedAgentVersionDefinition'
-          session: '#/components/schemas/ManagedAgentSessionSourceDefinition'
-      allOf:
-        - $ref: '#/components/schemas/AgentDefinition'
-      description: A saved Managed version, discriminated by where its executable definition is supplied.
+          type: string
+          enum:
+            - agent
+          description: The version supplies the full definition. Omission selects agent source.
+          default: agent
+      description: The complete Managed definition with the source declaration used only by saved versions.
       x-ms-foundry-meta:
         required_previews:
           - ManagedAgents=V1Preview
@@ -111455,8 +111438,8 @@ components:
           maxLength: 512
           description: A human-readable description of the agent.
         definition:
-          $ref: '#/components/schemas/AgentDefinition'
-          description: 'The agent definition. Creating the first Managed version also creates the owning Agent and its default identity if the Agent does not exist. Managed versions require definition_source: agent-source versions contain the full executable definition, while session-source versions omit executable fields.'
+          $ref: '#/components/schemas/AgentVersionDefinition'
+          description: The agent definition. Creating the first Managed version also creates the owning Agent and its default identity if the Agent does not exist. An agent-source Managed version contains the full executable definition; a session-source version declares only its kind and definition_source.
           x-ms-foundry-meta:
             conditional_previews:
               - A2AAgents=V1Preview

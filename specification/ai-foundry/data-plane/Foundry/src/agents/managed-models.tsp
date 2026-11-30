@@ -14,15 +14,13 @@ const ManagedAgentsConditionalPreviews = #{
 };
 
 /**
- * The complete Managed definition, including the shared Agent definition fields.
+ * The complete Managed definition, using the existing Agent definition base.
  * Inline Sessions do not accept the version-only definition_source property.
  * Mappable model controls stay here. Provider-specific model controls belong in model_configurations;
  * execution-specific settings belong in harness. Shared placement does not guarantee backend support.
  */
 @extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
-model ManagedAgentDefinition {
-  ...OmitProperties<AgentDefinition, "kind">;
-
+model ManagedAgentDefinition extends AgentDefinition {
   /** The definition kind. */
   kind: AgentKind.managed;
 
@@ -67,44 +65,24 @@ model ManagedAgentDefinition {
   skills?: SkillReference[];
 }
 
-/** Where a saved Managed version obtains its executable definition. */
-union ManagedAgentDefinitionSource {
-  string,
-
-  /** The version contains the complete executable definition. */
-  agent: "agent",
-
-  /** Each Session supplies the complete executable definition. */
-  session: "session",
-}
-
-/** A saved Managed version, discriminated by where its executable definition is supplied. */
-#suppress "@azure-tools/typespec-azure-core/no-multiple-discriminator" "API review requires kind followed by definition_source so SDKs distinguish saved Managed definition sources."
+/** The complete Managed definition with the source declaration used only by saved versions. */
 @extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
-@discriminator("definition_source")
-model ManagedAgentVersionDefinitionBase extends AgentDefinition {
-  /** The definition kind. */
+model ManagedAgentVersionDefinition {
+  ...OmitProperties<ManagedAgentDefinition, "kind">;
+
+  /** The definition kind, without adding a second Managed subtype to AgentDefinition. */
   kind: AgentKind.managed;
 
-  /** Whether the version or each Session supplies the complete definition. */
-  definition_source: ManagedAgentDefinitionSource;
-}
-
-/** The complete Managed definition with the source declaration used only by saved versions. */
-#suppress "@azure-tools/typespec-azure-core/no-multiple-discriminator" "The agent-source subtype participates in the API-reviewed kind and definition_source hierarchy."
-@extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
-model ManagedAgentVersionDefinition extends ManagedAgentVersionDefinitionBase {
-  ...OmitProperties<ManagedAgentDefinition, "kind" | "rai_config">;
-
-  /** The version supplies the full definition. */
-  definition_source: "agent";
+  /** The version supplies the full definition. Omission selects agent source. */
+  definition_source?: "agent" = "agent";
 }
 
 /** A Managed version that requires a complete inline definition on every Session. No executable defaults are accepted. */
-#suppress "@azure-tools/typespec-azure-core/no-multiple-discriminator" "The session-source subtype participates in the API-reviewed kind and definition_source hierarchy."
 @extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
-model ManagedAgentSessionSourceDefinition
-  extends ManagedAgentVersionDefinitionBase {
+model ManagedAgentSessionSourceDefinition {
+  /** The definition kind. */
+  kind: AgentKind.managed;
+
   /** Every Session supplies its complete executable definition. */
   definition_source: "session";
 }
@@ -493,6 +471,14 @@ model ManagedAgentSessionResource extends AgentEndpointSession {
   /** The Unix timestamp in seconds when the Session expires, when an expiry is recorded. Omission does not imply the Hosted rolling 30-day policy. */
   @visibility(Lifecycle.Read)
   expires_at?: FoundryTimestamp;
+}
+
+/** Existing Agent definitions and the two Managed version definition shapes. definition_source is Managed-version-only. */
+#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "The source-only variant must not inherit executable fields; preserve the existing AgentDefinition hierarchy and omitted agent-source discriminator."
+union AgentVersionDefinition {
+  AgentDefinition,
+  ManagedAgentVersionDefinition,
+  ManagedAgentSessionSourceDefinition,
 }
 
 /** The kind of Session returned by an Agent endpoint. */
