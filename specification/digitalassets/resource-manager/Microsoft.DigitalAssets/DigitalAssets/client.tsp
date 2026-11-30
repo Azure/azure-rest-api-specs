@@ -42,8 +42,4 @@ using Microsoft.DigitalAssets;
 @@clientName(OperationalStatus, "DigitalAssetsOperationalStatus", "csharp");
 @@clientName(OperationalStatus.validUntil, "ExpiresOn", "csharp");
 @@clientName(ProvisioningState, "DigitalAssetsProvisioningState", "csharp");
-@@alternateType(
-  ZkpRollupUpdate.identity,
-  Azure.ResourceManager.CommonTypes.ManagedServiceIdentity,
-  "csharp"
-);
+@@clientName(ZkpRollupIdentityUpdate, "ZkpRollupIdentityPatch", "csharp");
