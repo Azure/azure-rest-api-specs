@@ -227,6 +227,12 @@ catalogs:
     '@azure/openapi-markdown':
       specifier: 0.9.4
       version: 0.9.4
+    '@github/copilot':
+      specifier: ^1.0.68
+      version: 1.0.113
+    '@github/copilot-sdk':
+      specifier: 1.0.0-beta.5
+      version: 1.0.0-beta.5
     '@js-temporal/polyfill':
       specifier: 0.5.1
       version: 0.5.1
@@ -322,7 +328,10 @@ catalogs:
       version: 5.1.0
     '@vitest/utils':
       specifier: ^5.0.0
-      version: 5.1.0
+      version: 5.1.1
+    adm-zip:
+      specifier: ^0.6.1
+      version: 0.6.1
     ajv:
       specifier: ^8.17.1
       version: 8.20.0
@@ -367,7 +376,7 @@ catalogs:
       version: 1.94.0
     oxlint-tsgolint:
       specifier: ^7.0.2001
-      version: 7.0.2007
+      version: 7.0.2008
     package-directory:
       specifier: ^8.2.0
       version: 8.2.0
@@ -388,7 +397,7 @@ catalogs:
       version: 4.1.0
     tinybench:
       specifier: ^6.0.0
-      version: 6.2.3
+      version: 6.2.4
     typescript:
       specifier: ~7.0.2
       version: 7.0.2
@@ -402,12 +411,16 @@ catalogs:
       specifier: ^18.0.0
       version: 18.2.0
     zod:
-      specifier: ^4.3.5
+      specifier: ^4.6.6
       version: 4.6.7
 
 overrides:
+  '@azure-tools/typespec-client-generator-cli>simple-git': 4.1.0
+  '@azure/avocado>minimatch': 11.0.9
   '@typespec/asset-emitter': 0.79.3
   get-uri: ^6.0.5
+  get-uri@6>basic-ftp: 6.2.4
+  glob@13>minimatch: 11.0.9
   js-yaml@^4.0.0: ^4.3.0
   lodash: ^4.18.1
   minimatch@^3.0.0: ^3.1.5
@@ -558,10 +571,10 @@ importers:
         version: 0.79.0
       oxlint:
         specifier: 'catalog:'
-        version: 1.94.0(oxlint-tsgolint@7.0.2007)
+        version: 1.94.0(oxlint-tsgolint@7.0.2008)
       oxlint-tsgolint:
         specifier: 'catalog:'
-        version: 7.0.2007
+        version: 7.0.2008
       prettier:
         specifier: 'catalog:'
         version: 3.10.1
@@ -577,9 +590,9 @@ importers:
       '@apidevtools/json-schema-ref-parser':
         specifier: 'catalog:'
         version: 16.0.8(@types/json-schema@7.0.15)
-      '@azure-tools/spec-gen-sdk-runner':
+      '@azure-tools/github-core':
         specifier: workspace:*
-        version: link:../eng/tools/spec-gen-sdk-runner
+        version: link:packages/github-core
       '@azure-tools/specs-shared':
         specifier: workspace:*
         version: link:shared
@@ -661,13 +674,92 @@ importers:
         version: 7.8.0
       '@vitest/utils':
         specifier: 'catalog:'
-        version: 5.1.0
+        version: 5.1.1
       semver:
         specifier: 'catalog:'
         version: 7.8.6
       tinybench:
         specifier: 'catalog:'
-        version: 6.2.3
+        version: 6.2.4
+
+  .github/packages/github-core:
+    devDependencies:
+      '@actions/core':
+        specifier: 'catalog:'
+        version: 3.0.1
+      '@actions/github':
+        specifier: 'catalog:'
+        version: 9.1.1
+      '@octokit/core':
+        specifier: 'catalog:'
+        version: 7.0.8
+      '@octokit/endpoint':
+        specifier: 'catalog:'
+        version: 11.0.5
+      '@octokit/openapi-webhooks-types':
+        specifier: 'catalog:'
+        version: 12.2.0
+      '@octokit/plugin-paginate-rest':
+        specifier: 'catalog:'
+        version: 16.0.0(@octokit/core@7.0.8)
+      '@octokit/plugin-rest-endpoint-methods':
+        specifier: 'catalog:'
+        version: 18.0.0(@octokit/core@7.0.8)
+      '@octokit/request-error':
+        specifier: 'catalog:'
+        version: 7.1.2
+      '@octokit/types':
+        specifier: 'catalog:'
+        version: 18.0.0
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+
+  .github/packages/github-sdk-breaking-change:
+    dependencies:
+      '@azure-tools/github-core':
+        specifier: workspace:*
+        version: link:../github-core
+      '@azure-tools/spec-gen-sdk-runner':
+        specifier: workspace:*
+        version: link:../../../eng/tools/spec-gen-sdk-runner
+      '@azure-tools/specs-shared':
+        specifier: workspace:*
+        version: link:../../shared
+      fflate:
+        specifier: 'catalog:'
+        version: 0.8.3
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@actions/core':
+        specifier: 'catalog:'
+        version: 3.0.1
+      '@actions/github':
+        specifier: 'catalog:'
+        version: 9.1.1
+      '@octokit/endpoint':
+        specifier: 'catalog:'
+        version: 11.0.5
+      '@octokit/openapi-webhooks-types':
+        specifier: 'catalog:'
+        version: 12.2.0
+      '@octokit/plugin-rest-endpoint-methods':
+        specifier: 'catalog:'
+        version: 18.0.0(@octokit/core@7.0.8)
+      '@octokit/request-error':
+        specifier: 'catalog:'
+        version: 7.1.2
+      '@octokit/types':
+        specifier: 'catalog:'
+        version: 18.0.0
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      marked:
+        specifier: 'catalog:'
+        version: 18.2.1
 
   .github/shared:
     dependencies:
@@ -716,13 +808,25 @@ importers:
         version: 7.8.6
       tinybench:
         specifier: 'catalog:'
-        version: 6.2.3
+        version: 6.2.4
 
   .github/skills/azure-typespec-assessment:
     dependencies:
       yaml:
         specifier: 'catalog:'
         version: 2.9.1
+
+  .github/skills/azure-typespec-author/agentic-doc-refinement:
+    dependencies:
+      '@github/copilot':
+        specifier: 'catalog:'
+        version: 1.0.113
+      '@github/copilot-sdk':
+        specifier: 'catalog:'
+        version: 1.0.0-beta.5
+      adm-zip:
+        specifier: 'catalog:'
+        version: 0.6.1
 
   eng/scripts:
     dependencies:
@@ -1436,6 +1540,66 @@ packages:
   '@ewoudenberg/difflib@0.1.0':
     resolution: {integrity: sha512-OU5P5mJyD3OoWYMWY+yIgwvgNS9cFAU10f+DDuvtogcWQOoJIsQ4Hy2McSfUfhKjq8L0FuWVb4Rt7kgA+XK86A==}
 
+  '@github/copilot-darwin-arm64@1.0.113':
+    resolution: {integrity: sha512-fJAVzvYdhP0tbvi+NJHwxCF/6e3EXyB8MzkNUNSBDewjo1pVWnY5NWlkz6pkwZ6jypwhxu/b3acsNVlcHvA3eg==}
+    cpu: [arm64]
+    os: [darwin]
+    hasBin: true
+
+  '@github/copilot-darwin-x64@1.0.113':
+    resolution: {integrity: sha512-HwI/IBjlPxcYAjgSykvikrFJw+WWVys2M6atvfp453BmborFm7worK+XdIS7rsmLZIgP4sy8p02xcdxdteRwuQ==}
+    cpu: [x64]
+    os: [darwin]
+    hasBin: true
+
+  '@github/copilot-linux-arm64@1.0.113':
+    resolution: {integrity: sha512-XYuDknYEs8lCrzgi7xFCLq/GdtyzqjVhH7++rE0k2PweoEJJmTKr+vR4bv79tD0Wt/ZEXiORDUrjZRHD8PSspg==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+    hasBin: true
+
+  '@github/copilot-linux-x64@1.0.113':
+    resolution: {integrity: sha512-VrNX0yu1236MDq2+c/6wnTk6UYyiHymbPQmX+lRajK6g7X1dTbrcUT8PCykfh+qkwNoWZgIJU4h66icEknRdnw==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+    hasBin: true
+
+  '@github/copilot-linuxmusl-arm64@1.0.113':
+    resolution: {integrity: sha512-rYlSjgxRd4xTmPNXgMSnaGfra4cWUbs8n+OXEgffg+yyfAtliKXQCcgZq9V0duwQ6ldQEzDD9EhpqaMbwg5RrQ==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+    hasBin: true
+
+  '@github/copilot-linuxmusl-x64@1.0.113':
+    resolution: {integrity: sha512-an/iQqtJSzXy9/jd2cRkeYY0PMsU5F5hOUYJzDUi6lU2BfJEN3XR6N6L11HMz/RoxL26UvS6YvKxA8JcW/GTHw==}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+    hasBin: true
+
+  '@github/copilot-sdk@1.0.0-beta.5':
+    resolution: {integrity: sha1-B4hS7rtYs03ZVwHY2k9M2nwj13g=}
+    engines: {node: '>=20.0.0'}
+
+  '@github/copilot-win32-arm64@1.0.113':
+    resolution: {integrity: sha512-cX/bMlF4AHXYHvi+0wXLcpF9VevcpH7snUxLXuzvSLSa6pUeewxLVfOrGLaeolU9SkMIgIGz/k/CJuYzhegciQ==}
+    cpu: [arm64]
+    os: [win32]
+    hasBin: true
+
+  '@github/copilot-win32-x64@1.0.113':
+    resolution: {integrity: sha512-9kSlxFPs19x3tagg58nSNgqElssGGuk2Y2m42b8lby0euhLDjzWv53Yy/YTp2CBUzYKmDcxLu5BANLhFcMp+RQ==}
+    cpu: [x64]
+    os: [win32]
+    hasBin: true
+
+  '@github/copilot@1.0.113':
+    resolution: {integrity: sha512-x7P0jgiXIYAJxNA3rnzrnAk6eTdsrjfk7FcaYeyaAOKack17j9C6z+HQLmzb2Sju7Mdf+I2y1k5wq4Wsmg5utg==}
+    hasBin: true
+
   '@inquirer/ansi@2.1.0':
     resolution: {integrity: sha512-63GU5AD9KhNbWM0jlhHoMJTEFck2upFOPxHlnCKf3xYTV3rjTUUQfodihmTnfYQzMLS29oy8lK/gA1eJgu4bhA==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
@@ -1914,33 +2078,33 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@oxlint-tsgolint/darwin-arm64@7.0.2007':
-    resolution: {integrity: sha512-bjNxPFyu1wNK74epHzXrtVLrj7oEuB8jQvJZDSia2d5EZ/0YgnyhI37E9U530IUZlNCqlTWjko1iT3CKAYF9+A==}
+  '@oxlint-tsgolint/darwin-arm64@7.0.2008':
+    resolution: {integrity: sha512-RXcQ439KXqspwHtw39825cyFmvrkOa1AA2CnqFNNG0pVJB0FdhpfQZsDLjRc/3Mt/uEG0MWOG50Hl09J2Ra9UA==}
     cpu: [arm64]
     os: [darwin]
 
-  '@oxlint-tsgolint/darwin-x64@7.0.2007':
-    resolution: {integrity: sha512-dCd7mzk2FeTaU46LLeXy5mQyEFICaPqlew/LpehNzEuL86D0jTYlwZHbibRqdRrvkSNgq1szz/7014FIHgyV1g==}
+  '@oxlint-tsgolint/darwin-x64@7.0.2008':
+    resolution: {integrity: sha512-4FpkHVDF1I4W0Owgsff8rDdf/XVcI9aoqflqyh3JiMCg7zCzWNkB0hfKMNjMDYDAeK/k1CNawAb7Y7mYGr/Xhg==}
     cpu: [x64]
     os: [darwin]
 
-  '@oxlint-tsgolint/linux-arm64@7.0.2007':
-    resolution: {integrity: sha512-qb0XUQXuTmQ8H++zsx/tQitG0/fU3BE16KGp1qXExeDgRzEc7WIlCuN1i+rmA40lty9gQs+x3a73BFODVhTZqA==}
+  '@oxlint-tsgolint/linux-arm64@7.0.2008':
+    resolution: {integrity: sha512-CmheyZowc+sbXlZ2ksFrbqR6Mnu+HHheZZKTP3FpDBe64eCp6DzSrjcR2VHRj6mC2UKF1ZO0J8Z1e9Bgji4kKw==}
     cpu: [arm64]
     os: [linux]
 
-  '@oxlint-tsgolint/linux-x64@7.0.2007':
-    resolution: {integrity: sha512-75vx0067HSgxq/HEZzlHwqhcujn3bshg43fVLTx604jZdZZMQfPVCcxTh2RTEShP7ACT1PRty6vboZlWh5RtEA==}
+  '@oxlint-tsgolint/linux-x64@7.0.2008':
+    resolution: {integrity: sha512-7by4bup5rF9q7i19G6zPDXgywBi3tFB6jGzefoc/BfleNS0Q/eleYpD2SDLmsXzN2hFpDrfAskx7H0WnUtKbtQ==}
     cpu: [x64]
     os: [linux]
 
-  '@oxlint-tsgolint/win32-arm64@7.0.2007':
-    resolution: {integrity: sha512-6zl7I+BvScfOPtnPtSEP5JA+z8NkDPGd47YnQChL5lLF/Dzs7Rasr1G+q0zGlQcP8OEgW43hW4QlUTXxPfD13Q==}
+  '@oxlint-tsgolint/win32-arm64@7.0.2008':
+    resolution: {integrity: sha512-u12UqT/xG64vXclqfe3/7I4j2mWSMZmXsMRBxbgmGfHaEfZUEzxl1QCNyx3TDM5OfsWWKH4dAHJtDRxTAiYA7A==}
     cpu: [arm64]
     os: [win32]
 
-  '@oxlint-tsgolint/win32-x64@7.0.2007':
-    resolution: {integrity: sha512-VptFHYhBm0SIWCUkx89hmTrKVOQsDg0iB1YE3EBlvRRtCHGUd3pU1kMxPBg1wOd83ZMmIn7zB6maBROtpmrP5g==}
+  '@oxlint-tsgolint/win32-x64@7.0.2008':
+    resolution: {integrity: sha512-Vjev4Ns8rdGa4Tb85ZsBkei0reLa77j3FNJsCKPo2gi5oTPK5O2eN42sim2ewoorgx7JQ3+49YuUKa1d6UKHPw==}
     cpu: [x64]
     os: [win32]
 
@@ -2225,9 +2389,6 @@ packages:
 
   '@simple-git/args-pathspec@1.0.4':
     resolution: {integrity: sha512-EtMX6XjRWSastG2SdkmSQByPtJ9dx/NIjnHbpQPCYt62j4RmSx5rgLTGpw0YCjF5h191gZOmBfheOT23cRSFdw==}
-
-  '@simple-git/argv-parser@1.1.1':
-    resolution: {integrity: sha512-Q9lBcfQ+VQCpQqGJFHe5yooOS5hGdLFFbJ5R+R5aDsnkPCahtn1hSkMcORX65J2Z5lxSkD0lQorMsncuBQxYUw==}
 
   '@simple-git/argv-parser@3.0.0':
     resolution: {integrity: sha512-MhLm6/9J7PiVZghJnaJG4tOc+rTotsSINJkjbUqZA7lYmYklOXdk+d0UZ8Pm8WFcMuxafx3oSUIYYYnPY92GTQ==}
@@ -2718,20 +2879,24 @@ packages:
       vite:
         optional: true
 
-  '@vitest/pretty-format@5.1.0':
-    resolution: {integrity: sha512-IRx5mc30CrFzyMNni6SZKQ1r53kv049Mcvvk0WbWcD6PUz/bFjG4zYv0KosQAeonPpGp5WxqYBMqdSOfJfvVWw==}
+  '@vitest/pretty-format@5.1.1':
+    resolution: {integrity: sha512-25VrNCa2fxNyRv7VTtYBjJnC7hQkAzDLuSWJb8kHJATfCPe+5YPferPPDrSO7pcxik4+cBo4IXS2H7rf4OOXgg==}
 
   '@vitest/spy@5.1.0':
     resolution: {integrity: sha512-2DPO5OMHWKrBngC+fCmTQqemNF0gidRhp3lxbBmRhW+M1XJrfgPpqNqWVevXtn2f2ufD5ZaR1B6B641aAlcX5A==}
 
-  '@vitest/utils@5.1.0':
-    resolution: {integrity: sha512-V+qgCwkvVw+s1t1S5TaoBHsLi5Sz/YmohCMoOu0mZ8ZQst2bKhRYARAQucWpVg8D0mv0x5MHcWXY5QdOsoiGBQ==}
+  '@vitest/utils@5.1.1':
+    resolution: {integrity: sha512-CtwJP89ozg9RLHb70HM9jwzHnzZDaLTCovwr313CSRM6IkwNuIcORlZluW0zVNkmjJWBxPRLpvjnX6XhztjS2w==}
 
   '@vue/reactivity@3.5.45':
     resolution: {integrity: sha512-WqkyubNWpI4OYBOipSrjIssMdJO8K1i9Zts/Wm8Er10/0msOEwCyWWWvZnAI7WW3kQsTong6DJp8Cbb+vd4cPA==}
 
   '@vue/shared@3.5.45':
     resolution: {integrity: sha512-ue9fgHmVNPlP7iW3+cxoBX/Cnlw53dHlVSw0JKGY6z1lObg8pHoj928M2nzG4/yVsMZ3NaRZ2s2z61uC16NDwQ==}
+
+  adm-zip@0.6.1:
+    resolution: {integrity: sha512-Xwrja8nx9e5o2N1my4DsKCeKpdrnACyr1wtbPxBDgGzKzKyE9kRtBFA8mWldI+RVlD7CBZNWY/wQ2+ydwOR6kQ==}
+    engines: {node: '>=14.0'}
 
   agent-base@7.1.4:
     resolution: {integrity: sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==}
@@ -2852,8 +3017,8 @@ packages:
     resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
     engines: {node: 18 || 20 || >=22}
 
-  basic-ftp@5.3.1:
-    resolution: {integrity: sha512-bopVNp6ugyA150DDuZfPFdt1KZ5a94ZDiwX4hMgZDzF+GttD80lEy8kj98kbyhLXnPvhtIo93mdnLIjpCAeeOw==}
+  basic-ftp@6.2.4:
+    resolution: {integrity: sha512-6ACKOQxSlv5xka4i03ujfncNr9qp5yZNK3u0+yUFTAU4HfG5AeztCC9+R1I9dm8oq+1vt4RZ7cIRTBrdHqL2mw==}
     engines: {node: '>=10.0.0'}
 
   before-after-hook@4.0.0:
@@ -3695,10 +3860,6 @@ packages:
     engines: {node: '>=4.0.0'}
     hasBin: true
 
-  minimatch@10.2.6:
-    resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
-    engines: {node: 18 || 20 || >=22}
-
   minimatch@11.0.9:
     resolution: {integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==}
     engines: {node: 20 || >=22}
@@ -3822,8 +3983,8 @@ packages:
       vite-plus:
         optional: true
 
-  oxlint-tsgolint@7.0.2007:
-    resolution: {integrity: sha512-i8X2qf6VVqFzoNVP34joMKuZpO6T2uXMOgKJaSPFc6p+E3FTnbIGPRbI8K4ZApmtDTMu2CIeGfpzeK1zzGwfnA==}
+  oxlint-tsgolint@7.0.2008:
+    resolution: {integrity: sha512-QuRK+gdriCwpOs+1PGq6/aImEEEK+EClNptdVtI0y4bDOhJ0uH/v3noz+yPKe+DYOTdkej75/5f3ouOGP5EGrQ==}
     hasBin: true
 
   oxlint@1.94.0:
@@ -4056,9 +4217,6 @@ packages:
     resolution: {integrity: sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw==}
     engines: {node: '>=14'}
 
-  simple-git@3.36.0:
-    resolution: {integrity: sha512-cGQjLjK8bxJw4QuYT7gxHw3/IouVESbhahSsHrX97MzCL1gu2u7oy38W6L2ZIGECEfIBG4BabsWDPjBxJENv9Q==}
-
   simple-git@4.1.0:
     resolution: {integrity: sha512-FZJESy4Vxahk4eOadmRsWF5TjhCrfpDP563j8jAMbMEi/phIHPDgzN/tDkRIZ2GyQdLKEeXMPXqA8hhWjAdQZA==}
 
@@ -4177,8 +4335,8 @@ packages:
     peerDependencies:
       tslib: ^2
 
-  tinybench@6.2.3:
-    resolution: {integrity: sha512-Al01C2JIBnO2CXCAPbpAl6sUiOZHeThGtHYNTa51JRw9PyWOCdr+9Ong05R4qg/Sk3+H645E8ov1h2c58ityNw==}
+  tinybench@6.2.4:
+    resolution: {integrity: sha512-SQ52jEncXxbMCzJuY2A/jGIbbAu6NYsBWW7grz2pNE+EnzQdoGaoBfpk4qC/opE7qiUcGmGgaGIz5EoHdS1O9w==}
     engines: {node: '>=20.0.0'}
 
   tinyexec@1.3.1:
@@ -4389,6 +4547,10 @@ packages:
   vscode-jsonrpc@3.6.2:
     resolution: {integrity: sha512-T24Jb5V48e4VgYliUXMnZ379ItbrXgOimweKaJshD84z+8q7ZOZjJan0MeDe+Ugb+uqERDVV8SBmemaGMSMugA==}
     engines: {node: '>=4.0.0 || >=6.0.0'}
+
+  vscode-jsonrpc@8.2.1:
+    resolution: {integrity: sha1-oyLMDx2X95T/2cTNKomKC94JfzQ=}
+    engines: {node: '>=14.0.0'}
 
   vscode-languageserver-protocol@3.18.5:
     resolution: {integrity: sha512-FW4fBMzZ99N8xeob4py0l050wgCoRgTpEq5Xcsb9lM1bc29UKGR/wSV+4knaqFxssFHajy7OzNiKP/m3U1ZEuA==}
@@ -4793,7 +4955,7 @@ snapshots:
       dotenv: 16.6.1
       prompt-sync: 4.2.0
       shell-quote: 1.12.0
-      simple-git: 3.36.0
+      simple-git: 4.1.0
       yaml: 2.9.1
       yargs: 17.7.3
     transitivePeerDependencies:
@@ -4862,7 +5024,7 @@ snapshots:
       glob: 13.0.7
       js-yaml: 5.5.0
       jsonpath-plus: 10.4.0
-      minimatch: 10.2.6
+      minimatch: 11.0.9
       node-object-hash: 3.1.1
       yaml: 2.9.1
       yargs: 15.4.1
@@ -4998,6 +5160,49 @@ snapshots:
   '@ewoudenberg/difflib@0.1.0':
     dependencies:
       heap: 0.2.7
+
+  '@github/copilot-darwin-arm64@1.0.113':
+    optional: true
+
+  '@github/copilot-darwin-x64@1.0.113':
+    optional: true
+
+  '@github/copilot-linux-arm64@1.0.113':
+    optional: true
+
+  '@github/copilot-linux-x64@1.0.113':
+    optional: true
+
+  '@github/copilot-linuxmusl-arm64@1.0.113':
+    optional: true
+
+  '@github/copilot-linuxmusl-x64@1.0.113':
+    optional: true
+
+  '@github/copilot-sdk@1.0.0-beta.5':
+    dependencies:
+      '@github/copilot': 1.0.113
+      vscode-jsonrpc: 8.2.1
+      zod: 4.6.7
+
+  '@github/copilot-win32-arm64@1.0.113':
+    optional: true
+
+  '@github/copilot-win32-x64@1.0.113':
+    optional: true
+
+  '@github/copilot@1.0.113':
+    dependencies:
+      detect-libc: 2.1.2
+    optionalDependencies:
+      '@github/copilot-darwin-arm64': 1.0.113
+      '@github/copilot-darwin-x64': 1.0.113
+      '@github/copilot-linux-arm64': 1.0.113
+      '@github/copilot-linux-x64': 1.0.113
+      '@github/copilot-linuxmusl-arm64': 1.0.113
+      '@github/copilot-linuxmusl-x64': 1.0.113
+      '@github/copilot-win32-arm64': 1.0.113
+      '@github/copilot-win32-x64': 1.0.113
 
   '@inquirer/ansi@2.1.0': {}
 
@@ -5446,22 +5651,22 @@ snapshots:
   '@oxfmt/binding-win32-x64-msvc@0.79.0':
     optional: true
 
-  '@oxlint-tsgolint/darwin-arm64@7.0.2007':
+  '@oxlint-tsgolint/darwin-arm64@7.0.2008':
     optional: true
 
-  '@oxlint-tsgolint/darwin-x64@7.0.2007':
+  '@oxlint-tsgolint/darwin-x64@7.0.2008':
     optional: true
 
-  '@oxlint-tsgolint/linux-arm64@7.0.2007':
+  '@oxlint-tsgolint/linux-arm64@7.0.2008':
     optional: true
 
-  '@oxlint-tsgolint/linux-x64@7.0.2007':
+  '@oxlint-tsgolint/linux-x64@7.0.2008':
     optional: true
 
-  '@oxlint-tsgolint/win32-arm64@7.0.2007':
+  '@oxlint-tsgolint/win32-arm64@7.0.2008':
     optional: true
 
-  '@oxlint-tsgolint/win32-x64@7.0.2007':
+  '@oxlint-tsgolint/win32-x64@7.0.2008':
     optional: true
 
   '@oxlint/binding-android-arm-eabi@1.94.0':
@@ -5649,10 +5854,6 @@ snapshots:
   '@sec-ant/readable-stream@0.4.1': {}
 
   '@simple-git/args-pathspec@1.0.4': {}
-
-  '@simple-git/argv-parser@1.1.1':
-    dependencies:
-      '@simple-git/args-pathspec': 1.0.4
 
   '@simple-git/argv-parser@3.0.0':
     dependencies:
@@ -6224,15 +6425,15 @@ snapshots:
     optionalDependencies:
       vite: 8.3.8(@types/node@26.6.6)(yaml@2.9.1)
 
-  '@vitest/pretty-format@5.1.0':
+  '@vitest/pretty-format@5.1.1':
     dependencies:
       tinyrainbow: 3.2.0
 
   '@vitest/spy@5.1.0': {}
 
-  '@vitest/utils@5.1.0':
+  '@vitest/utils@5.1.1':
     dependencies:
-      '@vitest/pretty-format': 5.1.0
+      '@vitest/pretty-format': 5.1.1
       convert-source-map: 2.0.0
       tinyrainbow: 3.2.0
 
@@ -6241,6 +6442,8 @@ snapshots:
       '@vue/shared': 3.5.45
 
   '@vue/shared@3.5.45': {}
+
+  adm-zip@0.6.1: {}
 
   agent-base@7.1.4: {}
 
@@ -6341,7 +6544,7 @@ snapshots:
 
   balanced-match@4.0.4: {}
 
-  basic-ftp@5.3.1: {}
+  basic-ftp@6.2.4: {}
 
   before-after-hook@4.0.0: {}
 
@@ -6838,7 +7041,7 @@ snapshots:
 
   get-uri@6.0.5:
     dependencies:
-      basic-ftp: 5.3.1
+      basic-ftp: 6.2.4
       data-uri-to-buffer: 6.0.2
       debug: 4.4.3
     transitivePeerDependencies:
@@ -6850,7 +7053,7 @@ snapshots:
 
   glob@13.0.7:
     dependencies:
-      minimatch: 10.2.6
+      minimatch: 11.0.9
       minipass: 7.1.3
       path-scurry: 2.0.2
 
@@ -7233,10 +7436,6 @@ snapshots:
 
   mime@2.6.0: {}
 
-  minimatch@10.2.6:
-    dependencies:
-      brace-expansion: 5.0.13
-
   minimatch@11.0.9:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
@@ -7380,16 +7579,16 @@ snapshots:
       '@oxfmt/binding-win32-ia32-msvc': 0.79.0
       '@oxfmt/binding-win32-x64-msvc': 0.79.0
 
-  oxlint-tsgolint@7.0.2007:
+  oxlint-tsgolint@7.0.2008:
     optionalDependencies:
-      '@oxlint-tsgolint/darwin-arm64': 7.0.2007
-      '@oxlint-tsgolint/darwin-x64': 7.0.2007
-      '@oxlint-tsgolint/linux-arm64': 7.0.2007
-      '@oxlint-tsgolint/linux-x64': 7.0.2007
-      '@oxlint-tsgolint/win32-arm64': 7.0.2007
-      '@oxlint-tsgolint/win32-x64': 7.0.2007
+      '@oxlint-tsgolint/darwin-arm64': 7.0.2008
+      '@oxlint-tsgolint/darwin-x64': 7.0.2008
+      '@oxlint-tsgolint/linux-arm64': 7.0.2008
+      '@oxlint-tsgolint/linux-x64': 7.0.2008
+      '@oxlint-tsgolint/win32-arm64': 7.0.2008
+      '@oxlint-tsgolint/win32-x64': 7.0.2008
 
-  oxlint@1.94.0(oxlint-tsgolint@7.0.2007):
+  oxlint@1.94.0(oxlint-tsgolint@7.0.2008):
     optionalDependencies:
       '@oxlint/binding-android-arm-eabi': 1.94.0
       '@oxlint/binding-android-arm64': 1.94.0
@@ -7410,7 +7609,7 @@ snapshots:
       '@oxlint/binding-win32-arm64-msvc': 1.94.0
       '@oxlint/binding-win32-ia32-msvc': 1.94.0
       '@oxlint/binding-win32-x64-msvc': 1.94.0
-      oxlint-tsgolint: 7.0.2007
+      oxlint-tsgolint: 7.0.2008
 
   p-limit@2.3.0:
     dependencies:
@@ -7648,16 +7847,6 @@ snapshots:
 
   signal-exit@4.1.0: {}
 
-  simple-git@3.36.0:
-    dependencies:
-      '@kwsites/file-exists': 1.1.1
-      '@kwsites/promise-deferred': 1.1.1
-      '@simple-git/args-pathspec': 1.0.4
-      '@simple-git/argv-parser': 1.1.1
-      debug: 4.4.3
-    transitivePeerDependencies:
-      - supports-color
-
   simple-git@4.1.0:
     dependencies:
       '@kwsites/file-exists': 1.1.1
@@ -7807,7 +7996,7 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  tinybench@6.2.3: {}
+  tinybench@6.2.4: {}
 
   tinyexec@1.3.1: {}
 
@@ -7958,7 +8147,7 @@ snapshots:
       obug: 3.0.0
       picomatch: 4.0.7
       std-env: 4.3.0
-      tinybench: 6.2.3
+      tinybench: 6.2.4
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
       vite: 8.3.8(@types/node@26.6.6)(yaml@2.9.1)
@@ -7972,6 +8161,8 @@ snapshots:
   vscode-jsonrpc@10.0.0: {}
 
   vscode-jsonrpc@3.6.2: {}
+
+  vscode-jsonrpc@8.2.1: {}
 
   vscode-languageserver-protocol@3.18.5:
     dependencies:
