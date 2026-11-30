@@ -1268,14 +1268,14 @@ interface MosaicSearchesPoint {
       @pattern(".*")
       searchId: string;
 
-      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
       /**
        * Longitude
        */
       @path
       longitude: float32;
 
-      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
       /**
        * Latitude
        */
@@ -1323,14 +1323,14 @@ interface MosaicSearchesPointWithAssets {
       @pattern(".*")
       searchId: string;
 
-      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
       /**
        * Longitude
        */
       @path
       longitude: float32;
 
-      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
       /**
        * Latitude
        */

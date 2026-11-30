@@ -111,11 +111,11 @@ union Items {
   @doc("CorentTech Item")
   CorentTech: "CorentTech",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @doc("ServerAssessmentV1")
   ServerAssessmentV1: "ServerAssessmentV1",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @doc("ServerMigration_Replication")
   ServerMigration_Replication: "ServerMigration_Replication",
 

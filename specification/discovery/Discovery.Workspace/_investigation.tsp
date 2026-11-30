@@ -93,12 +93,12 @@ union DiscoveryEngineStatus {
 @doc("Working memory entry type.")
 @added(Versions.`2026-02-01-preview`)
 union WorkingMemoryEntryType {
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Thought */
   @removed(Versions.`2026-06-01`)
   thought: "thought",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Thought */
   @added(Versions.`2026-06-01`)
   Thought: "Thought",

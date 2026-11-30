@@ -112,11 +112,11 @@ model JobState {
   /** last updated date and time */
   lastUpdatedDateTime: utcDateTime;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** status */
   status: State;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** errors */
   errors?: Array<Error>;
 
@@ -126,7 +126,7 @@ model JobState {
 
 /** job errors */
 model JobErrors {
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** errors */
   errors: Array<Error>;
 }
@@ -172,7 +172,7 @@ model PreBuiltResult {
   /** Errors by document id. */
   errors: Array<DocumentError>;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** statistics */
   statistics?: RequestStatistics;
 
@@ -952,11 +952,11 @@ model Conversation {
   /** Language of the conversation item in BCP-47 format. */
   language: string;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** modality */
   modality: InputModality;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** domain */
   domain?: ConversationDomain;
 }

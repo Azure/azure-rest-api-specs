@@ -780,19 +780,19 @@ union PiiCategoriesExclude {
   /** UA Passport Number International */
   UAPassportNumberInternational: "UAPassportNumberInternational",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Organization */
   Organization: "Organization",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Email */
   Email: "Email",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** URL */
   URL: "URL",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Age */
   Age: "Age",
 
@@ -802,15 +802,15 @@ union PiiCategoriesExclude {
   /** IP Address */
   IPAddress: "IPAddress",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Date */
   Date: "Date",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Person */
   Person: "Person",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Address */
   Address: "Address",
 
@@ -830,7 +830,7 @@ union PiiCategoriesExclude {
   @added(Versions.v2025_11_01)
   DriversLicenseNumber: "DriversLicenseNumber",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Neighborhood */
   @added(Versions.v2026_05_15_preview)
   Neighborhood: "Neighborhood",
@@ -839,12 +839,12 @@ union PiiCategoriesExclude {
   @added(Versions.v2025_11_01)
   SortCode: "SortCode",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** PIN */
   @added(Versions.v2026_05_01)
   PIN: "PIN",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** VIN */
   @added(Versions.v2026_05_15_preview)
   VIN: "VIN",
@@ -873,7 +873,7 @@ union PiiCategoriesExclude {
   @added(Versions.v2026_05_01)
   GovernmentIssuedId: "GovernmentIssuedId",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Password */
   @added(Versions.v2026_05_01)
   Password: "Password",
@@ -902,22 +902,22 @@ union PiiCategoriesExclude {
   @added(Versions.v2026_05_01)
   MedicareBeneficiaryId: "USMedicareBeneficiaryId",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Location */
   @added(Versions.v2026_05_01)
   Location: "Location",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** City */
   @added(Versions.v2026_05_01)
   City: "City",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** State */
   @added(Versions.v2026_05_01)
   State: "State",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Airport */
   @added(Versions.v2026_05_01)
   Airport: "Airport",

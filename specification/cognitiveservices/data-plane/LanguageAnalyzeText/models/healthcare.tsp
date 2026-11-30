@@ -137,26 +137,26 @@ union healthcareEntityCategory {
   /** Body structure */
   BodyStructure: "BodyStructure",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Age */
   Age: "Age",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Gender */
   Gender: "Gender",
 
   /** Examination name */
   ExaminationName: "ExaminationName",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Date */
   Date: "Date",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Direction */
   Direction: "Direction",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Frequency */
   Frequency: "Frequency",
 
@@ -169,14 +169,14 @@ union healthcareEntityCategory {
   /** Relational operator */
   RelationalOperator: "RelationalOperator",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Time */
   Time: "Time",
 
   /** Gene or protein */
   GeneOrProtein: "GeneOrProtein",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Variant */
   Variant: "Variant",
 
@@ -189,7 +189,7 @@ union healthcareEntityCategory {
   /** Healthcare profession */
   HealthcareProfession: "HealthcareProfession",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Diagnosis */
   Diagnosis: "Diagnosis",
 
@@ -205,7 +205,7 @@ union healthcareEntityCategory {
   /** Medication name */
   MedicationName: "MedicationName",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Dosage */
   Dosage: "Dosage",
 
@@ -221,17 +221,17 @@ union healthcareEntityCategory {
   /** Treatment name */
   TreatmentName: "TreatmentName",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Ethnicity */
   @added(Versions.v2023_04_01)
   Ethnicity: "Ethnicity",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Course */
   @added(Versions.v2023_04_01)
   Course: "Course",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Expression */
   @added(Versions.v2023_04_01)
   Expression: "Expression",
@@ -244,12 +244,12 @@ union healthcareEntityCategory {
   @added(Versions.v2023_04_01)
   ConditionScale: "ConditionScale",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Allergen */
   @added(Versions.v2023_04_01)
   Allergen: "Allergen",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Employment */
   @added(Versions.v2023_04_01)
   Employment: "Employment",
@@ -284,7 +284,7 @@ model HealthcareRelation {
 union relationType {
   string,
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Abbreviation */
   Abbreviation: "Abbreviation",
 

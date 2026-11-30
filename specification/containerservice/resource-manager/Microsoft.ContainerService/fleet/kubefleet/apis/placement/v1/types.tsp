@@ -87,7 +87,7 @@ model ClusterAffinity {
   requiredDuringSchedulingIgnoredDuringExecution?: ClusterSelector;
 }
 
-#suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+#suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
 @doc("ClusterSelector")
 model ClusterSelector {
   @doc("ClusterSelectorTerms is a list of cluster selector terms. The terms are `ORed`.")
@@ -95,7 +95,7 @@ model ClusterSelector {
   clusterSelectorTerms: ClusterSelectorTerm[];
 }
 
-#suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+#suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
 @doc("ClusterSelectorTerm")
 model ClusterSelectorTerm {
   @doc("LabelSelector is a label query over all the joined member clusters. Clusters matching the query are selected. If you specify both label and property selectors in the same term, the results are AND'd.")

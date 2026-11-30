@@ -1709,11 +1709,11 @@ union VisualFeature {
   /** Visual features recognized as commercial brands. */
   Brands: "brands",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Categories. */
   Categories: "categories",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Description. */
   Description: "description",
 
@@ -1723,7 +1723,7 @@ union VisualFeature {
   /** Visual features recognized as objects. */
   Objects: "objects",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Tags. */
   Tags: "tags",
 }

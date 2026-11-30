@@ -375,15 +375,15 @@ namespace Microsoft.EventGrid.SystemEvents {
 
   /** The status for a LCM policy. */
   union StorageLifecycleCompletionStatus {
-    #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     /** Completed */
     "Completed",
 
-    #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     /** CompletedWithError */
     "CompletedWithError",
 
-    #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     /** Incomplete */
     "Incomplete",
 
@@ -392,11 +392,11 @@ namespace Microsoft.EventGrid.SystemEvents {
 
   /** The status for a storage task. */
   union StorageTaskAssignmentCompletedStatus {
-    #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     /** Succeeded */
     "Succeeded",
 
-    #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     /** Failed */
     "Failed",
 
@@ -405,11 +405,11 @@ namespace Microsoft.EventGrid.SystemEvents {
 
   /** The status for a storage task. */
   union StorageTaskCompletedStatus {
-    #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     /** Succeeded */
     "Succeeded",
 
-    #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     /** Failed */
     "Failed",
 

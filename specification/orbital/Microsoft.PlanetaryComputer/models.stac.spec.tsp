@@ -149,7 +149,7 @@ model StacLandingPage {
    */
   links: StacLink[];
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Type
    */
@@ -372,14 +372,14 @@ model StacCollection {
    */
   title?: string;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Type
    */
   @minLength(1)
   type?: string = "Collection";
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Assets
    */
@@ -705,7 +705,7 @@ model StacItem extends StacItemOrStacItemCollection {
   #suppress "@azure-tools/typespec-azure-core/bad-record-type" ""
   properties: StacItemProperties;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Assets
    */

@@ -20,7 +20,7 @@ union SigningCertificatesContentType {
   "application/json",
 }
 
-#suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+#suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
 /**
  * AttestationType
  */
@@ -491,7 +491,7 @@ model TcbBaseline {
   isSelectedTcb?: boolean;
 }
 
-#suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+#suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
 /**
  * JsonWebKeySet
  */
@@ -506,7 +506,7 @@ model JsonWebKeySet {
   keys?: JsonWebKey[];
 }
 
-#suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+#suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
 /**
  * JsonWebKey
  */
@@ -703,7 +703,7 @@ model PolicyCertificatesModificationResult {
   certificateResolution?: CertificateModification;
 }
 
-#suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserve the existing published API description for backward compatibility."
+#suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
 /**
  * StoredAttestationPolicy
  */
