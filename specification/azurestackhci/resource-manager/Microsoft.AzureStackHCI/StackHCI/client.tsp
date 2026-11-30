@@ -5,6 +5,22 @@ import "@azure-tools/typespec-client-generator-core";
 using Azure.ClientGenerator.Core;
 using Microsoft.AzureStackHCI;
 
+@@clientName(
+  EdgeMachineSshCertificateRequest,
+  "EdgeMachineSshCertificateContent",
+  "csharp"
+);
+@@clientName(
+  EdgeMachineSshCertificateResponse,
+  "IssueSshCertificateResult",
+  "csharp"
+);
+@@clientName(
+  EdgeMachineSshTrustAnchorResponse,
+  "EdgeMachineSshTrustAnchorResult",
+  "csharp"
+);
+
 @@clientName(Microsoft.AzureStackHCI.Update, "HciUpdate", "java");
 @@clientName(
   RemoteSupportProperties.expirationTimeStamp,
@@ -49,6 +65,11 @@ using Microsoft.AzureStackHCI;
 );
 
 @@clientName(Microsoft.AzureStackHCI, "AzureStackHCIClient", "python");
+
+// Preserve legacy Python enum member names.
+@@clientName(DiskStorageType.S2D, exact("S2_D"), "python");
+@@clientName(NodeStorageType.S2D, exact("S2_D"), "python");
+@@clientName(StorageType.S2D, exact("S2_D"), "python");
 
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Legacy decorator required for Python SDK compatibility"
 @@Azure.ClientGenerator.Core.Legacy.clientDefaultValue(
