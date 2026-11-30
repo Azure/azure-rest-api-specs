@@ -9,7 +9,7 @@ import "@typespec/openapi";
 using TypeSpec.OpenAPI;
 namespace Azure.AI.Projects;
 @@extension(
-  Azure.AI.Projects.VideoGeneration.ListVideos,
+  Azure.AI.Projects.VideoGeneration.listVideos,
   "x-oaiMeta",
   #{
     group: "videos",
@@ -149,7 +149,7 @@ namespace Azure.AI.Projects;
   }
 );
 
-@@extension(Azure.AI.Projects.VideoGeneration.ListVideos, "x-ms-list", true);
+@@extension(Azure.AI.Projects.VideoGeneration.listVideos, "x-ms-list", true);
 
 @@extension(
   Azure.AI.Projects.VideoGeneration.createVideo,
@@ -292,7 +292,7 @@ namespace Azure.AI.Projects;
 );
 
 @@extension(
-  Azure.AI.Projects.VideoGeneration.DeleteVideo,
+  Azure.AI.Projects.VideoGeneration.deleteVideo,
   "x-oaiMeta",
   #{
     group: "videos",
@@ -405,7 +405,7 @@ namespace Azure.AI.Projects;
 );
 
 @@extension(
-  Azure.AI.Projects.VideoGeneration.GetVideo,
+  Azure.AI.Projects.VideoGeneration.getVideo,
   "x-oaiMeta",
   #{
     group: "videos",
@@ -528,7 +528,7 @@ namespace Azure.AI.Projects;
 );
 
 @@extension(
-  Azure.AI.Projects.VideoGeneration.RetrieveVideoContent,
+  Azure.AI.Projects.VideoGeneration.retrieveVideoContent,
   "x-oaiMeta",
   #{
     group: "videos",
@@ -648,7 +648,7 @@ namespace Azure.AI.Projects;
 );
 
 @@extension(
-  Azure.AI.Projects.VideoGeneration.CreateVideoRemix,
+  Azure.AI.Projects.VideoGeneration.createVideoRemix,
   "x-oaiMeta",
   #{
     group: "videos",

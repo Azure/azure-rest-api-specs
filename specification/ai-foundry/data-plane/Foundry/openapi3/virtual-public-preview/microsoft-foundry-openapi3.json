@@ -24629,7 +24629,7 @@
     },
     "/openai/v1/containers": {
       "get": {
-        "operationId": "Containers_ListContainers",
+        "operationId": "Containers_listContainers",
         "summary": "List containers",
         "description": "List Containers",
         "parameters": [
@@ -24721,7 +24721,7 @@
         "x-ms-list": true
       },
       "post": {
-        "operationId": "Containers_CreateContainer",
+        "operationId": "Containers_createContainer",
         "summary": "Create a container",
         "description": "Create Container",
         "parameters": [],
@@ -24784,7 +24784,7 @@
     },
     "/openai/v1/containers/{container_id}": {
       "delete": {
-        "operationId": "Containers_DeleteContainer",
+        "operationId": "Containers_deleteContainer",
         "summary": "Delete a container",
         "description": "Delete Container",
         "parameters": [
@@ -24864,7 +24864,7 @@
         }
       },
       "get": {
-        "operationId": "Containers_RetrieveContainer",
+        "operationId": "Containers_retrieveContainer",
         "summary": "Retrieve a container",
         "description": "Retrieve Container",
         "parameters": [
@@ -24926,7 +24926,7 @@
     },
     "/openai/v1/containers/{container_id}/files": {
       "get": {
-        "operationId": "Containers_ListContainerFiles",
+        "operationId": "Containers_listContainerFiles",
         "summary": "List container files",
         "description": "List Container files",
         "parameters": [
@@ -25017,7 +25017,7 @@
         "x-ms-list": true
       },
       "post": {
-        "operationId": "Containers_CreateContainerFileMultipart_Containers_CreateContainerFileJson",
+        "operationId": "Containers_createContainerFileMultipart_Containers_createContainerFileJson",
         "parameters": [
           {
             "name": "container_id",
@@ -25094,7 +25094,7 @@
     },
     "/openai/v1/containers/{container_id}/files/{file_id}": {
       "delete": {
-        "operationId": "Containers_DeleteContainerFile",
+        "operationId": "Containers_deleteContainerFile",
         "summary": "Delete a container file",
         "description": "Delete Container File",
         "parameters": [
@@ -25181,7 +25181,7 @@
         }
       },
       "get": {
-        "operationId": "Containers_RetrieveContainerFile",
+        "operationId": "Containers_retrieveContainerFile",
         "summary": "Retrieve a container file",
         "description": "Retrieve Container File",
         "parameters": [
@@ -25251,7 +25251,7 @@
     },
     "/openai/v1/containers/{container_id}/files/{file_id}/content": {
       "get": {
-        "operationId": "Containers_RetrieveContainerFileContent",
+        "operationId": "Containers_retrieveContainerFileContent",
         "summary": "Retrieve a container file's content",
         "description": "Retrieve Container File Content",
         "parameters": [
@@ -34425,7 +34425,7 @@
     },
     "/openai/v1/videos": {
       "get": {
-        "operationId": "VideoGeneration_ListVideos",
+        "operationId": "VideoGeneration_listVideos",
         "summary": "List videos",
         "description": "List recently generated videos for the current project.",
         "parameters": [
@@ -34597,7 +34597,7 @@
     },
     "/openai/v1/videos/characters": {
       "post": {
-        "operationId": "VideoGeneration_CreateVideoCharacter",
+        "operationId": "VideoGeneration_createVideoCharacter",
         "summary": "Create a character",
         "description": "Create a character from an uploaded video.",
         "parameters": [],
@@ -34651,7 +34651,7 @@
     },
     "/openai/v1/videos/characters/{character_id}": {
       "get": {
-        "operationId": "VideoGeneration_GetVideoCharacter",
+        "operationId": "VideoGeneration_getVideoCharacter",
         "summary": "Retrieve a character",
         "description": "Fetch a character.",
         "parameters": [
@@ -34705,7 +34705,7 @@
     },
     "/openai/v1/videos/edits": {
       "post": {
-        "operationId": "VideoGeneration_CreateVideoEditMultipart_VideoGeneration_CreateVideoEditJson",
+        "operationId": "VideoGeneration_createVideoEditMultipart_VideoGeneration_createVideoEditJson",
         "parameters": [],
         "description": "Create a new video generation job by editing a source video or existing generated video.",
         "summary": "Create a video edit",
@@ -34769,7 +34769,7 @@
     },
     "/openai/v1/videos/extensions": {
       "post": {
-        "operationId": "VideoGeneration_CreateVideoExtendMultipart_VideoGeneration_CreateVideoExtendJson",
+        "operationId": "VideoGeneration_createVideoExtendMultipart_VideoGeneration_createVideoExtendJson",
         "parameters": [],
         "description": "Create an extension of a completed video.",
         "summary": "Create a video extension",
@@ -34836,7 +34836,7 @@
     },
     "/openai/v1/videos/{video_id}": {
       "delete": {
-        "operationId": "VideoGeneration_DeleteVideo",
+        "operationId": "VideoGeneration_deleteVideo",
         "summary": "Delete a video",
         "description": "Permanently delete a completed or failed video and its stored assets.",
         "parameters": [
@@ -34902,7 +34902,7 @@
         }
       },
       "get": {
-        "operationId": "VideoGeneration_GetVideo",
+        "operationId": "VideoGeneration_getVideo",
         "summary": "Retrieve a video",
         "description": "Fetch the latest metadata for a generated video.",
         "parameters": [
@@ -34970,7 +34970,7 @@
     },
     "/openai/v1/videos/{video_id}/content": {
       "get": {
-        "operationId": "VideoGeneration_RetrieveVideoContent",
+        "operationId": "VideoGeneration_retrieveVideoContent",
         "summary": "Download video content",
         "description": "Download the generated video bytes or a derived preview asset.\n  Streams the rendered video content for the specified video job.",
         "parameters": [
@@ -35046,7 +35046,7 @@
     },
     "/openai/v1/videos/{video_id}/remix": {
       "post": {
-        "operationId": "VideoGeneration_CreateVideoRemix",
+        "operationId": "VideoGeneration_createVideoRemix",
         "summary": "Create a video remix",
         "description": "Create a remix of a completed video using a refreshed prompt.",
         "parameters": [

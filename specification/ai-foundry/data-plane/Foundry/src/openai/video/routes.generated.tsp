@@ -27,7 +27,7 @@ interface VideoGeneration {
   @list
   @get
   @summary("List videos")
-  ListVideos is OpenAIOperation<
+  listVideos is OpenAIOperation<
     {
       /** Number of items to retrieve */
       #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
@@ -85,7 +85,7 @@ interface VideoGeneration {
   @route("characters")
   @post
   @summary("Create a character")
-  CreateVideoCharacter is OpenAIOperation<
+  createVideoCharacter is OpenAIOperation<
     {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @header
@@ -109,7 +109,7 @@ interface VideoGeneration {
   @route("characters/{character_id}")
   @get
   @summary("Retrieve a character")
-  GetVideoCharacter is OpenAIOperation<
+  getVideoCharacter is OpenAIOperation<
     {
       /** The identifier of the character to retrieve. */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
@@ -131,7 +131,7 @@ interface VideoGeneration {
   @route("edits")
   @post
   @summary("Create a video edit")
-  CreateVideoEditMultipart is OpenAIOperation<
+  createVideoEditMultipart is OpenAIOperation<
     {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @header
@@ -155,7 +155,7 @@ interface VideoGeneration {
   @route("edits")
   @post
   @summary("Create a video edit")
-  CreateVideoEditJson is OpenAIOperation<
+  createVideoEditJson is OpenAIOperation<
     {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
@@ -176,7 +176,7 @@ interface VideoGeneration {
   @route("extensions")
   @post
   @summary("Create a video extension")
-  CreateVideoExtendMultipart is OpenAIOperation<
+  createVideoExtendMultipart is OpenAIOperation<
     {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @header
@@ -200,7 +200,7 @@ interface VideoGeneration {
   @route("extensions")
   @post
   @summary("Create a video extension")
-  CreateVideoExtendJson is OpenAIOperation<
+  createVideoExtendJson is OpenAIOperation<
     {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
@@ -220,7 +220,7 @@ interface VideoGeneration {
   @route("{video_id}")
   @delete
   @summary("Delete a video")
-  DeleteVideo is OpenAIOperation<
+  deleteVideo is OpenAIOperation<
     {
       /** The identifier of the video to delete. */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
@@ -241,7 +241,7 @@ interface VideoGeneration {
   @route("{video_id}")
   @get
   @summary("Retrieve a video")
-  GetVideo is OpenAIOperation<
+  getVideo is OpenAIOperation<
     {
       /** The identifier of the video to retrieve. */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
@@ -264,7 +264,7 @@ interface VideoGeneration {
   @route("{video_id}/content")
   @get
   @summary("Download video content")
-  RetrieveVideoContent is OpenAIOperation<
+  retrieveVideoContent is OpenAIOperation<
     {
       /** The identifier of the video whose media to download. */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
@@ -296,7 +296,7 @@ interface VideoGeneration {
   @route("{video_id}/remix")
   @post
   @summary("Create a video remix")
-  CreateVideoRemix is OpenAIOperation<
+  createVideoRemix is OpenAIOperation<
     {
       /** The identifier of the completed video to remix. */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."

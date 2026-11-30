@@ -9,7 +9,7 @@ import "@typespec/openapi";
 using TypeSpec.OpenAPI;
 namespace Azure.AI.Projects;
 @@extension(
-  Azure.AI.Projects.Containers.ListContainers,
+  Azure.AI.Projects.Containers.listContainers,
   "x-oaiMeta",
   #{
     group: "containers",
@@ -53,10 +53,10 @@ namespace Azure.AI.Projects;
   }
 );
 
-@@extension(Azure.AI.Projects.Containers.ListContainers, "x-ms-list", true);
+@@extension(Azure.AI.Projects.Containers.listContainers, "x-ms-list", true);
 
 @@extension(
-  Azure.AI.Projects.Containers.CreateContainer,
+  Azure.AI.Projects.Containers.createContainer,
   "x-oaiMeta",
   #{
     group: "containers",
@@ -117,7 +117,7 @@ namespace Azure.AI.Projects;
 );
 
 @@extension(
-  Azure.AI.Projects.Containers.DeleteContainer,
+  Azure.AI.Projects.Containers.deleteContainer,
   "x-oaiMeta",
   #{
     group: "containers",
@@ -146,7 +146,7 @@ namespace Azure.AI.Projects;
 );
 
 @@extension(
-  Azure.AI.Projects.Containers.RetrieveContainer,
+  Azure.AI.Projects.Containers.retrieveContainer,
   "x-oaiMeta",
   #{
     group: "containers",
@@ -183,7 +183,7 @@ namespace Azure.AI.Projects;
 );
 
 @@extension(
-  Azure.AI.Projects.Containers.ListContainerFiles,
+  Azure.AI.Projects.Containers.listContainerFiles,
   "x-oaiMeta",
   #{
     group: "containers",
@@ -223,10 +223,10 @@ namespace Azure.AI.Projects;
   }
 );
 
-@@extension(Azure.AI.Projects.Containers.ListContainerFiles, "x-ms-list", true);
+@@extension(Azure.AI.Projects.Containers.listContainerFiles, "x-ms-list", true);
 
 @@extension(
-  Azure.AI.Projects.Containers.CreateContainerFileMultipart,
+  Azure.AI.Projects.Containers.createContainerFileMultipart,
   "x-oaiMeta",
   #{
     group: "containers",
@@ -260,7 +260,7 @@ namespace Azure.AI.Projects;
 );
 
 @@extension(
-  Azure.AI.Projects.Containers.CreateContainerFileJson,
+  Azure.AI.Projects.Containers.createContainerFileJson,
   "x-oaiMeta",
   #{
     group: "containers",
@@ -294,7 +294,7 @@ namespace Azure.AI.Projects;
 );
 
 @@extension(
-  Azure.AI.Projects.Containers.DeleteContainerFile,
+  Azure.AI.Projects.Containers.deleteContainerFile,
   "x-oaiMeta",
   #{
     group: "containers",
@@ -323,7 +323,7 @@ namespace Azure.AI.Projects;
 );
 
 @@extension(
-  Azure.AI.Projects.Containers.RetrieveContainerFile,
+  Azure.AI.Projects.Containers.retrieveContainerFile,
   "x-oaiMeta",
   #{
     group: "containers",
@@ -356,7 +356,7 @@ namespace Azure.AI.Projects;
 );
 
 @@extension(
-  Azure.AI.Projects.Containers.RetrieveContainerFileContent,
+  Azure.AI.Projects.Containers.retrieveContainerFileContent,
   "x-oaiMeta",
   #{
     group: "containers",

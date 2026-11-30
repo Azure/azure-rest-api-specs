@@ -25,7 +25,7 @@ interface Containers {
   @list
   @get
   @summary("List containers")
-  ListContainers is OpenAIOperation<
+  listContainers is OpenAIOperation<
     {
       /** A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 20. */
       #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
@@ -60,7 +60,7 @@ interface Containers {
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @post
   @summary("Create a container")
-  CreateContainer is OpenAIOperation<
+  createContainer is OpenAIOperation<
     {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
@@ -78,7 +78,7 @@ interface Containers {
   @route("{container_id}")
   @delete
   @summary("Delete a container")
-  DeleteContainer is OpenAIOperation<
+  deleteContainer is OpenAIOperation<
     {
       /** The ID of the container to delete. */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
@@ -101,7 +101,7 @@ interface Containers {
   @route("{container_id}")
   @get
   @summary("Retrieve a container")
-  RetrieveContainer is OpenAIOperation<
+  retrieveContainer is OpenAIOperation<
     {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
@@ -121,7 +121,7 @@ interface Containers {
   @route("{container_id}/files")
   @get
   @summary("List container files")
-  ListContainerFiles is OpenAIOperation<
+  listContainerFiles is OpenAIOperation<
     {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
@@ -160,7 +160,7 @@ interface Containers {
   @route("{container_id}/files")
   @post
   @summary("Create a container file")
-  CreateContainerFileMultipart is OpenAIOperation<
+  createContainerFileMultipart is OpenAIOperation<
     {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
@@ -188,7 +188,7 @@ interface Containers {
   @route("{container_id}/files")
   @post
   @summary("Create a container file")
-  CreateContainerFileJson is OpenAIOperation<
+  createContainerFileJson is OpenAIOperation<
     {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
@@ -211,7 +211,7 @@ interface Containers {
   @route("{container_id}/files/{file_id}")
   @delete
   @summary("Delete a container file")
-  DeleteContainerFile is OpenAIOperation<
+  deleteContainerFile is OpenAIOperation<
     {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
@@ -239,7 +239,7 @@ interface Containers {
   @route("{container_id}/files/{file_id}")
   @get
   @summary("Retrieve a container file")
-  RetrieveContainerFile is OpenAIOperation<
+  retrieveContainerFile is OpenAIOperation<
     {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
@@ -263,7 +263,7 @@ interface Containers {
   @route("{container_id}/files/{file_id}/content")
   @get
   @summary("Retrieve a container file's content")
-  RetrieveContainerFileContent is OpenAIOperation<
+  retrieveContainerFileContent is OpenAIOperation<
     {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
