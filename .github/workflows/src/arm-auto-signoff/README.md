@@ -147,6 +147,24 @@ The model proposes; trusted code validates and publishes. Any doubt ends as "not
 
 ## Failure recovery
 
+`ARM Review Quota Recovery` can recover one confirmed primary-quota denial from the initial PR
+lookup of an automatically dispatched review. Scheduled recovery is disabled unless maintainers
+set the repository variable `ARM_QUOTA_RECOVERY_ENABLED` to `true`. A manual run defaults to a dry
+run; disabling that preview still requires the repository variable before any recovery writes.
+
+Recovery waits until the server-provided reset time plus one minute, requires at least 100 core
+requests remaining before discovery, and considers at most 20 recent failures and five evidence
+records per run. It validates the original bot-owned workflow run, current PR/head/readiness, and
+exact queued reservation twice before one handoff. The recovered request carries a counter that
+prevents another automatic quota recovery. Evidence expires after six hours. Handled temporary
+quota artifacts are logged and retired so they cannot starve the discovery batch; unrelated review
+artifacts are untouched. Dry runs and not-yet-due records retain their evidence.
+
+This does not automatically retry human-triggered requests, secondary limits, permission failures,
+ambiguous dispatch errors, failed or completed semantic reviews, or publication/finalization quota
+failures after review starts. Those cases still use the explicit recovery paths below. Enable the
+schedule only after dry-run inspection and controlled workflow verification.
+
 Before retrying, inspect the current head's `ARM Semantic Review` status and its linked run.
 Check for an active or queued review, then use an explicit `/arm-review` only when another
 review is needed. Keep `ARMInitialReviewRequested` and existing status evidence intact;
