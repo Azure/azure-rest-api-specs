@@ -32,7 +32,13 @@ namespace Azure.AI.Projects;
           python: """
             from openai import OpenAI
             from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-            client = OpenAI()
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+            
+            client = OpenAI(
+                base_url=endpoint,
+                api_key=token_provider
+            )
             
             empty_thread = client.beta.threads.create()
             print(empty_thread)
@@ -103,6 +109,19 @@ namespace Azure.AI.Projects;
             client = OpenAI(
                 base_url=endpoint,
                 api_key=token_provider
+            )
+            
+            message_thread = client.beta.threads.create(
+              messages=[
+                {
+                  "role": "user",
+                  "content": "Hello, what is AI?"
+                },
+                {
+                  "role": "user",
+                  "content": "How does AI work? Explain it in simple terms."
+                },
+              ]
             )
             
             print(message_thread)
@@ -194,6 +213,15 @@ namespace Azure.AI.Projects;
             client = OpenAI(
                 base_url=endpoint,
                 api_key=token_provider
+            )
+            
+            run = client.beta.threads.create_and_run(
+              assistant_id="asst_abc123",
+              thread={
+                "messages": [
+                  {"role": "user", "content": "Explain deep learning to a 5 year old."}
+                ]
+              }
             )
             
             print(run)
@@ -298,6 +326,16 @@ namespace Azure.AI.Projects;
             client = OpenAI(
                 base_url=endpoint,
                 api_key=token_provider
+            )
+            
+            stream = client.beta.threads.create_and_run(
+              assistant_id="asst_123",
+              thread={
+                "messages": [
+                  {"role": "user", "content": "Hello"}
+                ]
+              },
+              stream=True
             )
             
             for event in stream:
@@ -445,6 +483,38 @@ namespace Azure.AI.Projects;
                 api_key=token_provider
             )
             
+            tools = [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_current_weather",
+                  "description": "Get the current weather in a given location",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "location": {
+                        "type": "string",
+                        "description": "The city and state, e.g. San Francisco, CA",
+                      },
+                      "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]},
+                    },
+                    "required": ["location"],
+                  },
+                }
+              }
+            ]
+            
+            stream = client.beta.threads.create_and_run(
+              thread={
+                  "messages": [
+                    {"role": "user", "content": "What is the weather like in San Francisco?"}
+                  ]
+              },
+              assistant_id="asst_abc123",
+              tools=tools,
+              stream=True
+            )
+            
             for event in stream:
               print(event)
             
@@ -576,7 +646,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           response = client.beta.threads.delete("thread_abc123")
           print(response)
@@ -637,7 +713,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           my_thread = client.beta.threads.retrieve("thread_abc123")
           print(my_thread)
@@ -720,6 +802,14 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          
+          my_updated_thread = client.beta.threads.update(
+            "thread_abc123",
+            metadata={
+              "modified": "true",
+              "user": "abc123"
+            }
+          )
           print(my_updated_thread)
           
           """,
@@ -789,7 +879,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           thread_messages = client.beta.threads.messages.list("thread_abc123")
           print(thread_messages.data)
@@ -917,6 +1013,12 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          
+          thread_message = client.beta.threads.messages.create(
+            "thread_abc123",
+            role="user",
+            content="How does AI work? Explain it in simple terms.",
+          )
           print(thread_message)
           
           """,
@@ -1005,6 +1107,11 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          
+          deleted_message = client.beta.threads.messages.delete(
+            message_id="msg_abc12",
+            thread_id="thread_abc123",
+          )
           print(deleted_message)
           
           """,
@@ -1071,6 +1178,11 @@ namespace Azure.AI.Projects;
           client = OpenAI(
               base_url=endpoint,
               api_key=token_provider
+          )
+          
+          message = client.beta.threads.messages.retrieve(
+            message_id="msg_abc123",
+            thread_id="thread_abc123",
           )
           print(message)
           
@@ -1166,6 +1278,15 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          
+          message = client.beta.threads.messages.update(
+            message_id="msg_abc12",
+            thread_id="thread_abc123",
+            metadata={
+              "modified": "true",
+              "user": "abc123",
+            },
+          )
           print(message)
           
           """,
@@ -1257,6 +1378,10 @@ namespace Azure.AI.Projects;
           client = OpenAI(
               base_url=endpoint,
               api_key=token_provider
+          )
+          
+          runs = client.beta.threads.runs.list(
+            "thread_abc123"
           )
           
           print(runs)
@@ -1434,6 +1559,12 @@ namespace Azure.AI.Projects;
                 api_key=token_provider
             )
             
+            run = client.beta.threads.runs.create(
+              thread_id="thread_abc123",
+              assistant_id="asst_abc123",
+              instructions="You are a helpful assistant."
+            )
+            
             print(run)
             
             """,
@@ -1529,6 +1660,12 @@ namespace Azure.AI.Projects;
             client = OpenAI(
                 base_url=endpoint,
                 api_key=token_provider
+            )
+            
+            stream = client.beta.threads.runs.create(
+              thread_id="thread_123",
+              assistant_id="asst_123",
+              stream=True
             )
             
             for event in stream:
@@ -1661,6 +1798,34 @@ namespace Azure.AI.Projects;
             client = OpenAI(
                 base_url=endpoint,
                 api_key=token_provider
+            )
+            
+            tools = [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_current_weather",
+                  "description": "Get the current weather in a given location",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "location": {
+                        "type": "string",
+                        "description": "The city and state, e.g. San Francisco, CA",
+                      },
+                      "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]},
+                    },
+                    "required": ["location"],
+                  },
+                }
+              }
+            ]
+            
+            stream = client.beta.threads.runs.create(
+              thread_id="thread_abc123",
+              assistant_id="asst_abc123",
+              tools=tools,
+              stream=True
             )
             
             for event in stream:
@@ -1801,6 +1966,11 @@ namespace Azure.AI.Projects;
               api_key=token_provider
           )
           
+          run = client.beta.threads.runs.retrieve(
+            thread_id="thread_abc123",
+            run_id="run_abc123"
+          )
+          
           print(run)
           
           """,
@@ -1909,6 +2079,12 @@ namespace Azure.AI.Projects;
           client = OpenAI(
               base_url=endpoint,
               api_key=token_provider
+          )
+          
+          run = client.beta.threads.runs.update(
+            thread_id="thread_abc123",
+            run_id="run_abc123",
+            metadata={"user_id": "user_abc123"},
           )
           
           print(run)
@@ -2031,6 +2207,11 @@ namespace Azure.AI.Projects;
               api_key=token_provider
           )
           
+          run = client.beta.threads.runs.cancel(
+            thread_id="thread_abc123",
+            run_id="run_abc123"
+          )
+          
           print(run)
           
           """,
@@ -2137,6 +2318,11 @@ namespace Azure.AI.Projects;
               api_key=token_provider
           )
           
+          run_steps = client.beta.threads.runs.steps.list(
+              thread_id="thread_abc123",
+              run_id="run_abc123"
+          )
+          
           print(run_steps)
           
           """,
@@ -2238,6 +2424,12 @@ namespace Azure.AI.Projects;
               api_key=token_provider
           )
           
+          run_step = client.beta.threads.runs.steps.retrieve(
+              thread_id="thread_abc123",
+              run_id="run_abc123",
+              step_id="step_abc123"
+          )
+          
           print(run_step)
           
           """,
@@ -2337,6 +2529,17 @@ namespace Azure.AI.Projects;
             client = OpenAI(
                 base_url=endpoint,
                 api_key=token_provider
+            )
+            
+            run = client.beta.threads.runs.submit_tool_outputs(
+              thread_id="thread_123",
+              run_id="run_123",
+              tool_outputs=[
+                {
+                  "tool_call_id": "call_001",
+                  "output": "70 degrees and sunny."
+                }
+              ]
             )
             
             print(run)
@@ -2465,6 +2668,18 @@ namespace Azure.AI.Projects;
             client = OpenAI(
                 base_url=endpoint,
                 api_key=token_provider
+            )
+            
+            stream = client.beta.threads.runs.submit_tool_outputs(
+              thread_id="thread_123",
+              run_id="run_123",
+              tool_outputs=[
+                {
+                  "tool_call_id": "call_001",
+                  "output": "70 degrees and sunny."
+                }
+              ],
+              stream=True
             )
             
             for event in stream:

@@ -48,7 +48,13 @@ namespace Azure.AI.Projects;
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
           
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           page = client.videos.list()
           page = page.data[0]
           print(page.id)
@@ -193,6 +199,9 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          video = client.videos.create(
+              prompt="A calico cat playing a piano on stage",
+          )
           print(video.id)
           
           """,
@@ -328,6 +337,9 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          video = client.videos.delete(
+              "video_123",
+          )
           print(video.id)
           
           """,
@@ -448,6 +460,9 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          video = client.videos.retrieve(
+              "video_123",
+          )
           print(video.id)
           
           """,
@@ -552,6 +567,9 @@ namespace Azure.AI.Projects;
           client = OpenAI(
               base_url=endpoint,
               api_key=token_provider
+          )
+          response = client.videos.download_content(
+              video_id="video_123",
           )
           print(response)
           content = response.read()
@@ -678,6 +696,10 @@ namespace Azure.AI.Projects;
           client = OpenAI(
               base_url=endpoint,
               api_key=token_provider
+          )
+          video = client.videos.remix(
+              video_id="video_123",
+              prompt="Extend the scene with the cat taking a bow to the cheering audience",
           )
           print(video.id)
           

@@ -27,7 +27,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           client.batches.list()
           
@@ -136,6 +142,12 @@ namespace Azure.AI.Projects;
               api_key=token_provider
           )
           
+          client.batches.create(
+            input_file_id="file-abc123",
+            endpoint="/v1/chat/completions",
+            completion_window="24h"
+          )
+          
           """,
         javascript: """
           import OpenAI from "openai";
@@ -220,7 +232,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           client.batches.retrieve("batch_abc123")
           
@@ -305,7 +323,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           client.batches.cancel("batch_abc123")
           

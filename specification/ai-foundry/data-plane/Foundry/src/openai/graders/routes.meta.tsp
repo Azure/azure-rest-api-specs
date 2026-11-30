@@ -69,6 +69,31 @@ namespace Azure.AI.Projects;
                 base_url=endpoint,
                 api_key=token_provider
             )
+            result = client.fine_tuning.alpha.graders.run(
+              grader={
+                "type": "score_model",
+                "name": "Example score model grader",
+                "input": [
+                  {
+                    "role": "user",
+                    "content": [
+                      {
+                        "type": "input_text",
+                        "text": "Score how close the reference answer is to the model answer on a 0-1 scale. Return only the score.
+            
+            Reference answer: {{item.reference_answer}}
+            
+            Model answer: {{sample.output_text}}",
+                      }
+                    ],
+                  }
+                ],
+                "model": "gpt-5-mini",
+                "sampling_params": {"temperature": 1, "top_p": 1, "seed": 42},
+              },
+              item={"reference_answer": "fuzzy wuzzy was a bear"},
+              model_sample="fuzzy wuzzy was a bear",
+            )
             print(result)
             
             """,

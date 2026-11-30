@@ -45,6 +45,23 @@ namespace Azure.AI.Projects;
                 api_key=token_provider
             )
             
+            prompt = \"""
+            Generate a photorealistic image of a gift basket on a white background
+            labeled 'Relax & Unwind' with a ribbon and handwriting-like font,
+            containing all the items in the reference pictures.
+            \"""
+            
+            result = client.images.edit(
+                model="gpt-image-1.5",
+                image=[
+                    open("body-lotion.png", "rb"),
+                    open("bath-bomb.png", "rb"),
+                    open("incense-kit.png", "rb"),
+                    open("soap.png", "rb"),
+                ],
+                prompt=prompt
+            )
+            
             image_base64 = result.data[0].b64_json
             image_bytes = base64.b64decode(image_base64)
             
@@ -125,6 +142,24 @@ namespace Azure.AI.Projects;
             client = OpenAI(
                 base_url=endpoint,
                 api_key=token_provider
+            )
+            
+            prompt = \"""
+            Generate a photorealistic image of a gift basket on a white background
+            labeled 'Relax & Unwind' with a ribbon and handwriting-like font,
+            containing all the items in the reference pictures.
+            \"""
+            
+            stream = client.images.edit(
+                model="gpt-image-1.5",
+                image=[
+                    open("body-lotion.png", "rb"),
+                    open("bath-bomb.png", "rb"),
+                    open("incense-kit.png", "rb"),
+                    open("soap.png", "rb"),
+                ],
+                prompt=prompt,
+                stream=True
             )
             
             for event in stream:
@@ -224,6 +259,23 @@ namespace Azure.AI.Projects;
                 api_key=token_provider
             )
             
+            prompt = \"""
+            Generate a photorealistic image of a gift basket on a white background
+            labeled 'Relax & Unwind' with a ribbon and handwriting-like font,
+            containing all the items in the reference pictures.
+            \"""
+            
+            result = client.images.edit(
+                model="gpt-image-1.5",
+                image=[
+                    open("body-lotion.png", "rb"),
+                    open("bath-bomb.png", "rb"),
+                    open("incense-kit.png", "rb"),
+                    open("soap.png", "rb"),
+                ],
+                prompt=prompt
+            )
+            
             image_base64 = result.data[0].b64_json
             image_bytes = base64.b64decode(image_base64)
             
@@ -304,6 +356,24 @@ namespace Azure.AI.Projects;
             client = OpenAI(
                 base_url=endpoint,
                 api_key=token_provider
+            )
+            
+            prompt = \"""
+            Generate a photorealistic image of a gift basket on a white background
+            labeled 'Relax & Unwind' with a ribbon and handwriting-like font,
+            containing all the items in the reference pictures.
+            \"""
+            
+            stream = client.images.edit(
+                model="gpt-image-1.5",
+                image=[
+                    open("body-lotion.png", "rb"),
+                    open("bath-bomb.png", "rb"),
+                    open("incense-kit.png", "rb"),
+                    open("soap.png", "rb"),
+                ],
+                prompt=prompt,
+                stream=True
             )
             
             for event in stream:
@@ -402,6 +472,13 @@ namespace Azure.AI.Projects;
                 api_key=token_provider
             )
             
+            img = client.images.generate(
+                model="gpt-image-2.5-flare",
+                prompt="A cute baby sea otter",
+                n=1,
+                size="1024x1024"
+            )
+            
             image_bytes = base64.b64decode(img.data[0].b64_json)
             with open("output.png", "wb") as f:
                 f.write(image_bytes)
@@ -487,6 +564,14 @@ namespace Azure.AI.Projects;
                 api_key=token_provider
             )
             
+            stream = client.images.generate(
+                model="gpt-image-2.5-flare",
+                prompt="A cute baby sea otter",
+                n=1,
+                size="1024x1024",
+                stream=True
+            )
+            
             for event in stream:
                 print(event)
             
@@ -559,6 +644,12 @@ namespace Azure.AI.Projects;
           client = OpenAI(
               base_url=endpoint,
               api_key=token_provider
+          )
+          
+          response = client.images.create_variation(
+            image=open("image_edit_original.png", "rb"),
+            n=2,
+            size="1024x1024"
           )
           
           """,

@@ -28,7 +28,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           evals = client.evals.list(limit=1)
           print(evals)
@@ -203,6 +209,27 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          
+          eval_obj = client.evals.create(
+            name="Sentiment",
+            data_source_config={
+              "type": "stored_completions",
+              "metadata": {"usecase": "chatbot"}
+            },
+            testing_criteria=[
+              {
+                "type": "label_model",
+                "model": "o3-mini",
+                "input": [
+                  {"role": "developer", "content": "Classify the sentiment of the following statement as one of 'positive', 'neutral', or 'negative'"},
+                  {"role": "user", "content": "Statement: {{item.input}}"}
+                ],
+                "passing_labels": ["positive"],
+                "labels": ["positive", "neutral", "negative"],
+                "name": "Example label grader"
+              }
+            ]
+          )
           print(eval_obj)
           
           """,
@@ -333,7 +360,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           deleted = client.evals.delete("eval_abc123")
           print(deleted)
@@ -390,7 +423,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           eval_obj = client.evals.retrieve("eval_67abd54d9b0081909a86353f6fb9317a")
           print(eval_obj)
@@ -492,6 +531,12 @@ namespace Azure.AI.Projects;
           client = OpenAI(
               base_url=endpoint,
               api_key=token_provider
+          )
+          
+          updated_eval = client.evals.update(
+            "eval_67abd54d9b0081909a86353f6fb9317a",
+            name="Updated Eval",
+            metadata={"description": "Updated description"}
           )
           print(updated_eval)
           
@@ -632,6 +677,76 @@ namespace Azure.AI.Projects;
           client = OpenAI(
               base_url=endpoint,
               api_key=token_provider
+          )
+          
+          run = client.evals.runs.create(
+            "eval_67e579652b548190aaa83ada4b125f47",
+            name="gpt-6-astra",
+            data_source={
+              "type": "completions",
+              "input_messages": {
+                "type": "template",
+                "template": [
+                  {
+                    "role": "developer",
+                    "content": "Categorize a given news headline into one of the following topics: Technology, Markets, World, Business, or Sports.
+          
+          # Steps
+          
+          1. Analyze the content of the news headline to understand its primary focus.
+          2. Extract the subject matter, identifying any key indicators or keywords.
+          3. Use the identified indicators to determine the most suitable category out of the five options: Technology, Markets, World, Business, or Sports.
+          4. Ensure only one category is selected per headline.
+          
+          # Output Format
+          
+          Respond with the chosen category as a single word. For instance: "Technology", "Markets", "World", "Business", or "Sports".
+          
+          # Examples
+          
+          **Input**: "Apple Unveils New iPhone Model, Featuring Advanced AI Features"
+          **Output**: "Technology"
+          
+          **Input**: "Global Stocks Mixed as Investors Await Central Bank Decisions"
+          **Output**: "Markets"
+          
+          **Input**: "War in Ukraine: Latest Updates on Negotiation Status"
+          **Output**: "World"
+          
+          **Input**: "Microsoft in Talks to Acquire Gaming Company for $2 Billion"
+          **Output**: "Business"
+          
+          **Input**: "Manchester United Secures Win in Premier League Football Match"
+          **Output**: "Sports"
+          
+          # Notes
+          
+          - If the headline appears to fit into more than one category, choose the most dominant theme.
+          - Keywords or phrases such as "stocks", "company acquisition", "match", or technological brands can be good indicators for classification.
+          "
+                  },
+                  {
+                    "role": "user",
+                    "content": "{{item.input}}"
+                  }
+                ]
+              },
+              "sampling_params": {
+                "max_completions_tokens": 2048
+              },
+              "model": "gpt-6-astra",
+              "source": {
+                "type": "file_content",
+                "content": [
+                  {
+                    "item": {
+                      "input": "Tech Company Launches Advanced Artificial Intelligence Platform",
+                      "ground_truth": "Technology"
+                    }
+                  }
+                ]
+              }
+            }
           )
           print(run)
           
@@ -853,6 +968,11 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          
+          deleted = client.evals.runs.delete(
+            "eval_123abc",
+            "evalrun_abc456"
+          )
           print(deleted)
           
           """,
@@ -916,6 +1036,11 @@ namespace Azure.AI.Projects;
           client = OpenAI(
               base_url=endpoint,
               api_key=token_provider
+          )
+          
+          run = client.evals.runs.retrieve(
+            "eval_67abd54d9b0081909a86353f6fb9317a",
+            "evalrun_67abd54d60ec8190832b46859da808f7"
           )
           print(run)
           
@@ -1154,6 +1279,11 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          
+          canceled_run = client.evals.runs.cancel(
+            "evalrun_67abd54d60ec8190832b46859da808f7",
+            eval_id="eval_67abd54d9b0081909a86353f6fb9317a"
+          )
           print(canceled_run)
           
           """,
@@ -1390,6 +1520,11 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          
+          output_items = client.evals.runs.output_items.list(
+            "egroup_67abd54d9b0081909a86353f6fb9317a",
+            "erun_67abd54d60ec8190832b46859da808f7"
+          )
           print(output_items)
           
           """,
@@ -1557,6 +1692,12 @@ namespace Azure.AI.Projects;
           client = OpenAI(
               base_url=endpoint,
               api_key=token_provider
+          )
+          
+          output_item = client.evals.runs.output_items.retrieve(
+            "eval_67abd54d9b0081909a86353f6fb9317a",
+            "evalrun_67abd54d60ec8190832b46859da808f7",
+            "outputitem_67abd55eb6548190bb580745d5644a33"
           )
           print(output_item)
           

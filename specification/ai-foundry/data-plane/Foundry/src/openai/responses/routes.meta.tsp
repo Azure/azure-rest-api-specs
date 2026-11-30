@@ -65,6 +65,11 @@ namespace Azure.AI.Projects;
                 api_key=token_provider
             )
             
+            response = client.responses.create(
+              model="gpt-6-astra",
+              input="Tell me a three sentence bedtime story about a unicorn."
+            )
+            
             print(response)
             
             """,
@@ -233,6 +238,22 @@ namespace Azure.AI.Projects;
             client = OpenAI(
                 base_url=endpoint,
                 api_key=token_provider
+            )
+            
+            response = client.responses.create(
+                model="gpt-6-astra",
+                input=[
+                    {
+                        "role": "user",
+                        "content": [
+                            { "type": "input_text", "text": "what is in this image?" },
+                            {
+                                "type": "input_image",
+                                "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Gfp-wisconsin-madison-the-nature-boardwalk.jpg/2560px-Gfp-wisconsin-madison-the-nature-boardwalk.jpg"
+                            }
+                        ]
+                    }
+                ]
             )
             
             print(response)
@@ -418,6 +439,23 @@ namespace Azure.AI.Projects;
                 api_key=token_provider
             )
             
+            response = client.responses.create(
+                model="gpt-6-astra",
+                input=[
+                    {
+                        "role": "user",
+                        "content": [
+                            { "type": "input_text", "text": "what is in this file?" },
+                            {
+                                "type": "input_file",
+                                "file_url": "https://www.berkshirehathaway.com/letters/2024ltr.pdf",
+                                "detail": "auto"
+                            }
+                        ]
+                    }
+                ]
+            )
+            
             print(response)
             
             """,
@@ -568,6 +606,12 @@ namespace Azure.AI.Projects;
             client = OpenAI(
                 base_url=endpoint,
                 api_key=token_provider
+            )
+            
+            response = client.responses.create(
+                model="gpt-6-astra",
+                tools=[{ "type": "web_search_preview" }],
+                input="What was a positive news story from today?",
             )
             
             print(response)
@@ -776,6 +820,16 @@ namespace Azure.AI.Projects;
             client = OpenAI(
                 base_url=endpoint,
                 api_key=token_provider
+            )
+            
+            response = client.responses.create(
+                model="gpt-6-astra",
+                tools=[{
+                  "type": "file_search",
+                  "vector_store_ids": ["vs_1234567890"],
+                  "max_num_results": 20
+                }],
+                input="What are the attributes of an ancient brown dragon?",
             )
             
             print(response)
@@ -990,6 +1044,13 @@ namespace Azure.AI.Projects;
                 api_key=token_provider
             )
             
+            response = client.responses.create(
+              model="gpt-6-astra",
+              instructions="You are a helpful assistant.",
+              input="Hello!",
+              stream=True
+            )
+            
             for event in response:
               print(event)
             
@@ -1147,6 +1208,32 @@ namespace Azure.AI.Projects;
             client = OpenAI(
                 base_url=endpoint,
                 api_key=token_provider
+            )
+            
+            tools = [
+                {
+                    "type": "function",
+                    "name": "get_current_weather",
+                    "description": "Get the current weather in a given location",
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                          "location": {
+                              "type": "string",
+                              "description": "The city and state, e.g. San Francisco, CA",
+                          },
+                          "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]},
+                      },
+                      "required": ["location", "unit"],
+                    }
+                }
+            ]
+            
+            response = client.responses.create(
+              model="gpt-6-astra",
+              tools=tools,
+              input="What is the weather like in Boston today?",
+              tool_choice="auto"
             )
             
             print(response)
@@ -1392,6 +1479,14 @@ namespace Azure.AI.Projects;
                 api_key=token_provider
             )
             
+            response = client.responses.create(
+                model="gpt-6-astra",
+                input="How much wood would a woodchuck chuck?",
+                reasoning={
+                    "effort": "high"
+                }
+            )
+            
             print(response)
             
             """,
@@ -1539,7 +1634,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           response = client.responses.delete("resp_123")
           print(response)
@@ -1594,7 +1695,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           response = client.responses.retrieve("resp_123")
           print(response)
@@ -1706,7 +1813,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           response = client.responses.cancel("resp_123")
           print(response)
@@ -1808,7 +1921,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           response = client.responses.input_items.list("resp_123")
           print(response.data)
@@ -1940,6 +2059,31 @@ namespace Azure.AI.Projects;
           client = OpenAI(
               base_url=endpoint,
               api_key=token_provider
+          )
+          
+          compacted_response = client.responses.compact(
+              model="gpt-6-astra",
+              input=[
+              {
+                  "role": "user",
+                  "content": "Create a simple landing page for a dog petting cafe.",
+              },
+              # All items returned from previous requests are included here, like reasoning, message, function call, etc.
+              {
+                  "id": "msg_001",
+                  "type": "message",
+                  "status": "completed",
+                  "content": [
+                  {
+                      "type": "output_text",
+                      "annotations": [],
+                      "logprobs": [],
+                      "text": "Below is a single file, ready-to-use landing page for a dog petting café:...",
+                  },
+                  ],
+                  "role": "assistant",
+              },
+              ]
           )
           # Pass the compacted_response.output as input to the next request
           print(compacted_response)

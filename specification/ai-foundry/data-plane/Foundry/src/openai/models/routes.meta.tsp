@@ -26,7 +26,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           client.models.list()
           
@@ -140,7 +146,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           client.models.delete("ft:gpt-4o-mini:acemeco:suffix:abc123")
           
@@ -227,7 +239,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           client.models.retrieve("gpt-6-astra")
           

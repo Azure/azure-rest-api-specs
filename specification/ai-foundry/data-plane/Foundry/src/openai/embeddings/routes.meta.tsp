@@ -41,6 +41,13 @@ namespace Azure.AI.Projects;
               api_key=token_provider
           )
           
+          client.embeddings.create(
+            model="text-embedding-3-small",
+            input="Hello world",
+            encoding_format="float",
+            dimensions=3
+          )
+          
           """,
         javascript: """
           import OpenAI from "openai";

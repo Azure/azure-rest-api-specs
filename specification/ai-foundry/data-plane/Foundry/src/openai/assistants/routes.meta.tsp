@@ -35,6 +35,11 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          
+          my_assistants = client.beta.assistants.list(
+              order="desc",
+              limit="20",
+          )
           print(my_assistants.data)
           
           """,
@@ -161,6 +166,13 @@ namespace Azure.AI.Projects;
                 base_url=endpoint,
                 api_key=token_provider
             )
+            
+            my_assistant = client.beta.assistants.create(
+                instructions="You are a personal math tutor. When asked a question, write and run Python code to answer the question.",
+                name="Math Tutor",
+                tools=[{"type": "code_interpreter"}],
+                model="gpt-4.1",
+            )
             print(my_assistant)
             
             """,
@@ -243,6 +255,14 @@ namespace Azure.AI.Projects;
             client = OpenAI(
                 base_url=endpoint,
                 api_key=token_provider
+            )
+            
+            my_assistant = client.beta.assistants.create(
+                instructions="You are an HR bot, and you have access to files to answer employee questions about company policies.",
+                name="HR Helper",
+                tools=[{"type": "file_search"}],
+                tool_resources={"file_search": {"vector_store_ids": ["vs_123"]}},
+                model="gpt-4.1"
             )
             print(my_assistant)
             
@@ -333,7 +353,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           response = client.beta.assistants.delete("asst_abc123")
           print(response)
@@ -393,7 +419,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           my_assistant = client.beta.assistants.retrieve("asst_abc123")
           print(my_assistant)
@@ -480,6 +512,14 @@ namespace Azure.AI.Projects;
           client = OpenAI(
               base_url=endpoint,
               api_key=token_provider
+          )
+          
+          my_updated_assistant = client.beta.assistants.update(
+            "asst_abc123",
+            instructions="You are an HR bot, and you have access to files to answer employee questions about company policies. Always response with info from either of the files.",
+            name="HR Helper",
+            tools=[{"type": "file_search"}],
+            model="gpt-4.1"
           )
           
           print(my_updated_assistant)

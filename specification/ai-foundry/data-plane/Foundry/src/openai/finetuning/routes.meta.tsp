@@ -141,7 +141,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           client.fine_tuning.jobs.list()
           
@@ -257,6 +263,11 @@ namespace Azure.AI.Projects;
                 api_key=token_provider
             )
             
+            client.fine_tuning.jobs.create(
+              training_file="file-abc123",
+              model="gpt-4o-mini"
+            )
+            
             """,
           javascript: """
             import OpenAI from "openai";
@@ -356,6 +367,16 @@ namespace Azure.AI.Projects;
                 base_url=endpoint,
                 api_key=token_provider
             )
+            
+            client.fine_tuning.jobs.create(
+              training_file="file-abc123",
+              model="gpt-4o-mini",
+              method={
+                "type": "supervised",
+                "supervised": SupervisedMethod(
+                  hyperparameters=SupervisedHyperparameters(
+                    n_epochs=2
+                  )
                 )
               }
             )
@@ -475,6 +496,16 @@ namespace Azure.AI.Projects;
                 base_url=endpoint,
                 api_key=token_provider
             )
+            
+            client.fine_tuning.jobs.create(
+              training_file="file-abc",
+              validation_file="file-123",
+              model="gpt-4o-mini",
+              method={
+                "type": "dpo",
+                "dpo": DpoMethod(
+                  hyperparameters=DpoHyperparameters(beta=0.1)
+                )
               }
             )
             
@@ -561,7 +592,22 @@ namespace Azure.AI.Projects;
             client = OpenAI(
                 base_url=endpoint,
                 api_key=token_provider
-            ),
+            )
+            
+            client.fine_tuning.jobs.create(
+              training_file="file-abc",
+              validation_file="file-123",
+              model="o4-mini",
+              method={
+                "type": "reinforcement",
+                "reinforcement": ReinforcementMethod(
+                  grader=StringCheckGrader(
+                    name="Example string check grader",
+                    type="string_check",
+                    input="{{item.label}}",
+                    operation="eq",
+                    reference="{{sample.output_text}}"
+                  ),
                   hyperparameters=ReinforcementHyperparameters(
                       reasoning_effort="medium",
                   )
@@ -647,6 +693,12 @@ namespace Azure.AI.Projects;
             client = OpenAI(
                 base_url=endpoint,
                 api_key=token_provider
+            )
+            
+            client.fine_tuning.jobs.create(
+              training_file="file-abc123",
+              validation_file="file-def456",
+              model="gpt-4o-mini"
             )
             
             """,
@@ -811,7 +863,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           client.fine_tuning.jobs.retrieve("ftjob-abc123")
           
@@ -900,7 +958,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           client.fine_tuning.jobs.cancel("ftjob-abc123")
           
@@ -1038,6 +1102,11 @@ namespace Azure.AI.Projects;
               api_key=token_provider
           )
           
+          client.fine_tuning.jobs.list_events(
+            fine_tuning_job_id="ftjob-abc123",
+            limit=2
+          )
+          
           """,
         javascript: """
           import OpenAI from "openai";
@@ -1119,7 +1188,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           client.fine_tuning.jobs.pause("ftjob-abc123")
           
@@ -1202,7 +1277,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           client.fine_tuning.jobs.resume("ftjob-abc123")
           

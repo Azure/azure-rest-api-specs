@@ -44,6 +44,13 @@ namespace Azure.AI.Projects;
                 api_key=token_provider
             )
             
+            client.completions.create(
+              model="gpt-3.5-turbo-instruct",
+              prompt="Say this is a test",
+              max_tokens=7,
+              temperature=0
+            )
+            
             """,
           javascript: """
             import OpenAI from "openai";
@@ -126,6 +133,14 @@ namespace Azure.AI.Projects;
             client = OpenAI(
                 base_url=endpoint,
                 api_key=token_provider
+            )
+            
+            for chunk in client.completions.create(
+              model="gpt-3.5-turbo-instruct",
+              prompt="Say this is a test",
+              max_tokens=7,
+              temperature=0,
+              stream=True
             ):
               print(chunk.choices[0].text)
             

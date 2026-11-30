@@ -34,8 +34,16 @@ namespace Azure.AI.Projects;
             """,
           python: """
             from pathlib import Path
-            import openai
+            from openai import OpenAI
             from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+            
+            openai = OpenAI(
+                base_url=endpoint,
+                api_key=token_provider
+            )
             
             speech_file_path = Path(__file__).parent / "speech.mp3"
             with openai.audio.speech.with_streaming_response.create(
@@ -169,6 +177,12 @@ namespace Azure.AI.Projects;
                 api_key=token_provider
             )
             
+            audio_file = open("speech.mp3", "rb")
+            transcript = client.audio.transcriptions.create(
+              model="gpt-4o-transcribe",
+              file=audio_file
+            )
+            
             """,
           javascript: """
             import fs from "fs";
@@ -276,6 +290,22 @@ namespace Azure.AI.Projects;
                 api_key=token_provider
             )
             
+            def to_data_url(path: str) -> str:
+              with open(path, "rb") as fh:
+                return "data:audio/wav;base64," + base64.b64encode(fh.read()).decode("utf-8")
+            
+            with open("meeting.wav", "rb") as audio_file:
+              transcript = client.audio.transcriptions.create(
+                model="gpt-4o-transcribe-diarize",
+                file=audio_file,
+                response_format="diarized_json",
+                chunking_strategy="auto",
+                extra_body={
+                  "known_speaker_names": ["agent"],
+                  "known_speaker_references": [to_data_url("agent.wav")],
+                },
+              )
+            
             print(transcript.segments)
             
             """,
@@ -376,6 +406,13 @@ namespace Azure.AI.Projects;
             client = OpenAI(
                 base_url=endpoint,
                 api_key=token_provider
+            )
+            
+            audio_file = open("speech.mp3", "rb")
+            stream = client.audio.transcriptions.create(
+              file=audio_file,
+              model="gpt-4o-mini-transcribe",
+              stream=True
             )
             
             for event in stream:
@@ -503,6 +540,14 @@ namespace Azure.AI.Projects;
                 api_key=token_provider
             )
             
+            audio_file = open("speech.mp3", "rb")
+            transcript = client.audio.transcriptions.create(
+              file=audio_file,
+              model="gpt-4o-transcribe",
+              response_format="json",
+              include=["logprobs"]
+            )
+            
             print(transcript)
             
             """,
@@ -621,6 +666,14 @@ namespace Azure.AI.Projects;
                 api_key=token_provider
             )
             
+            audio_file = open("speech.mp3", "rb")
+            transcript = client.audio.transcriptions.create(
+              file=audio_file,
+              model="whisper-1",
+              response_format="verbose_json",
+              timestamp_granularities=["word"]
+            )
+            
             print(transcript.words)
             
             """,
@@ -737,6 +790,14 @@ namespace Azure.AI.Projects;
             client = OpenAI(
                 base_url=endpoint,
                 api_key=token_provider
+            )
+            
+            audio_file = open("speech.mp3", "rb")
+            transcript = client.audio.transcriptions.create(
+              file=audio_file,
+              model="whisper-1",
+              response_format="verbose_json",
+              timestamp_granularities=["segment"]
             )
             
             print(transcript.words)
@@ -870,6 +931,12 @@ namespace Azure.AI.Projects;
           client = OpenAI(
               base_url=endpoint,
               api_key=token_provider
+          )
+          
+          audio_file = open("speech.mp3", "rb")
+          transcript = client.audio.translations.create(
+            model="whisper-1",
+            file=audio_file
           )
           
           """,

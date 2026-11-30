@@ -44,7 +44,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           items = client.conversations.items.list("conv_123", limit=10)
           print(items.data)
@@ -190,6 +196,22 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          
+          items = client.conversations.items.create(
+            "conv_123",
+            items=[
+              {
+                "type": "message",
+                "role": "user",
+                "content": [{"type": "input_text", "text": "Hello!"}],
+              },
+              {
+                "type": "message",
+                "role": "user",
+                "content": [{"type": "input_text", "text": "How are you?"}],
+              }
+            ],
+          )
           print(items.data)
           
           """,
@@ -319,7 +341,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           conversation = client.conversations.items.delete("conv_123", "msg_abc")
           print(conversation)
@@ -409,7 +437,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           item = client.conversations.items.retrieve("conv_123", "msg_abc")
           print(item)
@@ -522,6 +556,13 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          
+          conversation = client.conversations.create(
+            metadata={"topic": "demo"},
+            items=[
+              {"type": "message", "role": "user", "content": "Hello!"}
+            ]
+          )
           print(conversation)
           
           """,
@@ -620,7 +661,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           deleted = client.conversations.delete("conv_123")
           print(deleted)
@@ -703,7 +750,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           conversation = client.conversations.retrieve("conv_123")
           print(conversation)
@@ -800,6 +853,11 @@ namespace Azure.AI.Projects;
           client = OpenAI(
               base_url=endpoint,
               api_key=token_provider
+          )
+          
+          updated = client.conversations.update(
+            "conv_123",
+            metadata={"topic": "project-x"}
           )
           print(updated)
           

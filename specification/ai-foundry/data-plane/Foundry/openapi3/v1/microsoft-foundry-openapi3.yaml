@@ -12951,6 +12951,11 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              my_assistants = client.beta.assistants.list(
+                  order="desc",
+                  limit="20",
+              )
               print(my_assistants.data)
             javascript: |-
               import OpenAI from "openai";
@@ -13093,6 +13098,13 @@ paths:
                     base_url=endpoint,
                     api_key=token_provider
                 )
+
+                my_assistant = client.beta.assistants.create(
+                    instructions="You are a personal math tutor. When asked a question, write and run Python code to answer the question.",
+                    name="Math Tutor",
+                    tools=[{"type": "code_interpreter"}],
+                    model="gpt-4.1",
+                )
                 print(my_assistant)
               javascript: |-
                 import OpenAI from "openai";
@@ -13165,6 +13177,14 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                my_assistant = client.beta.assistants.create(
+                    instructions="You are an HR bot, and you have access to files to answer employee questions about company policies.",
+                    name="HR Helper",
+                    tools=[{"type": "file_search"}],
+                    tool_resources={"file_search": {"vector_store_ids": ["vs_123"]}},
+                    model="gpt-4.1"
                 )
                 print(my_assistant)
               javascript: |-
@@ -13273,7 +13293,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               response = client.beta.assistants.delete("asst_abc123")
               print(response)
@@ -13351,7 +13377,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               my_assistant = client.beta.assistants.retrieve("asst_abc123")
               print(my_assistant)
@@ -13462,6 +13494,14 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+
+              my_updated_assistant = client.beta.assistants.update(
+                "asst_abc123",
+                instructions="You are an HR bot, and you have access to files to answer employee questions about company policies. Always response with info from either of the files.",
+                name="HR Helper",
+                tools=[{"type": "file_search"}],
+                model="gpt-4.1"
               )
 
               print(my_updated_assistant)
@@ -13585,8 +13625,16 @@ paths:
                   --output speech.mp3
               python: |
                 from pathlib import Path
-                import openai
+                from openai import OpenAI
                 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+
+                endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+                token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+                openai = OpenAI(
+                    base_url=endpoint,
+                    api_key=token_provider
+                )
 
                 speech_file_path = Path(__file__).parent / "speech.mp3"
                 with openai.audio.speech.with_streaming_response.create(
@@ -13759,6 +13807,12 @@ paths:
                     base_url=endpoint,
                     api_key=token_provider
                 )
+
+                audio_file = open("speech.mp3", "rb")
+                transcript = client.audio.transcriptions.create(
+                  model="gpt-4o-transcribe",
+                  file=audio_file
+                )
               javascript: |
                 import fs from "fs";
                 import OpenAI from "openai";
@@ -13854,6 +13908,22 @@ paths:
                     api_key=token_provider
                 )
 
+                def to_data_url(path: str) -> str:
+                  with open(path, "rb") as fh:
+                    return "data:audio/wav;base64," + base64.b64encode(fh.read()).decode("utf-8")
+
+                with open("meeting.wav", "rb") as audio_file:
+                  transcript = client.audio.transcriptions.create(
+                    model="gpt-4o-transcribe-diarize",
+                    file=audio_file,
+                    response_format="diarized_json",
+                    chunking_strategy="auto",
+                    extra_body={
+                      "known_speaker_names": ["agent"],
+                      "known_speaker_references": [to_data_url("agent.wav")],
+                    },
+                  )
+
                 print(transcript.segments)
               javascript: |
                 import fs from "fs";
@@ -13943,6 +14013,13 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                audio_file = open("speech.mp3", "rb")
+                stream = client.audio.transcriptions.create(
+                  file=audio_file,
+                  model="gpt-4o-mini-transcribe",
+                  stream=True
                 )
 
                 for event in stream:
@@ -14059,6 +14136,14 @@ paths:
                     api_key=token_provider
                 )
 
+                audio_file = open("speech.mp3", "rb")
+                transcript = client.audio.transcriptions.create(
+                  file=audio_file,
+                  model="gpt-4o-transcribe",
+                  response_format="json",
+                  include=["logprobs"]
+                )
+
                 print(transcript)
               javascript: |
                 import fs from "fs";
@@ -14166,6 +14251,14 @@ paths:
                     api_key=token_provider
                 )
 
+                audio_file = open("speech.mp3", "rb")
+                transcript = client.audio.transcriptions.create(
+                  file=audio_file,
+                  model="whisper-1",
+                  response_format="verbose_json",
+                  timestamp_granularities=["word"]
+                )
+
                 print(transcript.words)
               javascript: |
                 import fs from "fs";
@@ -14269,6 +14362,14 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                audio_file = open("speech.mp3", "rb")
+                transcript = client.audio.transcriptions.create(
+                  file=audio_file,
+                  model="whisper-1",
+                  response_format="verbose_json",
+                  timestamp_granularities=["segment"]
                 )
 
                 print(transcript.words)
@@ -14431,6 +14532,12 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              audio_file = open("speech.mp3", "rb")
+              transcript = client.audio.translations.create(
+                model="whisper-1",
+                file=audio_file
+              )
             javascript: |
               import fs from "fs";
               import OpenAI from "openai";
@@ -14544,7 +14651,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               client.batches.list()
             javascript: |
@@ -14667,6 +14780,12 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              client.batches.create(
+                input_file_id="file-abc123",
+                endpoint="/v1/chat/completions",
+                completion_window="24h"
+              )
             javascript: |
               import OpenAI from "openai";
               import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
@@ -14769,7 +14888,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               client.batches.retrieve("batch_abc123")
             javascript: |
@@ -14871,7 +14996,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               client.batches.cancel("batch_abc123")
             javascript: |
@@ -15006,7 +15137,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               completions = client.chat.completions.list()
               print(completions)
@@ -15136,6 +15273,14 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                completion = client.chat.completions.create(
+                  model="gpt-6-astra",
+                  messages=[
+                    {"role": "developer", "content": "You are a helpful assistant."},
+                    {"role": "user", "content": "Hello!"}
+                  ]
                 )
 
                 print(completion.choices[0].message)
@@ -15275,6 +15420,25 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                response = client.chat.completions.create(
+                    model="gpt-6-astra",
+                    messages=[
+                        {
+                            "role": "user",
+                            "content": [
+                                {"type": "text", "text": "What's in this image?"},
+                                {
+                                    "type": "image_url",
+                                    "image_url": {
+                                        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Gfp-wisconsin-madison-the-nature-boardwalk.jpg/2560px-Gfp-wisconsin-madison-the-nature-boardwalk.jpg",
+                                    }
+                                },
+                            ],
+                        }
+                    ],
+                    max_tokens=300,
                 )
 
                 print(response.choices[0])
@@ -15421,6 +15585,15 @@ paths:
                     api_key=token_provider
                 )
 
+                completion = client.chat.completions.create(
+                  model="gpt-6-astra",
+                  messages=[
+                    {"role": "developer", "content": "You are a helpful assistant."},
+                    {"role": "user", "content": "Hello!"}
+                  ],
+                  stream=True
+                )
+
                 for chunk in completion:
                   print(chunk.choices[0].delta)
               javascript: |
@@ -15558,6 +15731,34 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                tools = [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_current_weather",
+                      "description": "Get the current weather in a given location",
+                      "parameters": {
+                        "type": "object",
+                        "properties": {
+                          "location": {
+                            "type": "string",
+                            "description": "The city and state, e.g. San Francisco, CA",
+                          },
+                          "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]},
+                        },
+                        "required": ["location"],
+                      },
+                    }
+                  }
+                ]
+                messages = [{"role": "user", "content": "What's the weather like in Boston today?"}]
+                completion = client.chat.completions.create(
+                  model="gpt-6-astra",
+                  messages=messages,
+                  tools=tools,
+                  tool_choice="auto"
                 )
 
                 print(completion)
@@ -15741,6 +15942,16 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                completion = client.chat.completions.create(
+                  model="gpt-6-sol",
+                  messages=[
+                    {"role": "user", "content": "Hello!"}
+                  ],
+                  reasoning_effort="none",
+                  logprobs=True,
+                  top_logprobs=2
                 )
 
                 print(completion.choices[0].message)
@@ -16053,7 +16264,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               completions = client.chat.completions.list()
               first_id = completions[0].id
@@ -16113,7 +16330,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               completions = client.chat.completions.list()
               first_id = completions[0].id
@@ -16215,7 +16438,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               completions = client.chat.completions.list()
               first_id = completions[0].id
@@ -16334,7 +16563,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               completions = client.chat.completions.list()
               first_id = completions[0].id
@@ -16422,6 +16657,13 @@ paths:
                     base_url=endpoint,
                     api_key=token_provider
                 )
+
+                client.completions.create(
+                  model="gpt-3.5-turbo-instruct",
+                  prompt="Say this is a test",
+                  max_tokens=7,
+                  temperature=0
+                )
               javascript: |-
                 import OpenAI from "openai";
                 import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
@@ -16495,6 +16737,14 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                for chunk in client.completions.create(
+                  model="gpt-3.5-turbo-instruct",
+                  prompt="Say this is a test",
+                  max_tokens=7,
+                  temperature=0,
+                  stream=True
                 ):
                   print(chunk.choices[0].text)
               javascript: |-
@@ -17239,6 +17489,13 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              conversation = client.conversations.create(
+                metadata={"topic": "demo"},
+                items=[
+                  {"type": "message", "role": "user", "content": "Hello!"}
+                ]
+              )
               print(conversation)
             csharp: |
               using System;
@@ -17483,6 +17740,11 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              updated = client.conversations.update(
+                "conv_123",
+                metadata={"topic": "project-x"}
+              )
               print(updated)
             csharp: |
               using System;
@@ -17594,7 +17856,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               conversation = client.conversations.retrieve("conv_123")
               print(conversation)
@@ -17698,7 +17966,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               deleted = client.conversations.delete("conv_123")
               print(deleted)
@@ -17869,6 +18143,22 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+
+              items = client.conversations.items.create(
+                "conv_123",
+                items=[
+                  {
+                    "type": "message",
+                    "role": "user",
+                    "content": [{"type": "input_text", "text": "Hello!"}],
+                  },
+                  {
+                    "type": "message",
+                    "role": "user",
+                    "content": [{"type": "input_text", "text": "How are you?"}],
+                  }
+                ],
               )
               print(items.data)
             csharp: |
@@ -18082,7 +18372,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               items = client.conversations.items.list("conv_123", limit=10)
               print(items.data)
@@ -18211,7 +18507,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               item = client.conversations.items.retrieve("conv_123", "msg_abc")
               print(item)
@@ -18330,7 +18632,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               conversation = client.conversations.items.delete("conv_123", "msg_abc")
               print(conversation)
@@ -18429,6 +18737,13 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+
+              client.embeddings.create(
+                model="text-embedding-3-small",
+                input="Hello world",
+                encoding_format="float",
+                dimensions=3
               )
             javascript: |
               import OpenAI from "openai";
@@ -18612,7 +18927,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               evals = client.evals.list(limit=1)
               print(evals)
@@ -18807,6 +19128,27 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              eval_obj = client.evals.create(
+                name="Sentiment",
+                data_source_config={
+                  "type": "stored_completions",
+                  "metadata": {"usecase": "chatbot"}
+                },
+                testing_criteria=[
+                  {
+                    "type": "label_model",
+                    "model": "o3-mini",
+                    "input": [
+                      {"role": "developer", "content": "Classify the sentiment of the following statement as one of 'positive', 'neutral', or 'negative'"},
+                      {"role": "user", "content": "Statement: {{item.input}}"}
+                    ],
+                    "passing_labels": ["positive"],
+                    "labels": ["positive", "neutral", "negative"],
+                    "name": "Example label grader"
+                  }
+                ]
+              )
               print(eval_obj)
             javascript: |
               import OpenAI from "openai";
@@ -18957,7 +19299,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               deleted = client.evals.delete("eval_abc123")
               print(deleted)
@@ -19032,7 +19380,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               eval_obj = client.evals.retrieve("eval_67abd54d9b0081909a86353f6fb9317a")
               print(eval_obj)
@@ -19159,6 +19513,12 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+
+              updated_eval = client.evals.update(
+                "eval_67abd54d9b0081909a86353f6fb9317a",
+                name="Updated Eval",
+                metadata={"description": "Updated description"}
               )
               print(updated_eval)
             javascript: |
@@ -19421,6 +19781,76 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              run = client.evals.runs.create(
+                "eval_67e579652b548190aaa83ada4b125f47",
+                name="gpt-6-astra",
+                data_source={
+                  "type": "completions",
+                  "input_messages": {
+                    "type": "template",
+                    "template": [
+                      {
+                        "role": "developer",
+                        "content": "Categorize a given news headline into one of the following topics: Technology, Markets, World, Business, or Sports.
+
+              # Steps
+
+              1. Analyze the content of the news headline to understand its primary focus.
+              2. Extract the subject matter, identifying any key indicators or keywords.
+              3. Use the identified indicators to determine the most suitable category out of the five options: Technology, Markets, World, Business, or Sports.
+              4. Ensure only one category is selected per headline.
+
+              # Output Format
+
+              Respond with the chosen category as a single word. For instance: "Technology", "Markets", "World", "Business", or "Sports".
+
+              # Examples
+
+              **Input**: "Apple Unveils New iPhone Model, Featuring Advanced AI Features"
+              **Output**: "Technology"
+
+              **Input**: "Global Stocks Mixed as Investors Await Central Bank Decisions"
+              **Output**: "Markets"
+
+              **Input**: "War in Ukraine: Latest Updates on Negotiation Status"
+              **Output**: "World"
+
+              **Input**: "Microsoft in Talks to Acquire Gaming Company for $2 Billion"
+              **Output**: "Business"
+
+              **Input**: "Manchester United Secures Win in Premier League Football Match"
+              **Output**: "Sports"
+
+              # Notes
+
+              - If the headline appears to fit into more than one category, choose the most dominant theme.
+              - Keywords or phrases such as "stocks", "company acquisition", "match", or technological brands can be good indicators for classification.
+              "
+                      },
+                      {
+                        "role": "user",
+                        "content": "{{item.input}}"
+                      }
+                    ]
+                  },
+                  "sampling_params": {
+                    "max_completions_tokens": 2048
+                  },
+                  "model": "gpt-6-astra",
+                  "source": {
+                    "type": "file_content",
+                    "content": [
+                      {
+                        "item": {
+                          "input": "Tech Company Launches Advanced Artificial Intelligence Platform",
+                          "ground_truth": "Technology"
+                        }
+                      }
+                    ]
+                  }
+                }
+              )
               print(run)
             javascript: |
               import OpenAI from "openai";
@@ -19667,6 +20097,11 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              deleted = client.evals.runs.delete(
+                "eval_123abc",
+                "evalrun_abc456"
+              )
               print(deleted)
             javascript: |
               import OpenAI from "openai";
@@ -19754,6 +20189,11 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+
+              run = client.evals.runs.retrieve(
+                "eval_67abd54d9b0081909a86353f6fb9317a",
+                "evalrun_67abd54d60ec8190832b46859da808f7"
               )
               print(run)
             javascript: |
@@ -20015,6 +20455,11 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+
+              canceled_run = client.evals.runs.cancel(
+                "evalrun_67abd54d60ec8190832b46859da808f7",
+                eval_id="eval_67abd54d9b0081909a86353f6fb9317a"
               )
               print(canceled_run)
             javascript: |
@@ -20334,6 +20779,11 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              output_items = client.evals.runs.output_items.list(
+                "egroup_67abd54d9b0081909a86353f6fb9317a",
+                "erun_67abd54d60ec8190832b46859da808f7"
+              )
               print(output_items)
             javascript: |
               import OpenAI from "openai";
@@ -20528,6 +20978,12 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              output_item = client.evals.runs.output_items.retrieve(
+                "eval_67abd54d9b0081909a86353f6fb9317a",
+                "evalrun_67abd54d60ec8190832b46859da808f7",
+                "outputitem_67abd55eb6548190bb580745d5644a33"
+              )
               print(output_item)
             javascript: |
               import OpenAI from "openai";
@@ -20714,7 +21170,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               client.files.list()
             javascript: |-
@@ -20854,6 +21316,15 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              client.files.create(
+                file=open("mydata.jsonl", "rb"),
+                purpose="fine-tune",
+                expires_after={
+                  "anchor": "created_at",
+                  "seconds": 2592000
+                }
+              )
             javascript: |-
               import fs from "fs";
               import OpenAI from "openai";
@@ -20941,7 +21412,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               client.files.delete("file-abc123")
             javascript: |-
@@ -21016,7 +21493,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               client.files.retrieve("file-abc123")
             javascript: |-
@@ -21097,7 +21580,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               content = client.files.content("file-abc123")
             javascript: |
@@ -21209,6 +21698,31 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+                result = client.fine_tuning.alpha.graders.run(
+                  grader={
+                    "type": "score_model",
+                    "name": "Example score model grader",
+                    "input": [
+                      {
+                        "role": "user",
+                        "content": [
+                          {
+                            "type": "input_text",
+                            "text": "Score how close the reference answer is to the model answer on a 0-1 scale. Return only the score.
+
+                Reference answer: {{item.reference_answer}}
+
+                Model answer: {{sample.output_text}}",
+                          }
+                        ],
+                      }
+                    ],
+                    "model": "gpt-5-mini",
+                    "sampling_params": {"temperature": 1, "top_p": 1, "seed": 42},
+                  },
+                  item={"reference_answer": "fuzzy wuzzy was a bear"},
+                  model_sample="fuzzy wuzzy was a bear",
                 )
                 print(result)
               javascript: |
@@ -21729,7 +22243,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               client.fine_tuning.jobs.list()
             javascript: |-
@@ -21858,6 +22378,11 @@ paths:
                     base_url=endpoint,
                     api_key=token_provider
                 )
+
+                client.fine_tuning.jobs.create(
+                  training_file="file-abc123",
+                  model="gpt-4o-mini"
+                )
               javascript: |
                 import OpenAI from "openai";
                 import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
@@ -21947,6 +22472,16 @@ paths:
                     base_url=endpoint,
                     api_key=token_provider
                 )
+
+                client.fine_tuning.jobs.create(
+                  training_file="file-abc123",
+                  model="gpt-4o-mini",
+                  method={
+                    "type": "supervised",
+                    "supervised": SupervisedMethod(
+                      hyperparameters=SupervisedHyperparameters(
+                        n_epochs=2
+                      )
                     )
                   }
                 )
@@ -22055,6 +22590,16 @@ paths:
                     base_url=endpoint,
                     api_key=token_provider
                 )
+
+                client.fine_tuning.jobs.create(
+                  training_file="file-abc",
+                  validation_file="file-123",
+                  model="gpt-4o-mini",
+                  method={
+                    "type": "dpo",
+                    "dpo": DpoMethod(
+                      hyperparameters=DpoHyperparameters(beta=0.1)
+                    )
                   }
                 )
             response: |
@@ -22132,7 +22677,22 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
-                ),
+                )
+
+                client.fine_tuning.jobs.create(
+                  training_file="file-abc",
+                  validation_file="file-123",
+                  model="o4-mini",
+                  method={
+                    "type": "reinforcement",
+                    "reinforcement": ReinforcementMethod(
+                      grader=StringCheckGrader(
+                        name="Example string check grader",
+                        type="string_check",
+                        input="{{item.label}}",
+                        operation="eq",
+                        reference="{{sample.output_text}}"
+                      ),
                       hyperparameters=ReinforcementHyperparameters(
                           reasoning_effort="medium",
                       )
@@ -22209,6 +22769,12 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                client.fine_tuning.jobs.create(
+                  training_file="file-abc123",
+                  validation_file="file-def456",
+                  model="gpt-4o-mini"
                 )
               javascript: |
                 import OpenAI from "openai";
@@ -22384,7 +22950,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               client.fine_tuning.jobs.retrieve("ftjob-abc123")
             javascript: |
@@ -22490,7 +23062,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               client.fine_tuning.jobs.cancel("ftjob-abc123")
             javascript: |-
@@ -22689,6 +23267,11 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              client.fine_tuning.jobs.list_events(
+                fine_tuning_job_id="ftjob-abc123",
+                limit=2
+              )
             javascript: |-
               import OpenAI from "openai";
               import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
@@ -22784,7 +23367,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               client.fine_tuning.jobs.pause("ftjob-abc123")
             javascript: |-
@@ -22885,7 +23474,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               client.fine_tuning.jobs.resume("ftjob-abc123")
             javascript: |-
@@ -22996,6 +23591,23 @@ paths:
                     api_key=token_provider
                 )
 
+                prompt = """
+                Generate a photorealistic image of a gift basket on a white background
+                labeled 'Relax & Unwind' with a ribbon and handwriting-like font,
+                containing all the items in the reference pictures.
+                """
+
+                result = client.images.edit(
+                    model="gpt-image-1.5",
+                    image=[
+                        open("body-lotion.png", "rb"),
+                        open("bath-bomb.png", "rb"),
+                        open("incense-kit.png", "rb"),
+                        open("soap.png", "rb"),
+                    ],
+                    prompt=prompt
+                )
+
                 image_base64 = result.data[0].b64_json
                 image_bytes = base64.b64decode(image_base64)
 
@@ -23067,6 +23679,24 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                prompt = """
+                Generate a photorealistic image of a gift basket on a white background
+                labeled 'Relax & Unwind' with a ribbon and handwriting-like font,
+                containing all the items in the reference pictures.
+                """
+
+                stream = client.images.edit(
+                    model="gpt-image-1.5",
+                    image=[
+                        open("body-lotion.png", "rb"),
+                        open("bath-bomb.png", "rb"),
+                        open("incense-kit.png", "rb"),
+                        open("soap.png", "rb"),
+                    ],
+                    prompt=prompt,
+                    stream=True
                 )
 
                 for event in stream:
@@ -23226,6 +23856,13 @@ paths:
                     api_key=token_provider
                 )
 
+                img = client.images.generate(
+                    model="gpt-image-2.5-flare",
+                    prompt="A cute baby sea otter",
+                    n=1,
+                    size="1024x1024"
+                )
+
                 image_bytes = base64.b64decode(img.data[0].b64_json)
                 with open("output.png", "wb") as f:
                     f.write(image_bytes)
@@ -23298,6 +23935,14 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                stream = client.images.generate(
+                    model="gpt-image-2.5-flare",
+                    prompt="A cute baby sea otter",
+                    n=1,
+                    size="1024x1024",
+                    stream=True
                 )
 
                 for event in stream:
@@ -23398,6 +24043,12 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+
+              response = client.images.create_variation(
+                image=open("image_edit_original.png", "rb"),
+                n=2,
+                size="1024x1024"
               )
             javascript: |-
               import fs from "fs";
@@ -23502,7 +24153,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               client.models.list()
             javascript: |-
@@ -23631,7 +24288,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               client.models.delete("ft:gpt-4o-mini:acemeco:suffix:abc123")
             javascript: |-
@@ -23733,7 +24396,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               client.models.retrieve("gpt-6-astra")
             javascript: |-
@@ -23854,6 +24523,11 @@ paths:
                     base_url=endpoint,
                     api_key=token_provider
                 )
+
+                moderation = client.moderations.create(
+                    model="omni-moderation-latest",
+                    input="...text to classify goes here...",
+                )
                 print(moderation)
               javascript: |
                 import OpenAI from "openai";
@@ -23936,6 +24610,21 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                response = client.moderations.create(
+                    model="omni-moderation-latest",
+                    input=[
+                        {"type": "text", "text": "...text to classify goes here..."},
+                        {
+                            "type": "image_url",
+                            "image_url": {
+                                "url": "https://example.com/image.png",
+                                # can also use base64 encoded image URLs
+                                # "url": "data:image/jpeg;base64,abcdefg..."
+                            }
+                        },
+                    ],
                 )
 
                 print(response)
@@ -25196,6 +25885,11 @@ paths:
                     api_key=token_provider
                 )
 
+                response = client.responses.create(
+                  model="gpt-6-astra",
+                  input="Tell me a three sentence bedtime story about a unicorn."
+                )
+
                 print(response)
               csharp: |
                 using System;
@@ -25351,6 +26045,22 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                response = client.responses.create(
+                    model="gpt-6-astra",
+                    input=[
+                        {
+                            "role": "user",
+                            "content": [
+                                { "type": "input_text", "text": "what is in this image?" },
+                                {
+                                    "type": "input_image",
+                                    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Gfp-wisconsin-madison-the-nature-boardwalk.jpg/2560px-Gfp-wisconsin-madison-the-nature-boardwalk.jpg"
+                                }
+                            ]
+                        }
+                    ]
                 )
 
                 print(response)
@@ -25523,6 +26233,23 @@ paths:
                     api_key=token_provider
                 )
 
+                response = client.responses.create(
+                    model="gpt-6-astra",
+                    input=[
+                        {
+                            "role": "user",
+                            "content": [
+                                { "type": "input_text", "text": "what is in this file?" },
+                                {
+                                    "type": "input_file",
+                                    "file_url": "https://www.berkshirehathaway.com/letters/2024ltr.pdf",
+                                    "detail": "auto"
+                                }
+                            ]
+                        }
+                    ]
+                )
+
                 print(response)
             response: |
               {
@@ -25662,6 +26389,12 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                response = client.responses.create(
+                    model="gpt-6-astra",
+                    tools=[{ "type": "web_search_preview" }],
+                    input="What was a positive news story from today?",
                 )
 
                 print(response)
@@ -25857,6 +26590,16 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                response = client.responses.create(
+                    model="gpt-6-astra",
+                    tools=[{
+                      "type": "file_search",
+                      "vector_store_ids": ["vs_1234567890"],
+                      "max_num_results": 20
+                    }],
+                    input="What are the attributes of an ancient brown dragon?",
                 )
 
                 print(response)
@@ -26060,6 +26803,13 @@ paths:
                     api_key=token_provider
                 )
 
+                response = client.responses.create(
+                  model="gpt-6-astra",
+                  instructions="You are a helpful assistant.",
+                  input="Hello!",
+                  stream=True
+                )
+
                 for event in response:
                   print(event)
               javascript: |
@@ -26204,6 +26954,32 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                tools = [
+                    {
+                        "type": "function",
+                        "name": "get_current_weather",
+                        "description": "Get the current weather in a given location",
+                        "parameters": {
+                          "type": "object",
+                          "properties": {
+                              "location": {
+                                  "type": "string",
+                                  "description": "The city and state, e.g. San Francisco, CA",
+                              },
+                              "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]},
+                          },
+                          "required": ["location", "unit"],
+                        }
+                    }
+                ]
+
+                response = client.responses.create(
+                  model="gpt-6-astra",
+                  tools=tools,
+                  input="What is the weather like in Boston today?",
+                  tool_choice="auto"
                 )
 
                 print(response)
@@ -26432,6 +27208,14 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                response = client.responses.create(
+                    model="gpt-6-astra",
+                    input="How much wood would a woodchuck chuck?",
+                    reasoning={
+                        "effort": "high"
+                    }
                 )
 
                 print(response)
@@ -26765,6 +27549,31 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              compacted_response = client.responses.compact(
+                  model="gpt-6-astra",
+                  input=[
+                  {
+                      "role": "user",
+                      "content": "Create a simple landing page for a dog petting cafe.",
+                  },
+                  # All items returned from previous requests are included here, like reasoning, message, function call, etc.
+                  {
+                      "id": "msg_001",
+                      "type": "message",
+                      "status": "completed",
+                      "content": [
+                      {
+                          "type": "output_text",
+                          "annotations": [],
+                          "logprobs": [],
+                          "text": "Below is a single file, ready-to-use landing page for a dog petting café:...",
+                      },
+                      ],
+                      "role": "assistant",
+                  },
+                  ]
+              )
               # Pass the compacted_response.output as input to the next request
               print(compacted_response)
           response: |
@@ -26906,7 +27715,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               response = client.responses.retrieve("resp_123")
               print(response)
@@ -27046,7 +27861,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               response = client.responses.delete("resp_123")
               print(response)
@@ -27130,7 +27951,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               response = client.responses.cancel("resp_123")
               print(response)
@@ -27320,7 +28147,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               response = client.responses.input_items.list("resp_123")
               print(response.data)
@@ -27397,7 +28230,13 @@ paths:
               python: |
                 from openai import OpenAI
                 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-                client = OpenAI()
+                endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+                token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+                client = OpenAI(
+                    base_url=endpoint,
+                    api_key=token_provider
+                )
 
                 empty_thread = client.beta.threads.create()
                 print(empty_thread)
@@ -27458,6 +28297,19 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                message_thread = client.beta.threads.create(
+                  messages=[
+                    {
+                      "role": "user",
+                      "content": "Hello, what is AI?"
+                    },
+                    {
+                      "role": "user",
+                      "content": "How does AI work? Explain it in simple terms."
+                    },
+                  ]
                 )
 
                 print(message_thread)
@@ -27568,6 +28420,15 @@ paths:
                     api_key=token_provider
                 )
 
+                run = client.beta.threads.create_and_run(
+                  assistant_id="asst_abc123",
+                  thread={
+                    "messages": [
+                      {"role": "user", "content": "Explain deep learning to a 5 year old."}
+                    ]
+                  }
+                )
+
                 print(run)
               javascript: |
                 import OpenAI from "openai";
@@ -27659,6 +28520,16 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                stream = client.beta.threads.create_and_run(
+                  assistant_id="asst_123",
+                  thread={
+                    "messages": [
+                      {"role": "user", "content": "Hello"}
+                    ]
+                  },
+                  stream=True
                 )
 
                 for event in stream:
@@ -27793,6 +28664,38 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                tools = [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_current_weather",
+                      "description": "Get the current weather in a given location",
+                      "parameters": {
+                        "type": "object",
+                        "properties": {
+                          "location": {
+                            "type": "string",
+                            "description": "The city and state, e.g. San Francisco, CA",
+                          },
+                          "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]},
+                        },
+                        "required": ["location"],
+                      },
+                    }
+                  }
+                ]
+
+                stream = client.beta.threads.create_and_run(
+                  thread={
+                      "messages": [
+                        {"role": "user", "content": "What is the weather like in San Francisco?"}
+                      ]
+                  },
+                  assistant_id="asst_abc123",
+                  tools=tools,
+                  stream=True
                 )
 
                 for event in stream:
@@ -27943,7 +28846,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               response = client.beta.threads.delete("thread_abc123")
               print(response)
@@ -28022,7 +28931,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               my_thread = client.beta.threads.retrieve("thread_abc123")
               print(my_thread)
@@ -28128,6 +29043,14 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+
+              my_updated_thread = client.beta.threads.update(
+                "thread_abc123",
+                metadata={
+                  "modified": "true",
+                  "user": "abc123"
+                }
               )
               print(my_updated_thread)
             javascript: |-
@@ -28250,7 +29173,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               thread_messages = client.beta.threads.messages.list("thread_abc123")
               print(thread_messages.data)
@@ -28401,6 +29330,12 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              thread_message = client.beta.threads.messages.create(
+                "thread_abc123",
+                role="user",
+                content="How does AI work? Explain it in simple terms.",
+              )
               print(thread_message)
             javascript: |-
               import OpenAI from "openai";
@@ -28514,6 +29449,11 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              deleted_message = client.beta.threads.messages.delete(
+                message_id="msg_abc12",
+                thread_id="thread_abc123",
+              )
               print(deleted_message)
             javascript: |-
               import OpenAI from "openai";
@@ -28604,6 +29544,11 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+
+              message = client.beta.threads.messages.retrieve(
+                message_id="msg_abc123",
+                thread_id="thread_abc123",
               )
               print(message)
             javascript: |-
@@ -28728,6 +29673,15 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+
+              message = client.beta.threads.messages.update(
+                message_id="msg_abc12",
+                thread_id="thread_abc123",
+                metadata={
+                  "modified": "true",
+                  "user": "abc123",
+                },
               )
               print(message)
             javascript: |-
@@ -28866,6 +29820,10 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+
+              runs = client.beta.threads.runs.list(
+                "thread_abc123"
               )
 
               print(runs)
@@ -29076,6 +30034,12 @@ paths:
                     api_key=token_provider
                 )
 
+                run = client.beta.threads.runs.create(
+                  thread_id="thread_abc123",
+                  assistant_id="asst_abc123",
+                  instructions="You are a helpful assistant."
+                )
+
                 print(run)
               javascript: |
                 import OpenAI from "openai";
@@ -29160,6 +30124,12 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                stream = client.beta.threads.runs.create(
+                  thread_id="thread_123",
+                  assistant_id="asst_123",
+                  stream=True
                 )
 
                 for event in stream:
@@ -29281,6 +30251,34 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                tools = [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "get_current_weather",
+                      "description": "Get the current weather in a given location",
+                      "parameters": {
+                        "type": "object",
+                        "properties": {
+                          "location": {
+                            "type": "string",
+                            "description": "The city and state, e.g. San Francisco, CA",
+                          },
+                          "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]},
+                        },
+                        "required": ["location"],
+                      },
+                    }
+                  }
+                ]
+
+                stream = client.beta.threads.runs.create(
+                  thread_id="thread_abc123",
+                  assistant_id="asst_abc123",
+                  tools=tools,
+                  stream=True
                 )
 
                 for event in stream:
@@ -29444,6 +30442,11 @@ paths:
                   api_key=token_provider
               )
 
+              run = client.beta.threads.runs.retrieve(
+                thread_id="thread_abc123",
+                run_id="run_abc123"
+              )
+
               print(run)
             javascript: |
               import OpenAI from "openai";
@@ -29581,6 +30584,12 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+
+              run = client.beta.threads.runs.update(
+                thread_id="thread_abc123",
+                run_id="run_abc123",
+                metadata={"user_id": "user_abc123"},
               )
 
               print(run)
@@ -29725,6 +30734,11 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+
+              run = client.beta.threads.runs.cancel(
+                thread_id="thread_abc123",
+                run_id="run_abc123"
               )
 
               print(run)
@@ -29896,6 +30910,11 @@ paths:
                   api_key=token_provider
               )
 
+              run_steps = client.beta.threads.runs.steps.list(
+                  thread_id="thread_abc123",
+                  run_id="run_abc123"
+              )
+
               print(run_steps)
             javascript: |
               import OpenAI from "openai";
@@ -30038,6 +31057,12 @@ paths:
                   api_key=token_provider
               )
 
+              run_step = client.beta.threads.runs.steps.retrieve(
+                  thread_id="thread_abc123",
+                  run_id="run_abc123",
+                  step_id="step_abc123"
+              )
+
               print(run_step)
             javascript: |
               import OpenAI from "openai";
@@ -30168,6 +31193,17 @@ paths:
                     api_key=token_provider
                 )
 
+                run = client.beta.threads.runs.submit_tool_outputs(
+                  thread_id="thread_123",
+                  run_id="run_123",
+                  tool_outputs=[
+                    {
+                      "tool_call_id": "call_001",
+                      "output": "70 degrees and sunny."
+                    }
+                  ]
+                )
+
                 print(run)
               javascript: |
                 import OpenAI from "openai";
@@ -30283,6 +31319,18 @@ paths:
                 client = OpenAI(
                     base_url=endpoint,
                     api_key=token_provider
+                )
+
+                stream = client.beta.threads.runs.submit_tool_outputs(
+                  thread_id="thread_123",
+                  run_id="run_123",
+                  tool_outputs=[
+                    {
+                      "tool_call_id": "call_001",
+                      "output": "70 degrees and sunny."
+                    }
+                  ],
+                  stream=True
                 )
 
                 for event in stream:
@@ -30710,7 +31758,13 @@ paths:
             python: |
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
 
               vector_stores = client.vector_stores.list()
               print(vector_stores)
@@ -30835,6 +31889,10 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              vector_store = client.vector_stores.create(
+                name="Support FAQ"
+              )
               print(vector_store)
             javascript: |
               import OpenAI from "openai";
@@ -30932,6 +31990,10 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              deleted_vector_store = client.vector_stores.delete(
+                vector_store_id="vs_abc123"
+              )
               print(deleted_vector_store)
             javascript: |
               import OpenAI from "openai";
@@ -31013,6 +32075,10 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+
+              vector_store = client.vector_stores.retrieve(
+                vector_store_id="vs_abc123"
               )
               print(vector_store)
             javascript: |
@@ -31116,6 +32182,11 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+
+              vector_store = client.vector_stores.update(
+                vector_store_id="vs_abc123",
+                name="Support FAQ"
               )
               print(vector_store)
             javascript: |
@@ -31238,6 +32309,24 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              vector_store_file_batch = client.vector_stores.file_batches.create(
+                vector_store_id="vs_abc123",
+                files=[
+                  {
+                    "file_id": "file-abc123",
+                    "attributes": {"category": "finance"},
+                  },
+                  {
+                    "file_id": "file-abc456",
+                    "chunking_strategy": {
+                      "type": "static",
+                      "max_chunk_size_tokens": 1200,
+                      "chunk_overlap_tokens": 200,
+                    },
+                  },
+                ],
+              )
               print(vector_store_file_batch)
             javascript: |
               import OpenAI from "openai";
@@ -31352,6 +32441,11 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              vector_store_file_batch = client.vector_stores.file_batches.retrieve(
+                vector_store_id="vs_abc123",
+                batch_id="vsfb_abc123"
+              )
               print(vector_store_file_batch)
             javascript: |
               import OpenAI from "openai";
@@ -31451,6 +32545,11 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+
+              deleted_vector_store_file_batch = client.vector_stores.file_batches.cancel(
+                  vector_store_id="vs_abc123",
+                  file_batch_id="vsfb_abc123"
               )
               print(deleted_vector_store_file_batch)
             javascript: |
@@ -31583,6 +32682,11 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+
+              vector_store_files = client.vector_stores.file_batches.list_files(
+                vector_store_id="vs_abc123",
+                batch_id="vsfb_abc123"
               )
               print(vector_store_files)
             javascript: |
@@ -31723,6 +32827,10 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              vector_store_files = client.vector_stores.files.list(
+                vector_store_id="vs_abc123"
+              )
               print(vector_store_files)
             javascript: |
               import OpenAI from "openai";
@@ -31836,6 +32944,11 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              vector_store_file = client.vector_stores.files.create(
+                vector_store_id="vs_abc123",
+                file_id="file-abc123"
+              )
               print(vector_store_file)
             javascript: |
               import OpenAI from "openai";
@@ -31933,6 +33046,11 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+
+              deleted_vector_store_file = client.vector_stores.files.delete(
+                  vector_store_id="vs_abc123",
+                  file_id="file-abc123"
+              )
               print(deleted_vector_store_file)
             javascript: |
               import OpenAI from "openai";
@@ -32021,6 +33139,11 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+
+              vector_store_file = client.vector_stores.files.retrieve(
+                vector_store_id="vs_abc123",
+                file_id="file-abc123"
               )
               print(vector_store_file)
             javascript: |
@@ -32361,7 +33484,13 @@ paths:
               from openai import OpenAI
               from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 
-              client = OpenAI()
+              endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+              token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+              client = OpenAI(
+                  base_url=endpoint,
+                  api_key=token_provider
+              )
               page = client.videos.list()
               page = page.data[0]
               print(page.id)
@@ -32524,6 +33653,9 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+              video = client.videos.create(
+                  prompt="A calico cat playing a piano on stage",
               )
               print(video.id)
             go: |
@@ -32822,6 +33954,9 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+              video = client.videos.delete(
+                  "video_123",
+              )
               print(video.id)
             go: |
               package main
@@ -32955,6 +34090,9 @@ paths:
                   base_url=endpoint,
                   api_key=token_provider
               )
+              video = client.videos.retrieve(
+                  "video_123",
+              )
               print(video.id)
             go: |
               package main
@@ -33083,6 +34221,9 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+              response = client.videos.download_content(
+                  video_id="video_123",
               )
               print(response)
               content = response.read()
@@ -33232,6 +34373,10 @@ paths:
               client = OpenAI(
                   base_url=endpoint,
                   api_key=token_provider
+              )
+              video = client.videos.remix(
+                  video_id="video_123",
+                  prompt="Extend the scene with the cat taking a bow to the cheering audience",
               )
               print(video.id)
             go: |

@@ -28,7 +28,13 @@ namespace Azure.AI.Projects;
         python: """
           from openai import OpenAI
           from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-          client = OpenAI()
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+          
+          client = OpenAI(
+              base_url=endpoint,
+              api_key=token_provider
+          )
           
           vector_stores = client.vector_stores.list()
           print(vector_stores)
@@ -138,6 +144,10 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          
+          vector_store = client.vector_stores.create(
+            name="Support FAQ"
+          )
           print(vector_store)
           
           """,
@@ -218,6 +228,10 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          
+          deleted_vector_store = client.vector_stores.delete(
+            vector_store_id="vs_abc123"
+          )
           print(deleted_vector_store)
           
           """,
@@ -283,6 +297,10 @@ namespace Azure.AI.Projects;
           client = OpenAI(
               base_url=endpoint,
               api_key=token_provider
+          )
+          
+          vector_store = client.vector_stores.retrieve(
+            vector_store_id="vs_abc123"
           )
           print(vector_store)
           
@@ -364,6 +382,11 @@ namespace Azure.AI.Projects;
           client = OpenAI(
               base_url=endpoint,
               api_key=token_provider
+          )
+          
+          vector_store = client.vector_stores.update(
+            vector_store_id="vs_abc123",
+            name="Support FAQ"
           )
           print(vector_store)
           
@@ -463,6 +486,24 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          
+          vector_store_file_batch = client.vector_stores.file_batches.create(
+            vector_store_id="vs_abc123",
+            files=[
+              {
+                "file_id": "file-abc123",
+                "attributes": {"category": "finance"},
+              },
+              {
+                "file_id": "file-abc456",
+                "chunking_strategy": {
+                  "type": "static",
+                  "max_chunk_size_tokens": 1200,
+                  "chunk_overlap_tokens": 200,
+                },
+              },
+            ],
+          )
           print(vector_store_file_batch)
           
           """,
@@ -554,6 +595,11 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          
+          vector_store_file_batch = client.vector_stores.file_batches.retrieve(
+            vector_store_id="vs_abc123",
+            batch_id="vsfb_abc123"
+          )
           print(vector_store_file_batch)
           
           """,
@@ -631,6 +677,11 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          
+          deleted_vector_store_file_batch = client.vector_stores.file_batches.cancel(
+              vector_store_id="vs_abc123",
+              file_batch_id="vsfb_abc123"
+          )
           print(deleted_vector_store_file_batch)
           
           """,
@@ -706,6 +757,11 @@ namespace Azure.AI.Projects;
           client = OpenAI(
               base_url=endpoint,
               api_key=token_provider
+          )
+          
+          vector_store_files = client.vector_stores.file_batches.list_files(
+            vector_store_id="vs_abc123",
+            batch_id="vsfb_abc123"
           )
           print(vector_store_files)
           
@@ -800,6 +856,10 @@ namespace Azure.AI.Projects;
           client = OpenAI(
               base_url=endpoint,
               api_key=token_provider
+          )
+          
+          vector_store_files = client.vector_stores.files.list(
+            vector_store_id="vs_abc123"
           )
           print(vector_store_files)
           
@@ -897,6 +957,11 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          
+          vector_store_file = client.vector_stores.files.create(
+            vector_store_id="vs_abc123",
+            file_id="file-abc123"
+          )
           print(vector_store_file)
           
           """,
@@ -971,6 +1036,11 @@ namespace Azure.AI.Projects;
               base_url=endpoint,
               api_key=token_provider
           )
+          
+          deleted_vector_store_file = client.vector_stores.files.delete(
+              vector_store_id="vs_abc123",
+              file_id="file-abc123"
+          )
           print(deleted_vector_store_file)
           
           """,
@@ -1037,6 +1107,11 @@ namespace Azure.AI.Projects;
           client = OpenAI(
               base_url=endpoint,
               api_key=token_provider
+          )
+          
+          vector_store_file = client.vector_stores.files.retrieve(
+            vector_store_id="vs_abc123",
+            file_id="file-abc123"
           )
           print(vector_store_file)
           
