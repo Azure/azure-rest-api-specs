@@ -9,7 +9,7 @@ using TypeSpec.Versioning;
 
 namespace Microsoft.ContainerService;
 
-/** Fleet-managed ambient application networking backed by an AppNet resource. */
+@doc("An AppNet profile configures application networking for selected Fleet members.")
 @added(Versions.v2027_02_02_preview)
 @parentResource(Fleet)
 model AppNetProfile
@@ -23,44 +23,53 @@ model AppNetProfile
   ...EntityTagProperty;
 }
 
-/** Desired membership and service-owned state for an AppNet profile. */
+@doc("The properties of an AppNet profile.")
 @added(Versions.v2027_02_02_preview)
 model AppNetProfileProperties {
-  /** The status of the last operation on the AppNet profile. */
+  @doc("The status of the last operation on the AppNet profile.")
   @visibility(Lifecycle.Read)
   provisioningState?: AppNetProfileProvisioningState;
 
-  /**
-   * Select Fleet members using key/value label expressions with the `=` operator.
-   * An omitted selector or an empty byLabel selects no members. PUT replaces the desired
-   * selector; membership changes only when apply is called.
-   */
+  @doc("""
+    Selects Fleet members using key/value label expressions with the `=` operator.
+    An omitted selector or an empty `byLabel` selects no members. PUT replaces the selector.
+    Membership changes take effect only when the apply operation is called.
+    """)
   @visibility(Lifecycle.Create, Lifecycle.Read)
   memberSelector?: MemberSelector;
 
-  /** Service-owned backing resource and last operation details, not connectivity or health. */
+  @doc("""
+    The associated AppNet resource and details of the last profile operation.
+    This status does not report network connectivity or health.
+    """)
   @visibility(Lifecycle.Read)
   status?: AppNetProfileStatus;
 }
 
-/** The provisioning state of the AppNet profile resource. */
+@doc("The provisioning state of the AppNet profile resource.")
 @added(Versions.v2027_02_02_preview)
 @Azure.Core.lroStatus
 union AppNetProfileProvisioningState {
   string,
   ResourceProvisioningState,
 
-  /** The AppNet profile is being applied to the selected Fleet members. */
+  @doc("The AppNet profile and its associated AppNet resource are being created.")
+  Creating: "Creating",
+
+  @doc("The AppNet profile is being applied to the selected Fleet members.")
   Applying: "Applying",
+
+  @doc("The AppNet profile and its associated AppNet resources are being deleted.")
+  Deleting: "Deleting",
 }
 
-/** Service-owned backing resource and last operation details for the AppNet profile. */
+@doc("The associated AppNet resource and details of the last profile operation.")
 @added(Versions.v2027_02_02_preview)
 model AppNetProfileStatus {
-  /**
-   * The service-owned backing AppNet resource ID. Its presence does not indicate successful
-   * provisioning or membership apply. Customers cannot supply or replace the backing resource.
-   */
+  @doc("""
+    The resource ID of the AppNet managed by this profile. This value does not indicate whether
+    provisioning or membership changes have completed. You cannot specify or replace this resource.
+    """)
   @visibility(Lifecycle.Read)
   appNetResourceId?: Azure.Core.armResourceIdentifier<[
     {
@@ -68,16 +77,16 @@ model AppNetProfileStatus {
     }
   ]>;
 
-  /** The last operation ID for the AppNet profile. */
+  @doc("The ID of the last operation on the AppNet profile.")
   @visibility(Lifecycle.Read)
   lastOperationId?: string;
 
-  /** The customer-safe error from the last operation on the AppNet profile. */
+  @doc("The error from the last operation on the AppNet profile.")
   @visibility(Lifecycle.Read)
   lastOperationError?: ErrorDetail;
 }
 
-/** Manage AppNet profiles within a Fleet. */
+@doc("Manages AppNet profiles within a Fleet.")
 @added(Versions.v2027_02_02_preview)
 @armResourceOperations
 interface AppNetProfiles {
@@ -90,12 +99,11 @@ interface AppNetProfiles {
       IfNoneMatchParameters<AppNetProfile>
   >;
 
-  /**
-   * Delete the profile, backing membership, and backing AppNet resource without deleting AKS clusters.
-   * After backing cleanup completes, delete the empty shared managed resource group only when no
-   * remaining Fleet resource or pending operation requires it. Coordinate group deletion with
-   * concurrent creation; an empty resource listing alone does not prove cleanup is complete.
-   */
+  @doc("""
+    Deletes the AppNet profile, its AppNet memberships, and its associated AppNet resource.
+    The AKS clusters are not deleted. After these resources are removed, the empty managed
+    resource group is deleted if no remaining Fleet resource or pending operation requires it.
+    """)
   delete is ArmResourceDeleteWithoutOkAsync<
     AppNetProfile,
     BaseParameters<AppNetProfile> & IfMatchParameters<AppNetProfile>
@@ -103,7 +111,10 @@ interface AppNetProfiles {
 
   listByFleet is ArmResourceListByParent<AppNetProfile>;
 
-  /** Apply the desired selector through AppNet and return the final AppNet profile result. */
+  @doc("""
+    Applies the member selector to update AppNet membership and returns the AppNet profile
+    when the operation completes.
+    """)
   apply is ArmResourceActionAsync<
     AppNetProfile,
     void,
