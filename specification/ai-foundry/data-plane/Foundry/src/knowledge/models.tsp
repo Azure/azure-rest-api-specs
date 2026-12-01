@@ -45,12 +45,30 @@ union KnowledgeRetrievalOutputMode {
   answer_synthesis: "answer_synthesis",
 }
 
+/** Reasoning effort values supported for retrieval. */
+@extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
+union KnowledgeRetrievalReasoningEffortKind {
+  string,
+
+  /** Retrieve without query planning or source selection. */
+  minimal: "minimal",
+
+  /** Retrieve with low reasoning effort. */
+  low: "low",
+
+  /** Retrieve with medium reasoning effort. */
+  medium: "medium",
+
+  /** Let the retrieval service select the reasoning effort automatically. */
+  auto: "auto",
+}
+
 /** Retrieval reasoning settings. */
 @discriminator("kind")
 @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
 model KnowledgeRetrievalReasoningEffort {
   /** The reasoning effort kind. */
-  kind: string;
+  kind: KnowledgeRetrievalReasoningEffortKind;
 }
 
 /** Retrieve without query planning or source selection. */
@@ -58,7 +76,7 @@ model KnowledgeRetrievalReasoningEffort {
 model KnowledgeRetrievalMinimalReasoningEffort
   extends KnowledgeRetrievalReasoningEffort {
   /** The reasoning effort kind. */
-  kind: "minimal";
+  kind: KnowledgeRetrievalReasoningEffortKind.minimal;
 }
 
 /** Retrieve with low reasoning effort. */
@@ -66,7 +84,7 @@ model KnowledgeRetrievalMinimalReasoningEffort
 model KnowledgeRetrievalLowReasoningEffort
   extends KnowledgeRetrievalReasoningEffort {
   /** The reasoning effort kind. */
-  kind: "low";
+  kind: KnowledgeRetrievalReasoningEffortKind.low;
 }
 
 /** Retrieve with medium reasoning effort. */
@@ -74,7 +92,15 @@ model KnowledgeRetrievalLowReasoningEffort
 model KnowledgeRetrievalMediumReasoningEffort
   extends KnowledgeRetrievalReasoningEffort {
   /** The reasoning effort kind. */
-  kind: "medium";
+  kind: KnowledgeRetrievalReasoningEffortKind.medium;
+}
+
+/** Retrieve with automatically selected reasoning effort. */
+@extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
+model KnowledgeRetrievalAutoReasoningEffort
+  extends KnowledgeRetrievalReasoningEffort {
+  /** The reasoning effort kind. */
+  kind: KnowledgeRetrievalReasoningEffortKind.auto;
 }
 
 /** Cross-origin access settings for the knowledge base. */
@@ -84,7 +110,7 @@ model KnowledgeBaseCorsConfig {
   allowed_origins: string[];
 
   /** The duration, in seconds, for which a preflight response can be cached. */
-  max_age_in_seconds?: int64;
+  max_age_in_seconds?: FoundryDurationSeconds;
 }
 
 /** A project-scoped knowledge-base definition. */
@@ -357,11 +383,11 @@ model KnowledgeSourceFile {
   /** The file size, in bytes. */
   file_size_bytes?: int64;
 
-  /** When the file was created. */
-  created_at?: utcDateTime;
+  /** When the file was created, as a Unix timestamp in seconds. */
+  created_at?: FoundryTimestamp;
 
-  /** When the file was last updated. */
-  last_updated_at?: utcDateTime;
+  /** When the file was last updated, as a Unix timestamp in seconds. */
+  last_updated_at?: FoundryTimestamp;
 
   /** Processing failure information. A successful upload can still include this field. */
   error_message?: string | null;
@@ -408,8 +434,8 @@ model KnowledgeSourceStatus {
 /** Diagnostics for an ongoing synchronization run. */
 @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
 model KnowledgeSourceSynchronizationState {
-  /** The synchronization start time. */
-  start_time: utcDateTime;
+  /** The synchronization start time, as a Unix timestamp in seconds. */
+  start_time: FoundryTimestamp;
 
   /** The number of successfully processed updates. */
   items_updates_processed: int32;
@@ -427,11 +453,11 @@ model KnowledgeSourceSynchronizationState {
 /** Diagnostics for a completed synchronization run. */
 @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
 model KnowledgeSourceCompletedSynchronizationState {
-  /** The synchronization start time. */
-  start_time: utcDateTime;
+  /** The synchronization start time, as a Unix timestamp in seconds. */
+  start_time: FoundryTimestamp;
 
-  /** The synchronization end time. */
-  end_time: utcDateTime;
+  /** The synchronization end time, as a Unix timestamp in seconds. */
+  end_time: FoundryTimestamp;
 
   /** The number of successfully processed updates. */
   items_updates_processed: int32;
