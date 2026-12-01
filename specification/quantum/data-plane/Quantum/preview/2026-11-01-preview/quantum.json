@@ -340,7 +340,7 @@
       },
       "put": {
         "operationId": "Jobs_Create",
-        "description": "Creates and submits a job, or returns an equivalent existing committed job, using a\nclient-generated job ID, JSON properties first, and a binary input part second.\nFor a new job, the service finalizes the complete multipart and HTTP request\nbody before committing the job and admitting it for execution, then returns 201.\nIf the ID identifies an existing committed job, returns 200 only when the input\nbytes and normalized submission properties match the accepted submission.\nReturns 409 when they differ or equivalence cannot be verified, including\npreviously committed jobs without a saved submission fingerprint.\nThe fingerprint is computed and stored by the service; clients do not supply it.\nThe accepted input is never overwritten, and a retry does not create another\njob or duplicate scheduling. Any required publication repair must succeed before\nreturning 200. Both the complete MIME body and HTTP framing must validate before 200.\n\nCompared properties are name, providerId, target, sessionId, inputDataFormat,\noutputDataFormat, inputParams, metadata, tags, and priority where supported.\nJSON object member order and whitespace in properties are ignored; array order\nand values are preserved, except tags are a case-insensitive deduplicated set.\nProvider, target, and format identifiers are case-insensitive, and GUID spellings\nare canonicalized. Omitted inputParams, metadata, and tags are empty.\nOmitted inputDataFormat is qir.v1; omitted outputDataFormat uses the original\naccepted target-selected default. DPv2 defaults omitted priority to Standard.\nJob type is derived by admission; jobType, storage URI fields, and lifecycle\nfields do not participate in comparison. Input bytes are not JSON-normalized.\n\nAn in-flight submission or cleanup that has not committed a job does not qualify\nfor a successful retry response.",
+        "description": "Creates and submits a job using a client-generated job ID, JSON properties,\nand a binary input part. The service finalizes and validates\nthe complete multipart and HTTP request body before committing the job and\nadmitting it for execution.",
         "consumes": [
           "multipart/form-data"
         ],
@@ -393,14 +393,14 @@
           {
             "name": "properties",
             "in": "formData",
-            "description": "The JSON job properties, sent as the first part with Content-Type application/json.",
+            "description": "The JSON job properties, sent with Content-Type application/json.",
             "required": true,
             "type": "string"
           },
           {
             "name": "input",
             "in": "formData",
-            "description": "The binary input, sent as the second part.",
+            "description": "The binary input.",
             "required": true,
             "type": "file"
           }
@@ -418,19 +418,6 @@
               "$ref": "#/definitions/JobDetails"
             }
           },
-          "409": {
-            "description": "The job ID is already committed to a different submission, or equivalence cannot be verified.",
-            "schema": {
-              "$ref": "#/definitions/JobSubmissionConflictResult"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "String error code indicating what went wrong."
-              }
-            },
-            "x-ms-error-response": true
-          },
           "default": {
             "description": "An unexpected error response.",
             "schema": {
@@ -445,11 +432,8 @@
           }
         },
         "x-ms-examples": {
-          "Creates and submits a job with JSON properties followed by binary input.": {
+          "Creates and submits a job with JSON properties and binary input.": {
             "$ref": "./examples/Jobs_Create.json"
-          },
-          "Returns an equivalent committed job after normalizing JSON properties without replacing accepted input.": {
-            "$ref": "./examples/Jobs_Create_Existing.json"
           }
         }
       },
@@ -2012,6 +1996,11 @@
             "create"
           ]
         },
+        "inputArtifact": {
+          "$ref": "#/definitions/JobArtifact",
+          "description": "A reference to the job's input artifact. Use its id as the path parameter when retrieving the artifact.",
+          "readOnly": true
+        },
         "inputDataFormat": {
           "type": "string",
           "description": "The format of the input data.",
@@ -2053,6 +2042,11 @@
             "create"
           ]
         },
+        "outputArtifact": {
+          "$ref": "#/definitions/JobArtifact",
+          "description": "A reference to the job's output artifact. Use its id as the path parameter when retrieving the artifact.",
+          "readOnly": true
+        },
         "outputDataFormat": {
           "type": "string",
           "description": "The format of the output data.",
@@ -2060,11 +2054,6 @@
             "read",
             "create"
           ]
-        },
-        "artifactsSchemaVersion": {
-          "type": "string",
-          "description": "The service-assigned version of this job's public artifact contract, distinct from the REST API version and input/output data formats.",
-          "readOnly": true
         }
       },
       "required": [
@@ -2148,19 +2137,6 @@
           }
         ]
       }
-    },
-    "JobSubmissionConflictResult": {
-      "type": "object",
-      "description": "The job ID is already committed to a different submission, or equivalence cannot be verified.",
-      "properties": {
-        "error": {
-          "$ref": "#/definitions/Azure.Core.Foundations.Error",
-          "description": "The error object."
-        }
-      },
-      "required": [
-        "error"
-      ]
     },
     "JobType": {
       "type": "string",

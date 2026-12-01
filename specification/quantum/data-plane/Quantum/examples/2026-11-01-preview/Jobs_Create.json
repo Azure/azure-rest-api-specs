@@ -1,6 +1,6 @@
 {
   "operationId": "Jobs_Create",
-  "title": "Creates and submits a job with JSON properties followed by binary input.",
+  "title": "Creates and submits a job with JSON properties and binary input.",
   "parameters": {
     "api-version": "2026-11-01-preview",
     "jobId": "00000000-0000-0000-0000-000000000002",
@@ -31,7 +31,10 @@
         "tags": [
           "example"
         ],
-        "status": "Waiting"
+        "status": "Waiting",
+        "inputArtifact": {
+          "id": "inputData"
+        }
       }
     },
     "201": {
@@ -54,14 +57,9 @@
         "tags": [
           "example"
         ],
-        "status": "Waiting"
-      }
-    },
-    "409": {
-      "body": {
-        "error": {
-          "code": "JobIdConflict",
-          "message": "Job id has been taken."
+        "status": "Waiting",
+        "inputArtifact": {
+          "id": "inputData"
         }
       }
     }

@@ -19,25 +19,14 @@ model JobCreateProperties {
   }>;
 }
 
-/** A job submission. Properties precede input, which is streamed as bytes rather than base64. */
+/** A job submission. Input is streamed as bytes rather than base64. */
 @added(QuantumWorkspaceAPIVersion.v2026_11_01_preview)
 model JobSubmission {
-  /** The JSON job properties, sent as the first part with Content-Type application/json. */
+  /** The JSON job properties, sent with Content-Type application/json. */
   properties: HttpPart<JobCreateProperties>;
 
-  /** The binary input, sent as the second part. */
+  /** The binary input. */
   input: HttpPart<TypeSpec.Http.File<"application/octet-stream">>;
-}
-
-/** The job ID is already committed to a different submission, or equivalence cannot be verified. */
-@added(QuantumWorkspaceAPIVersion.v2026_11_01_preview)
-@error
-model JobSubmissionConflictResult {
-  /** The existing committed job cannot be replaced. */
-  @statusCode
-  statusCode: 409;
-
-  ...Azure.Core.Foundations.ErrorResponse;
 }
 
 /** A reference to a customer-readable job artifact. */
