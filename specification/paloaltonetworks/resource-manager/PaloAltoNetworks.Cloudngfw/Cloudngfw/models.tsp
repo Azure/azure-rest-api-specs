@@ -1346,6 +1346,12 @@ model FirewallDeploymentProperties {
   firewallMode?: FirewallMode;
 
   /**
+   * AI Gateway configuration. Required when firewallMode is AIRSM; must be absent for CNGFW firewalls.
+   */
+  @added(Versions.v2026_11_27_preview)
+  aigwConfig?: AiGatewayConfig;
+
+  /**
    * Associated Rulestack
    */
   associatedRulestack?: RulestackDetails;
@@ -2664,4 +2670,135 @@ model StrataCloudManagerInstance {
    * properties.strataCloudManagerConfig.cloudManagerName on the firewall create payload.
    */
   cloudManagerTenantName: string;
+}
+
+/**
+ * AI Gateway configuration for an AIRSM firewall.
+ */
+@added(Versions.v2026_11_27_preview)
+model AiGatewayConfig {
+  /**
+   * AI Gateway name.
+   */
+  @minLength(2)
+  @maxLength(64)
+  @pattern("^(?![-_])(?!.*[-_]{2})(?!.*[-_]$)[a-zA-Z0-9][a-zA-Z0-9-]{1,63}$")
+  name: string;
+
+  /**
+   * Prefix of the AI Gateway fully qualified domain name.
+   */
+  @minLength(2)
+  @maxLength(64)
+  @pattern("^(?![-_])(?!.*[-_]{2})(?!.*[-_]$)[a-zA-Z0-9][a-zA-Z0-9-]{1,63}$")
+  fqdnPrefix: string;
+
+  /**
+   * Public IP address the AI Gateway is exposed on.
+   */
+  publicIp: IPAddress;
+
+  /**
+   * Port the AI Gateway listens on.
+   */
+  @minValue(1)
+  @maxValue(65534)
+  port: int32 = 8787;
+}
+
+/**
+ * Destination type for AI Gateway logs.
+ */
+@added(Versions.v2026_11_27_preview)
+union AiGatewayLogTargetType {
+  string,
+
+  /**
+   * Logs are written to an Azure Storage account blob container.
+   */
+  StorageAccount: "STORAGE_ACCOUNT",
+}
+
+/**
+ * Storage account destination for AI Gateway logs.
+ */
+@added(Versions.v2026_11_27_preview)
+model AiGatewayLogStorageAccount {
+  /**
+   * Resource ID of the storage account.
+   */
+  armId: Azure.Core.armResourceIdentifier<[
+    {
+      type: "Microsoft.Storage/storageAccounts";
+    }
+  ]>;
+
+  /**
+   * Name of the blob container the logs are written to.
+   */
+  containerName: string;
+}
+
+/**
+ * Current state of the partner's AI Gateway log configuration. Callers poll GET until Success or Failed.
+ */
+@added(Versions.v2026_11_27_preview)
+union AiGatewayLogSettingsStatus {
+  string,
+
+  /**
+   * The partner is still applying the log settings.
+   */
+  InProgress: "InProgress",
+
+  /**
+   * The partner applied the log settings successfully.
+   */
+  Success: "Success",
+
+  /**
+   * The partner failed to apply the log settings.
+   */
+  Failed: "Failed",
+}
+
+/**
+ * AI Gateway log settings for an AIRSM firewall.
+ */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "Sync proxy resource: the Azure PUT accepts the log settings, and read-only status tracks the partner's configuration work. Callers poll GET for Success or Failed; this is not an Azure long-running provisioning operation."
+@added(Versions.v2026_11_27_preview)
+model AiGatewayLogSettingsProperties {
+  /**
+   * Log destination type, including while the configuration is in progress.
+   */
+  targetType: AiGatewayLogTargetType;
+
+  /**
+   * Storage account destination, including while the configuration is in progress.
+   */
+  storageAccount: AiGatewayLogStorageAccount;
+
+  /**
+   * Current partner configuration status. Callers poll GET until Success or Failed.
+   */
+  @visibility(Lifecycle.Read)
+  status?: AiGatewayLogSettingsStatus;
+
+  /**
+   * Detailed reason for the current status, typically populated when status is Failed.
+   */
+  @visibility(Lifecycle.Read)
+  statusReason?: string;
+
+  /**
+   * Polling interval in seconds while status is InProgress. Omitted on Success or Failed.
+   */
+  @visibility(Lifecycle.Read)
+  nextCheckInSeconds?: int32;
+
+  /**
+   * Human-readable message describing the partner configuration status.
+   */
+  @visibility(Lifecycle.Read)
+  message?: string;
 }
