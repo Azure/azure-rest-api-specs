@@ -51377,8 +51377,7 @@
             "description": "Origins allowed to access the knowledge base."
           },
           "max_age_in_seconds": {
-            "type": "integer",
-            "format": "int64",
+            "$ref": "#/components/schemas/FoundryDurationSeconds",
             "description": "The duration, in seconds, for which a preflight response can be cached."
           }
         },
@@ -51459,6 +51458,32 @@
         "x-ms-foundry-meta": {
           "required_previews": [
             "preview_tool"
+          ]
+        }
+      },
+      "KnowledgeRetrievalAutoReasoningEffort": {
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "auto"
+            ],
+            "description": "The reasoning effort kind."
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/KnowledgeRetrievalReasoningEffort"
+          }
+        ],
+        "description": "Retrieve with automatically selected reasoning effort.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Knowledge=V1Preview"
           ]
         }
       },
@@ -51567,7 +51592,7 @@
         ],
         "properties": {
           "kind": {
-            "type": "string",
+            "$ref": "#/components/schemas/KnowledgeRetrievalReasoningEffortKind",
             "description": "The reasoning effort kind."
           }
         },
@@ -51576,10 +51601,33 @@
           "mapping": {
             "minimal": "#/components/schemas/KnowledgeRetrievalMinimalReasoningEffort",
             "low": "#/components/schemas/KnowledgeRetrievalLowReasoningEffort",
-            "medium": "#/components/schemas/KnowledgeRetrievalMediumReasoningEffort"
+            "medium": "#/components/schemas/KnowledgeRetrievalMediumReasoningEffort",
+            "auto": "#/components/schemas/KnowledgeRetrievalAutoReasoningEffort"
           }
         },
         "description": "Retrieval reasoning settings.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Knowledge=V1Preview"
+          ]
+        }
+      },
+      "KnowledgeRetrievalReasoningEffortKind": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "minimal",
+              "low",
+              "medium",
+              "auto"
+            ]
+          }
+        ],
+        "description": "Reasoning effort values supported for retrieval.",
         "x-ms-foundry-meta": {
           "required_previews": [
             "Knowledge=V1Preview"
@@ -51639,14 +51687,12 @@
         ],
         "properties": {
           "start_time": {
-            "type": "string",
-            "format": "date-time",
-            "description": "The synchronization start time."
+            "$ref": "#/components/schemas/FoundryTimestamp",
+            "description": "The synchronization start time, as a Unix timestamp in seconds."
           },
           "end_time": {
-            "type": "string",
-            "format": "date-time",
-            "description": "The synchronization end time."
+            "$ref": "#/components/schemas/FoundryTimestamp",
+            "description": "The synchronization end time, as a Unix timestamp in seconds."
           },
           "items_updates_processed": {
             "type": "integer",
@@ -51733,14 +51779,12 @@
             "description": "The file size, in bytes."
           },
           "created_at": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When the file was created."
+            "$ref": "#/components/schemas/FoundryTimestamp",
+            "description": "When the file was created, as a Unix timestamp in seconds."
           },
           "last_updated_at": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When the file was last updated."
+            "$ref": "#/components/schemas/FoundryTimestamp",
+            "description": "When the file was last updated, as a Unix timestamp in seconds."
           },
           "error_message": {
             "anyOf": [
@@ -52021,9 +52065,8 @@
         ],
         "properties": {
           "start_time": {
-            "type": "string",
-            "format": "date-time",
-            "description": "The synchronization start time."
+            "$ref": "#/components/schemas/FoundryTimestamp",
+            "description": "The synchronization start time, as a Unix timestamp in seconds."
           },
           "items_updates_processed": {
             "type": "integer",
