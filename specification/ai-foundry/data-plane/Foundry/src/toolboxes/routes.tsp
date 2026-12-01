@@ -130,15 +130,17 @@ interface Toolboxes {
    * Deletes an explicit set of toolbox versions. The operation rejects the latest and default versions before deletion.
    * If a later per-version cleanup fails, earlier versions in the request may already be deleted.
    */
-  @removed(Versions.v1)
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Uses the shared Foundry collection-action template for version models that are not Azure.Core resource models."
+  @removed(Versions.v1)
   @summary("Delete toolbox versions")
   @operationId("deleteToolboxVersions")
   @post
   @route("/toolboxes/{name}/versions:delete")
   @extension(
     "x-ms-foundry-meta",
-    #{ required_previews: #[FoundryFeaturesOptInKeys.version_cleanup_v1_preview] }
+    #{
+      required_previews: #[FoundryFeaturesOptInKeys.version_cleanup_v1_preview],
+    }
   )
   deleteToolboxVersions is FoundryDataPlaneRequiredPreviewCollectionAction<
     FoundryFeaturesOptInKeys.version_cleanup_v1_preview,

@@ -356,7 +356,9 @@ interface Agents {
   @tag("Agent Versions")
   @extension(
     "x-ms-foundry-meta",
-    #{ required_previews: #[FoundryFeaturesOptInKeys.version_cleanup_v1_preview] }
+    #{
+      required_previews: #[FoundryFeaturesOptInKeys.version_cleanup_v1_preview],
+    }
   )
   deleteAgentVersions is FoundryDataPlaneRequiredPreviewCollectionAction<
     FoundryFeaturesOptInKeys.version_cleanup_v1_preview,
@@ -383,9 +385,7 @@ interface Agents {
   @extension(
     "x-ms-foundry-meta",
     #{
-      conditional_previews: #[
-        AgentDefinitionOptInKeys.draft_agents_v1_preview
-      ],
+      conditional_previews: #[AgentDefinitionOptInKeys.draft_agents_v1_preview],
     }
   )
   listAgentVersions is FoundryDataPlaneOperation<

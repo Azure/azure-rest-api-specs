@@ -136,8 +136,8 @@ namespace Azure.AI.Projects {
   }
 
   /** A request to delete an explicit set of versions. */
-  @removed(Versions.v1)
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "The C# name is set to DeleteVersionsContent in the C# Agents client configuration."
+  @removed(Versions.v1)
   model DeleteVersionsRequest {
     /** The distinct version identifiers to delete. */
     @minItems(1)
