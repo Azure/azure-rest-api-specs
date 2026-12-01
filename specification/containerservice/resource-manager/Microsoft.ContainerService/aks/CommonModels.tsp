@@ -1500,7 +1500,7 @@ union ControlPlaneScalingSize {
   /** H8 scaling size provides increased guaranteed performance over H4. */
   H8: "H8",
 
-  /** Disables control plane scaling on an existing enabled cluster through reverse migration. Returned after successful disablement. Not supported when creating a cluster. */
+  /** Disables control plane scaling on a cluster where it is enabled. After control plane scaling is successfully disabled, the cluster response shows this value. This value cannot be used when creating a cluster. */
   Disabled: "Disabled",
 }
 
@@ -4806,7 +4806,11 @@ model ManagedClusterControlPlaneScalingProfile {
   /**
    * The scaling size of the control plane. Scaling sizes offer guaranteed capacity and predictable Kubernetes performance beyond standard tier defaults. Higher H sizes provide increased performance guarantees. See https://aka.ms/aks/hyperscale for performance metrics details for each size.
    *
-   * Disabled opts an existing enabled cluster out through reverse migration and is returned after successful disablement. Disabled is not supported when creating a cluster; omit controlPlaneScalingProfile to create a cluster without control plane scaling. Omitting the profile on update preserves the existing selection. The profile is retained after disablement, so its presence alone does not indicate that control plane scaling is enabled.
+   * To enable or re-enable control plane scaling, or to change its size, set scalingSize to H2, H4, or H8. To turn off control plane scaling on a cluster where it is enabled, set scalingSize to Disabled.
+   *
+   * To create a cluster without control plane scaling, omit controlPlaneScalingProfile; do not set scalingSize to Disabled. When updating a cluster, omitting controlPlaneScalingProfile leaves its current setting unchanged and does not turn off control plane scaling.
+   *
+   * After control plane scaling is successfully disabled, the cluster response still includes controlPlaneScalingProfile with scalingSize set to Disabled. Check scalingSize, not just whether the profile is present, to determine whether control plane scaling is enabled.
    */
   scalingSize: ControlPlaneScalingSize;
 }
