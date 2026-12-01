@@ -118,7 +118,7 @@ The same approval policies protect both label additions and removals.
 Non-draft management-plane PRs targeting `main`, `RPSaaSMaster`, `release*`, or
 `ARMCoreRPDev` whose service changes are limited to `client.tsp` and/or `tspconfig.yaml`
 get `client-customization-review-required` instead of `ARMReview`.
-Authors request a review in the [SDK review Teams channel](https://aka.ms/azsdk/sdk/review).
+Authors request a review in the [SDK review Teams channel](https://aka.ms/azsdk/review/sdk).
 Members of `azure-arm-sdk-reviewers` and global approvers may apply
 `client-customization-approved` after reviewing the changes. Approval is not
 automatically reset when new commits are pushed.

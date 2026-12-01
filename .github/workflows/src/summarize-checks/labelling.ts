@@ -1183,7 +1183,7 @@ const rulesPri1Namespace: RequiredLabelRule[] = [
   },
 ];
 
-const SDK_REVIEW_CHANNEL_URL = "https://aka.ms/azsdk/sdk/review";
+const SDK_REVIEW_CHANNEL_URL = "https://aka.ms/azsdk/review/sdk";
 
 const rulesPri1ClientCustomization: RequiredLabelRule[] = [
   {

@@ -6,7 +6,7 @@
 
 Management-plane PRs that change only `client.tsp` and/or `tspconfig.yaml` instead require SDK client customization review
 (`client-customization-review-required` label). Request it by posting a link to this PR in the
-[SDK review Teams channel](https://aka.ms/azsdk/sdk/review).
+[SDK review Teams channel](https://aka.ms/azsdk/review/sdk).
 
 ## Due diligence checklist
 
