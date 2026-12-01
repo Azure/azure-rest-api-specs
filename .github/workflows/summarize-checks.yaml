@@ -126,6 +126,7 @@ jobs:
        (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'skipped'))
     name: "Summarize Checks"
     runs-on: ubuntu-slim
+    timeout-minutes: 5
 
     steps:
       # *** IMPORTANT ***

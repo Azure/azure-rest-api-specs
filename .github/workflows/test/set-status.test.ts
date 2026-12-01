@@ -9,7 +9,11 @@ import {
   shouldSyncStatusesForEvent,
   syncMonitoredStatusesImpl,
 } from "../src/set-status.ts";
-import { createMockContext, createMockCore, createMockGithub } from "./mocks.ts";
+import {
+  createMockContext,
+  createMockCore,
+  createMockGithub,
+} from "@azure-tools/github-core/test/mocks";
 
 describe("setStatusImpl", () => {
   let core: ReturnType<typeof createMockCore>;

@@ -7,8 +7,11 @@ import {
   PER_PAGE_MAX,
 } from "../../shared/src/github.ts";
 import { byDate, invert } from "../../shared/src/sort.ts";
-import { getLatestCommitStatuses, type LatestCommitStatus } from "./commit-statuses.ts";
-import { extractInputs } from "./context.ts";
+import {
+  getLatestCommitStatuses,
+  type LatestCommitStatus,
+} from "../../packages/github-core/src/commit-statuses.ts";
+import { extractInputs } from "../../packages/github-core/src/context.ts";
 import type {
   Context,
   Core,
@@ -16,7 +19,7 @@ import type {
   GitHubScriptArgs,
   WebhookEvent,
   WorkflowRuns,
-} from "./github.ts";
+} from "../../packages/github-core/src/github.ts";
 import { TYPESPEC_SUPPRESSIONS_APPROVED_LABEL } from "./label.ts";
 
 export type MonitoredStatusCheck = {
