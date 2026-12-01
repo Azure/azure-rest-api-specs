@@ -47,6 +47,7 @@ interface CustomDnsSuffixConfigurations {
   /**
    * Update Custom Dns Suffix configuration of an App Service Environment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateAseCustomDnsSuffixConfiguration retains the existing App Service PUT path hostingEnvironments/{name}/configurations/customdnssuffix."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Update Custom Dns Suffix configuration of an App Service Environment")
   updateAseCustomDnsSuffixConfiguration is ArmResourceCreateOrReplaceSync<
