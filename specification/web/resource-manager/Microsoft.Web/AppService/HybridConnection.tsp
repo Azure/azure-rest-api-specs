@@ -178,6 +178,7 @@ interface HybridConnectionOperationGroup {
   /**
    * Description for Removes a Hybrid Connection from this site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This DELETE operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Removes a Hybrid Connection from this site.")
   deleteHybridConnection is HybridConnectionOperationGroupOps.DeleteSync<
@@ -260,6 +261,7 @@ interface HybridConnectionSlotOperationGroup {
   /**
    * Description for Removes a Hybrid Connection from this site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This DELETE operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Removes a Hybrid Connection from this site.")
   deleteHybridConnectionSlot is HybridConnectionSlotOps.DeleteSync<

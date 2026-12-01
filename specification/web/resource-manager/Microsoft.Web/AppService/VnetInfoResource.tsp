@@ -61,6 +61,7 @@ interface VnetInfoResources {
   /**
    * Description for Get a Virtual Network associated with an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @summary("Get a Virtual Network associated with an App Service plan.")
   getVnetFromServerFarm is VnetInfoResourceOps.Read<
     VnetInfoResource,
@@ -146,6 +147,7 @@ interface VnetInfoResourceOperationGroup {
   /**
    * Description for Deletes a connection from an app (or deployment slot to a named virtual network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This DELETE operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a connection from an app (or deployment slot to a named virtual network.")
   deleteVnetConnectionSlot is VnetInfoResourceOperationGroupOps.DeleteSync<
@@ -226,6 +228,7 @@ interface VnetConnectionOperationGroup {
   /**
    * Description for Deletes a connection from an app (or deployment slot to a named virtual network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This DELETE operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a connection from an app (or deployment slot to a named virtual network.")
   deleteVnetConnection is VnetConnectionOperationGroupOps.DeleteSync<

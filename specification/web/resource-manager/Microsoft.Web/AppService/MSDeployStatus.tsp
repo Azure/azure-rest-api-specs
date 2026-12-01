@@ -76,6 +76,7 @@ interface MSDeployStatuses {
   /**
    * Description for Invoke the MSDeploy web app extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This PUT operation retains its existing 409 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Invoke the MSDeploy web app extension.")
@@ -95,6 +96,7 @@ interface MSDeployStatuses {
   /**
    * Description for Get the MSDeploy Log for the last MSDeploy operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Get the MSDeploy Log for the last MSDeploy operation.")
   @get
@@ -155,6 +157,7 @@ interface MSDeployStatusOperationGroup {
   /**
    * Description for Invoke the MSDeploy web app extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This PUT operation retains its existing 409 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Invoke the MSDeploy web app extension.")
@@ -174,6 +177,7 @@ interface MSDeployStatusOperationGroup {
   /**
    * Description for Get the MSDeploy Log for the last MSDeploy operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Get the MSDeploy Log for the last MSDeploy operation.")
   @get
@@ -234,6 +238,7 @@ interface MSDeployStatusSlotOperationGroup {
   /**
    * Description for Invoke the MSDeploy web app extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This PUT operation retains its existing 409 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Invoke the MSDeploy web app extension.")
   createMSDeployOperationSlot is MSDeployStatusSlotOperationGroupOps.CreateOrUpdateAsync<
@@ -252,6 +257,7 @@ interface MSDeployStatusSlotOperationGroup {
   /**
    * Description for Get the MSDeploy Log for the last MSDeploy operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @summary("Get the MSDeploy Log for the last MSDeploy operation.")
   @get
   @action("log")
@@ -318,6 +324,7 @@ interface InstanceMSDeployStatusOperationGroup {
   /**
    * Description for Invoke the MSDeploy web app extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This PUT operation retains its existing 409 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Invoke the MSDeploy web app extension.")
@@ -337,6 +344,7 @@ interface InstanceMSDeployStatusOperationGroup {
   /**
    * Description for Get the MSDeploy Log for the last MSDeploy operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Get the MSDeploy Log for the last MSDeploy operation.")
   @get

@@ -16,6 +16,7 @@ namespace Microsoft.StorageCache;
 /**
  * Check that subnets will be valid for AML file system create calls.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This POST operation retains its existing 400 response."
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"

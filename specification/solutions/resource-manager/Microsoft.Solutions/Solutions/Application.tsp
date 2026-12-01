@@ -56,6 +56,7 @@ interface Applications {
   /**
    * Gets the managed application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   get is ArmResourceRead<
     Application,
     Response = ArmResponse<Application> | NotFoundResponse

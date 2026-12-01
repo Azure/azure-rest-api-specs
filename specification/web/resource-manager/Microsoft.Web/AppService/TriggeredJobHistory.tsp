@@ -74,6 +74,7 @@ interface TriggeredJobHistories {
   /**
    * Description for Gets a triggered web job's history by its ID for an app, , or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @summary("Gets a triggered web job's history by its ID for an app, , or a deployment slot.")
   getTriggeredWebJobHistorySlot is TriggeredJobHistoryOps.Read<
     TriggeredJobHistory,
@@ -84,6 +85,7 @@ interface TriggeredJobHistories {
   /**
    * Description for List a triggered web job's history for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @summary("List a triggered web job's history for an app, or a deployment slot.")
   listTriggeredWebJobHistorySlot is TriggeredJobHistoryOps.List<
     TriggeredJobHistory,
@@ -130,6 +132,7 @@ interface TriggeredJobHistoryOperationGroup {
   /**
    * Description for Gets a triggered web job's history by its ID for an app, , or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @summary("Gets a triggered web job's history by its ID for an app, , or a deployment slot.")
   getTriggeredWebJobHistory is TriggeredJobHistoryOperationGroupOps.Read<
     TriggeredJobHistory,
@@ -140,6 +143,7 @@ interface TriggeredJobHistoryOperationGroup {
   /**
    * Description for List a triggered web job's history for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @summary("List a triggered web job's history for an app, or a deployment slot.")
   listTriggeredWebJobHistory is TriggeredJobHistoryOperationGroupOps.List<
     TriggeredJobHistory,

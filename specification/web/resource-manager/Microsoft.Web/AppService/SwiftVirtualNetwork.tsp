@@ -96,6 +96,7 @@ interface SwiftVirtualNetworks {
   /**
    * Description for Deletes a Swift Virtual Network connection from an app (or deployment slot).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This DELETE operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a Swift Virtual Network connection from an app (or deployment slot).")
   deleteSwiftVirtualNetwork is SwiftVirtualNetworkOps.DeleteSync<
@@ -174,6 +175,7 @@ interface SwiftVirtualNetworkOperationGroup {
   /**
    * Description for Deletes a Swift Virtual Network connection from an app (or deployment slot).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This DELETE operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a Swift Virtual Network connection from an app (or deployment slot).")
   deleteSwiftVirtualNetworkSlot is SwiftVirtualNetworkOperationGroupOps.DeleteSync<

@@ -41,6 +41,7 @@ interface ResourceGroups {
   /**
    * Checks whether a resource group exists.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This HEAD operation retains its existing 404 response."
   @tag("ResourceGroups")
   checkExistence is ArmResourceCheckExistence<
     ResourceGroup,

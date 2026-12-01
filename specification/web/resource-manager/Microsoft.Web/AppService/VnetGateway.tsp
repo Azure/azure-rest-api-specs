@@ -128,6 +128,7 @@ interface VnetGatewayOperationGroup {
   /**
    * Description for Gets an app's Virtual Network gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @summary("Gets an app's Virtual Network gateway.")
   getVnetConnectionGatewaySlot is VnetGatewayOperationGroupOps.Read<
     VnetGateway,
@@ -195,6 +196,7 @@ interface VnetConnectionGatewayOperationGroup {
   /**
    * Description for Gets an app's Virtual Network gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @summary("Gets an app's Virtual Network gateway.")
   getVnetConnectionGateway is VnetConnectionGatewayOperationGroupOps.Read<
     VnetGateway,
