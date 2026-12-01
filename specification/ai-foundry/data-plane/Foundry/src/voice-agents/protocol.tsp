@@ -16,6 +16,8 @@ namespace Azure.AI.ProjectsInternal {
   union VoiceAgentClientEventTypeExtension {
     session_avatar_connect: "session.avatar.connect",
     rtc_call_sdp_create: "rtc.call.sdp.create",
+    session_subagent_response_item_create: "session.subagent.response.item.create",
+    session_subagent_response_create: "session.subagent.response.create",
   }
 
   @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
@@ -24,6 +26,7 @@ namespace Azure.AI.ProjectsInternal {
     session_subagent_started: "session.subagent.started",
     session_subagent_completed: "session.subagent.completed",
     session_subagent_aborted: "session.subagent.aborted",
+    session_subagent_response_event: "session.subagent.response.event",
     session_avatar_connecting: "session.avatar.connecting",
     session_avatar_switch_to_speaking: "session.avatar.switch_to_speaking",
     session_avatar_switch_to_idle: "session.avatar.switch_to_idle",
@@ -69,7 +72,7 @@ namespace Azure.AI.ProjectsInternal {
     @doc("The identifier of the subagent consultation.")
     consultation_id: string;
 
-    @doc("The identifier of the function call that initiated the consultation.")
+    @doc("The identifier of the function call that initiated the consultation, or a service-generated client invocation identifier for an Invocations follow-up.")
     call_id: string;
 
     @doc("The name of the consulted subagent.")
@@ -155,6 +158,8 @@ namespace Azure.AI.Projects {
     session_update: VoiceAgentClientEventSessionUpdate,
     session_avatar_connect: VoiceAgentClientEventSessionAvatarConnect,
     rtc_call_sdp_create: VoiceAgentClientEventRtcCallSdpCreate,
+    session_subagent_response_item_create: VoiceAgentClientEventSessionSubagentResponseItemCreate,
+    session_subagent_response_create: VoiceAgentClientEventSessionSubagentResponseCreate,
   }
 
   #suppress "@azure-tools/typespec-autorest/union-unsupported" "Server transport messages are selected by their `type` property."
@@ -222,6 +227,7 @@ namespace Azure.AI.Projects {
     session_subagent_started: VoiceAgentServerEventSessionSubagentStarted,
     session_subagent_completed: VoiceAgentServerEventSessionSubagentCompleted,
     session_subagent_aborted: VoiceAgentServerEventSessionSubagentAborted,
+    session_subagent_response_event: VoiceAgentServerEventSessionSubagentResponseEvent,
     session_updated: OpenAI.RealtimeServerEventSessionUpdated,
     error: OpenAI.RealtimeServerEventError,
     warning: VoiceAgentServerEventWarning,
@@ -240,6 +246,71 @@ namespace Azure.AI.Projects {
     session_handoff_started: VoiceAgentServerEventSessionHandoffStarted,
     session_handoff_completed: VoiceAgentServerEventSessionHandoffCompleted,
     session_handoff_aborted: VoiceAgentServerEventSessionHandoffAborted,
+  }
+
+  #suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Keep the client-submittable item allowlist narrower than the full Responses input-item hierarchy."
+  @doc("A function result or MCP approval response supplied by the realtime client for a delegated subagent.")
+  @usage(VoiceAgentClientEventUsage)
+  @oneOf
+  union VoiceAgentSubagentResponseInputItem {
+    function_call_output: VoiceAgentSubagentResponseFunctionCallOutputItem,
+    mcp_approval_response: OpenAI.MCPApprovalResponse,
+  }
+
+  @doc("A function result correlated to a pending delegated subagent function call.")
+  @usage(VoiceAgentClientEventUsage)
+  model VoiceAgentSubagentResponseFunctionCallOutputItem {
+    ...OmitProperties<OpenAI.FunctionCallOutputItemParam, "call_id">;
+
+    @doc("The identifier of the pending function call.")
+    @minLength(1)
+    call_id: string;
+  }
+
+  @doc("The `session.subagent.response.item.create` client event. Adds one native Responses input item to a pending subagent continuation.")
+  @usage(VoiceAgentClientEventUsage)
+  model VoiceAgentClientEventSessionSubagentResponseItemCreate
+    extends OpenAI.RealtimeClientEvent {
+    @doc("The event type. Always `session.subagent.response.item.create`.")
+    type: VoiceAgentClientEventTypeExtension.session_subagent_response_item_create;
+
+    @doc("An optional client-generated event identifier.")
+    event_id?: string;
+
+    @doc("The identifier of the subagent consultation.")
+    consultation_id: string;
+
+    @doc("The identifier of the Responses round.")
+    response_id: string;
+
+    @doc("The function result or MCP approval response.")
+    item: VoiceAgentSubagentResponseInputItem;
+  }
+
+  @doc("The `session.subagent.response.create` client event. Continues a delegated Responses round after its pending client items are supplied. For Invocations, after `session.subagent.completed`, starts a new consultation on the same hosted session using `response.invoke_input`. Only the latest completed invocation may be continued, once; active, aborted, stale, and replayed invocations are rejected.")
+  @usage(VoiceAgentClientEventUsage)
+  model VoiceAgentClientEventSessionSubagentResponseCreate
+    extends OpenAI.RealtimeClientEvent {
+    @doc("The event type. Always `session.subagent.response.create`.")
+    type: VoiceAgentClientEventTypeExtension.session_subagent_response_create;
+
+    @doc("An optional client-generated event identifier.")
+    event_id?: string;
+
+    @doc("The identifier of the subagent consultation.")
+    consultation_id: string;
+
+    @doc("The identifier of the Responses round to continue, or the service-generated identifier of the latest completed invocation.")
+    response_id: string;
+
+    @doc("Required for an Invocations specialist and rejected for a Responses specialist.")
+    response?: VoiceAgentSubagentInvocationResponseParameters;
+  }
+
+  @doc("Structured application input for a new Invocations consultation on the same hosted session.")
+  model VoiceAgentSubagentInvocationResponseParameters {
+    @doc("An application-defined JSON object, at most 1 MiB encoded as UTF-8, sent unchanged as the Invocations POST body.")
+    invoke_input: Record<unknown>;
   }
 
   @doc("An animation output produced by a voice-agent session.")
@@ -887,6 +958,29 @@ namespace Azure.AI.Projects {
 
     @doc("The reason the consultation was aborted.")
     reason: VoiceAgentSubagentAbortReason;
+  }
+
+  @doc("The `session.subagent.response.event` server event. Responses events contain only supported types and projected public fields. For opted-in Invocations specialists, `response.invocation.delta` carries opaque agent-defined application data; transcription events continue to feed speech output. Wait for `session.subagent.completed` before submitting a new invocation.")
+  @usage(VoiceAgentServerEventUsage)
+  model VoiceAgentServerEventSessionSubagentResponseEvent
+    extends OpenAI.RealtimeServerEvent {
+    @doc("The event type. Always `session.subagent.response.event`.")
+    type: VoiceAgentServerEventTypeExtension.session_subagent_response_event;
+
+    @doc("The server-generated event identifier.")
+    event_id: string;
+
+    @doc("The identifier of the subagent consultation.")
+    consultation_id: string;
+
+    @doc("The name of the consulted subagent.")
+    subagent_name: string;
+
+    @doc("The identifier of the Responses round, or service-generated invocation correlation identifier. It matches the nested response identifier when present.")
+    response_id: string;
+
+    @doc("The nested event JSON; dispatch on its type field. Responses bodies align with GPT Live's public projection: lifecycle snapshots omit input and clear instructions, tools, and output; supported granular events carry text and tool observations. Invocations response.invocation.delta carries opaque application JSON in delta, at most 1 MiB.")
+    event: Record<unknown>;
   }
 
   @doc("The `session.avatar.connect` client event.")

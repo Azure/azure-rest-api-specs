@@ -40315,7 +40315,9 @@
         "type": "string",
         "enum": [
           "session.avatar.connect",
-          "rtc.call.sdp.create"
+          "rtc.call.sdp.create",
+          "session.subagent.response.item.create",
+          "session.subagent.response.create"
         ]
       },
       "Azure.AI.ProjectsInternal.VoiceAgentServerEventTypeExtension": {
@@ -40325,6 +40327,7 @@
           "session.subagent.started",
           "session.subagent.completed",
           "session.subagent.aborted",
+          "session.subagent.response.event",
           "session.avatar.connecting",
           "session.avatar.switch_to_speaking",
           "session.avatar.switch_to_idle",
@@ -82374,6 +82377,54 @@
         },
         "description": "A log probability object."
       },
+      "OpenAI.MCPApprovalResponse": {
+        "type": "object",
+        "required": [
+          "type",
+          "approval_request_id",
+          "approve"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "mcp_approval_response"
+            ],
+            "description": "The type of the item. Always `mcp_approval_response`.",
+            "x-stainless-const": true
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "approval_request_id": {
+            "type": "string",
+            "description": "The ID of the approval request being answered."
+          },
+          "approve": {
+            "type": "boolean",
+            "description": "Whether the request was approved."
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "description": "A response to an MCP approval request.",
+        "title": "MCP approval response"
+      },
       "OpenAI.MCPListToolsTool": {
         "type": "object",
         "required": [
@@ -86945,6 +86996,8 @@
             "response.create": "#/components/schemas/OpenAI.RealtimeClientEventResponseCreate",
             "session.update": "#/components/schemas/OpenAI.RealtimeClientEventSessionUpdate",
             "rtc.call.sdp.create": "#/components/schemas/VoiceAgentClientEventRtcCallSdpCreate",
+            "session.subagent.response.item.create": "#/components/schemas/VoiceAgentClientEventSessionSubagentResponseItemCreate",
+            "session.subagent.response.create": "#/components/schemas/VoiceAgentClientEventSessionSubagentResponseCreate",
             "session.avatar.connect": "#/components/schemas/VoiceAgentClientEventSessionAvatarConnect"
           }
         },
@@ -89139,6 +89192,7 @@
             "session.subagent.started": "#/components/schemas/VoiceAgentServerEventSessionSubagentStarted",
             "session.subagent.completed": "#/components/schemas/VoiceAgentServerEventSessionSubagentCompleted",
             "session.subagent.aborted": "#/components/schemas/VoiceAgentServerEventSessionSubagentAborted",
+            "session.subagent.response.event": "#/components/schemas/VoiceAgentServerEventSessionSubagentResponseEvent",
             "session.updated": "#/components/schemas/OpenAI.RealtimeServerEventSessionUpdated",
             "warning": "#/components/schemas/VoiceAgentServerEventWarning",
             "session.avatar.connecting": "#/components/schemas/VoiceAgentServerEventSessionAvatarConnecting",
@@ -114405,6 +114459,12 @@
           },
           {
             "$ref": "#/components/schemas/VoiceAgentClientEventRtcCallSdpCreate"
+          },
+          {
+            "$ref": "#/components/schemas/VoiceAgentClientEventSessionSubagentResponseItemCreate"
+          },
+          {
+            "$ref": "#/components/schemas/VoiceAgentClientEventSessionSubagentResponseCreate"
           }
         ],
         "description": "A stable v1 message sent by a client over a voice-agent WebSocket.",
@@ -114473,6 +114533,85 @@
           }
         ],
         "description": "The `session.avatar.connect` client event."
+      },
+      "VoiceAgentClientEventSessionSubagentResponseCreate": {
+        "type": "object",
+        "required": [
+          "type",
+          "consultation_id",
+          "response_id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "session.subagent.response.create"
+            ],
+            "description": "The event type. Always `session.subagent.response.create`."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "An optional client-generated event identifier."
+          },
+          "consultation_id": {
+            "type": "string",
+            "description": "The identifier of the subagent consultation."
+          },
+          "response_id": {
+            "type": "string",
+            "description": "The identifier of the Responses round to continue, or the service-generated identifier of the latest completed invocation."
+          },
+          "response": {
+            "$ref": "#/components/schemas/VoiceAgentSubagentInvocationResponseParameters",
+            "description": "Required for an Invocations specialist and rejected for a Responses specialist."
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OpenAI.RealtimeClientEvent"
+          }
+        ],
+        "description": "The `session.subagent.response.create` client event. Continues a delegated Responses round after its pending client items are supplied. For Invocations, after `session.subagent.completed`, starts a new consultation on the same hosted session using `response.invoke_input`. Only the latest completed invocation may be continued, once; active, aborted, stale, and replayed invocations are rejected."
+      },
+      "VoiceAgentClientEventSessionSubagentResponseItemCreate": {
+        "type": "object",
+        "required": [
+          "type",
+          "consultation_id",
+          "response_id",
+          "item"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "session.subagent.response.item.create"
+            ],
+            "description": "The event type. Always `session.subagent.response.item.create`."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "An optional client-generated event identifier."
+          },
+          "consultation_id": {
+            "type": "string",
+            "description": "The identifier of the subagent consultation."
+          },
+          "response_id": {
+            "type": "string",
+            "description": "The identifier of the Responses round."
+          },
+          "item": {
+            "$ref": "#/components/schemas/VoiceAgentSubagentResponseInputItem",
+            "description": "The function result or MCP approval response."
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OpenAI.RealtimeClientEvent"
+          }
+        ],
+        "description": "The `session.subagent.response.item.create` client event. Adds one native Responses input item to a pending subagent continuation."
       },
       "VoiceAgentClientEventSessionUpdate": {
         "type": "object",
@@ -117381,6 +117520,9 @@
             "$ref": "#/components/schemas/VoiceAgentServerEventSessionSubagentAborted"
           },
           {
+            "$ref": "#/components/schemas/VoiceAgentServerEventSessionSubagentResponseEvent"
+          },
+          {
             "$ref": "#/components/schemas/OpenAI.RealtimeServerEventSessionUpdated"
           },
           {
@@ -118319,7 +118461,7 @@
           },
           "call_id": {
             "type": "string",
-            "description": "The identifier of the function call that initiated the consultation."
+            "description": "The identifier of the function call that initiated the consultation, or a service-generated client invocation identifier for an Invocations follow-up."
           },
           "subagent_name": {
             "type": "string",
@@ -118364,7 +118506,7 @@
           },
           "call_id": {
             "type": "string",
-            "description": "The identifier of the function call that initiated the consultation."
+            "description": "The identifier of the function call that initiated the consultation, or a service-generated client invocation identifier for an Invocations follow-up."
           },
           "subagent_name": {
             "type": "string",
@@ -118377,6 +118519,53 @@
           }
         ],
         "description": "The `session.subagent.completed` server event."
+      },
+      "VoiceAgentServerEventSessionSubagentResponseEvent": {
+        "type": "object",
+        "required": [
+          "type",
+          "event_id",
+          "consultation_id",
+          "subagent_name",
+          "response_id",
+          "event"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "session.subagent.response.event"
+            ],
+            "description": "The event type. Always `session.subagent.response.event`."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "The server-generated event identifier."
+          },
+          "consultation_id": {
+            "type": "string",
+            "description": "The identifier of the subagent consultation."
+          },
+          "subagent_name": {
+            "type": "string",
+            "description": "The name of the consulted subagent."
+          },
+          "response_id": {
+            "type": "string",
+            "description": "The identifier of the Responses round, or service-generated invocation correlation identifier. It matches the nested response identifier when present."
+          },
+          "event": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "The nested event JSON; dispatch on its type field. Responses bodies align with GPT Live's public projection: lifecycle snapshots omit input and clear instructions, tools, and output; supported granular events carry text and tool observations. Invocations response.invocation.delta carries opaque application JSON in delta, at most 1 MiB."
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OpenAI.RealtimeServerEvent"
+          }
+        ],
+        "description": "The `session.subagent.response.event` server event. Responses events contain only supported types and projected public fields. For opted-in Invocations specialists, `response.invocation.delta` carries opaque agent-defined application data; transcription events continue to feed speech output. Wait for `session.subagent.completed` before submitting a new invocation."
       },
       "VoiceAgentServerEventSessionSubagentStarted": {
         "type": "object",
@@ -118405,7 +118594,7 @@
           },
           "call_id": {
             "type": "string",
-            "description": "The identifier of the function call that initiated the consultation."
+            "description": "The identifier of the function call that initiated the consultation, or a service-generated client invocation identifier for an Invocations follow-up."
           },
           "subagent_name": {
             "type": "string",
@@ -119076,6 +119265,11 @@
             "type": "string",
             "description": "A description of the subagent's capabilities, used by the voice agent to decide whether to forward a query."
           },
+          "enable_client_event_bridge": {
+            "type": "boolean",
+            "description": "Whether to enable the client event bridge for this subagent's consultations. Defaults to `false`. Responses events use projected public fields and validated function/MCP results. Voice-compatible Invocations specialists forward opaque application events and accept `response.invoke_input` for a new consultation on the same hosted session. The bridge requires a plain WebSocket connection.",
+            "default": false
+          },
           "response_policy": {
             "$ref": "#/components/schemas/VoiceAgentSubagentResponsePolicy",
             "description": "Policy for acknowledging forwarded requests and filling gaps while waiting for this subagent's response."
@@ -119133,6 +119327,130 @@
             "VoiceAgents=V1Preview"
           ]
         }
+      },
+      "VoiceAgentSubagentInvocationResponseParameters": {
+        "type": "object",
+        "required": [
+          "invoke_input"
+        ],
+        "properties": {
+          "invoke_input": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "An application-defined JSON object, at most 1 MiB encoded as UTF-8, sent unchanged as the Invocations POST body."
+          }
+        },
+        "description": "Structured application input for a new Invocations consultation on the same hosted session."
+      },
+      "VoiceAgentSubagentResponseFunctionCallOutputItem": {
+        "type": "object",
+        "required": [
+          "type",
+          "output",
+          "call_id"
+        ],
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "function_call_output"
+            ],
+            "description": "The type of the function tool call output. Always `function_call_output`.",
+            "x-stainless-const": true,
+            "default": "function_call_output"
+          },
+          "output": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/OpenAI.InputTextContentParam"
+                    },
+                    {
+                      "$ref": "#/components/schemas/OpenAI.InputImageContentParamAutoParam"
+                    },
+                    {
+                      "$ref": "#/components/schemas/OpenAI.InputFileContentParam"
+                    }
+                  ]
+                }
+              }
+            ],
+            "description": "Text, image, or file output of the function tool call."
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "namespace": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "caller": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OpenAI.ToolCallCallerParam"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OpenAI.FunctionCallItemStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "call_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The identifier of the pending function call."
+          }
+        },
+        "description": "A function result correlated to a pending delegated subagent function call."
+      },
+      "VoiceAgentSubagentResponseInputItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/VoiceAgentSubagentResponseFunctionCallOutputItem"
+          },
+          {
+            "$ref": "#/components/schemas/OpenAI.MCPApprovalResponse"
+          }
+        ],
+        "description": "A function result or MCP approval response supplied by the realtime client for a delegated subagent."
       },
       "VoiceAgentSubagentResponsePolicy": {
         "type": "object",
