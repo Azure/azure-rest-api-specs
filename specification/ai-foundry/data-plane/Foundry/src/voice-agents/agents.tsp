@@ -219,7 +219,8 @@ model VoiceAgentLiveDefinition extends VoiceAgentBaseDefinition {
 
   @doc("""
     How the GPT Live model is served. `managed` uses a GPT Live model that the voice service hosts. `self_deployed`
-    connects directly to the project's own GPT Live deployment.
+    uses the project's own GPT Live deployment: directly, or through the voice service when the definition sets
+    input noise reduction, echo cancellation, or an avatar.
     """)
   model_type: VoiceModelType;
 
@@ -230,8 +231,8 @@ model VoiceAgentLiveDefinition extends VoiceAgentBaseDefinition {
   @doc("Template-only startup greeting, rendered with session structured inputs. Foundry-only; not sent in native Live settings.")
   greeting?: VoiceAgentTemplateGreetingConfig;
 
-  @doc("Startup audio formats and output voice. With `transport=webrtc`, SDP negotiates the media format and `format` is not used.")
-  audio?: OpenAI.LiveInitialSessionAudioParam;
+  @doc("Startup audio formats and output voice, plus input noise reduction and echo cancellation. With `transport=webrtc`, SDP negotiates the media format and `format` is not used.")
+  audio?: VoiceAgentLiveAudioConfig;
 
   @doc("""
     Delegation settings. Omit for client mode. For `self_deployed`, responses.model is a backend deployment name in the
@@ -239,6 +240,37 @@ model VoiceAgentLiveDefinition extends VoiceAgentBaseDefinition {
     delegation models, only function tools are supported, and service_tier must be omitted, `auto`, or `default`.
     """)
   delegation?: VoiceAgentLiveDelegation;
+
+  @doc("""
+    Optional avatar. `output_protocol` must be omitted or `webrtc`, and `video.codec` omitted or `h264`. The avatar
+    has its own WebRTC peer connection, which the client negotiates on the Live WebSocket before `session.started`:
+    it answers `session.avatar.configured` with `session.avatar.connect` and applies `session.avatar.connecting`. The
+    avatar then plays the agent's audio: a `transport=webrtc` call does not, and `session.output_audio.delta` carries
+    it only when `output_audit_audio` is true.
+    """)
+  avatar?: VoiceAgentAvatarConfig;
+}
+
+@doc("Live audio settings: the native startup audio format and voice, plus input processing that the voice service applies.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentLiveAudioConfig {
+  ...OpenAI.LiveInitialSessionAudioParam;
+
+  @doc("Input noise reduction and echo cancellation.")
+  input?: VoiceAgentLiveAudioInputConfig;
+}
+
+@doc("Input processing for a Live voice agent, with the realtime voice-agent field types.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentLiveAudioInputConfig {
+  @doc("Input noise reduction. Live supports `azure_deep_noise_suppression`. Set to null to disable.")
+  noise_reduction?: VoiceAgentNoiseReduction | null;
+
+  @doc("""
+    Server-side echo cancellation. Set to null to disable. A `transport=webrtc` call carries one audio channel, so it
+    uses the server reference even when `reference_source` is `client`.
+    """)
+  echo_cancellation?: VoiceAgentEchoCancellation | null;
 }
 
 // Generate the concrete models for SDK-specific subtype dispatch.

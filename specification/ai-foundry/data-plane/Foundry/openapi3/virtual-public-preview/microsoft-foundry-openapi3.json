@@ -5929,7 +5929,7 @@
       "get": {
         "operationId": "VoiceAgentLiveWebSocket_connectLiveVoiceAgent",
         "summary": "Connect to a GPT Live voice agent",
-        "description": "Opens a Live session. Foundry sends session.start; clients wait for session.started.\nWith transport=webrtc, clients first send rtc.call.sdp.create; Foundry creates the session and returns\nrtc.call.sdp.created, then session.started.\nDo not negotiate the realtime WebSocket subprotocol on this route.\nsession.update changes backend settings, not the Foundry delegation target.\nFoundry translates validated [thinking]/[commentary] sections into session.thinking.append/\nsession.commentary.append; permitted backend events use response.event.\nCredentials and private reasoning are not forwarded.\nresponse.item.create and response.create are Responses-delegation-only commands.",
+        "description": "Opens a Live session. Foundry sends session.start; clients wait for session.started.\nWith transport=webrtc, clients first send rtc.call.sdp.create; Foundry creates the session and returns\nrtc.call.sdp.created, then session.started.\nWith an avatar, session.avatar.configured comes first (after rtc.call.sdp.created); clients answer with\nsession.avatar.connect before any other event, and session.started follows once the avatar is connected.\nDo not negotiate the realtime WebSocket subprotocol on this route.\nsession.update changes backend settings, not the Foundry delegation target.\nFoundry translates validated [thinking]/[commentary] sections into session.thinking.append/\nsession.commentary.append; permitted backend events use response.event.\nCredentials and private reasoning are not forwarded.\nresponse.item.create and response.create are Responses-delegation-only commands.",
         "parameters": [
           {
             "name": "Foundry-Features",
@@ -5989,7 +5989,7 @@
             "name": "store",
             "in": "query",
             "required": false,
-            "description": "Overrides Foundry conversation and audio persistence for this session. `transport=webrtc` requires an effective value of `false`.",
+            "description": "Overrides Foundry conversation and audio persistence for this session.",
             "schema": {
               "type": "boolean"
             },
@@ -5999,7 +5999,7 @@
             "name": "transport",
             "in": "query",
             "required": false,
-            "description": "Selects how audio is exchanged. Omit or send `websocket` to send and receive audio as Live events on this\nWebSocket. Send `webrtc` to exchange audio as WebRTC media directly with the GPT Live deployment; this\nWebSocket then carries the SDP exchange and all other Live commands and events. Send exactly one\n`rtc.call.sdp.create` with an audio-only offer as the first message. Do not create a data channel or send\n`session.input_audio.append`. WebRTC requires `model_type: self_deployed` and an effective `store` of\n`false`; otherwise the upgrade fails with `400`. If WebRTC is not available, the upgrade fails with `404`.\nA failed negotiation sends an `error` with code `webrtc_negotiation_failed` and closes the WebSocket.",
+            "description": "Selects how audio is exchanged. Omit or send `websocket` to send and receive audio as Live events on this\nWebSocket. Send `webrtc` to exchange audio as WebRTC media; this WebSocket then carries the SDP exchange and\nall other Live commands and events. Send exactly one `rtc.call.sdp.create` with an audio-only offer as the\nfirst message. Do not create a data channel or send `session.input_audio.append`. A `self_deployed` agent's\ncall connects directly to its GPT Live deployment. A `managed` agent's call, and a `self_deployed` agent's\ncall with input noise reduction, echo cancellation, an avatar, or an effective `store` of `true`, connects\nthrough the voice service, which applies those settings and records a stored call. If WebRTC is not\navailable for the agent, the upgrade fails with `400` or `404`. A failed negotiation sends an `error` with\ncode `webrtc_negotiation_failed` and closes the WebSocket.",
             "schema": {
               "$ref": "#/components/schemas/VoiceAgentTransport"
             },
@@ -45627,7 +45627,8 @@
       "Azure.AI.ProjectsInternal.VoiceAgentLiveClientEventTypeExtension": {
         "type": "string",
         "enum": [
-          "rtc.call.sdp.create"
+          "rtc.call.sdp.create",
+          "session.avatar.connect"
         ],
         "x-ms-foundry-meta": {
           "required_previews": [
@@ -45638,7 +45639,11 @@
       "Azure.AI.ProjectsInternal.VoiceAgentLiveServerEventTypeExtension": {
         "type": "string",
         "enum": [
-          "rtc.call.sdp.created"
+          "rtc.call.sdp.created",
+          "session.avatar.configured",
+          "session.avatar.connecting",
+          "session.avatar.switch_to_speaking",
+          "session.avatar.switch_to_idle"
         ],
         "x-ms-foundry-meta": {
           "required_previews": [
@@ -82609,6 +82614,7 @@
         "discriminator": {
           "propertyName": "type",
           "mapping": {
+            "session.avatar.connect": "#/components/schemas/VoiceAgentLiveClientEventSessionAvatarConnect",
             "session.start": "#/components/schemas/OpenAI.LiveSessionStartEvent",
             "session.update": "#/components/schemas/OpenAI.LiveClientEventLiveSessionUpdateParam",
             "session.input_audio.append": "#/components/schemas/OpenAI.LiveClientEventLiveInputAudioAppendEvent",
@@ -86323,6 +86329,10 @@
         "discriminator": {
           "propertyName": "type",
           "mapping": {
+            "session.avatar.configured": "#/components/schemas/VoiceAgentLiveServerEventSessionAvatarConfigured",
+            "session.avatar.connecting": "#/components/schemas/VoiceAgentLiveServerEventSessionAvatarConnecting",
+            "session.avatar.switch_to_speaking": "#/components/schemas/VoiceAgentLiveServerEventSessionAvatarSwitchToSpeaking",
+            "session.avatar.switch_to_idle": "#/components/schemas/VoiceAgentLiveServerEventSessionAvatarSwitchToIdle",
             "session.input_audio.append": "#/components/schemas/OpenAI.LiveInputAudioAppend",
             "session.output_audio.delta": "#/components/schemas/OpenAI.LiveOutputAudioDelta",
             "session.started": "#/components/schemas/OpenAI.LiveServerEventLiveSessionStarted",
@@ -122817,6 +122827,62 @@
         ],
         "description": "Switches supported conversation language settings."
       },
+      "VoiceAgentLiveAudioConfig": {
+        "type": "object",
+        "properties": {
+          "format": {
+            "$ref": "#/components/schemas/OpenAI.LiveAudioFormat",
+            "description": "Audio encoding and sample rate for audio sent and received over a Live WebSocket connection. WebRTC and SIP negotiate their media format separately."
+          },
+          "output": {
+            "$ref": "#/components/schemas/OpenAI.LiveInitialSessionAudioOutputParam",
+            "description": "The voice used for speech generated by the Live model."
+          },
+          "input": {
+            "$ref": "#/components/schemas/VoiceAgentLiveAudioInputConfig",
+            "description": "Input noise reduction and echo cancellation."
+          }
+        },
+        "description": "Live audio settings: the native startup audio format and voice, plus input processing that the voice service applies.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
+      "VoiceAgentLiveAudioInputConfig": {
+        "type": "object",
+        "properties": {
+          "noise_reduction": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VoiceAgentNoiseReduction"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Input noise reduction. Live supports `azure_deep_noise_suppression`. Set to null to disable."
+          },
+          "echo_cancellation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VoiceAgentEchoCancellation"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Server-side echo cancellation. Set to null to disable. A `transport=webrtc` call carries one audio channel, so it\nuses the server reference even when `reference_source` is `client`."
+          }
+        },
+        "description": "Input processing for a Live voice agent, with the realtime voice-agent field types.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
       "VoiceAgentLiveClientDelegation": {
         "type": "object",
         "required": [
@@ -122919,6 +122985,41 @@
           }
         ],
         "description": "The `rtc.call.sdp.create` Live client event. With `transport=webrtc`, send it once, as the first message.\nFoundry creates the session from the agent definition and uses only this offer.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
+      "VoiceAgentLiveClientEventSessionAvatarConnect": {
+        "type": "object",
+        "required": [
+          "type",
+          "client_sdp"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "session.avatar.connect"
+            ],
+            "description": "The event type. Always `session.avatar.connect`."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "An optional client-generated event identifier."
+          },
+          "client_sdp": {
+            "type": "string",
+            "description": "The client's SDP offer for avatar media negotiation."
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OpenAI.LiveClientEvent"
+          }
+        ],
+        "description": "The `session.avatar.connect` Live client event: the offer of the avatar's peer connection. For an agent with an\navatar, send it once, in answer to `session.avatar.configured` and before any other event.",
         "x-ms-foundry-meta": {
           "required_previews": [
             "VoiceAgents=V1Preview"
@@ -123058,7 +123159,7 @@
           },
           "model_type": {
             "$ref": "#/components/schemas/VoiceModelType",
-            "description": "How the GPT Live model is served. `managed` uses a GPT Live model that the voice service hosts. `self_deployed`\nconnects directly to the project's own GPT Live deployment."
+            "description": "How the GPT Live model is served. `managed` uses a GPT Live model that the voice service hosts. `self_deployed`\nuses the project's own GPT Live deployment: directly, or through the voice service when the definition sets\ninput noise reduction, echo cancellation, or an avatar."
           },
           "model": {
             "type": "string",
@@ -123070,12 +123171,16 @@
             "description": "Template-only startup greeting, rendered with session structured inputs. Foundry-only; not sent in native Live settings."
           },
           "audio": {
-            "$ref": "#/components/schemas/OpenAI.LiveInitialSessionAudioParam",
-            "description": "Startup audio formats and output voice. With `transport=webrtc`, SDP negotiates the media format and `format` is not used."
+            "$ref": "#/components/schemas/VoiceAgentLiveAudioConfig",
+            "description": "Startup audio formats and output voice, plus input noise reduction and echo cancellation. With `transport=webrtc`, SDP negotiates the media format and `format` is not used."
           },
           "delegation": {
             "$ref": "#/components/schemas/VoiceAgentLiveDelegation",
             "description": "Delegation settings. Omit for client mode. For `self_deployed`, responses.model is a backend deployment name in the\nLive resource, not a model catalog ID. For `managed`, responses.model is one of the managed model's Responses\ndelegation models, only function tools are supported, and service_tier must be omitted, `auto`, or `default`."
+          },
+          "avatar": {
+            "$ref": "#/components/schemas/VoiceAgentAvatarConfig",
+            "description": "Optional avatar. `output_protocol` must be omitted or `webrtc`, and `video.codec` omitted or `h264`. The avatar\nhas its own WebRTC peer connection, which the client negotiates on the Live WebSocket before `session.started`:\nit answers `session.avatar.configured` with `session.avatar.connect` and applies `session.avatar.connecting`. The\navatar then plays the agent's audio: a `transport=webrtc` call does not, and `session.output_audio.delta` carries\nit only when `output_audit_audio` is true."
           }
         },
         "allOf": [
@@ -123518,8 +123623,7 @@
         "required": [
           "type",
           "event_id",
-          "sdp_answer",
-          "session_id"
+          "sdp_answer"
         ],
         "properties": {
           "type": {
@@ -123539,7 +123643,7 @@
           },
           "session_id": {
             "type": "string",
-            "description": "The Live session ID, the same as `session.id` in the following `session.started`."
+            "description": "The Live session ID, the same as `session.id` in the following `session.started`. Sent when the call connects directly to a `self_deployed` deployment."
           }
         },
         "allOf": [
@@ -123548,6 +123652,148 @@
           }
         ],
         "description": "The `rtc.call.sdp.created` Live server event: the SDP answer for a `transport=webrtc` session. `session.started` follows.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
+      "VoiceAgentLiveServerEventSessionAvatarConfigured": {
+        "type": "object",
+        "required": [
+          "type",
+          "event_id",
+          "avatar"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "session.avatar.configured"
+            ],
+            "description": "The event type. Always `session.avatar.configured`."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "The server-generated event identifier."
+          },
+          "avatar": {
+            "$ref": "#/components/schemas/VoiceAgentSessionAvatarConfig",
+            "description": "The session's avatar settings as the voice service applies them, including the ICE servers for the avatar's peer connection."
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
+          }
+        ],
+        "description": "The `session.avatar.configured` Live server event, the first event of a session with an avatar (after\n`rtc.call.sdp.created` with `transport=webrtc`). Answer it with `session.avatar.connect`; `session.avatar.connecting`\nfollows, and `session.started` once the avatar is connected.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
+      "VoiceAgentLiveServerEventSessionAvatarConnecting": {
+        "type": "object",
+        "required": [
+          "type",
+          "event_id",
+          "server_sdp"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "session.avatar.connecting"
+            ],
+            "description": "The event type. Always `session.avatar.connecting`."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "The server-generated event identifier."
+          },
+          "server_sdp": {
+            "type": "string",
+            "description": "The server's SDP answer for avatar media negotiation."
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
+          }
+        ],
+        "description": "The `session.avatar.connecting` Live server event: the answer for the avatar's peer connection.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
+      "VoiceAgentLiveServerEventSessionAvatarSwitchToIdle": {
+        "type": "object",
+        "required": [
+          "type",
+          "event_id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "session.avatar.switch_to_idle"
+            ],
+            "description": "The event type. Always `session.avatar.switch_to_idle`."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "The server-generated event identifier."
+          },
+          "turn_id": {
+            "type": "string",
+            "description": "The avatar's speaking turn."
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
+          }
+        ],
+        "description": "The `session.avatar.switch_to_idle` Live server event: the avatar stopped speaking.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
+      "VoiceAgentLiveServerEventSessionAvatarSwitchToSpeaking": {
+        "type": "object",
+        "required": [
+          "type",
+          "event_id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "session.avatar.switch_to_speaking"
+            ],
+            "description": "The event type. Always `session.avatar.switch_to_speaking`."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "The server-generated event identifier."
+          },
+          "turn_id": {
+            "type": "string",
+            "description": "The avatar's speaking turn."
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
+          }
+        ],
+        "description": "The `session.avatar.switch_to_speaking` Live server event: the avatar started speaking.",
         "x-ms-foundry-meta": {
           "required_previews": [
             "VoiceAgents=V1Preview"
@@ -123593,10 +123839,6 @@
             "maxItems": 128,
             "description": "Ordered text-only history supplied before startup. Supports developer, user, and assistant messages with one text part each; at most 128 messages and a configured rendered-token limit (8,192 by default)."
           },
-          "audio": {
-            "$ref": "#/components/schemas/OpenAI.LiveInitialSessionAudioParam",
-            "description": "Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP negotiate their media format. Voice and format are immutable after startup."
-          },
           "triggers": {
             "type": "array",
             "items": {
@@ -123630,6 +123872,10 @@
             "x-stainless-const": true,
             "default": "active"
           },
+          "audio": {
+            "$ref": "#/components/schemas/VoiceAgentLiveAudioConfig",
+            "description": "Startup audio settings, including the input noise reduction and echo cancellation that the voice service applies."
+          },
           "delegation": {
             "anyOf": [
               {
@@ -123640,6 +123886,10 @@
               }
             ],
             "description": "Delegation owner. foundry_managed_agent sessions report the pinned target, including the resolved agent_version."
+          },
+          "avatar": {
+            "$ref": "#/components/schemas/VoiceAgentSessionAvatarConfig",
+            "description": "The session's avatar settings as the voice service applies them, when the agent has an avatar."
           }
         },
         "description": "Live session resource reported to Foundry clients. GPT Live runs native client delegation for foundry_managed_agent sessions; Foundry reports the effective owner.",
