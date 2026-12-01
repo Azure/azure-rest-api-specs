@@ -117,6 +117,35 @@ namespace Azure.AI.Projects {
 
   alias ApiError = OpenAI.Error;
 
+  /** Reasons that an agent or toolbox version cannot be deleted. */
+  @removed(Versions.v1)
+  union VersionProtectionReason {
+    string,
+
+    /** The version is the latest version of the resource. */
+    latest: "latest",
+
+    /** The agent version is the latest version that is ready to serve requests. */
+    latest_ready: "latest_ready",
+
+    /** An agent endpoint or equivalent serving selector references the version. */
+    endpoint_selected: "endpoint_selected",
+
+    /** The toolbox default version references the version. */
+    default: "default",
+  }
+
+  /** A request to delete an explicit set of versions. */
+  @removed(Versions.v1)
+  #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "The C# name is set to DeleteVersionsContent in the C# Agents client configuration."
+  model DeleteVersionsRequest {
+    /** The distinct version identifiers to delete. */
+    @minItems(1)
+    @maxItems(50)
+    @Azure.Core.uniqueItems
+    versions: string[];
+  }
+
   alias AcceptJsonHeader = {
     @header accept: "application/json";
   };

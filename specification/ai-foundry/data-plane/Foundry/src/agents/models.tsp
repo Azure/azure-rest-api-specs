@@ -313,6 +313,16 @@ namespace Azure.AI.Projects {
     @doc("The unique GUID identifier of the agent.")
     @visibility(Lifecycle.Read)
     agent_guid?: string;
+
+    /** Whether the version is protected from version cleanup in the current resource state. */
+    @removed(Versions.v1)
+    @visibility(Lifecycle.Read)
+    is_protected?: boolean;
+
+    /** The current reasons that the version is protected from version cleanup. */
+    @removed(Versions.v1)
+    @visibility(Lifecycle.Read)
+    protection_reasons?: VersionProtectionReason[];
   }
 
   @doc("The provisioning status of an agent version.")

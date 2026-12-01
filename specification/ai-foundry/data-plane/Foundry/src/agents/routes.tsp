@@ -346,6 +346,33 @@ interface Agents {
   >;
 
   /**
+   * Deletes an explicit set of agent versions. The operation rejects protected versions before deletion.
+   * If a later per-version cleanup fails, earlier versions in the request may already be deleted.
+   */
+  @removed(Versions.v1)
+  @summary("Delete agent versions")
+  @post
+  @route("/agents/{agent_name}/versions:delete")
+  @tag("Agent Versions")
+  @extension(
+    "x-ms-foundry-meta",
+    #{ required_previews: #[FoundryFeaturesOptInKeys.version_cleanup_v1_preview] }
+  )
+  deleteAgentVersions is FoundryDataPlaneRequiredPreviewCollectionAction<
+    FoundryFeaturesOptInKeys.version_cleanup_v1_preview,
+    {
+      /** The name of the agent whose versions should be deleted. */
+      @path agent_name: string;
+
+      /** Whether to cascade-delete deletion-blocking hosted-agent sessions and containers. */
+      @query force?: boolean = false;
+
+      /** The versions to delete. */
+      @body body: DeleteVersionsRequest;
+    }
+  >;
+
+  /**
    * Returns a paged collection of versions for the specified agent.
    */
   @summary("List agent versions")
@@ -356,7 +383,9 @@ interface Agents {
   @extension(
     "x-ms-foundry-meta",
     #{
-      conditional_previews: #[AgentDefinitionOptInKeys.draft_agents_v1_preview],
+      conditional_previews: #[
+        AgentDefinitionOptInKeys.draft_agents_v1_preview
+      ],
     }
   )
   listAgentVersions is FoundryDataPlaneOperation<

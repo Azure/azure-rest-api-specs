@@ -81,6 +81,7 @@ namespace Azure.AI.Projects {
   @@access(AgentSessionResource, Access.public);
 
   @@clientName(JobStatus, "AgentsJobStatus");
+  @@clientName(DeleteVersionsRequest, "DeleteVersionsContent", "csharp");
 
   @@clientName(
     ContainerAppAgentDefinition,
@@ -525,6 +526,7 @@ namespace Azure.AI.Projects {
   @@clientName(Toolboxes.getToolboxVersion, "GetVersion");
   @@clientName(Toolboxes.updateToolbox, "UpdateDefaultVersion");
   @@clientName(Toolboxes.deleteToolboxVersion, "DeleteVersion");
+  @@clientName(Toolboxes.deleteToolboxVersions, "DeleteVersions");
   @@clientName(Toolboxes.deleteToolbox, "Delete");
   @@clientName(Toolboxes.listToolboxes, "GetAll");
   @@clientName(Toolboxes.listToolboxVersions, "GetVersions");

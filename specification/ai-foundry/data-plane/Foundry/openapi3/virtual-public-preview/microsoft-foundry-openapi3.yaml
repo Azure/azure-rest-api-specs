@@ -8876,6 +8876,70 @@ paths:
                 $ref: '#/components/schemas/ApiErrorResponse'
       tags:
         - Agent Sessions
+  /agents/{agent_name}/versions:delete:
+    post:
+      operationId: Agents_deleteAgentVersions
+      summary: Delete agent versions
+      description: |-
+        Deletes an explicit set of agent versions. The operation rejects protected versions before deletion.
+        If a later per-version cleanup fails, earlier versions in the request may already be deleted.
+      parameters:
+        - name: Foundry-Features
+          in: header
+          required: true
+          description: A feature flag opt-in required when using preview operations or modifying persisted preview resources.
+          schema:
+            type: string
+            enum:
+              - VersionCleanup=V1Preview
+        - name: agent_name
+          in: path
+          required: true
+          description: The name of the agent whose versions should be deleted.
+          schema:
+            type: string
+        - name: force
+          in: query
+          required: false
+          description: Whether to cascade-delete deletion-blocking hosted-agent sessions and containers.
+          schema:
+            type: boolean
+            default: false
+          explode: false
+        - name: api-version
+          in: query
+          required: true
+          description: The API version to use for this operation.
+          schema:
+            type: string
+          explode: false
+      responses:
+        '204':
+          description: 'There is no content to send for this request, but the headers may be useful. '
+        4XX:
+          description: Client error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+        5XX:
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+      tags:
+        - Agent Versions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteVersionsRequest'
+        description: The versions to delete.
+      x-ms-foundry-meta:
+        required_previews:
+          - VersionCleanup=V1Preview
   /agents/{agent_name}/versions:import:
     post:
       operationId: Agents_createAgentVersionFromManifest
@@ -47484,6 +47548,62 @@ paths:
                 $ref: '#/components/schemas/ApiErrorResponse'
       tags:
         - Toolboxes
+  /toolboxes/{name}/versions:delete:
+    post:
+      operationId: deleteToolboxVersions
+      summary: Delete toolbox versions
+      description: |-
+        Deletes an explicit set of toolbox versions. The operation rejects the latest and default versions before deletion.
+        If a later per-version cleanup fails, earlier versions in the request may already be deleted.
+      parameters:
+        - name: Foundry-Features
+          in: header
+          required: true
+          description: A feature flag opt-in required when using preview operations or modifying persisted preview resources.
+          schema:
+            type: string
+            enum:
+              - VersionCleanup=V1Preview
+        - name: name
+          in: path
+          required: true
+          description: The name of the toolbox whose versions should be deleted.
+          schema:
+            type: string
+        - name: api-version
+          in: query
+          required: true
+          description: The API version to use for this operation.
+          schema:
+            type: string
+          explode: false
+      responses:
+        '204':
+          description: 'There is no content to send for this request, but the headers may be useful. '
+        4XX:
+          description: Client error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+        5XX:
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+      tags:
+        - Toolboxes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteVersionsRequest'
+        description: The versions to delete.
+      x-ms-foundry-meta:
+        required_previews:
+          - VersionCleanup=V1Preview
   /toolboxes/{name}:invoke_mcp:
     post:
       operationId: invokeLatestToolboxMcp
@@ -51273,6 +51393,16 @@ components:
           type: string
           description: The unique GUID identifier of the agent.
           readOnly: true
+        is_protected:
+          type: boolean
+          description: Whether the version is protected from version cleanup in the current resource state.
+          readOnly: true
+        protection_reasons:
+          type: array
+          items:
+            $ref: '#/components/schemas/VersionProtectionReason'
+          description: The current reasons that the version is protected from version cleanup.
+          readOnly: true
     AgentVersionStatus:
       type: string
       enum:
@@ -54622,6 +54752,19 @@ components:
       x-ms-foundry-meta:
         required_previews:
           - Skills=V1Preview
+    DeleteVersionsRequest:
+      type: object
+      required:
+        - versions
+      properties:
+        versions:
+          type: array
+          items:
+            type: string
+          minItems: 1
+          maxItems: 50
+          description: The distinct version identifiers to delete.
+      description: A request to delete an explicit set of versions.
     Deployment:
       type: object
       required:
@@ -105072,6 +105215,16 @@ components:
         policies:
           $ref: '#/components/schemas/ToolboxPolicies'
           description: Policy configuration for the toolbox version.
+        is_protected:
+          type: boolean
+          description: Whether the version is protected from version cleanup in the current resource state.
+          readOnly: true
+        protection_reasons:
+          type: array
+          items:
+            $ref: '#/components/schemas/VersionProtectionReason'
+          description: The current reasons that the version is protected from version cleanup.
+          readOnly: true
       description: A specific version of a toolbox.
     ToolboxVersions:
       type: object
@@ -105985,6 +106138,16 @@ components:
           enum:
             - version_ref
       description: The type of version indicator used to determine the agent version backing a session.
+    VersionProtectionReason:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - latest
+            - latest_ready
+            - endpoint_selected
+            - default
+      description: Reasons that an agent or toolbox version cannot be deleted.
     VersionRefIndicator:
       type: object
       required:

@@ -124,6 +124,7 @@ using Azure.AI.Projects;
 @@clientName(Agents.createAgentVersion, "createVersion");
 @@clientName(Agents.getAgentVersion, "getVersion");
 @@clientName(Agents.deleteAgentVersion, "deleteVersion");
+@@clientName(Agents.deleteAgentVersions, "deleteVersions");
 @@clientName(Agents.listAgentVersions, "listVersions");
 @@clientName(Agents.enableAgent, "enable");
 @@clientName(Agents.disableAgent, "disable");
@@ -491,6 +492,7 @@ namespace JavaScriptToolCompatibility {
 @@clientName(Toolboxes.listToolboxVersions, "list_versions");
 @@clientName(Toolboxes.deleteToolbox, "delete");
 @@clientName(Toolboxes.deleteToolboxVersion, "delete_version");
+@@clientName(Toolboxes.deleteToolboxVersions, "delete_versions");
 
 // --------------------------------------------------------------------------------
 // Connections sub‐client
