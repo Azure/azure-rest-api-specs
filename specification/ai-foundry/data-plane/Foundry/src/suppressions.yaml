@@ -34,3 +34,13 @@
     - "options.@azure-tools/typespec-java.emitter-output-dir"
   paths:
     - "./sdk-python-js-azure-ai-projects/tspconfig.yaml"
+- tool: TypeSpecValidation
+  reason: >
+    AgentServer Core uses TypeSpec namespaces (for example Azure.AI.AgentServer.Core.Storage)
+    so one project can generate models into multiple C# namespaces; a global emitter
+    namespace would force every type into a single namespace.
+  rules: [SdkTspConfigValidation]
+  sub-rules:
+    - "options.@azure-typespec/http-client-csharp.namespace"
+  paths:
+    - "./sdk-csharp-azure-ai-agentserver-core/tspconfig.yaml"
