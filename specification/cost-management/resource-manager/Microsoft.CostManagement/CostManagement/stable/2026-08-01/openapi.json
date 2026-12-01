@@ -273,7 +273,7 @@
           {
             "name": "$filter",
             "in": "query",
-            "description": "Can be used to filter benefitRecommendations by: properties/scope with allowed values ['Single', 'Shared'] and default value 'Shared'; and properties/lookBackPeriod with allowed values ['Last7Days', 'Last30Days', 'Last60Days'] and default value 'Last60Days'; properties/term with allowed values ['P1Y', 'P3Y'] and default value 'P3Y'; properties/subscriptionId; properties/resourceGroup",
+            "description": "Can be used to filter benefitRecommendations by: properties/scope with allowed values ['Single', 'Shared'] and default value 'Shared'; and properties/lookBackPeriod with allowed values ['Last7Days', 'Last30Days', 'Last60Days'] and default value 'Last60Days'; properties/term with allowed values ['P1Y', 'P3Y'] and default value 'P3Y'; properties/subscriptionId; properties/resourceGroup; properties/productCode",
             "required": false,
             "type": "string"
           },
@@ -318,8 +318,8 @@
           "BenefitRecommendationsBillingAccountList": {
             "$ref": "./examples/BenefitRecommendationsByBillingAccount.json"
           },
-          "BenefitRecommendationsBillingAccountForFSPList": {
-            "$ref": "./examples/BenefitRecommendationsByBillingAccountForFSP.json"
+          "BenefitRecommendationsBillingAccountForFPList": {
+            "$ref": "./examples/BenefitRecommendationsByBillingAccountForFP.json"
           }
         },
         "x-ms-pageable": {
@@ -3448,7 +3448,7 @@
     "/providers/microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries": {
       "get": {
         "operationId": "BenefitUtilizationSummaries_ListByBillingProfileId",
-        "description": "Lists savings plan utilization summaries for billing profile. Supported at grain values: 'Daily', 'Monthly', 'FullTerm'.",
+        "description": "Lists benefit utilization summaries for benefits like Savings Plans and Flex Plan at the billing profile scope. Supported at grain values: 'Daily', 'Monthly', 'FullTerm'.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/cost-management/"
         },
@@ -3512,7 +3512,7 @@
           {
             "name": "filter",
             "in": "query",
-            "description": "Supports filtering by properties/benefitId, properties/benefitOrderId and properties/usageDate. Filtering by properties/usageDate not applicable if utilization is for 'FlexSpendPlan' benefit as this benefit is applied at the full term level.",
+            "description": "Supports filtering by properties/benefitId, properties/benefitOrderId and properties/usageDate.",
             "required": false,
             "type": "string"
           }
@@ -3753,7 +3753,7 @@
     "/providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries": {
       "get": {
         "operationId": "BenefitUtilizationSummaries_ListByBillingAccountId",
-        "description": "Lists savings plan utilization summaries for the enterprise agreement scope. Supported at grain values: 'Daily', 'Monthly', 'FullTerm'.",
+        "description": "Lists benefit utilization summaries for benefits like Savings Plans and Flex Plan at the enterprise agreement scope. Supported at grain values: 'Daily', 'Monthly', 'FullTerm'.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/cost-management/"
         },
@@ -3810,7 +3810,7 @@
           {
             "name": "filter",
             "in": "query",
-            "description": "Supports filtering by properties/benefitId, properties/benefitOrderId and properties/usageDate. Filtering by properties/usageDate not applicable if utilization is for 'FlexSpendPlan' benefit as this benefit is applied at the full term level.",
+            "description": "Supports filtering by properties/benefitId, properties/benefitOrderId and properties/usageDate.",
             "required": false,
             "type": "string"
           }
@@ -3833,8 +3833,8 @@
           "SavingsPlanUtilizationSummaries-BillingAccount": {
             "$ref": "./examples/BenefitUtilizationSummaries/SavingsPlan-BillingAccount.json"
           },
-          "FlexSpendPlanUtilizationSummaries-BillingAccount": {
-            "$ref": "./examples/BenefitUtilizationSummaries/FlexSpendPlan-BillingAccount.json"
+          "FlexPlanUtilizationSummaries-BillingAccount": {
+            "$ref": "./examples/BenefitUtilizationSummaries/FlexPlan-BillingAccount.json"
           }
         },
         "x-ms-pageable": {
@@ -4659,10 +4659,10 @@
         "x-ms-long-running-operation": true
       }
     },
-    "/providers/Microsoft.BillingBenefits/spendPlans/{spendPlanOrderId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries": {
+    "/providers/Microsoft.BillingBenefits/flexPlans/{flexPlanOrderId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries": {
       "get": {
-        "operationId": "BenefitUtilizationSummaries_ListBySpendPlanOrder",
-        "description": "Lists the spend plan utilization summaries for daily, monthly, and fullterm grain.",
+        "operationId": "BenefitUtilizationSummaries_ListByFlexPlanOrder",
+        "description": "Lists the Flex Plan utilization summaries for Daily, Monthly, and FullTerm grain.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/cost-management/"
         },
@@ -4711,9 +4711,9 @@
             }
           },
           {
-            "name": "spendPlanOrderId",
+            "name": "flexPlanOrderId",
             "in": "path",
-            "description": "Spend plan order ID.",
+            "description": "Flex plan order ID.",
             "required": true,
             "type": "string"
           }
@@ -4733,8 +4733,8 @@
           }
         },
         "x-ms-examples": {
-          "FlexSpendPlanUtilizationSummaries": {
-            "$ref": "./examples/BenefitUtilizationSummaries/FlexSpendPlan-SpendPlanOrderId.json"
+          "FlexPlanUtilizationSummaries": {
+            "$ref": "./examples/BenefitUtilizationSummaries/FlexPlan-FlexPlanOrderId.json"
           }
         },
         "x-ms-pageable": {
@@ -4742,10 +4742,10 @@
         }
       }
     },
-    "/providers/Microsoft.BillingBenefits/spendPlans/{spendPlanOrderId}/terms/{spendPlanId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries": {
+    "/providers/Microsoft.BillingBenefits/flexPlans/{flexPlanOrderId}}/terms/{flexPlanId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries": {
       "get": {
-        "operationId": "BenefitUtilizationSummaries_ListBySpendPlanOrderAndSpendPlan",
-        "description": "Lists the spend plan utilization summaries for daily, monthly, and fullterm grain. grain.",
+        "operationId": "BenefitUtilizationSummaries_ListByFlexPlanOrderAndTerm",
+        "description": "Lists the Flex Plan utilization summaries for Daily, Monthly, and FullTerm grain.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/cost-management/"
         },
@@ -4794,16 +4794,16 @@
             }
           },
           {
-            "name": "spendPlanOrderId",
+            "name": "flexPlanOrderId",
             "in": "path",
-            "description": "Spend plan order ID.",
+            "description": "Flex plan order ID.",
             "required": true,
             "type": "string"
           },
           {
-            "name": "spendPlanId",
+            "name": "flexPlanId",
             "in": "path",
-            "description": "Spend plan ID.",
+            "description": "Flex plan ID i.e. term id",
             "required": true,
             "type": "string"
           }
@@ -4823,8 +4823,8 @@
           }
         },
         "x-ms-examples": {
-          "FlexSpendPlanUtilizationSummariesDaily": {
-            "$ref": "./examples/BenefitUtilizationSummaries/FlexSpendPlan-SpendPlanOrderId.json"
+          "FlexPlanUtilizationSummariesByTerm": {
+            "$ref": "./examples/BenefitUtilizationSummaries/FlexPlan-TermId.json"
           }
         },
         "x-ms-pageable": {
@@ -4832,9 +4832,9 @@
         }
       }
     },
-    "/providers/Microsoft.BillingBenefits/spendPlans/{spendPlanOrderId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport": {
+    "/providers/Microsoft.BillingBenefits/flexPlans/{flexPlanOrderId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport": {
       "post": {
-        "operationId": "GenerateBenefitUtilizationSummariesReport_GenerateBySpendPlanOrderId",
+        "operationId": "GenerateBenefitUtilizationSummariesReport_GenerateByFlexPlanOrderId",
         "description": "Triggers generation of a benefit utilization summaries report for the provided spend plan order.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/rest/api/cost-management/"
@@ -4844,9 +4844,9 @@
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
           },
           {
-            "name": "spendPlanOrderId",
+            "name": "flexPlanOrderId",
             "in": "path",
-            "description": "Spend Plan Order ID",
+            "description": "Flex Plan Order ID",
             "required": true,
             "type": "string"
           },
@@ -4884,8 +4884,8 @@
           }
         },
         "x-ms-examples": {
-          "GenerateUtilizationSummariesReportBySpendPlanOrder": {
-            "$ref": "./examples/BenefitUtilizationSummaries/Async/GenerateBenefitUtilizationSummariesReportBySpendPlanOrder.json"
+          "GenerateUtilizationSummariesReportByFlexPlanOrder": {
+            "$ref": "./examples/BenefitUtilizationSummaries/Async/GenerateBenefitUtilizationSummariesReportByFlexPlanOrder.json"
           }
         },
         "x-ms-long-running-operation-options": {
@@ -4895,10 +4895,10 @@
         "x-ms-long-running-operation": true
       }
     },
-    "/providers/Microsoft.BillingBenefits/spendPlans/{spendPlanOrderId}/terms/{spendPlanId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport": {
+    "/providers/Microsoft.BillingBenefits/flexPlans/{flexPlanOrderId}/terms/{flexPlanId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport": {
       "post": {
-        "operationId": "GenerateBenefitUtilizationSummariesReport_GenerateBySpendPlanId",
-        "description": "Triggers generation of a benefit utilization summaries report for the provided spend plan.",
+        "operationId": "GenerateBenefitUtilizationSummariesReport_GenerateByFlexPlanId",
+        "description": "Triggers generation of a benefit utilization summaries report for the provided flex plan order id and term.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/rest/api/cost-management/"
         },
@@ -4907,16 +4907,16 @@
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
           },
           {
-            "name": "spendPlanOrderId",
+            "name": "flexPlanOrderId",
             "in": "path",
-            "description": "Spend Plan Order ID",
+            "description": "Flex Plan Order ID",
             "required": true,
             "type": "string"
           },
           {
-            "name": "spendPlanId",
+            "name": "flexPlanId",
             "in": "path",
-            "description": "Spend Plan ID",
+            "description": "Flex Plan ID i.e. term id",
             "required": true,
             "type": "string"
           },
@@ -4954,8 +4954,8 @@
           }
         },
         "x-ms-examples": {
-          "GenerateUtilizationSummariesReportBySpendPlan": {
-            "$ref": "./examples/BenefitUtilizationSummaries/Async/GenerateBenefitUtilizationSummariesReportBySpendPlan.json"
+          "GenerateUtilizationSummariesReportByFlexPlanAndTerm": {
+            "$ref": "./examples/BenefitUtilizationSummaries/Async/GenerateBenefitUtilizationSummariesReportByFlexPlanAndTerm.json"
           }
         },
         "x-ms-long-running-operation-options": {
@@ -5565,7 +5565,7 @@
         "IncludedQuantity",
         "Reservation",
         "SavingsPlan",
-        "FlexSpendPlan"
+        "FlexPlan"
       ],
       "x-ms-enum": {
         "name": "BenefitKind",
@@ -5587,9 +5587,9 @@
             "description": "Benefit is SavingsPlan."
           },
           {
-            "name": "FlexSpendPlan",
-            "value": "FlexSpendPlan",
-            "description": "Benefit is Flexible Spend Plan."
+            "name": "FlexPlan",
+            "value": "FlexPlan",
+            "description": "Benefit is Flexible Plan."
           }
         ]
       }
@@ -5600,7 +5600,7 @@
       "properties": {
         "kind": {
           "$ref": "#/definitions/BenefitKind",
-          "description": "Reservation, SavingsPlan or FlexSpendPlan."
+          "description": "Reservation, SavingsPlan or FlexPlan."
         }
       },
       "allOf": [
@@ -5667,7 +5667,7 @@
         },
         "grain": {
           "$ref": "#/definitions/Grain",
-          "description": "The grain the summaries data is served at in the report. Accepted values are 'Daily' or 'Monthly'."
+          "description": "The grain the summaries data is served at in the report. Accepted values are 'Daily', 'Monthly' and 'FullTerm'."
         },
         "startDate": {
           "type": "string",
@@ -5681,7 +5681,7 @@
         },
         "kind": {
           "$ref": "#/definitions/BenefitKind",
-          "description": "The type of benefit data requested. Required for billing account and billing profile scopes. Implied and not to be passed at benefit scopes. Supported values are Reservation and SavingsPlan"
+          "description": "The type of benefit data requested. Required for billing account and billing profile scopes. Implied and not to be passed at benefit scopes. Supported values are Reservation, SavingsPlan and FlexPlan"
         }
       },
       "required": [
@@ -5696,7 +5696,7 @@
       "properties": {
         "kind": {
           "$ref": "#/definitions/BenefitKind",
-          "description": "Supported values: 'SavingsPlan'."
+          "description": "Supported values: 'SavingsPlan', 'FlexPlan'"
         }
       },
       "discriminator": "kind",
@@ -5730,7 +5730,7 @@
         },
         "benefitType": {
           "$ref": "#/definitions/BenefitKind",
-          "description": "The benefit type. Supported values: 'SavingsPlan'."
+          "description": "The benefit type. Supported values: 'SavingsPlan', 'FlexPlan'."
         },
         "usageDate": {
           "type": "string",
@@ -5742,9 +5742,10 @@
     },
     "BenefitUtilizationSummaryReportSchema": {
       "type": "string",
-      "description": "The CSV file from the reportUrl and secondaryReportUrl blob link will consist of the following columns of benefit utilization data. UtilizedPercentage will be 0 for savings plans reports and non data bricks reservations. Utilization percentages will be 0 for data bricks reservations. UtilizationPercentageByHour will be present for versions > 2023-06-01. UsedQuantity will be present for benefit type 'FlexSpendPlan'",
+      "description": "The CSV file from the reportUrl and secondaryReportUrl blob link will consist of the following columns of benefit utilization data. UtilizedPercentage will be 0 for savings plans reports and non data bricks reservations. Utilization percentages will be 0 for data bricks reservations. UtilizationPercentageByHour will be present for versions > 2023-06-01. UsedQuantity will be present for benefit type 'FlexPlan'",
       "enum": [
         "Kind",
+        "ARMSkuName",
         "AvgUtilizationPercentage",
         "BenefitOrderId",
         "BenefitId",
@@ -5763,6 +5764,10 @@
           {
             "name": "Kind",
             "value": "Kind"
+          },
+          {
+            "name": "ARMSkuName",
+            "value": "ARMSkuName"
           },
           {
             "name": "AvgUtilizationPercentage",
@@ -9897,13 +9902,13 @@
         }
       ]
     },
-    "FlexSpendPlanUtilizationSummary": {
+    "FlexPlanUtilizationSummary": {
       "type": "object",
-      "description": "Flex spend plan utilization summary resource.",
+      "description": "Flex plan utilization summary resource.",
       "properties": {
         "properties": {
-          "$ref": "#/definitions/FlexSpendPlanUtilizationSummaryProperties",
-          "description": "Flex spend plan utilization summary properties.",
+          "$ref": "#/definitions/FlexPlanUtilizationSummaryProperties",
+          "description": "Flex plan utilization summary properties.",
           "x-ms-client-flatten": true
         }
       },
@@ -9912,11 +9917,11 @@
           "$ref": "#/definitions/BenefitUtilizationSummary"
         }
       ],
-      "x-ms-discriminator-value": "FlexSpendPlan"
+      "x-ms-discriminator-value": "FlexPlan"
     },
-    "FlexSpendPlanUtilizationSummaryProperties": {
+    "FlexPlanUtilizationSummaryProperties": {
       "type": "object",
-      "description": "Flex spend plan utilization summary properties.",
+      "description": "Flex plan utilization summary properties.",
       "properties": {
         "usedQuantity": {
           "type": "number",
@@ -10749,14 +10754,14 @@
         "tierMin": {
           "type": "number",
           "format": "double",
-          "description": "The lower bound of the tier range for which recommendations are provided. Applicable only if recommendation is for 'FlexSpendPlan'.",
+          "description": "The lower bound of the tier range for which recommendations are provided. Applicable only if recommendation is for 'FlexPlan'.",
           "readOnly": true,
           "x-nullable": true
         },
         "tierMax": {
           "type": "number",
           "format": "double",
-          "description": "The upper bound of the tier range for which recommendations are provided. Applicable only if recommendation is for 'FlexSpendPlan'.",
+          "description": "The upper bound of the tier range for which recommendations are provided. Applicable only if recommendation is for 'FlexPlan'.",
           "readOnly": true,
           "x-nullable": true
         }
@@ -10832,6 +10837,12 @@
           "type": "string",
           "description": "ARM SKU name. 'Compute_Savings_Plan' for SavingsPlan.",
           "readOnly": true
+        },
+        "productCode": {
+          "type": "string",
+          "description": "The product code for which recommendations are provided. Applicable only if recommendation is for 'FlexPlan'.",
+          "readOnly": true,
+          "x-nullable": true
         },
         "term": {
           "$ref": "#/definitions/Term",
