@@ -109304,7 +109304,7 @@
           },
           "default_simulation_configuration": {
             "$ref": "#/components/schemas/UserConversationSimulationDefaultConfiguration",
-            "description": "Default configuration for the simulated conversations produced from the seed test cases, reusing the user conversation simulation contract. Includes `simulator_type` (`default` or `safety_policy`) and conversation dataset persistence controls (`enable_conversation_dataset_generation` and `output_conversation_dataset_name`). When `simulator_type` is omitted, defaults to `safety_policy` when `testing_criteria` contains only safety rubric evaluators and `default` otherwise."
+            "description": "Default configuration for the simulated conversations produced from the seed test cases, reusing the user conversation simulation contract. Includes `simulator_type` (`default` or `adversarial`) and conversation dataset persistence controls (`enable_conversation_dataset_generation` and `output_conversation_dataset_name`). When `simulator_type` is omitted, defaults to `adversarial` when `testing_criteria` contains only safety rubric evaluators and `default` otherwise."
           },
           "target": {
             "$ref": "#/components/schemas/FoundryEvaluationTarget",
@@ -112731,7 +112731,7 @@
         "properties": {
           "simulator_type": {
             "$ref": "#/components/schemas/UserConversationSimulationSimulatorType",
-            "description": "Simulator strategy used to drive the simulated user turns (`default` or `safety_policy`). When set on a test case's `simulation_configuration`, overrides the run-level `default_simulation_configuration.simulator_type`."
+            "description": "Simulator strategy used to drive the simulated user turns (`default` or `adversarial`). When set on a test case's `simulation_configuration`, overrides the run-level `default_simulation_configuration.simulator_type`."
           },
           "max_num_turns": {
             "type": "integer",
@@ -112769,7 +112769,7 @@
         "properties": {
           "simulator_type": {
             "$ref": "#/components/schemas/UserConversationSimulationSimulatorType",
-            "description": "Simulator strategy used to drive the simulated user turns (`default` or `safety_policy`). When set on a test case's `simulation_configuration`, overrides the run-level `default_simulation_configuration.simulator_type`."
+            "description": "Simulator strategy used to drive the simulated user turns (`default` or `adversarial`). When set on a test case's `simulation_configuration`, overrides the run-level `default_simulation_configuration.simulator_type`."
           },
           "max_num_turns": {
             "type": "integer",
@@ -112985,7 +112985,7 @@
             "type": "string",
             "enum": [
               "default",
-              "safety_policy"
+              "adversarial"
             ]
           }
         ],

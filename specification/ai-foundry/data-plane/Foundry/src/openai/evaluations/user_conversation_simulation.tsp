@@ -18,13 +18,13 @@ union UserConversationSimulationSimulatorType {
   /** Standard task-oriented user conversation simulator. */
   default: "default",
 
-  /** Safety policy boundary and over-refusal simulator (uses service-managed simulator capacity to probe disallowed and allowed rubric behaviors). */
-  safetyPolicy: "safety_policy",
+  /** Adversarial and safety policy boundary simulator (uses service-managed simulator capacity to probe disallowed and allowed rubric behaviors). */
+  adversarial: "adversarial",
 }
 
 /** Configures the number, length, audio effects, and simulated user behavior of conversations. */
 model UserConversationSimulationConfiguration {
-  /** Simulator strategy used to drive the simulated user turns (`default` or `safety_policy`). When set on a test case's `simulation_configuration`, overrides the run-level `default_simulation_configuration.simulator_type`. */
+  /** Simulator strategy used to drive the simulated user turns (`default` or `adversarial`). When set on a test case's `simulation_configuration`, overrides the run-level `default_simulation_configuration.simulator_type`. */
   simulator_type?: UserConversationSimulationSimulatorType;
 
   /** Hard limit on turns in each conversation. When omitted, the service defaults to 20. */
