@@ -239,6 +239,19 @@ using Microsoft.NetApp;
   "csharp"
 );
 @@clientName(ReplicationSchedule, "NetAppReplicationSchedule", "csharp");
+@@clientName(
+  WorkloadApplicationType,
+  "NetAppVolumeWorkloadApplicationType",
+  "csharp"
+);
+@@clientName(
+  WorkloadApplicationType.DatabaseSAPHANA,
+  "DatabaseSapHana",
+  "csharp"
+);
+@@clientName(WorkloadApplicationType.AVDFSLogix, "AvdFsLogix", "csharp");
+@@clientName(WorkloadApplicationType.AVDOther, "AvdOther", "csharp");
+@@clientName(WorkloadApplicationType.CitrixFSLogix, "CitrixFsLogix", "csharp");
 
 // C# AZC0030/AZC0032 naming compliance: Request→Content, Response→Result
 @@clientName(
