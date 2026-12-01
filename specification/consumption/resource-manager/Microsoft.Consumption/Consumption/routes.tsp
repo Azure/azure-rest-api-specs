@@ -98,6 +98,7 @@ interface UsageDetailsOperationGroup {
    * **Note:Microsoft will be retiring the Consumption Usage Details API at some point in the future. We do not recommend that you take a new dependency on this API. Please use the Cost Details API instead. We will notify customers once a date for retirement has been determined.For Learn more,see [Generate Cost Details Report - Create Operation](https://learn.microsoft.com/en-us/rest/api/cost-management/generate-cost-details-report/create-operation?tabs=HTTP)**
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published usage details GET returns HTTP 204 when no results are available."
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/consumption/")
   @autoRoute
   @list
@@ -139,6 +140,7 @@ interface MarketplacesOperationGroup {
    * Lists the marketplaces for a scope at the defined scope. Marketplaces are available via this API only for May 1, 2014 or later.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published marketplaces GET returns HTTP 204 when no information is available for the scope."
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/consumption/")
   @autoRoute
   @list
@@ -158,6 +160,7 @@ interface TagsOperationGroup {
    * Get all available tag keys for the defined scope
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published tags GET returns HTTP 204 when no information is available for the scope."
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/consumption/")
   @autoRoute
   @get
@@ -562,6 +565,7 @@ interface ReservationRecommendationsOperationGroup {
    * List of recommendations for purchasing reserved instances.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published reservation recommendations GET returns HTTP 204 when there are no recommendations."
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/consumption/")
   @autoRoute
   @list
@@ -587,6 +591,7 @@ interface ReservationRecommendationDetailsOperationGroup {
    * Details of a reservation recommendation for what-if analysis of reserved instances.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published recommendation details GET returns HTTP 204 when there are no details."
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/consumption/")
   @autoRoute
   @get

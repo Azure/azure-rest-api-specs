@@ -51,6 +51,7 @@ interface PrivateEndpointConnections {
   /**
    * Gets the specified private endpoint connection associated with the key vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published private endpoint connection GET returns HTTP 204 when the connection does not exist."
   get is ArmResourceRead<
     PrivateEndpointConnection,
     Response = ArmResponse<PrivateEndpointConnection> | ArmNoContentResponse,
