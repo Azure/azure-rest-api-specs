@@ -304,3 +304,47 @@ model ListResponseStateStoreItemKey {
 @@access(ListResponseStateStore, Access.internal);
 @@usage(ListResponseStateStoreItemKey, Usage.output);
 @@access(ListResponseStateStoreItemKey, Access.internal);
+
+// Python-only: the vendored Python models type `object` with these single-value enums.
+/** The `object` discriminator for a state-store resource. */
+union StateStoreObjectType {
+  /** A state-store resource. */
+  STATE_STORE: "state_store",
+
+  string,
+}
+
+/** The `object` discriminator for an item resource. */
+union StateStoreItemObjectType {
+  /** A state-store item resource. */
+  STATE_STORE_ITEM: "state_store.item",
+
+  string,
+}
+
+@@alternateType(StateStore.object, StateStoreObjectType.STATE_STORE, "python");
+@@alternateType(
+  DeletedStateStore.object,
+  StateStoreObjectType.STATE_STORE,
+  "python"
+);
+@@alternateType(
+  StateStoreItem.object,
+  StateStoreItemObjectType.STATE_STORE_ITEM,
+  "python"
+);
+@@alternateType(
+  StateStoreItemRef.object,
+  StateStoreItemObjectType.STATE_STORE_ITEM,
+  "python"
+);
+@@alternateType(
+  DeletedStateStoreItem.object,
+  StateStoreItemObjectType.STATE_STORE_ITEM,
+  "python"
+);
+@@alternateType(
+  StateStoreItemKey.object,
+  StateStoreItemObjectType.STATE_STORE_ITEM,
+  "python"
+);
