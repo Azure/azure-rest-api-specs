@@ -5592,6 +5592,42 @@
         "keyData"
       ]
     },
+    "ControlPlaneScalingSize": {
+      "type": "string",
+      "description": "The scaling size of the control plane. Scaling sizes offer guaranteed capacity and predictable Kubernetes performance beyond standard tier defaults. Higher H sizes provide increased performance guarantees. See https://aka.ms/aks/hyperscale for performance metrics details for each size.",
+      "enum": [
+        "H2",
+        "H4",
+        "H8",
+        "Disabled"
+      ],
+      "x-ms-enum": {
+        "name": "ControlPlaneScalingSize",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "H2",
+            "value": "H2",
+            "description": "H2 is the smallest scaling size with guaranteed capacity and predictable performance beyond standard tier defaults."
+          },
+          {
+            "name": "H4",
+            "value": "H4",
+            "description": "H4 scaling size provides increased guaranteed performance over H2."
+          },
+          {
+            "name": "H8",
+            "value": "H8",
+            "description": "H8 scaling size provides increased guaranteed performance over H4."
+          },
+          {
+            "name": "Disabled",
+            "value": "Disabled",
+            "description": "Disables control plane scaling on an existing enabled cluster through reverse migration. Returned after successful disablement. Not supported when creating a cluster."
+          }
+        ]
+      }
+    },
     "CreationData": {
       "type": "object",
       "description": "Data used when creating a target resource from a source resource.",
@@ -7851,6 +7887,19 @@
         }
       }
     },
+    "ManagedClusterControlPlaneScalingProfile": {
+      "type": "object",
+      "description": "Profile for providing scaled and performance guaranteed control plane capacity to deliver consistent performance under high workload. Requires Kubernetes version 1.33.0 or later.",
+      "properties": {
+        "scalingSize": {
+          "$ref": "#/definitions/ControlPlaneScalingSize",
+          "description": "The scaling size of the control plane. Scaling sizes offer guaranteed capacity and predictable Kubernetes performance beyond standard tier defaults. Higher H sizes provide increased performance guarantees. See https://aka.ms/aks/hyperscale for performance metrics details for each size.\n\nDisabled opts an existing enabled cluster out through reverse migration and is returned after successful disablement. Disabled is not supported when creating a cluster; omit controlPlaneScalingProfile to create a cluster without control plane scaling. Omitting the profile on update preserves the existing selection. The profile is retained after disablement, so its presence alone does not indicate that control plane scaling is enabled."
+        }
+      },
+      "required": [
+        "scalingSize"
+      ]
+    },
     "ManagedClusterCostAnalysis": {
       "type": "object",
       "description": "The cost analysis configuration for the cluster",
@@ -8838,6 +8887,10 @@
         "hostedSystemProfile": {
           "$ref": "#/definitions/ManagedClusterHostedSystemProfile",
           "description": "Settings for hosted system addons. For more information, see https://aka.ms/aks/automatic/systemcomponents."
+        },
+        "controlPlaneScalingProfile": {
+          "$ref": "#/definitions/ManagedClusterControlPlaneScalingProfile",
+          "description": "Profile for providing scaled and performance guaranteed control plane capacity to deliver consistent performance under high workload. Requires Kubernetes version 1.33.0 or later."
         },
         "status": {
           "$ref": "#/definitions/ManagedClusterStatus",
