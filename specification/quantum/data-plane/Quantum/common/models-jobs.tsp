@@ -101,10 +101,10 @@ model JobDetails extends ItemDetails {
   @visibility(Lifecycle.Read, Lifecycle.Create)
   inputDataUri?: string;
 
-  /** A reference to the job's input artifact. Use its id as the path parameter when retrieving the artifact. */
+  /** The ID of the job's input artifact. Use it as the path parameter when retrieving the artifact. */
   @added(QuantumWorkspaceAPIVersion.v2026_11_01_preview)
   @visibility(Lifecycle.Read)
-  inputArtifact?: JobArtifact;
+  inputArtifactId?: string;
 
   /** The format of the input data. */
   @visibility(Lifecycle.Read, Lifecycle.Create)
@@ -135,10 +135,10 @@ model JobDetails extends ItemDetails {
   @visibility(Lifecycle.Read, Lifecycle.Create)
   outputDataUri?: string;
 
-  /** A reference to the job's output artifact. Use its id as the path parameter when retrieving the artifact. */
+  /** The ID of the job's output artifact. Use it as the path parameter when retrieving the artifact. */
   @added(QuantumWorkspaceAPIVersion.v2026_11_01_preview)
   @visibility(Lifecycle.Read)
-  outputArtifact?: JobArtifact;
+  outputArtifactId?: string;
 
   /** The format of the output data. */
   @visibility(Lifecycle.Read, Lifecycle.Create)

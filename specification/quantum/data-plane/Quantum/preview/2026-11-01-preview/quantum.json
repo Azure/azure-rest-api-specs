@@ -1996,9 +1996,9 @@
             "create"
           ]
         },
-        "inputArtifact": {
-          "$ref": "#/definitions/JobArtifact",
-          "description": "A reference to the job's input artifact. Use its id as the path parameter when retrieving the artifact.",
+        "inputArtifactId": {
+          "type": "string",
+          "description": "The ID of the job's input artifact. Use it as the path parameter when retrieving the artifact.",
           "readOnly": true
         },
         "inputDataFormat": {
@@ -2042,9 +2042,9 @@
             "create"
           ]
         },
-        "outputArtifact": {
-          "$ref": "#/definitions/JobArtifact",
-          "description": "A reference to the job's output artifact. Use its id as the path parameter when retrieving the artifact.",
+        "outputArtifactId": {
+          "type": "string",
+          "description": "The ID of the job's output artifact. Use it as the path parameter when retrieving the artifact.",
           "readOnly": true
         },
         "outputDataFormat": {
