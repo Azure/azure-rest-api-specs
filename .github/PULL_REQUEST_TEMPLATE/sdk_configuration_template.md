@@ -4,6 +4,10 @@
 
 - [ ] Make changes to the SDK configuration only when there are no modifications to the API specification, eliminating the need for an ARM or Stewardship Board API review.
 
+Management-plane PRs that change only `client.tsp` and/or `tspconfig.yaml` instead require SDK client customization review
+(`client-customization-review-required` label). Request it by posting a link to this PR in the
+[SDK review Teams channel](https://aka.ms/azsdk/sdk/review).
+
 ## Due diligence checklist
 
 To merge this PR, you **must** go through the following checklist and confirm you understood
