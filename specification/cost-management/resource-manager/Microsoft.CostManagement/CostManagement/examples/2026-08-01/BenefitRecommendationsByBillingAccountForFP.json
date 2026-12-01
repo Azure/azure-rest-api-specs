@@ -13,25 +13,25 @@
             "name": "00000000-0000-0000-0000-000000000000",
             "type": "Microsoft.CostManagement/benefitRecommendations",
             "id": "/providers/Microsoft.Billing/billingAccounts/123456/providers/Microsoft.CostManagement/benefitRecommendations/00000000-0000-0000-0000-000000000000",
-            "kind": "FlexSpendPlan",
+            "kind": "FlexPlan",
             "properties": {
               "allRecommendationDetails": {
                 "value": [
                   {
-                    "averageUtilizationPercentage": 100.0,
+                    "averageUtilizationPercentage": 100,
                     "benefitCost": 21600,
                     "commitmentAmount": 21600,
-                    "coveragePercentage": 100.0,
-                    "overageCost": 0.0,
+                    "coveragePercentage": 100,
+                    "overageCost": 0,
                     "savingsAmount": 1200,
                     "savingsPercentage": 5.26,
                     "totalCost": 21600,
-                    "wastageCost": 0.0,
+                    "wastageCost": 0,
                     "tierMin": 15000,
                     "tierMax": 22000
                   },
                   {
-                    "averageUtilizationPercentage": 100.0,
+                    "averageUtilizationPercentage": 100,
                     "benefitCost": 10000,
                     "commitmentAmount": 10000,
                     "coveragePercentage": 55.19,
@@ -39,13 +39,14 @@
                     "savingsAmount": 215.05,
                     "savingsPercentage": 0.94,
                     "totalCost": 22584.95,
-                    "wastageCost": 0.0,
+                    "wastageCost": 0,
                     "tierMin": 0,
                     "tierMax": 10000
                   }
                 ]
               },
-              "armSkuName": "Synapse_FCP",
+              "armSkuName": "",
+              "productCode": "AI_Flex_Plan",
               "commitmentGranularity": "FullTerm",
               "costWithoutBenefit": 22800,
               "currencyCode": "USD",
@@ -53,15 +54,15 @@
               "lastConsumptionDate": "2026-08-25T00:00:00Z",
               "lookBackPeriod": "Last7Days",
               "recommendationDetails": {
-                "averageUtilizationPercentage": 100.0,
+                "averageUtilizationPercentage": 100,
                 "benefitCost": 21600,
                 "commitmentAmount": 21600,
-                "coveragePercentage": 100.0,
-                "overageCost": 0.0,
+                "coveragePercentage": 100,
+                "overageCost": 0,
                 "savingsAmount": 1200,
                 "savingsPercentage": 5.26,
                 "totalCost": 21600,
-                "wastageCost": 0.0,
+                "wastageCost": 0,
                 "tierMin": 15000,
                 "tierMax": 22000
               },
@@ -69,7 +70,9 @@
               "term": "P1Y",
               "totalHours": 1440,
               "usage": {
-                "charges": [25000],
+                "charges": [
+                  25000
+                ],
                 "usageGrain": "FullTerm"
               }
             }
@@ -79,5 +82,5 @@
     }
   },
   "operationId": "BenefitRecommendations_List",
-  "title": "BenefitRecommendationsBillingAccountForFSPList"
+  "title": "BenefitRecommendationsBillingAccountForFPList"
 }

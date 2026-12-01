@@ -76,6 +76,9 @@
       "name": "Settings"
     },
     {
+      "name": "MarkupRules"
+    },
+    {
       "name": "GenerateCostDetailsReport"
     }
   ],
@@ -315,11 +318,11 @@
           }
         },
         "x-ms-examples": {
+          "BenefitRecommendationsBillingAccountForFPList": {
+            "$ref": "./examples/BenefitRecommendationsByBillingAccountForFP.json"
+          },
           "BenefitRecommendationsBillingAccountList": {
             "$ref": "./examples/BenefitRecommendationsByBillingAccount.json"
-          },
-          "BenefitRecommendationsBillingAccountForFSPList": {
-            "$ref": "./examples/BenefitRecommendationsByBillingAccountForFSP.json"
           }
         },
         "x-ms-pageable": {
@@ -2499,6 +2502,386 @@
         }
       }
     },
+    "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.CostManagement/markupRules": {
+      "get": {
+        "operationId": "MarkupRules_List",
+        "tags": [
+          "MarkupRules"
+        ],
+        "description": "List all markup rules for a billing account and billing profile.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "billingAccountId",
+            "in": "path",
+            "description": "BillingAccount ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "billingProfileId",
+            "in": "path",
+            "description": "BillingProfile ID",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/MarkupRulePagedResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "MarkupRulesList": {
+            "$ref": "./examples/MarkupRulesList.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.CostManagement/markupRules/{ruleName}": {
+      "get": {
+        "operationId": "MarkupRules_Get",
+        "tags": [
+          "MarkupRules"
+        ],
+        "description": "Get a markup rule by name for a billing account and billing profile.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "billingAccountId",
+            "in": "path",
+            "description": "BillingAccount ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "billingProfileId",
+            "in": "path",
+            "description": "BillingProfile ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "ruleName",
+            "in": "path",
+            "description": "Markup rule name.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_-]{0,63}$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/MarkupRule"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "MarkupRulesGet": {
+            "$ref": "./examples/MarkupRulesGet.json"
+          }
+        }
+      },
+      "put": {
+        "operationId": "MarkupRules_CreateOrUpdate",
+        "tags": [
+          "MarkupRules"
+        ],
+        "description": "Create or update a markup rule for a billing account and billing profile.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "billingAccountId",
+            "in": "path",
+            "description": "BillingAccount ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "billingProfileId",
+            "in": "path",
+            "description": "BillingProfile ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "ruleName",
+            "in": "path",
+            "description": "Markup rule name.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_-]{0,63}$"
+          },
+          {
+            "name": "resource",
+            "in": "body",
+            "description": "The markup rule to create or update.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/MarkupRule"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'MarkupRule' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/MarkupRule"
+            }
+          },
+          "201": {
+            "description": "Resource 'MarkupRule' create operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/MarkupRule"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "MarkupRulesCreateOrUpdate": {
+            "$ref": "./examples/MarkupRulesCreateOrUpdate.json"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "MarkupRules_Delete",
+        "tags": [
+          "MarkupRules"
+        ],
+        "description": "Delete a markup rule for a billing account and billing profile.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "billingAccountId",
+            "in": "path",
+            "description": "BillingAccount ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "billingProfileId",
+            "in": "path",
+            "description": "BillingProfile ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "ruleName",
+            "in": "path",
+            "description": "Markup rule name.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_-]{0,63}$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource deleted successfully."
+          },
+          "204": {
+            "description": "Resource does not exist."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "MarkupRulesDelete": {
+            "$ref": "./examples/MarkupRulesDelete.json"
+          }
+        }
+      }
+    },
+    "/providers/Microsoft.BillingBenefits/flexPlans/{flexPlanOrderId}/terms/{flexPlanId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries": {
+      "get": {
+        "operationId": "BenefitUtilizationSummaries_ListByFlexPlanOrderAndTerm",
+        "description": "Lists the Flex Plan utilization summaries for Daily, Monthly, and FullTerm grain.\nFor more information, see https://learn.microsoft.com/rest/api/cost-management/.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Supports filtering by properties/usageDate.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "grainParameter",
+            "in": "query",
+            "description": "Grain.",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "Daily",
+              "Monthly",
+              "FullTerm"
+            ],
+            "x-ms-enum": {
+              "name": "FlexPlanGrainParameter",
+              "modelAsString": true,
+              "values": [
+                {
+                  "name": "Daily",
+                  "value": "Daily",
+                  "description": "Daily grain corresponds to value per day."
+                },
+                {
+                  "name": "Monthly",
+                  "value": "Monthly",
+                  "description": "Monthly grain corresponds to value per month."
+                },
+                {
+                  "name": "FullTerm",
+                  "value": "FullTerm",
+                  "description": "FullTerm grain corresponds to value for the full term."
+                }
+              ]
+            }
+          },
+          {
+            "name": "flexPlanOrderId",
+            "in": "path",
+            "description": "Flex plan order ID.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "flexPlanId",
+            "in": "path",
+            "description": "Flex plan ID, which is the term ID.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "schema": {
+              "$ref": "#/definitions/BenefitUtilizationSummariesListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "FlexPlanUtilizationSummariesByTerm": {
+            "$ref": "./examples/BenefitUtilizationSummaries/FlexPlan-TermId.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/providers/Microsoft.BillingBenefits/flexPlans/{flexPlanOrderId}/terms/{flexPlanId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport": {
+      "post": {
+        "operationId": "FlexPlanReports_GenerateBenefitUtilizationSummariesReportByFlexPlanId",
+        "description": "Triggers generation of a benefit utilization summaries report for the provided Flex Plan order and term.\nFor more information, see https://learn.microsoft.com/rest/api/cost-management/.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "flexPlanOrderId",
+            "in": "path",
+            "description": "Flex Plan order ID.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "flexPlanId",
+            "in": "path",
+            "description": "Flex Plan ID, which is the term ID.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "benefitUtilizationSummariesRequest",
+            "in": "body",
+            "description": "Async Benefit Utilization Summary report to be created.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/BenefitUtilizationSummariesRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "schema": {
+              "$ref": "#/definitions/BenefitUtilizationSummariesOperationStatus"
+            }
+          },
+          "202": {
+            "description": "Resource operation accepted.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The Location header contains the URL where the status of the long running operation can be checked."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "GenerateUtilizationSummariesReportByFlexPlanAndTerm": {
+            "$ref": "./examples/BenefitUtilizationSummaries/Async/GenerateBenefitUtilizationSummariesReportByFlexPlanAndTerm.json"
+          }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "location",
+          "final-state-schema": "#/definitions/BenefitUtilizationSummariesOperationStatus"
+        },
+        "x-ms-long-running-operation": true
+      }
+    },
     "/providers/Microsoft.CostManagement/{externalCloudProviderType}/{externalCloudProviderId}/alerts": {
       "get": {
         "operationId": "Alerts_ListExternal",
@@ -3317,7 +3700,7 @@
     "/providers/microsoft.Billing/billingAccounts/{billingAccountId}/billingPeriods/{billingPeriodName}/providers/Microsoft.CostManagement/pricesheets/default/download": {
       "post": {
         "operationId": "PriceSheet_DownloadByBillingAccount",
-        "description": "Generates the pricesheet for the provided billing period asynchronously based on the Enrollment ID. This is for Enterprise Agreement customers.\n\n**Migrate to version 2026-08-01**\n\nYou can use the 2026-08-01 API version with the new URI:\n\n'/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingPeriods/{billingPeriodName}/providers/Microsoft.CostManagement/pricesheets/default/download'\n\nWith a new schema detailed below, the new version of the price sheet provides additional information and includes prices for Azure Reserved Instances (RI) for the current billing period. We recommend downloading an Azure Price Sheet for when entering a new billing period if you would maintain an ongoing record of past Azure Reserved Instance (RI) pricing.\n\nThe EA Azure price sheet is available for billing periods in the past 13 months. To request a price sheet for a billing period older than 13 months, please contact support.\n\nThe Azure price sheet download experience has been updated from a single .csv file to a zip file containing multiple .csv files, each with max size of 75MB. The 2023-11-01 version has been upgraded to use http POST method; details can be found below.\n\nAll versions of the Microsoft.Consumption Azure Price Sheet - Download by Billing Account (including 2022-06-01, 2021-10-01, 2020-01-01-preview, 2019-10-01, 2019-05-01) are scheduled to be retired on 01 June 2026 and will no longer be supported after this date.",
+        "description": "Generates the pricesheet for the provided billing period asynchronously based on the Enrollment ID. This is for Enterprise Agreement customers.\n\n**Migrate to version 2025-03-01**\n\nYou can use the 2025-03-01 API version with the new URI:\n\n'/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingPeriods/{billingPeriodName}/providers/Microsoft.CostManagement/pricesheets/default/download'\n\nWith a new schema detailed below, the new version of the price sheet provides additional information and includes prices for Azure Reserved Instances (RI) for the current billing period. We recommend downloading an Azure Price Sheet for when entering a new billing period if you would maintain an ongoing record of past Azure Reserved Instance (RI) pricing.\n\nThe EA Azure price sheet is available for billing periods in the past 13 months. To request a price sheet for a billing period older than 13 months, please contact support.\n\nThe Azure price sheet download experience has been updated from a single .csv file to a zip file containing multiple .csv files, each with max size of 75MB. The 2023-11-01 version has been upgraded to use http POST method; details can be found below.\n\nAll versions of the Microsoft.Consumption Azure Price Sheet - Download by Billing Account (including 2022-06-01, 2021-10-01, 2020-01-01-preview, 2019-10-01, 2019-05-01) are scheduled to be retired on 01 June 2026 and will no longer be supported after this date.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
@@ -3448,7 +3831,7 @@
     "/providers/microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries": {
       "get": {
         "operationId": "BenefitUtilizationSummaries_ListByBillingProfileId",
-        "description": "Lists savings plan utilization summaries for billing profile. Supported at grain values: 'Daily', 'Monthly', 'FullTerm'.",
+        "description": "Lists savings plan utilization summaries for billing profile. Supported at grain values: 'Daily' and 'Monthly'.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/cost-management/"
         },
@@ -3512,7 +3895,7 @@
           {
             "name": "filter",
             "in": "query",
-            "description": "Supports filtering by properties/benefitId, properties/benefitOrderId and properties/usageDate. Filtering by properties/usageDate not applicable if utilization is for 'FlexSpendPlan' benefit as this benefit is applied at the full term level.",
+            "description": "Supports filtering by properties/benefitId, properties/benefitOrderId and properties/usageDate.",
             "required": false,
             "type": "string"
           }
@@ -3753,7 +4136,7 @@
     "/providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries": {
       "get": {
         "operationId": "BenefitUtilizationSummaries_ListByBillingAccountId",
-        "description": "Lists savings plan utilization summaries for the enterprise agreement scope. Supported at grain values: 'Daily', 'Monthly', 'FullTerm'.",
+        "description": "Lists savings plan utilization summaries for the enterprise agreement scope. Supported at grain values: 'Daily' and 'Monthly'.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/cost-management/"
         },
@@ -3802,7 +4185,7 @@
                 {
                   "name": "FullTerm",
                   "value": "FullTerm",
-                  "description": "FullTerm grain corresponds to value for the entire term."
+                  "description": "FullTerm grain corresponds to value for the full term."
                 }
               ]
             }
@@ -3810,7 +4193,7 @@
           {
             "name": "filter",
             "in": "query",
-            "description": "Supports filtering by properties/benefitId, properties/benefitOrderId and properties/usageDate. Filtering by properties/usageDate not applicable if utilization is for 'FlexSpendPlan' benefit as this benefit is applied at the full term level.",
+            "description": "Supports filtering by properties/benefitId, properties/benefitOrderId and properties/usageDate.",
             "required": false,
             "type": "string"
           }
@@ -3830,11 +4213,11 @@
           }
         },
         "x-ms-examples": {
+          "FlexPlanUtilizationSummaries-BillingAccount": {
+            "$ref": "./examples/BenefitUtilizationSummaries/FlexPlan-BillingAccount.json"
+          },
           "SavingsPlanUtilizationSummaries-BillingAccount": {
             "$ref": "./examples/BenefitUtilizationSummaries/SavingsPlan-BillingAccount.json"
-          },
-          "FlexSpendPlanUtilizationSummaries-BillingAccount": {
-            "$ref": "./examples/BenefitUtilizationSummaries/FlexSpendPlan-BillingAccount.json"
           }
         },
         "x-ms-pageable": {
@@ -4247,7 +4630,8 @@
             "enum": [
               "Hourly",
               "Daily",
-              "Monthly"
+              "Monthly",
+              "FullTerm"
             ],
             "x-ms-enum": {
               "name": "GrainParameter",
@@ -4261,12 +4645,17 @@
                 {
                   "name": "Daily",
                   "value": "Daily",
-                  "description": "Hourly grain corresponds to value per day."
+                  "description": "Daily grain corresponds to value per day."
                 },
                 {
                   "name": "Monthly",
                   "value": "Monthly",
-                  "description": "Hourly grain corresponds to value per month."
+                  "description": "Monthly grain corresponds to value per month."
+                },
+                {
+                  "name": "FullTerm",
+                  "value": "FullTerm",
+                  "description": "FullTerm grain corresponds to value for the full term."
                 }
               ]
             }
@@ -4393,7 +4782,8 @@
             "enum": [
               "Hourly",
               "Daily",
-              "Monthly"
+              "Monthly",
+              "FullTerm"
             ],
             "x-ms-enum": {
               "name": "GrainParameter",
@@ -4407,12 +4797,17 @@
                 {
                   "name": "Daily",
                   "value": "Daily",
-                  "description": "Hourly grain corresponds to value per day."
+                  "description": "Daily grain corresponds to value per day."
                 },
                 {
                   "name": "Monthly",
                   "value": "Monthly",
-                  "description": "Hourly grain corresponds to value per month."
+                  "description": "Monthly grain corresponds to value per month."
+                },
+                {
+                  "name": "FullTerm",
+                  "value": "FullTerm",
+                  "description": "FullTerm grain corresponds to value for the full term."
                 }
               ]
             }
@@ -4650,312 +5045,6 @@
         "x-ms-examples": {
           "GenerateUtilizationSummariesReportByReservation": {
             "$ref": "./examples/BenefitUtilizationSummaries/Async/GenerateBenefitUtilizationSummariesReportByReservation.json"
-          }
-        },
-        "x-ms-long-running-operation-options": {
-          "final-state-via": "location",
-          "final-state-schema": "#/definitions/BenefitUtilizationSummariesOperationStatus"
-        },
-        "x-ms-long-running-operation": true
-      }
-    },
-    "/providers/Microsoft.BillingBenefits/spendPlans/{spendPlanOrderId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries": {
-      "get": {
-        "operationId": "BenefitUtilizationSummaries_ListBySpendPlanOrder",
-        "description": "Lists the spend plan utilization summaries for daily, monthly, and fullterm grain.",
-        "externalDocs": {
-          "url": "https://docs.microsoft.com/en-us/rest/api/cost-management/"
-        },
-        "parameters": [
-          {
-            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
-          },
-          {
-            "name": "$filter",
-            "in": "query",
-            "description": "Supports filtering by properties/usageDate.",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "grainParameter",
-            "in": "query",
-            "description": "Grain.",
-            "required": false,
-            "type": "string",
-            "enum": [
-              "FullTerm",
-              "Daily",
-              "Monthly"
-            ],
-            "x-ms-enum": {
-              "name": "GrainParameter",
-              "modelAsString": true,
-              "values": [
-                {
-                  "name": "FullTerm",
-                  "value": "FullTerm",
-                  "description": "FullTerm grain corresponds to value for the full term."
-                },
-                {
-                  "name": "Daily",
-                  "value": "Daily",
-                  "description": "Daily grain corresponds to value per day."
-                },
-                {
-                  "name": "Monthly",
-                  "value": "Monthly",
-                  "description": "Monthly grain corresponds to value per month."
-                }
-              ]
-            }
-          },
-          {
-            "name": "spendPlanOrderId",
-            "in": "path",
-            "description": "Spend plan order ID.",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The request has succeeded.",
-            "schema": {
-              "$ref": "#/definitions/BenefitUtilizationSummariesListResult"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/ErrorResponse"
-            }
-          }
-        },
-        "x-ms-examples": {
-          "FlexSpendPlanUtilizationSummaries": {
-            "$ref": "./examples/BenefitUtilizationSummaries/FlexSpendPlan-SpendPlanOrderId.json"
-          }
-        },
-        "x-ms-pageable": {
-          "nextLinkName": "nextLink"
-        }
-      }
-    },
-    "/providers/Microsoft.BillingBenefits/spendPlans/{spendPlanOrderId}/terms/{spendPlanId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries": {
-      "get": {
-        "operationId": "BenefitUtilizationSummaries_ListBySpendPlanOrderAndSpendPlan",
-        "description": "Lists the spend plan utilization summaries for daily, monthly, and fullterm grain. grain.",
-        "externalDocs": {
-          "url": "https://docs.microsoft.com/en-us/rest/api/cost-management/"
-        },
-        "parameters": [
-          {
-            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
-          },
-          {
-            "name": "$filter",
-            "in": "query",
-            "description": "Supports filtering by properties/usageDate.",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "grainParameter",
-            "in": "query",
-            "description": "Grain.",
-            "required": false,
-            "type": "string",
-            "enum": [
-              "Daily",
-              "Monthly",
-              "FullTerm"
-            ],
-            "x-ms-enum": {
-              "name": "GrainParameter",
-              "modelAsString": true,
-              "values": [
-                {
-                  "name": "FullTerm",
-                  "value": "FullTerm",
-                  "description": "FullTerm grain corresponds to value for the full term."
-                },
-                {
-                  "name": "Daily",
-                  "value": "Daily",
-                  "description": "Daily grain corresponds to value per day."
-                },
-                {
-                  "name": "Monthly",
-                  "value": "Monthly",
-                  "description": "Monthly grain corresponds to value per month."
-                }
-              ]
-            }
-          },
-          {
-            "name": "spendPlanOrderId",
-            "in": "path",
-            "description": "Spend plan order ID.",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "spendPlanId",
-            "in": "path",
-            "description": "Spend plan ID.",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The request has succeeded.",
-            "schema": {
-              "$ref": "#/definitions/BenefitUtilizationSummariesListResult"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/ErrorResponse"
-            }
-          }
-        },
-        "x-ms-examples": {
-          "FlexSpendPlanUtilizationSummariesDaily": {
-            "$ref": "./examples/BenefitUtilizationSummaries/FlexSpendPlan-SpendPlanOrderId.json"
-          }
-        },
-        "x-ms-pageable": {
-          "nextLinkName": "nextLink"
-        }
-      }
-    },
-    "/providers/Microsoft.BillingBenefits/spendPlans/{spendPlanOrderId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport": {
-      "post": {
-        "operationId": "GenerateBenefitUtilizationSummariesReport_GenerateBySpendPlanOrderId",
-        "description": "Triggers generation of a benefit utilization summaries report for the provided spend plan order.",
-        "externalDocs": {
-          "url": "https://docs.microsoft.com/rest/api/cost-management/"
-        },
-        "parameters": [
-          {
-            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
-          },
-          {
-            "name": "spendPlanOrderId",
-            "in": "path",
-            "description": "Spend Plan Order ID",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "benefitUtilizationSummariesRequest",
-            "in": "body",
-            "description": "Async Benefit Utilization Summary report to be created.",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/BenefitUtilizationSummariesRequest"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The request has succeeded.",
-            "schema": {
-              "$ref": "#/definitions/BenefitUtilizationSummariesOperationStatus"
-            }
-          },
-          "202": {
-            "description": "Resource operation accepted.",
-            "headers": {
-              "Location": {
-                "type": "string",
-                "description": "The Location header contains the URL where the status of the long running operation can be checked."
-              }
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
-            }
-          }
-        },
-        "x-ms-examples": {
-          "GenerateUtilizationSummariesReportBySpendPlanOrder": {
-            "$ref": "./examples/BenefitUtilizationSummaries/Async/GenerateBenefitUtilizationSummariesReportBySpendPlanOrder.json"
-          }
-        },
-        "x-ms-long-running-operation-options": {
-          "final-state-via": "location",
-          "final-state-schema": "#/definitions/BenefitUtilizationSummariesOperationStatus"
-        },
-        "x-ms-long-running-operation": true
-      }
-    },
-    "/providers/Microsoft.BillingBenefits/spendPlans/{spendPlanOrderId}/terms/{spendPlanId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport": {
-      "post": {
-        "operationId": "GenerateBenefitUtilizationSummariesReport_GenerateBySpendPlanId",
-        "description": "Triggers generation of a benefit utilization summaries report for the provided spend plan.",
-        "externalDocs": {
-          "url": "https://docs.microsoft.com/rest/api/cost-management/"
-        },
-        "parameters": [
-          {
-            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
-          },
-          {
-            "name": "spendPlanOrderId",
-            "in": "path",
-            "description": "Spend Plan Order ID",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "spendPlanId",
-            "in": "path",
-            "description": "Spend Plan ID",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "benefitUtilizationSummariesRequest",
-            "in": "body",
-            "description": "Async Benefit Utilization Summary report to be created.",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/BenefitUtilizationSummariesRequest"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The request has succeeded.",
-            "schema": {
-              "$ref": "#/definitions/BenefitUtilizationSummariesOperationStatus"
-            }
-          },
-          "202": {
-            "description": "Resource operation accepted.",
-            "headers": {
-              "Location": {
-                "type": "string",
-                "description": "The Location header contains the URL where the status of the long running operation can be checked."
-              }
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
-            }
-          }
-        },
-        "x-ms-examples": {
-          "GenerateUtilizationSummariesReportBySpendPlan": {
-            "$ref": "./examples/BenefitUtilizationSummaries/Async/GenerateBenefitUtilizationSummariesReportBySpendPlan.json"
           }
         },
         "x-ms-long-running-operation-options": {
@@ -5565,7 +5654,7 @@
         "IncludedQuantity",
         "Reservation",
         "SavingsPlan",
-        "FlexSpendPlan"
+        "FlexPlan"
       ],
       "x-ms-enum": {
         "name": "BenefitKind",
@@ -5587,9 +5676,9 @@
             "description": "Benefit is SavingsPlan."
           },
           {
-            "name": "FlexSpendPlan",
-            "value": "FlexSpendPlan",
-            "description": "Benefit is Flexible Spend Plan."
+            "name": "FlexPlan",
+            "value": "FlexPlan",
+            "description": "Benefit is Flex Plan."
           }
         ]
       }
@@ -5600,7 +5689,7 @@
       "properties": {
         "kind": {
           "$ref": "#/definitions/BenefitKind",
-          "description": "Reservation, SavingsPlan or FlexSpendPlan."
+          "description": "Reservation or SavingsPlan."
         }
       },
       "allOf": [
@@ -5742,9 +5831,10 @@
     },
     "BenefitUtilizationSummaryReportSchema": {
       "type": "string",
-      "description": "The CSV file from the reportUrl and secondaryReportUrl blob link will consist of the following columns of benefit utilization data. UtilizedPercentage will be 0 for savings plans reports and non data bricks reservations. Utilization percentages will be 0 for data bricks reservations. UtilizationPercentageByHour will be present for versions > 2023-06-01. UsedQuantity will be present for benefit type 'FlexSpendPlan'",
+      "description": "The CSV file from the reportUrl and secondaryReportUrl blob link will consist of the following columns of benefit utilization data. UtilizedPercentage will be 0 for savings plans reports and non data bricks reservations. Utilization percentages will be 0 for data bricks reservations.",
       "enum": [
         "Kind",
+        "ARMSkuName",
         "AvgUtilizationPercentage",
         "BenefitOrderId",
         "BenefitId",
@@ -5763,6 +5853,11 @@
           {
             "name": "Kind",
             "value": "Kind"
+          },
+          {
+            "name": "ARMSkuName",
+            "value": "ARMSkuName",
+            "description": "ARM SKU name."
           },
           {
             "name": "AvgUtilizationPercentage",
@@ -5798,11 +5893,13 @@
           },
           {
             "name": "UtilizationPercentageByHour",
-            "value": "UtilizationPercentageByHour"
+            "value": "UtilizationPercentageByHour",
+            "description": "Utilization percentage by hour."
           },
           {
             "name": "UsedQuantity",
-            "value": "UsedQuantity"
+            "value": "UsedQuantity",
+            "description": "Used quantity."
           }
         ]
       }
@@ -6790,6 +6887,24 @@
         }
       }
     },
+    "CustomerMetadata": {
+      "type": "object",
+      "description": "The customer billing metadata",
+      "properties": {
+        "billingAccountId": {
+          "type": "string",
+          "description": "Customer billing account id"
+        },
+        "billingProfileId": {
+          "type": "string",
+          "description": "Customer billing profile id"
+        }
+      },
+      "required": [
+        "billingAccountId",
+        "billingProfileId"
+      ]
+    },
     "DataOverwriteBehaviorType": {
       "type": "string",
       "description": "Allow customers to select overwrite data(OverwritePreviousReport) for exports. This setting will enable overwrite data for the same month in customer storage account. By default set to CreateNewReport.",
@@ -7000,7 +7115,7 @@
     },
     "EAPriceSheetProperties": {
       "type": "object",
-      "description": "The properties of the EA price sheet. Properties supported with version 2026-08-01 are as below",
+      "description": "The properties of the EA price sheet. Properties supported with version 2025-03-01 are as below",
       "properties": {
         "enrollmentNumber": {
           "type": "string",
@@ -7763,6 +7878,76 @@
         }
       }
     },
+    "FlexPlanGrainParameter": {
+      "type": "string",
+      "description": "Grain supported for Flex Plan benefit utilization summaries.",
+      "enum": [
+        "Daily",
+        "Monthly",
+        "FullTerm"
+      ],
+      "x-ms-enum": {
+        "name": "FlexPlanGrainParameter",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Daily",
+            "value": "Daily",
+            "description": "Daily grain corresponds to value per day."
+          },
+          {
+            "name": "Monthly",
+            "value": "Monthly",
+            "description": "Monthly grain corresponds to value per month."
+          },
+          {
+            "name": "FullTerm",
+            "value": "FullTerm",
+            "description": "FullTerm grain corresponds to value for the full term."
+          }
+        ]
+      }
+    },
+    "FlexPlanUtilizationSummary": {
+      "type": "object",
+      "description": "Flex plan utilization summary resource.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/FlexPlanUtilizationSummaryProperties",
+          "description": "Flex plan utilization summary properties.",
+          "x-ms-client-flatten": true
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/BenefitUtilizationSummary"
+        }
+      ],
+      "x-ms-discriminator-value": "FlexPlan"
+    },
+    "FlexPlanUtilizationSummaryProperties": {
+      "type": "object",
+      "description": "Flex plan utilization summary properties.",
+      "properties": {
+        "utilizedPercentage": {
+          "type": "number",
+          "format": "double",
+          "description": "This is the utilized percentage for the benefit ID.",
+          "readOnly": true
+        },
+        "usedQuantity": {
+          "type": "number",
+          "format": "double",
+          "description": "This is the used quantity for the benefit ID.",
+          "readOnly": true
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/BenefitUtilizationSummaryProperties"
+        }
+      ]
+    },
     "ForecastAggregation": {
       "type": "object",
       "description": "The aggregation expression to be used in the forecast.",
@@ -8371,7 +8556,8 @@
       "enum": [
         "Hourly",
         "Daily",
-        "Monthly"
+        "Monthly",
+        "FullTerm"
       ],
       "x-ms-enum": {
         "name": "GrainParameter",
@@ -8385,12 +8571,17 @@
           {
             "name": "Daily",
             "value": "Daily",
-            "description": "Hourly grain corresponds to value per day."
+            "description": "Daily grain corresponds to value per day."
           },
           {
             "name": "Monthly",
             "value": "Monthly",
-            "description": "Hourly grain corresponds to value per month."
+            "description": "Monthly grain corresponds to value per month."
+          },
+          {
+            "name": "FullTerm",
+            "value": "FullTerm",
+            "description": "FullTerm grain corresponds to value for the full term."
           }
         ]
       }
@@ -8659,6 +8850,75 @@
           "readOnly": true
         }
       }
+    },
+    "MarkupRule": {
+      "type": "object",
+      "description": "Markup rule",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/MarkupRuleProperties",
+          "description": "Markup rule properties"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "MarkupRulePagedResponse": {
+      "type": "object",
+      "description": "Markup rule list result. It contains a list of Markup rules.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The list of markup rules.",
+          "items": {
+            "$ref": "#/definitions/MarkupRule"
+          },
+          "x-ms-identifiers": [
+            "id"
+          ]
+        },
+        "nextLink": {
+          "type": "string",
+          "description": "The link (url) to the next page of results."
+        }
+      }
+    },
+    "MarkupRuleProperties": {
+      "type": "object",
+      "description": "The properties of the markup rule.",
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "The description of the markup rule."
+        },
+        "percentage": {
+          "type": "number",
+          "format": "double",
+          "description": "The markup percentage of the rule."
+        },
+        "startDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Starting date of the markup rule."
+        },
+        "endDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Ending date of the markup rule."
+        },
+        "customerDetails": {
+          "$ref": "#/definitions/CustomerMetadata",
+          "description": "Customer information for the markup rule."
+        }
+      },
+      "required": [
+        "percentage",
+        "startDate",
+        "customerDetails"
+      ]
     },
     "MetricType": {
       "type": "string",
@@ -9875,53 +10135,19 @@
         "avgUtilizationPercentage": {
           "type": "number",
           "format": "decimal",
-          "description": "This is the average hourly utilization for each date range that corresponds to given grain (Daily, Monthly). Suppose the API call is for usageDate > 2026-08-01 and usageDate < 2026-10-31 at a daily granularity. There will be one record per benefit id for each day. For a single day, the avgUtilizationPercentage value will be equal to the average of the set of values where the set contains 24 utilization percentage entries one for each hour in a specific day.",
+          "description": "This is the average hourly utilization for each date range that corresponds to given grain (Daily, Monthly). Suppose the API call is for usageDate > 2025-03-01 and usageDate < 2022-10-31 at a daily granularity. There will be one record per benefit id for each day. For a single day, the avgUtilizationPercentage value will be equal to the average of the set of values where the set contains 24 utilization percentage entries one for each hour in a specific day.",
           "readOnly": true
         },
         "minUtilizationPercentage": {
           "type": "number",
           "format": "decimal",
-          "description": "This is the minimum hourly utilization for each date range that corresponds to given grain (Daily, Monthly). Suppose the API call is for usageDate > 2026-08-01 and usageDate < 2026-10-31 at a daily granularity. There will be one record per benefit id for each day. For a single day, the minUtilizationPercentage value will be equal to the smallest in the set of values where the set contains 24 utilization percentage entries one for each hour in a specific day. If on the day 2022-10-18, the lowest utilization percentage was 10% at hour 4, then the value for the minUtilizationPercentage in the response will be 10%.",
+          "description": "This is the minimum hourly utilization for each date range that corresponds to given grain (Daily, Monthly). Suppose the API call is for usageDate > 2025-03-01 and usageDate < 2022-10-31 at a daily granularity. There will be one record per benefit id for each day. For a single day, the minUtilizationPercentage value will be equal to the smallest in the set of values where the set contains 24 utilization percentage entries one for each hour in a specific day. If on the day 2022-10-18, the lowest utilization percentage was 10% at hour 4, then the value for the minUtilizationPercentage in the response will be 10%.",
           "readOnly": true
         },
         "maxUtilizationPercentage": {
           "type": "number",
           "format": "decimal",
-          "description": "This is the maximum hourly utilization for each date range that corresponds to given grain (Daily, Monthly). Suppose the API call is for usageDate > 2026-08-01 and usageDate < 2026-10-31 at a daily granularity. There will be one record per benefit id for each day. For a single day, the maxUtilizationPercentage value will be equal to the largest in the set of values where the set contains 24 utilization percentage entries one for each hour in a specific day. If on the day 2022-10-18, the largest utilization percentage was 90% at hour 5, then the value for the maxUtilizationPercentage in the response will be 90%.",
-          "readOnly": true
-        }
-      },
-      "allOf": [
-        {
-          "$ref": "#/definitions/BenefitUtilizationSummaryProperties"
-        }
-      ]
-    },
-    "FlexSpendPlanUtilizationSummary": {
-      "type": "object",
-      "description": "Flex spend plan utilization summary resource.",
-      "properties": {
-        "properties": {
-          "$ref": "#/definitions/FlexSpendPlanUtilizationSummaryProperties",
-          "description": "Flex spend plan utilization summary properties.",
-          "x-ms-client-flatten": true
-        }
-      },
-      "allOf": [
-        {
-          "$ref": "#/definitions/BenefitUtilizationSummary"
-        }
-      ],
-      "x-ms-discriminator-value": "FlexSpendPlan"
-    },
-    "FlexSpendPlanUtilizationSummaryProperties": {
-      "type": "object",
-      "description": "Flex spend plan utilization summary properties.",
-      "properties": {
-        "usedQuantity": {
-          "type": "number",
-          "format": "double",
-          "description": "This is the used quantity for the benefit ID.",
+          "description": "This is the maximum hourly utilization for each date range that corresponds to given grain (Daily, Monthly). Suppose the API call is for usageDate > 2025-03-01 and usageDate < 2022-10-31 at a daily granularity. There will be one record per benefit id for each day. For a single day, the maxUtilizationPercentage value will be equal to the largest in the set of values where the set contains 24 utilization percentage entries one for each hour in a specific day. If on the day 2022-10-18, the largest utilization percentage was 90% at hour 5, then the value for the maxUtilizationPercentage in the response will be 90%.",
           "readOnly": true
         }
       },
@@ -10180,7 +10406,8 @@
       "description": "Kind of the recommendation scope.",
       "enum": [
         "Single",
-        "Shared"
+        "Shared",
+        "ManagementGroup"
       ],
       "x-ms-enum": {
         "name": "Scope",
@@ -10195,6 +10422,11 @@
             "name": "Shared",
             "value": "Shared",
             "description": "Shared scope recommendation."
+          },
+          {
+            "name": "ManagementGroup",
+            "value": "ManagementGroup",
+            "description": "Management group scope recommendation."
           }
         ]
       }
@@ -10749,16 +10981,16 @@
         "tierMin": {
           "type": "number",
           "format": "double",
-          "description": "The lower bound of the tier range for which recommendations are provided. Applicable only if recommendation is for 'FlexSpendPlan'.",
-          "readOnly": true,
-          "x-nullable": true
+          "description": "The lower bound of the tier range for which recommendations are provided. Applicable only if recommendation is for 'FlexPlan'.",
+          "x-nullable": true,
+          "readOnly": true
         },
         "tierMax": {
           "type": "number",
           "format": "double",
-          "description": "The upper bound of the tier range for which recommendations are provided. Applicable only if recommendation is for 'FlexSpendPlan'.",
-          "readOnly": true,
-          "x-nullable": true
+          "description": "The upper bound of the tier range for which recommendations are provided. Applicable only if recommendation is for 'FlexPlan'.",
+          "x-nullable": true,
+          "readOnly": true
         }
       }
     },
@@ -10833,6 +11065,12 @@
           "description": "ARM SKU name. 'Compute_Savings_Plan' for SavingsPlan.",
           "readOnly": true
         },
+        "productCode": {
+          "type": "string",
+          "description": "The product code for which recommendations are provided. Applicable only if recommendation is for 'FlexPlan'.",
+          "x-nullable": true,
+          "readOnly": true
+        },
         "term": {
           "$ref": "#/definitions/Term",
           "description": "Term period of the benefit. For example, P1Y or P3Y."
@@ -10889,17 +11127,39 @@
         }
       }
     },
+    "managementGroupScopeBenefitRecommendationProperties": {
+      "type": "object",
+      "description": "The properties of the benefit recommendation when scope is 'ManagementGroup'.",
+      "properties": {
+        "managementGroupId": {
+          "type": "string",
+          "description": "Fully-qualified identifier of the management group that this management group scope recommendation is for, of the format /providers/Microsoft.Management/managementGroups/{managementGroupId}. Applicable only if recommendation is for 'ManagementGroup' scope.",
+          "readOnly": true
+        },
+        "tenantId": {
+          "type": "string",
+          "description": "The tenant ID associated with the management group. Populated only when managementGroupId is populated.",
+          "readOnly": true
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/benefitRecommendationProperties"
+        }
+      ],
+      "x-ms-discriminator-value": "ManagementGroup"
+    },
     "recommendationUsageDetails": {
       "type": "object",
       "description": "On-demand charges between firstConsumptionDate and lastConsumptionDate that were used for computing benefit recommendations.",
       "properties": {
         "usageGrain": {
           "$ref": "#/definitions/Grain",
-          "description": "The grain of the usage. Supported values: 'Hourly' and 'FullTerm'."
+          "description": "The grain of the usage. Supported values: 'Hourly'"
         },
         "charges": {
           "type": "array",
-          "description": "On-demand charges for each hour between firstConsumptionDate and lastConsumptionDate that were used for computing benefit recommendations for 'Hourly' usageGrain. For 'FullTerm' usageGrain, this will contain a single value which is the total projected on-demand charges for the entire term.",
+          "description": "On-demand charges for each hour between firstConsumptionDate and lastConsumptionDate that were used for computing benefit recommendations.",
           "items": {
             "type": "number",
             "format": "decimal"

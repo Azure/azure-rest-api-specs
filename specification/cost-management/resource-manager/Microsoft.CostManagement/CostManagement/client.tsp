@@ -87,6 +87,7 @@ using Microsoft.CostManagement;
 @@clientName(Term.P3Y, "P3_Y", "python");
 
 #suppress "@azure-tools/typespec-azure-core/casing-style" "customization"
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation" "This customized legacy operation intentionally remains outside an interface and declares its existing API version query parameter directly."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "customization"
@@ -110,6 +111,7 @@ op GetGenerateDetailedCostReportOperationResultCustomized(
 ): GenerateDetailedCostReportOperationResult;
 
 #suppress "@azure-tools/typespec-azure-core/casing-style" "customization"
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation" "This customized legacy operation intentionally remains outside an interface and declares its existing API version query parameter directly."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "customization"
@@ -364,6 +366,11 @@ op GetGenerateDetailedCostReportOperationStatusCustomized(
   "csharp"
 );
 @@clientName(
+  BenefitUtilizationSummariesOperationGroup.listByFlexPlanOrderAndTerm,
+  "GetBenefitUtilizationSummariesByFlexPlanOrderAndTerm",
+  "csharp"
+);
+@@clientName(
   GenerateBenefitUtilizationSummariesReportOperationGroup.generateByBillingAccount,
   "GenerateBenefitUtilizationSummariesReportBillingAccountScope",
   "csharp"
@@ -391,6 +398,11 @@ op GetGenerateDetailedCostReportOperationStatusCustomized(
 @@clientName(
   GenerateBenefitUtilizationSummariesReportOperationGroup.generateBySavingsPlanId,
   "GenerateBenefitUtilizationSummariesReportAsyncSavingsPlanScope",
+  "csharp"
+);
+@@clientName(
+  GenerateBenefitUtilizationSummariesReportOperationGroup.generateByFlexPlanId,
+  "GenerateBenefitUtilizationSummariesReportAsyncFlexPlanScope",
   "csharp"
 );
 @@clientName(

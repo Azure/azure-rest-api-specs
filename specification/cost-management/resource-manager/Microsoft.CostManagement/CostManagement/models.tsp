@@ -130,20 +130,20 @@ union Grain {
   Hourly: "Hourly",
 
   /**
-   * Hourly grain corresponds to value per day.
+   * Daily grain corresponds to value per day.
    */
   Daily: "Daily",
 
   /**
-   * Hourly grain corresponds to value per month.
+   * Monthly grain corresponds to value per month.
    */
   Monthly: "Monthly",
 
   /**
-   * Annual grain corresponds to value per year.
+   * FullTerm grain corresponds to value for the full term.
    */
   @added(Versions.v2026_08_01)
-  Annual: "Annual",
+  FullTerm: "FullTerm",
 }
 
 /**
@@ -208,10 +208,10 @@ union BenefitKind {
   SavingsPlan: "SavingsPlan",
 
   /**
-   * Benefit is Flex Spend Plan.
+   * Benefit is Flex Plan.
    */
   @added(Versions.v2026_08_01)
-  FlexSpendPlan: "FlexSpendPlan",
+  FlexPlan: "FlexPlan",
 }
 
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -224,20 +224,43 @@ union GrainParameter {
   Hourly: "Hourly",
 
   /**
-   * Hourly grain corresponds to value per day.
+   * Daily grain corresponds to value per day.
    */
   Daily: "Daily",
 
   /**
-   * Hourly grain corresponds to value per month.
+   * Monthly grain corresponds to value per month.
    */
   Monthly: "Monthly",
 
   /**
-   * Hourly grain corresponds to value per year.
+   * FullTerm grain corresponds to value for the full term.
    */
   @added(Versions.v2026_08_01)
-  Annual: "Annual",
+  FullTerm: "FullTerm",
+}
+
+/**
+ * Grain supported for Flex Plan benefit utilization summaries.
+ */
+@added(Versions.v2026_08_01)
+union FlexPlanGrainParameter {
+  string,
+
+  /**
+   * Daily grain corresponds to value per day.
+   */
+  Daily: "Daily",
+
+  /**
+   * Monthly grain corresponds to value per month.
+   */
+  Monthly: "Monthly",
+
+  /**
+   * FullTerm grain corresponds to value for the full term.
+   */
+  FullTerm: "FullTerm",
 }
 
 /**
@@ -260,6 +283,13 @@ union BenefitUtilizationSummaryReportSchema {
   string,
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   Kind: "Kind",
+
+  /**
+   * ARM SKU name.
+   */
+  @added(Versions.v2026_08_01)
+  ARMSkuName: "ARMSkuName",
+
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   AvgUtilizationPercentage: "AvgUtilizationPercentage",
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -276,6 +306,18 @@ union BenefitUtilizationSummaryReportSchema {
   UsageDate: "UsageDate",
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   UtilizedPercentage: "UtilizedPercentage",
+
+  /**
+   * Utilization percentage by hour.
+   */
+  @added(Versions.v2026_08_01)
+  UtilizationPercentageByHour: "UtilizationPercentageByHour",
+
+  /**
+   * Used quantity.
+   */
+  @added(Versions.v2026_08_01)
+  UsedQuantity: "UsedQuantity",
 }
 
 /**
@@ -1541,6 +1583,14 @@ model BenefitRecommendationProperties {
   armSkuName?: string;
 
   /**
+   * The product code for which recommendations are provided. Applicable only if recommendation is for 'FlexPlan'.
+   */
+  #suppress "@azure-tools/typespec-azure-core/no-nullable" "The service can explicitly return null when the product code is unavailable."
+  @added(Versions.v2026_08_01)
+  @visibility(Lifecycle.Read)
+  productCode?: string | null;
+
+  /**
    * Term period of the benefit. For example, P1Y or P3Y.
    */
   term?: Term;
@@ -1672,18 +1722,18 @@ model AllSavingsBenefitDetails {
   wastageCost?: decimal;
 
   /**
-   * The lower bound of the tier range for which recommendations are provided. Applicable only if recommendation is for 'FlexSpendPlan'.
+   * The lower bound of the tier range for which recommendations are provided. Applicable only if recommendation is for 'FlexPlan'.
    */
-  @added(Versions.v2026_08_01)
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "The service can explicitly return null when the lower tier bound is unavailable."
+  @added(Versions.v2026_08_01)
   @visibility(Lifecycle.Read)
   tierMin?: float64 | null;
 
   /**
-   * The upper bound of the tier range for which recommendations are provided. Applicable only if recommendation is for 'FlexSpendPlan'.
+   * The upper bound of the tier range for which recommendations are provided. Applicable only if recommendation is for 'FlexPlan'.
    */
-  @added(Versions.v2026_08_01)
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "The service can explicitly return null when the upper tier bound is unavailable."
+  @added(Versions.v2026_08_01)
   @visibility(Lifecycle.Read)
   tierMax?: float64 | null;
 }
@@ -4674,33 +4724,33 @@ model SavingsPlanUtilizationSummaryProperties
 }
 
 /**
- * Flex spend plan utilization summary resource.
+ * Flex plan utilization summary resource.
  */
 @added(Versions.v2026_08_01)
-model FlexSpendPlanUtilizationSummary extends BenefitUtilizationSummary {
+model FlexPlanUtilizationSummary extends BenefitUtilizationSummary {
   /**
-   * Flex spend plan utilization summary properties.
+   * Flex plan utilization summary properties.
    */
-  properties?: FlexSpendPlanUtilizationSummaryProperties;
+  properties?: FlexPlanUtilizationSummaryProperties;
 
   /**
-   * Supported values: 'FlexSpendPlan'.
+   * Supported values: 'FlexPlan'.
    */
-  kind: "FlexSpendPlan";
+  kind: "FlexPlan";
 }
 
 /**
- * Flex spend plan utilization summary properties.
+ * Flex plan utilization summary properties.
  */
-@added(Versions.v2026_08_01)
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "The model follows the existing benefit utilization summary hierarchy."
-model FlexSpendPlanUtilizationSummaryProperties
+@added(Versions.v2026_08_01)
+model FlexPlanUtilizationSummaryProperties
   extends BenefitUtilizationSummaryProperties {
   /**
    * This is the utilized percentage for the benefit ID.
    */
   @visibility(Lifecycle.Read)
-  utilizationPercentage?: float64;
+  utilizedPercentage?: float64;
 
   /**
    * This is the used quantity for the benefit ID.
