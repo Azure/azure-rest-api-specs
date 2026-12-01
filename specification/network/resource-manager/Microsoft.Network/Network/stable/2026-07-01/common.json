@@ -3593,6 +3593,42 @@
         ]
       }
     },
+    "ExpressRouteCircuitPeeringConfigurationStatus": {
+      "type": "string",
+      "description": "The status of a private peering configuration for an attached ExpressRoute port.",
+      "enum": [
+        "Provisioning",
+        "Provisioned",
+        "Deprovisioning",
+        "Failed"
+      ],
+      "x-ms-enum": {
+        "name": "ExpressRouteCircuitPeeringConfigurationStatus",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Provisioning",
+            "value": "Provisioning",
+            "description": "The peering configuration is being provisioned."
+          },
+          {
+            "name": "Provisioned",
+            "value": "Provisioned",
+            "description": "The peering configuration has been provisioned."
+          },
+          {
+            "name": "Deprovisioning",
+            "value": "Deprovisioning",
+            "description": "The peering configuration is being deprovisioned."
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "Provisioning or deprovisioning the peering configuration failed."
+          }
+        ]
+      }
+    },
     "ExpressRouteCircuitPeeringState": {
       "type": "string",
       "description": "The state of peering.",

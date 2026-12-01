@@ -1146,6 +1146,9 @@
           "Get ExpressRouteCircuit": {
             "$ref": "./examples/ExpressRouteCircuitGet.json"
           },
+          "Get ExpressRouteCircuit with attached ports": {
+            "$ref": "./examples/ExpressRouteCircuitGetWithAttachedPorts.json"
+          },
           "Get MultiCloud ExpressRouteCircuit": {
             "$ref": "./examples/ExpressRouteMultiCloudCircuitGet.json"
           }
@@ -1228,11 +1231,17 @@
           "Create ExpressRouteCircuit on ExpressRoutePort": {
             "$ref": "./examples/ExpressRouteCircuitCreateOnExpressRoutePort.json"
           },
+          "Create ExpressRouteCircuit with attached ports and private peering": {
+            "$ref": "./examples/ExpressRouteCircuitCreateWithAttachedPorts.json"
+          },
           "Create MultiCloud ExpressRouteCircuit with ActivationKey": {
             "$ref": "./examples/ExpressRouteMultiCloudCircuitCreateWithActivationKey.json"
           },
           "Create MultiCloud ExpressRouteCircuit with PartnerAccountId": {
             "$ref": "./examples/ExpressRouteMultiCloudCircuitCreateWithPartnerAccountId.json"
+          },
+          "Remove a port from an elastic ExpressRouteCircuit": {
+            "$ref": "./examples/ExpressRouteCircuitRemoveAttachedPort.json"
           }
         },
         "x-ms-long-running-operation-options": {
@@ -2012,6 +2021,9 @@
         "x-ms-examples": {
           "Create ExpressRouteCircuit Peerings": {
             "$ref": "./examples/ExpressRouteCircuitPeeringCreate.json"
+          },
+          "Create private peering with per-port address prefixes": {
+            "$ref": "./examples/ExpressRouteCircuitPeeringCreateWithPortConfigurations.json"
           }
         },
         "x-ms-long-running-operation-options": {
@@ -6809,6 +6821,29 @@
         }
       }
     },
+    "ExpressRouteCircuitAttachedPort": {
+      "type": "object",
+      "description": "An ExpressRoute direct port or LAG resource attached to an elastic ExpressRoute circuit.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "arm-id",
+          "description": "The resource ID of the ExpressRoute direct port or LAG resource."
+        },
+        "authorizationKey": {
+          "type": "string",
+          "description": "The optional authorization key used to attach the port to the circuit."
+        },
+        "peeringLocation": {
+          "type": "string",
+          "description": "The peering location of the attached port. Ports in different peering locations provide site resiliency.",
+          "readOnly": true
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
     "ExpressRouteCircuitAuthorization": {
       "type": "object",
       "description": "Authorization in an ExpressRouteCircuit resource.",
@@ -6997,6 +7032,41 @@
         }
       }
     },
+    "ExpressRouteCircuitPeeringConfiguration": {
+      "type": "object",
+      "description": "The private peering configuration for a port attached to an elastic ExpressRoute circuit.",
+      "properties": {
+        "attachedPortId": {
+          "type": "string",
+          "format": "arm-id",
+          "description": "The resource ID of the attached ExpressRoute direct port or LAG resource."
+        },
+        "primaryPeerAddressPrefix": {
+          "type": "string",
+          "description": "The primary IPv4 peering subnet in CIDR notation. If omitted, the service automatically allocates an APIPA subnet."
+        },
+        "secondaryPeerAddressPrefix": {
+          "type": "string",
+          "description": "The secondary IPv4 peering subnet in CIDR notation. If omitted, the service automatically allocates an APIPA subnet."
+        },
+        "primaryIpv6PeerAddressPrefix": {
+          "type": "string",
+          "description": "The primary IPv6 peering subnet in CIDR notation. If omitted and IPv6 peering is enabled, the service automatically allocates a subnet."
+        },
+        "secondaryIpv6PeerAddressPrefix": {
+          "type": "string",
+          "description": "The secondary IPv6 peering subnet in CIDR notation. If omitted and IPv6 peering is enabled, the service automatically allocates a subnet."
+        },
+        "status": {
+          "$ref": "./common.json#/definitions/ExpressRouteCircuitPeeringConfigurationStatus",
+          "description": "The status of peering configuration for this port. Removing a port from attachedPorts sets this status to Deprovisioning. The configuration is removed on successful completion, or retained with Failed status if removal fails.",
+          "readOnly": true
+        }
+      },
+      "required": [
+        "attachedPortId"
+      ]
+    },
     "ExpressRouteCircuitPeeringListResult": {
       "type": "object",
       "description": "The response of a ExpressRouteCircuitPeering list operation.",
@@ -7097,6 +7167,16 @@
           "$ref": "#/definitions/Ipv6ExpressRouteCircuitPeeringConfig",
           "description": "The IPv6 peering configuration."
         },
+        "peeringConfigurations": {
+          "type": "array",
+          "description": "The private peering configurations for the ports in attachedPorts. If omitted, the service automatically allocates subnet pairs for each attached port. Supply per-port address prefixes to override automatic allocation.",
+          "items": {
+            "$ref": "#/definitions/ExpressRouteCircuitPeeringConfiguration"
+          },
+          "x-ms-identifiers": [
+            "attachedPortId"
+          ]
+        },
         "expressRouteConnection": {
           "$ref": "./virtualWan.json#/definitions/ExpressRouteConnectionId",
           "description": "The ExpressRoute connection."
@@ -7167,6 +7247,16 @@
         "expressRouteLag": {
           "$ref": "./common.json#/definitions/SubResource",
           "description": "The reference to the ExpressRouteLag resource when the circuit is provisioned on an ExpressRouteLag resource."
+        },
+        "attachedPorts": {
+          "type": "array",
+          "description": "The ExpressRoute direct ports or LAG resources attached to the circuit. Ports can be added after the circuit is connected to virtual networks. To remove a port, omit it from this list in a create or update request. GET responses also include the existing port referenced by expressRoutePort in this list.",
+          "items": {
+            "$ref": "#/definitions/ExpressRouteCircuitAttachedPort"
+          },
+          "x-ms-identifiers": [
+            "id"
+          ]
         },
         "bandwidthInGbps": {
           "type": "number",

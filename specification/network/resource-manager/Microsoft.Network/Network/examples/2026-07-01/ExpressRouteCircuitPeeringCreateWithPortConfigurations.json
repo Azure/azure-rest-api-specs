@@ -1,0 +1,114 @@
+{
+  "parameters": {
+    "api-version": "2026-07-01",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "rg1",
+    "circuitName": "elasticCircuit",
+    "peeringName": "AzurePrivatePeering",
+    "peeringParameters": {
+      "properties": {
+        "peeringType": "AzurePrivatePeering",
+        "peerASN": 65010,
+        "vlanId": 200,
+        "state": "Enabled",
+        "ipv6PeeringConfig": {
+          "state": "Enabled"
+        },
+        "peeringConfigurations": [
+          {
+            "attachedPortId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/expressRoutePorts/port1",
+            "primaryPeerAddressPrefix": "192.168.0.0/30",
+            "secondaryPeerAddressPrefix": "192.168.0.4/30",
+            "primaryIpv6PeerAddressPrefix": "2001:db8:0:100::/126",
+            "secondaryIpv6PeerAddressPrefix": "2001:db8:0:104::/126"
+          },
+          {
+            "attachedPortId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/expressRoutePorts/port2",
+            "primaryPeerAddressPrefix": "192.168.1.0/30",
+            "secondaryPeerAddressPrefix": "192.168.1.4/30",
+            "primaryIpv6PeerAddressPrefix": "2001:db8:0:200::/126",
+            "secondaryIpv6PeerAddressPrefix": "2001:db8:0:204::/126"
+          }
+        ]
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/expressRouteCircuits/elasticCircuit/peerings/AzurePrivatePeering",
+        "name": "AzurePrivatePeering",
+        "type": "Microsoft.Network/expressRouteCircuits/peerings",
+        "properties": {
+          "provisioningState": "Succeeded",
+          "peeringType": "AzurePrivatePeering",
+          "peerASN": 65010,
+          "vlanId": 200,
+          "state": "Enabled",
+          "ipv6PeeringConfig": {
+            "state": "Enabled"
+          },
+          "peeringConfigurations": [
+            {
+              "attachedPortId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/expressRoutePorts/port1",
+              "primaryPeerAddressPrefix": "192.168.0.0/30",
+              "secondaryPeerAddressPrefix": "192.168.0.4/30",
+              "primaryIpv6PeerAddressPrefix": "2001:db8:0:100::/126",
+              "secondaryIpv6PeerAddressPrefix": "2001:db8:0:104::/126",
+              "status": "Provisioned"
+            },
+            {
+              "attachedPortId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/expressRoutePorts/port2",
+              "primaryPeerAddressPrefix": "192.168.1.0/30",
+              "secondaryPeerAddressPrefix": "192.168.1.4/30",
+              "primaryIpv6PeerAddressPrefix": "2001:db8:0:200::/126",
+              "secondaryIpv6PeerAddressPrefix": "2001:db8:0:204::/126",
+              "status": "Provisioned"
+            }
+          ]
+        }
+      }
+    },
+    "201": {
+      "headers": {
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Network/locations/eastus/operations/00000000-0000-0000-0000-000000000005?api-version=2026-07-01",
+        "Retry-After": 10
+      },
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/expressRouteCircuits/elasticCircuit/peerings/AzurePrivatePeering",
+        "name": "AzurePrivatePeering",
+        "type": "Microsoft.Network/expressRouteCircuits/peerings",
+        "properties": {
+          "provisioningState": "Updating",
+          "peeringType": "AzurePrivatePeering",
+          "peerASN": 65010,
+          "vlanId": 200,
+          "state": "Enabled",
+          "ipv6PeeringConfig": {
+            "state": "Enabled"
+          },
+          "peeringConfigurations": [
+            {
+              "attachedPortId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/expressRoutePorts/port1",
+              "primaryPeerAddressPrefix": "192.168.0.0/30",
+              "secondaryPeerAddressPrefix": "192.168.0.4/30",
+              "primaryIpv6PeerAddressPrefix": "2001:db8:0:100::/126",
+              "secondaryIpv6PeerAddressPrefix": "2001:db8:0:104::/126",
+              "status": "Provisioning"
+            },
+            {
+              "attachedPortId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/expressRoutePorts/port2",
+              "primaryPeerAddressPrefix": "192.168.1.0/30",
+              "secondaryPeerAddressPrefix": "192.168.1.4/30",
+              "primaryIpv6PeerAddressPrefix": "2001:db8:0:200::/126",
+              "secondaryIpv6PeerAddressPrefix": "2001:db8:0:204::/126",
+              "status": "Provisioning"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "operationId": "ExpressRouteCircuitPeerings_CreateOrUpdate",
+  "title": "Create private peering with per-port address prefixes"
+}
