@@ -239,6 +239,19 @@ using Microsoft.NetApp;
   "csharp"
 );
 @@clientName(ReplicationSchedule, "NetAppReplicationSchedule", "csharp");
+@@clientName(
+  WorkloadApplicationType,
+  "NetAppVolumeWorkloadApplicationType",
+  "csharp"
+);
+@@clientName(
+  WorkloadApplicationType.DatabaseSAPHANA,
+  "DatabaseSapHana",
+  "csharp"
+);
+@@clientName(WorkloadApplicationType.AVDFSLogix, "AvdFsLogix", "csharp");
+@@clientName(WorkloadApplicationType.AVDOther, "AvdOther", "csharp");
+@@clientName(WorkloadApplicationType.CitrixFSLogix, "CitrixFsLogix", "csharp");
 
 // C# AZC0030/AZC0032 naming compliance: Request→Content, Response→Result
 @@clientName(
@@ -686,6 +699,7 @@ using Microsoft.NetApp;
 // C# enum-member casing fixes (formerly exposed with these spellings)
 @@clientName(ApplicationType.`SAP-HANA`, "SapHana", "csharp");
 @@clientName(ApplicationType.ORACLE, "Oracle", "csharp");
+@@clientName(ApplicationType.CUSTOM, "Custom", "csharp");
 @@clientName(EndpointType.src, "Source", "csharp");
 @@clientName(EndpointType.dst, "Destination", "csharp");
 @@clientName(ServiceLevel.StandardZRS, "StandardZrs", "csharp");
