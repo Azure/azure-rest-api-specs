@@ -1183,6 +1183,8 @@ const rulesPri1Namespace: RequiredLabelRule[] = [
   },
 ];
 
+const SDK_REVIEW_CHANNEL_URL = "https://aka.ms/azsdk/sdk/review";
+
 const rulesPri1ClientCustomization: RequiredLabelRule[] = [
   {
     precedence: 1,
@@ -1190,12 +1192,12 @@ const rulesPri1ClientCustomization: RequiredLabelRule[] = [
     anyRequiredLabels: [CLIENT_CUSTOMIZATION_APPROVED_LABEL],
     name: "SDK client customizations",
     awaitingReview: true,
-    nextStep: `Request a review in the ${link("SDK review Teams channel", "https://aka.ms/azsdk/sdk/review")}, then wait for Azure/azure-arm-sdk-reviewers to apply ${CLIENT_CUSTOMIZATION_APPROVED_LABEL}.`,
+    nextStep: `Request a review in the ${link("SDK review Teams channel", SDK_REVIEW_CHANNEL_URL)}, then wait for Azure/azure-arm-sdk-reviewers to apply ${CLIENT_CUSTOMIZATION_APPROVED_LABEL}.`,
     troubleshootingGuide: renderMarkdownDoc([
       paragraph(
         `This management-plane PR changes only \`client.tsp\` and/or \`tspconfig.yaml\`, so it needs`,
         `SDK client customization review instead of ARM API review.`,
-        `Post a link to this PR in the ${link("SDK review Teams channel", "https://aka.ms/azsdk/sdk/review")}`,
+        `Post a link to this PR in the ${link("SDK review Teams channel", SDK_REVIEW_CHANNEL_URL)}`,
         `to request a review.`,
       ),
     ]),
