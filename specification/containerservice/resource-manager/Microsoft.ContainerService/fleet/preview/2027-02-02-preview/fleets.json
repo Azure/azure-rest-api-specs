@@ -329,7 +329,7 @@
             "$ref": "./examples/Fleets_CreateOrUpdate.json"
           },
           "Creates or updates a Fleet with customer-specified outbound public IP addresses.": {
-            "$ref": "./examples/Fleets_CreateOrUpdateWithPublicIP.json"
+            "$ref": "./examples/Fleets_CreateOrUpdate_WithEgressPublicIps.json"
           }
         },
         "x-ms-long-running-operation-options": {
@@ -4274,7 +4274,7 @@
       "properties": {
         "egressPublicIpResourceIds": {
           "type": "array",
-          "description": "The resource IDs of the public IP addresses used for outbound traffic from the Fleet hub. At most one public IP address is supported. If omitted or empty, the service creates a managed outbound public IP address.",
+          "description": "The resource IDs of the public IP addresses used for outbound traffic from the Fleet hub. At most one public IP address is supported. If omitted or empty, the service creates managed outbound public IP address.",
           "maxItems": 1,
           "items": {
             "type": "string",
