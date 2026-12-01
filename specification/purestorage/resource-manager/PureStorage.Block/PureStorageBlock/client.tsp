@@ -268,6 +268,7 @@ using PureStorage.Block;
   "csharp"
 );
 @@clientName(VolumeGroupSnapshotListRequest.orderby, "OrderBy", "csharp");
+@@clientName(VolumeGroupSnapshotsListParameters.orderby, "orderBy", "csharp");
 @@clientName(
   VolumeGroupSnapshotProperties.createdByPolicy,
   "IsCreatedByPolicy",
