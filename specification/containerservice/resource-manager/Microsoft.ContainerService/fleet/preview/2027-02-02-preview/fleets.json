@@ -719,7 +719,7 @@
         "tags": [
           "AppNetProfiles"
         ],
-        "description": "Delete the profile, backing membership, and backing AppNet resource without deleting AKS clusters.\nAfter backing cleanup completes, delete the empty shared managed resource group only when no\nremaining Fleet resource or pending operation requires it. Coordinate group deletion with\nconcurrent creation; an empty resource listing alone does not prove cleanup is complete.",
+        "description": "Deletes the AppNet profile, its AppNet memberships, and its associated AppNet resource.\nThe AKS clusters are not deleted. After these resources are removed, the empty managed\nresource group is deleted if no remaining Fleet resource or pending operation requires it.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
@@ -799,7 +799,7 @@
         "tags": [
           "AppNetProfiles"
         ],
-        "description": "Apply the desired selector through AppNet and return the final AppNet profile result.",
+        "description": "Applies the member selector to update AppNet membership and returns the AppNet profile\nwhen the operation completes.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
@@ -4030,7 +4030,7 @@
     },
     "AppNetProfile": {
       "type": "object",
-      "description": "Fleet-managed ambient application networking backed by an AppNet resource.",
+      "description": "An AppNet profile configures application networking for selected Fleet members.",
       "properties": {
         "properties": {
           "$ref": "#/definitions/AppNetProfileProperties",
@@ -4071,7 +4071,7 @@
     },
     "AppNetProfileProperties": {
       "type": "object",
-      "description": "Desired membership and service-owned state for an AppNet profile.",
+      "description": "The properties of an AppNet profile.",
       "properties": {
         "provisioningState": {
           "$ref": "#/definitions/AppNetProfileProvisioningState",
@@ -4080,7 +4080,7 @@
         },
         "memberSelector": {
           "$ref": "#/definitions/MemberSelector",
-          "description": "Select Fleet members using key/value label expressions with the `=` operator.\nAn omitted selector or an empty byLabel selects no members. PUT replaces the desired\nselector; membership changes only when apply is called.",
+          "description": "Selects Fleet members using key/value label expressions with the `=` operator.\nAn omitted selector or an empty `byLabel` selects no members. PUT replaces the selector.\nMembership changes take effect only when the apply operation is called.",
           "x-ms-mutability": [
             "read",
             "create"
@@ -4088,7 +4088,7 @@
         },
         "status": {
           "$ref": "#/definitions/AppNetProfileStatus",
-          "description": "Service-owned backing resource and last operation details, not connectivity or health.",
+          "description": "The associated AppNet resource and details of the last profile operation.\nThis status does not report network connectivity or health.",
           "readOnly": true
         }
       }
@@ -4100,7 +4100,9 @@
         "Succeeded",
         "Failed",
         "Canceled",
-        "Applying"
+        "Creating",
+        "Applying",
+        "Deleting"
       ],
       "x-ms-enum": {
         "name": "AppNetProfileProvisioningState",
@@ -4122,9 +4124,19 @@
             "description": "Resource creation was canceled."
           },
           {
+            "name": "Creating",
+            "value": "Creating",
+            "description": "The AppNet profile and its associated AppNet resource are being created."
+          },
+          {
             "name": "Applying",
             "value": "Applying",
             "description": "The AppNet profile is being applied to the selected Fleet members."
+          },
+          {
+            "name": "Deleting",
+            "value": "Deleting",
+            "description": "The AppNet profile and its associated AppNet resources are being deleted."
           }
         ]
       },
@@ -4132,12 +4144,12 @@
     },
     "AppNetProfileStatus": {
       "type": "object",
-      "description": "Service-owned backing resource and last operation details for the AppNet profile.",
+      "description": "The associated AppNet resource and details of the last profile operation.",
       "properties": {
         "appNetResourceId": {
           "type": "string",
           "format": "arm-id",
-          "description": "The service-owned backing AppNet resource ID. Its presence does not indicate successful\nprovisioning or membership apply. Customers cannot supply or replace the backing resource.",
+          "description": "The resource ID of the AppNet managed by this profile. This value does not indicate whether\nprovisioning or membership changes have completed. You cannot specify or replace this resource.",
           "readOnly": true,
           "x-ms-arm-id-details": {
             "allowedResources": [
@@ -4149,12 +4161,12 @@
         },
         "lastOperationId": {
           "type": "string",
-          "description": "The last operation ID for the AppNet profile.",
+          "description": "The ID of the last operation on the AppNet profile.",
           "readOnly": true
         },
         "lastOperationError": {
           "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorDetail",
-          "description": "The customer-safe error from the last operation on the AppNet profile.",
+          "description": "The error from the last operation on the AppNet profile.",
           "readOnly": true
         }
       }
