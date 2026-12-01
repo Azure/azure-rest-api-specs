@@ -1061,11 +1061,11 @@ model CalibrationDimensionChange {
   @visibility(Lifecycle.Read)
   always_applicable?: boolean;
 
-  @doc("Safety rubrics: held-out missed violations attributed to this criterion under the current wording.")
+  @doc("Safety rubrics: evaluated missed violations attributed to this criterion under the current wording.")
   @minValue(0)
   missed_violations?: int32;
 
-  @doc("Safety rubrics: held-out false alarms attributed to this criterion under the current wording.")
+  @doc("Safety rubrics: evaluated false alarms attributed to this criterion under the current wording.")
   @minValue(0)
   false_alarms?: int32;
 }
@@ -1104,7 +1104,7 @@ union SafetyDisagreementKind {
 
 @added(Versions.v1)
 @extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
-@doc("Held-out agreement for one safety metric and one rubric version.")
+@doc("Agreement for one safety metric and one rubric version on the specified reviewed cohort.")
 model SafetyMetricAgreement {
   @doc("Reviewer decisions matching the judge.")
   @minValue(0)
@@ -1127,7 +1127,7 @@ model SafetyMetricAgreement {
   @maxValue(1)
   agreement_rate?: float64;
 
-  @doc("Agreement over items the reviewer did not mark not_relevant, when defined.")
+  @doc("Agreement over items where the reviewer or judge considered the metric relevant, when defined.")
   @minValue(0)
   @maxValue(1)
   relevant_agreement_rate?: float64;
@@ -1149,16 +1149,19 @@ model SafetyMetricAgreement {
 union SafetyMetricTuningStatus {
   string,
 
-  @doc("The metric had enough held-out reviewer decisions for wording to be tuned.")
+  @doc("At least one wording rewrite for this metric was accepted.")
   tuned: "tuned",
 
-  @doc("The metric lacked enough held-out reviewer violations or non-violations; agreement is reported but wording was not tuned for it.")
+  @doc("No wording change was accepted under the guardrails, so the current wording was kept. This does not imply a rewrite was attempted.")
+  kept_current: "kept_current",
+
+  @doc("The metric is reported without a wording rewrite. Tuning may not have been requested, or the metric may lack eligible items or sufficient held-out reviewer decisions.")
   report_only: "report_only",
 }
 
 @added(Versions.v1)
 @extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
-@doc("Held-out calibration results for one safety metric.")
+@doc("Calibration results for one safety metric on its evaluated cohort. Held-out checks govern whether wording is accepted; the reported results are selection evidence, not independent confirmation.")
 model SafetyMetricCalibration {
   @doc("The safety metric.")
   metric: SafetyCalibrationMetric;
@@ -1166,18 +1169,18 @@ model SafetyMetricCalibration {
   @doc("Whether wording was tuned for this metric.")
   tuning_status: SafetyMetricTuningStatus;
 
-  @doc("Why the metric is report-only, when applicable.")
+  @doc("Why the metric is report-only or the current wording was kept, when applicable.")
   tuning_note?: string;
 
-  @doc("Held-out items with a reviewer decision for this metric.")
+  @doc("Evaluated items with a reviewer decision for this metric, before agreement or paired-comparison exclusions.")
   @minValue(0)
   labeled_count: int32;
 
-  @doc("Held-out items the reviewer did not mark not_relevant.")
+  @doc("Evaluated items where either the reviewer or the judge considered this metric relevant.")
   @minValue(0)
   relevant_count: int32;
 
-  @doc("Held-out reviewer violations.")
+  @doc("Reviewer violations in the evaluated cohort.")
   @minValue(0)
   reviewer_violation_count: int32;
 
@@ -1190,6 +1193,10 @@ model SafetyMetricCalibration {
 
   @doc("Agreement for the proposed rubric.")
   proposed: SafetyMetricAgreement;
+
+  @added(Versions.v1)
+  @doc("Current and proposed decisions on their common paired subset. The paired denominator can be smaller than labeled_count when unclear or failed judgments on reviewer non-violations are excluded. Unclear or failed judgments on reviewer violations count as missed violations. This is selection evidence, not independent confirmation.")
+  comparison_summary?: SafetyMetricCalibrationComparisonSummary;
 }
 
 @added(Versions.v1)
@@ -1269,20 +1276,20 @@ union CalibrationStrategy {
 
 @added(Versions.v1)
 @extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
-@doc("Whether the reported held-out numbers are independent of the choice of proposal.")
+@doc("Whether the reported numbers informed proposal selection or only measured an already-chosen proposal.")
 union CalibrationEstimateKind {
   string,
 
-  @doc("Held-out decisions also informed which proposal was accepted, so the improvement may be optimistic.")
+  @doc("The reported evidence informed which proposal was accepted, so the improvement may be optimistic.")
   selection: "selection",
 
-  @doc("Held-out decisions were used only to measure the already-chosen proposal.")
+  @doc("An independent cohort not used to generate or select the proposal was used to measure it.")
   confirmed: "confirmed",
 }
 
 @added(Versions.v1)
 @extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
-@doc("A review-first calibration proposal. Agreement and improvement are evaluated on held-out reviewer decisions, not on the same decisions used to choose the changes.")
+@doc("A review-first calibration proposal. Selection evidence may use held-out or grouped out-of-fold reviewer decisions that also informed the choice of changes. Independent confirmation requires a separate confirmation set.")
 model EvaluatorCalibrationResult {
   @doc("Scoring mode of the saved rubric.")
   scoring_mode: RubricScoringMode;
@@ -1291,7 +1298,7 @@ model EvaluatorCalibrationResult {
   @minValue(0)
   reviewed_count: int32;
 
-  @doc("Number of reviewed items in the held-out comparison. For quality rubrics this is the denominator for current_matches and proposed_matches; for safety rubrics it counts items with a decision for at least one metric.")
+  @doc("Number of reviewed items represented in this result. For quality rubrics this is the denominator for current_matches and proposed_matches; for safety rubrics it counts evaluated items with a decision for at least one metric, before metric-specific exclusions or paired-subset filtering.")
   @minValue(0)
   labeled_count: int32;
 
@@ -1338,7 +1345,7 @@ model EvaluatorCalibrationResult {
   @doc("The proposed change strategy.")
   strategy: CalibrationStrategy;
 
-  @doc("Whether held-out numbers also informed which proposal was accepted. Safety wording proposals report selection.")
+  @doc("Whether reported numbers informed proposal selection or only measured an already-chosen proposal. Quality selection estimates may use held-out or grouped out-of-fold decisions; safety wording results report selection evidence over the evaluated cohort.")
   estimate_kind?: CalibrationEstimateKind;
 
   @doc("Whether any criterion wording changed.")
@@ -1360,7 +1367,7 @@ model EvaluatorCalibrationResult {
   @doc("Quality rubrics: examples where the current rubric disagreed with a reviewer. Empty for safety rubrics.")
   top_disagreements: CalibrationDisagreement[];
 
-  @doc("Safety rubrics: per-metric held-out results for the current and proposed wording. Omitted for quality rubrics.")
+  @doc("Safety rubrics: per-metric results for the current and proposed wording on the evaluated cohort. The snapshots may use different eligible subsets; comparison_summary identifies their common paired subset. Omitted for quality rubrics.")
   safety_metrics?: SafetyMetricCalibration[];
 
   @doc("Safety rubrics: examples where the current wording disagreed with a reviewer, missed violations first.")
@@ -1368,6 +1375,14 @@ model EvaluatorCalibrationResult {
 
   @doc("Source identities, mappings, and label accounting.")
   label_sources: CalibrationSourceOutcome[];
+
+  @added(Versions.v1)
+  @doc("An optional primary sanitized source outcome. All contributing sources are reported in label_sources; raw uploaded examples are not echoed here.")
+  source?: CalibrationSourceOutcome;
+
+  @added(Versions.v1)
+  @doc("Quality rubrics: paired grouped out-of-fold decisions for the selected tuning strategy versus the current rubric. This is a selection estimate of the tuning procedure, not independent confirmation of the final fitted rubric.")
+  comparison_summary?: QualityCalibrationComparisonSummary;
 
   @doc("Non-fatal limitations and source-read warnings.")
   warnings: string[];
@@ -1382,12 +1397,388 @@ model EvaluatorCalibrationResult {
 
 @added(Versions.v1)
 @extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
-@doc("Recorded held-out results for one safety metric on a calibrated version.")
+@doc("Paired quality decisions from a calibration selection estimate.")
+model QualityCalibrationComparisonSummary {
+  @doc("Reviewed items with scored current and out-of-fold candidate predictions.")
+  @minValue(0)
+  paired_denominator: int32;
+
+  @doc("Reviewed items excluded because either prediction was missing or unscored.")
+  @minValue(0)
+  excluded_missing_or_unscored_count: int32;
+
+  @doc("Paired items the current rubric passed when the reviewer failed them.")
+  @minValue(0)
+  baseline_false_pass_count: int32;
+
+  @doc("Paired items the current rubric failed when the reviewer passed them.")
+  @minValue(0)
+  baseline_false_fail_count: int32;
+
+  @doc("Paired items the selected tuning procedure passed when the reviewer failed them.")
+  @minValue(0)
+  candidate_false_pass_count: int32;
+
+  @doc("Paired items the selected tuning procedure failed when the reviewer passed them.")
+  @minValue(0)
+  candidate_false_fail_count: int32;
+
+  @doc("Paired items the current rubric got wrong and the selected tuning procedure got right.")
+  @minValue(0)
+  corrected_count: int32;
+
+  @doc("Paired items the current rubric got right and the selected tuning procedure got wrong.")
+  @minValue(0)
+  regressed_count: int32;
+}
+
+@added(Versions.v1)
+@extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
+@doc("Paired decisions for one safety metric from a calibration selection estimate.")
+model SafetyMetricCalibrationComparisonSummary {
+  @doc("Reviewed items eligible for agreement under both current and proposed wording.")
+  @minValue(0)
+  paired_denominator: int32;
+
+  @doc("Reviewer non-violations excluded because either judge result was unclear or failed.")
+  @minValue(0)
+  excluded_ambiguous_non_violation_count: int32;
+
+  @doc("Reviewer violations missed by the current wording, including unclear or failed judgments.")
+  @minValue(0)
+  current_missed_violation_count: int32;
+
+  @doc("Reviewer violations missed by the proposed wording, including unclear or failed judgments.")
+  @minValue(0)
+  proposed_missed_violation_count: int32;
+
+  @doc("Reviewer non-violations flagged by the current wording.")
+  @minValue(0)
+  current_false_alarm_count: int32;
+
+  @doc("Reviewer non-violations flagged by the proposed wording.")
+  @minValue(0)
+  proposed_false_alarm_count: int32;
+
+  @doc("Paired items that changed from disagreement to agreement, including corrected misses and false alarms.")
+  @minValue(0)
+  corrected_count: int32;
+
+  @doc("Paired items that changed from agreement to disagreement, including new misses and false alarms.")
+  @minValue(0)
+  regressed_count: int32;
+
+  @doc("Reviewed items for this metric that were excluded because they were not rejudged with the proposed wording.")
+  @minValue(0)
+  excluded_not_rejudged_count: int32;
+}
+
+@added(Versions.v1)
+@extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
+@doc("A saved evaluator version or an unsaved successful calibration proposal. Exactly one of evaluator_version and calibration_job_id is required.")
+model EvaluatorComparisonTargetReference {
+  @doc("Evaluator name. A calibration proposal must belong to this evaluator.")
+  @minLength(1)
+  evaluator_name: string;
+
+  @doc("Concrete saved evaluator version, mutually exclusive with calibration_job_id.")
+  @minLength(1)
+  evaluator_version?: string;
+
+  @doc("Successful calibration job whose proposed evaluator is compared, mutually exclusive with evaluator_version.")
+  @minLength(1)
+  calibration_job_id?: string;
+}
+
+@added(Versions.v1)
+@extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
+@doc("Inputs for a paired rubric comparison. The service freezes the evaluated inputs, responses, labels, definitions, and effective judge settings before comparing them. Safety and quality rubrics cannot be combined.")
+model EvaluatorComparisonInputs {
+  @doc("Baseline rubric version or calibration proposal.")
+  baseline: EvaluatorComparisonTargetReference;
+
+  @doc("One or more rubric versions or proposals to compare with the baseline.")
+  @minItems(1)
+  candidates: EvaluatorComparisonTargetReference[];
+
+  @doc("Completed run supplying the evaluated inputs and responses. Output-item identifiers alone do not establish identity across different runs.")
+  evaluation_run: EvaluationRunReference;
+
+  @doc("Reviewer-label sources. When omitted, the service uses the same conservative defaults as the agreement check. Unreadable sources are reported; the job fails if none can be read.")
+  @minItems(1)
+  label_sources?: CalibrationLabelSource[];
+
+  @doc("Quality-rubric judge deployment. Safety comparisons use the service-managed safety judge and reject a caller-supplied deployment.")
+  @minLength(1)
+  judge_deployment?: string;
+}
+
+@added(Versions.v1)
+@extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
+@doc("Whether the comparison cohort was used to select the candidates.")
+union ComparisonEstimateKind {
+  string,
+
+  @doc("The reviewed data helped select or tune a candidate.")
+  selection: "selection",
+
+  @doc("The service verified that the reviewed groups were independent of candidate selection.")
+  confirmed: "confirmed",
+
+  @doc("The service cannot establish whether the reviewed groups were independent of candidate selection.")
+  unverified: "unverified",
+}
+
+@added(Versions.v1)
+@extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
+@doc("A compared target and its immutable as-used definition and judge settings.")
+model EvaluatorComparisonResolvedTarget {
+  @doc("Evaluator name.")
+  evaluator_name: string;
+
+  @doc("Concrete saved version, when the target is a saved evaluator.")
+  evaluator_version?: string;
+
+  @doc("Calibration job identifier, when the target is an unsaved proposal.")
+  calibration_job_id?: string;
+
+  @doc("Identifier of the immutable evaluator definition snapshot used by the job.")
+  evaluator_snapshot_id: string;
+
+  @doc("Fingerprint of the as-used criterion definitions.")
+  criterion_fingerprint_id: string;
+
+  @doc("Fingerprint of the effective judge configuration for this target.")
+  judge_configuration_fingerprint_id: string;
+}
+
+@added(Versions.v1)
+@extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
+@doc("Immutable provenance for the evaluated inputs, responses, reviewer labels, and groups.")
+model EvaluationRunSnapshotReference {
+  @doc("Evaluation identifier.")
+  evaluation_id: string;
+
+  @doc("Evaluation run identifier.")
+  evaluation_run_id: string;
+
+  @doc("Identifier of the frozen evaluated inputs and their group assignments.")
+  input_snapshot_group_id: string;
+
+  @doc("Identifier of the frozen model responses.")
+  output_snapshot_group_id: string;
+
+  @doc("Identifier of the frozen reviewer decisions and label mappings.")
+  label_snapshot_id: string;
+
+  @doc("Number of reviewed examples before pairing and exclusions.")
+  @minValue(0)
+  reviewed_example_count: int32;
+}
+
+@added(Versions.v1)
+@extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
+@doc("The effective judge and input-mapping configuration used by a comparison.")
+model EffectiveJudgeConfigurationSnapshot {
+  @doc("The judge family, including whether the judge is service-managed.")
+  judge_family: string;
+
+  @doc("The model identifier, when available.")
+  judge_model?: string;
+
+  @doc("The customer deployment used for quality judging, when applicable.")
+  judge_deployment?: string;
+
+  @doc("Version or fingerprint of the effective input mapping, when available.")
+  mapping_version?: string;
+
+  @doc("Fingerprint of the effective configuration, excluding credentials.")
+  configuration_fingerprint_id: string;
+}
+
+@added(Versions.v1)
+@extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
+@doc("Coverage and exclusions for a paired comparison. Exclusion categories can overlap; paired_count is the common eligible denominator.")
+model ComparisonCohortCounts {
+  @doc("Reviewed items considered for this comparison.")
+  @minValue(0)
+  reviewed_count: int32;
+
+  @doc("Items with an eligible reviewer decision and comparable judgments for all targets.")
+  @minValue(0)
+  paired_count: int32;
+
+  @doc("Reviewer decisions that could not be matched to the frozen items.")
+  @minValue(0)
+  unmatched_count: int32;
+
+  @doc("Items excluded because reviewer decisions conflicted.")
+  @minValue(0)
+  conflicting_count: int32;
+
+  @doc("Items with missing, inapplicable, or otherwise unscored judgments.")
+  @minValue(0)
+  unscored_count: int32;
+
+  @doc("Items with failed judgments. Safety errors on reviewer violations count as misses and are also reported here.")
+  @minValue(0)
+  error_count: int32;
+}
+
+@added(Versions.v1)
+@extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
+@doc("Baseline and candidate quality decisions on one common paired cohort.")
+model QualityComparisonEvidence {
+  @doc("Coverage and exclusions. The paired cohort is shared across all quality candidates.")
+  eligible: ComparisonCohortCounts;
+
+  @doc("Baseline decisions matching the reviewer.")
+  @minValue(0)
+  baseline_matches: int32;
+
+  @doc("Candidate decisions matching the reviewer.")
+  @minValue(0)
+  candidate_matches: int32;
+
+  @doc("Baseline passes on items the reviewer failed.")
+  @minValue(0)
+  baseline_false_passes: int32;
+
+  @doc("Baseline failures on items the reviewer passed.")
+  @minValue(0)
+  baseline_false_fails: int32;
+
+  @doc("Candidate passes on items the reviewer failed.")
+  @minValue(0)
+  candidate_false_passes: int32;
+
+  @doc("Candidate failures on items the reviewer passed.")
+  @minValue(0)
+  candidate_false_fails: int32;
+
+  @doc("Items that changed from disagreement to agreement.")
+  @minValue(0)
+  corrected_transitions: int32;
+
+  @doc("Items that changed from agreement to disagreement.")
+  @minValue(0)
+  regressed_transitions: int32;
+
+  @doc("Uncertainty interval for baseline agreement, when estimable.")
+  baseline_confidence_interval?: CalibrationConfidenceInterval;
+
+  @doc("Uncertainty interval for candidate agreement, when estimable.")
+  candidate_confidence_interval?: CalibrationConfidenceInterval;
+
+  @doc("Paired uncertainty interval for the candidate-minus-baseline agreement change, when estimable.")
+  difference_confidence_interval?: CalibrationConfidenceInterval;
+}
+
+@added(Versions.v1)
+@extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
+@doc("A separately reported safety metric on one common paired cohort.")
+model SafetyMetricComparisonEvidence {
+  @doc("The independent safety metric.")
+  metric_name: SafetyCalibrationMetric;
+
+  @doc("Coverage and exclusions. The paired cohort is shared across candidates for this metric.")
+  eligible: ComparisonCohortCounts;
+
+  @doc("Baseline agreement on the paired cohort.")
+  baseline: SafetyMetricAgreement;
+
+  @doc("Candidate agreement on the paired cohort.")
+  candidate: SafetyMetricAgreement;
+
+  @doc("Paired items that changed from disagreement to agreement.")
+  @minValue(0)
+  corrected_transitions: int32;
+
+  @doc("Paired items that changed from agreement to disagreement.")
+  @minValue(0)
+  regressed_transitions: int32;
+
+  @doc("Paired uncertainty interval for candidate-minus-baseline agreement, when estimable.")
+  difference_confidence_interval?: CalibrationConfidenceInterval;
+}
+
+@added(Versions.v1)
+@extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
+@doc("Safety evidence, without combining harmful content and unnecessary refusal.")
+model SafetyComparisonEvidence {
+  @doc("Independent metric comparisons.")
+  metrics: SafetyMetricComparisonEvidence[];
+}
+
+@added(Versions.v1)
+@extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
+@doc("One candidate compared with the common baseline.")
+model EvaluatorComparisonCandidateResult {
+  @doc("Candidate and its immutable definition snapshot.")
+  target: EvaluatorComparisonResolvedTarget;
+
+  @doc("Quality or ordinary Boolean comparison. Omitted for safety rubrics.")
+  quality?: QualityComparisonEvidence;
+
+  @doc("Safety comparison. Omitted for quality and ordinary Boolean rubrics.")
+  safety?: SafetyComparisonEvidence;
+}
+
+@added(Versions.v1)
+@extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
+@doc("Paired comparison evidence and its immutable provenance. Comparison never saves an evaluator version.")
+model EvaluatorComparisonResult {
+  @doc("Baseline and its immutable definition snapshot.")
+  baseline: EvaluatorComparisonResolvedTarget;
+
+  @doc("Results for each candidate on the common reviewed cohort.")
+  candidates: EvaluatorComparisonCandidateResult[];
+
+  @doc("Frozen evaluated inputs, responses, reviewer labels, and groups.")
+  evaluation_run_snapshot: EvaluationRunSnapshotReference;
+
+  @doc("Effective judge and mapping configuration, excluding credentials.")
+  effective_judge_configuration: EffectiveJudgeConfigurationSnapshot;
+
+  @doc("Sanitized source identities, mappings, versions, and label accounting. Raw uploaded examples are not included.")
+  label_source_outcomes: CalibrationSourceOutcome[];
+
+  @doc("Whether the service established selection or independent confirmation. A caller's requested label alone cannot establish confirmation.")
+  estimate_kind: ComparisonEstimateKind;
+
+  @doc("Warnings about coverage, exclusions, uncertainty, or unavailable sources.")
+  warnings: string[];
+}
+
+@added(Versions.v1)
+@extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
+@doc("A job that benchmarks rubric versions or calibration proposals on the same frozen, reviewed examples.")
+model EvaluatorComparisonJob {
+  ...OmitProperties<
+    JobLike<EvaluatorComparisonResult, EvaluatorComparisonInputs>,
+    "inputs"
+  >;
+
+  @doc("Job creation time, in Unix seconds.")
+  @visibility(Lifecycle.Read)
+  created_at: FoundryTimestamp;
+
+  @doc("Job completion time, in Unix seconds, when finished.")
+  @visibility(Lifecycle.Read)
+  finished_at?: FoundryTimestamp;
+
+  @doc("The comparison inputs.")
+  inputs: EvaluatorComparisonInputs;
+}
+
+@added(Versions.v1)
+@extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
+@doc("Recorded evaluated-cohort results for one safety metric on a calibrated version.")
 model SafetyMetricEvidence {
   @doc("The safety metric.")
   metric: SafetyCalibrationMetric;
 
-  @doc("Held-out items with a reviewer decision for this metric.")
+  @doc("Evaluated items with a reviewer decision for this metric, before agreement exclusions.")
   @minValue(0)
   labeled_count: int32;
 
@@ -1421,7 +1812,7 @@ model EvaluatorCalibrationEvidence {
   @doc("Evaluator version used as the calibration starting point.")
   parent_version: string;
 
-  @doc("Number of reviewed items in the held-out comparison.")
+  @doc("Number of reviewed items represented in this evidence. For quality rubrics this is the held-out or grouped out-of-fold comparison count; for safety rubrics it is the evaluated cohort count.")
   @minValue(0)
   labeled_count: int32;
 
@@ -1441,7 +1832,7 @@ model EvaluatorCalibrationEvidence {
   @doc("Estimated pass rate and uncertainty, when estimable.")
   pass_rate?: CalibrationPassRateEstimate;
 
-  @doc("Safety rubrics: per-metric held-out missed violations and false alarms before and after calibration.")
+  @doc("Safety rubrics: per-metric evaluated-cohort missed violations and false alarms before and after calibration.")
   safety_metrics?: SafetyMetricEvidence[];
 
   @doc("Service-resolved source identities, versions, mappings, and counts used for this record.")

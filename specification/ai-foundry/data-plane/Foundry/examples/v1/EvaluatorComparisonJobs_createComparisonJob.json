@@ -1,0 +1,46 @@
+{
+  "title": "Compare two saved rubric versions",
+  "operationId": "EvaluatorComparisonJobs_createComparisonJob",
+  "parameters": {
+    "api-version": "v1",
+    "Foundry-Features": "Evaluations=V1Preview",
+    "Operation-Id": "compare-request-1",
+    "job": {
+      "inputs": {
+        "baseline": { "evaluator_name": "support_quality", "evaluator_version": "1" },
+        "candidates": [
+          { "evaluator_name": "support_quality", "evaluator_version": "2" }
+        ],
+        "evaluation_run": { "eval_id": "eval_123", "run_id": "run_456" },
+        "label_sources": [
+          { "type": "golden_dataset", "label_column": "reviewer_label" }
+        ],
+        "judge_deployment": "quality-judge"
+      }
+    }
+  },
+  "responses": {
+    "201": {
+      "headers": {
+        "Operation-Location": "https://example.services.ai.azure.com/api/projects/example/evaluator_comparison_jobs/cmp_123?api-version=v1",
+        "Location": "https://example.services.ai.azure.com/api/projects/example/evaluator_comparison_jobs/cmp_123?api-version=v1"
+      },
+      "body": {
+        "id": "cmp_123",
+        "status": "queued",
+        "created_at": 1800000000,
+        "inputs": {
+          "baseline": { "evaluator_name": "support_quality", "evaluator_version": "1" },
+          "candidates": [
+            { "evaluator_name": "support_quality", "evaluator_version": "2" }
+          ],
+          "evaluation_run": { "eval_id": "eval_123", "run_id": "run_456" },
+          "label_sources": [
+            { "type": "golden_dataset", "label_column": "reviewer_label" }
+          ],
+          "judge_deployment": "quality-judge"
+        }
+      }
+    }
+  }
+}

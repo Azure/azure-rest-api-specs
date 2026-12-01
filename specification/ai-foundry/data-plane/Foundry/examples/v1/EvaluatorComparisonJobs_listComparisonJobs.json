@@ -1,0 +1,31 @@
+{
+  "title": "List evaluator comparison jobs",
+  "operationId": "EvaluatorComparisonJobs_listComparisonJobs",
+  "parameters": {
+    "api-version": "v1",
+    "Foundry-Features": "Evaluations=V1Preview"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "data": [
+          {
+            "id": "cmp_123",
+            "status": "queued",
+            "created_at": 1800000000,
+            "inputs": {
+              "baseline": { "evaluator_name": "support_quality", "evaluator_version": "1" },
+              "candidates": [
+                { "evaluator_name": "support_quality", "evaluator_version": "2" }
+              ],
+              "evaluation_run": { "eval_id": "eval_123", "run_id": "run_456" }
+            }
+          }
+        ],
+        "first_id": "cmp_123",
+        "last_id": "cmp_123",
+        "has_more": false
+      }
+    }
+  }
+}

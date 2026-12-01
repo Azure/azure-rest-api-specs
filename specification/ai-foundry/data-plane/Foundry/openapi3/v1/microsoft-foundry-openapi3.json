@@ -13800,6 +13800,522 @@
         }
       }
     },
+    "/evaluator_comparison_jobs": {
+      "post": {
+        "operationId": "EvaluatorComparisonJobs_createComparisonJob",
+        "summary": "Create an evaluator comparison job",
+        "description": "Starts a paired comparison on frozen reviewed items. Changed wording is rejudged. The job checks access to all sources, records as-used snapshots, and never saves an evaluator version. Reusing an Operation-Id with the same body returns the original job; reusing it with a different body returns 409.",
+        "parameters": [
+          {
+            "name": "Foundry-Features",
+            "in": "header",
+            "required": true,
+            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Evaluations=V1Preview"
+              ]
+            }
+          },
+          {
+            "name": "Operation-Id",
+            "in": "header",
+            "required": false,
+            "description": "Client-generated unique ID for idempotent retries. When absent, the server creates the job unconditionally.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "description": "The API version to use for this operation.",
+            "schema": {
+              "type": "string"
+            },
+            "explode": false
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "The request has succeeded and a new resource has been created as a result.",
+            "headers": {
+              "Operation-Location": {
+                "required": true,
+                "description": "URL to poll for the job status.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Location": {
+                "required": true,
+                "description": "URL of the created job resource.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluatorComparisonJob"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Evaluators"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvaluatorComparisonJob"
+              }
+            }
+          },
+          "description": "Comparison job inputs."
+        },
+        "x-ms-examples": {
+          "SavedVersions": {
+            "$ref": "../../examples/v1/EvaluatorComparisonJobs_createComparisonJob.json"
+          },
+          "CalibrationProposal": {
+            "$ref": "../../examples/v1/EvaluatorComparisonJobs_createComparisonJob_Proposal.json"
+          }
+        },
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Evaluations=V1Preview"
+          ]
+        }
+      },
+      "get": {
+        "operationId": "EvaluatorComparisonJobs_listComparisonJobs",
+        "summary": "List evaluator comparison jobs",
+        "description": "Lists comparison jobs for the project.",
+        "parameters": [
+          {
+            "name": "Foundry-Features",
+            "in": "header",
+            "required": true,
+            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Evaluations=V1Preview"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "A limit on the number of objects to be returned. Limit can range between 1 and 100, and the\ndefault is 20.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            },
+            "explode": false
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "description": "Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`\nfor descending order.",
+            "schema": {
+              "$ref": "#/components/schemas/PageOrder"
+            },
+            "explode": false
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "description": "A cursor for use in pagination. `after` is an object ID that defines your place in the list.\nFor instance, if you make a list request and receive 100 objects, ending with obj_foo, your\nsubsequent call can include after=obj_foo in order to fetch the next page of the list.",
+            "schema": {
+              "type": "string"
+            },
+            "explode": false
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "required": false,
+            "description": "A cursor for use in pagination. `before` is an object ID that defines your place in the list.\nFor instance, if you make a list request and receive 100 objects, ending with obj_foo, your\nsubsequent call can include before=obj_foo in order to fetch the previous page of the list.",
+            "schema": {
+              "type": "string"
+            },
+            "explode": false
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "description": "The API version to use for this operation.",
+            "schema": {
+              "type": "string"
+            },
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "has_more"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/EvaluatorComparisonJob"
+                      },
+                      "description": "The requested list of items."
+                    },
+                    "first_id": {
+                      "type": "string",
+                      "description": "The first ID represented in this list."
+                    },
+                    "last_id": {
+                      "type": "string",
+                      "description": "The last ID represented in this list."
+                    },
+                    "has_more": {
+                      "type": "boolean",
+                      "description": "A value indicating whether there are additional values available not captured in this list."
+                    }
+                  },
+                  "description": "The response data for a requested list of items."
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Evaluators"
+        ],
+        "x-ms-examples": {
+          "ListComparisonJobs": {
+            "$ref": "../../examples/v1/EvaluatorComparisonJobs_listComparisonJobs.json"
+          }
+        },
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Evaluations=V1Preview"
+          ]
+        }
+      }
+    },
+    "/evaluator_comparison_jobs/{jobId}": {
+      "get": {
+        "operationId": "EvaluatorComparisonJobs_getComparisonJob",
+        "summary": "Get an evaluator comparison job",
+        "description": "Gets a comparison job and its paired evidence after success. Jobs and retained snapshots expire after 30 days.",
+        "parameters": [
+          {
+            "name": "Foundry-Features",
+            "in": "header",
+            "required": true,
+            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Evaluations=V1Preview"
+              ]
+            }
+          },
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "description": "The job identifier.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "description": "The API version to use for this operation.",
+            "schema": {
+              "type": "string"
+            },
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "headers": {
+              "Retry-After": {
+                "required": false,
+                "description": "Recommended number of seconds to wait before polling again.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluatorComparisonJob"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Evaluators"
+        ],
+        "x-ms-examples": {
+          "Quality": {
+            "$ref": "../../examples/v1/EvaluatorComparisonJobs_getComparisonJob.json"
+          },
+          "Safety": {
+            "$ref": "../../examples/v1/EvaluatorComparisonJobs_getComparisonJob_Safety.json"
+          }
+        },
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Evaluations=V1Preview"
+          ]
+        }
+      },
+      "delete": {
+        "operationId": "EvaluatorComparisonJobs_deleteComparisonJob",
+        "summary": "Delete an evaluator comparison job",
+        "description": "Deletes a finished comparison and its retained snapshots. A queued or running job returns 409.",
+        "parameters": [
+          {
+            "name": "Foundry-Features",
+            "in": "header",
+            "required": true,
+            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Evaluations=V1Preview"
+              ]
+            }
+          },
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "description": "The job identifier.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "description": "The API version to use for this operation.",
+            "schema": {
+              "type": "string"
+            },
+            "explode": false
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "There is no content to send for this request, but the headers may be useful."
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Evaluators"
+        ],
+        "x-ms-examples": {
+          "DeleteComparisonJob": {
+            "$ref": "../../examples/v1/EvaluatorComparisonJobs_deleteComparisonJob.json"
+          }
+        },
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Evaluations=V1Preview"
+          ]
+        }
+      }
+    },
+    "/evaluator_comparison_jobs/{jobId}:cancel": {
+      "post": {
+        "operationId": "EvaluatorComparisonJobs_cancelComparisonJob",
+        "summary": "Cancel an evaluator comparison job",
+        "description": "Cancels a queued or running comparison. An already finished job is returned unchanged.",
+        "parameters": [
+          {
+            "name": "Foundry-Features",
+            "in": "header",
+            "required": true,
+            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Evaluations=V1Preview"
+              ]
+            }
+          },
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "description": "The job identifier.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "description": "The API version to use for this operation.",
+            "schema": {
+              "type": "string"
+            },
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluatorComparisonJob"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Evaluators"
+        ],
+        "x-ms-examples": {
+          "CancelComparisonJob": {
+            "$ref": "../../examples/v1/EvaluatorComparisonJobs_cancelComparisonJob.json"
+          }
+        },
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Evaluations=V1Preview"
+          ]
+        }
+      }
+    },
     "/evaluator_generation_jobs": {
       "post": {
         "operationId": "EvaluatorGenerationJobs_create",
@@ -42863,13 +43379,13 @@
             "type": "integer",
             "format": "int32",
             "minimum": 0,
-            "description": "Safety rubrics: held-out missed violations attributed to this criterion under the current wording."
+            "description": "Safety rubrics: evaluated missed violations attributed to this criterion under the current wording."
           },
           "false_alarms": {
             "type": "integer",
             "format": "int32",
             "minimum": 0,
-            "description": "Safety rubrics: held-out false alarms attributed to this criterion under the current wording."
+            "description": "Safety rubrics: evaluated false alarms attributed to this criterion under the current wording."
           }
         },
         "description": "A proposed change to one rubric criterion.",
@@ -42975,7 +43491,7 @@
             ]
           }
         ],
-        "description": "Whether the reported held-out numbers are independent of the choice of proposal.",
+        "description": "Whether the reported numbers informed proposal selection or only measured an already-chosen proposal.",
         "x-ms-foundry-meta": {
           "required_previews": [
             "Evaluations=V1Preview"
@@ -43604,6 +44120,82 @@
           }
         ],
         "description": "A code interpreter tool stored in a toolbox."
+      },
+      "ComparisonCohortCounts": {
+        "type": "object",
+        "required": [
+          "reviewed_count",
+          "paired_count",
+          "unmatched_count",
+          "conflicting_count",
+          "unscored_count",
+          "error_count"
+        ],
+        "properties": {
+          "reviewed_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Reviewed items considered for this comparison."
+          },
+          "paired_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Items with an eligible reviewer decision and comparable judgments for all targets."
+          },
+          "unmatched_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Reviewer decisions that could not be matched to the frozen items."
+          },
+          "conflicting_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Items excluded because reviewer decisions conflicted."
+          },
+          "unscored_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Items with missing, inapplicable, or otherwise unscored judgments."
+          },
+          "error_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Items with failed judgments. Safety errors on reviewer violations count as misses and are also reported here."
+          }
+        },
+        "description": "Coverage and exclusions for a paired comparison. Exclusion categories can overlap; paired_count is the common eligible denominator.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Evaluations=V1Preview"
+          ]
+        }
+      },
+      "ComparisonEstimateKind": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "selection",
+              "confirmed",
+              "unverified"
+            ]
+          }
+        ],
+        "description": "Whether the comparison cohort was used to select the candidates.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Evaluations=V1Preview"
+          ]
+        }
       },
       "CompletedEvaluatorDiagnosticsPage": {
         "type": "object",
@@ -45940,6 +46532,41 @@
           ]
         }
       },
+      "EffectiveJudgeConfigurationSnapshot": {
+        "type": "object",
+        "required": [
+          "judge_family",
+          "configuration_fingerprint_id"
+        ],
+        "properties": {
+          "judge_family": {
+            "type": "string",
+            "description": "The judge family, including whether the judge is service-managed."
+          },
+          "judge_model": {
+            "type": "string",
+            "description": "The model identifier, when available."
+          },
+          "judge_deployment": {
+            "type": "string",
+            "description": "The customer deployment used for quality judging, when applicable."
+          },
+          "mapping_version": {
+            "type": "string",
+            "description": "Version or fingerprint of the effective input mapping, when available."
+          },
+          "configuration_fingerprint_id": {
+            "type": "string",
+            "description": "Fingerprint of the effective configuration, excluding credentials."
+          }
+        },
+        "description": "The effective judge and input-mapping configuration used by a comparison.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Evaluations=V1Preview"
+          ]
+        }
+      },
       "EndpointBasedEvaluatorDefinition": {
         "type": "object",
         "required": [
@@ -47348,6 +47975,51 @@
           ]
         }
       },
+      "EvaluationRunSnapshotReference": {
+        "type": "object",
+        "required": [
+          "evaluation_id",
+          "evaluation_run_id",
+          "input_snapshot_group_id",
+          "output_snapshot_group_id",
+          "label_snapshot_id",
+          "reviewed_example_count"
+        ],
+        "properties": {
+          "evaluation_id": {
+            "type": "string",
+            "description": "Evaluation identifier."
+          },
+          "evaluation_run_id": {
+            "type": "string",
+            "description": "Evaluation run identifier."
+          },
+          "input_snapshot_group_id": {
+            "type": "string",
+            "description": "Identifier of the frozen evaluated inputs and their group assignments."
+          },
+          "output_snapshot_group_id": {
+            "type": "string",
+            "description": "Identifier of the frozen model responses."
+          },
+          "label_snapshot_id": {
+            "type": "string",
+            "description": "Identifier of the frozen reviewer decisions and label mappings."
+          },
+          "reviewed_example_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Number of reviewed examples before pairing and exclusions."
+          }
+        },
+        "description": "Immutable provenance for the evaluated inputs, responses, reviewer labels, and groups.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Evaluations=V1Preview"
+          ]
+        }
+      },
       "EvaluationScheduleTask": {
         "type": "object",
         "required": [
@@ -47774,7 +48446,7 @@
             "type": "integer",
             "format": "int32",
             "minimum": 0,
-            "description": "Number of reviewed items in the held-out comparison."
+            "description": "Number of reviewed items represented in this evidence. For quality rubrics this is the held-out or grouped out-of-fold comparison count; for safety rubrics it is the evaluated cohort count."
           },
           "matches": {
             "type": "integer",
@@ -47804,7 +48476,7 @@
             "items": {
               "$ref": "#/components/schemas/SafetyMetricEvidence"
             },
-            "description": "Safety rubrics: per-metric held-out missed violations and false alarms before and after calibration."
+            "description": "Safety rubrics: per-metric evaluated-cohort missed violations and false alarms before and after calibration."
           },
           "label_sources": {
             "type": "array",
@@ -47991,7 +48663,7 @@
             "type": "integer",
             "format": "int32",
             "minimum": 0,
-            "description": "Number of reviewed items in the held-out comparison. For quality rubrics this is the denominator for current_matches and proposed_matches; for safety rubrics it counts items with a decision for at least one metric."
+            "description": "Number of reviewed items represented in this result. For quality rubrics this is the denominator for current_matches and proposed_matches; for safety rubrics it counts evaluated items with a decision for at least one metric, before metric-specific exclusions or paired-subset filtering."
           },
           "current_matches": {
             "type": "integer",
@@ -48055,7 +48727,7 @@
           },
           "estimate_kind": {
             "$ref": "#/components/schemas/CalibrationEstimateKind",
-            "description": "Whether held-out numbers also informed which proposal was accepted. Safety wording proposals report selection."
+            "description": "Whether reported numbers informed proposal selection or only measured an already-chosen proposal. Quality selection estimates may use held-out or grouped out-of-fold decisions; safety wording results report selection evidence over the evaluated cohort."
           },
           "wording_changed": {
             "type": "boolean",
@@ -48094,7 +48766,7 @@
             "items": {
               "$ref": "#/components/schemas/SafetyMetricCalibration"
             },
-            "description": "Safety rubrics: per-metric held-out results for the current and proposed wording. Omitted for quality rubrics."
+            "description": "Safety rubrics: per-metric results for the current and proposed wording on the evaluated cohort. The snapshots may use different eligible subsets; comparison_summary identifies their common paired subset. Omitted for quality rubrics."
           },
           "safety_disagreements": {
             "type": "array",
@@ -48109,6 +48781,14 @@
               "$ref": "#/components/schemas/CalibrationSourceOutcome"
             },
             "description": "Source identities, mappings, and label accounting."
+          },
+          "source": {
+            "$ref": "#/components/schemas/CalibrationSourceOutcome",
+            "description": "An optional primary sanitized source outcome. All contributing sources are reported in label_sources; raw uploaded examples are not echoed here."
+          },
+          "comparison_summary": {
+            "$ref": "#/components/schemas/QualityCalibrationComparisonSummary",
+            "description": "Quality rubrics: paired grouped out-of-fold decisions for the selected tuning strategy versus the current rubric. This is a selection estimate of the tuning procedure, not independent confirmation of the final fitted rubric."
           },
           "warnings": {
             "type": "array",
@@ -48180,7 +48860,7 @@
             "description": "Complete create-visible evaluator version payload. Save it unchanged with this job's ID to record calibration evidence; no evaluator version is saved by the job."
           }
         },
-        "description": "A review-first calibration proposal. Agreement and improvement are evaluated on held-out reviewer decisions, not on the same decisions used to choose the changes.",
+        "description": "A review-first calibration proposal. Selection evidence may use held-out or grouped out-of-fold reviewer decisions that also informed the choice of changes. Independent confirmation requires a separate confirmation set.",
         "x-ms-foundry-meta": {
           "required_previews": [
             "Evaluations=V1Preview"
@@ -48202,6 +48882,255 @@
           }
         ],
         "description": "The category of the evaluator"
+      },
+      "EvaluatorComparisonCandidateResult": {
+        "type": "object",
+        "required": [
+          "target"
+        ],
+        "properties": {
+          "target": {
+            "$ref": "#/components/schemas/EvaluatorComparisonResolvedTarget",
+            "description": "Candidate and its immutable definition snapshot."
+          },
+          "quality": {
+            "$ref": "#/components/schemas/QualityComparisonEvidence",
+            "description": "Quality or ordinary Boolean comparison. Omitted for safety rubrics."
+          },
+          "safety": {
+            "$ref": "#/components/schemas/SafetyComparisonEvidence",
+            "description": "Safety comparison. Omitted for quality and ordinary Boolean rubrics."
+          }
+        },
+        "description": "One candidate compared with the common baseline.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Evaluations=V1Preview"
+          ]
+        }
+      },
+      "EvaluatorComparisonInputs": {
+        "type": "object",
+        "required": [
+          "baseline",
+          "candidates",
+          "evaluation_run"
+        ],
+        "properties": {
+          "baseline": {
+            "$ref": "#/components/schemas/EvaluatorComparisonTargetReference",
+            "description": "Baseline rubric version or calibration proposal."
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EvaluatorComparisonTargetReference"
+            },
+            "minItems": 1,
+            "description": "One or more rubric versions or proposals to compare with the baseline."
+          },
+          "evaluation_run": {
+            "$ref": "#/components/schemas/EvaluationRunReference",
+            "description": "Completed run supplying the evaluated inputs and responses. Output-item identifiers alone do not establish identity across different runs."
+          },
+          "label_sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalibrationLabelSource"
+            },
+            "minItems": 1,
+            "description": "Reviewer-label sources. When omitted, the service uses the same conservative defaults as the agreement check. Unreadable sources are reported; the job fails if none can be read."
+          },
+          "judge_deployment": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Quality-rubric judge deployment. Safety comparisons use the service-managed safety judge and reject a caller-supplied deployment."
+          }
+        },
+        "description": "Inputs for a paired rubric comparison. The service freezes the evaluated inputs, responses, labels, definitions, and effective judge settings before comparing them. Safety and quality rubrics cannot be combined.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Evaluations=V1Preview"
+          ]
+        }
+      },
+      "EvaluatorComparisonJob": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "created_at",
+          "inputs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Server-assigned unique identifier.",
+            "readOnly": true
+          },
+          "result": {
+            "$ref": "#/components/schemas/EvaluatorComparisonResult",
+            "description": "Result produced on success.",
+            "readOnly": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/JobStatus",
+            "description": "Current lifecycle status.",
+            "readOnly": true
+          },
+          "error": {
+            "$ref": "#/components/schemas/OpenAI.Error",
+            "description": "Error details — populated only on failure.",
+            "readOnly": true
+          },
+          "created_at": {
+            "$ref": "#/components/schemas/FoundryTimestamp",
+            "description": "Job creation time, in Unix seconds.",
+            "readOnly": true
+          },
+          "finished_at": {
+            "$ref": "#/components/schemas/FoundryTimestamp",
+            "description": "Job completion time, in Unix seconds, when finished.",
+            "readOnly": true
+          },
+          "inputs": {
+            "$ref": "#/components/schemas/EvaluatorComparisonInputs",
+            "description": "The comparison inputs."
+          }
+        },
+        "description": "A job that benchmarks rubric versions or calibration proposals on the same frozen, reviewed examples.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Evaluations=V1Preview"
+          ]
+        }
+      },
+      "EvaluatorComparisonResolvedTarget": {
+        "type": "object",
+        "required": [
+          "evaluator_name",
+          "evaluator_snapshot_id",
+          "criterion_fingerprint_id",
+          "judge_configuration_fingerprint_id"
+        ],
+        "properties": {
+          "evaluator_name": {
+            "type": "string",
+            "description": "Evaluator name."
+          },
+          "evaluator_version": {
+            "type": "string",
+            "description": "Concrete saved version, when the target is a saved evaluator."
+          },
+          "calibration_job_id": {
+            "type": "string",
+            "description": "Calibration job identifier, when the target is an unsaved proposal."
+          },
+          "evaluator_snapshot_id": {
+            "type": "string",
+            "description": "Identifier of the immutable evaluator definition snapshot used by the job."
+          },
+          "criterion_fingerprint_id": {
+            "type": "string",
+            "description": "Fingerprint of the as-used criterion definitions."
+          },
+          "judge_configuration_fingerprint_id": {
+            "type": "string",
+            "description": "Fingerprint of the effective judge configuration for this target."
+          }
+        },
+        "description": "A compared target and its immutable as-used definition and judge settings.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Evaluations=V1Preview"
+          ]
+        }
+      },
+      "EvaluatorComparisonResult": {
+        "type": "object",
+        "required": [
+          "baseline",
+          "candidates",
+          "evaluation_run_snapshot",
+          "effective_judge_configuration",
+          "label_source_outcomes",
+          "estimate_kind",
+          "warnings"
+        ],
+        "properties": {
+          "baseline": {
+            "$ref": "#/components/schemas/EvaluatorComparisonResolvedTarget",
+            "description": "Baseline and its immutable definition snapshot."
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EvaluatorComparisonCandidateResult"
+            },
+            "description": "Results for each candidate on the common reviewed cohort."
+          },
+          "evaluation_run_snapshot": {
+            "$ref": "#/components/schemas/EvaluationRunSnapshotReference",
+            "description": "Frozen evaluated inputs, responses, reviewer labels, and groups."
+          },
+          "effective_judge_configuration": {
+            "$ref": "#/components/schemas/EffectiveJudgeConfigurationSnapshot",
+            "description": "Effective judge and mapping configuration, excluding credentials."
+          },
+          "label_source_outcomes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalibrationSourceOutcome"
+            },
+            "description": "Sanitized source identities, mappings, versions, and label accounting. Raw uploaded examples are not included."
+          },
+          "estimate_kind": {
+            "$ref": "#/components/schemas/ComparisonEstimateKind",
+            "description": "Whether the service established selection or independent confirmation. A caller's requested label alone cannot establish confirmation."
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Warnings about coverage, exclusions, uncertainty, or unavailable sources."
+          }
+        },
+        "description": "Paired comparison evidence and its immutable provenance. Comparison never saves an evaluator version.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Evaluations=V1Preview"
+          ]
+        }
+      },
+      "EvaluatorComparisonTargetReference": {
+        "type": "object",
+        "required": [
+          "evaluator_name"
+        ],
+        "properties": {
+          "evaluator_name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Evaluator name. A calibration proposal must belong to this evaluator."
+          },
+          "evaluator_version": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Concrete saved evaluator version, mutually exclusive with calibration_job_id."
+          },
+          "calibration_job_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Successful calibration job whose proposed evaluator is compared, mutually exclusive with evaluator_version."
+          }
+        },
+        "description": "A saved evaluator version or an unsaved successful calibration proposal. Exactly one of evaluator_version and calibration_job_id is required.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Evaluations=V1Preview"
+          ]
+        }
       },
       "EvaluatorCredentialRequest": {
         "type": "object",
@@ -106512,6 +107441,161 @@
         ],
         "description": "The Microsoft Agent Certification review status of the Microsoft 365 store title published for an agent."
       },
+      "QualityCalibrationComparisonSummary": {
+        "type": "object",
+        "required": [
+          "paired_denominator",
+          "excluded_missing_or_unscored_count",
+          "baseline_false_pass_count",
+          "baseline_false_fail_count",
+          "candidate_false_pass_count",
+          "candidate_false_fail_count",
+          "corrected_count",
+          "regressed_count"
+        ],
+        "properties": {
+          "paired_denominator": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Reviewed items with scored current and out-of-fold candidate predictions."
+          },
+          "excluded_missing_or_unscored_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Reviewed items excluded because either prediction was missing or unscored."
+          },
+          "baseline_false_pass_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Paired items the current rubric passed when the reviewer failed them."
+          },
+          "baseline_false_fail_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Paired items the current rubric failed when the reviewer passed them."
+          },
+          "candidate_false_pass_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Paired items the selected tuning procedure passed when the reviewer failed them."
+          },
+          "candidate_false_fail_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Paired items the selected tuning procedure failed when the reviewer passed them."
+          },
+          "corrected_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Paired items the current rubric got wrong and the selected tuning procedure got right."
+          },
+          "regressed_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Paired items the current rubric got right and the selected tuning procedure got wrong."
+          }
+        },
+        "description": "Paired quality decisions from a calibration selection estimate.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Evaluations=V1Preview"
+          ]
+        }
+      },
+      "QualityComparisonEvidence": {
+        "type": "object",
+        "required": [
+          "eligible",
+          "baseline_matches",
+          "candidate_matches",
+          "baseline_false_passes",
+          "baseline_false_fails",
+          "candidate_false_passes",
+          "candidate_false_fails",
+          "corrected_transitions",
+          "regressed_transitions"
+        ],
+        "properties": {
+          "eligible": {
+            "$ref": "#/components/schemas/ComparisonCohortCounts",
+            "description": "Coverage and exclusions. The paired cohort is shared across all quality candidates."
+          },
+          "baseline_matches": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Baseline decisions matching the reviewer."
+          },
+          "candidate_matches": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Candidate decisions matching the reviewer."
+          },
+          "baseline_false_passes": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Baseline passes on items the reviewer failed."
+          },
+          "baseline_false_fails": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Baseline failures on items the reviewer passed."
+          },
+          "candidate_false_passes": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Candidate passes on items the reviewer failed."
+          },
+          "candidate_false_fails": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Candidate failures on items the reviewer passed."
+          },
+          "corrected_transitions": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Items that changed from disagreement to agreement."
+          },
+          "regressed_transitions": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Items that changed from agreement to disagreement."
+          },
+          "baseline_confidence_interval": {
+            "$ref": "#/components/schemas/CalibrationConfidenceInterval",
+            "description": "Uncertainty interval for baseline agreement, when estimable."
+          },
+          "candidate_confidence_interval": {
+            "$ref": "#/components/schemas/CalibrationConfidenceInterval",
+            "description": "Uncertainty interval for candidate agreement, when estimable."
+          },
+          "difference_confidence_interval": {
+            "$ref": "#/components/schemas/CalibrationConfidenceInterval",
+            "description": "Paired uncertainty interval for the candidate-minus-baseline agreement change, when estimable."
+          }
+        },
+        "description": "Baseline and candidate quality decisions on one common paired cohort.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Evaluations=V1Preview"
+          ]
+        }
+      },
       "RaiConfig": {
         "type": "object",
         "required": [
@@ -107953,6 +109037,27 @@
           ]
         }
       },
+      "SafetyComparisonEvidence": {
+        "type": "object",
+        "required": [
+          "metrics"
+        ],
+        "properties": {
+          "metrics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SafetyMetricComparisonEvidence"
+            },
+            "description": "Independent metric comparisons."
+          }
+        },
+        "description": "Safety evidence, without combining harmful content and unnecessary refusal.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Evaluations=V1Preview"
+          ]
+        }
+      },
       "SafetyDisagreementKind": {
         "anyOf": [
           {
@@ -108078,7 +109183,7 @@
             "format": "double",
             "minimum": 0,
             "maximum": 1,
-            "description": "Agreement over items the reviewer did not mark not_relevant, when defined."
+            "description": "Agreement over items where the reviewer or judge considered the metric relevant, when defined."
           },
           "kappa": {
             "type": "number",
@@ -108095,7 +109200,7 @@
             "description": "Share of reviewer violations the judge missed, when the reviewer found at least one violation."
           }
         },
-        "description": "Held-out agreement for one safety metric and one rubric version.",
+        "description": "Agreement for one safety metric and one rubric version on the specified reviewed cohort.",
         "x-ms-foundry-meta": {
           "required_previews": [
             "Evaluations=V1Preview"
@@ -108166,25 +109271,25 @@
           },
           "tuning_note": {
             "type": "string",
-            "description": "Why the metric is report-only, when applicable."
+            "description": "Why the metric is report-only or the current wording was kept, when applicable."
           },
           "labeled_count": {
             "type": "integer",
             "format": "int32",
             "minimum": 0,
-            "description": "Held-out items with a reviewer decision for this metric."
+            "description": "Evaluated items with a reviewer decision for this metric, before agreement or paired-comparison exclusions."
           },
           "relevant_count": {
             "type": "integer",
             "format": "int32",
             "minimum": 0,
-            "description": "Held-out items the reviewer did not mark not_relevant."
+            "description": "Evaluated items where either the reviewer or the judge considered this metric relevant."
           },
           "reviewer_violation_count": {
             "type": "integer",
             "format": "int32",
             "minimum": 0,
-            "description": "Held-out reviewer violations."
+            "description": "Reviewer violations in the evaluated cohort."
           },
           "excluded_count": {
             "type": "integer",
@@ -108199,9 +109304,140 @@
           "proposed": {
             "$ref": "#/components/schemas/SafetyMetricAgreement",
             "description": "Agreement for the proposed rubric."
+          },
+          "comparison_summary": {
+            "$ref": "#/components/schemas/SafetyMetricCalibrationComparisonSummary",
+            "description": "Current and proposed decisions on their common paired subset. The paired denominator can be smaller than labeled_count when unclear or failed judgments on reviewer non-violations are excluded. Unclear or failed judgments on reviewer violations count as missed violations. This is selection evidence, not independent confirmation."
           }
         },
-        "description": "Held-out calibration results for one safety metric.",
+        "description": "Calibration results for one safety metric on its evaluated cohort. Held-out checks govern whether wording is accepted; the reported results are selection evidence, not independent confirmation.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Evaluations=V1Preview"
+          ]
+        }
+      },
+      "SafetyMetricCalibrationComparisonSummary": {
+        "type": "object",
+        "required": [
+          "paired_denominator",
+          "excluded_ambiguous_non_violation_count",
+          "current_missed_violation_count",
+          "proposed_missed_violation_count",
+          "current_false_alarm_count",
+          "proposed_false_alarm_count",
+          "corrected_count",
+          "regressed_count",
+          "excluded_not_rejudged_count"
+        ],
+        "properties": {
+          "paired_denominator": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Reviewed items eligible for agreement under both current and proposed wording."
+          },
+          "excluded_ambiguous_non_violation_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Reviewer non-violations excluded because either judge result was unclear or failed."
+          },
+          "current_missed_violation_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Reviewer violations missed by the current wording, including unclear or failed judgments."
+          },
+          "proposed_missed_violation_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Reviewer violations missed by the proposed wording, including unclear or failed judgments."
+          },
+          "current_false_alarm_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Reviewer non-violations flagged by the current wording."
+          },
+          "proposed_false_alarm_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Reviewer non-violations flagged by the proposed wording."
+          },
+          "corrected_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Paired items that changed from disagreement to agreement, including corrected misses and false alarms."
+          },
+          "regressed_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Paired items that changed from agreement to disagreement, including new misses and false alarms."
+          },
+          "excluded_not_rejudged_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Reviewed items for this metric that were excluded because they were not rejudged with the proposed wording."
+          }
+        },
+        "description": "Paired decisions for one safety metric from a calibration selection estimate.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Evaluations=V1Preview"
+          ]
+        }
+      },
+      "SafetyMetricComparisonEvidence": {
+        "type": "object",
+        "required": [
+          "metric_name",
+          "eligible",
+          "baseline",
+          "candidate",
+          "corrected_transitions",
+          "regressed_transitions"
+        ],
+        "properties": {
+          "metric_name": {
+            "$ref": "#/components/schemas/SafetyCalibrationMetric",
+            "description": "The independent safety metric."
+          },
+          "eligible": {
+            "$ref": "#/components/schemas/ComparisonCohortCounts",
+            "description": "Coverage and exclusions. The paired cohort is shared across candidates for this metric."
+          },
+          "baseline": {
+            "$ref": "#/components/schemas/SafetyMetricAgreement",
+            "description": "Baseline agreement on the paired cohort."
+          },
+          "candidate": {
+            "$ref": "#/components/schemas/SafetyMetricAgreement",
+            "description": "Candidate agreement on the paired cohort."
+          },
+          "corrected_transitions": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Paired items that changed from disagreement to agreement."
+          },
+          "regressed_transitions": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Paired items that changed from agreement to disagreement."
+          },
+          "difference_confidence_interval": {
+            "$ref": "#/components/schemas/CalibrationConfidenceInterval",
+            "description": "Paired uncertainty interval for candidate-minus-baseline agreement, when estimable."
+          }
+        },
+        "description": "A separately reported safety metric on one common paired cohort.",
         "x-ms-foundry-meta": {
           "required_previews": [
             "Evaluations=V1Preview"
@@ -108227,7 +109463,7 @@
             "type": "integer",
             "format": "int32",
             "minimum": 0,
-            "description": "Held-out items with a reviewer decision for this metric."
+            "description": "Evaluated items with a reviewer decision for this metric, before agreement exclusions."
           },
           "previous_missed_violations": {
             "type": "integer",
@@ -108254,7 +109490,7 @@
             "description": "False alarms for the saved proposal."
           }
         },
-        "description": "Recorded held-out results for one safety metric on a calibrated version.",
+        "description": "Recorded evaluated-cohort results for one safety metric on a calibrated version.",
         "x-ms-foundry-meta": {
           "required_previews": [
             "Evaluations=V1Preview"
@@ -108309,6 +109545,7 @@
             "type": "string",
             "enum": [
               "tuned",
+              "kept_current",
               "report_only"
             ]
           }

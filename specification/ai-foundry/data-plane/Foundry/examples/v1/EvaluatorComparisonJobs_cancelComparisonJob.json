@@ -1,0 +1,26 @@
+{
+  "title": "Cancel an evaluator comparison job",
+  "operationId": "EvaluatorComparisonJobs_cancelComparisonJob",
+  "parameters": {
+    "api-version": "v1",
+    "Foundry-Features": "Evaluations=V1Preview",
+    "jobId": "cmp_123"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "cmp_123",
+        "status": "cancelled",
+        "created_at": 1800000000,
+        "finished_at": 1800000030,
+        "inputs": {
+          "baseline": { "evaluator_name": "support_quality", "evaluator_version": "1" },
+          "candidates": [
+            { "evaluator_name": "support_quality", "evaluator_version": "2" }
+          ],
+          "evaluation_run": { "eval_id": "eval_123", "run_id": "run_456" }
+        }
+      }
+    }
+  }
+}
