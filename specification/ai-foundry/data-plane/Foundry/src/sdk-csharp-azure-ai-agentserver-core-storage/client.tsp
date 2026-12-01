@@ -221,10 +221,10 @@ model StateStoreItemKey {
 /** Sort order for state-store list requests. */
 union ListRequestOrder {
   /** Ascending order. */
-  Asc: "asc",
+  Ascending: "asc",
 
   /** Descending order. */
-  Desc: "desc",
+  Descending: "desc",
 
   string,
 }
