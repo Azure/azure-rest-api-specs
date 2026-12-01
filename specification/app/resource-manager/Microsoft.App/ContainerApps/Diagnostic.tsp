@@ -127,6 +127,7 @@ interface ContainerAppsDiagnostics {
   /**
    * Get the properties of a Container App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published container app diagnostics root GET includes an HTTP 404 response."
   @summary("Get the properties of a Container App.")
   getRoot is ContainerAppDetectorPropertyOps.Read<
     ContainerApp,

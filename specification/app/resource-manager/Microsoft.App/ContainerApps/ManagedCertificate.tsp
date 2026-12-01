@@ -61,6 +61,7 @@ interface ManagedCertificates {
   /**
    * Create or Update a Managed Certificate.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published managed certificate PUT includes an HTTP 400 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Create or Update a Managed Certificate.")
   createOrUpdate is ManagedCertificateOps.CreateOrUpdateAsync<
