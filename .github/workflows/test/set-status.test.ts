@@ -720,7 +720,7 @@ describe("syncMonitoredStatusesImpl", () => {
     });
   });
 
-  it("syncs statuses on open PR and non-skipped workflow_run events, but skips workflow_dispatch", () => {
+  it("syncs statuses on open PR, non-skipped workflow_run, and explicit backfill workflow_dispatch", () => {
     expect(
       shouldSyncStatusesForEvent(
         Object.assign(createMockContext(), {
@@ -729,6 +729,30 @@ describe("syncMonitoredStatusesImpl", () => {
         }),
       ),
     ).toBe(false);
+    expect(
+      shouldSyncStatusesForEvent(
+        Object.assign(createMockContext(), {
+          eventName: "workflow_dispatch",
+          payload: { inputs: { sync_statuses: "false" } },
+        }),
+      ),
+    ).toBe(false);
+    expect(
+      shouldSyncStatusesForEvent(
+        Object.assign(createMockContext(), {
+          eventName: "workflow_dispatch",
+          payload: { inputs: { sync_statuses: "true" } },
+        }),
+      ),
+    ).toBe(true);
+    expect(
+      shouldSyncStatusesForEvent(
+        Object.assign(createMockContext(), {
+          eventName: "workflow_dispatch",
+          payload: { inputs: { sync_statuses: true } },
+        }),
+      ),
+    ).toBe(true);
     expect(
       shouldSyncStatusesForEvent(
         Object.assign(createMockContext(), {

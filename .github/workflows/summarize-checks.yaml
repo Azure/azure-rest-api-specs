@@ -14,6 +14,11 @@ on: # zizmor: ignore[dangerous-triggers] Fork PR updates require this; only base
         description: "PR head SHA evaluated by the dispatching Update Labels run"
         required: true
         type: string
+      sync_statuses:
+        description: "Also reconcile monitored check statuses (set true for manual backfill)"
+        required: false
+        default: false
+        type: boolean
   workflow_run:
     workflows:
       - "Breaking Change(Cross-Version) - Analyze Code"
@@ -59,6 +64,38 @@ permissions:
   contents: read # for actions/checkout
 
 jobs:
+  resolve-pr:
+    name: "Resolve PR Target"
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request_target' && github.event.pull_request.state == 'open') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'skipped')
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      issues: read
+      pull-requests: read
+    outputs:
+      issue_number: ${{ steps.resolve.outputs.issue_number }}
+      head_sha: ${{ steps.resolve.outputs.head_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+
+      - id: resolve
+        name: Resolve PR number and head SHA
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { resolveSummarizeChecksTarget } =
+              await import('${{ github.workspace }}/.github/workflows/src/summarize-checks/resolve-target.ts');
+            await resolveSummarizeChecksTarget({ github, context, core });
+
   post-typespec-suppressions-comment:
     name: Post TypeSpec Suppressions Comment
     # Runs before run-summarize-checks on TypeSpec Suppressions updates so stale
@@ -100,12 +137,13 @@ jobs:
             await postSuppressionsResults({ github, context, core });
 
   run-summarize-checks:
-    needs: post-typespec-suppressions-comment
-    # Serialize per PR head SHA so full-sync and analyzer-completion runs cannot race to overwrite
-    # commit statuses or summary comments. Each surviving run reconciles all monitored statuses so
-    # superseded pending runs never drop a status update.
+    needs: [resolve-pr, post-typespec-suppressions-comment]
+    # Serialize per resolved PR number so default-branch workflow_run triggers (whose raw
+    # workflow_run.head_sha is `main`) never collide across unrelated PRs, and concurrent events
+    # on the same PR cannot race on statuses or summary comments. Each surviving run reconciles
+    # all monitored statuses so superseded pending runs never drop a status update.
     concurrency:
-      group: summarize-checks-${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha || inputs.head_sha || github.run_id }}
+      group: summarize-checks-pr-${{ needs.resolve-pr.outputs.issue_number || github.run_id }}
       cancel-in-progress: false
     permissions:
       actions: read
@@ -115,18 +153,20 @@ jobs:
       issues: write
       pull-requests: write
     outputs:
-      issue_number: ${{ steps.summarize-checks.outputs.issue_number }}
-      head_sha: ${{ steps.summarize-checks.outputs.head_sha }}
+      issue_number: ${{ steps.summarize-checks.outputs.issue_number || needs.resolve-pr.outputs.issue_number }}
+      head_sha: ${{ steps.summarize-checks.outputs.head_sha || needs.resolve-pr.outputs.head_sha }}
       arm_review_ready: ${{ steps.summarize-checks.outputs.arm_review_ready }}
       arm_signoff_recheck_needed: ${{ steps.sync-statuses.outputs.arm_signoff_recheck_needed }}
     if: >-
       !cancelled() &&
+      needs.resolve-pr.result == 'success' &&
+      needs.resolve-pr.outputs.issue_number != '' &&
       (github.event_name == 'workflow_dispatch' ||
        (github.event_name == 'pull_request_target' && github.event.pull_request.state == 'open') ||
        (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'skipped'))
     name: "Summarize Checks"
     runs-on: ubuntu-slim
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     steps:
       # *** IMPORTANT ***
@@ -150,6 +190,8 @@ jobs:
         name: Sync Check Statuses
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
+          RESOLVED_ISSUE_NUMBER: ${{ needs.resolve-pr.outputs.issue_number }}
+          RESOLVED_HEAD_SHA: ${{ needs.resolve-pr.outputs.head_sha }}
           SUPPRESSIONS_JOB_RESULT: ${{ needs.post-typespec-suppressions-comment.result }}
           SUPPRESSIONS_APPROVAL_VERIFIED: ${{ needs.post-typespec-suppressions-comment.outputs.approval_verified }}
         with:
@@ -173,6 +215,9 @@ jobs:
       - id: summarize-checks
         name: Summarize Checks
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          RESOLVED_ISSUE_NUMBER: ${{ needs.resolve-pr.outputs.issue_number }}
+          RESOLVED_HEAD_SHA: ${{ needs.resolve-pr.outputs.head_sha }}
         with:
           script: |
             const { default: summarizeChecks } =
@@ -241,13 +286,15 @@ jobs:
             await dispatchInitialArmReview({ github, context, core });
 
   dispatch-arm-signoff:
-    needs: run-summarize-checks
+    needs: [resolve-pr, run-summarize-checks]
+    # Run whenever Sync Check Statuses flagged an ARM signoff recheck, even if a later step in
+    # run-summarize-checks failed after statuses were already published.
     if: >-
       !cancelled() &&
-      needs.run-summarize-checks.result == 'success' &&
+      needs.resolve-pr.result == 'success' &&
       needs.run-summarize-checks.outputs.arm_signoff_recheck_needed == 'true' &&
-      needs.run-summarize-checks.outputs.issue_number != '' &&
-      needs.run-summarize-checks.outputs.head_sha != ''
+      needs.resolve-pr.outputs.issue_number != '' &&
+      needs.resolve-pr.outputs.head_sha != ''
     runs-on: ubuntu-slim
     permissions:
       actions: write
@@ -261,8 +308,8 @@ jobs:
       - name: Dispatch ARM Universal Auto SignOff after status change
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          PR_NUMBER: ${{ needs.run-summarize-checks.outputs.issue_number }}
-          HEAD_SHA: ${{ needs.run-summarize-checks.outputs.head_sha }}
+          PR_NUMBER: ${{ needs.resolve-pr.outputs.issue_number }}
+          HEAD_SHA: ${{ needs.resolve-pr.outputs.head_sha }}
         with:
           script: |
             const { dispatchUniversalSignoffForPr } =

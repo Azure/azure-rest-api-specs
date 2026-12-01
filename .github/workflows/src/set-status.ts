@@ -21,6 +21,7 @@ import type {
   WorkflowRuns,
 } from "../../packages/github-core/src/github.ts";
 import { TYPESPEC_SUPPRESSIONS_APPROVED_LABEL } from "./label.ts";
+import { parseResolvedTargetFromEnv } from "./summarize-checks/resolve-target.ts";
 
 export type MonitoredStatusCheck = {
   monitoredWorkflowName: string;
@@ -104,7 +105,7 @@ function matchesMonitoredWorkflow(
 
 /**
  * Determines whether the incoming event should reconcile all monitored check statuses.
- * Because `run-summarize-checks` is serialized per head SHA, reconciling all monitored checks
+ * Because `run-summarize-checks` is serialized per PR, reconciling all monitored checks
  * ensures a surviving run catches updates from any pending run superseded by concurrency.
  */
 export function shouldSyncStatusesForEvent(
@@ -118,6 +119,12 @@ export function shouldSyncStatusesForEvent(
   if (context.eventName === "pull_request_target") {
     const payload = context.payload as WebhookEvent<"pull-request">;
     return payload.pull_request?.state === "open";
+  }
+
+  if (context.eventName === "workflow_dispatch") {
+    const syncStatuses = (context.payload as WebhookEvent<"workflow-dispatch">).inputs
+      ?.sync_statuses;
+    return syncStatuses === true || syncStatuses === "true";
   }
 
   return false;
@@ -202,7 +209,10 @@ export async function syncMonitoredStatuses({
     return;
   }
 
-  const { owner, repo, head_sha, issue_number } = await extractInputs(github, context, core);
+  const resolved =
+    parseResolvedTargetFromEnv(process.env, context.repo) ??
+    (await extractInputs(github, context, core));
+  const { owner, repo, head_sha, issue_number } = resolved;
   if (!issue_number || !head_sha) {
     core.warning(
       `No PR correlation found for event '${context.eventName}:${context.payload.action ?? ""}' ` +
