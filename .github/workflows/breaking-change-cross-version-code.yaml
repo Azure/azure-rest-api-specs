@@ -49,25 +49,43 @@ jobs:
             --source-repo "$SOURCE_REPOSITORY" \
             --target-repo "$GITHUB_REPOSITORY"
 
-      # Upload artifact for 'BreakingChangeReviewRequired' label
-      - if: |
-          always() && 
-          (steps.breaking-change-cross-version-analyze-code.outputs.breakingChangeReviewLabelName != '')
-        name: Upload artifact with BreakingChangeReviewRequired status
-        uses: ./.github/actions/add-empty-artifact
-        with:
-          name: "${{ steps.breaking-change-cross-version-analyze-code.outputs.breakingChangeReviewLabelName }}"
-          value: "${{ steps.breaking-change-cross-version-analyze-code.outputs.breakingChangeReviewLabelValue == 'true' }}"
+      - id: write-pr-feedback
+        if: >-
+          always() &&
+          (steps.breaking-change-cross-version-analyze-code.outputs.breakingChangeReviewLabelName != '' ||
+           steps.breaking-change-cross-version-analyze-code.outputs.versioningReviewLabelName != '')
+        name: Write PR feedback artifact
+        shell: bash
+        env:
+          BC_NAME: ${{ steps.breaking-change-cross-version-analyze-code.outputs.breakingChangeReviewLabelName }}
+          BC_VALUE: ${{ steps.breaking-change-cross-version-analyze-code.outputs.breakingChangeReviewLabelValue }}
+          VER_NAME: ${{ steps.breaking-change-cross-version-analyze-code.outputs.versioningReviewLabelName }}
+          VER_VALUE: ${{ steps.breaking-change-cross-version-analyze-code.outputs.versioningReviewLabelValue }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const add = [];
+            const remove = [];
+            for (const [name, value] of [
+              [process.env.BC_NAME, process.env.BC_VALUE],
+              [process.env.VER_NAME, process.env.VER_VALUE],
+            ]) {
+              if (!name) continue;
+              if (value === "true") add.push(name);
+              else remove.push(name);
+            }
+            const outPath = path.join(process.env.RUNNER_TEMP, "pr-feedback.json");
+            fs.writeFileSync(outPath, JSON.stringify({ schemaVersion: 1, labels: { add, remove } }, null, 2));
+          '
 
-      # Upload artifact for 'VersioningReviewRequired' label
-      - if: |
-          always() && 
-          (steps.breaking-change-cross-version-analyze-code.outputs.versioningReviewLabelName != '')
-        name: Upload artifact with VersioningReviewRequired status
-        uses: ./.github/actions/add-empty-artifact
+      - if: ${{ always() && steps.write-pr-feedback.outcome == 'success' }}
+        name: Upload PR feedback artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: "${{ steps.breaking-change-cross-version-analyze-code.outputs.versioningReviewLabelName }}"
-          value: "${{ steps.breaking-change-cross-version-analyze-code.outputs.versioningReviewLabelValue == 'true' }}"
+          name: pr-feedback
+          path: ${{ runner.temp }}/pr-feedback.json
+          if-no-files-found: ignore
 
       # Used by other workflows like set-status
       - name: Set job-summary artifact

@@ -1,28 +1,22 @@
 import type { Core, GitHub, WorkflowRuns } from "@azure-tools/github-core/github";
 /*
-  Rendering for the dedicated "TypeSpec Suppressions Review" pull request comment.
+  Rendering and trusted approval-fingerprint computation for the dedicated
+  "TypeSpec Suppressions Review" pull request comment.
 
-  This module owns everything related to surfacing TypeSpec suppressions in a
-  standalone sticky PR comment: downloading the analyzer report artifact produced
-  by the "TypeSpec Suppressions - Analyze Code" workflow (located by head_sha, so
-  the comment can also be refreshed on label events) and rendering it into an HTML
-  block suitable for its own comment.
-
-  It is consumed by post-results.js, which resolves PR context, reads the current
-  labels for approval state, and posts/updates the comment. summarize-checks.js no
-  longer embeds this content; it surfaces the check via CHECK_METADATA and the
-  required "TypeSpec Suppressions" commit status instead.
+  Used by the unified PR feedback reconciler inside Summarize Checks so
+  sticky comment rendering and stale-approval invalidation share the PR
+  snapshot, comments cache, and workflow-run inventory.
 */
 
-import { execFile } from "../../../shared/src/exec.ts";
 import { PER_PAGE_MAX } from "../../../shared/src/github.ts";
 import { byDate, invert } from "../../../shared/src/sort.ts";
 import { TYPESPEC_SUPPRESSIONS_APPROVED_LABEL } from "../label.ts";
+import {
+  downloadBoundedArtifactText,
+  type WorkflowRunArtifactsCache,
+} from "../pr-feedback/archive.ts";
 
 import { createHash } from "node:crypto";
-import fs from "node:fs/promises";
-import os from "node:os";
-import path from "node:path";
 
 export type WorkflowRunInfo = WorkflowRuns[0];
 
@@ -81,14 +75,54 @@ export type TypeSpecSuppressionsCommentResult = {
 
 export const TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME = "TypeSpec Suppressions - Analyze Code";
 export const TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME = "typespec-suppressions-report";
+export const TYPESPEC_SUPPRESSIONS_REPORT_FILE_NAME = "typespec-suppressions-report.json";
 export const TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER = "TypeSpecSuppressionsReview";
 export const TYPESPEC_SUPPRESSIONS_SECTION_TITLE = "TypeSpec suppressions requiring review";
+export const TYPESPEC_SUPPRESSIONS_RESOLVED_COMMENT_BODY = `## ${TYPESPEC_SUPPRESSIONS_SECTION_TITLE}\n\n✅ No TypeSpec suppressions require review for the latest commit.`;
+export const MAX_SUPPRESSIONS_REPORT_ARCHIVE_BYTES = 4 * 1024 * 1024;
+export const MAX_SUPPRESSIONS_REPORT_JSON_BYTES = 8 * 1024 * 1024;
 // GitHub caps comment bodies at ~65k characters, so only render a handful of suppressions
 // inline per table (new and changed) and link to the analysis log for the full list.
 const MAX_SUPPRESSIONS_SHOWN = 5;
 
+const SUPPRESSIONS_STATE_MARKER_REGEX =
+  /<!-- typespec-suppressions-state: run=(\d+);digest=([0-9a-f]{64});approved=(true|false);resolved=(true|false) -->/;
+
+export type TypeSpecSuppressionsCommentState = {
+  runId: number;
+  digest: string;
+  approved: boolean;
+  resolved: boolean;
+};
+
+export function formatSuppressionsStateMetadata(state: TypeSpecSuppressionsCommentState): string {
+  return `<!-- typespec-suppressions-state: run=${state.runId};digest=${state.digest};approved=${state.approved};resolved=${state.resolved} -->`;
+}
+
+export function parseSuppressionsStateMetadata(
+  commentBody: string | undefined,
+): TypeSpecSuppressionsCommentState | undefined {
+  if (!commentBody) {
+    return undefined;
+  }
+  const match = SUPPRESSIONS_STATE_MARKER_REGEX.exec(commentBody);
+  if (!match) {
+    return undefined;
+  }
+  const runId = Number(match[1]);
+  if (!Number.isSafeInteger(runId) || runId <= 0) {
+    return undefined;
+  }
+  return {
+    runId,
+    digest: match[2],
+    approved: match[3] === "true",
+    resolved: match[4] === "true",
+  };
+}
+
 /**
- * Downloads a text artifact for a given workflow run.
+ * Downloads a bounded text artifact for a given workflow run.
  */
 export async function downloadArtifactText(
   github: GitHub,
@@ -97,43 +131,23 @@ export async function downloadArtifactText(
   repo: string,
   runId: number,
   artifactName: string,
+  artifactsCache?: WorkflowRunArtifactsCache,
 ): Promise<string> {
-  const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
+  const text = await downloadBoundedArtifactText({
+    github,
+    core,
     owner,
     repo,
-    run_id: runId,
-    name: artifactName,
-    per_page: PER_PAGE_MAX,
+    runId,
+    artifactName,
+    maxArchiveBytes: MAX_SUPPRESSIONS_REPORT_ARCHIVE_BYTES,
+    maxUncompressedBytes: MAX_SUPPRESSIONS_REPORT_JSON_BYTES,
+    artifactsCache,
   });
-
-  const artifact = artifacts.sort(invert(byDate((item) => item.updated_at || "1970")))[0];
-  if (!artifact) {
+  if (text === undefined) {
     throw new Error(`Unable to find ${artifactName} artifact for run ID: ${runId}.`);
   }
-
-  const download = await github.rest.actions.downloadArtifact({
-    owner,
-    repo,
-    artifact_id: artifact.id,
-    archive_format: "zip",
-  });
-
-  core.info(`Successfully downloaded ${artifactName} artifact ID: ${artifact.id}`);
-
-  const tmpZip = path.join(
-    process.env.RUNNER_TEMP || os.tmpdir(),
-    `${artifactName.replace(/[^A-Za-z0-9_.-]/g, "-")}-${runId}.zip`,
-  );
-  const arrayBuffer = download.data as ArrayBuffer;
-  const zipBuffer = Buffer.from(new Uint8Array(arrayBuffer));
-  await fs.writeFile(tmpZip, zipBuffer);
-
-  try {
-    const { stdout } = await execFile("unzip", ["-p", tmpZip]);
-    return stdout;
-  } finally {
-    await fs.unlink(tmpZip);
-  }
+  return text;
 }
 
 export async function getLatestTypeSpecSuppressionsWorkflowRun(
@@ -242,6 +256,10 @@ export function getSuppressionApprovalFingerprint(report: TypeSpecSuppressionsRe
     requiresApproval: Boolean(reported.requiresApproval),
     approvalItems,
   });
+}
+
+export function getSuppressionApprovalDigest(report: TypeSpecSuppressionsReport): string {
+  return createHash("sha256").update(getSuppressionApprovalFingerprint(report)).digest("hex");
 }
 
 function renderRuleLabel(suppression: TypeSpecSuppressionRecord): string {

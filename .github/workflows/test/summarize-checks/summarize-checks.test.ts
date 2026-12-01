@@ -340,6 +340,311 @@ describe("ARM review label handoff", () => {
       ).rejects.toThrow("positive PR number and full head SHA");
       expect(github.rest.pulls.get).not.toHaveBeenCalled();
     });
+
+    it("syncs monitored statuses on workflow_dispatch backfill without creating an ARM signoff loop", async () => {
+      const github = createMockGithub();
+      const core = createMockCore();
+      github.rest.pulls.get.mockResolvedValue({
+        data: {
+          state: "open",
+          head: { sha: fullGitSha },
+          base: { ref: "main", repo: { private: false } },
+          draft: false,
+          labels: [],
+        },
+      });
+      github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+        data: {
+          workflow_runs: [
+            {
+              id: 501,
+              name: "Swagger Avocado - Analyze Code",
+              path: ".github/workflows/avocado-code.yaml",
+              event: "pull_request",
+              status: "completed",
+              conclusion: "success",
+              updated_at: "2026-01-01T00:00:00Z",
+              html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/501",
+            },
+          ],
+        },
+      });
+      github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
+        data: {
+          statuses: [
+            {
+              context: "Swagger Avocado",
+              state: "success",
+              description: null,
+              target_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/501",
+            },
+            {
+              context: "Swagger LintDiff",
+              state: "pending",
+              description: null,
+              target_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/1",
+            },
+          ],
+          total_count: 2,
+        },
+      });
+      github.rest.issues.createComment.mockResolvedValue({ data: { id: 1 } });
+
+      await summarizeChecks({
+        github,
+        core,
+        context: dispatchContext({ pr_number: "123", head_sha: fullGitSha }),
+      });
+
+      // Avocado and LintDiff were already up-to-date, so no ARM signoff loop is dispatched.
+      expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "false");
+      // Missing monitored statuses (e.g. Swagger ModelValidation) are still backfilled.
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({
+          context: "Swagger ModelValidation",
+          state: "pending",
+        }),
+      );
+    });
+  });
+
+  describe("unified PR feedback + status sync + summary API budget", () => {
+    it("shares one pulls.get, one listWorkflowRunsForRepo, one listComments, cached artifacts, and batched addLabels", async () => {
+      const github = createMockGithub();
+      const core = createMockCore();
+      github.rest.pulls.get.mockResolvedValue({
+        data: {
+          state: "open",
+          head: { sha: fullGitSha },
+          base: { ref: "main", repo: { private: false } },
+          draft: false,
+          labels: [],
+        },
+      });
+      github.rest.issues.listComments.mockResolvedValue({ data: [] });
+      let nextCommentId = 10;
+      github.rest.issues.createComment.mockImplementation(() =>
+        Promise.resolve({ data: { id: nextCommentId++ } }),
+      );
+      github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+        data: {
+          workflow_runs: [
+            {
+              id: 701,
+              name: "TypeSpec Suppressions - Analyze Code",
+              path: ".github/workflows/typespec-suppressions-code.yaml",
+              event: "pull_request",
+              status: "completed",
+              conclusion: "failure",
+              updated_at: "2026-01-01T00:00:00Z",
+              html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/701",
+            },
+            {
+              id: 702,
+              name: "Swagger BreakingChange - Analyze Code",
+              path: ".github/workflows/breaking-change-code.yaml",
+              event: "pull_request",
+              status: "completed",
+              conclusion: "failure",
+              updated_at: "2026-01-01T00:00:00Z",
+              html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/702",
+            },
+            {
+              id: 703,
+              name: "Breaking Change(Cross-Version) - Analyze Code",
+              path: ".github/workflows/breaking-change-cross-version-code.yaml",
+              event: "pull_request",
+              status: "completed",
+              conclusion: "success",
+              updated_at: "2026-01-01T00:00:00Z",
+              html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/703",
+            },
+          ],
+        },
+      });
+      github.rest.actions.listWorkflowRunArtifacts.mockImplementation(
+        ({ run_id }: { run_id: number }) => {
+          if (run_id === 701) {
+            return Promise.resolve({
+              data: {
+                artifacts: [
+                  { id: 7011, name: "typespec-suppressions-report", size_in_bytes: 512 },
+                  { id: 7012, name: "job-summary", size_in_bytes: 64 },
+                ],
+              },
+            });
+          }
+          if (run_id === 702) {
+            return Promise.resolve({
+              data: {
+                artifacts: [
+                  { id: 7021, name: "pr-feedback", size_in_bytes: 128 },
+                  { id: 7022, name: "job-summary", size_in_bytes: 64 },
+                ],
+              },
+            });
+          }
+          return Promise.resolve({
+            data: {
+              artifacts: [{ id: 7031, name: "pr-feedback", size_in_bytes: 128 }],
+            },
+          });
+        },
+      );
+      github.rest.actions.downloadArtifact.mockImplementation(
+        ({ artifact_id }: { artifact_id: number }) => {
+          if (artifact_id === 7011) {
+            return Promise.resolve({
+              data: Buffer.from(
+                zipSync({
+                  "typespec-suppressions-report.json": strToU8(
+                    JSON.stringify({
+                      requiresApproval: true,
+                      newSuppressions: [
+                        {
+                          specPath: "specification/demo",
+                          sourceKind: "inline",
+                          ruleName: "@azure-tools/typespec-azure-core/no-rpc-path-params",
+                          justification: "needed",
+                          sourceFile: "specification/demo/main.tsp",
+                          anchorPath: "namespace:Demo/op:get",
+                          location: { line: 10, column: 1 },
+                          rawText: "#suppress",
+                        },
+                      ],
+                    }),
+                  ),
+                }),
+              ),
+            });
+          }
+          if (artifact_id === 7021) {
+            return Promise.resolve({
+              data: Buffer.from(
+                zipSync({
+                  "pr-feedback.json": strToU8(
+                    JSON.stringify({
+                      schemaVersion: 1,
+                      labels: { add: ["BreakingChangeReviewRequired"], remove: [] },
+                    }),
+                  ),
+                }),
+              ),
+            });
+          }
+          return Promise.resolve({
+            data: Buffer.from(
+              zipSync({
+                "pr-feedback.json": strToU8(
+                  JSON.stringify({
+                    schemaVersion: 1,
+                    labels: { add: [], remove: ["BreakingChangeReviewRequired"] },
+                  }),
+                ),
+              }),
+            ),
+          });
+        },
+      );
+
+      const context = {
+        eventName: "workflow_run",
+        runId: 999,
+        repo: { owner: "Azure", repo: "azure-rest-api-specs" },
+        payload: {
+          action: "completed",
+          workflow_run: {
+            id: 701,
+            name: "TypeSpec Suppressions - Analyze Code",
+            path: ".github/workflows/typespec-suppressions-code.yaml",
+            event: "pull_request",
+            head_sha: fullGitSha,
+            conclusion: "failure",
+            pull_requests: [{ number: 123 }],
+            repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+          },
+        },
+      } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
+
+      await summarizeChecks({ github, core, context });
+
+      // Single shared reads across all 3 phases (feedback, status sync, Next Steps summary).
+      expect(github.rest.pulls.get).toHaveBeenCalledTimes(1);
+      expect(github.rest.issues.listLabelsOnIssue).not.toHaveBeenCalled();
+      expect(github.rest.actions.listWorkflowRunsForRepo).toHaveBeenCalledTimes(1);
+      expect(github.rest.issues.listComments).toHaveBeenCalledTimes(1);
+      // One artifact listing per run (reused by status sync for job-summary check on failed runs 701 & 702).
+      expect(github.rest.actions.listWorkflowRunArtifacts).toHaveBeenCalledTimes(3);
+
+      // Single batched addLabels call across both breaking-change and TypeSpec suppressions.
+      expect(github.rest.issues.addLabels).toHaveBeenCalledTimes(1);
+      const addLabelsArg = github.rest.issues.addLabels.mock.calls[0][0] as {
+        owner: string;
+        repo: string;
+        issue_number: number;
+        labels: string[];
+      };
+      expect(addLabelsArg.owner).toBe("Azure");
+      expect(addLabelsArg.repo).toBe("azure-rest-api-specs");
+      expect(addLabelsArg.issue_number).toBe(123);
+      expect(addLabelsArg.labels.toSorted()).toEqual([
+        "BreakingChangeReviewRequired",
+        "typespec-suppressions-review-required",
+      ]);
+      // Both sticky comments (TypeSpecSuppressionsReview and NextStepsToMerge) created.
+      expect(github.rest.issues.createComment).toHaveBeenCalledTimes(2);
+    });
+
+    it("keeps publishing Next Steps and ARM signoff signal when a sibling monitored status write fails", async () => {
+      const github = createMockGithub();
+      const core = createMockCore();
+      github.rest.pulls.get.mockResolvedValue({
+        data: {
+          state: "open",
+          head: { sha: fullGitSha },
+          base: { ref: "main", repo: { private: false } },
+          draft: false,
+          labels: [],
+        },
+      });
+      github.rest.issues.listComments.mockResolvedValue({ data: [] });
+      github.rest.issues.createComment.mockResolvedValue({ data: { id: 10 } });
+      github.rest.repos.createCommitStatus.mockImplementation(
+        ({ context }: { context: string }) => {
+          if (context === "Swagger ModelValidation") {
+            return Promise.reject(new Error("transient status API error"));
+          }
+          return Promise.resolve({});
+        },
+      );
+
+      const context = {
+        eventName: "workflow_run",
+        runId: 999,
+        repo: { owner: "Azure", repo: "azure-rest-api-specs" },
+        payload: {
+          action: "completed",
+          workflow_run: {
+            id: 801,
+            name: "Swagger Avocado - Analyze Code",
+            path: ".github/workflows/avocado-code.yaml",
+            event: "pull_request",
+            head_sha: fullGitSha,
+            conclusion: "success",
+            pull_requests: [{ number: 123 }],
+            repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+          },
+        },
+      } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
+
+      await expect(summarizeChecks({ github, core, context })).rejects.toThrow(
+        "Failed to sync 1 check status(es): Swagger ModelValidation: transient status API error",
+      );
+
+      // ARM signoff recheck was emitted immediately when Avocado succeeded, and Next Steps still posted.
+      expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "true");
+      expect(github.rest.issues.createComment).toHaveBeenCalledTimes(1);
+    });
   });
 });
 
