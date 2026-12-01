@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "../common/models.tsp";
 import "../common/servicepatterns.tsp";
 
@@ -11,6 +13,7 @@ const RoutineRequiredPreviews = #{
 };
 
 @doc("The discriminator values supported for routine triggers.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 union RoutineTriggerType {
   string,
@@ -29,6 +32,7 @@ union RoutineTriggerType {
 }
 
 @doc("The discriminator values supported for routine actions.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 union RoutineActionType {
   string,
@@ -41,6 +45,7 @@ union RoutineActionType {
 }
 
 @doc("The discriminator values supported for manual routine dispatch payloads.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 union RoutineDispatchPayloadType {
   string,
@@ -53,6 +58,7 @@ union RoutineDispatchPayloadType {
 }
 
 @doc("Known source paths that can produce a routine run.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 union RoutineAttemptSource {
   string,
@@ -74,6 +80,7 @@ union RoutineAttemptSource {
 }
 
 @doc("Known GitHub issue events that can fire a routine.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 union GitHubIssueEvent {
   string,
@@ -86,6 +93,7 @@ union GitHubIssueEvent {
 }
 
 @doc("Known lifecycle phases recorded for a routine run.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 union RoutineRunPhase {
   string,
@@ -104,12 +112,14 @@ union RoutineRunPhase {
 }
 
 @doc("The status of a routine run.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 union RoutineRunStatus {
   string,
 }
 
 @doc("The supported identities for routine dispatch authorization.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 union RoutineDispatchIdentity {
   string,
@@ -125,6 +135,7 @@ alias RoutineTriggers = Record<RoutineTrigger>;
 
 @doc("Base model for a routine trigger.")
 @discriminator("type")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 model RoutineTrigger {
   @doc("The trigger type.")
@@ -132,6 +143,7 @@ model RoutineTrigger {
 }
 
 @doc("A recurring cron-based routine trigger.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 model ScheduleRoutineTrigger extends RoutineTrigger {
   @doc("The trigger type.")
@@ -145,6 +157,7 @@ model ScheduleRoutineTrigger extends RoutineTrigger {
 }
 
 @doc("A one-shot timer routine trigger.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 model TimerRoutineTrigger extends RoutineTrigger {
   @doc("The trigger type.")
@@ -155,6 +168,7 @@ model TimerRoutineTrigger extends RoutineTrigger {
 }
 
 @doc("A GitHub issue routine trigger.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 model GitHubIssueRoutineTrigger extends RoutineTrigger {
   @doc("The trigger type.")
@@ -177,6 +191,7 @@ model GitHubIssueRoutineTrigger extends RoutineTrigger {
 }
 
 @doc("A custom event routine trigger.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 model CustomRoutineTrigger extends RoutineTrigger {
   @doc("The trigger type.")
@@ -196,6 +211,7 @@ model CustomRoutineTrigger extends RoutineTrigger {
 
 @doc("Base model for a routine action.")
 @discriminator("type")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 model RoutineAction {
   @doc("The action type.")
@@ -216,6 +232,7 @@ alias InvokeAgentRoutineActionFields = {
 };
 
 @doc("Dispatches a routine through the responses API. Exactly one of agent_name or agent_endpoint_id must be provided.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 model InvokeAgentResponsesApiRoutineAction extends RoutineAction {
   @doc("The action type.")
@@ -229,6 +246,7 @@ model InvokeAgentResponsesApiRoutineAction extends RoutineAction {
 }
 
 @doc("Dispatches a routine through the raw invocations API. Exactly one of agent_name or agent_endpoint_id must be provided.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 model InvokeAgentInvocationsApiRoutineAction extends RoutineAction {
   @doc("The action type.")
@@ -242,6 +260,7 @@ model InvokeAgentInvocationsApiRoutineAction extends RoutineAction {
 }
 
 @doc("A routine definition returned by the service.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 model Routine {
   @doc("The routine name.")
@@ -269,6 +288,7 @@ model Routine {
 }
 
 @doc("Optional authorization configuration for a routine dispatch.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 model RoutineAuthorization {
   @doc("The identity used when dispatching the routine. Defaults to agent when omitted; set to creator only when the customer opts in to creator identity dispatch.")
@@ -277,6 +297,7 @@ model RoutineAuthorization {
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 @doc("The request body used to create or update a routine.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 model RoutineCreateOrUpdateRequest {
   @doc("A human-readable description of the routine.")
@@ -298,6 +319,7 @@ model RoutineCreateOrUpdateRequest {
 
 @doc("Base model for a manual dispatch payload.")
 @discriminator("type")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 model RoutineDispatchPayload {
   @doc("The manual dispatch payload type.")
@@ -305,6 +327,7 @@ model RoutineDispatchPayload {
 }
 
 @doc("A manual payload used to test a responses API routine dispatch.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 model InvokeAgentResponsesApiDispatchPayload extends RoutineDispatchPayload {
   @doc("The manual dispatch payload type.")
@@ -315,6 +338,7 @@ model InvokeAgentResponsesApiDispatchPayload extends RoutineDispatchPayload {
 }
 
 @doc("A manual payload used to test an invocations API routine dispatch.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 model InvokeAgentInvocationsApiDispatchPayload extends RoutineDispatchPayload {
   @doc("The manual dispatch payload type.")
@@ -326,6 +350,7 @@ model InvokeAgentInvocationsApiDispatchPayload extends RoutineDispatchPayload {
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 @doc("Request body for the public dispatch_async route.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 model DispatchRoutineRequest {
   @doc("A direct action-input override sent downstream when testing a routine.")
@@ -334,6 +359,7 @@ model DispatchRoutineRequest {
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 @doc("Identifiers returned after a routine dispatch is queued.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 model DispatchRoutineResponse {
   @doc("The dispatch identifier created for the routine dispatch.")
@@ -347,6 +373,7 @@ model DispatchRoutineResponse {
 }
 
 @doc("A single routine run returned from the run history API.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 model RoutineRun {
   @doc("The unique run identifier for the routine attempt.")

@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
 
@@ -13,6 +15,7 @@ const SkillsRequiredPreviews = #{
 };
 
 @doc("Inline content for defining a simple skill without uploading files. Follows the agentskills.io SKILL.md specification.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
 model SkillInlineContent {
   @doc("A human-readable description of what the skill does and when to use it.")
@@ -37,6 +40,7 @@ model SkillInlineContent {
 }
 
 @doc("Multipart request body for creating a skill version from files. Accepts either a single zip file or multiple individual skill files (directory upload). For zip uploads, the server extracts and validates contents. For directory uploads, files are validated as-is.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
 model CreateSkillVersionFromFilesBody {
   @doc("Skill files to upload. Upload a single zip file or multiple individual files with relative paths.")
@@ -63,6 +67,7 @@ alias DeleteSkillRequest = {
 };
 
 @doc("A skill resource.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
 model Skill {
   @doc("The unique identifier of the skill.")
@@ -86,6 +91,7 @@ model Skill {
 }
 
 @doc("A specific version of a skill.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
 model SkillVersion {
   @doc("The unique identifier of the skill version.")
@@ -175,6 +181,7 @@ alias DeleteSkillVersionRequest = {
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 @doc("A deleted skill.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
 model DeleteSkillResponse {
   @doc("The unique identifier of the deleted skill.")
@@ -189,6 +196,7 @@ model DeleteSkillResponse {
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 @doc("A deleted skill version.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
 model DeleteSkillVersionResponse {
   @doc("The unique identifier of the deleted skill version.")
@@ -206,6 +214,7 @@ model DeleteSkillVersionResponse {
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 @doc("The response body for downloading a skill package.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
 model DownloadSkillResponse {
   @doc("The media type of the returned package content.")

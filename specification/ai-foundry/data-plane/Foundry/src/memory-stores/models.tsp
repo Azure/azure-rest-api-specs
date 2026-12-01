@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "../common/service.tsp";
 import "../openai/responses/models.tsp";
 
@@ -7,6 +9,7 @@ using TypeSpec.OpenAPI;
 namespace Azure.AI.ProjectsInternal {
   using Azure.AI.Projects;
 
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   union MemoryStoreObjectType {
     memoryStore: "memory_store",
@@ -24,6 +27,7 @@ namespace Azure.AI.Projects {
   alias MemoryStoreObjectType = Azure.AI.ProjectsInternal.MemoryStoreObjectType;
 
   @doc("A memory store that can store and retrieve user memories.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model MemoryStoreObject {
     @doc("The object type, which is always 'memory_store'.")
@@ -54,6 +58,7 @@ namespace Azure.AI.Projects {
   }
 
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model DeleteMemoryStoreResponse {
     @doc("The object type. Always 'memory_store.deleted'.")
@@ -67,6 +72,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("The type of memory store implementation to use.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   union MemoryStoreKind {
     string,
@@ -77,6 +83,7 @@ namespace Azure.AI.Projects {
 
   @doc("Base definition for memory store configurations.")
   @discriminator("kind")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model MemoryStoreDefinition {
     @doc("The kind of the memory store.")
@@ -84,6 +91,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Default memory store implementation.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model MemoryStoreDefaultDefinition extends MemoryStoreDefinition {
     @doc("The kind of the memory store.")
@@ -104,6 +112,7 @@ namespace Azure.AI.Projects {
 
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
   @doc("Default memory store configurations.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model MemoryStoreDefaultOptions {
     @doc("Whether to enable user profile extraction and storage. Default is true.")
@@ -124,6 +133,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Usage statistics of a memory store operation.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model MemoryStoreOperationUsage {
     @doc("The number of embedding tokens.")
@@ -133,6 +143,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Status of a memory store update operation.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   union MemoryStoreUpdateStatus {
     string,
@@ -151,6 +162,7 @@ namespace Azure.AI.Projects {
 
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
   @doc("Provides the status of a memory store update operation.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model MemoryStoreUpdateResponse {
     @doc("The unique ID of this update request. Use this value as previous_update_id in subsequent requests to perform incremental updates.")
@@ -175,6 +187,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Memory update result.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model MemoryStoreUpdateCompletedResult {
     @doc("A list of individual memory operations that were performed during the update.")
@@ -185,6 +198,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Represents a single memory operation (create, update, or delete) performed on a memory item.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model MemoryOperation {
     @doc("The type of memory operation being performed.")
@@ -195,6 +209,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Memory operation kind.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   union MemoryOperationKind {
     string,
@@ -211,6 +226,7 @@ namespace Azure.AI.Projects {
 
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
   @doc("Memory search options.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model MemorySearchOptions {
     @doc("Maximum number of memory items to return.")
@@ -219,6 +235,7 @@ namespace Azure.AI.Projects {
 
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
   @doc("Memory search response.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model MemoryStoreSearchResponse {
     @doc("The unique ID of this search request. Use this value as previous_search_id in subsequent requests to perform incremental searches.")
@@ -232,6 +249,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("A retrieved memory item from memory search.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model MemorySearchItem {
     @doc("Retrieved memory item.")
@@ -239,6 +257,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Memory item kind.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   union MemoryItemKind {
     string,
@@ -255,6 +274,7 @@ namespace Azure.AI.Projects {
 
   @doc("A single memory item stored in the memory store, containing content and metadata.")
   @discriminator("kind")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model MemoryItem {
     @doc("The unique ID of the memory item.")
@@ -274,6 +294,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("A memory item specifically containing user profile information extracted from conversations, such as preferences, interests, and personal details.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model UserProfileMemoryItem extends MemoryItem {
     @doc("The kind of the memory item.")
@@ -281,6 +302,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("A memory item containing a summary extracted from conversations.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model ChatSummaryMemoryItem extends MemoryItem {
     @doc("The kind of the memory item.")
@@ -288,6 +310,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("A memory item containing a procedure extracted from conversations.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model ProceduralMemoryItem extends MemoryItem {
     @doc("The kind of the memory item.")
@@ -296,6 +319,7 @@ namespace Azure.AI.Projects {
 
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
   @doc("Response for deleting memories from a scope.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model MemoryStoreDeleteScopeResponse {
     @doc("The object type. Always 'memory_store.scope.deleted'.")
@@ -313,6 +337,7 @@ namespace Azure.AI.Projects {
 
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
   @doc("Response for deleting a memory item from a memory store.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model DeleteMemoryResponse {
     @doc("The object type. Always 'memory_store.item.deleted'.")

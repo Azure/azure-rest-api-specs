@@ -13,6 +13,7 @@ options:
     generate-samples: false
     custom-types-subpackage: "implementation.models"
     customization-class: customizations/src/main/java/ProjectsCustomizations.java
+    experimental-annotation: "com.azure.ai.projects.implementation.utils.Beta"
     rename-model:
       FilesFileDetails: SkillFileDetails
       UpdateAgentInsightPatchRequest: UpdateAgentInsightOptions
@@ -42,21 +43,6 @@ options:
       - "specification/ai-foundry/data-plane/Foundry/src/skills"
       - "specification/ai-foundry/data-plane/Foundry/src/toolboxes"
       - "specification/ai-foundry/data-plane/Foundry/src/tools"
-  # Exports the @extension("x-ms-foundry-meta", ...) beta entities for the Java emitter consumption
-  # - run `tsp-client sync` from package folder
-  # - run `cd TempTypeSpecFiles && npm install --no-save typespec-extension-exporter`
-  # - still from `TempTypeSpecFiles` folder, run `npx tsp compile .\sdk-java-azure-ai-projects\client.tsp --emit typespec-extension-exporter`
-  # - verify creation/update of the `customizations/beta-annotations.csv` file
-  # - run `cd .. && tsp-client generate`
-  "typespec-extension-exporter":
-    keys: x-ms-foundry-meta
-    language: java
-    output-shape: tsp-ast-input
-    output-format: csv
-    output-file: beta-annotations.csv
-    emitter-output-dir: "{cwd}/../customizations" # run npx tsp compile from within `TempTypeSpecFiles` folder
-    namespace: com.azure.ai.projects
-    manual-entries: "DataGenerationJobType::CONVERSATIONS"
 imports:
   - "@azure-tools/typespec-azure-core"
   - "@azure-tools/typespec-azure-core/experimental"

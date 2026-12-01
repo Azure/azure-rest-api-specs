@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "../common/service.tsp";
 import "../common/custom-types.tsp";
 import "../sdk-common/error.default.tsp";
@@ -2399,8 +2401,4 @@ union WebSearchToolSearchContextSizeExpandable {
 // --------------------------------------------------------------------------------
 
 // Attach the required voice-agent preview metadata to DatasetReference.
-@@TypeSpec.OpenAPI.extension(
-  DatasetReference,
-  "x-ms-foundry-meta",
-  VoiceAgentRequiredPreview
-);
+@@TypeSpec.HttpClient.experimental(DatasetReference);

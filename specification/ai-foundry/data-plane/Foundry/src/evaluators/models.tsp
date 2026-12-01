@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "@typespec/openapi";
 import "@typespec/versioning";
 
@@ -83,6 +85,7 @@ model EvaluatorDefinition {
 }
 
 @doc("Code-based evaluator definition using python code")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
 model CodeBasedEvaluatorDefinition extends EvaluatorDefinition {
   type: EvaluatorDefinitionType.code;
@@ -90,6 +93,7 @@ model CodeBasedEvaluatorDefinition extends EvaluatorDefinition {
   @doc("Inline code text for the evaluator")
   code_text?: string;
 
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{ required_previews: #[FoundryFeaturesOptInKeys.evaluations_v1_preview] }
@@ -97,6 +101,7 @@ model CodeBasedEvaluatorDefinition extends EvaluatorDefinition {
   @doc("The entry point Python file name for the uploaded evaluator code (e.g. 'answer_length_evaluator.py')")
   entry_point?: string;
 
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{ required_previews: #[FoundryFeaturesOptInKeys.evaluations_v1_preview] }
@@ -105,6 +110,7 @@ model CodeBasedEvaluatorDefinition extends EvaluatorDefinition {
   image_tag?: string;
 
   #suppress "@azure-tools/typespec-client-generator-core/csharp-no-url-suffix" "Name kept for backward compatibility"
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{ required_previews: #[FoundryFeaturesOptInKeys.evaluations_v1_preview] }
@@ -114,6 +120,7 @@ model CodeBasedEvaluatorDefinition extends EvaluatorDefinition {
 }
 
 @doc("Prompt-based evaluator")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
 model PromptBasedEvaluatorDefinition extends EvaluatorDefinition {
   type: EvaluatorDefinitionType.prompt;
@@ -131,6 +138,7 @@ const RubricScoringRequiredPreviews = #{
 };
 
 @doc("The judgment mode selected for an entire rubric. Safety rubrics use Boolean judgments with separately reported allowed and disallowed behavior metrics.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RubricScoringRequiredPreviews)
 union RubricScoringMode {
   string,
@@ -143,6 +151,7 @@ union RubricScoringMode {
 }
 
 @doc("Simple rubric scoring choices. Omission preserves existing legacy scoring.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RubricScoringRequiredPreviews)
 model RubricScoring {
   @doc("Rubric-level scoring mode. Defaults to Likert when scoring is supplied. Omitting scoring preserves existing legacy behavior.")
@@ -161,6 +170,7 @@ alias RubricDimensionResultProperties = {
 };
 
 @doc("A Boolean result for one rubric dimension.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RubricScoringRequiredPreviews)
 model BooleanRubricDimensionResult {
   ...RubricDimensionResultProperties;
@@ -170,6 +180,7 @@ model BooleanRubricDimensionResult {
 }
 
 @doc("A Likert result for one rubric dimension.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RubricScoringRequiredPreviews)
 model LikertRubricDimensionResult {
   ...RubricDimensionResultProperties;
@@ -197,6 +208,7 @@ model LikertRubricDimensionResult {
 
 @doc("Flat rubric result properties selected by the existing mode field.")
 @discriminator("mode")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RubricScoringRequiredPreviews)
 model RubricResultProperties {
   @doc("The resolved rubric scoring mode.")
@@ -204,6 +216,7 @@ model RubricResultProperties {
 }
 
 @doc("Flat result properties for explicit Boolean rubric scoring.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RubricScoringRequiredPreviews)
 model BooleanRubricResultProperties extends RubricResultProperties {
   @doc("The resolved Boolean scoring mode.")
@@ -214,6 +227,7 @@ model BooleanRubricResultProperties extends RubricResultProperties {
 }
 
 @doc("Flat result properties for explicit Likert rubric scoring.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RubricScoringRequiredPreviews)
 model LikertRubricResultProperties extends RubricResultProperties {
   @doc("The resolved Likert scoring mode.")
@@ -232,6 +246,7 @@ model Dimension {
   description: string;
 
   @doc("Safety behavior classification: true means allowed behavior and false means disallowed behavior. Required on every safety criterion instead of weight. This is not an evaluation verdict. Omit for ordinary quality criteria; omission never defaults a safety criterion to false. Preserved through edits and regeneration.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", RubricScoringRequiredPreviews)
   allowed?: boolean;
 
@@ -263,11 +278,13 @@ model RubricBasedEvaluatorDefinition extends EvaluatorDefinition {
   pass_threshold?: float32;
 
   @doc("Simple scoring choices. Omission preserves existing legacy scoring for existing clients. No policy version is required from the caller.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", RubricScoringRequiredPreviews)
   scoring?: RubricScoring;
 }
 
 @doc("Endpoint-based evaluator definition. The customer owns and hosts an HTTP endpoint that implements the evaluation contract. The evaluator references a Project Connection by name; the connection stores the endpoint URL and credentials (API Key or Entra ID). At execution time, the service resolves the connection to obtain the endpoint URL and authentication details, then calls the endpoint for each evaluation row.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
 model EndpointBasedEvaluatorDefinition extends EvaluatorDefinition {
   type: EvaluatorDefinitionType.endpoint;
@@ -281,6 +298,7 @@ model EndpointBasedEvaluatorDefinition extends EvaluatorDefinition {
 }
 
 @doc("Contract version for an endpoint-based evaluator.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
 union EndpointEvaluatorSchemaVersion {
   string,
@@ -368,6 +386,7 @@ model DatasetEvaluatorGenerationJobSource extends EvaluatorGenerationJobSource {
 // ============================================================================
 
 @doc("The requested evaluator generation category.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RubricScoringRequiredPreviews)
 union EvaluatorGenerationCategory {
   string,
@@ -385,6 +404,7 @@ model EvaluatorGenerationInputs {
   sources: EvaluatorGenerationJobSource[];
 
   @doc("Generation intent. Omission preserves the existing quality path. Explicitly select safety for safety generation and regeneration. Safety output uses Boolean scoring, allowed classifications, and two named violation metrics.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", RubricScoringRequiredPreviews)
   category?: EvaluatorGenerationCategory;
 
@@ -404,6 +424,7 @@ model EvaluatorGenerationInputs {
   evaluator_description?: string;
 
   @doc("Scoring choices for the generated evaluator. For quality, supplied scoring defaults to Likert; omitted weights on first creation yield equal contribution, and regeneration preserves saved choices. Omitting scoring preserves existing quality generation behavior. Safety generation resolves omitted scoring to Boolean and rejects a conflicting supplied mode; its dimensions use allowed rather than weights and its two metric results are not combined.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", RubricScoringRequiredPreviews)
   scoring?: RubricScoring;
 
@@ -521,6 +542,7 @@ model EvaluatorGenerationJob is JobLike<EvaluatorVersion, never> {
 
   @doc("Generation intent selected or inherited for this generation attempt. Omitted when no category was supplied.")
   @visibility(Lifecycle.Read)
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", RubricScoringRequiredPreviews)
   category?: EvaluatorGenerationCategory;
 
@@ -541,6 +563,7 @@ model EvaluatorGenerationJob is JobLike<EvaluatorVersion, never> {
 
   @doc("Rubric scoring selected for this generation attempt, including an inherited saved mode. Omitted for legacy generation.")
   @visibility(Lifecycle.Read)
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", RubricScoringRequiredPreviews)
   scoring?: RubricScoring;
 

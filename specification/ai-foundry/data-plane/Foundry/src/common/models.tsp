@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 namespace Azure.AI.ProjectsInternal {
   using Azure.AI.Projects;
   using Azure.Core.Experimental;
@@ -139,6 +141,7 @@ namespace Azure.AI.Projects {
    */
   alias SessionAffinityRequestHeader = {
     /** An opaque, application-owned conversation identifier. The value is not returned in the response and must not contain secrets or personally identifiable information. */
+    @TypeSpec.HttpClient.experimental
     @extension(
       "x-ms-foundry-meta",
       #{

@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
+import "@typespec/http-client";
 using TypeSpec.OpenAPI;
 using Azure.Core;
 
@@ -10,6 +11,7 @@ namespace Azure.AI.ProjectsInternal {
 
   /** Status values persisted on an AgentServer durable task record. */
   @friendlyName("AgentServerTaskStatus")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", AgentServerPersistenceContract)
   union AgentServerTaskStatus {
     string,
@@ -24,6 +26,7 @@ namespace Azure.AI.ProjectsInternal {
    * The lease is the optimistic ownership/fencing token for a single worker instance.
    */
   @friendlyName("AgentServerTaskLease")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", AgentServerPersistenceContract)
   model AgentServerTaskLease {
     /** Stable lease owner, typically scoped to the agent and session. */
@@ -46,6 +49,7 @@ namespace Azure.AI.ProjectsInternal {
    * Provenance and recovery-routing metadata for an AgentServer durable task record.
    */
   @friendlyName("AgentServerTaskSource")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", AgentServerPersistenceContract)
   model AgentServerTaskSource {
     /** Source system or producer type. */
@@ -77,6 +81,7 @@ namespace Azure.AI.ProjectsInternal {
    * Client-facing representation of an AgentServer durable task record.
    */
   @friendlyName("AgentServerTaskRecord")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", AgentServerPersistenceContract)
   model AgentServerTaskRecord {
     /** Envelope discriminator. Always `task`. */
@@ -143,6 +148,7 @@ namespace Azure.AI.ProjectsInternal {
   /** Request body for creating an AgentServer durable task record. */
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Keeping for backward compatibility."
   @friendlyName("AgentServerTaskCreateRequest")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", AgentServerPersistenceContract)
   model AgentServerTaskCreateRequest {
     /** Optional caller-supplied task identifier. If omitted, the provider generates one. */
@@ -180,6 +186,7 @@ namespace Azure.AI.ProjectsInternal {
 
   /** Structured error persisted on a task record. */
   @friendlyName("AgentServerTaskError")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", AgentServerPersistenceContract)
   model AgentServerTaskError {
     /** Error type discriminator, such as `timeout` or `retries_exhausted`. */
@@ -198,6 +205,7 @@ namespace Azure.AI.ProjectsInternal {
   /** Cursor-paged list response for AgentServer durable task records. */
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Keeping for backward compatibility."
   @friendlyName("AgentServerTaskListResponse")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", AgentServerPersistenceContract)
   model AgentServerTaskListResponse {
     /** Object discriminator. Always `list`. */

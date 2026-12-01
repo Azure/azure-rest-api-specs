@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "../common/models.tsp";
 import "../openai/evaluations/models.tsp";
 
@@ -12,6 +14,7 @@ const EvaluationTaxonomiesRequiredPreviews = #{
 
 @doc("Evaluation Taxonomy Definition")
 @resource("evaluationtaxonomies")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluationTaxonomiesRequiredPreviews)
 model EvaluationTaxonomy {
   ...AssetBase;
@@ -27,6 +30,7 @@ model EvaluationTaxonomy {
 }
 
 @doc("Type of the evaluation taxonomy input.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluationTaxonomiesRequiredPreviews)
 union EvaluationTaxonomyInputType {
   string,
@@ -40,6 +44,7 @@ union EvaluationTaxonomyInputType {
 
 @discriminator("type")
 @doc("Input configuration for the evaluation taxonomy.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluationTaxonomiesRequiredPreviews)
 model EvaluationTaxonomyInput {
   @doc("Input type of the evaluation taxonomy.")
@@ -47,6 +52,7 @@ model EvaluationTaxonomyInput {
 }
 
 @doc("Input configuration for the evaluation taxonomy when the input type is agent.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluationTaxonomiesRequiredPreviews)
 model AgentTaxonomyInput extends EvaluationTaxonomyInput {
   @doc("Input type of the evaluation taxonomy.")
@@ -60,6 +66,7 @@ model AgentTaxonomyInput extends EvaluationTaxonomyInput {
 }
 
 @doc("Taxonomy category definition.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluationTaxonomiesRequiredPreviews)
 model TaxonomyCategory {
   @doc("Unique identifier of the taxonomy category.")
@@ -82,6 +89,7 @@ model TaxonomyCategory {
 }
 
 @doc("Taxonomy sub-category definition.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluationTaxonomiesRequiredPreviews)
 model TaxonomySubCategory {
   @doc("Unique identifier of the taxonomy sub-category.")

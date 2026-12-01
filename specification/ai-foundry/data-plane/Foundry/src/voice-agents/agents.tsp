@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "@typespec/http";
 import "@typespec/openapi";
 import "@typespec/versioning";
@@ -128,6 +130,7 @@ model VoiceAgentBaseDefinition extends AgentDefinition {
 }
 
 @doc("Voice protocol; realtime includes cascaded models.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
 union VoiceAgentSubProtocol {
   realtime: "realtime",
@@ -203,6 +206,7 @@ model VoiceAgentDefinition extends VoiceAgentBaseDefinition {
   subagent_config?: VoiceAgentSubagentConfig;
 
   @doc("Optional post-call delivery configuration. After each session ends, the service notifies the configured destinations. Post-call delivery is in preview and requires `VoiceAgents=V1Preview`.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   post_call?: VoiceAgentPostCallConfig;
 }
@@ -212,6 +216,7 @@ model VoiceAgentDefinition extends VoiceAgentBaseDefinition {
   managed speech-to-speech experience using a Foundry GPT Live deployment. Establish Live voice sessions through
   `GET /agents/{agent_name}/endpoint/protocols/voice/live/sessions`. Every create or update produces a new immutable version.
   """)
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentLiveDefinition extends VoiceAgentBaseDefinition {
   @doc("Selects the Live protocol.")
@@ -240,6 +245,7 @@ model VoiceAgentLiveDefinition extends VoiceAgentBaseDefinition {
 
 @doc("Who handles delegated work for a Live voice agent.")
 @discriminator("type")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentLiveDelegation {
   @doc("The delegation owner.")
@@ -247,6 +253,7 @@ model VoiceAgentLiveDelegation {
 }
 
 @doc("Supported owners of work delegated by a Live voice agent.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 union VoiceAgentLiveDelegationType {
   @doc("The application handles delegated work.")
@@ -260,6 +267,7 @@ union VoiceAgentLiveDelegationType {
 }
 
 @doc("Delegates work to the application using native client delegation.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentLiveClientDelegation extends VoiceAgentLiveDelegation {
   ...OmitProperties<OpenAI.LiveClientDelegationParam, "type">;
@@ -267,6 +275,7 @@ model VoiceAgentLiveClientDelegation extends VoiceAgentLiveDelegation {
 }
 
 @doc("Delegates work to a Responses backend using native Responses settings.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentLiveResponsesDelegation extends VoiceAgentLiveDelegation {
   ...OmitProperties<OpenAI.LiveResponsesDelegationParam, "type">;
@@ -274,6 +283,7 @@ model VoiceAgentLiveResponsesDelegation extends VoiceAgentLiveDelegation {
 }
 
 @doc("Delegates to a same-project prompt agent using native client delegation. Requires [thinking] and/or [commentary] output sections.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentLiveManagedAgentDelegation extends VoiceAgentLiveDelegation {
   @doc("Canonical delegation type; legacy managed_prompt_agent values are returned as foundry_managed_agent.")
@@ -361,6 +371,7 @@ union VoiceAgentSoundscapeSound {
 }
 
 @doc("Post-call delivery configuration.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentPostCallConfig {
   @doc("The destinations to notify.")
@@ -373,6 +384,7 @@ model VoiceAgentPostCallConfig {
 }
 
 @doc("The type of a post-call destination.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 union VoiceAgentPostCallDestinationType {
   string,
@@ -386,6 +398,7 @@ union VoiceAgentPostCallDestinationType {
 
 @doc("A post-call destination.")
 @discriminator("type")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentPostCallDestination {
   @doc("The destination type.")
@@ -393,6 +406,7 @@ model VoiceAgentPostCallDestination {
 }
 
 @doc("An Event Grid connection that receives post-call events.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentEventGridPostCallDestination
   extends VoiceAgentPostCallDestination {
@@ -406,6 +420,7 @@ model VoiceAgentEventGridPostCallDestination
 }
 
 @doc("A routine that is dispatched with the post-call event.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentRoutinePostCallDestination
   extends VoiceAgentPostCallDestination {
@@ -420,6 +435,7 @@ model VoiceAgentRoutinePostCallDestination
 }
 
 @doc("Content that can be included in a post-call delivery.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 union VoiceAgentPostCallIncludeOption {
   string,
@@ -429,6 +445,7 @@ union VoiceAgentPostCallIncludeOption {
 }
 
 @doc("The subagent configuration mode. Additional modes may be added over time.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
 union VoiceAgentSubagentType {
   string,
@@ -445,6 +462,7 @@ union VoiceAgentSubagentType {
   delegate configurations, the service treats an omitted `subagent_type` as `delegate`.
   """)
 @discriminator("subagent_type")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
 model VoiceAgentSubagentConfig {
   @doc("The subagent mode.")
@@ -462,6 +480,7 @@ model VoiceAgentDelegateSubagentConfig extends VoiceAgentSubagentConfig {
 }
 
 @doc("Configuration for inline voice subagents that may become active through Handoff.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentInlineSubagentConfig extends VoiceAgentSubagentConfig {
   @doc("The subagent mode for inline voice subagents.")
@@ -797,6 +816,7 @@ model VoiceAgentTransferRouting {
 }
 
 @doc("The supported address formats for a system-tool transfer destination.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
 union VoiceAgentTransferDestinationType {
   @doc("An E.164 telephone number.")
@@ -1476,6 +1496,7 @@ model GenerateVoiceAgentRequest {
   tools?: VoiceAgentTool[];
 
   @doc("(Preview) When `true`, the generated voice agent is created as a draft — an editable, unpublished version the caller can review and refine before publishing it via the standard create/version path. The service defaults to `false` if a value is not specified by the caller, in which case the agent is created and published normally.")
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{

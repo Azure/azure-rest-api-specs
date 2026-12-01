@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "../openai/responses/models.tsp";
 import "../common/servicepatterns.tsp";
 import "../skills/models.tsp";
@@ -28,6 +30,7 @@ namespace Azure.AI.ProjectsInternal {
 
   /** The type of logs to stream from a container. */
   @friendlyName("ContainerLogKind")
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{
@@ -68,6 +71,7 @@ namespace Azure.AI.Projects {
     description?: string;
 
     @doc("The agent definition. This can be a prompt, workflow, hosted, external, or voice agent definition.")
+    @TypeSpec.HttpClient.experimental
     @extension("x-ms-foundry-meta", AllConditionalAgentDefinitionPreviews)
     definition: AgentDefinition;
 
@@ -75,6 +79,7 @@ namespace Azure.AI.Projects {
     blueprint_reference?: AgentBlueprintReference;
 
     @doc("(Preview) The type of digital worker (previously known as `autopilot`). If omitted, it is not a digital worker.")
+    @TypeSpec.HttpClient.experimental
     @extension(
       "x-ms-foundry-meta",
       #{
@@ -86,6 +91,7 @@ namespace Azure.AI.Projects {
     digital_worker_type?: DigitalWorkerType;
 
     @doc("(Preview) Whether this agent version is a draft (candidate) rather than a release. The service defaults to `false` if a value is not specified by the caller. Draft versions are recorded but excluded from default 'latest' resolution and are not auto-promoted.")
+    @TypeSpec.HttpClient.experimental
     @extension(
       "x-ms-foundry-meta",
       #{
@@ -132,6 +138,7 @@ namespace Azure.AI.Projects {
   }
 
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", AllConditionalAgentDefinitionPreviews)
   model CreateAgentRequest {
     @doc("""
@@ -156,6 +163,7 @@ namespace Azure.AI.Projects {
   }
 
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", AllConditionalAgentDefinitionPreviews)
   model UpdateAgentRequest {
     ...OmitProperties<
@@ -230,6 +238,7 @@ namespace Azure.AI.Projects {
     agent_endpoint?: AgentEndpointConfig;
 
     @doc("(Preview) The type of digital worker (previously known as `autopilot`). If omitted, it is not a digital worker.")
+    @TypeSpec.HttpClient.experimental
     @extension(
       "x-ms-foundry-meta",
       #{
@@ -281,6 +290,7 @@ namespace Azure.AI.Projects {
     definition: AgentDefinition;
 
     @doc("Whether this agent version is a draft (candidate) rather than a release. Draft versions are recorded but excluded from default 'latest' resolution and are not auto-promoted. Defaults to false.")
+    @TypeSpec.HttpClient.experimental
     @extension(
       "x-ms-foundry-meta",
       #{
@@ -451,6 +461,7 @@ namespace Azure.AI.Projects {
     kind: AgentKind.prompt;
 
     @doc("The managed runtime and agent loop used to execute this prompt agent.")
+    @TypeSpec.HttpClient.experimental
     @extension(
       "x-ms-foundry-meta",
       #{
@@ -469,6 +480,7 @@ namespace Azure.AI.Projects {
     instructions?: string | null;
 
     @doc("The Foundry skills available to this prompt agent. An omitted skill version is resolved and pinned when the agent version is created.")
+    @TypeSpec.HttpClient.experimental
     @extension(
       "x-ms-foundry-meta",
       #{ required_previews: #[AgentDefinitionOptInKeys.skills_v1_preview] }
@@ -519,6 +531,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("A managed runtime and agent loop used to execute a prompt agent.")
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{
@@ -535,6 +548,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("The Microsoft Copilot managed harness for prompt agents.")
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{
@@ -549,6 +563,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("The legacy GitHub Copilot managed harness retained for compatibility. Use `MicrosoftCopilotHarness` for new prompt agents.")
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{
@@ -561,6 +576,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("A reference to a versioned Foundry skill.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
   model SkillReference {
     @doc("The name of the skill.")
@@ -584,6 +600,7 @@ namespace Azure.AI.Projects {
    * see the [Migration guide](https://learn.microsoft.com/azure/foundry/agents/concepts/workflow#migration-guide).
    */
   #deprecated "deprecated"
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{
@@ -705,6 +722,7 @@ namespace Azure.AI.Projects {
       #{ protocol: "responses", version: "v0.1.1" },
       #{ protocol: "a2a", version: "v0.3.0" }
     ])
+    @TypeSpec.HttpClient.experimental
     @extension(
       "x-ms-foundry-meta",
       #{
@@ -742,6 +760,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("The container app agent definition.")
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{
@@ -892,6 +911,7 @@ namespace Azure.AI.Projects {
     It must be the sole authorization scheme, without legacy activity access_boundaries.
     Channel authentication and the project tenant check still apply. This policy does not restrict outbound messages or chat recipients.
     """)
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{
@@ -908,6 +928,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("A conversation-independent policy for delivering inbound messages to an Autopilot.")
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{
@@ -1059,6 +1080,7 @@ namespace Azure.AI.Projects {
     protocol_configuration?: ProtocolConfiguration;
 
     @doc("The authorization schemes supported by the agent endpoint")
+    @TypeSpec.HttpClient.experimental
     @extension(
       "x-ms-foundry-meta",
       #{

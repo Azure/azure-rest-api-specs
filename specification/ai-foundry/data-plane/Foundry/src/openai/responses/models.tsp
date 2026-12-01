@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "../conversations/models.tsp";
 import "../../tools/models.tsp";
 import "../../common/models.tsp";
@@ -29,6 +31,7 @@ namespace Azure.AI.ProjectsInternal {
      * Supported on Model Router endpoints (deployed or instant if supported).
      * Returns a 400 (Bad Request) error when the target is not a Model Router endpoint.
      */
+    @TypeSpec.HttpClient.experimental
     @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
     routing_config?: RoutingConfiguration;
   }
@@ -39,6 +42,7 @@ namespace Azure.AI.ProjectsInternal {
     agent_reference: AgentReference | null;
 
     /** Model selection metadata providing visibility into routing decisions. Present when the request was handled by Model Router. */
+    @TypeSpec.HttpClient.experimental
     @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
     model_selection_details?: ModelSelectionDetails;
   }
@@ -137,6 +141,7 @@ namespace Azure.AI.Projects {
      * Session affinity configuration for reusing an eligible model across requests in the same conversation.
      * If omitted, adaptive affinity is used when a supported conversation identifier is available.
      */
+    @TypeSpec.HttpClient.experimental
     @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
     session_affinity?: SessionAffinityConfiguration;
 
@@ -156,11 +161,13 @@ namespace Azure.AI.Projects {
      * This setting is request-scoped; it does not introduce stored deployment defaults.
      */
     // Naming aligns with OpenRouter's require_parameters; LiteLLM exposes the inverse as drop_params.
+    @TypeSpec.HttpClient.experimental
     @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
     require_parameters?: boolean = false;
   }
 
   /** Request settings that control Model Router session affinity. */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
   model SessionAffinityConfiguration {
     /** Controls how session affinity influences model selection for this request. When omitted, adaptive affinity is used. */
@@ -179,6 +186,7 @@ namespace Azure.AI.Projects {
 
   /** Request strategies supported by Model Router session affinity. */
   #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "The service rejects unknown request strategies with a 400 response."
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
   union SessionAffinityRequestStrategy {
     /** Attempts to reuse the model associated with the selected conversation identifier. */
@@ -218,6 +226,7 @@ namespace Azure.AI.Projects {
   alias AzureCreateResponseDetails = Azure.AI.ProjectsInternal.AzureCreateResponseDetails;
 
   /** The routing mode used by Model Router for the request. */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
   union ModelRouterMode {
     string,
@@ -234,6 +243,7 @@ namespace Azure.AI.Projects {
 
   /** A value returned in a response header from a model routing attempt. */
   #suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Pre-existing API contract; preserve the existing API and SDK union representation."
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
   union ModelRouterResponseHeaderValue {
     string,
@@ -241,6 +251,7 @@ namespace Azure.AI.Projects {
   }
 
   /** Error details returned by a model routing attempt. */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
   model ModelRouterAttemptError {
     /** A service-defined error code. */
@@ -251,6 +262,7 @@ namespace Azure.AI.Projects {
   }
 
   /** The HTTP-style result returned by a model routing attempt. */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
   model ModelRouterAttemptResult {
     /** The HTTP status code returned by the model. */
@@ -266,6 +278,7 @@ namespace Azure.AI.Projects {
   }
 
   /** A single routing attempt targeting a specific model. */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
   model ModelRouterAttempt {
     /** The model targeted in this attempt. */
@@ -276,6 +289,7 @@ namespace Azure.AI.Projects {
   }
 
   /** A single entry in the routing trace representing one inference turn. Each entry contains the latency and the ordered list of attempts for that turn. */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
   model RoutingTraceEntry {
     /** Identifier of the output item/turn this routing decision is associated with. This is omitted for Chat Completions. */
@@ -292,6 +306,7 @@ namespace Azure.AI.Projects {
   }
 
   /** Routing decision metadata from Model Router. */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
   model ModelRouterDetails {
     /** The routing mode for the request. */
@@ -305,6 +320,7 @@ namespace Azure.AI.Projects {
   }
 
   /** Effective Model Router session affinity metadata for a request. */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
   model SessionAffinityDetails {
     /** The effective session affinity strategy. */
@@ -318,6 +334,7 @@ namespace Azure.AI.Projects {
   }
 
   /** Effective strategies reported for Model Router session affinity. */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
   union SessionAffinityStrategy {
     string,
@@ -333,6 +350,7 @@ namespace Azure.AI.Projects {
   }
 
   /** Conversation identifier sources supported by Model Router session affinity. */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
   union SessionAffinitySource {
     string,
@@ -351,6 +369,7 @@ namespace Azure.AI.Projects {
   }
 
   /** Final outcomes reported for Model Router session affinity. */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
   union SessionAffinityDecision {
     string,
@@ -366,6 +385,7 @@ namespace Azure.AI.Projects {
   }
 
   /** Model selection metadata providing visibility into routing decisions. */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
   model ModelSelectionDetails {
     /** Routing decision metadata from Model Router. Present when the request was handled by Model Router. */

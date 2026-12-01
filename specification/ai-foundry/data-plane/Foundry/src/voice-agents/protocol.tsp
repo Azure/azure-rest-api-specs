@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "@typespec/http";
 import "@typespec/openapi";
 import "@azure-tools/typespec-client-generator-core";
@@ -18,6 +20,7 @@ namespace Azure.AI.ProjectsInternal {
     rtc_call_sdp_create: "rtc.call.sdp.create",
   }
 
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   union VoiceAgentServerEventTypeExtension {
     warning: "warning",
@@ -165,6 +168,7 @@ namespace Azure.AI.Projects {
   @extension("x-foundry-event-direction", "server")
   // `conversation.created` is replaced by `session.created.conversation_id`, the canonical persisted-conversation id.
   // `input_audio_buffer.dtmf_event_received` is telephony-only and excluded with the rest of the telephony call-control surface.
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   union VoiceAgentServerEvent {
     conversation_item_added: OpenAI.RealtimeServerEventConversationItemAdded,
@@ -1151,6 +1155,7 @@ namespace Azure.AI.Projects {
 
   #suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Expose the native Live client event union in OpenAPI."
   @doc("A client event sent over a GPT Live voice-agent WebSocket.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   union VoiceAgentLiveClientEvent {
     native: OpenAI.LiveClientEvent,
@@ -1158,6 +1163,7 @@ namespace Azure.AI.Projects {
 
   #suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Expose the native Live server event union in OpenAPI."
   @doc("A server event received over a GPT Live voice-agent WebSocket.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   union VoiceAgentLiveServerEvent {
     native: OpenAI.LiveServerEvent,
@@ -1173,6 +1179,7 @@ namespace Azure.AI.Projects {
   );
 
   @doc("Live session resource reported to Foundry clients. GPT Live runs native client delegation for foundry_managed_agent sessions; Foundry reports the effective owner.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveSessionResource {
     ...OmitProperties<OpenAI.LiveSessionResourceParam, "delegation">;
@@ -1182,6 +1189,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Live delegation trigger metadata reported to Foundry clients. This object contains metadata, not the task text.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveDelegationItem {
     ...OmitProperties<OpenAI.LiveDelegationItem, "target">;

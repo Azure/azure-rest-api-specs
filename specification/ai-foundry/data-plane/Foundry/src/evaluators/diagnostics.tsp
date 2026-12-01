@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "./models.tsp";
 import "../common/servicepatterns.tsp";
 
@@ -13,10 +15,12 @@ const EvaluatorDiagnosticsRequiredPreviews = #{
 @minLength(1)
 @maxLength(10)
 @pattern("^[1-9][0-9]*$")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 scalar EvaluatorVersionNumber extends string;
 
 @doc("The type of actor responsible for an evaluator lineage diagnostic.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 union EvaluatorDiagnosticActorType {
   string,
@@ -30,6 +34,7 @@ union EvaluatorDiagnosticActorType {
 
 @doc("The actor responsible for an evaluator lineage diagnostic.")
 @discriminator("type")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 model EvaluatorDiagnosticActor {
   @doc("The type of actor.")
@@ -40,6 +45,7 @@ model EvaluatorDiagnosticActor {
 }
 
 @doc("An authenticated user responsible for an evaluator lineage diagnostic.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 model UserEvaluatorDiagnosticActor extends EvaluatorDiagnosticActor {
   @doc("An authenticated user initiated the change.")
@@ -47,6 +53,7 @@ model UserEvaluatorDiagnosticActor extends EvaluatorDiagnosticActor {
 }
 
 @doc("A Foundry service component responsible for an evaluator lineage diagnostic.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 model ServiceEvaluatorDiagnosticActor extends EvaluatorDiagnosticActor {
   @doc("A Foundry service component initiated the change.")
@@ -54,6 +61,7 @@ model ServiceEvaluatorDiagnosticActor extends EvaluatorDiagnosticActor {
 }
 
 @doc("Known machine-readable classifications for evaluator diagnostic changes.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 union EvaluatorDiagnosticChangeType {
   string,
@@ -84,6 +92,7 @@ union EvaluatorDiagnosticChangeType {
 }
 
 @doc("The supported evaluator diagnostic change shapes.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 union EvaluatorDiagnosticType {
   string,
@@ -109,6 +118,7 @@ union EvaluatorDiagnosticType {
 
 @doc("The shared fields for recorded evaluator changes and health snapshots.")
 @discriminator("type")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 model EvaluatorDiagnostic {
   @doc("The stable server-assigned diagnostic identifier.")
@@ -137,6 +147,7 @@ alias EvaluatorDiagnosticActorProperties = {
 };
 
 @doc("A flat page of recorded evaluator changes and computed health snapshots.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 model CompletedEvaluatorDiagnosticsPage {
   @doc("The recorded evaluator diagnostics.")
@@ -160,16 +171,19 @@ model CompletedEvaluatorDiagnosticsPage {
 @doc("A normalized rubric-health score produced by the existing computation.")
 @minValue(0)
 @maxValue(1)
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 scalar EvaluatorHealthScore extends float64;
 
 @doc("Two zero-based indices into the health snapshot's dimension_ids array.")
 @minItems(2)
 @maxItems(2)
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 model EvaluatorHealthRedundantPair is Array<int32>;
 
 @doc("Provisional structural confidence level for computed rubric health.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 union EvaluatorHealthConfidence {
   string,
@@ -185,6 +199,7 @@ union EvaluatorHealthConfidence {
 }
 
 @doc("A snapshot of existing rubric-health computations. Missing components remain null and are not replaced with zeros.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 model EvaluatorHealthMetrics {
   @doc("The number of rubric dimensions used by the computation.")
@@ -214,6 +229,7 @@ model EvaluatorHealthMetrics {
 }
 
 @doc("Health computed during evaluator generation and retained as a historical snapshot. GET does not recompute these values after later edits.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 model HealthComputedDiagnosticChange extends EvaluatorDiagnostic {
   ...EvaluatorDiagnosticActorProperties;
@@ -228,6 +244,7 @@ model HealthComputedDiagnosticChange extends EvaluatorDiagnostic {
 }
 
 @doc("A change to one functional evaluator field.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 model EvaluatorFieldChange {
   @doc("A stable path identifying the changed field.")
@@ -242,6 +259,7 @@ model EvaluatorFieldChange {
 }
 
 @doc("A diagnostic change recording the creation of an evaluator version.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 model VersionCreatedDiagnosticChange extends EvaluatorDiagnostic {
   ...EvaluatorDiagnosticActorProperties;
@@ -256,6 +274,7 @@ model VersionCreatedDiagnosticChange extends EvaluatorDiagnostic {
 }
 
 @doc("A diagnostic change recording the addition of a rubric dimension.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 model DimensionAddedDiagnosticChange extends EvaluatorDiagnostic {
   ...EvaluatorDiagnosticActorProperties;
@@ -276,6 +295,7 @@ model DimensionAddedDiagnosticChange extends EvaluatorDiagnostic {
 }
 
 @doc("A diagnostic change recording an update to a rubric dimension.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 model DimensionUpdatedDiagnosticChange extends EvaluatorDiagnostic {
   ...EvaluatorDiagnosticActorProperties;
@@ -299,6 +319,7 @@ model DimensionUpdatedDiagnosticChange extends EvaluatorDiagnostic {
 }
 
 @doc("A diagnostic change recording the removal of a rubric dimension.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 model DimensionRemovedDiagnosticChange extends EvaluatorDiagnostic {
   ...EvaluatorDiagnosticActorProperties;
@@ -319,6 +340,7 @@ model DimensionRemovedDiagnosticChange extends EvaluatorDiagnostic {
 }
 
 @doc("A diagnostic change recording functional evaluator changes outside individual dimensions.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 model DefinitionUpdatedDiagnosticChange extends EvaluatorDiagnostic {
   ...EvaluatorDiagnosticActorProperties;
