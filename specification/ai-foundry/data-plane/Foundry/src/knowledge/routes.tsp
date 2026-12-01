@@ -7,17 +7,6 @@ using TypeSpec.OpenAPI;
 
 namespace Azure.AI.Projects;
 
-/** Existing synchronization diagnostics, including a null body when no status is available. */
-#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "The existing nullable status response is not a polymorphic model hierarchy. Preserve null without enabling experimental union-extends project-wide."
-@extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
-union KnowledgeSourceStatusResult {
-  /** Existing source synchronization diagnostics. */
-  status: KnowledgeSourceStatus,
-
-  /** No synchronization diagnostics are available. */
-  unavailable: null,
-}
-
 /** Author reusable knowledge-base definitions in the current Foundry project. */
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Preserve the managed Knowledge route structure and opaque URL continuation."
 @tag("Knowledge Bases")
@@ -202,7 +191,7 @@ interface KnowledgeSources {
     KnowledgeListResult<KnowledgeSourceListItem>
   >;
 
-  /** Read existing Search synchronization diagnostics. A null result does not establish retrieval readiness. */
+  /** Read synchronization diagnostics and optional unavailability details. A null status does not establish retrieval readiness. */
   @summary("Get knowledge source synchronization status")
   @get
   @route("/knowledge_sources/{name}/status")

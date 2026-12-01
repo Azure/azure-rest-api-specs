@@ -11824,17 +11824,17 @@ paths:
               schema:
                 type: object
                 required:
-                  - value
+                  - data
                 properties:
-                  value:
+                  data:
                     type: array
                     items:
                       $ref: '#/components/schemas/KnowledgeBase'
-                    description: The resources in the current page.
+                    description: The requested list of items.
                   next_link:
                     type: string
                     format: uri
-                    description: An opaque, project-scoped URL for the next page.
+                    description: The URL to fetch the next page of results, or absent if there are no additional pages.
                 description: One server-driven page of managed Knowledge resources.
                 x-ms-foundry-meta:
                   required_previews:
@@ -12169,17 +12169,17 @@ paths:
               schema:
                 type: object
                 required:
-                  - value
+                  - data
                 properties:
-                  value:
+                  data:
                     type: array
                     items:
                       $ref: '#/components/schemas/KnowledgeSourceListItem'
-                    description: The resources in the current page.
+                    description: The requested list of items.
                   next_link:
                     type: string
                     format: uri
-                    description: An opaque, project-scoped URL for the next page.
+                    description: The URL to fetch the next page of results, or absent if there are no additional pages.
                 description: One server-driven page of managed Knowledge resources.
                 x-ms-foundry-meta:
                   required_previews:
@@ -12484,17 +12484,17 @@ paths:
               schema:
                 type: object
                 required:
-                  - value
+                  - data
                 properties:
-                  value:
+                  data:
                     type: array
                     items:
                       $ref: '#/components/schemas/KnowledgeSourceFile'
-                    description: The resources in the current page.
+                    description: The requested list of items.
                   next_link:
                     type: string
                     format: uri
-                    description: An opaque, project-scoped URL for the next page.
+                    description: The URL to fetch the next page of results, or absent if there are no additional pages.
                 description: One server-driven page of managed Knowledge resources.
                 x-ms-foundry-meta:
                   required_previews:
@@ -12573,7 +12573,7 @@ paths:
     get:
       operationId: KnowledgeSources_getStatus
       summary: Get knowledge source synchronization status
-      description: Read existing Search synchronization diagnostics. A null result does not establish retrieval readiness.
+      description: Read synchronization diagnostics and optional unavailability details. A null status does not establish retrieval readiness.
       parameters:
         - name: Foundry-Features
           in: header
@@ -55974,8 +55974,8 @@ components:
           format: int32
           description: The number of synchronizations.
         average_synchronization_duration:
-          type: string
-          description: Average synchronization duration, in HH:MM:SS format.
+          $ref: '#/components/schemas/FoundryDurationSecondsFloat'
+          description: Average synchronization duration in seconds, including fractional seconds.
         average_items_processed_per_synchronization:
           type: integer
           format: int32
@@ -55995,9 +55995,9 @@ components:
           description: Source provisioning/synchronization status. Active does not mean a specific upload is searchable.
         synchronization_interval:
           anyOf:
-            - type: string
+            - $ref: '#/components/schemas/FoundryDurationSeconds'
             - type: 'null'
-          description: The synchronization interval, when configured.
+          description: The synchronization interval in seconds, when configured.
         current_synchronization_state:
           anyOf:
             - $ref: '#/components/schemas/KnowledgeSourceSynchronizationState'
@@ -56019,10 +56019,19 @@ components:
         required_previews:
           - Knowledge=V1Preview
     KnowledgeSourceStatusResult:
-      anyOf:
-        - $ref: '#/components/schemas/KnowledgeSourceStatus'
-        - type: 'null'
-      description: Existing synchronization diagnostics, including a null body when no status is available.
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          anyOf:
+            - $ref: '#/components/schemas/KnowledgeSourceStatus'
+            - type: 'null'
+          description: Existing diagnostics, or null when unavailable. Null does not establish retrieval readiness.
+        error:
+          $ref: '#/components/schemas/OpenAI.Error'
+          description: Details explaining unavailable diagnostics, when supplied. HTTP failures remain error responses.
+      description: Synchronization diagnostics and optional details when diagnostics are unavailable.
       x-ms-foundry-meta:
         required_previews:
           - Knowledge=V1Preview

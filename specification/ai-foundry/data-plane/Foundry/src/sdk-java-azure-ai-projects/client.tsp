@@ -621,9 +621,6 @@ model TimeZoneType {}
 @@alternateType(RoutineRunStatus, string, "java");
 @@alternateType(AgentInsightHighlightedTrace.total_tokens, int64, "java");
 
-// Java model references already support null; its emitter cannot generate a nullable response wrapper.
-@@alternateType(KnowledgeSourceStatusResult, KnowledgeSourceStatus, "java");
-
 // --------------------------------------------------------------------------------
 // OpenAI alternate types
 // --------------------------------------------------------------------------------

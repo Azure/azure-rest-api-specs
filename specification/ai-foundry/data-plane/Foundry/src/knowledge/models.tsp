@@ -1,5 +1,6 @@
 import "../common/service.tsp";
 import "../common/servicepatterns.tsp";
+import "../common/models.tsp";
 
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
@@ -416,8 +417,8 @@ model KnowledgeSourceStatus {
   /** Source provisioning/synchronization status. Active does not mean a specific upload is searchable. */
   synchronization_status?: string;
 
-  /** The synchronization interval, when configured. */
-  synchronization_interval?: string | null;
+  /** The synchronization interval in seconds, when configured. */
+  synchronization_interval?: FoundryDurationSeconds | null;
 
   /** Diagnostics for the current synchronization run. */
   current_synchronization_state?: KnowledgeSourceSynchronizationState | null;
@@ -429,6 +430,16 @@ model KnowledgeSourceStatus {
 
   /** Source-specific synchronization statistics. */
   statistics?: KnowledgeSourceStatistics | null;
+}
+
+/** Synchronization diagnostics and optional details when diagnostics are unavailable. */
+@extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
+model KnowledgeSourceStatusResult {
+  /** Existing diagnostics, or null when unavailable. Null does not establish retrieval readiness. */
+  status: KnowledgeSourceStatus | null;
+
+  /** Details explaining unavailable diagnostics, when supplied. HTTP failures remain error responses. */
+  error?: ApiError;
 }
 
 /** Diagnostics for an ongoing synchronization run. */
@@ -497,8 +508,8 @@ model KnowledgeSourceStatistics {
   /** The number of synchronizations. */
   total_synchronization: int32;
 
-  /** Average synchronization duration, in HH:MM:SS format. */
-  average_synchronization_duration: string;
+  /** Average synchronization duration in seconds, including fractional seconds. */
+  average_synchronization_duration: FoundryDurationSecondsFloat;
 
   /** Average processed items per synchronization. */
   average_items_processed_per_synchronization: int32;
@@ -506,15 +517,7 @@ model KnowledgeSourceStatistics {
 
 /** One server-driven page of managed Knowledge resources. */
 @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
-model KnowledgeListResult<T> {
-  /** The resources in the current page. */
-  @pageItems
-  value: T[];
-
-  /** An opaque, project-scoped URL for the next page. */
-  @nextLink
-  next_link?: url;
-}
+model KnowledgeListResult<T> is PagedResultWithNextLink<T>;
 
 alias KnowledgeListParameters = {
   /** The requested page size. The service can return fewer items. */
