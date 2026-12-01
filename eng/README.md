@@ -86,23 +86,17 @@ requiredness, as do pipelines with a missing or empty `TypeSpecEmitter`.
 Dedicated provisioning validation pipelines must configure the matching emitter;
 this does not create pipelines or change live pipeline settings.
 
-When a generation run updates an existing SDK PR on the same source branch, its
-description compares actual generated API-version sets, grouped by reported
-namespace. A change warning stays until generation returns to the pre-change set;
-repeating the changed set does not clear it. Comparison snapshots are stored in
-the description, inside the existing v1 ownership markers. Do not remove them.
-Missing or partial metadata produces a comparison-unavailable diagnostic, not a
-version-removal warning. An unreadable prior PR or damaged snapshot cannot
-establish that an earlier warning was resolved; restore the valid baseline to
-recover that comparison. New PRs establish their own baseline. This does not
-change API-version selection or compare against release-plan expectations.
-Pre-feature descriptions lack a completeness record: the first update reports
-comparison unavailable and records the current complete set for later runs.
-Confirmed version changes on an existing SDK PR also add the
-`spec-api-versions-changed` label, including reruns with a retained verified
-warning. When a rerun verifies that versions match the baseline, the pipeline
-removes the label. New PRs never receive it. Unknown comparisons leave the label
-unchanged. Other labels are preserved, and label failures do not block the run.
+When a generation run has a release plan, the SDK PR description compares the
+actual generated API versions, grouped by reported namespace, against the API
+version on the plan's child API Spec work item (`Custom.APISpecversion`). If any
+namespace generates a different version, a warning above the details lists those
+namespaces, and the `spec-api-versions-changed` label is added. This applies to
+new and updated PRs. When every generated version matches, the warning is omitted
+and the pipeline removes the label from an existing PR. The comparison is
+skipped, leaving the label unchanged, when there is no release plan, its API
+version is empty (as for multi-version projects), or complete generated
+metadata is unavailable. This does not change API-version selection. Other
+labels are preserved, and lookup or label failures do not block the run.
 
 ## Spec Change Policies
 

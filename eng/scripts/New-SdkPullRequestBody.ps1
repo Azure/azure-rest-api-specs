@@ -25,9 +25,6 @@ param(
     [string]$ReleasePlanJson = '{}',
     [switch]$CompareApiVersions,
     [bool]$ApiVersionsComplete = $false,
-    [string]$PreviousBody = '',
-    [ValidateSet('new', 'existing', 'unknown')]
-    [string]$PreviousPullRequestState = 'unknown',
     [switch]$PassThru
 )
 
@@ -166,7 +163,15 @@ if ($releasePlanUnavailable) {
 $comparison = $null
 if ($CompareApiVersions) {
     . (Join-Path $PSScriptRoot 'Sdk-ApiVersionComparison.ps1')
-    $comparison = New-ApiVersionComparison $parsedVersions $ApiVersionsComplete $PreviousBody $PreviousPullRequestState
+    $releasePlanApiVersion = $null
+    if ($releasePlan.Contains('apiVersion')) {
+        if ($releasePlan['apiVersion'] -is [string]) {
+            $releasePlanApiVersion = $releasePlan['apiVersion']
+        } else {
+            Write-MetadataWarning 'The release plan API version must be a string; API version comparison is skipped.'
+        }
+    }
+    $comparison = New-ApiVersionComparison $parsedVersions $ApiVersionsComplete $releasePlanApiVersion
 }
 
 $body = @(
@@ -176,7 +181,6 @@ $body = @(
     ''
     '> [!NOTE]'
     '> This pull request was generated automatically.'
-    if ($null -ne $comparison -and $comparison.note) { '>'; "> $($comparison.note)" }
     ''
     '| Detail | Value |'
     '| :--- | :--- |'
@@ -184,7 +188,6 @@ $body = @(
     ''
     '> [!IMPORTANT]'
     '> Complete the [SDK release prerequisites](https://eng.ms/docs/products/azure-developer-experience/develop/sdk-release/sdk-release-prerequisites) before release.'
-    if ($null -ne $comparison) { $comparison.metadata }
     '<!-- azsdk-autopr-description:v1:end -->'
 ) -join "`n"
 
