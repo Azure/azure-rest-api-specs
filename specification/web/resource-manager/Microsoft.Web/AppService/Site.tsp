@@ -708,6 +708,7 @@ interface Sites {
    * Description for Restores a web app.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: web app storage migration uses its existing PUT action route."
   @summary("Restores a web app.")
   @put
   @action("migrate")
