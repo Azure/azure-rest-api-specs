@@ -64,7 +64,7 @@ interface KnowledgeBases {
       @body knowledge_base: KnowledgeBase;
     },
     {
-      @statusCode statusCode: 200;
+      @statusCode statusCode: 200 | 201;
 
       /** The saved definition's ETag. */
       @header("ETag") etag?: string;
