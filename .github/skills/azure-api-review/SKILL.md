@@ -117,12 +117,15 @@ rationale records material non-identity differences (for example, shifted line
 number, top-level versus inline surface, human origin, or missing marker) and
 states why they do not make the finding new. Line movement does not make a
 finding new, but it does select the action. Apply this precedence:
-`CLARIFY-CONFLICT` for incompatible guidance, the applicable line-shift action
-for a shifted inline anchor, `SKIP-COVERED` for other actionable coverage, then
-`POST-NEW`. Use these canonical actions:
+`CLARIFY-CONFLICT` for incompatible guidance, `SKIP-COVERED` for a verified
+addressed approval exception with unchanged scope even if its anchor shifted,
+the applicable line-shift action for an active finding at a shifted inline
+anchor, `SKIP-COVERED` for other actionable coverage, then `POST-NEW`. Use these
+canonical actions:
 
 - `SKIP-COVERED`: actionable prior feedback already covers the same finding.
-  No matching inline anchor shifted. Do not post another standalone finding.
+  No matching inline anchor shifted, or the shared addressed-exception
+  criteria are verified with unchanged scope. Do not post another standalone finding.
   Use the literal `SKIP-COVERED` token even for human-authored top-level
   comments, review bodies, resolved threads, or marker-free feedback.
 - `REPLY-LINE-SHIFT`: a human-origin inline finding still applies at a moved
@@ -198,7 +201,7 @@ files, and reference files are designed and maintained:
    upstream guidance (RPC contract, Azure REST API Guidelines, ARM
    wiki) changes. When that happens, a maintainer refreshes the
    affected instruction/reference files, updates the `Upstream
-alignment` date, and the change propagates through all
+   alignment` date, and the change propagates through all
    cross-references automatically.
 
 ## Normative strength and documented rationale
@@ -366,21 +369,21 @@ consumption.
   with that skill's maintainers. A rule flagged by the reviewer agent
   should not contradict guidance given by the authoring agent.
 - **Formatting:** After editing any `.md` file under `skills/` or
-  `agents/`, run `npm run format` from the `.github/` directory
-  (Prettier). Note: instruction files (`*instructions.md`) are excluded
-  from Prettier via `.prettierignore` and do not need formatting.
+  `agents/`, run `pnpm format` from the `.github/` directory
+  (Oxfmt). Note: instruction files (`*instructions.md`) are excluded
+  via the root `.oxfmtrc.json` and do not need formatting.
 
 ## Repository Documentation
 
 These documents in this repo provide additional context:
 
-- [Breaking changes guidelines](../../../documentation/Breaking%20changes%20guidelines.md)
+- [Breaking changes policy](https://aka.ms/AzBreakingChangesPolicy)
 - [Uniform versioning](../../../documentation/uniform-versioning.md)
-- [Directory structure](../../../documentation/directory-structure.md)
+- [Directory structure](https://aka.ms/azsdk/spec-dirs)
 - [OpenAPI authoring automated guidelines](../../../documentation/openapi-authoring-automated-guidelines.md)
-- [Swagger extensions](../../../documentation/swagger-extensions.md)
+- [Swagger extensions](https://github.com/Azure/autorest/blob/main/docs/extensions/readme.md)
 - [CI fix guide](../../../documentation/ci-fix.md)
-- [TypeSpec dev process](../../../documentation/typespec-rest-api-dev-process.md)
+- [TypeSpec dev process](../../../documentation/contributing/typespec-development-process.md)
 
 ## Relationship to Instruction Files
 

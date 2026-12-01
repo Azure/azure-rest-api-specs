@@ -9,6 +9,11 @@ updates:
       default-days: 7
     exclude-paths:
       - ".github/workflows/*.lock.{yaml,yml}"
+    groups:
+      actions-minor-patch:
+        patterns:
+          - "*"
+        update-types: ["minor", "patch"]
   - package-ecosystem: "npm"
     directories:
       - "/"
@@ -49,10 +54,15 @@ updates:
       typespec:
         patterns:
           - "*typespec*"
-      eslint:
+      oxlint:
         patterns:
-          - "*eslint*"
+          - "oxlint*"
     versioning-strategy: increase-if-necessary
+    # Dependency updates under eng/common should only come from sync PRs
+    # from Azure/azure-sdk-tools.
+    # https://github.com/Azure/azure-sdk-tools/blob/main/doc/common/common_engsys.md
+    exclude-paths:
+      - "eng/common/**"
   - package-ecosystem: "npm"
     directories:
       - "/.github"
@@ -65,10 +75,4 @@ updates:
     ignore:
       # Updated manually to align with minimum supported Node version
       - dependency-name: "@types/node"
-      # Points to "github:actions/github-script" since package isn't published to npmjs
-      - dependency-name: "@types/github-script"
-    groups:
-      eslint:
-        patterns:
-          - "*eslint*"
     versioning-strategy: increase-if-necessary

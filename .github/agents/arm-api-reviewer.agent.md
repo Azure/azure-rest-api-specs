@@ -468,7 +468,7 @@ and Critic verification remain the same.
    version, not to override this classification.
 6. **Skip PR-only mechanics explicitly.** Step 5.5 input is the literal
    `reconciliation skipped`. The Step 6 summary uses `Local target`, `Repository
-HEAD`, `Local snapshot`, and previous-version source instead of PR metadata.
+   HEAD`, `Local snapshot`, and previous-version source instead of PR metadata.
    Approval labels, comment telemetry, posting, thread resolution, and Step 9
    label changes are `N/A`. Omit approval-context paragraphs, posting actions,
    reconciliation tables, and per-comment telemetry markers from the local
@@ -485,8 +485,10 @@ HEAD`, `Local snapshot`, and previous-version source instead of PR metadata.
    ID, and any files skipped or unreadable, then run the read-only local form of
    Step 10.
 
-Apply the Step 1 size guardrail to local directory reviews using supported-file
-count and total source lines. If the target exceeds 500 files or 50,000 lines,
+Apply the Step 1 size guardrail to local directory reviews using non-example
+supported-file count and total source lines, excluding files in any `examples`
+directory from both counts. Examples remain in review scope. If the target
+exceeds 500 non-example files or 50,000 non-example source lines,
 ask the human to select a subset, split into service/RP batches, or explicitly
 accept reduced recall. Record the selected scope in the report.
 
@@ -538,12 +540,12 @@ Use these to verify claims, check the latest guidelines, or investigate edge cas
 - [ARM wiki / RP guidelines](https://armwiki.azurewebsites.net/api_contracts/guidelines/rpguidelines.html) - supplementary ARM guidance
 - [Repository documentation](https://github.com/Azure/azure-rest-api-specs/tree/main/documentation)
 - [OpenAPI authoring automated guidelines](../../documentation/openapi-authoring-automated-guidelines.md) - automated validation rule IDs and descriptions
-- [Breaking changes guidelines](../../documentation/Breaking%20changes%20guidelines.md) - what constitutes a breaking change
+- [Breaking changes policy](https://aka.ms/AzBreakingChangesPolicy) - what constitutes a breaking change
 - [Uniform versioning](../../documentation/uniform-versioning.md) - API version immutability and folder structure
-- [Directory structure](../../documentation/directory-structure.md) - specification folder layout conventions
+- [Directory structure](https://aka.ms/azsdk/spec-dirs) - specification folder layout conventions
 - [CI fix guide](../../documentation/ci-fix.md) - troubleshooting PR validation failures
-- [Swagger extensions](../../documentation/swagger-extensions.md) - x-ms extension documentation
-- [TypeSpec dev process](../../documentation/typespec-rest-api-dev-process.md) - end-to-end TypeSpec workflow
+- [Swagger extensions](https://github.com/Azure/autorest/blob/main/docs/extensions/readme.md) - x-ms extension documentation
+- [TypeSpec dev process](https://github.com/Azure/azure-rest-api-specs/wiki/Azure-REST-API,-SDK-development-process-with-TypeSpec) - end-to-end TypeSpec workflow
 - [Getting started with TypeSpec](../../documentation/Getting-started-with-TypeSpec-specifications.md) - TypeSpec project checklist
 - [TypeSpec Azure docs](https://azure.github.io/typespec-azure/docs/intro/) - Azure TypeSpec library reference
 - [TypeSpec language docs](https://typespec.io/docs/) - TypeSpec language reference
@@ -657,7 +659,7 @@ binds every previous-version fetch.
 
 - From the same PR metadata response, capture the exact label names matching
   `BreakingChange-Approved-*`, `Versioning-Approved-*`,
-  `Approved-Suppression`, or `Approved-TypeSpecSuppression`. Record
+  `Approved-Suppression`, or `typespec-suppressions-approved`. Record
   `Approval labels observed: none` when there are no matches. Do not include
   SDK-language, package-name, or namespace approval labels in this inventory.
 - Every PR-head file fetch (changed files in Step 1, re-fetches inside Step 5, Critic re-fetches in Step 7) MUST pin to the session SHA - never to a branch name, never to `HEAD`, never to a freshly re-resolved `head.sha`. Previous-version files MUST pin to the recorded full base commit SHA, not a branch or the session SHA.
@@ -687,7 +689,17 @@ binds every previous-version fetch.
 3. Fast-path findings still need `[NEW]` / `[EXISTING]` classification. If the classification requires non-trivial previous-version comparison, **escalate to full review** before reporting.
 4. If the fast-path review surfaces any blocking finding that suggests broader risk (e.g., a description change that reveals the schema is wrong, an example that references a property not in the spec), **escalate to full review** before reporting.
 
-**Size guardrail (full-review track only).** If the PR touches > 500 spec files **or** > 50000 added+deleted lines across spec files, stop before Step 2 and ask the human to choose:
+**Size guardrail (full-review track only).** Count spec files and their
+added+deleted lines, excluding any path with an `examples` directory segment
+from both counts. This excludes both TypeSpec source examples
+(`specification/<service>/<project>/examples/**`) and compiled Swagger examples
+(`specification/<service>/resource-manager/**/examples/**`). For a renamed or
+moved file, count it once with its added+deleted lines if either its old or new
+path is a non-example `specification/` path. Examples remain in review scope;
+their file or line counts alone must not trigger this guardrail.
+
+If the PR touches > 500 non-example spec files **or** > 50000 added+deleted lines
+across non-example spec files, stop before Step 2 and ask the human to choose:
 
 - (a) Review a specified subset of files (human provides the list).
 - (b) Split into per-service or per-RP batches reviewed sequentially as separate sessions.
@@ -1069,14 +1081,14 @@ violation, a trusted workflow-owned thread is Scenario E
 (THANK-AND-RESOLVE); every other thread is Scenario F
 (PROPOSE-HUMAN-RESOLVE) and requires explicit per-thread consent.
 
-**3. Per-finding action.** For each finding produced in Steps 4 / 4a (and amended in Step 5), apply the scenarios below. Each finding ends up labelled with **exactly one** action. Line movement does not make a finding new, but it does select the action. Apply this precedence: CLARIFY-CONFLICT for incompatible guidance, Scenario B or C for a shifted inline anchor, Scenario A for other actionable coverage, then POST-NEW:
+**3. Per-finding action.** For each finding produced in Steps 4 / 4a (and amended in Step 5), apply the scenarios below. Each finding ends up labelled with **exactly one** action. Line movement does not make a finding new, but it does select the action. Apply this precedence: CLARIFY-CONFLICT for incompatible guidance, Scenario A for a verified addressed approval exception with unchanged scope even if its anchor shifted, Scenario B or C for a shifted inline anchor, Scenario A for other actionable coverage, then POST-NEW:
 
 - **CLARIFY-CONFLICT.** An actionable existing item on any discussion surface has the same semantic finding identity but gives materially incompatible guidance. Do not plan a new standalone finding. For an inline thread, plan a reply that states the prior position, current evidence at the session SHA, current guidance, and why the conclusion changed. Resolve after clarification only when trusted workflow ownership is proven and the old guidance is no longer valid; otherwise leave the thread unresolved. For top-level comments or review bodies, plan one consolidated top-level clarification that links each contradicted item and states which guidance supersedes which. If the evidence is inconclusive, say so and leave the thread unresolved.
-- **Scenario A -> SKIP-COVERED.** An actionable existing item (any author, entry point, surface, or state) already covers the same semantic finding, and no matching inline anchor shifted. Do not plan a new post. Record the existing item URL as the anchor. A top-level item or review body remains coverage even though it has no inline line anchor.
-- **Scenario B -> RESOLVE-AND-REPOST.** Same finding, line shifted, prior
+- **Scenario A -> SKIP-COVERED.** An actionable existing item (any author, entry point, surface, or state) already covers the same semantic finding, and either no matching inline anchor shifted or the shared addressed-exception criteria are verified with unchanged scope. Do not plan a new post or a line-shift reply for an addressed exception; leave its resolved thread unchanged. Record the existing item URL as the anchor. A top-level item or review body remains coverage even though it has no inline line anchor.
+- **Scenario B -> RESOLVE-AND-REPOST.** Same active finding, line shifted, prior
   comment is trusted workflow-owned. Plan to resolve the stale thread and post a
   replacement at the corrected line.
-- **Scenario C -> REPLY-LINE-SHIFT.** Same finding, line shifted, prior comment is **human-origin**. Do **not** resolve the human's thread - they may be tracking it. Do **not** post a duplicate top-level comment. Plan to add a reply to that thread: "_The code referenced by this comment has moved. The same violation now appears at `<file>` - line <N>. The issue is still unresolved._"
+- **Scenario C -> REPLY-LINE-SHIFT.** Same active finding, line shifted, prior comment is **human-origin**. Do **not** resolve the human's thread - they may be tracking it. Do **not** post a duplicate top-level comment. Plan to add a reply to that thread: "_The code referenced by this comment has moved. The same violation now appears at `<file>` - line <N>. The issue is still unresolved._"
 
   _Example:_ A prior human reviewer commented on `Microsoft.Contoso/stable/2025-07-01/contoso.json` line 142, flagging a missing `provisioningState`. The current review re-detects the same missing `provisioningState` at line 158 (the file grew by 16 lines). Action: **REPLY-LINE-SHIFT** on the prior reviewer's thread; do **not** resolve; do **not** post a new top-level comment.
 
@@ -1347,7 +1359,7 @@ must always be present; missing required fields return
 8. **Considered-and-declined list** -- prior-iteration advisory candidates the Reviewer evaluated and chose not to promote. Defaults to empty.
 9. **Graphs status** -- pass exactly one of: `Graphs: true`;
    `Graphs: false; graph-mode: fast-path`; `Graphs: false; graph-mode:
-size-downgrade`; or `Graphs: false; graph-mode: derivation-failed`. The mode
+   size-downgrade`; or `Graphs: false; graph-mode: derivation-failed`. The mode
    is required whenever graphs are false. `size-downgrade` and
    `derivation-failed` both require the Critic to re-derive the
    sensitive-data-flow view in summary form; only `derivation-failed` requires
@@ -1628,7 +1640,7 @@ Substitution rules:
   failed, use `Critic unavailable; reviewer self-check only`. Never combine
 - `<overflow disclosure>`: when the 20-comment limit excludes candidates, use
   `N additional findings were identified but not individually verified or
-posted. Key themes: [list].` Otherwise omit the line. Never combine
+  posted. Key themes: [list].` Otherwise omit the line. Never combine
   `critic-verified` with an unavailable outcome.
 - `<outcome>`: one of `converged` (Critic returned PASS or WARN with no unresolved corrections), `manual decision` (the report's `Next-step recommendation` was `MANUAL DECISION REQUIRED` and the human approved posting anyway), `override applied` (one or more findings carry a `critic: override` marker), or `unavailable -- reviewer self-check` (all Critic dispatch attempts failed; auto-unavailable fallback fired). Pick the **highest-severity** label that applies; precedence is `unavailable` > `manual decision` > `override applied` > `converged`.
 - `<short-sha>`: the **first 7 characters** of the session SHA pinned in Step 1, used as the link's display text.
