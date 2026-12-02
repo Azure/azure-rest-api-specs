@@ -661,8 +661,9 @@ namespace Azure.AI.Projects {
 
   @doc("""
     The external agent definition. Represents a third-party agent hosted outside Foundry (for example, on GCP or AWS).
-    Registration is metadata-only: Foundry records the agent definition to light up observability experiences (traces, evaluations)
-    over customer-emitted OpenTelemetry data.
+    Foundry records the agent definition to light up observability experiences (traces, evaluations)
+    over customer-emitted OpenTelemetry data. When `invocation` is provided, Foundry can also call the agent's
+    endpoint, for example to run evaluations against it. Foundry never hosts the external runtime.
     """)
   model ExternalAgentDefinition extends AgentDefinition {
     kind: AgentKind.external;
@@ -675,6 +676,42 @@ namespace Azure.AI.Projects {
       The resolved value is always echoed on read.
       """)
     otel_agent_id?: string;
+
+    @doc("""
+      Optional configuration that allows Foundry to invoke the external agent. When omitted, the agent is
+      registered for trace-based experiences only and Foundry never calls it.
+      """)
+    invocation?: ExternalAgentInvocationConfiguration;
+  }
+
+  @doc("Configuration that allows Foundry to invoke an external agent endpoint.")
+  model ExternalAgentInvocationConfiguration {
+    @doc("""
+      The id (or name) of the Foundry project connection that holds the endpoint URL, additional headers,
+      authentication settings and, for the `rest` protocol, the request body JSON Schema. Credentials are
+      never part of the agent definition. A connection can be shared by multiple external agents.
+      """)
+    connection_id: string;
+
+    @doc("The protocol Foundry uses when sending requests to the external agent endpoint.")
+    protocol: ExternalAgentInvocationProtocol;
+  }
+
+  @doc("The protocol Foundry uses to invoke an external agent. Foundry always sends an HTTP POST with a JSON body.")
+  union ExternalAgentInvocationProtocol {
+    string,
+
+    @doc("""
+      The OpenAI Responses API. Foundry sends a standard Responses request to the configured endpoint and
+      reads the agent output from the response. No customer-supplied schema is required.
+      """)
+    responses: "responses",
+
+    @doc("""
+      A generic REST API whose request body is described by the JSON Schema stored in the connection.
+      The agent output is read from the agent's traces, matched by `otel_agent_id`, rather than from the response body.
+      """)
+    rest: "rest",
   }
 
   @doc("The hosted agent definition.")

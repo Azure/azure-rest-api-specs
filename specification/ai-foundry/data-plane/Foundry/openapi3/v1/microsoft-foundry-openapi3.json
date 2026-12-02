@@ -46633,6 +46633,10 @@
           "otel_agent_id": {
             "type": "string",
             "description": "The OpenTelemetry agent identifier used to attribute customer-emitted spans to this Foundry agent.\nSpans must include the attribute `gen_ai.agent.id = <otel_agent_id>` to appear under this registration.\nDefaults to the top-level agent name when omitted. Provide an explicit value only for migration scenarios\nwhere the running external agent already emits a stable id that differs from the Foundry agent name.\nThe resolved value is always echoed on read."
+          },
+          "invocation": {
+            "$ref": "#/components/schemas/ExternalAgentInvocationConfiguration",
+            "description": "Optional configuration that allows Foundry to invoke the external agent. When omitted, the agent is\nregistered for trace-based experiences only and Foundry never calls it."
           }
         },
         "allOf": [
@@ -46640,7 +46644,40 @@
             "$ref": "#/components/schemas/AgentDefinition"
           }
         ],
-        "description": "The external agent definition. Represents a third-party agent hosted outside Foundry (for example, on GCP or AWS).\nRegistration is metadata-only: Foundry records the agent definition to light up observability experiences (traces, evaluations)\nover customer-emitted OpenTelemetry data."
+        "description": "The external agent definition. Represents a third-party agent hosted outside Foundry (for example, on GCP or AWS).\nFoundry records the agent definition to light up observability experiences (traces, evaluations)\nover customer-emitted OpenTelemetry data. When `invocation` is provided, Foundry can also call the agent's\nendpoint, for example to run evaluations against it. Foundry never hosts the external runtime."
+      },
+      "ExternalAgentInvocationConfiguration": {
+        "type": "object",
+        "required": [
+          "connection_id",
+          "protocol"
+        ],
+        "properties": {
+          "connection_id": {
+            "type": "string",
+            "description": "The id (or name) of the Foundry project connection that holds the endpoint URL, additional headers,\nauthentication settings and, for the `rest` protocol, the request body JSON Schema. Credentials are\nnever part of the agent definition. A connection can be shared by multiple external agents."
+          },
+          "protocol": {
+            "$ref": "#/components/schemas/ExternalAgentInvocationProtocol",
+            "description": "The protocol Foundry uses when sending requests to the external agent endpoint."
+          }
+        },
+        "description": "Configuration that allows Foundry to invoke an external agent endpoint."
+      },
+      "ExternalAgentInvocationProtocol": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "responses",
+              "rest"
+            ]
+          }
+        ],
+        "description": "The protocol Foundry uses to invoke an external agent. Foundry always sends an HTTP POST with a JSON body."
       },
       "FabricDataAgentToolCall": {
         "type": "object",
