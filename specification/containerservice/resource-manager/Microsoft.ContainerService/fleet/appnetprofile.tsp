@@ -16,8 +16,8 @@ model AppNetProfile
   is Azure.ResourceManager.ProxyResource<AppNetProfileProperties> {
   ...ResourceNameParameter<
     AppNetProfile,
-    KeyName = "appnetProfileName",
-    SegmentName = "appnetProfiles",
+    KeyName = "appNetProfileName",
+    SegmentName = "appNetProfiles",
     NamePattern = "^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$"
   >;
   ...EntityTagProperty;
@@ -32,8 +32,7 @@ model AppNetProfileProperties {
 
   @doc("""
     Selects Fleet members using key/value label expressions with the `=` operator.
-    An omitted selector or an empty `byLabel` selects no members. PUT replaces the selector.
-    Membership changes take effect only when the apply operation is called.
+    An omitted selector or an empty `byLabel` selects no members.
     """)
   @visibility(Lifecycle.Create, Lifecycle.Read)
   memberSelector?: MemberSelector;
@@ -99,11 +98,6 @@ interface AppNetProfiles {
       IfNoneMatchParameters<AppNetProfile>
   >;
 
-  @doc("""
-    Deletes the AppNet profile, its AppNet memberships, and its associated AppNet resource.
-    The AKS clusters are not deleted. After these resources are removed, the empty managed
-    resource group is deleted if no remaining Fleet resource or pending operation requires it.
-    """)
   delete is ArmResourceDeleteWithoutOkAsync<
     AppNetProfile,
     BaseParameters<AppNetProfile> & IfMatchParameters<AppNetProfile>

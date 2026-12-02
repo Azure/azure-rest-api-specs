@@ -496,7 +496,7 @@
         "x-ms-long-running-operation": true
       }
     },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/appnetProfiles": {
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/appNetProfiles": {
       "get": {
         "operationId": "AppNetProfiles_ListByFleet",
         "tags": [
@@ -548,7 +548,7 @@
         }
       }
     },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/appnetProfiles/{appnetProfileName}": {
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/appNetProfiles/{appNetProfileName}": {
       "get": {
         "operationId": "AppNetProfiles_Get",
         "tags": [
@@ -576,7 +576,7 @@
             "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
           },
           {
-            "name": "appnetProfileName",
+            "name": "appNetProfileName",
             "in": "path",
             "description": "The name of the AppNetProfile",
             "required": true,
@@ -653,7 +653,7 @@
             "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
           },
           {
-            "name": "appnetProfileName",
+            "name": "appNetProfileName",
             "in": "path",
             "description": "The name of the AppNetProfile",
             "required": true,
@@ -719,7 +719,7 @@
         "tags": [
           "AppNetProfiles"
         ],
-        "description": "Deletes the AppNet profile, its AppNet memberships, and its associated AppNet resource.\nThe AKS clusters are not deleted. After these resources are removed, the empty managed\nresource group is deleted if no remaining Fleet resource or pending operation requires it.",
+        "description": "Delete a AppNetProfile",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
@@ -749,7 +749,7 @@
             "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
           },
           {
-            "name": "appnetProfileName",
+            "name": "appNetProfileName",
             "in": "path",
             "description": "The name of the AppNetProfile",
             "required": true,
@@ -793,7 +793,7 @@
         "x-ms-long-running-operation": true
       }
     },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/appnetProfiles/{appnetProfileName}/apply": {
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/appNetProfiles/{appNetProfileName}/apply": {
       "post": {
         "operationId": "AppNetProfiles_Apply",
         "tags": [
@@ -829,7 +829,7 @@
             "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
           },
           {
-            "name": "appnetProfileName",
+            "name": "appNetProfileName",
             "in": "path",
             "description": "The name of the AppNetProfile",
             "required": true,
@@ -4080,7 +4080,7 @@
         },
         "memberSelector": {
           "$ref": "#/definitions/MemberSelector",
-          "description": "Selects Fleet members using key/value label expressions with the `=` operator.\nAn omitted selector or an empty `byLabel` selects no members. PUT replaces the selector.\nMembership changes take effect only when the apply operation is called.",
+          "description": "Selects Fleet members using key/value label expressions with the `=` operator.\nAn omitted selector or an empty `byLabel` selects no members.",
           "x-ms-mutability": [
             "read",
             "create"
