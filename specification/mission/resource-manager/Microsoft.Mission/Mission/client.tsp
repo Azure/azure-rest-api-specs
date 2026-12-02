@@ -4,56 +4,6 @@ import "@azure-tools/typespec-client-generator-core";
 using Azure.ClientGenerator.Core;
 using Microsoft.Mission;
 
-// Keep both networking contracts usable when the C# SDK retains all API versions.
-namespace Microsoft.Mission {
-  @doc("Request to check address-space availability with either networking contract.")
-  model CompatibleCheckAddressSpaceAvailabilityRequest {
-    ...OmitProperties<
-      CheckAddressSpaceAvailabilityRequest,
-      "enclaveVirtualNetwork"
-    >;
-
-    @doc("Information about the enclave virtual network for the 2026-04-01 API.")
-    @TypeSpec.Versioning.removed(Microsoft.Mission.Versions.v2026_10_01_preview)
-    enclaveVirtualNetwork?: EnclaveVirtualNetworkModel;
-  }
-
-  @doc("Virtual Enclave resource properties supporting both networking contracts.")
-  model CompatibleVirtualEnclaveProperties {
-    ...OmitProperties<VirtualEnclaveProperties, "enclaveVirtualNetwork">;
-
-    @doc("Virtual network configuration for the 2026-04-01 API.")
-    @TypeSpec.Versioning.removed(Microsoft.Mission.Versions.v2026_10_01_preview)
-    enclaveVirtualNetwork?: EnclaveVirtualNetworkModel;
-  }
-
-  @doc("Virtual Enclave patchable properties supporting both networking contracts.")
-  model CompatibleVirtualEnclavePatchProperties {
-    ...OmitProperties<VirtualEnclavePatchProperties, "enclaveVirtualNetwork">;
-
-    @doc("Virtual network configuration for the 2026-04-01 API.")
-    @TypeSpec.Versioning.removed(Microsoft.Mission.Versions.v2026_10_01_preview)
-    enclaveVirtualNetwork?: EnclaveVirtualNetworkModel;
-  }
-}
-
-@@alternateType(
-  CheckAddressSpaceAvailabilityRequest,
-  Microsoft.Mission.CompatibleCheckAddressSpaceAvailabilityRequest,
-  "csharp"
-);
-
-@@alternateType(
-  VirtualEnclaveProperties,
-  Microsoft.Mission.CompatibleVirtualEnclaveProperties,
-  "csharp"
-);
-@@alternateType(
-  VirtualEnclavePatchProperties,
-  Microsoft.Mission.CompatibleVirtualEnclavePatchProperties,
-  "csharp"
-);
-
 @@clientName(
   GovernedServiceItemOption,
   "VirtualEnclaveGovernedServiceItemOption",
@@ -170,11 +120,6 @@ namespace Microsoft.Mission {
 @@clientName(
   LegacyApprovalSettings,
   "VirtualEnclaveLegacyApprovalSettings",
-  "csharp"
-);
-@@clientName(
-  LegacyApprovalSettingsPatchProperties,
-  "VirtualEnclaveLegacyApprovalSettingsPatch",
   "csharp"
 );
 @@clientName(ApprovalStatus, "VirtualEnclaveApprovalStatus", "csharp");
