@@ -246,6 +246,7 @@ using PureStorage.Block;
   "csharp"
 );
 @@clientName(LinkSaaSRequest, "PureStorageBlockLinkSaaSContent", "csharp");
+@@clientName(Reservations.latestLinkedSaaS, "getLatestLinkedSaaS", "csharp");
 @@clientName(
   SaaSOperationGroup.activateResource,
   "activatePureStorageSaaSResource",
