@@ -358,17 +358,17 @@ model Session {
   /** The Unix timestamp in seconds when the Session was created. */
   @encode("unixTimestamp", int64)
   @visibility(Lifecycle.Read)
-  created_at: utcDateTime;
+  created_at: FoundryTimestamp;
 
   /** The Unix timestamp in seconds when the Session was last accessed. */
   @encode("unixTimestamp", int64)
   @visibility(Lifecycle.Read)
-  last_accessed_at: utcDateTime;
+  last_accessed_at: FoundryTimestamp;
 
   /** The Unix timestamp in seconds when an idle or failed Session becomes eligible for cleanup. Active turns are not swept. */
   @encode("unixTimestamp", int64)
   @visibility(Lifecycle.Read)
-  expires_at: utcDateTime;
+  expires_at: FoundryTimestamp;
 }
 
 /** A Managed Session list entry. Use GET Session for configuration, status, Environment and usage. */
@@ -376,7 +376,7 @@ model Session {
 @example(#{
   agent_session_id: "ses_example",
   agent_name: "release-notes",
-  created_at: utcDateTime.fromISO("2026-11-05T18:00:00Z"),
+  created_at: FoundryTimestamp.fromISO("2026-11-05T18:00:00Z"),
   last_accessed_at: null,
   expires_at: null,
 })
@@ -389,12 +389,12 @@ model SessionSummary {
   /** Last activity as Unix seconds, or null when the activity record is unavailable. */
   @encode("unixTimestamp", int64)
   @visibility(Lifecycle.Read)
-  last_accessed_at: utcDateTime | null;
+  last_accessed_at: FoundryTimestamp | null;
 
   /** Cleanup eligibility as Unix seconds, or null when the activity record is unavailable. */
   @encode("unixTimestamp", int64)
   @visibility(Lifecycle.Read)
-  expires_at: utcDateTime | null;
+  expires_at: FoundryTimestamp | null;
 }
 
 /** A page of Managed Session resources, with null cursors for an empty page. */

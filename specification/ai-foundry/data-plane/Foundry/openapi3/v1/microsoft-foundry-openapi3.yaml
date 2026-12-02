@@ -97430,18 +97430,21 @@ components:
           $ref: '#/components/schemas/SessionError'
           description: Failure details when the Session cannot be restored.
         created_at:
+          $ref: '#/components/schemas/FoundryTimestamp'
           type: integer
-          format: unixtime
+          format: int64
           description: The Unix timestamp in seconds when the Session was created.
           readOnly: true
         last_accessed_at:
+          $ref: '#/components/schemas/FoundryTimestamp'
           type: integer
-          format: unixtime
+          format: int64
           description: The Unix timestamp in seconds when the Session was last accessed.
           readOnly: true
         expires_at:
+          $ref: '#/components/schemas/FoundryTimestamp'
           type: integer
-          format: unixtime
+          format: int64
           description: The Unix timestamp in seconds when an idle or failed Session becomes eligible for cleanup. Active turns are not swept.
           readOnly: true
       description: A Managed Session, returned by creation even when Environment preparation or a turn is still in progress.
@@ -103170,8 +103173,9 @@ components:
           type: string
           description: Service-generated opaque Session ID used unchanged as the existing session_id route parameter. Callers cannot select or reuse this ID at creation.
         created_at:
+          $ref: '#/components/schemas/FoundryTimestamp'
           type: integer
-          format: unixtime
+          format: int64
           description: The Unix timestamp in seconds when the Session was created.
           readOnly: true
         agent_name:
@@ -103179,15 +103183,17 @@ components:
           description: The owning Agent's project-local name.
         last_accessed_at:
           anyOf:
-            - type: integer
-              format: unixtime
+            - $ref: '#/components/schemas/FoundryTimestamp'
+              type: integer
+              format: int64
             - type: 'null'
           description: Last activity as Unix seconds, or null when the activity record is unavailable.
           readOnly: true
         expires_at:
           anyOf:
-            - type: integer
-              format: unixtime
+            - $ref: '#/components/schemas/FoundryTimestamp'
+              type: integer
+              format: int64
             - type: 'null'
           description: Cleanup eligibility as Unix seconds, or null when the activity record is unavailable.
           readOnly: true

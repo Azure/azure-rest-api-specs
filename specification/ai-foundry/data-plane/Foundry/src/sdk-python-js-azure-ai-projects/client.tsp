@@ -398,7 +398,7 @@ namespace PythonSessionCompatibility {
   /**
    * A Hosted or Managed Session returned by the shared Session operations.
    * Both expose agent_session_id and version_indicator. Managed Sessions also
-   * expose agent, agent_name and runtime state. Fields absent from the service
+   * expose agent_definition, agent_name and runtime state. Fields absent from the service
    * response remain unset.
    */
   model AgentSessionResult {
@@ -435,10 +435,7 @@ namespace PythonSessionCompatibility {
       SessionSummary,
       "agent_session_id" | "created_at" | "last_accessed_at" | "expires_at"
     >;
-    ...OptionalProperties<PickProperties<
-      SessionSummary,
-      "object" | "agent_name"
-    >>;
+    ...OptionalProperties<PickProperties<SessionSummary, "agent_name">>;
     ...OptionalProperties<OmitProperties<
       AgentSessionResource,
       "agent_session_id" | "created_at" | "last_accessed_at" | "expires_at"

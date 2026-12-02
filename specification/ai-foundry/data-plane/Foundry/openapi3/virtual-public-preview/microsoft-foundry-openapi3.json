@@ -115997,20 +115997,23 @@
             "description": "Failure details when the Session cannot be restored."
           },
           "created_at": {
+            "$ref": "#/components/schemas/FoundryTimestamp",
             "type": "integer",
-            "format": "unixtime",
+            "format": "int64",
             "description": "The Unix timestamp in seconds when the Session was created.",
             "readOnly": true
           },
           "last_accessed_at": {
+            "$ref": "#/components/schemas/FoundryTimestamp",
             "type": "integer",
-            "format": "unixtime",
+            "format": "int64",
             "description": "The Unix timestamp in seconds when the Session was last accessed.",
             "readOnly": true
           },
           "expires_at": {
+            "$ref": "#/components/schemas/FoundryTimestamp",
             "type": "integer",
-            "format": "unixtime",
+            "format": "int64",
             "description": "The Unix timestamp in seconds when an idle or failed Session becomes eligible for cleanup. Active turns are not swept.",
             "readOnly": true
           }
@@ -125315,8 +125318,9 @@
             "description": "Service-generated opaque Session ID used unchanged as the existing session_id route parameter. Callers cannot select or reuse this ID at creation."
           },
           "created_at": {
+            "$ref": "#/components/schemas/FoundryTimestamp",
             "type": "integer",
-            "format": "unixtime",
+            "format": "int64",
             "description": "The Unix timestamp in seconds when the Session was created.",
             "readOnly": true
           },
@@ -125327,8 +125331,9 @@
           "last_accessed_at": {
             "anyOf": [
               {
+                "$ref": "#/components/schemas/FoundryTimestamp",
                 "type": "integer",
-                "format": "unixtime"
+                "format": "int64"
               },
               {
                 "type": "null"
@@ -125340,8 +125345,9 @@
           "expires_at": {
             "anyOf": [
               {
+                "$ref": "#/components/schemas/FoundryTimestamp",
                 "type": "integer",
-                "format": "unixtime"
+                "format": "int64"
               },
               {
                 "type": "null"
