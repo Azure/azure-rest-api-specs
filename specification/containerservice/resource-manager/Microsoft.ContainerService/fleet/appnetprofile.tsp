@@ -23,6 +23,9 @@ model AppNetProfile
   ...EntityTagProperty;
 }
 
+@@minLength(AppNetProfile.name, 1);
+@@maxLength(AppNetProfile.name, 63);
+
 @doc("The properties of an AppNet profile.")
 @added(Versions.v2027_02_02_preview)
 model AppNetProfileProperties {
