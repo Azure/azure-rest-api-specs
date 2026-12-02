@@ -252,6 +252,7 @@ interface GatewayContracts {
   /**
    * Fetches trace collected by gateway.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listTrace response contract for backward compatibility."
   listTrace is ArmResourceActionSync<
     GatewayContract,
     GatewayListTraceContract,
