@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "@typespec/http";
 import "@typespec/openapi";
 import "@typespec/versioning";
@@ -137,6 +139,7 @@ model SessionComputeVolume {
 }
 
 @doc("A compute attached to a hosted agent session.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", SessionComputeRequiredPreviews)
 @removed(Versions.v1)
 model SessionCompute {
@@ -217,6 +220,7 @@ model SessionComputeExecRequest {
 }
 
 @doc("The result of a one-shot command run inside a session compute.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", SessionComputeRequiredPreviews)
 @removed(Versions.v1)
 model SessionComputeExecResult {
@@ -281,6 +285,7 @@ model SessionComputePortRequest {
 }
 
 @doc("A port exposed from a session compute through the Foundry proxy.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", SessionComputeRequiredPreviews)
 @removed(Versions.v1)
 model SessionComputePort {
@@ -354,6 +359,7 @@ union SessionComputeEgressManagedBy {
 }
 
 @doc("A summary of the egress policy in force for a session compute. Rule patterns are never returned.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", SessionComputeRequiredPreviews)
 @removed(Versions.v1)
 model SessionComputeEgressPolicy {

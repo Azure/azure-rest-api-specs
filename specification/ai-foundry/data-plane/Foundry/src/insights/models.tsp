@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "../common/models.tsp";
 
 using TypeSpec.Rest;
@@ -12,6 +14,7 @@ const InsightsRequiredPreviews = #{
 
 @doc("The response body for cluster insights.")
 @resource("insights")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model Insight {
   @doc("The unique identifier for the insights report.")
@@ -39,6 +42,7 @@ model Insight {
 }
 
 @doc("Configuration of the model used in the insight generation.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model InsightModelConfiguration {
   @doc("The model deployment to be evaluated. Accepts either the deployment name alone or with the connection name as '{connectionName}/<modelDeploymentName>'.")
@@ -48,6 +52,7 @@ model InsightModelConfiguration {
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 @doc("The request of the insights report.")
 @discriminator("type")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model InsightRequest {
   @doc("The type of request.")
@@ -56,6 +61,7 @@ model InsightRequest {
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 @doc("Insights on set of Evaluation Results")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model EvaluationRunClusterInsightRequest extends InsightRequest {
   @doc("The type of insights request.")
@@ -73,6 +79,7 @@ model EvaluationRunClusterInsightRequest extends InsightRequest {
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 @doc("Insights on set of Agent Evaluation Results")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model AgentClusterInsightRequest extends InsightRequest {
   @doc("The type of request.")
@@ -87,6 +94,7 @@ model AgentClusterInsightRequest extends InsightRequest {
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 @doc("Evaluation Comparison Request")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model EvaluationComparisonInsightRequest extends InsightRequest {
   @doc("The type of request.")
@@ -103,6 +111,7 @@ model EvaluationComparisonInsightRequest extends InsightRequest {
 }
 
 @doc("The request of the insights.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 union InsightType {
   string,
@@ -118,6 +127,7 @@ union InsightType {
 }
 
 @doc("Metadata about the insights.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model InsightsMetadata {
   @doc("The timestamp when the insights were created.")
@@ -129,6 +139,7 @@ model InsightsMetadata {
 
 @doc("The result of the insights.")
 @discriminator("type")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model InsightResult {
   @doc("The type of insights result.")
@@ -136,6 +147,7 @@ model InsightResult {
 }
 
 @doc("Insights from the evaluation comparison.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model EvaluationComparisonInsightResult extends InsightResult {
   @doc("The type of insights result.")
@@ -149,6 +161,7 @@ model EvaluationComparisonInsightResult extends InsightResult {
 }
 
 @doc("Comparison results for treatment runs against the baseline.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model EvalRunResultComparison {
   @doc("Name of the testing criteria.")
@@ -168,6 +181,7 @@ model EvalRunResultComparison {
 }
 
 @doc("Summary statistics of a metric in an evaluation run.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model EvalRunResultSummary {
   @doc("The evaluation run ID.")
@@ -184,6 +198,7 @@ model EvalRunResultSummary {
 }
 
 @doc("Metric comparison for a treatment against the baseline.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model EvalRunResultCompareItem {
   @doc("The treatment run ID.")
@@ -203,6 +218,7 @@ model EvalRunResultCompareItem {
 }
 
 @doc("Treatment Effect Type.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 union TreatmentEffectType {
   @doc("Not enough samples to determine treatment effect.")
@@ -224,6 +240,7 @@ union TreatmentEffectType {
 }
 
 @doc("Insights from the cluster analysis.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model ClusterInsightResult {
   @doc("Summary of the insights report.")
@@ -256,6 +273,7 @@ model ClusterInsightResult {
 }
 
 @doc("Insights from the evaluation run cluster analysis.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model EvaluationRunClusterInsightResult extends InsightResult {
   @doc("The type of insights result.")
@@ -265,6 +283,7 @@ model EvaluationRunClusterInsightResult extends InsightResult {
 }
 
 @doc("Insights from the agent cluster analysis.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model AgentClusterInsightResult extends InsightResult {
   @doc("The type of insights result.")
@@ -274,6 +293,7 @@ model AgentClusterInsightResult extends InsightResult {
 }
 
 @doc("Summary of the error cluster analysis.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model InsightSummary {
   @doc("Total number of samples analyzed.")
@@ -293,6 +313,7 @@ model InsightSummary {
 }
 
 @doc("Token usage for cluster analysis")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model ClusterTokenUsage {
   @doc("input token usage")
@@ -306,6 +327,7 @@ model ClusterTokenUsage {
 }
 
 @doc("Coordinates for the analysis chart.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model ChartCoordinate {
   @doc("X-axis coordinate.")
@@ -319,6 +341,7 @@ model ChartCoordinate {
 }
 
 @doc("The type of sample used in the analysis.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 union SampleType {
   @doc("A sample from the evaluation result.")
@@ -329,6 +352,7 @@ union SampleType {
 
 @doc("A sample from the analysis.")
 @discriminator("type")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model InsightSample {
   @doc("The unique identifier for the analysis sample.")
@@ -345,6 +369,7 @@ model InsightSample {
 }
 
 @doc("A sample from the evaluation result.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model EvaluationResultSample extends InsightSample {
   @doc("Evaluation Result Sample Type")
@@ -355,6 +380,7 @@ model EvaluationResultSample extends InsightSample {
 }
 
 @doc("Result of the evaluation.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model EvalResult {
   @doc("name of the check")
@@ -371,6 +397,7 @@ model EvalResult {
 }
 
 @doc("A cluster of analysis samples.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model InsightCluster {
   @doc("The id of the analysis cluster.")

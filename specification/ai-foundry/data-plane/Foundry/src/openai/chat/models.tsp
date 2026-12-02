@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "../../common/models.tsp";
 
 using Azure.Core.Experimental;
@@ -28,6 +30,7 @@ namespace Azure.AI.Projects {
       user_security_context?: AzureUserSecurityContext,
 
       /** Per-request configuration for Model Router inference calls. */
+      @TypeSpec.HttpClient.experimental
       @extension(
         "x-ms-foundry-meta",
         #{
@@ -44,6 +47,7 @@ namespace Azure.AI.Projects {
     OpenAI.CreateChatCompletionResponse,
     {
       /** Model selection metadata providing visibility into routing decisions. Present when the request was handled by Model Router. */
+      @TypeSpec.HttpClient.experimental
       @extension(
         "x-ms-foundry-meta",
         #{

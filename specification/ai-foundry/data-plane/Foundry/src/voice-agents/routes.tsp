@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "../common/models.tsp";
 import "../agents/models.tsp";
 import "./models.tsp";
@@ -112,6 +114,7 @@ interface VoiceAgentWebSocket {
 }
 
 /** A successful Live WebSocket upgrade. */
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentLiveWebSocketUpgradeResult {
   @statusCode

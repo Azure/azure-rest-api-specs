@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "../common/models.tsp";
 import "../common/servicepatterns.tsp";
 
@@ -28,6 +30,7 @@ union DataGenerationJobType {
   simulation_seed: "simulation_seed",
 
   @doc("Reconstruction of existing traced conversations for evaluation. This is a preview feature, not synthetic conversation simulation.")
+  @TypeSpec.HttpClient.experimental
   conversations: "conversations",
 }
 
@@ -66,6 +69,7 @@ model EvaluationDataGenerationJobInputs extends DataGenerationJobInputs {
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 @doc("Caller-supplied inputs for a supervised fine-tuning data generation job. This is a preview feature.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", DataGenerationJobsRequiredPreviews)
 model SupervisedFineTuningDataGenerationJobInputs
   extends DataGenerationJobInputs {
@@ -78,6 +82,7 @@ model SupervisedFineTuningDataGenerationJobInputs
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 @doc("Caller-supplied inputs for a reinforcement fine-tuning data generation job. This is a preview feature.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", DataGenerationJobsRequiredPreviews)
 model ReinforcementFineTuningDataGenerationJobInputs
   extends DataGenerationJobInputs {
@@ -104,6 +109,7 @@ model EvaluationDataGenerationJobOutputConfiguration {
 }
 
 @doc("File output configuration for a supervised fine-tuning data generation job. This is a preview feature.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", DataGenerationJobsRequiredPreviews)
 model SupervisedFineTuningDataGenerationJobOutputConfiguration {
   @doc("Filename to assign to the generated fine-tuning file.")
@@ -117,6 +123,7 @@ model SupervisedFineTuningDataGenerationJobOutputConfiguration {
 }
 
 @doc("File output configuration for a reinforcement fine-tuning data generation job. This is a preview feature.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", DataGenerationJobsRequiredPreviews)
 model ReinforcementFineTuningDataGenerationJobOutputConfiguration {
   @doc("Filename to assign to the generated fine-tuning file.")
@@ -208,6 +215,7 @@ model EvaluationDataGenerationJob extends DataGenerationJob {
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 @doc("Supervised fine-tuning data generation job resource. This is a preview feature.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", DataGenerationJobsRequiredPreviews)
 model SupervisedFineTuningDataGenerationJob extends DataGenerationJob {
   @doc("The scenario of the data generation job, which is Supervised Fine-tuning preview for this model.")
@@ -219,6 +227,7 @@ model SupervisedFineTuningDataGenerationJob extends DataGenerationJob {
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 @doc("Reinforcement fine-tuning data generation job resource. This is a preview feature.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", DataGenerationJobsRequiredPreviews)
 model ReinforcementFineTuningDataGenerationJob extends DataGenerationJob {
   @doc("The scenario of the data generation job, which is Reinforcement Fine-tuning preview for this model.")
@@ -236,6 +245,7 @@ model DataGenerationJobOutput {
 }
 
 @doc("Azure OpenAI file output for a data generation job. This is a preview feature.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", DataGenerationJobsRequiredPreviews)
 model FileDataGenerationJobOutput extends DataGenerationJobOutput {
   @doc("Azure OpenAI file output.")
@@ -362,11 +372,13 @@ model TracesDataGenerationJobConfiguration
   ...DataGenerationRedactionOptions;
 
   @doc("Whether to generate test-case rubric dimensions for each captured turn sample. This is a preview feature requiring the `Foundry-Features: DataGenerationJobs=V1Preview` request header. When true, requires a nonempty `model_options.model`.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", DataGenerationJobsRequiredPreviews)
   generate_test_case_rubric?: boolean;
 }
 
 @doc("The configuration for reconstructing existing traced conversations for evaluation, not synthetic conversation simulation. This preview requires `scenario` to be `evaluation`, sources of type `traces`, and the `Foundry-Features: DataGenerationJobs=V1Preview` request header. Conversation-level sampling is implicit; `sample_level` is not supported. Existing trace selection, annotations, and output dataset row schemas are unchanged. Create, get, and list responses preserve `type: conversations`. The service enforces the scenario, source, and conditional model-options requirements. Conversation-level output rows contain `test_case_id`, `messages`, `tool_definitions`, and `metadata`. A successful optional description adds `test_case_description`. If description generation fails, the row is retained with safe row-level status and error metadata, without raw provider or model error bodies.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", DataGenerationJobsRequiredPreviews)
 model ConversationsDataGenerationJobConfiguration
   extends DataGenerationJobConfiguration {
@@ -401,6 +413,7 @@ model SimulationSeedDataGenerationJobConfiguration
 }
 
 @doc("The configuration for a data generation job with ToolUse type. This is a preview feature used only for fine-tuning scenarios.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", DataGenerationJobsRequiredPreviews)
 model ToolUseFineTuningDataGenerationJobConfiguration
   extends DataGenerationJobConfiguration {
@@ -465,6 +478,7 @@ model FileDataGenerationJobSource extends DataGenerationJobSource {
 }
 
 @doc("The supported question types for SimpleQnA data generation jobs used for fine-tuning scenarios. This is a preview feature.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", DataGenerationJobsRequiredPreviews)
 union SimpleQnAFineTuningQuestionType {
   string,

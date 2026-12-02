@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "../memory-stores/models.tsp";
 
 using Azure.Core.Experimental;
@@ -155,6 +157,7 @@ namespace Azure.AI.Projects {
   };
 
   @doc("A customer-configurable Microsoft Copilot built-in tool.")
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{
@@ -181,6 +184,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("The default enablement setting for Microsoft Copilot built-in tools.")
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{
@@ -195,6 +199,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("An enablement override for a Microsoft Copilot built-in tool.")
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{
@@ -212,6 +217,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Configuration overrides for Microsoft Copilot built-in tools.")
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{
@@ -265,6 +271,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("The legacy GitHub Copilot toolset retained for compatibility. Use `MicrosoftCopilotToolsetPreview` for new integrations.")
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{
@@ -391,6 +398,7 @@ namespace Azure.AI.Projects {
   /**
    * The fabric data agent tool parameters.
    */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model FabricDataAgentToolParameters {
     /**
@@ -404,6 +412,7 @@ namespace Azure.AI.Projects {
   /**
    * The input definition information for a Microsoft Fabric tool as used to configure an agent.
    */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model MicrosoftFabricPreviewTool extends OpenAI.Tool {
     /**
@@ -420,6 +429,7 @@ namespace Azure.AI.Projects {
   /**
    * The sharepoint grounding tool parameters.
    */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model SharepointGroundingToolParameters {
     /**
@@ -433,6 +443,7 @@ namespace Azure.AI.Projects {
   /**
    * The input definition information for a sharepoint tool as used to configure an agent.
    */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model SharepointPreviewTool extends OpenAI.Tool {
     /**
@@ -545,6 +556,7 @@ namespace Azure.AI.Projects {
   /**
    * The input definition information for a Bing custom search tool as used to configure an agent.
    */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model BingCustomSearchPreviewTool extends OpenAI.Tool {
     /**
@@ -565,6 +577,7 @@ namespace Azure.AI.Projects {
    * See https://aka.ms/bat/docs for more information on Browser automation tool.
    */
   #deprecated "This legacy Browser Automation tool is deprecated and is no longer available. Please use the latest Browser Automation tool instead. See https://aka.ms/bat/docs."
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model BrowserAutomationPreviewTool extends OpenAI.Tool {
     /**
@@ -860,6 +873,7 @@ namespace Azure.AI.Projects {
   /**
    * The bing custom search tool parameters.
    */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model BingCustomSearchToolParameters {
     /**
@@ -873,6 +887,7 @@ namespace Azure.AI.Projects {
   /**
    * A bing custom search configuration.
    */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model BingCustomSearchConfiguration {
     /**
@@ -992,6 +1007,7 @@ namespace Azure.AI.Projects {
   /**
    * An agent implementing the A2A protocol.
    */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model A2APreviewTool extends OpenAI.Tool {
     /**
@@ -1022,6 +1038,7 @@ namespace Azure.AI.Projects {
   /**
    * A WorkIQ server-side tool.
    */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model WorkIQPreviewTool extends OpenAI.Tool {
     /**
@@ -1038,6 +1055,7 @@ namespace Azure.AI.Projects {
   /**
    * A FabricIQ server-side tool.
    */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model FabricIQPreviewTool extends OpenAI.Tool {
     /**
@@ -1071,6 +1089,7 @@ namespace Azure.AI.Projects {
   /**
    * A WebIQ server-side tool.
    */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model WebIQPreviewTool extends OpenAI.Tool {
     /**
@@ -1099,6 +1118,7 @@ namespace Azure.AI.Projects {
   /**
    * A tool for integrating memories into the agent.
    */
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model MemorySearchPreviewTool extends OpenAI.Tool {
     /**
@@ -1229,6 +1249,7 @@ namespace Azure.AI.Projects {
   // ==============================================================================
 
   @doc("A SharePoint grounding tool call.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model SharepointGroundingToolCall extends OpenAI.OutputItem {
     type: "sharepoint_grounding_preview_call";
@@ -1244,6 +1265,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("The output of a SharePoint grounding tool call.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model SharepointGroundingToolCallOutput extends OpenAI.OutputItem {
     type: "sharepoint_grounding_preview_call_output";
@@ -1295,6 +1317,7 @@ namespace Azure.AI.Projects {
   // ==============================================================================
 
   @doc("A Bing custom search tool call.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model BingCustomSearchToolCall extends OpenAI.OutputItem {
     type: "bing_custom_search_preview_call";
@@ -1310,6 +1333,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("The output of a Bing custom search tool call.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model BingCustomSearchToolCallOutput extends OpenAI.OutputItem {
     type: "bing_custom_search_preview_call_output";
@@ -1399,6 +1423,7 @@ namespace Azure.AI.Projects {
   // ==============================================================================
 
   @doc("A Fabric data agent tool call.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model FabricDataAgentToolCall extends OpenAI.OutputItem {
     type: "fabric_dataagent_preview_call";
@@ -1414,6 +1439,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("The output of a Fabric data agent tool call.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model FabricDataAgentToolCallOutput extends OpenAI.OutputItem {
     type: "fabric_dataagent_preview_call_output";
@@ -1471,6 +1497,7 @@ namespace Azure.AI.Projects {
   // ==============================================================================
 
   @doc("An A2A (Agent-to-Agent) tool call.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model A2AToolCall extends OpenAI.OutputItem {
     type: "a2a_preview_call";
@@ -1489,6 +1516,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("The output of an A2A (Agent-to-Agent) tool call.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model A2AToolCallOutput extends OpenAI.OutputItem {
     type: "a2a_preview_call_output";
@@ -1511,6 +1539,7 @@ namespace Azure.AI.Projects {
   // ==============================================================================
 
   @doc("A memory search tool call.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model MemorySearchToolCall extends OpenAI.OutputItem {
     type: "memory_search_call";
@@ -1523,6 +1552,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("A memory command tool call.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model MemoryCommandToolCall extends OpenAI.OutputItem {
     type: "memory_command_preview_call";
@@ -1538,6 +1568,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("The output of a memory command tool call.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", PreviewTool)
   model MemoryCommandToolCallOutput extends OpenAI.OutputItem {
     type: "memory_command_preview_call_output";

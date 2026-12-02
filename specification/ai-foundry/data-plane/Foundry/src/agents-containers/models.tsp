@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "../common/models.tsp";
 import "../agents/models.tsp";
 
@@ -11,6 +13,7 @@ namespace Azure.AI.ProjectsInternal {
 
   @friendlyName("AgentContainerOperationStatus")
   @doc("Status of the container operation for a specific version of an agent.")
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{
@@ -35,6 +38,7 @@ namespace Azure.AI.ProjectsInternal {
 
   @friendlyName("AgentContainerStatus")
   @doc("Status of the container of a specific version of an agent.")
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{
@@ -73,6 +77,7 @@ namespace Azure.AI.ProjectsInternal {
 
   @friendlyName("AgentContainerOperationError")
   @doc("The error details of the container operation, if any.")
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{
@@ -94,6 +99,7 @@ namespace Azure.AI.ProjectsInternal {
 
   @friendlyName("AgentContainerOperationObject")
   @doc("The container operation for a specific version of an agent.")
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{
@@ -124,6 +130,7 @@ namespace Azure.AI.ProjectsInternal {
 
   @friendlyName("AgentContainerObject")
   @doc("The details of the container of a specific version of an agent.")
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{
@@ -172,6 +179,7 @@ namespace Azure.AI.ProjectsInternal {
 
   @friendlyName("ContainerReplica")
   @doc("Information about a container replica.")
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{
@@ -193,6 +201,7 @@ namespace Azure.AI.ProjectsInternal {
 
   @friendlyName("ContainerDetails")
   @doc("Detailed information about the container.")
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{
@@ -221,6 +230,7 @@ namespace Azure.AI.ProjectsInternal {
     updated_on: utcDateTime;
   }
 
+  @TypeSpec.HttpClient.experimental
   @extension(
     "x-ms-foundry-meta",
     #{

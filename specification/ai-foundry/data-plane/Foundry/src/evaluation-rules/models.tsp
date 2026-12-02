@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "../common/models.tsp";
 import "../openai/evaluations/models.tsp";
 import "../schedules/models.tsp";
@@ -57,6 +59,7 @@ model ContinuousEvaluationRuleAction extends EvaluationRuleAction {
 }
 
 /** Preview form of `azure_ai_traces`. Returned only for rules backed by existing preview schedules; rejected on create and update. */
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", AllConditionalEvaluationRuleActionPreviews)
 model TracesPreviewEvalRunDataSource extends EvalRunDataSource {
   /** The type of data source, always `azure_ai_traces_preview`. */
@@ -66,6 +69,7 @@ model TracesPreviewEvalRunDataSource extends EvalRunDataSource {
 }
 
 /** Preview form of `azure_ai_trace_data_source`. Returned only for rules backed by existing preview schedules; rejected on create and update. */
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", AllConditionalEvaluationRuleActionPreviews)
 model TraceSourcePreviewEvalRunDataSource extends EvalRunDataSource {
   /** The type of data source, always `azure_ai_trace_data_source_preview`. */
@@ -75,6 +79,7 @@ model TraceSourcePreviewEvalRunDataSource extends EvalRunDataSource {
 }
 
 /** Preview form of `azure_ai_user_conversation_simulation`. Returned only for rules backed by existing preview schedules; rejected on create and update. */
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", AllConditionalEvaluationRuleActionPreviews)
 model UserConversationSimulationPreviewEvalRunDataSource
   extends EvalRunDataSource {
@@ -166,6 +171,7 @@ model HumanEvaluationRuleAction extends EvaluationRuleAction {
 }
 
 @doc("Evaluation rule action for human evaluation.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", AllConditionalEvaluationRuleActionPreviews)
 model HumanEvaluationPreviewRuleAction extends EvaluationRuleAction {
   type: EvaluationRuleActionType.humanEvaluationPreview;
@@ -212,6 +218,7 @@ model EvaluationRule {
   description?: string;
 
   @doc("Definition of the evaluation rule action.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", AllConditionalEvaluationRuleActionPreviews)
   action: EvaluationRuleAction;
 

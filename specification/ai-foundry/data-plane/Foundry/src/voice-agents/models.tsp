@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "@typespec/http";
 import "@typespec/openapi";
 import "@azure-tools/typespec-azure-core";
@@ -168,6 +170,7 @@ namespace Azure.AI.Projects {
   // ---------------------------------------------------------------------------
 
   @doc("Persisted guidance accepted by Live. The service populates commentary, thinking, or both. Agent delegation section markers are removed before storage.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveDelegationResultItem {
     @doc("Guidance for Live to communicate to the user.")
@@ -178,6 +181,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Delegation owner. Foundry agent targets use native client delegation upstream.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   union VoiceAgentLiveDelegationTarget {
     string,
@@ -187,6 +191,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Persisted delegation outcome, not speech or playback status.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   union VoiceAgentLiveDelegationStatus {
     string,
@@ -198,6 +203,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("A Live session persisted when effective store is true. Uses voice-conversation lifecycle and retention; items are retrieved separately.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveConversation {
     ...OmitProperties<VoiceConversation, "usage">;
@@ -207,6 +213,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("The kind of a persisted Live conversation item.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   union VoiceAgentLiveConversationItemType {
     string,
@@ -217,6 +224,7 @@ namespace Azure.AI.Projects {
 
   @doc("A stored speech segment or delegation. Speech segments are not native turns or proof of playback; delegation results are separate from spoken transcripts.")
   @discriminator("type")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveConversationItem {
     @doc("The persisted item kind.")
@@ -227,6 +235,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("A stored user speech segment.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveInputConversationItem
     extends VoiceAgentLiveConversationItem {
@@ -240,6 +249,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("A stored assistant speech segment.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveOutputConversationItem
     extends VoiceAgentLiveConversationItem {
@@ -254,6 +264,7 @@ namespace Azure.AI.Projects {
 
   @doc("A stored delegation using native fields with Foundry-specific targets. Its id is the native delegation ID.")
   @discriminator("target")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveDelegationConversationItem
     extends VoiceAgentLiveConversationItem {
@@ -268,6 +279,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Results supplied by the application for client delegation.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveClientDelegationConversationItem
     extends VoiceAgentLiveDelegationConversationItem {
@@ -281,6 +293,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Stored Responses delegation output, separate from Live speech.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveResponsesDelegationConversationItem
     extends VoiceAgentLiveDelegationConversationItem {
@@ -291,6 +304,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Stored prompt-agent delegation state and accepted results.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveFoundryManagedAgentDelegationItem
     extends VoiceAgentLiveDelegationConversationItem {
@@ -549,6 +563,7 @@ namespace Azure.AI.Projects {
   @doc("Trimmed E.164 caller number or restricted `^\\+...$` pattern. Start with a nonzero digit/[1-9], then ASCII digits, single-digit classes/ranges and repeats (1-15); matches have 2-15 digits. Other syntax and reversed ranges/bounds are rejected.")
   @maxLength(256)
   @pattern("^(?:\\+[1-9][0-9]{1,14}|\\^\\\\\\+(?:[1-9]|\\[1-9\\])(?:(?:[0-9]|\\[[0-9](?:-[0-9])?\\])(?:\\{(?:[1-9]|1[0-5])(?:,(?:[1-9]|1[0-5]))?\\})?)+\\$)$")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   scalar SipAllowedCallingNumber extends string;
 
@@ -564,6 +579,7 @@ namespace Azure.AI.Projects {
   scalar TelephonyTransferTargetName extends string;
 
   @doc("A telephony provider supported by an agent binding. Known values are stable; additional values may be added over time.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   union TelephonyProvider {
     string,
@@ -663,6 +679,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Inbound binding using a same-project SipInbound connection for authentication/network restrictions. Creation does not prove regional runtime readiness.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model SipTelephonyBinding extends TelephonyBinding {
     @doc("The SIP provider.")
@@ -728,6 +745,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("An inbound SIP binding returned in a list, including its current entity tag.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model SipTelephonyBindingListItem extends TelephonyBindingListItem {
     @doc("The SIP provider.")
@@ -1397,6 +1415,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Extensible endpoint address kinds. Address type describes the endpoint independently of the provider.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   union TelephonyAddressType {
     string,
@@ -1445,6 +1464,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("SIP/SIPS transfer address, subject to provider validation. SIP outbound sources and recipients use phone_number, not SIP URIs.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model SipAddress extends TelephonyAddress {
     @doc("The SIP address type.")

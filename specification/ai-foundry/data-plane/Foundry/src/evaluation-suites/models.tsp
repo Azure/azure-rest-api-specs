@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "@typespec/openapi";
 
 import "../common/models.tsp";
@@ -13,6 +15,7 @@ namespace Azure.AI.ProjectsInternal {
 
   @friendlyName("EvaluationSuiteSubtype")
   @doc("The subtype of an evaluation suite.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", EvaluationSuitesRequiredPreviews)
   union EvaluationSuiteSubtype {
     string,
@@ -26,6 +29,7 @@ namespace Azure.AI.ProjectsInternal {
 
   @friendlyName("EvaluationSuiteGenerationCategory")
   @doc("The category of evaluator generation.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", EvaluationSuitesRequiredPreviews)
   union EvaluationSuiteGenerationCategory {
     string,
@@ -39,6 +43,7 @@ namespace Azure.AI.ProjectsInternal {
 
   @friendlyName("EvaluationDataGenerationType")
   @doc("The data generation type.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", EvaluationSuitesRequiredPreviews)
   union EvaluationDataGenerationType {
     string,
@@ -60,6 +65,7 @@ namespace Azure.AI.ProjectsInternal {
   @doc("""
     Reference to a dataset by name and version.
     """)
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", EvaluationSuitesRequiredPreviews)
   model EvaluationDatasetReference {
     @doc("Dataset name.")
@@ -83,6 +89,7 @@ namespace Azure.AI.ProjectsInternal {
     can gate agent changes across batch, scheduled, continuous, and CI/CD evals.
     """)
   @resource("evaluation_suites")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", EvaluationSuitesRequiredPreviews)
   model EvaluationSuiteVersion {
     @doc("""
@@ -163,6 +170,7 @@ namespace Azure.AI.ProjectsInternal {
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
   @friendlyName("EvaluationSuiteRunRequest")
   @doc("Request body for running an evaluation from a suite.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", EvaluationSuitesRequiredPreviews)
   model EvaluationSuiteRunRequest {
     @doc("Name for the evaluation. Default: '{suiteName}-runs'.")
@@ -178,6 +186,7 @@ namespace Azure.AI.ProjectsInternal {
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
   @friendlyName("EvaluationSuiteRunResponse")
   @doc("Response from running an evaluation suite.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", EvaluationSuitesRequiredPreviews)
   model EvaluationSuiteRunResponse {
     @doc("The evaluation suite name used.")
@@ -192,6 +201,7 @@ namespace Azure.AI.ProjectsInternal {
 
   @friendlyName("EvaluationSuiteRunResult")
   @doc("Result of a single evaluation run within a suite execution.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", EvaluationSuitesRequiredPreviews)
   model EvaluationSuiteRunResult {
     @doc("The evaluation ID created.")
@@ -209,6 +219,7 @@ namespace Azure.AI.ProjectsInternal {
 
   @friendlyName("EvaluationSuiteJobSourceType")
   @doc("The supported source types for evaluation suite generation jobs.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", EvaluationSuitesRequiredPreviews)
   union EvaluationSuiteJobSourceType {
     string,
@@ -229,6 +240,7 @@ namespace Azure.AI.ProjectsInternal {
   @friendlyName("EvaluationSuiteJobSource")
   @doc("The base source model for evaluation suite generation jobs. Polymorphic over `type`.")
   @discriminator("type")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", EvaluationSuitesRequiredPreviews)
   model EvaluationSuiteJobSource {
     @doc("The type of source.")
@@ -239,6 +251,7 @@ namespace Azure.AI.ProjectsInternal {
 
   @friendlyName("PromptEvaluationSuiteJobSource")
   @doc("Prompt source for evaluation suite generation jobs — inline text provided by the user.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", EvaluationSuitesRequiredPreviews)
   model PromptEvaluationSuiteJobSource extends EvaluationSuiteJobSource {
     ...PromptJobSource;
@@ -246,6 +259,7 @@ namespace Azure.AI.ProjectsInternal {
 
   @friendlyName("AgentEvaluationSuiteJobSource")
   @doc("Agent source for evaluation suite generation jobs — references an agent to fetch instructions and metadata from.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", EvaluationSuitesRequiredPreviews)
   model AgentEvaluationSuiteJobSource extends EvaluationSuiteJobSource {
     ...AgentJobSource;
@@ -253,6 +267,7 @@ namespace Azure.AI.ProjectsInternal {
 
   @friendlyName("TracesEvaluationSuiteJobSource")
   @doc("Traces source for evaluation suite generation jobs — conversation traces from Application Insights.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", EvaluationSuitesRequiredPreviews)
   model TracesEvaluationSuiteJobSource extends EvaluationSuiteJobSource {
     ...TracesJobSource;
@@ -260,6 +275,7 @@ namespace Azure.AI.ProjectsInternal {
 
   @friendlyName("DatasetEvaluationSuiteJobSource")
   @doc("Dataset source for evaluation suite generation jobs — reference to a dataset.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", EvaluationSuitesRequiredPreviews)
   model DatasetEvaluationSuiteJobSource extends EvaluationSuiteJobSource {
     ...DatasetJobSource;
@@ -267,6 +283,7 @@ namespace Azure.AI.ProjectsInternal {
 
   @friendlyName("EvaluationSuiteGenerationJobInputs")
   @doc("Caller-supplied inputs for an evaluation suite generation job.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", EvaluationSuitesRequiredPreviews)
   model EvaluationSuiteGenerationJobInputs {
     @doc("The evaluation suite name to create.")
@@ -320,6 +337,7 @@ namespace Azure.AI.ProjectsInternal {
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
   @friendlyName("EvaluationSuiteDataGenerationOptions")
   @doc("Options for dataset generation within an evaluation suite generation job.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", EvaluationSuitesRequiredPreviews)
   model EvaluationSuiteDataGenerationOptions {
     @doc("The data generation type. Defaults to 'simple_qna' if not specified.")
@@ -333,6 +351,7 @@ namespace Azure.AI.ProjectsInternal {
 
   @friendlyName("EvaluationSuiteGenerationJob")
   @doc("Evaluation suite generation job resource — a long-running job that generates testing criteria and optionally a dataset from source materials. On success, the result is the persisted EvaluationSuiteVersion.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", EvaluationSuitesRequiredPreviews)
   model EvaluationSuiteGenerationJob is JobLike<
     EvaluationSuiteVersion,
@@ -353,6 +372,7 @@ namespace Azure.AI.ProjectsInternal {
 
   @friendlyName("EvaluationSuiteGenerationTokenUsage")
   @doc("Token usage summary for an evaluation suite generation job.")
+  @TypeSpec.HttpClient.experimental
   @extension("x-ms-foundry-meta", EvaluationSuitesRequiredPreviews)
   model EvaluationSuiteGenerationTokenUsage {
     @doc("Number of input tokens consumed.")

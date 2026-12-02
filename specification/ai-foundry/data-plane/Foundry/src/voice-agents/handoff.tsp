@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "@typespec/http";
 import "@typespec/openapi";
 import "@azure-tools/typespec-client-generator-core";
@@ -25,6 +27,7 @@ scalar VoiceAgentHandoffId extends string;
 scalar VoiceAgentHandoffNodeReference extends string;
 
 @doc("Whether Voice Live automatically starts a response after a handoff target becomes active.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentHandoffRequiredPreview)
 union VoiceAgentHandoffTargetResponse {
   auto: "auto",
@@ -32,6 +35,7 @@ union VoiceAgentHandoffTargetResponse {
 }
 
 @doc("Reasoning effort applied by a compatible handoff-node model.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentHandoffRequiredPreview)
 union VoiceAgentHandoffReasoningEffort {
   none: "none",
@@ -48,6 +52,7 @@ scalar VoiceAgentHandoffMaxOutputTokenCount extends int32;
 
 #suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Pre-existing API contract; preserve the existing API and SDK union representation."
 @doc("The maximum output-token count or the literal `inf` for a handoff node.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentHandoffRequiredPreview)
 union VoiceAgentHandoffMaxOutputTokens {
   count: VoiceAgentHandoffMaxOutputTokenCount,
@@ -55,6 +60,7 @@ union VoiceAgentHandoffMaxOutputTokens {
 }
 
 @doc("Voice-optimized instruction adaptation applied while a handoff node is active.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentHandoffRequiredPreview)
 model VoiceAgentHandoffVoiceAdaptation {
   @doc("The adaptation strategy. Currently only `auto` is supported.")
@@ -62,6 +68,7 @@ model VoiceAgentHandoffVoiceAdaptation {
 }
 
 @doc("One allowed outgoing handoff from an inline voice subagent.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentHandoffRequiredPreview)
 model VoiceAgentHandoffCondition {
   @doc("The handoff condition identifier.")
@@ -94,6 +101,7 @@ model VoiceAgentHandoffCondition {
 }
 
 @doc("One inline voice subagent owned and versioned with its parent Voice Agent, not a separate Agent resource.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentHandoffRequiredPreview)
 model InlineVoiceSubagent {
   @doc("The subagent identifier. New Handoff authoring requires `$entrypoint` as the first subagent; other values use the normal handoff ID grammar.")
@@ -154,6 +162,7 @@ model InlineVoiceSubagent {
 }
 
 @doc("Session-wide limits shared by all handoff conditions in one Voice Agent session.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentHandoffRequiredPreview)
 model VoiceAgentHandoffPolicy {
   @doc("The maximum number of successfully completed handoffs in one session, from 1 through 100. If omitted, the service defaults to 16.")
@@ -168,6 +177,7 @@ model VoiceAgentHandoffPolicy {
 }
 
 @doc("The immutable pipeline family selected for a voice-agent handoff graph.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentHandoffRequiredPreview)
 union VoiceAgentHandoffPipelineFamily {
   cascaded: "cascaded",
@@ -175,6 +185,7 @@ union VoiceAgentHandoffPipelineFamily {
 }
 
 @doc("Non-sensitive topology metadata for one compiled handoff node.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentHandoffRequiredPreview)
 model VoiceAgentHandoffNodeState {
   @doc("The node identifier or `$entrypoint`.")
@@ -189,6 +200,7 @@ model VoiceAgentHandoffNodeState {
 }
 
 @doc("Non-sensitive topology metadata for one compiled handoff edge.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentHandoffRequiredPreview)
 model VoiceAgentHandoffEdgeState {
   @doc("The edge identifier.")
@@ -215,6 +227,7 @@ model VoiceAgentHandoffEdgeState {
 }
 
 @doc("The effective topology and runtime state of a voice-agent handoff graph.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentHandoffRequiredPreview)
 model VoiceAgentHandoffState {
   @doc("The immutable execution pipeline family.")
@@ -249,6 +262,7 @@ model VoiceAgentHandoffState {
 }
 
 @doc("Fields shared by server events that report one server-managed handoff attempt.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentHandoffRequiredPreview)
 model VoiceAgentServerEventSessionHandoffLifecycle {
   @doc("The server-generated event identifier.")
@@ -283,6 +297,7 @@ model VoiceAgentServerEventSessionHandoffLifecycle {
 #suppress "@azure-tools/typespec-azure-core/experimental-feature" "Add the named Voice-only discriminator while preserving the imported OpenAI event hierarchy."
 @doc("The `session.handoff.started` server event.")
 @usage(VoiceAgentHandoffServerEventUsage)
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentHandoffRequiredPreview)
 @Azure.Core.Experimental.copyProperties({
   @doc("The event type. Always `session.handoff.started`.")
@@ -296,6 +311,7 @@ model VoiceAgentServerEventSessionHandoffStarted
 #suppress "@azure-tools/typespec-azure-core/experimental-feature" "Add the named Voice-only discriminator while preserving the imported OpenAI event hierarchy."
 @doc("The `session.handoff.completed` server event.")
 @usage(VoiceAgentHandoffServerEventUsage)
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentHandoffRequiredPreview)
 @Azure.Core.Experimental.copyProperties({
   @doc("The event type. Always `session.handoff.completed`.")
@@ -313,6 +329,7 @@ model VoiceAgentServerEventSessionHandoffCompleted
 }
 
 @doc("Why a server-managed handoff ended before target commit.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentHandoffRequiredPreview)
 union VoiceAgentHandoffAbortReason {
   user_interruption: "user_interruption",
@@ -322,6 +339,7 @@ union VoiceAgentHandoffAbortReason {
 #suppress "@azure-tools/typespec-azure-core/experimental-feature" "Add the named Voice-only discriminator while preserving the imported OpenAI event hierarchy."
 @doc("The `session.handoff.aborted` server event.")
 @usage(VoiceAgentHandoffServerEventUsage)
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentHandoffRequiredPreview)
 @Azure.Core.Experimental.copyProperties({
   @doc("The event type. Always `session.handoff.aborted`.")

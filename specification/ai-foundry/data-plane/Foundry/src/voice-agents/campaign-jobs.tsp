@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "./models.tsp";
 import "../common/servicepatterns.tsp";
 
@@ -8,6 +10,7 @@ using Azure.Core;
 namespace Azure.AI.Projects;
 
 @doc("One recipient in an inline campaign input. Each input position is a separate intended call, including repeated destinations.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model TelephonyRecipient {
   @doc("Recipient address; currently phone_number only. Unsupported types fail preparation; future variants can reuse this field.")
@@ -21,6 +24,7 @@ model TelephonyRecipient {
 }
 
 @doc("Mutually exclusive ways to determine each recipient's earliest dispatch time.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 union TelephonyCampaignScheduleType {
   string,
@@ -37,6 +41,7 @@ union TelephonyCampaignScheduleType {
 
 @doc("Creation authorizes dialing; every scheduling mode waits for successful preparation.")
 @discriminator("type")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model TelephonyCampaignSchedule {
   @doc("How each recipient's earliest dispatch time is determined.")
@@ -47,6 +52,7 @@ model TelephonyCampaignSchedule {
 }
 
 @doc("Dispatch automatically as soon as preparation succeeds and capacity permits.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model ImmediateSchedule extends TelephonyCampaignSchedule {
   @doc("Identifies immediate scheduling after successful preparation.")
@@ -54,6 +60,7 @@ model ImmediateSchedule extends TelephonyCampaignSchedule {
 }
 
 @doc("Uses one earliest dispatch time for all recipients. Past times are allowed; preparation must still succeed.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model AtTimeSchedule extends TelephonyCampaignSchedule {
   @doc("Identifies scheduling with one common earliest dispatch time.")
@@ -64,6 +71,7 @@ model AtTimeSchedule extends TelephonyCampaignSchedule {
 }
 
 @doc("Uses each recipient's scheduled_at: RFC 3339 with timezone in Datasets, Unix seconds for inline recipients.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model PerRecipientSchedule extends TelephonyCampaignSchedule {
   @doc("Identifies scheduling with a separate earliest dispatch time for each recipient.")
@@ -71,6 +79,7 @@ model PerRecipientSchedule extends TelephonyCampaignSchedule {
 }
 
 @doc("Recipient execution counts, zero until preparation succeeds; then mutually exclusive and summing to total_recipients.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model TelephonyCampaignProgress {
   @doc("Total input rows, including invalid rows. Omitted until known; never an estimate.")
@@ -103,6 +112,7 @@ model TelephonyCampaignProgress {
 }
 
 @doc("Campaign execution state, separate from preparation/cancel/delete LROs. All recipients terminal means completed, not necessarily successful.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 union TelephonyCampaignStatus {
   string,
@@ -130,6 +140,7 @@ union TelephonyCampaignStatus {
 }
 
 @doc("Agent-owned outbound call Campaign. Creation/replacement authorizes execution after successful preparation.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model TelephonyCampaign {
   @doc("Human-readable name of the provider connection in the current project.")
@@ -197,6 +208,7 @@ model TelephonyCampaign {
 }
 
 @doc("Invalid-row diagnostic for current preparation; execution errors are in CallJobs.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model TelephonyCampaignValidationError {
   @doc("One-based source row or inline item position.")
@@ -208,6 +220,7 @@ model TelephonyCampaignValidationError {
 }
 
 @doc("Error-only page. During validation this is a partial live view; an empty page does not establish success.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model TelephonyCampaignValidationErrorPage {
   ...TelephonyCampaignPage<TelephonyCampaignValidationError>;
@@ -226,6 +239,7 @@ alias TelephonyCampaignValidationErrorQueryParameters = {
 };
 
 @doc("Kind of asynchronous work associated with a Campaign.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 union TelephonyCampaignOperationKind {
   string,
@@ -241,6 +255,7 @@ union TelephonyCampaignOperationKind {
 }
 
 @doc("Preparation/cancel/delete monitor bound to its original Campaign instance/round, independent of later actions. Omits result. Retained for the Campaign lifetime and at least 24 hours after both completion and deletion.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model TelephonyCampaignOperation is JobLike {
   @doc("Work tracked by this monitor.")
@@ -271,6 +286,7 @@ alias TelephonyCampaignResponse = TelephonyCampaign &
 @doc("An operation identifier of 1-256 characters. Must not be whitespace-only or contain CR/LF; the service enforces these content rules.")
 @minLength(1)
 @maxLength(256)
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 scalar TelephonyCampaignOperationId extends string;
 
@@ -355,6 +371,7 @@ alias TelephonyCampaignPageQueryParameters = {
 };
 
 @doc("Shared Foundry page shape with opaque boundary tokens bound to the original sort position.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model TelephonyCampaignPage<T> {
   ...OmitProperties<AgentsPagedResult<T>, "first_id" | "last_id">;

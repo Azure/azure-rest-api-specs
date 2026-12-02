@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "../common/models.tsp";
 
 using TypeSpec.Rest;
@@ -10,6 +12,7 @@ const RedTeamsRequiredPreviews = #{
 };
 
 @doc("Strategies for attacks.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RedTeamsRequiredPreviews)
 union AttackStrategy {
   string,
@@ -100,6 +103,7 @@ union AttackStrategy {
 }
 
 @doc("Risk category for the attack objective.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RedTeamsRequiredPreviews)
 union RiskCategory {
   string,
@@ -136,6 +140,7 @@ union RiskCategory {
 }
 
 @doc("Azure OpenAI model configuration. The API version would be selected by the service for querying the model.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RedTeamsRequiredPreviews)
 model AzureOpenAIModelConfiguration extends RedTeamTargetConfig {
   type: "AzureOpenAIModel";
@@ -146,6 +151,7 @@ model AzureOpenAIModelConfiguration extends RedTeamTargetConfig {
 
 @doc("Abstract class for target configuration.")
 @discriminator("type")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RedTeamsRequiredPreviews)
 model RedTeamTargetConfig {
   @doc("Type of the model configuration.")
@@ -154,6 +160,7 @@ model RedTeamTargetConfig {
 
 @doc("Red team details.")
 @resource("runs")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", RedTeamsRequiredPreviews)
 model RedTeam {
   @doc("Identifier of the red team run.")

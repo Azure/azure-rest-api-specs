@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "../common/models.tsp";
 import "../insights/models.tsp";
 
@@ -183,6 +185,7 @@ model OneTimeTrigger extends Trigger {
 }
 
 @doc("Type of the task.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", SchedulesRequiredPreviews)
 union ScheduleTaskType {
   string,
@@ -196,6 +199,7 @@ union ScheduleTaskType {
 
 @doc("Schedule task model.")
 @discriminator("type")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", SchedulesRequiredPreviews)
 model ScheduleTask {
   @doc("Type of the task.")
@@ -206,6 +210,7 @@ model ScheduleTask {
 }
 
 @doc("Evaluation task for the schedule.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", SchedulesRequiredPreviews)
 model EvaluationScheduleTask extends ScheduleTask {
   type: ScheduleTaskType.Evaluation;
@@ -218,6 +223,7 @@ model EvaluationScheduleTask extends ScheduleTask {
 }
 
 @doc("Insight task for the schedule.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", SchedulesRequiredPreviews)
 model InsightScheduleTask extends ScheduleTask {
   type: ScheduleTaskType.Insight;
@@ -228,6 +234,7 @@ model InsightScheduleTask extends ScheduleTask {
 
 @resource("schedules")
 @doc("Schedule model.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", SchedulesRequiredPreviews)
 model Schedule {
   @doc("Identifier of the schedule.")
@@ -269,6 +276,7 @@ model Schedule {
 @doc("Schedule run model.")
 @parentResource(Schedule)
 @resource("runs")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", SchedulesRequiredPreviews)
 model ScheduleRun {
   @doc("Identifier of the schedule run.")

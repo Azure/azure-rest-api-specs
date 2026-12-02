@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "../common/service.tsp";
 import "../tools/models.tsp";
 import "../agents/models.tsp";
@@ -305,6 +307,7 @@ model A2AToolboxTool extends ToolboxTool {
 /**
  * An A2A tool stored in a toolbox.
  */
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", PreviewTool)
 model A2APreviewToolboxTool extends ToolboxTool {
   type: ToolboxA2APreviewToolType;
@@ -318,6 +321,7 @@ model A2APreviewToolboxTool extends ToolboxTool {
  * See https://aka.ms/bat/docs for more information on Browser automation tool.
  */
 #deprecated "This legacy Browser Automation tool is deprecated and is no longer available. Please use the latest Browser Automation tool instead. See https://aka.ms/bat/docs."
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", PreviewTool)
 model BrowserAutomationPreviewToolboxTool extends ToolboxTool {
   type: ToolboxBrowserAutomationPreviewToolType;
@@ -338,6 +342,7 @@ model BrowserAutomationToolboxTool extends ToolboxTool {
 /**
  * A reminder tool stored in a toolbox.
  */
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", PreviewTool)
 model ReminderPreviewToolboxTool extends ToolboxTool {
   type: ToolboxReminderPreviewToolType;
@@ -346,6 +351,7 @@ model ReminderPreviewToolboxTool extends ToolboxTool {
 /**
  * A WorkIQ tool stored in a toolbox.
  */
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", PreviewTool)
 model WorkIQPreviewToolboxTool extends ToolboxTool {
   type: ToolboxWorkIQPreviewToolType;
@@ -355,6 +361,7 @@ model WorkIQPreviewToolboxTool extends ToolboxTool {
 /**
  * A FabricIQ tool stored in a toolbox.
  */
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", PreviewTool)
 model FabricIQPreviewToolboxTool extends ToolboxTool {
   type: ToolboxFabricIQPreviewToolType;
@@ -364,6 +371,7 @@ model FabricIQPreviewToolboxTool extends ToolboxTool {
 /**
  * A WebIQ tool stored in a toolbox.
  */
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", PreviewTool)
 model WebIQPreviewToolboxTool extends ToolboxTool {
   type: ToolboxWebIQPreviewToolType;
@@ -373,6 +381,7 @@ model WebIQPreviewToolboxTool extends ToolboxTool {
 /**
  * A toolbox search tool stored in a toolbox.
  */
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", PreviewTool)
 model ToolboxSearchPreviewToolboxTool extends ToolboxTool {
   /**

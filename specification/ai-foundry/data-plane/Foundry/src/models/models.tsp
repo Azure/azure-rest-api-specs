@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "../common/models.tsp";
 import "../common/service.tsp";
 
@@ -13,6 +15,7 @@ const ModelsRequiredPreviews = #{
 };
 
 @doc("The weight type of the model.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", ModelsRequiredPreviews)
 union FoundryModelWeightType {
   string,
@@ -28,6 +31,7 @@ union FoundryModelWeightType {
 }
 
 @doc("The source type of the model.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", ModelsRequiredPreviews)
 union FoundryModelSourceType {
   string,
@@ -40,6 +44,7 @@ union FoundryModelSourceType {
 }
 
 @doc("The artifact profile category.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", ModelsRequiredPreviews)
 union FoundryModelArtifactProfileCategory {
   string,
@@ -55,6 +60,7 @@ union FoundryModelArtifactProfileCategory {
 }
 
 @doc("Signals detected in the model artifact.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", ModelsRequiredPreviews)
 union FoundryModelArtifactProfileSignal {
   string,
@@ -76,6 +82,7 @@ union FoundryModelArtifactProfileSignal {
 }
 
 @doc("Warning code for model artifacts.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", ModelsRequiredPreviews)
 union FoundryModelWarningCode {
   string,
@@ -88,6 +95,7 @@ union FoundryModelWarningCode {
 }
 
 @doc("A warning associated with a model.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", ModelsRequiredPreviews)
 model FoundryModelWarning {
   @doc("The warning code.")
@@ -99,6 +107,7 @@ model FoundryModelWarning {
 
 @doc("Model Version Definition")
 @Rest.resource("models")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", ModelsRequiredPreviews)
 model ModelVersion {
   #suppress "@azure-tools/typespec-client-generator-core/csharp-no-url-suffix" "Name kept for backward compatibility"
@@ -144,6 +153,7 @@ model ModelVersion {
 );
 
 @doc("Source information for the model")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", ModelsRequiredPreviews)
 model ModelSourceData {
   @doc("The source type of the model")
@@ -154,6 +164,7 @@ model ModelSourceData {
 }
 
 @doc("Artifact profile of the model")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", ModelsRequiredPreviews)
 model ArtifactProfile {
   @doc("The category of the artifact profile")
@@ -164,6 +175,7 @@ model ArtifactProfile {
 }
 
 @doc("Adapter-specific metadata for LoRA models. Drives serving engine configuration at deployment time.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", ModelsRequiredPreviews)
 model LoraConfig {
   @doc("LoRA rank (r). Positive integer. Common values: 8, 16, 32, 64.")
@@ -181,6 +193,7 @@ model LoraConfig {
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 @doc("Request body for updating a model version. Only description and tags can be modified.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", ModelsRequiredPreviews)
 model UpdateModelVersionRequest {
   @doc("The asset description text.")
@@ -192,6 +205,7 @@ model UpdateModelVersionRequest {
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 @doc("Represents a request for a pending upload of a model version.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", ModelsRequiredPreviews)
 model ModelPendingUploadRequest {
   @doc("If PendingUploadId is not provided, a random GUID will be used.")
@@ -206,6 +220,7 @@ model ModelPendingUploadRequest {
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 @doc("Represents the response for a model pending upload request.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", ModelsRequiredPreviews)
 model ModelPendingUploadResponse {
   @doc("Container-level read, write, list SAS.")
@@ -223,6 +238,7 @@ model ModelPendingUploadResponse {
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 @doc("Request to fetch credentials for a model asset.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", ModelsRequiredPreviews)
 model ModelCredentialRequest {
   #suppress "@azure-tools/typespec-client-generator-core/csharp-no-url-suffix" "Name kept for backward compatibility"
@@ -232,6 +248,7 @@ model ModelCredentialRequest {
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 @doc("Accepted response for asynchronous model version creation, with polling location.")
+@TypeSpec.HttpClient.experimental
 @extension("x-ms-foundry-meta", ModelsRequiredPreviews)
 model CreateModelVersionAsyncResponse {
   @statusCode statusCode: 202;

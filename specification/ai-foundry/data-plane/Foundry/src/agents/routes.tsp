@@ -1,3 +1,5 @@
+import "@typespec/http-client";
+
 import "../common/models.tsp";
 import "./models.tsp";
 import "../voice-agents/agents.tsp";
@@ -368,6 +370,7 @@ interface Agents {
       ...WithConditionalFoundryPreviewHeader<AgentDefinitionOptInKeys.draft_agents_v1_preview>;
 
       /** (Preview) Whether to include draft versions in the listing. The service defaults to `false` if a value is not specified by the caller (only non-draft versions are returned). */
+      @TypeSpec.HttpClient.experimental
       @extension(
         "x-ms-foundry-meta",
         #{
