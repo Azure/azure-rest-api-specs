@@ -1948,10 +1948,10 @@ model FirewallResourceUpdateProperties {
   marketplaceDetails?: MarketplaceDetails;
 
   /**
-   * AI Gateway configuration. Required when firewallMode is AIRSM; must be absent for CNGFW firewalls.
+   * AI Gateway configuration updates for an AIRSM firewall.
    */
   @added(Versions.v2026_11_27_preview)
-  aigwConfig?: AiGatewayConfig;
+  aigwConfig?: AiGatewayConfigUpdate;
 }
 
 /**
@@ -2710,6 +2710,21 @@ model AiGatewayConfig {
   @minValue(1)
   @maxValue(65534)
   port: int32 = 8787;
+}
+
+/**
+ * AI Gateway configuration properties to update.
+ */
+@added(Versions.v2026_11_27_preview)
+model AiGatewayConfigUpdate {
+  ...OptionalProperties<OmitProperties<AiGatewayConfig, "port">>;
+
+  /**
+   * Port the AI Gateway listens on.
+   */
+  @minValue(1)
+  @maxValue(65534)
+  port?: int32;
 }
 
 /**
