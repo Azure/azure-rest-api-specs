@@ -79,6 +79,9 @@
       "name": "ManagementPolicies"
     },
     {
+      "name": "MetadataPolicies"
+    },
+    {
       "name": "BlobInventoryPolicies"
     },
     {
@@ -1262,6 +1265,9 @@
           },
           "StorageAccountGetPropertiesGeoReplicationStatscanFailoverTrue": {
             "$ref": "./examples/StorageAccountGetPropertiesGeoReplicationStatscanFailoverTrue.json"
+          },
+          "StorageAccountGetWithDualStackEndpoints": {
+            "$ref": "./examples/StorageAccountGetWithDualStackEndpoints.json"
           }
         }
       },
@@ -1354,6 +1360,9 @@
           "StorageAccountCreateEnablePublicNetworkAccess": {
             "$ref": "./examples/StorageAccountCreateEnablePublicNetworkAccess.json"
           },
+          "StorageAccountCreateMinimumTls13": {
+            "$ref": "./examples/StorageAccountCreateMinimumTls13.json"
+          },
           "StorageAccountCreatePremiumBlockBlobStorage": {
             "$ref": "./examples/StorageAccountCreatePremiumBlockBlobStorage.json"
           },
@@ -1363,8 +1372,14 @@
           "StorageAccountCreateUserAssignedIdentityWithFederatedIdentityClientId.": {
             "$ref": "./examples/StorageAccountCreateUserAssignedIdentityWithFederatedIdentityClientId.json"
           },
+          "StorageAccountCreateWithCopyScope": {
+            "$ref": "./examples/StorageAccountCreateWithCopyScope.json"
+          },
           "StorageAccountCreateWithDataCollaborationPolicy": {
             "$ref": "./examples/StorageAccountCreateWithDataCollaborationPolicy.json"
+          },
+          "StorageAccountCreateWithDualStackEndpoints": {
+            "$ref": "./examples/StorageAccountCreateWithDualStackEndpoints.json"
           },
           "StorageAccountCreateWithImmutabilityPolicy": {
             "$ref": "./examples/StorageAccountCreateWithImmutabilityPolicy.json"
@@ -1466,11 +1481,17 @@
           "StorageAccountUpdateEnableIpv6Features": {
             "$ref": "./examples/StorageAccountLeverageIPv6Ability.json"
           },
+          "StorageAccountUpdateMinimumTls13": {
+            "$ref": "./examples/StorageAccountUpdateMinimumTls13.json"
+          },
           "StorageAccountUpdateUserAssignedEncryptionIdentityWithCMK": {
             "$ref": "./examples/StorageAccountUpdateUserAssignedEncryptionIdentityWithCMK.json"
           },
           "StorageAccountUpdateUserAssignedIdentityWithFederatedIdentityClientId": {
             "$ref": "./examples/StorageAccountUpdateUserAssignedIdentityWithFederatedIdentityClientId.json"
+          },
+          "StorageAccountUpdateWithCopyScope": {
+            "$ref": "./examples/StorageAccountUpdateWithCopyScope.json"
           },
           "StorageAccountUpdateWithDataCollaborationPolicy": {
             "$ref": "./examples/StorageAccountUpdateWithDataCollaborationPolicy.json"
@@ -1756,7 +1777,8 @@
             "required": true,
             "type": "string",
             "enum": [
-              "ContainerLevelCapacityMetrics"
+              "ContainerLevelCapacityMetrics",
+              "PriorityTransactionMetrics"
             ],
             "x-ms-enum": {
               "name": "AdvancedPlatformMetricsRuleType",
@@ -1766,6 +1788,11 @@
                   "name": "ContainerLevelCapacityMetrics",
                   "value": "ContainerLevelCapacityMetrics",
                   "description": "Container level capacity metrics rule type"
+                },
+                {
+                  "name": "PriorityTransactionMetrics",
+                  "value": "PriorityTransactionMetrics",
+                  "description": "Transaction metrics with implicit Priority and ResponseStatus dimensions. Container filters are not supported."
                 }
               ]
             }
@@ -1788,6 +1815,9 @@
         "x-ms-examples": {
           "AdvancedPlatformMetricsRules_Get - Get advanced platform metrics rule": {
             "$ref": "./examples/AdvancedPlatformMetricsCRUD/AdvancedPlatformMetricsRules_Get.json"
+          },
+          "Get a priority transaction metrics rule with its persisted metric selection and additional dimensions": {
+            "$ref": "./examples/AdvancedPlatformMetricsCRUD/AdvancedPlatformMetricsRules_Get_PriorityTransactionMetrics.json"
           }
         }
       },
@@ -1824,7 +1854,8 @@
             "required": true,
             "type": "string",
             "enum": [
-              "ContainerLevelCapacityMetrics"
+              "ContainerLevelCapacityMetrics",
+              "PriorityTransactionMetrics"
             ],
             "x-ms-enum": {
               "name": "AdvancedPlatformMetricsRuleType",
@@ -1834,6 +1865,11 @@
                   "name": "ContainerLevelCapacityMetrics",
                   "value": "ContainerLevelCapacityMetrics",
                   "description": "Container level capacity metrics rule type"
+                },
+                {
+                  "name": "PriorityTransactionMetrics",
+                  "value": "PriorityTransactionMetrics",
+                  "description": "Transaction metrics with implicit Priority and ResponseStatus dimensions. Container filters are not supported."
                 }
               ]
             }
@@ -1880,6 +1916,15 @@
           },
           "AdvancedPlatformMetricsRules_CreateOrUpdate_MetricLevelEnablement - Create advanced platform metrics rule with selected metrics": {
             "$ref": "./examples/AdvancedPlatformMetricsCRUD/AdvancedPlatformMetricsRules_CreateOrUpdate_MetricLevelEnablement.json"
+          },
+          "Create or update a priority transaction metrics rule with all supported metrics and implicit dimensions": {
+            "$ref": "./examples/AdvancedPlatformMetricsCRUD/AdvancedPlatformMetricsRules_CreateOrUpdate_PriorityTransactionMetrics.json"
+          },
+          "Create or update a priority transaction metrics rule with selected metrics and the ApiName dimension": {
+            "$ref": "./examples/AdvancedPlatformMetricsCRUD/AdvancedPlatformMetricsRules_CreateOrUpdate_PriorityTransactionMetrics_ApiName.json"
+          },
+          "Disable a priority transaction metrics rule while retaining its configuration": {
+            "$ref": "./examples/AdvancedPlatformMetricsCRUD/AdvancedPlatformMetricsRules_CreateOrUpdate_PriorityTransactionMetrics_Disabled.json"
           }
         }
       },
@@ -1916,7 +1961,8 @@
             "required": true,
             "type": "string",
             "enum": [
-              "ContainerLevelCapacityMetrics"
+              "ContainerLevelCapacityMetrics",
+              "PriorityTransactionMetrics"
             ],
             "x-ms-enum": {
               "name": "AdvancedPlatformMetricsRuleType",
@@ -1926,6 +1972,11 @@
                   "name": "ContainerLevelCapacityMetrics",
                   "value": "ContainerLevelCapacityMetrics",
                   "description": "Container level capacity metrics rule type"
+                },
+                {
+                  "name": "PriorityTransactionMetrics",
+                  "value": "PriorityTransactionMetrics",
+                  "description": "Transaction metrics with implicit Priority and ResponseStatus dimensions. Container filters are not supported."
                 }
               ]
             }
@@ -1948,6 +1999,9 @@
         "x-ms-examples": {
           "AdvancedPlatformMetricsRules_Delete - Delete advanced platform metrics rule": {
             "$ref": "./examples/AdvancedPlatformMetricsCRUD/AdvancedPlatformMetricsRules_Delete.json"
+          },
+          "Delete a priority transaction metrics rule": {
+            "$ref": "./examples/AdvancedPlatformMetricsCRUD/AdvancedPlatformMetricsRules_Delete_PriorityTransactionMetrics.json"
           }
         }
       }
@@ -4971,6 +5025,9 @@
           }
         },
         "x-ms-examples": {
+          "List NFS Provisioned v2 shares with their Scale Namespace feature modes": {
+            "$ref": "./examples/FileSharesList_ScaleMode.json"
+          },
           "ListDeletedShares": {
             "$ref": "./examples/DeletedFileSharesList.json"
           },
@@ -5058,6 +5115,9 @@
           }
         },
         "x-ms-examples": {
+          "Get the default Compatibility mode of the Scale Namespace feature for an NFS share": {
+            "$ref": "./examples/FileSharesGet_ScaleMode.json"
+          },
           "GetSharePaidBursting": {
             "$ref": "./examples/FileSharesGet_PaidBursting.json"
           },
@@ -5148,6 +5208,15 @@
           "Create NFS Shares": {
             "$ref": "./examples/FileSharesPut_NFS.json"
           },
+          "Create an NFS Provisioned v2 share with the Scale Namespace feature defaulting to Compatibility": {
+            "$ref": "./examples/FileSharesPut_ScaleMode_Default.json"
+          },
+          "Create an NFS Provisioned v2 share with the Scale Namespace feature in Compatibility mode": {
+            "$ref": "./examples/FileSharesPut_ScaleMode_Compatibility.json"
+          },
+          "Create an NFS Provisioned v2 share with the Scale Namespace feature in Scale mode": {
+            "$ref": "./examples/FileSharesPut_ScaleMode.json"
+          },
           "PutShares": {
             "$ref": "./examples/FileSharesPut.json"
           },
@@ -5203,7 +5272,7 @@
             "description": "Properties to update for the file share.",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/FileShare"
+              "$ref": "#/definitions/FileSharePatch"
             }
           }
         ],
@@ -5222,6 +5291,9 @@
           }
         },
         "x-ms-examples": {
+          "Update metadata while preserving the Scale Namespace mode of an existing NFS share": {
+            "$ref": "./examples/FileSharesPatch_PreserveScaleMode.json"
+          },
           "UpdateShareAcls": {
             "$ref": "./examples/FileShareAclsPatch.json"
           },
@@ -6704,6 +6776,216 @@
         "x-ms-examples": {
           "StorageAccountDeleteManagementPolicies": {
             "$ref": "./examples/StorageAccountDeleteManagementPolicy.json"
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/metadataPolicies": {
+      "get": {
+        "operationId": "MetadataPolicies_List",
+        "tags": [
+          "MetadataPolicies"
+        ],
+        "description": "Lists the metadata policies associated with the specified storage account. The collection contains at most one policy, named default.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/MetadataPolicyListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "ListMetadataPolicies": {
+            "$ref": "./examples/StorageAccountListMetadataPolicies.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/metadataPolicies/default": {
+      "get": {
+        "operationId": "MetadataPolicies_Get",
+        "tags": [
+          "MetadataPolicies"
+        ],
+        "description": "Gets the metadata policy associated with the specified storage account.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/MetadataPolicy"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "GetMetadataPolicy": {
+            "$ref": "./examples/StorageAccountGetMetadataPolicy.json"
+          }
+        }
+      },
+      "put": {
+        "operationId": "MetadataPolicies_CreateOrUpdate",
+        "tags": [
+          "MetadataPolicies"
+        ],
+        "description": "Creates or replaces the metadata policy associated with the specified storage account.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          },
+          {
+            "name": "resource",
+            "in": "body",
+            "description": "Resource create parameters.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/MetadataPolicy"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'MetadataPolicy' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/MetadataPolicy"
+            }
+          },
+          "201": {
+            "description": "Resource 'MetadataPolicy' create operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/MetadataPolicy"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "CreateOrUpdateMetadataPolicy": {
+            "$ref": "./examples/StorageAccountCreateOrUpdateMetadataPolicy.json"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "MetadataPolicies_Delete",
+        "tags": [
+          "MetadataPolicies"
+        ],
+        "description": "Deletes the metadata policy associated with the specified storage account.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "accountName",
+            "in": "path",
+            "description": "The name of the storage account within the specified resource group. Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9]+$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource deleted successfully."
+          },
+          "204": {
+            "description": "Resource does not exist."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "DeleteMetadataPolicy": {
+            "$ref": "./examples/StorageAccountDeleteMetadataPolicy.json"
           }
         }
       }
@@ -9580,6 +9862,24 @@
         }
       }
     },
+    "AdvancedPlatformMetricsAdditionalDimension": {
+      "type": "string",
+      "description": "An optional dimension for the advanced platform metrics rule.",
+      "enum": [
+        "ApiName"
+      ],
+      "x-ms-enum": {
+        "name": "AdvancedPlatformMetricsAdditionalDimension",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "ApiName",
+            "value": "ApiName",
+            "description": "The name of the storage API operation."
+          }
+        ]
+      }
+    },
     "AdvancedPlatformMetricsFilterType": {
       "type": "string",
       "description": "The type of filter applied to the advanced platform metrics rule.",
@@ -9639,6 +9939,13 @@
           "items": {
             "type": "string"
           }
+        },
+        "additionalDimensions": {
+          "type": "array",
+          "description": "Optional dimensions for PriorityTransactionMetrics. Priority and ResponseStatus are always included and must not be specified here. Only ApiName can be selected, without duplicates. Omit this property or use an empty list for no additional dimensions. Container filters (filterType and filterValues) must be omitted for PriorityTransactionMetrics. This property is not supported for ContainerLevelCapacityMetrics.",
+          "items": {
+            "$ref": "#/definitions/AdvancedPlatformMetricsAdditionalDimension"
+          }
         }
       }
     },
@@ -9669,7 +9976,7 @@
       "properties": {
         "ruleType": {
           "$ref": "#/definitions/AdvancedPlatformMetricsRuleType",
-          "description": "Indicates the type of the advanced platform metrics rule. Possible values include: ContainerLevelCapacityMetrics.",
+          "description": "Indicates the type of the advanced platform metrics rule specified in the request path.",
           "readOnly": true
         },
         "enabled": {
@@ -9684,14 +9991,14 @@
         },
         "metricsToEmit": {
           "type": "array",
-          "description": "The metrics requested by the caller. If omitted in a create or update request, the service enables all metrics supported by the selected rule type.",
+          "description": "The metrics requested by the caller. If omitted in a create or update request, the service enables all metrics supported by the selected rule type. When specified, the list must be nonempty, contain no duplicates, and contain only metrics supported by that rule type. ContainerLevelCapacityMetrics supports ContainerUsedSize and ContainerBlobCount. PriorityTransactionMetrics supports PriorityTransactions, PriorityIngress, PriorityEgress, PriorityServerLatency, PriorityClientLatency, and PriorityAvailability.",
           "items": {
             "$ref": "#/definitions/MetricsEmitted"
           }
         },
         "metricsEmitted": {
           "type": "array",
-          "description": "The metrics emitted by the rule. Metrics are mapped according to the rule type from RuleTypeProperty. Rule type to metrics mapping: ContainerLevelCapacityMetrics => {ContainerUsedSize, ContainerBlobCount}.",
+          "description": "The effective metrics emitted by the rule, based on the rule type and the requested metric selection.",
           "items": {
             "$ref": "#/definitions/MetricsEmitted"
           },
@@ -9711,7 +10018,8 @@
       "type": "string",
       "description": "The type of the advanced platform metrics rule.",
       "enum": [
-        "ContainerLevelCapacityMetrics"
+        "ContainerLevelCapacityMetrics",
+        "PriorityTransactionMetrics"
       ],
       "x-ms-enum": {
         "name": "AdvancedPlatformMetricsRuleType",
@@ -9721,6 +10029,11 @@
             "name": "ContainerLevelCapacityMetrics",
             "value": "ContainerLevelCapacityMetrics",
             "description": "Container level capacity metrics rule type"
+          },
+          {
+            "name": "PriorityTransactionMetrics",
+            "value": "PriorityTransactionMetrics",
+            "description": "Transaction metrics with implicit Priority and ResponseStatus dimensions. Container filters are not supported."
           }
         ]
       }
@@ -12031,6 +12344,50 @@
         }
       }
     },
+    "CopyScope": {
+      "type": "object",
+      "description": "The copy scope restrictions for a storage account. The legacy allowedCopyScope property remains supported and is synchronized with permittedCopyFrom. When both properties are supplied, their values must agree: PrivateLink maps to PrivateLink, AAD maps to IntraTenant, and All maps to All.",
+      "properties": {
+        "permittedCopyTo": {
+          "$ref": "#/definitions/CopyScopeValue",
+          "description": "Restricts the destinations to which data can be copied from this account. The default value is All."
+        },
+        "permittedCopyFrom": {
+          "$ref": "#/definitions/CopyScopeValue",
+          "description": "Restricts the sources from which data can be copied into this account. The default value is All."
+        }
+      }
+    },
+    "CopyScopeValue": {
+      "type": "string",
+      "description": "The scope permitted for copy operations to or from a storage account.",
+      "enum": [
+        "PrivateLink",
+        "IntraTenant",
+        "All"
+      ],
+      "x-ms-enum": {
+        "name": "CopyScopeValue",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "PrivateLink",
+            "value": "PrivateLink",
+            "description": "Copy operations are permitted only over private links."
+          },
+          {
+            "name": "IntraTenant",
+            "value": "IntraTenant",
+            "description": "Copy operations are permitted only within the same Microsoft Entra tenant."
+          },
+          {
+            "name": "All",
+            "value": "All",
+            "description": "Copy operations are permitted from any source or to any destination."
+          }
+        ]
+      }
+    },
     "CorsRule": {
       "type": "object",
       "description": "Specifies a CORS rule for the Blob service.",
@@ -12488,6 +12845,14 @@
       "type": "object",
       "description": "Dual-stack endpoint preference defines whether IPv6 endpoints are going to be published.",
       "properties": {
+        "defaultDualStackEndpoints": {
+          "type": "boolean",
+          "description": "Whether the standard storage endpoints resolve to both IPv4 and IPv6 addresses. The standard endpoint names remain unchanged."
+        },
+        "publishIpv4Endpoint": {
+          "type": "boolean",
+          "description": "Whether to publish separate IPv4-specific storage endpoints using the <account>-ipv4 name."
+        },
         "publishIpv6Endpoint": {
           "type": "boolean",
           "description": "A boolean flag which indicates whether IPv6 storage endpoints are to be published."
@@ -12818,6 +13183,11 @@
         "ipv6Endpoints": {
           "$ref": "#/definitions/StorageAccountIpv6Endpoints",
           "description": "Gets the IPv6 storage endpoints."
+        },
+        "ipv4Endpoints": {
+          "$ref": "#/definitions/StorageAccountIpv4Endpoints",
+          "description": "Gets the IPv4-specific storage endpoints published when publishIpv4Endpoint is true.",
+          "readOnly": true
         }
       }
     },
@@ -13163,9 +13533,275 @@
         }
       }
     },
+    "FileSharePatch": {
+      "type": "object",
+      "description": "The parameters for updating a file share without applying the creation-only Scale Namespace default. The existing mode is preserved when omitted. Attempts to change the mode return HTTP 400 with error code PropertyIsImmutable.",
+      "properties": {
+        "etag": {
+          "type": "string",
+          "description": "Resource Etag.",
+          "readOnly": true
+        },
+        "id": {
+          "type": "string",
+          "format": "arm-id",
+          "description": "Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}",
+          "readOnly": true
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the resource",
+          "readOnly": true
+        },
+        "systemData": {
+          "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/systemData",
+          "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information.",
+          "readOnly": true
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\".",
+          "readOnly": true
+        },
+        "properties": {
+          "$ref": "#/definitions/FileShareUpdateProperties",
+          "description": "The resource-specific properties for this resource."
+        }
+      }
+    },
     "FileShareProperties": {
       "type": "object",
       "description": "The properties of the file share.",
+      "properties": {
+        "lastModifiedTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Returns the date and time the share was last modified.",
+          "readOnly": true
+        },
+        "metadata": {
+          "type": "object",
+          "description": "A name-value pair to associate with the share as metadata.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "shareQuota": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The provisioned size of the share, in gibibytes. Must be greater than 0, and less than or equal to 5TB (5120). For Large File Shares, the maximum size is 102400. For file shares created under Files Provisioned v2 account type, please refer to the GetFileServiceUsage API response for the minimum and maximum allowed provisioned storage size."
+        },
+        "provisionedIops": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The provisioned IOPS of the share. This property is only for file shares created under Files Provisioned v2 account type. Please refer to the GetFileServiceUsage API response for the minimum and maximum allowed value for provisioned IOPS."
+        },
+        "provisionedBandwidthMibps": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The provisioned bandwidth of the share, in mebibytes per second. This property is only for file shares created under Files Provisioned v2 account type. Please refer to the GetFileServiceUsage API response for the minimum and maximum allowed value for provisioned bandwidth."
+        },
+        "includedBurstIops": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The calculated burst IOPS of the share. This property is only for file shares created under Files Provisioned v2 account type.",
+          "readOnly": true
+        },
+        "maxBurstCreditsForIops": {
+          "type": "integer",
+          "format": "int64",
+          "description": "The calculated maximum burst credits for the share. This property is only for file shares created under Files Provisioned v2 account type.",
+          "readOnly": true
+        },
+        "nextAllowedQuotaDowngradeTime": {
+          "type": "string",
+          "format": "date-time-rfc7231",
+          "description": "Returns the next allowed provisioned storage size downgrade time for the share. This property is only for file shares created under Files Provisioned v1 SSD and Files Provisioned v2 account type",
+          "readOnly": true
+        },
+        "nextAllowedProvisionedIopsDowngradeTime": {
+          "type": "string",
+          "format": "date-time-rfc7231",
+          "description": "Returns the next allowed provisioned IOPS downgrade time for the share. This property is only for file shares created under Files Provisioned v2 account type.",
+          "readOnly": true
+        },
+        "nextAllowedProvisionedBandwidthDowngradeTime": {
+          "type": "string",
+          "format": "date-time-rfc7231",
+          "description": "Returns the next allowed provisioned bandwidth downgrade time for the share. This property is only for file shares created under Files Provisioned v2 account type.",
+          "readOnly": true
+        },
+        "enabledProtocols": {
+          "$ref": "#/definitions/EnabledProtocols",
+          "description": "The authentication protocol that is used for the file share. Can only be specified when creating a share.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        },
+        "scaleMode": {
+          "type": "string",
+          "description": "The mode of the Scale Namespace feature for the file share. Supported only for NFS shares in FileStorage Provisioned v2 accounts. If omitted when creating a share, the mode defaults to Compatibility. PATCH requests that omit this property preserve the existing mode. The mode cannot be changed after creation; an attempt to change it through PATCH returns HTTP 400 with error code PropertyIsImmutable. Get and list operations return Compatibility when no mode was specified at creation.",
+          "default": "Compatibility",
+          "enum": [
+            "Compatibility",
+            "Scale"
+          ],
+          "x-ms-enum": {
+            "name": "FileShareScaleMode",
+            "modelAsString": true,
+            "values": [
+              {
+                "name": "Compatibility",
+                "value": "Compatibility",
+                "description": "Uses Compatibility mode for the Scale Namespace feature. This is the default when no mode is specified."
+              },
+              {
+                "name": "Scale",
+                "value": "Scale",
+                "description": "Uses Scale mode for the Scale Namespace feature."
+              }
+            ]
+          },
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        },
+        "rootSquash": {
+          "$ref": "#/definitions/RootSquashType",
+          "description": "The property is for NFS share only. The default is NoRootSquash."
+        },
+        "version": {
+          "type": "string",
+          "description": "The version of the share.",
+          "readOnly": true
+        },
+        "deleted": {
+          "type": "boolean",
+          "description": "Indicates whether the share was deleted.",
+          "readOnly": true
+        },
+        "deletedTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The deleted time if the share was deleted.",
+          "readOnly": true
+        },
+        "remainingRetentionDays": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Remaining retention days for share that was soft deleted.",
+          "readOnly": true
+        },
+        "accessTier": {
+          "$ref": "#/definitions/ShareAccessTier",
+          "description": "Access tier for specific share. GpV2 account can choose between TransactionOptimized (default), Hot, and Cool. FileStorage account can choose Premium."
+        },
+        "accessTierChangeTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Indicates the last modification time for share access tier.",
+          "readOnly": true
+        },
+        "accessTierStatus": {
+          "type": "string",
+          "description": "Indicates if there is a pending transition for access tier.",
+          "readOnly": true
+        },
+        "shareUsageBytes": {
+          "type": "integer",
+          "format": "int64",
+          "description": "The approximate size of the data stored on the share. Note that this value may not include all recently created or recently resized files.",
+          "readOnly": true
+        },
+        "leaseStatus": {
+          "$ref": "#/definitions/LeaseStatus",
+          "description": "The lease status of the share.",
+          "readOnly": true
+        },
+        "leaseState": {
+          "$ref": "#/definitions/LeaseState",
+          "description": "Lease state of the share.",
+          "readOnly": true
+        },
+        "leaseDuration": {
+          "$ref": "#/definitions/LeaseDuration",
+          "description": "Specifies whether the lease on a share is of infinite or fixed duration, only when the share is leased.",
+          "readOnly": true
+        },
+        "signedIdentifiers": {
+          "type": "array",
+          "description": "List of stored access policies specified on the share.",
+          "items": {
+            "$ref": "#/definitions/SignedIdentifier"
+          }
+        },
+        "snapshotTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation time of share snapshot returned in the response of list shares with expand param \"snapshots\".",
+          "readOnly": true
+        },
+        "fileSharePaidBursting": {
+          "$ref": "#/definitions/FileSharePropertiesFileSharePaidBursting",
+          "description": "File Share Paid Bursting properties."
+        }
+      }
+    },
+    "FileSharePropertiesFileSharePaidBursting": {
+      "type": "object",
+      "description": "File Share Paid Bursting properties.",
+      "properties": {
+        "paidBurstingEnabled": {
+          "type": "boolean",
+          "description": "Indicates whether paid bursting is enabled for the share. This property is only for file shares created under Files Provisioned v1 SSD account type."
+        },
+        "paidBurstingMaxIops": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The maximum paid bursting IOPS for the share. This property is only for file shares created under Files Provisioned v1 SSD account type. The maximum allowed value is 102400 which is the maximum allowed IOPS for a share."
+        },
+        "paidBurstingMaxBandwidthMibps": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The maximum paid bursting bandwidth for the share, in mebibytes per second. This property is only for file shares created under Files Provisioned v1 SSD account type. The maximum allowed value is 10340 which is the maximum allowed bandwidth for a share."
+        }
+      }
+    },
+    "FileShareRecommendations": {
+      "type": "object",
+      "description": "Constants used for calculating recommended provisioned IOPS and bandwidth for a file share in the storage account.",
+      "properties": {
+        "baseIOPS": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The base IOPS in the file share provisioned IOPS recommendation formula.",
+          "readOnly": true
+        },
+        "ioScalar": {
+          "type": "number",
+          "format": "double",
+          "description": "The scalar for IO in the file share provisioned IOPS recommendation formula.",
+          "readOnly": true
+        },
+        "baseBandwidthMiBPerSec": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The base bandwidth in the file share provisioned bandwidth recommendation formula.",
+          "readOnly": true
+        },
+        "bandwidthScalar": {
+          "type": "number",
+          "format": "double",
+          "description": "The scalar for bandwidth in the file share provisioned bandwidth recommendation formula.",
+          "readOnly": true
+        }
+      }
+    },
+    "FileShareUpdateProperties": {
+      "type": "object",
+      "description": "The file-share properties retained for update compatibility, excluding the create-only Scale Namespace setting.",
       "properties": {
         "lastModifiedTime": {
           "type": "string",
@@ -13311,56 +13947,6 @@
         "fileSharePaidBursting": {
           "$ref": "#/definitions/FileSharePropertiesFileSharePaidBursting",
           "description": "File Share Paid Bursting properties."
-        }
-      }
-    },
-    "FileSharePropertiesFileSharePaidBursting": {
-      "type": "object",
-      "description": "File Share Paid Bursting properties.",
-      "properties": {
-        "paidBurstingEnabled": {
-          "type": "boolean",
-          "description": "Indicates whether paid bursting is enabled for the share. This property is only for file shares created under Files Provisioned v1 SSD account type."
-        },
-        "paidBurstingMaxIops": {
-          "type": "integer",
-          "format": "int32",
-          "description": "The maximum paid bursting IOPS for the share. This property is only for file shares created under Files Provisioned v1 SSD account type. The maximum allowed value is 102400 which is the maximum allowed IOPS for a share."
-        },
-        "paidBurstingMaxBandwidthMibps": {
-          "type": "integer",
-          "format": "int32",
-          "description": "The maximum paid bursting bandwidth for the share, in mebibytes per second. This property is only for file shares created under Files Provisioned v1 SSD account type. The maximum allowed value is 10340 which is the maximum allowed bandwidth for a share."
-        }
-      }
-    },
-    "FileShareRecommendations": {
-      "type": "object",
-      "description": "Constants used for calculating recommended provisioned IOPS and bandwidth for a file share in the storage account.",
-      "properties": {
-        "baseIOPS": {
-          "type": "integer",
-          "format": "int32",
-          "description": "The base IOPS in the file share provisioned IOPS recommendation formula.",
-          "readOnly": true
-        },
-        "ioScalar": {
-          "type": "number",
-          "format": "double",
-          "description": "The scalar for IO in the file share provisioned IOPS recommendation formula.",
-          "readOnly": true
-        },
-        "baseBandwidthMiBPerSec": {
-          "type": "integer",
-          "format": "int32",
-          "description": "The base bandwidth in the file share provisioned bandwidth recommendation formula.",
-          "readOnly": true
-        },
-        "bandwidthScalar": {
-          "type": "number",
-          "format": "double",
-          "description": "The scalar for bandwidth in the file share provisioned bandwidth recommendation formula.",
-          "readOnly": true
         }
       }
     },
@@ -13782,6 +14368,30 @@
         "key2": {
           "type": "string",
           "format": "date-time"
+        },
+        "kerb1": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The creation time of the first Kerberos key, in UTC.",
+          "readOnly": true
+        },
+        "kerb2": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The creation time of the second Kerberos key, in UTC.",
+          "readOnly": true
+        },
+        "keytab1": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The creation time of the first AES-256 Kerberos keytab, in UTC.",
+          "readOnly": true
+        },
+        "keytab2": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The creation time of the second AES-256 Kerberos keytab, in UTC.",
+          "readOnly": true
         }
       }
     },
@@ -14833,6 +15443,163 @@
         }
       }
     },
+    "MetadataPolicy": {
+      "type": "object",
+      "description": "The metadata policy for a storage account.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/MetadataPolicyProperties",
+          "description": "The resource-specific properties for this resource."
+        }
+      },
+      "required": [
+        "properties"
+      ],
+      "allOf": [
+        {
+          "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "MetadataPolicyListResult": {
+      "type": "object",
+      "description": "The response of a MetadataPolicy list operation.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The MetadataPolicy items on this page",
+          "items": {
+            "$ref": "#/definitions/MetadataPolicy"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "MetadataPolicyProperties": {
+      "type": "object",
+      "description": "The properties of a storage account metadata policy.",
+      "properties": {
+        "lastModifiedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The date and time when the metadata policy was last modified.",
+          "readOnly": true
+        },
+        "snapshotPolicy": {
+          "$ref": "#/definitions/MetadataSnapshotPolicy",
+          "description": "The metadata snapshot policy for the storage account."
+        }
+      },
+      "required": [
+        "snapshotPolicy"
+      ]
+    },
+    "MetadataSnapshotPolicy": {
+      "type": "object",
+      "description": "A policy that controls metadata snapshots for a storage account.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The server-assigned metadata snapshot policy name.",
+          "readOnly": true
+        },
+        "status": {
+          "$ref": "#/definitions/MetadataSnapshotPolicyStatus",
+          "description": "The status of the metadata snapshot policy."
+        },
+        "containerName": {
+          "type": "string",
+          "description": "The name of the blob container that stores the metadata snapshots.",
+          "readOnly": true
+        },
+        "definition": {
+          "$ref": "#/definitions/MetadataSnapshotPolicyDefinition",
+          "description": "The server-managed metadata snapshot policy definition.",
+          "readOnly": true
+        }
+      },
+      "required": [
+        "status"
+      ]
+    },
+    "MetadataSnapshotPolicyDefinition": {
+      "type": "object",
+      "description": "The server-managed definition of a metadata snapshot policy.",
+      "properties": {
+        "refreshFrequency": {
+          "$ref": "#/definitions/MetadataSnapshotRefreshFrequency",
+          "description": "The frequency at which metadata snapshots are refreshed.",
+          "readOnly": true
+        }
+      }
+    },
+    "MetadataSnapshotPolicyStatus": {
+      "type": "string",
+      "description": "The status of a metadata snapshot policy.",
+      "enum": [
+        "Disabled",
+        "Enabled"
+      ],
+      "x-ms-enum": {
+        "name": "MetadataSnapshotPolicyStatus",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Disabled",
+            "value": "Disabled",
+            "description": "The metadata snapshot policy is disabled."
+          },
+          {
+            "name": "Enabled",
+            "value": "Enabled",
+            "description": "The metadata snapshot policy is enabled."
+          }
+        ]
+      }
+    },
+    "MetadataSnapshotRefreshFrequency": {
+      "type": "string",
+      "description": "The frequency at which metadata snapshots are refreshed.",
+      "enum": [
+        "Hourly",
+        "SixHourly",
+        "Daily",
+        "Weekly"
+      ],
+      "x-ms-enum": {
+        "name": "MetadataSnapshotRefreshFrequency",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Hourly",
+            "value": "Hourly",
+            "description": "Metadata snapshots are refreshed hourly."
+          },
+          {
+            "name": "SixHourly",
+            "value": "SixHourly",
+            "description": "Metadata snapshots are refreshed every six hours."
+          },
+          {
+            "name": "Daily",
+            "value": "Daily",
+            "description": "Metadata snapshots are refreshed daily."
+          },
+          {
+            "name": "Weekly",
+            "value": "Weekly",
+            "description": "Metadata snapshots are refreshed weekly."
+          }
+        ]
+      }
+    },
     "MetricSpecification": {
       "type": "object",
       "description": "Metric specification of operation.",
@@ -14883,7 +15650,13 @@
       "description": "The metrics emitted by the advanced platform metrics rule.",
       "enum": [
         "ContainerBlobCount",
-        "ContainerUsedSize"
+        "ContainerUsedSize",
+        "PriorityTransactions",
+        "PriorityIngress",
+        "PriorityEgress",
+        "PriorityServerLatency",
+        "PriorityClientLatency",
+        "PriorityAvailability"
       ],
       "x-ms-enum": {
         "name": "MetricsEmitted",
@@ -14898,6 +15671,36 @@
             "name": "ContainerUsedSize",
             "value": "ContainerUsedSize",
             "description": "Container used size metric"
+          },
+          {
+            "name": "PriorityTransactions",
+            "value": "PriorityTransactions",
+            "description": "Transaction count by priority."
+          },
+          {
+            "name": "PriorityIngress",
+            "value": "PriorityIngress",
+            "description": "Ingress by priority."
+          },
+          {
+            "name": "PriorityEgress",
+            "value": "PriorityEgress",
+            "description": "Egress by priority."
+          },
+          {
+            "name": "PriorityServerLatency",
+            "value": "PriorityServerLatency",
+            "description": "Server latency by priority."
+          },
+          {
+            "name": "PriorityClientLatency",
+            "value": "PriorityClientLatency",
+            "description": "Client latency by priority."
+          },
+          {
+            "name": "PriorityAvailability",
+            "value": "PriorityAvailability",
+            "description": "Availability by priority."
           }
         ]
       }
@@ -14926,7 +15729,7 @@
     },
     "MinimumTlsVersion": {
       "type": "string",
-      "description": "Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.2 for this property. TLS 1.0 and TLS 1.1 are no longer supported. Minimum TLS version 1.3 is not supported.",
+      "description": "Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.2 for this property. TLS 1.0 and TLS 1.1 are no longer supported.",
       "enum": [
         "TLS1_0",
         "TLS1_1",
@@ -14951,7 +15754,8 @@
           },
           {
             "name": "TLS1_3",
-            "value": "TLS1_3"
+            "value": "TLS1_3",
+            "description": "Minimum api-version: 2026-12-01."
           }
         ]
       }
@@ -17313,6 +18117,42 @@
         }
       }
     },
+    "StorageAccountIpv4Endpoints": {
+      "type": "object",
+      "description": "The URIs for retrieving public blob, queue, table, file, web or dfs objects through IPv4-specific endpoints.",
+      "properties": {
+        "blob": {
+          "type": "string",
+          "description": "Gets the blob endpoint.",
+          "readOnly": true
+        },
+        "queue": {
+          "type": "string",
+          "description": "Gets the queue endpoint.",
+          "readOnly": true
+        },
+        "table": {
+          "type": "string",
+          "description": "Gets the table endpoint.",
+          "readOnly": true
+        },
+        "file": {
+          "type": "string",
+          "description": "Gets the file endpoint.",
+          "readOnly": true
+        },
+        "web": {
+          "type": "string",
+          "description": "Gets the web endpoint.",
+          "readOnly": true
+        },
+        "dfs": {
+          "type": "string",
+          "description": "Gets the dfs endpoint.",
+          "readOnly": true
+        }
+      }
+    },
     "StorageAccountIpv6Endpoints": {
       "type": "object",
       "description": "The URIs that are used to perform a retrieval of a public blob, queue, table, web or dfs object via an IPv6 endpoint.",
@@ -17670,7 +18510,7 @@
         },
         "minimumTlsVersion": {
           "$ref": "#/definitions/MinimumTlsVersion",
-          "description": "Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.2 for this property. TLS 1.0 and TLS 1.1 are no longer supported. Minimum TLS version 1.3 is not supported."
+          "description": "Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.2 for this property. TLS 1.0 and TLS 1.1 are no longer supported."
         },
         "allowSharedKeyAccess": {
           "type": "boolean",
@@ -17701,6 +18541,10 @@
         "allowedCopyScope": {
           "$ref": "#/definitions/AllowedCopyScope",
           "description": "Restrict copy to and from Storage Accounts within an AAD tenant or with Private Links to the same VNet."
+        },
+        "copyScope": {
+          "$ref": "#/definitions/CopyScope",
+          "description": "Fine-grained copy scope restrictions for the storage account. This property supersedes the legacy allowedCopyScope property while remaining backward-compatible with it."
         },
         "storageAccountSkuConversionStatus": {
           "$ref": "#/definitions/StorageAccountSkuConversionStatus",
@@ -17748,6 +18592,10 @@
         "allowedCopyScope": {
           "$ref": "#/definitions/AllowedCopyScope",
           "description": "Restrict copy to and from Storage Accounts within an AAD tenant or with Private Links to the same VNet."
+        },
+        "copyScope": {
+          "$ref": "#/definitions/CopyScope",
+          "description": "Fine-grained copy scope restrictions for the storage account. This property supersedes the legacy allowedCopyScope property while remaining backward-compatible with it."
         },
         "publicNetworkAccess": {
           "$ref": "#/definitions/PublicNetworkAccess",
@@ -17831,7 +18679,7 @@
         },
         "minimumTlsVersion": {
           "$ref": "#/definitions/MinimumTlsVersion",
-          "description": "Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.2 for this property. TLS 1.0 and TLS 1.1 are no longer supported. Minimum TLS version 1.3 is not supported."
+          "description": "Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.2 for this property. TLS 1.0 and TLS 1.1 are no longer supported."
         },
         "allowSharedKeyAccess": {
           "type": "boolean",
@@ -17954,7 +18802,7 @@
         },
         "minimumTlsVersion": {
           "$ref": "#/definitions/MinimumTlsVersion",
-          "description": "Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.2 for this property. TLS 1.0 and TLS 1.1 are no longer supported. Minimum TLS version 1.3 is not supported."
+          "description": "Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.2 for this property. TLS 1.0 and TLS 1.1 are no longer supported."
         },
         "allowSharedKeyAccess": {
           "type": "boolean",
@@ -17980,6 +18828,10 @@
         "allowedCopyScope": {
           "$ref": "#/definitions/AllowedCopyScope",
           "description": "Restrict copy to and from Storage Accounts within an AAD tenant or with Private Links to the same VNet."
+        },
+        "copyScope": {
+          "$ref": "#/definitions/CopyScope",
+          "description": "Fine-grained copy scope restrictions for the storage account. This property supersedes the legacy allowedCopyScope property while remaining backward-compatible with it."
         },
         "dnsEndpointType": {
           "$ref": "#/definitions/DnsEndpointType",
