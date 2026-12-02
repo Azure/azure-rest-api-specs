@@ -10166,7 +10166,8 @@
       "enum": [
         "H2",
         "H4",
-        "H8"
+        "H8",
+        "Disabled"
       ],
       "x-ms-enum": {
         "name": "ControlPlaneScalingSize",
@@ -10186,6 +10187,11 @@
             "name": "H8",
             "value": "H8",
             "description": "H8 scaling size provides increased guaranteed performance over H4."
+          },
+          {
+            "name": "Disabled",
+            "value": "Disabled",
+            "description": "Disables control plane scaling profile on a cluster where it is enabled."
           }
         ]
       }

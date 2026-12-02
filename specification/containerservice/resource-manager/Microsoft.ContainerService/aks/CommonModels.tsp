@@ -1487,7 +1487,7 @@ union SchedulerConfigMode {
 /**
  * The scaling size of the control plane. Scaling sizes offer guaranteed capacity and predictable Kubernetes performance beyond standard tier defaults. Higher H sizes provide increased performance guarantees. See https://aka.ms/aks/hyperscale for performance metrics details for each size.
  */
-@added(Versions.v2026_10_02_preview)
+@added(Versions.v2026_10_01)
 union ControlPlaneScalingSize {
   string,
 
@@ -1499,6 +1499,9 @@ union ControlPlaneScalingSize {
 
   /** H8 scaling size provides increased guaranteed performance over H4. */
   H8: "H8",
+
+  /** Disables control plane scaling profile on a cluster where it is enabled. */
+  Disabled: "Disabled",
 }
 
 /**
@@ -2104,7 +2107,7 @@ model ManagedClusterProperties {
   /**
    * Profile for providing scaled and performance guaranteed control plane capacity to deliver consistent performance under high workload. Requires Kubernetes version 1.33.0 or later.
    */
-  @added(Versions.v2026_10_02_preview)
+  @added(Versions.v2026_10_01)
   controlPlaneScalingProfile?: ManagedClusterControlPlaneScalingProfile;
 
   /**
@@ -4798,7 +4801,7 @@ model ManagedClusterHealthMonitorProfile {
 /**
  * Profile for providing scaled and performance guaranteed control plane capacity to deliver consistent performance under high workload. Requires Kubernetes version 1.33.0 or later.
  */
-@added(Versions.v2026_10_02_preview)
+@added(Versions.v2026_10_01)
 model ManagedClusterControlPlaneScalingProfile {
   /**
    * The scaling size of the control plane. Scaling sizes offer guaranteed capacity and predictable Kubernetes performance beyond standard tier defaults. Higher H sizes provide increased performance guarantees. See https://aka.ms/aks/hyperscale for performance metrics details for each size.
