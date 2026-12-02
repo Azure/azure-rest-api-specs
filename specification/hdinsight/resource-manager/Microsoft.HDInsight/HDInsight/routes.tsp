@@ -133,6 +133,7 @@ interface Configurations {
   /**
    * The configuration object for the specified cluster. This API is not recommended and might be removed in the future. Please consider using List configurations API instead.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing get response contract for backward compatibility."
   get is ArmResourceRead<
     Cluster,
     Response = ArmResponse<ClusterConfiguration>,

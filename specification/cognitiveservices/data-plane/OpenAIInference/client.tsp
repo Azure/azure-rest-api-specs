@@ -79,6 +79,7 @@ interface OpenAIClient {
 
   #suppress "@azure-tools/typespec-azure-core/use-standard-names" "Existing name"
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listBatches response contract for backward compatibility."
   listBatches is Azure.OpenAI.listBatches;
 
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
