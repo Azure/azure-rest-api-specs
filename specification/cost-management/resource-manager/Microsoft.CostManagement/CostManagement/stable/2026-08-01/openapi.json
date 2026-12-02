@@ -76,6 +76,9 @@
       "name": "Settings"
     },
     {
+      "name": "MarkupRules"
+    },
+    {
       "name": "GenerateCostDetailsReport"
     }
   ],
@@ -2954,6 +2957,232 @@
         }
       }
     },
+    "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.CostManagement/markupRules": {
+      "get": {
+        "operationId": "MarkupRules_List",
+        "tags": [
+          "MarkupRules"
+        ],
+        "description": "List all markup rules for a billing account and billing profile.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "billingAccountId",
+            "in": "path",
+            "description": "BillingAccount ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "billingProfileId",
+            "in": "path",
+            "description": "BillingProfile ID",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/MarkupRulePagedResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "MarkupRulesList": {
+            "$ref": "./examples/MarkupRulesList.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.CostManagement/markupRules/{ruleName}": {
+      "get": {
+        "operationId": "MarkupRules_Get",
+        "tags": [
+          "MarkupRules"
+        ],
+        "description": "Get a markup rule by name for a billing account and billing profile.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "billingAccountId",
+            "in": "path",
+            "description": "BillingAccount ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "billingProfileId",
+            "in": "path",
+            "description": "BillingProfile ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "ruleName",
+            "in": "path",
+            "description": "Markup rule name.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_-]{0,63}$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/MarkupRule"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "MarkupRulesGet": {
+            "$ref": "./examples/MarkupRulesGet.json"
+          }
+        }
+      },
+      "put": {
+        "operationId": "MarkupRules_CreateOrUpdate",
+        "tags": [
+          "MarkupRules"
+        ],
+        "description": "Create or update a markup rule for a billing account and billing profile.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "billingAccountId",
+            "in": "path",
+            "description": "BillingAccount ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "billingProfileId",
+            "in": "path",
+            "description": "BillingProfile ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "ruleName",
+            "in": "path",
+            "description": "Markup rule name.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_-]{0,63}$"
+          },
+          {
+            "name": "resource",
+            "in": "body",
+            "description": "The markup rule to create or update.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/MarkupRule"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'MarkupRule' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/MarkupRule"
+            }
+          },
+          "201": {
+            "description": "Resource 'MarkupRule' create operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/MarkupRule"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "MarkupRulesCreateOrUpdate": {
+            "$ref": "./examples/MarkupRulesCreateOrUpdate.json"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "MarkupRules_Delete",
+        "tags": [
+          "MarkupRules"
+        ],
+        "description": "Delete a markup rule for a billing account and billing profile.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "billingAccountId",
+            "in": "path",
+            "description": "BillingAccount ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "billingProfileId",
+            "in": "path",
+            "description": "BillingProfile ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "ruleName",
+            "in": "path",
+            "description": "Markup rule name.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_-]{0,63}$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource deleted successfully."
+          },
+          "204": {
+            "description": "Resource does not exist."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "MarkupRulesDelete": {
+            "$ref": "./examples/MarkupRulesDelete.json"
+          }
+        }
+      }
+    },
     "/providers/Microsoft.CostManagement/scheduledActions/{name}": {
       "get": {
         "operationId": "ScheduledActions_Get",
@@ -4664,11 +4893,11 @@
         "operationId": "BenefitUtilizationSummaries_ListByFlexPlanOrder",
         "description": "Lists the Flex Plan utilization summaries for Daily, Monthly, and FullTerm grain.",
         "externalDocs": {
-          "url": "https://docs.microsoft.com/en-us/rest/api/cost-management/"
+          "url": "https://learn.microsoft.com/rest/api/cost-management/"
         },
         "parameters": [
           {
-            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
           },
           {
             "name": "$filter",
@@ -4742,16 +4971,16 @@
         }
       }
     },
-    "/providers/Microsoft.BillingBenefits/flexPlans/{flexPlanOrderId}}/terms/{flexPlanId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries": {
+    "/providers/Microsoft.BillingBenefits/flexPlans/{flexPlanOrderId}/terms/{flexPlanId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries": {
       "get": {
         "operationId": "BenefitUtilizationSummaries_ListByFlexPlanOrderAndTerm",
         "description": "Lists the Flex Plan utilization summaries for Daily, Monthly, and FullTerm grain.",
         "externalDocs": {
-          "url": "https://docs.microsoft.com/en-us/rest/api/cost-management/"
+          "url": "https://learn.microsoft.com/rest/api/cost-management/"
         },
         "parameters": [
           {
-            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
           },
           {
             "name": "$filter",
@@ -4834,14 +5063,14 @@
     },
     "/providers/Microsoft.BillingBenefits/flexPlans/{flexPlanOrderId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport": {
       "post": {
-        "operationId": "GenerateBenefitUtilizationSummariesReport_GenerateByFlexPlanOrderId",
+        "operationId": "GenerateBenefitUtilizationSummariesReport_GenerateBenefitUtilizationSummariesReportByFlexPlanOrderId",
         "description": "Triggers generation of a benefit utilization summaries report for the provided spend plan order.",
         "externalDocs": {
-          "url": "https://docs.microsoft.com/rest/api/cost-management/"
+          "url": "https://learn.microsoft.com/rest/api/cost-management/"
         },
         "parameters": [
           {
-            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
           },
           {
             "name": "flexPlanOrderId",
@@ -4879,7 +5108,7 @@
           "default": {
             "description": "An unexpected error response.",
             "schema": {
-              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
             }
           }
         },
@@ -4897,14 +5126,14 @@
     },
     "/providers/Microsoft.BillingBenefits/flexPlans/{flexPlanOrderId}/terms/{flexPlanId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport": {
       "post": {
-        "operationId": "GenerateBenefitUtilizationSummariesReport_GenerateByFlexPlanId",
+        "operationId": "GenerateBenefitUtilizationSummariesReport_GenerateBenefitUtilizationSummariesReportByFlexPlanId",
         "description": "Triggers generation of a benefit utilization summaries report for the provided flex plan order id and term.",
         "externalDocs": {
-          "url": "https://docs.microsoft.com/rest/api/cost-management/"
+          "url": "https://learn.microsoft.com/rest/api/cost-management/"
         },
         "parameters": [
           {
-            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
           },
           {
             "name": "flexPlanOrderId",
@@ -4949,7 +5178,7 @@
           "default": {
             "description": "An unexpected error response.",
             "schema": {
-              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
             }
           }
         },
@@ -6794,6 +7023,24 @@
           "readOnly": true
         }
       }
+    },
+    "CustomerMetadata": {
+      "type": "object",
+      "description": "The customer billing metadata",
+      "properties": {
+        "billingAccountId": {
+          "type": "string",
+          "description": "Customer billing account id"
+        },
+        "billingProfileId": {
+          "type": "string",
+          "description": "Customer billing profile id"
+        }
+      },
+      "required": [
+        "billingAccountId",
+        "billingProfileId"
+      ]
     },
     "DataOverwriteBehaviorType": {
       "type": "string",
@@ -8665,6 +8912,75 @@
         }
       }
     },
+    "MarkupRule": {
+      "type": "object",
+      "description": "Markup rule",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/MarkupRuleProperties",
+          "description": "Markup rule properties"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "MarkupRulePagedResponse": {
+      "type": "object",
+      "description": "Markup rule list result. It contains a list of Markup rules.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The list of markup rules.",
+          "items": {
+            "$ref": "#/definitions/MarkupRule"
+          },
+          "x-ms-identifiers": [
+            "id"
+          ]
+        },
+        "nextLink": {
+          "type": "string",
+          "description": "The link (url) to the next page of results."
+        }
+      }
+    },
+    "MarkupRuleProperties": {
+      "type": "object",
+      "description": "The properties of the markup rule.",
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "The description of the markup rule."
+        },
+        "percentage": {
+          "type": "number",
+          "format": "double",
+          "description": "The markup percentage of the rule."
+        },
+        "startDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Starting date of the markup rule."
+        },
+        "endDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Ending date of the markup rule."
+        },
+        "customerDetails": {
+          "$ref": "#/definitions/CustomerMetadata",
+          "description": "Customer information for the markup rule."
+        }
+      },
+      "required": [
+        "percentage",
+        "startDate",
+        "customerDetails"
+      ]
+    },
     "MetricType": {
       "type": "string",
       "description": "Metric to use when displaying costs.",
@@ -9923,6 +10239,12 @@
       "type": "object",
       "description": "Flex plan utilization summary properties.",
       "properties": {
+        "utilizedPercentage": {
+          "type": "number",
+          "format": "double",
+          "description": "This is the utilized percentage for the benefit ID.",
+          "readOnly": true
+        },
         "usedQuantity": {
           "type": "number",
           "format": "double",

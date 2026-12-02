@@ -4700,7 +4700,7 @@ model FlexSpendPlanUtilizationSummaryProperties
    * This is the utilized percentage for the benefit ID.
    */
   @visibility(Lifecycle.Read)
-  utilizationPercentage?: float64;
+  utilizedPercentage?: float64;
 
   /**
    * This is the used quantity for the benefit ID.
