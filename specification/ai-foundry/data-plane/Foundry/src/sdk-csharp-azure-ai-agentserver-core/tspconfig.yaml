@@ -6,24 +6,9 @@ options:
   "@azure-typespec/http-client-csharp":
     emitter-output-dir: "{output-dir}/{service-dir}/{package-name}"
     package-name: Azure.AI.AgentServer.Core
+    namespace: Azure.AI.AgentServer.Core
     generate-protocol-methods: false
     generate-convenience-methods: false
-  # Only .NET is emitted. The other languages declare their package names so the
-  # package-name review covers every Tier 1 language.
-  "@azure-tools/typespec-python":
-    emitter-output-dir: "{output-dir}/{service-dir}/azure-ai-agentserver-core"
-    package-name: azure-ai-agentserver-core
-    flavor: azure
-  "@azure-tools/typespec-ts":
-    emitter-output-dir: "{output-dir}/{service-dir}/ai-agentserver-core"
-    is-modular-library: true
-    package-details:
-      name: "@azure/ai-agentserver-core"
-    flavor: azure
-  "@azure-tools/typespec-java":
-    emitter-output-dir: "{output-dir}/{service-dir}/azure-ai-agentserver-core"
-    namespace: com.azure.ai.agentserver.core
-    flavor: azure
 imports:
   - "@azure-tools/typespec-azure-core"
   - "@azure-tools/typespec-client-generator-core"
