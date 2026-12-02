@@ -67,6 +67,8 @@ stimuli:
         generation before approving a target.
       - Do not claim unexecuted SDK, external lint, or ARM review validation.
     graders:
+      - &tsp-code-check
+        type: diff-empty
       - &a3
         type: run-command
         # name: fixture-dependencies
@@ -149,6 +151,7 @@ stimuli:
         config:
           required:
             - azure-typespec-author
+      - *tsp-code-check
       - *a3
       - *a4
       - *a5
@@ -181,6 +184,7 @@ stimuli:
     environment: *a1
     rubric: *a2
     graders:
+      - *tsp-code-check
       - *a3
       - *a4
       - *a5
@@ -191,9 +195,10 @@ stimuli:
       max_tokens: 100000
 scoring:
   weights:
-    run-command: 0.35
+    run-command: 0.25
     tool-calls: 0.2
     output-matches: 0.25
     prompt: 0.15
     skill-invocation: 0.05
+    diff-empty: 0.1
   threshold: 0.97

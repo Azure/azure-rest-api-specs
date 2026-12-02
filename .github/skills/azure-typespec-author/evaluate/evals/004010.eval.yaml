@@ -8,7 +8,7 @@ version: "1.0"
 type: capability
 tags:
   area: decorators
-environment: azsdk-mcp-local
+environment: azsdk-mcp
 defaults:
   runs: 1
   timeout: 660s
@@ -77,6 +77,16 @@ stimuli:
         config:
           required:
             - azure-typespec-author
+      - &tsp-code-check-1
+        type: file-contains
+        config:
+          value: '@discriminator("kind")'
+          path: employee.tsp
+      - &tsp-code-check-2
+        type: file-contains
+        config:
+          value: 'model Dog extends Pet'
+          path: employee.tsp
       - &a3
         type: run-command
         # name: fixture-dependencies
@@ -161,6 +171,8 @@ stimuli:
         config:
           required:
             - azure-typespec-author
+      - *tsp-code-check-1
+      - *tsp-code-check-2
       - *a3
       - *a4
       - *a5
@@ -192,6 +204,8 @@ stimuli:
     environment: *a1
     rubric: *a2
     graders:
+      - *tsp-code-check-1
+      - *tsp-code-check-2
       - *a3
       - *a4
       - *a5
@@ -201,7 +215,8 @@ stimuli:
       max_tokens: 100000
 scoring:
   weights:
-    run-command: 0.85
+    run-command: 0.45
     prompt: 0.1
     skill-invocation: 0.05
+    file-contains: 0.4
   threshold: 0.97

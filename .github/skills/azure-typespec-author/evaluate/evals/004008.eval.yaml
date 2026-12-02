@@ -73,6 +73,16 @@ stimuli:
         config:
           required:
             - azure-typespec-author
+      - &tsp-code-check
+        type: file-matches
+        config:
+          path: employee.tsp
+          pattern: 'kind: (EmployeeProfile\w*)'
+      - &tsp-code-added
+        type: file-matches
+        config:
+          path: employee.tsp
+          pattern: 'union\s+(EmployeeProfile\w*)\s*\{'
       - &a3
         type: run-command
         # name: fixture-dependencies
@@ -154,6 +164,8 @@ stimuli:
         config:
           required:
             - azure-typespec-author
+      - *tsp-code-check
+      - *tsp-code-added
       - *a3
       - *a4
       - *a5
@@ -183,6 +195,8 @@ stimuli:
     environment: *a1
     rubric: *a2
     graders:
+      - *tsp-code-check
+      - *tsp-code-added
       - *a3
       - *a4
       - *a5
@@ -192,7 +206,8 @@ stimuli:
       max_tokens: 100000
 scoring:
   weights:
-    run-command: 0.85
+    run-command: 0.45
     prompt: 0.1
     skill-invocation: 0.05
+    file-matches: 0.4
   threshold: 0.97
