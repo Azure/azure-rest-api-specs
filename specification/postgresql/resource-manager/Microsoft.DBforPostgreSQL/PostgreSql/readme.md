@@ -35,6 +35,24 @@ tag: package-flexibleserver-2026-10-01
 tag: package-2020-01-01
 ```
 
+### Tag: package-flexibleserver-2027-01-01-preview
+
+These settings apply only when `--tag=package-flexibleserver-2027-01-01-preview` is specified on the command line.
+
+```yaml $(tag) == 'package-flexibleserver-2027-01-01-preview'
+input-file:
+  - preview/2027-01-01-preview/openapi.json
+suppressions:
+  - code: GuidUsage
+    from: openapi.json
+    where: $.definitions["Azure.Core.uuid"].format
+    reason: >-
+      Used only for Microsoft Entra application clientId properties on
+      DataEncryption (primaryFederatedIdentityClientId,
+      geoBackupFederatedIdentityClientId). Both are RFC 4122 UUIDs per ARM
+      identity guidelines. Approved by Azure API review board pull request 43065.
+```
+
 ### Tag: package-flexibleserver-2026-10-01
 
 These settings apply only when `--tag=package-flexibleserver-2026-10-01` is specified on the command line.
