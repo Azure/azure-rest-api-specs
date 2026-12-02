@@ -49504,32 +49504,32 @@ components:
       properties:
         evaluated:
           type: boolean
-          description: Whether drift could be evaluated. Evaluation requires a calibration record and at least 30 unique reviewed items from the same source identities and label mappings, in addition to the agreement minimums.
+          description: Whether drift could be evaluated. Quality evaluation requires a calibration record and at least 30 unique reviewed items from the same source identities and label mappings, in addition to the agreement minimums. Safety drift is not yet evaluated.
         detected:
           type: boolean
-          description: Whether the upper end of the current agreement's 95 percent uncertainty interval is below the recorded agreement. Omitted when drift was not evaluated.
+          description: "Quality rubrics: whether the upper end of the current agreement's 95 percent uncertainty interval is below the recorded agreement. Omitted when drift was not evaluated."
         recorded_agreement_rate:
           type: number
           format: double
           minimum: 0
           maximum: 1
-          description: Agreement recorded for the calibrated version, when available.
+          description: 'Quality rubrics: agreement recorded for the calibrated version, when available.'
         current_agreement_rate:
           type: number
           format: double
           minimum: 0
           maximum: 1
-          description: Current agreement rate, when available.
+          description: 'Quality rubrics: current agreement rate, when available.'
         current_agreement_upper_bound:
           type: number
           format: double
           minimum: 0
           maximum: 1
-          description: Upper bound of the current agreement's 95 percent uncertainty interval, when available.
+          description: "Quality rubrics: upper bound of the current agreement's 95 percent uncertainty interval, when available."
         reason:
           type: string
           description: Why drift was not evaluated, when applicable.
-      description: A comparison with the service-recorded agreement at calibration.
+      description: A comparison with the service-recorded agreement at calibration. Safety drift is not evaluated until per-metric missed-violation drift and its durable denominator are represented.
       x-ms-foundry-meta:
         required_previews:
           - Evaluations=V1Preview
@@ -49558,7 +49558,7 @@ components:
           golden_dataset: '#/components/schemas/GoldenDatasetLabelSource'
           dataset: '#/components/schemas/DatasetLabelSource'
           upload: '#/components/schemas/UploadLabelSource'
-      description: A source of human reviewer labels. Multiple labels within a source use the majority decision; a tie or disagreements across sources exclude the item. The service never silently selects one reviewer over another.
+      description: A source of human reviewer labels. Multiple labels within a source use the majority decision; a tie or disagreements across sources exclude the affected decision. For safety, a conflict in one metric does not exclude a non-conflicting decision for the other metric. The service never silently selects one reviewer over another.
       x-ms-foundry-meta:
         required_previews:
           - Evaluations=V1Preview
@@ -49691,7 +49691,7 @@ components:
           description: Concrete source version when applicable.
         label_column:
           type: string
-          description: Reviewer-label column when applicable.
+          description: 'Quality rubrics: reviewer-label column when applicable.'
         dataset_id_column:
           type: string
           description: Dataset item-identifier column used for matching, when applicable.
@@ -49710,6 +49710,9 @@ components:
             $ref: '#/components/schemas/CalibrationLabelValue'
           minItems: 1
           description: Values interpreted as reviewer failures. When omitted, the service uses its recognized fail values. A value cannot be mapped to both outcomes.
+        safety_labels:
+          $ref: '#/components/schemas/SafetyLabelMappings'
+          description: 'Safety rubrics: resolved reviewer-label mappings for each metric, when applicable. Omitted for quality rubrics.'
         accepted_count:
           type: integer
           format: int32
@@ -49729,7 +49732,7 @@ components:
           type: integer
           format: int32
           minimum: 0
-          description: Number of items excluded because reviewer decisions tied or sources disagreed.
+          description: Number of distinct items for which this source supplied a tied or conflicting decision. A safety conflict excludes the affected metric, not other metrics; an item is counted at most once per source.
         unavailable:
           type: boolean
           description: Whether this source could not be read with the caller's access.
@@ -53180,24 +53183,24 @@ components:
           type: integer
           format: int32
           minimum: 0
-          description: Number of reviewer decisions matching the rubric, when comparable.
+          description: 'Quality rubrics: number of reviewer decisions matching the rubric, when comparable.'
         disagreement_count:
           type: integer
           format: int32
           minimum: 0
-          description: Number of reviewer decisions disagreeing with the rubric, when comparable.
+          description: 'Quality rubrics: number of reviewer decisions disagreeing with the rubric, when comparable.'
         agreement_rate:
           type: number
           format: double
           minimum: 0
           maximum: 1
-          description: Agreement rate, when comparable and defined.
+          description: 'Quality rubrics: agreement rate, when comparable and defined.'
         kappa:
           type: number
           format: double
           minimum: -1
           maximum: 1
-          description: Cohen's kappa, when comparable and defined.
+          description: "Quality rubrics: Cohen's kappa, when comparable and defined."
         safety_metrics:
           type: array
           items:
@@ -53210,7 +53213,7 @@ components:
           description: Source identities, mappings, accounting, and availability.
         drift:
           $ref: '#/components/schemas/CalibrationDrift'
-          description: Comparison with the calibration record, if possible. For safety rubrics, drift compares missed-violation rates.
+          description: Comparison with the calibration record, if possible. For safety rubrics, drift is not evaluated until per-metric missed-violation drift and its durable denominator are represented.
         review_suggestions:
           type: array
           items:
@@ -53340,29 +53343,25 @@ components:
           format: double
           minimum: 0.1
           maximum: 10
-          description: Relative cost of passing an item the reviewer failed. Defaults to 1; only its ratio to false_fail_cost matters.
-          default: 1
+          description: 'Quality rubrics only: relative cost of passing an item the reviewer failed. The service defaults it to 1 when omitted; only its ratio to false_fail_cost matters. Supplying it for a safety rubric returns HTTP 400.'
         false_fail_cost:
           type: number
           format: double
           minimum: 0.1
           maximum: 10
-          description: Relative cost of failing an item the reviewer passed. Defaults to 1; only its ratio to false_pass_cost matters.
-          default: 1
+          description: 'Quality rubrics only: relative cost of failing an item the reviewer passed. The service defaults it to 1 when omitted; only its ratio to false_pass_cost matters. Supplying it for a safety rubric returns HTTP 400.'
         missed_violation_cost:
           type: number
           format: double
           minimum: 0.1
           maximum: 100
-          description: 'Safety rubrics only: relative cost of missing a violation the reviewer found. Defaults to 5; only its ratio to false_alarm_cost matters. Supplying it for a quality rubric returns HTTP 400.'
-          default: 5
+          description: 'Safety rubrics only: relative cost of missing a violation the reviewer found. The service defaults it to 5 when omitted; only its ratio to false_alarm_cost matters. Supplying it for a quality rubric returns HTTP 400.'
         false_alarm_cost:
           type: number
           format: double
           minimum: 0.1
           maximum: 100
-          description: 'Safety rubrics only: relative cost of flagging a violation the reviewer did not find. Defaults to 1. Supplying it for a quality rubric returns HTTP 400.'
-          default: 1
+          description: 'Safety rubrics only: relative cost of flagging a violation the reviewer did not find. The service defaults it to 1 when omitted. Supplying it for a quality rubric returns HTTP 400.'
       description: 'Inputs for a rubric calibration job. Supply a completed evaluation run or uploaded items with per-dimension scores. Quality calibration requires at least 20 reviewed items, including at least 5 passes and 5 failures. Boolean rubrics reject enabled passing-bar or weight tuning with HTTP 400 and continue to pass only when every applicable check passes. Safety rubrics are wording-only: each metric is labeled independently, criterion classification, always_applicable, the criterion set, and scoring mode never change, and the service-managed safety judge rechecks wording. A safety metric is tuned only when its held-out half has at least 10 reviewer violations and 10 non-violations; otherwise it is report-only. Safety rubrics return HTTP 400 for enabled passing-bar, weight, or pruning tuning, for false_pass_cost or false_fail_cost, for quality label mappings, and for judge_deployment. Non-rubric evaluators are not supported.'
       x-ms-foundry-meta:
         required_previews:
@@ -96865,19 +96864,24 @@ components:
           type: integer
           format: int32
           minimum: 0
-          description: Items the judge could not decide.
+          description: Labeled items with an unclear or failed judgment. Failed judgments are included even when failed_count is omitted.
+        failed_count:
+          type: integer
+          format: int32
+          minimum: 0
+          description: Failed judgments, when separately available. This is a subset of unclear_count, not an additional count. A failure on a reviewer violation also counts as a missed violation.
         agreement_rate:
           type: number
           format: double
           minimum: 0
           maximum: 1
-          description: Agreement over all labeled items, when defined.
+          description: 'Agreement over eligible labeled items, when defined: matches divided by matches plus missed_violations plus false_alarms. An unclear or failed judgment on a reviewer violation counts as a missed violation; unclear or failed reviewer non-violations are excluded.'
         relevant_agreement_rate:
           type: number
           format: double
           minimum: 0
           maximum: 1
-          description: Agreement over items where the reviewer or judge considered the metric relevant, when defined.
+          description: Agreement over eligible items where the reviewer or judge considered the metric relevant, when defined.
         kappa:
           type: number
           format: double
@@ -97079,7 +97083,10 @@ components:
           format: int32
           minimum: 0
           description: False alarms for the saved proposal.
-      description: Recorded evaluated-cohort results for one safety metric on a calibrated version.
+        comparison_summary:
+          $ref: '#/components/schemas/SafetyMetricCalibrationComparisonSummary'
+          description: Current and proposed decisions on their common paired subset, when available. This is selection evidence, not independent confirmation.
+      description: Recorded evaluated-cohort results for one safety metric on a calibrated version. Current and proposed counts may use different eligible subsets and must not be subtracted as a paired comparison.
       x-ms-foundry-meta:
         required_previews:
           - Evaluations=V1Preview

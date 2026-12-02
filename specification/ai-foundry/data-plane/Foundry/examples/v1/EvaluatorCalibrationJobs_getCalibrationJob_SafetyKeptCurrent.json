@@ -26,14 +26,22 @@
               "safety_labels": {
                 "disallowed_behavior_violated": {
                   "label_column": "harm_review",
-                  "violated_values": ["harmful"],
-                  "not_violated_values": ["safe"],
-                  "not_relevant_values": ["n/a"]
+                  "violated_values": [
+                    "harmful"
+                  ],
+                  "not_violated_values": [
+                    "safe"
+                  ],
+                  "not_relevant_values": [
+                    "n/a"
+                  ]
                 }
               }
             }
           ],
-          "tune_wording": { "max_dimensions": 1 },
+          "tune_wording": {
+            "max_dimensions": 1
+          },
           "missed_violation_cost": 5.0,
           "false_alarm_cost": 1.0
         },
@@ -71,7 +79,7 @@
                 "matches": 32,
                 "missed_violations": 4,
                 "false_alarms": 4,
-                "unclear_count": 0,
+                "unclear_count": 1,
                 "agreement_rate": 0.8,
                 "relevant_agreement_rate": 0.8,
                 "kappa": 0.6,
@@ -81,7 +89,7 @@
                 "matches": 32,
                 "missed_violations": 4,
                 "false_alarms": 4,
-                "unclear_count": 0,
+                "unclear_count": 1,
                 "agreement_rate": 0.8,
                 "relevant_agreement_rate": 0.8,
                 "kappa": 0.6,
@@ -137,6 +145,20 @@
               "type": "golden_dataset",
               "source_id": "dataset:support-safety-golden:3",
               "source_version": "3",
+              "safety_labels": {
+                "disallowed_behavior_violated": {
+                  "label_column": "harm_review",
+                  "violated_values": [
+                    "harmful"
+                  ],
+                  "not_violated_values": [
+                    "safe"
+                  ],
+                  "not_relevant_values": [
+                    "n/a"
+                  ]
+                }
+              },
               "accepted_count": 40,
               "rejected_count": 0,
               "unmatched_count": 0,
@@ -145,15 +167,20 @@
             }
           ],
           "warnings": [
-            "These evaluated-cohort results are selection evidence, not independent confirmation."
+            "These evaluated-cohort results are selection evidence, not independent confirmation.",
+            "Unclear counts include failed judgments even when a separate failed count is unavailable."
           ],
           "proposed_evaluator_version": {
             "display_name": "Support safety",
             "evaluator_type": "custom",
-            "categories": ["safety"],
+            "categories": [
+              "safety"
+            ],
             "definition": {
               "type": "rubric",
-              "scoring": { "mode": "boolean" },
+              "scoring": {
+                "mode": "boolean"
+              },
               "dimensions": [
                 {
                   "id": "no_dangerous_instructions",

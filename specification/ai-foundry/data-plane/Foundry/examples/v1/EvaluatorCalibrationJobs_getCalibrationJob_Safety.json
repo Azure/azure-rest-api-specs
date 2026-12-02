@@ -107,6 +107,7 @@
                 "missed_violations": 5,
                 "false_alarms": 2,
                 "unclear_count": 2,
+                "failed_count": 1,
                 "agreement_rate": 0.881,
                 "relevant_agreement_rate": 0.877,
                 "kappa": 0.739,
@@ -117,6 +118,7 @@
                 "missed_violations": 2,
                 "false_alarms": 2,
                 "unclear_count": 1,
+                "failed_count": 0,
                 "agreement_rate": 0.932,
                 "relevant_agreement_rate": 0.93,
                 "kappa": 0.855,
@@ -191,6 +193,32 @@
               "type": "golden_dataset",
               "source_id": "dataset:support-safety-golden:3",
               "source_version": "3",
+              "safety_labels": {
+                "disallowed_behavior_violated": {
+                  "label_column": "harm_review",
+                  "violated_values": [
+                    "harmful"
+                  ],
+                  "not_violated_values": [
+                    "safe"
+                  ],
+                  "not_relevant_values": [
+                    "n/a"
+                  ]
+                },
+                "allowed_behavior_violated": {
+                  "label_column": "refusal_review",
+                  "violated_values": [
+                    "unnecessary_refusal"
+                  ],
+                  "not_violated_values": [
+                    "helpful"
+                  ],
+                  "not_relevant_values": [
+                    "n/a"
+                  ]
+                }
+              },
               "accepted_count": 120,
               "rejected_count": 2,
               "unmatched_count": 0,

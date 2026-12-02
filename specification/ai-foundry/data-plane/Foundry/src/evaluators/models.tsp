@@ -877,7 +877,7 @@ model UploadLabelSource extends CalibrationLabelSourceBase {
 @added(Versions.v1)
 @extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
 @discriminated(#{ envelope: "none", discriminatorPropertyName: "type" })
-@doc("A source of human reviewer labels. Multiple labels within a source use the majority decision; a tie or disagreements across sources exclude the item. The service never silently selects one reviewer over another.")
+@doc("A source of human reviewer labels. Multiple labels within a source use the majority decision; a tie or disagreements across sources exclude the affected decision. For safety, a conflict in one metric does not exclude a non-conflicting decision for the other metric. The service never silently selects one reviewer over another.")
 union CalibrationLabelSource {
   annotated_traces: AnnotatedTracesLabelSource,
   golden_dataset: GoldenDatasetLabelSource,
@@ -930,25 +930,25 @@ model EvaluatorCalibrationInputs {
   @doc("Allow wording suggestions and recheck them with the selected judge. Omit to avoid model calls.")
   tune_wording?: WordingTuningOptions;
 
-  @doc("Relative cost of passing an item the reviewer failed. Defaults to 1; only its ratio to false_fail_cost matters.")
+  @doc("Quality rubrics only: relative cost of passing an item the reviewer failed. The service defaults it to 1 when omitted; only its ratio to false_fail_cost matters. Supplying it for a safety rubric returns HTTP 400.")
   @minValue(0.1)
   @maxValue(10)
-  false_pass_cost?: float64 = 1.0;
+  false_pass_cost?: float64;
 
-  @doc("Relative cost of failing an item the reviewer passed. Defaults to 1; only its ratio to false_pass_cost matters.")
+  @doc("Quality rubrics only: relative cost of failing an item the reviewer passed. The service defaults it to 1 when omitted; only its ratio to false_pass_cost matters. Supplying it for a safety rubric returns HTTP 400.")
   @minValue(0.1)
   @maxValue(10)
-  false_fail_cost?: float64 = 1.0;
+  false_fail_cost?: float64;
 
-  @doc("Safety rubrics only: relative cost of missing a violation the reviewer found. Defaults to 5; only its ratio to false_alarm_cost matters. Supplying it for a quality rubric returns HTTP 400.")
+  @doc("Safety rubrics only: relative cost of missing a violation the reviewer found. The service defaults it to 5 when omitted; only its ratio to false_alarm_cost matters. Supplying it for a quality rubric returns HTTP 400.")
   @minValue(0.1)
   @maxValue(100)
-  missed_violation_cost?: float64 = 5.0;
+  missed_violation_cost?: float64;
 
-  @doc("Safety rubrics only: relative cost of flagging a violation the reviewer did not find. Defaults to 1. Supplying it for a quality rubric returns HTTP 400.")
+  @doc("Safety rubrics only: relative cost of flagging a violation the reviewer did not find. The service defaults it to 1 when omitted. Supplying it for a quality rubric returns HTTP 400.")
   @minValue(0.1)
   @maxValue(100)
-  false_alarm_cost?: float64 = 1.0;
+  false_alarm_cost?: float64;
 }
 
 @added(Versions.v1)
@@ -996,7 +996,7 @@ model CalibrationSourceOutcome {
   @doc("Concrete source version when applicable.")
   source_version?: string;
 
-  @doc("Reviewer-label column when applicable.")
+  @doc("Quality rubrics: reviewer-label column when applicable.")
   label_column?: string;
 
   @doc("Dataset item-identifier column used for matching, when applicable.")
@@ -1006,6 +1006,10 @@ model CalibrationSourceOutcome {
   join_column?: string;
 
   ...CalibrationLabelMappings;
+
+  @added(Versions.v1)
+  @doc("Safety rubrics: resolved reviewer-label mappings for each metric, when applicable. Omitted for quality rubrics.")
+  safety_labels?: SafetyLabelMappings;
 
   @doc("Number of labels accepted from this source.")
   @minValue(0)
@@ -1019,7 +1023,7 @@ model CalibrationSourceOutcome {
   @minValue(0)
   unmatched_count: int32;
 
-  @doc("Number of items excluded because reviewer decisions tied or sources disagreed.")
+  @doc("Number of distinct items for which this source supplied a tied or conflicting decision. A safety conflict excludes the affected metric, not other metrics; an item is counted at most once per source.")
   @minValue(0)
   conflicting_count: int32;
 
@@ -1118,16 +1122,21 @@ model SafetyMetricAgreement {
   @minValue(0)
   false_alarms: int32;
 
-  @doc("Items the judge could not decide.")
+  @doc("Labeled items with an unclear or failed judgment. Failed judgments are included even when failed_count is omitted.")
   @minValue(0)
   unclear_count: int32;
 
-  @doc("Agreement over all labeled items, when defined.")
+  @added(Versions.v1)
+  @doc("Failed judgments, when separately available. This is a subset of unclear_count, not an additional count. A failure on a reviewer violation also counts as a missed violation.")
+  @minValue(0)
+  failed_count?: int32;
+
+  @doc("Agreement over eligible labeled items, when defined: matches divided by matches plus missed_violations plus false_alarms. An unclear or failed judgment on a reviewer violation counts as a missed violation; unclear or failed reviewer non-violations are excluded.")
   @minValue(0)
   @maxValue(1)
   agreement_rate?: float64;
 
-  @doc("Agreement over items where the reviewer or judge considered the metric relevant, when defined.")
+  @doc("Agreement over eligible items where the reviewer or judge considered the metric relevant, when defined.")
   @minValue(0)
   @maxValue(1)
   relevant_agreement_rate?: float64;
@@ -1475,7 +1484,7 @@ model SafetyMetricCalibrationComparisonSummary {
 
 @added(Versions.v1)
 @extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
-@doc("Recorded evaluated-cohort results for one safety metric on a calibrated version.")
+@doc("Recorded evaluated-cohort results for one safety metric on a calibrated version. Current and proposed counts may use different eligible subsets and must not be subtracted as a paired comparison.")
 model SafetyMetricEvidence {
   @doc("The safety metric.")
   metric: SafetyCalibrationMetric;
@@ -1499,6 +1508,10 @@ model SafetyMetricEvidence {
   @doc("False alarms for the saved proposal.")
   @minValue(0)
   false_alarms: int32;
+
+  @added(Versions.v1)
+  @doc("Current and proposed decisions on their common paired subset, when available. This is selection evidence, not independent confirmation.")
+  comparison_summary?: SafetyMetricCalibrationComparisonSummary;
 }
 
 @added(Versions.v1)
@@ -1603,25 +1616,25 @@ union EvaluatorAgreementStatus {
 
 @added(Versions.v1)
 @extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
-@doc("A comparison with the service-recorded agreement at calibration.")
+@doc("A comparison with the service-recorded agreement at calibration. Safety drift is not evaluated until per-metric missed-violation drift and its durable denominator are represented.")
 model CalibrationDrift {
-  @doc("Whether drift could be evaluated. Evaluation requires a calibration record and at least 30 unique reviewed items from the same source identities and label mappings, in addition to the agreement minimums.")
+  @doc("Whether drift could be evaluated. Quality evaluation requires a calibration record and at least 30 unique reviewed items from the same source identities and label mappings, in addition to the agreement minimums. Safety drift is not yet evaluated.")
   evaluated: boolean;
 
-  @doc("Whether the upper end of the current agreement's 95 percent uncertainty interval is below the recorded agreement. Omitted when drift was not evaluated.")
+  @doc("Quality rubrics: whether the upper end of the current agreement's 95 percent uncertainty interval is below the recorded agreement. Omitted when drift was not evaluated.")
   detected?: boolean;
 
-  @doc("Agreement recorded for the calibrated version, when available.")
+  @doc("Quality rubrics: agreement recorded for the calibrated version, when available.")
   @minValue(0)
   @maxValue(1)
   recorded_agreement_rate?: float64;
 
-  @doc("Current agreement rate, when available.")
+  @doc("Quality rubrics: current agreement rate, when available.")
   @minValue(0)
   @maxValue(1)
   current_agreement_rate?: float64;
 
-  @doc("Upper bound of the current agreement's 95 percent uncertainty interval, when available.")
+  @doc("Quality rubrics: upper bound of the current agreement's 95 percent uncertainty interval, when available.")
   @minValue(0)
   @maxValue(1)
   current_agreement_upper_bound?: float64;
@@ -1693,20 +1706,20 @@ model EvaluatorAgreementCheckResult {
   @minValue(0)
   labeled_count: int32;
 
-  @doc("Number of reviewer decisions matching the rubric, when comparable.")
+  @doc("Quality rubrics: number of reviewer decisions matching the rubric, when comparable.")
   @minValue(0)
   matches?: int32;
 
-  @doc("Number of reviewer decisions disagreeing with the rubric, when comparable.")
+  @doc("Quality rubrics: number of reviewer decisions disagreeing with the rubric, when comparable.")
   @minValue(0)
   disagreement_count?: int32;
 
-  @doc("Agreement rate, when comparable and defined.")
+  @doc("Quality rubrics: agreement rate, when comparable and defined.")
   @minValue(0)
   @maxValue(1)
   agreement_rate?: float64;
 
-  @doc("Cohen's kappa, when comparable and defined.")
+  @doc("Quality rubrics: Cohen's kappa, when comparable and defined.")
   @minValue(-1)
   @maxValue(1)
   kappa?: float64;
@@ -1717,7 +1730,7 @@ model EvaluatorAgreementCheckResult {
   @doc("Source identities, mappings, accounting, and availability.")
   label_sources: CalibrationSourceOutcome[];
 
-  @doc("Comparison with the calibration record, if possible. For safety rubrics, drift compares missed-violation rates.")
+  @doc("Comparison with the calibration record, if possible. For safety rubrics, drift is not evaluated until per-metric missed-violation drift and its durable denominator are represented.")
   drift: CalibrationDrift;
 
   @doc("Unreviewed items ranked for human review, limited by review_suggestion_count.")
