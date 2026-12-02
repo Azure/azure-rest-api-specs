@@ -59867,7 +59867,8 @@
             "$ref": "#/components/schemas/OpenAI.integer",
             "description": "The number of input tokens written with 12-hour retention."
           }
-        }
+        },
+        "description": "Counts of input tokens written to the cache for each retention period."
       },
       "OpenAI.CachedUsageDetails": {
         "type": "object",
@@ -99717,7 +99718,8 @@
           "high",
           "xhigh",
           "max"
-        ]
+        ],
+        "description": "Supported reasoning effort levels for the SVG author model."
       },
       "OpenAI.ReasoningModeEnum": {
         "anyOf": [
@@ -103372,7 +103374,8 @@
             "$ref": "#/components/schemas/OpenAI.integer"
           },
           "cache_write_tokens_details": {
-            "$ref": "#/components/schemas/OpenAI.CacheWriteTokensDetails"
+            "$ref": "#/components/schemas/OpenAI.CacheWriteTokensDetails",
+            "description": "The number of input tokens written to the cache, broken down by retention period."
           }
         }
       },
@@ -105222,7 +105225,8 @@
         "properties": {
           "model": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "Overrides the SVG author model when model selection is enabled."
           },
           "reasoning": {
             "anyOf": [
@@ -105232,9 +105236,11 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Controls the SVG author's reasoning independently of reference image generation."
           }
-        }
+        },
+        "description": "Settings for the model that produces SVG output."
       },
       "OpenAI.SvgReasoningParam": {
         "type": "object",
