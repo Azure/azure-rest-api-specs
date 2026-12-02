@@ -438,6 +438,11 @@ model SkipTarget {
     Tp skip an after stage wait, use the parent stage's name.
     """)
   name: string;
+
+  @doc("""
+    The skip target's kind.
+    """)
+  kind: string;
 }
 
 @doc("The properties of a skip operation containing multiple skip requests.")
