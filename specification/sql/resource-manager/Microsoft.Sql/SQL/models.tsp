@@ -6811,7 +6811,17 @@ model SecurityAlertsPolicyProperties {
   /**
    * Specifies the identifier key of the Threat Detection audit storage account.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/secret-prop" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/secret-prop" "Preserves the released contract for API versions before 2026-11-01-preview; storageAccountAccessKey is marked @secret starting in 2026-11-01-preview."
+  @removed(Versions.v2026_11_01_preview)
+  @renamedFrom(Versions.v2026_11_01_preview, "storageAccountAccessKey")
+  legacyStorageAccountAccessKey?: string;
+
+  /**
+   * Specifies the identifier key of the Threat Detection audit storage account.
+   */
+  @added(Versions.v2026_11_01_preview)
+  @visibility(Lifecycle.Create, Lifecycle.Update)
+  @secret
   storageAccountAccessKey?: string;
 
   /**

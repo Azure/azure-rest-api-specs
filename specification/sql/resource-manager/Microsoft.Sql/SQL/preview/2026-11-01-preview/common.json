@@ -6868,7 +6868,13 @@
         },
         "storageAccountAccessKey": {
           "type": "string",
-          "description": "Specifies the identifier key of the Threat Detection audit storage account."
+          "format": "password",
+          "description": "Specifies the identifier key of the Threat Detection audit storage account.",
+          "x-ms-mutability": [
+            "update",
+            "create"
+          ],
+          "x-ms-secret": true
         },
         "retentionDays": {
           "type": "integer",
