@@ -27,6 +27,12 @@ using Dynatrace.Observability;
   MonitorResources.manageAgentInstallation::parameters.body,
   "request"
 );
+@@clientLocation(MonitorResources.manageSreAgentConnectors, "Monitors");
+@@clientName(
+  MonitorResources.manageSreAgentConnectors::parameters.body,
+  "request"
+);
+@@clientLocation(MonitorResources.listMonitoredComputeResources, "Monitors");
 @@clientLocation(MonitorResources.listHosts, "Monitors");
 @@clientLocation(MonitorResources.getMetricStatus, "Monitors");
 @@clientName(MonitorResources.getMetricStatus::parameters.body, "request");
@@ -40,6 +46,7 @@ using Dynatrace.Observability;
   MonitorResources.listLinkableEnvironments::parameters.body,
   "request"
 );
+@@clientLocation(MonitorResources.latestLinkedSaaS, "Monitors");
 #suppress "deprecated" "FixME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Back compatibility"
 @@Azure.ClientGenerator.Core.Legacy.flattenProperty(MonitorResource.properties);

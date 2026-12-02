@@ -1,0 +1,74 @@
+{
+  "title": "Migrations_List",
+  "operationId": "Migrations_List",
+  "parameters": {
+    "api-version": "2026-10-23-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myResourceGroup",
+    "monitorName": "myMonitor"
+  },
+  "responses": {
+    "200": {
+      "headers": {
+        "x-ms-request-id": "migrations-list-request"
+      },
+      "body": {
+        "value": [
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Dynatrace.Observability/monitors/myMonitor/migrations/myMigrateProject-7f3c92",
+            "name": "myMigrateProject-7f3c92",
+            "type": "Dynatrace.Observability/monitors/migrations",
+            "properties": {
+              "monitor": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Dynatrace.Observability/monitors/myMonitor",
+              "azureMigrateProjectResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Migrate/migrateProjects/myMigrateProject",
+              "provisioningState": "Succeeded",
+              "createdAt": "2026-10-30T12:00:00Z",
+              "updatedAt": "2026-10-30T12:05:00Z",
+              "jobArmId": "discovery-job-001"
+            }
+          },
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Dynatrace.Observability/monitors/myMonitor/migrations/myMigrateProject-9b2d14",
+            "name": "myMigrateProject-9b2d14",
+            "type": "Dynatrace.Observability/monitors/migrations",
+            "properties": {
+              "monitor": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Dynatrace.Observability/monitors/myMonitor",
+              "azureMigrateProjectResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Migrate/migrateProjects/myMigrateProject",
+              "provisioningState": "Failed",
+              "error": {
+                "code": "AuthorizationFailed",
+                "message": "Internal server error."
+              },
+              "createdAt": "2026-10-30T12:10:00Z",
+              "updatedAt": "2026-10-30T12:11:00Z"
+            }
+          },
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Dynatrace.Observability/monitors/myMonitor/migrations/myMigrateProject-3c5a21",
+            "name": "myMigrateProject-3c5a21",
+            "type": "Dynatrace.Observability/monitors/migrations",
+            "properties": {
+              "monitor": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Dynatrace.Observability/monitors/myMonitor",
+              "azureMigrateProjectResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Migrate/migrateProjects/myMigrateProject",
+              "provisioningState": "InProgress",
+              "createdAt": "2026-10-30T12:15:00Z",
+              "updatedAt": "2026-10-30T12:16:00Z"
+            }
+          },
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Dynatrace.Observability/monitors/myMonitor/migrations/myMigrateProject-4e8d63",
+            "name": "myMigrateProject-4e8d63",
+            "type": "Dynatrace.Observability/monitors/migrations",
+            "properties": {
+              "monitor": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Dynatrace.Observability/monitors/myMonitor",
+              "azureMigrateProjectResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Migrate/migrateProjects/myMigrateProject",
+              "provisioningState": "Accepted",
+              "createdAt": "2026-10-30T12:20:00Z",
+              "updatedAt": "2026-10-30T12:20:00Z"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

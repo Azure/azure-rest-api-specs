@@ -36,7 +36,7 @@ interface MonitoredSubscriptions {
   /**
    * Add the subscriptions that should be monitored by the Dynatrace monitor resource.
    */
-  createOrUpdate is Legacy.CreateOrReplaceAsync<
+  createOrUpdate is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<
     MonitoredSubscriptionProperties,
     LroHeaders = ArmLroLocationHeader<FinalResult = MonitoredSubscriptionProperties> &
       Azure.Core.Foundations.RetryAfterHeader,
