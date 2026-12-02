@@ -289,15 +289,19 @@ union EmbeddingEncodingFormat {
 union EmbeddingImageFormat {
   string,
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** JPEG. */
   Jpeg: "jpeg",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** PNG. */
   Png: "png",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** GIF. */
   Gif: "gif",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** WebP. */
   Webp: "webp",
 }

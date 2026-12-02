@@ -811,6 +811,7 @@ union SignalOperator {
   @doc("Greater than or equal.")
   GreaterThanOrEqual: "GreaterThanOrEqual",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @doc("Equal.")
   Equal: "Equal",
 
