@@ -457,7 +457,7 @@ model SkipProperties {
   targets: SkipTarget[];
 }
 
-@doc("The definition of a single reset request.")
+@doc("The scope within the update run that the reset is targeting.")
 @added(Versions.v2027_02_02_preview)
 union ResetTargetType {
   string,
@@ -471,11 +471,11 @@ union ResetTargetType {
   @doc("Target a group within the update run.")
   Group: "Group",
 
-  @doc("Target a member's execution entry within the update run.")
+  @doc("Target a member within the update run.")
   Member: "Member",
 }
 
-@doc("A reset target within the update run identified by the request route.")
+@doc("The target within the update run to reset.")
 @added(Versions.v2027_02_02_preview)
 model ResetTarget {
   @doc("The target type. Only Run, Stage, Group, and Member are supported.")
