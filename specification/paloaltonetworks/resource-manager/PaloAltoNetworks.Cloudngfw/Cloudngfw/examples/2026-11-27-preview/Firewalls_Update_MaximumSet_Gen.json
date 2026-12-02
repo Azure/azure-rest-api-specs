@@ -126,6 +126,14 @@
           "billingCycle": "WEEKLY",
           "planId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
           "usageType": "PAYG"
+        },
+        "aigwConfig": {
+          "name": "gateway1",
+          "fqdnPrefix": "gateway1",
+          "publicIp": {
+            "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/example-rg/providers/Microsoft.Network/publicIPAddresses/gateway-ip"
+          },
+          "port": 8787
         }
       },
       "tags": {
@@ -280,7 +288,15 @@
           },
           "provisioningState": "Accepted",
           "sessionDrainTimeoutInMinutes": 30,
-          "firewallMode": "CNGFW"
+          "firewallMode": "CNGFW",
+          "aigwConfig": {
+            "name": "gateway1",
+            "fqdnPrefix": "gateway1",
+            "publicIp": {
+              "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/example-rg/providers/Microsoft.Network/publicIPAddresses/gateway-ip"
+            },
+            "port": 8787
+          }
         },
         "systemData": {
           "createdAt": "2022-09-09T05:08:24.229Z",
