@@ -8,3 +8,8 @@ using Azure.ClientGenerator.Core;
   "GuestConfigurationInventoryManagementClient",
   "javascript"
 );
+@@clientName(
+  Microsoft.GuestConfiguration,
+  "GuestConfigurationInventoryMgmtClient",
+  "python"
+);

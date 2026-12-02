@@ -185,9 +185,6 @@ catalogs:
     '@azure-tools/spec-gen-sdk':
       specifier: ~0.9.11
       version: 0.9.11
-    '@azure-tools/typespec-apiview':
-      specifier: 0.7.2
-      version: 0.7.2
     '@azure-tools/typespec-autorest':
       specifier: 0.74.0
       version: 0.74.0
@@ -461,9 +458,6 @@ importers:
       '@azure-tools/suppressions':
         specifier: workspace:*
         version: link:eng/tools/suppressions
-      '@azure-tools/typespec-apiview':
-        specifier: 'catalog:'
-        version: 0.7.2(@typespec/compiler@1.18.0(@types/node@26.6.6))(@typespec/versioning@0.88.0(@typespec/compiler@1.18.0(@types/node@26.6.6)))
       '@azure-tools/typespec-autorest':
         specifier: 'catalog:'
         version: 0.74.0(9c5fe3858fcd19ff95cee5a16c2e0cf3)
@@ -1337,13 +1331,6 @@ packages:
   '@azure-tools/tasks@3.0.255':
     resolution: {integrity: sha512-GjALNLz7kWMEdRVbaN5g0cJHNAr3XVTbP0611Mv2UzMgGL6FOhNZJK+oPHJKLDR8EEDZNnkwPlyi7B+INXUSQA==}
     engines: {node: '>=10.12.0'}
-
-  '@azure-tools/typespec-apiview@0.7.2':
-    resolution: {integrity: sha512-4nF24c4agRkLdb9ldMU+zfY37MEvBNB2wm42j6AJAagk89/SLqU0YCNrDBH9IBPLb6UnXCEodIou3TBl6Fu7VA==}
-    engines: {node: '>=16.0.0'}
-    peerDependencies:
-      '@typespec/compiler': ^1.0.0
-      '@typespec/versioning': '>=0.67 <1.0'
 
   '@azure-tools/typespec-autorest@0.74.0':
     resolution: {integrity: sha512-KrWwnITMChp2lriZOR8QpvkE3zdphU3p6NKO/41iVokIMc9+DGxnDgB5Eitp0x4QGxVV4qH9lZTS8epjeVntsQ==}
@@ -4885,11 +4872,6 @@ snapshots:
       yargs: 17.7.3
 
   '@azure-tools/tasks@3.0.255': {}
-
-  '@azure-tools/typespec-apiview@0.7.2(@typespec/compiler@1.18.0(@types/node@26.6.6))(@typespec/versioning@0.88.0(@typespec/compiler@1.18.0(@types/node@26.6.6)))':
-    dependencies:
-      '@typespec/compiler': 1.18.0(@types/node@26.6.6)
-      '@typespec/versioning': 0.88.0(@typespec/compiler@1.18.0(@types/node@26.6.6))
 
   '@azure-tools/typespec-autorest@0.74.0(9c5fe3858fcd19ff95cee5a16c2e0cf3)':
     dependencies:
