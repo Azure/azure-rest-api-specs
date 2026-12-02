@@ -28,49 +28,6 @@ enum Versions {
   `2026-10-01`,
 }
 
-@doc(Description)
-model EdgeActionOperationResultEnvelope<
-  Status,
-  Description extends valueof string,
-  Body extends {} = {}
-> {
-  ...Response<Status>;
-  ...Body;
-}
-
-@armResourceOperations(#{ allowStaticRoutes: true })
-interface EdgeActionOperationResults {
-  #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "This polling endpoint returns an empty 202 while pending; the RP contract does not return a Location header."
-  @doc("Gets the result of an asynchronous Edge Action operation.")
-  @route("/subscriptions/{subscriptionId}/providers/Microsoft.Cdn/edgeActionOperationResults/{operationId}")
-  @get
-  get(
-    ...ApiVersionParameter,
-    ...SubscriptionIdParameter,
-
-    @doc("The operation id")
-    @path
-    operationId: smallString,
-  ):
-    | EdgeActionOperationResultEnvelope<
-        200,
-        "The operation completed successfully. Body-producing operations return their saved response; a successful DELETE has no body.",
-        {
-          #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "The result endpoint returns the saved response of different operations, not a dedicated resource or result model."
-          @body body: Record<unknown>;
-        }
-      >
-    | EdgeActionOperationResultEnvelope<
-        202,
-        "The operation is still in progress."
-      >
-    | EdgeActionOperationResultEnvelope<
-        204,
-        "The operation completed successfully with no response body."
-      >
-    | ErrorResponse;
-}
-
 /** Operation-status and final-result headers for asynchronous operations. */
 alias EdgeActionLroHeaders<
   FinalResult extends TypeSpec.Reflection.Model | unknown | void
