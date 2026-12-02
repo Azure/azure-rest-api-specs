@@ -209,7 +209,7 @@ model VoiceAgentDefinition extends VoiceAgentBaseDefinition {
 
 @doc("""
   The Live voice agent definition. Its configuration (model, instructions, audio, and delegation) drives a
-  managed speech-to-speech experience using a Foundry GPT Live deployment. Establish Live voice sessions through
+  managed speech-to-speech experience using a GPT Live model. Establish Live voice sessions through
   `GET /agents/{agent_name}/endpoint/protocols/voice/live/sessions`. Every create or update produces a new immutable version.
   """)
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
@@ -219,8 +219,7 @@ model VoiceAgentLiveDefinition extends VoiceAgentBaseDefinition {
 
   @doc("""
     How the GPT Live model is served. `managed` uses a GPT Live model that the voice service hosts. `self_deployed`
-    uses the project's own GPT Live deployment: directly, or through the voice service when the definition sets
-    input noise reduction, echo cancellation, or an avatar.
+    uses the project's own GPT Live deployment.
     """)
   model_type: VoiceModelType;
 
@@ -237,17 +236,11 @@ model VoiceAgentLiveDefinition extends VoiceAgentBaseDefinition {
   @doc("""
     Delegation settings. Omit for client mode. For `self_deployed`, responses.model is a backend deployment name in the
     Live resource, not a model catalog ID. For `managed`, responses.model is one of the managed model's Responses
-    delegation models, only function tools are supported, and service_tier must be omitted, `auto`, or `default`.
+    delegation models.
     """)
   delegation?: VoiceAgentLiveDelegation;
 
-  @doc("""
-    Optional avatar. `output_protocol` must be omitted or `webrtc`, and `video.codec` omitted or `h264`. The avatar
-    has its own WebRTC peer connection, which the client negotiates on the Live WebSocket before `session.started`:
-    it answers `session.avatar.configured` with `session.avatar.connect` and applies `session.avatar.connecting`. The
-    avatar then plays the agent's audio: a `transport=webrtc` call does not, and `session.output_audio.delta` carries
-    it only when `output_audit_audio` is true.
-    """)
+  @doc("Optional avatar configuration.")
   avatar?: VoiceAgentAvatarConfig;
 }
 

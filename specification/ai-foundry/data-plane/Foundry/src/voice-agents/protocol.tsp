@@ -1241,7 +1241,7 @@ namespace Azure.AI.Projects {
     @doc("The SDP answer. Apply it as the peer connection's remote description.")
     sdp_answer: string;
 
-    @doc("The Live session ID, the same as `session.id` in the following `session.started`. Sent when the call connects directly to a `self_deployed` deployment.")
+    @doc("The Live session ID, the same as `session.id` in the following `session.started`.")
     session_id?: string;
   }
 

@@ -3547,7 +3547,8 @@
             "required": false,
             "description": "Selects the connection transport. Omit or send `websocket` for the default, where signaling and audio are\nexchanged as JSON events over this WebSocket. Send `webrtc` to negotiate a WebRTC connection: the WebSocket\nthen carries only SDP signaling (`rtc.call.sdp.create` / `rtc.call.sdp.created`) while media and the data\nchannel are peer-to-peer.",
             "schema": {
-              "$ref": "#/components/schemas/VoiceAgentTransport"
+              "$ref": "#/components/schemas/VoiceAgentTransport",
+              "default": "websocket"
             },
             "explode": false
           },
@@ -5920,7 +5921,7 @@
       "get": {
         "operationId": "VoiceAgentLiveWebSocket_connectLiveVoiceAgent",
         "summary": "Connect to a GPT Live voice agent",
-        "description": "Opens a Live session. Foundry sends session.start; clients wait for session.started.\nWith transport=webrtc, clients first send rtc.call.sdp.create; Foundry creates the session and returns\nrtc.call.sdp.created, then session.started.\nWith an avatar, session.avatar.configured comes first (after rtc.call.sdp.created); clients answer with\nsession.avatar.connect before any other event, and session.started follows once the avatar is connected.\nDo not negotiate the realtime WebSocket subprotocol on this route.\nsession.update changes backend settings, not the Foundry delegation target.\nFoundry translates validated [thinking]/[commentary] sections into session.thinking.append/\nsession.commentary.append; permitted backend events use response.event.\nCredentials and private reasoning are not forwarded.\nresponse.item.create and response.create are Responses-delegation-only commands.",
+        "description": "Opens a Live session from the agent definition; clients wait for session.started.\nWith transport=webrtc, clients first send rtc.call.sdp.create and receive rtc.call.sdp.created.\nWith an avatar, session.avatar.configured comes first (after rtc.call.sdp.created); clients answer with\nsession.avatar.connect before any other event, and session.started follows once the avatar is connected.\nDo not negotiate the realtime WebSocket subprotocol on this route.\nsession.update changes backend settings, not the Foundry delegation target.\nFoundry translates validated [thinking]/[commentary] sections into session.thinking.append/\nsession.commentary.append; permitted backend events use response.event.\nCredentials and private reasoning are not forwarded.\nresponse.item.create and response.create are Responses-delegation-only commands.",
         "parameters": [
           {
             "name": "Foundry-Features",
@@ -5990,9 +5991,10 @@
             "name": "transport",
             "in": "query",
             "required": false,
-            "description": "Selects how audio is exchanged. Omit or send `websocket` to send and receive audio as Live events on this\nWebSocket. Send `webrtc` to exchange audio as WebRTC media; this WebSocket then carries the SDP exchange and\nall other Live commands and events. Send exactly one `rtc.call.sdp.create` with an audio-only offer as the\nfirst message. Do not create a data channel or send `session.input_audio.append`. A `self_deployed` agent's\ncall connects directly to its GPT Live deployment. A `managed` agent's call, and a `self_deployed` agent's\ncall with input noise reduction, echo cancellation, an avatar, or an effective `store` of `true`, connects\nthrough the voice service, which applies those settings and records a stored call. If WebRTC is not\navailable for the agent, the upgrade fails with `400` or `404`. A failed negotiation sends an `error` with\ncode `webrtc_negotiation_failed` and closes the WebSocket.",
+            "description": "Selects how audio is exchanged. With `webrtc`, audio is WebRTC media and this WebSocket carries the SDP\nexchange and all other Live events: send one `rtc.call.sdp.create` with an audio-only offer as the first\nmessage, without a data channel. A failed negotiation sends an `error` with code `webrtc_negotiation_failed`.",
             "schema": {
-              "$ref": "#/components/schemas/VoiceAgentTransport"
+              "$ref": "#/components/schemas/VoiceAgentTransport",
+              "default": "websocket"
             },
             "explode": false
           },
@@ -115704,7 +115706,7 @@
           },
           "model_type": {
             "$ref": "#/components/schemas/VoiceModelType",
-            "description": "How the GPT Live model is served. `managed` uses a GPT Live model that the voice service hosts. `self_deployed`\nuses the project's own GPT Live deployment: directly, or through the voice service when the definition sets\ninput noise reduction, echo cancellation, or an avatar."
+            "description": "How the GPT Live model is served. `managed` uses a GPT Live model that the voice service hosts. `self_deployed`\nuses the project's own GPT Live deployment."
           },
           "model": {
             "type": "string",
@@ -115721,11 +115723,11 @@
           },
           "delegation": {
             "$ref": "#/components/schemas/VoiceAgentLiveDelegation",
-            "description": "Delegation settings. Omit for client mode. For `self_deployed`, responses.model is a backend deployment name in the\nLive resource, not a model catalog ID. For `managed`, responses.model is one of the managed model's Responses\ndelegation models, only function tools are supported, and service_tier must be omitted, `auto`, or `default`."
+            "description": "Delegation settings. Omit for client mode. For `self_deployed`, responses.model is a backend deployment name in the\nLive resource, not a model catalog ID. For `managed`, responses.model is one of the managed model's Responses\ndelegation models."
           },
           "avatar": {
             "$ref": "#/components/schemas/VoiceAgentAvatarConfig",
-            "description": "Optional avatar. `output_protocol` must be omitted or `webrtc`, and `video.codec` omitted or `h264`. The avatar\nhas its own WebRTC peer connection, which the client negotiates on the Live WebSocket before `session.started`:\nit answers `session.avatar.configured` with `session.avatar.connect` and applies `session.avatar.connecting`. The\navatar then plays the agent's audio: a `transport=webrtc` call does not, and `session.output_audio.delta` carries\nit only when `output_audit_audio` is true."
+            "description": "Optional avatar configuration."
           }
         },
         "allOf": [
@@ -115733,7 +115735,7 @@
             "$ref": "#/components/schemas/VoiceAgentBaseDefinition"
           }
         ],
-        "description": "The Live voice agent definition. Its configuration (model, instructions, audio, and delegation) drives a\nmanaged speech-to-speech experience using a Foundry GPT Live deployment. Establish Live voice sessions through\n`GET /agents/{agent_name}/endpoint/protocols/voice/live/sessions`. Every create or update produces a new immutable version.",
+        "description": "The Live voice agent definition. Its configuration (model, instructions, audio, and delegation) drives a\nmanaged speech-to-speech experience using a GPT Live model. Establish Live voice sessions through\n`GET /agents/{agent_name}/endpoint/protocols/voice/live/sessions`. Every create or update produces a new immutable version.",
         "x-ms-foundry-meta": {
           "required_previews": [
             "VoiceAgents=V1Preview"
@@ -116188,7 +116190,7 @@
           },
           "session_id": {
             "type": "string",
-            "description": "The Live session ID, the same as `session.id` in the following `session.started`. Sent when the call connects directly to a `self_deployed` deployment."
+            "description": "The Live session ID, the same as `session.id` in the following `session.started`."
           }
         },
         "allOf": [

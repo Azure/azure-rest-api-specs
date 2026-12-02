@@ -2376,6 +2376,7 @@ paths:
             channel are peer-to-peer.
           schema:
             $ref: '#/components/schemas/VoiceAgentTransport'
+            default: websocket
           explode: false
         - name: store
           in: query
@@ -4062,9 +4063,8 @@ paths:
       operationId: VoiceAgentLiveWebSocket_connectLiveVoiceAgent
       summary: Connect to a GPT Live voice agent
       description: |-
-        Opens a Live session. Foundry sends session.start; clients wait for session.started.
-        With transport=webrtc, clients first send rtc.call.sdp.create; Foundry creates the session and returns
-        rtc.call.sdp.created, then session.started.
+        Opens a Live session from the agent definition; clients wait for session.started.
+        With transport=webrtc, clients first send rtc.call.sdp.create and receive rtc.call.sdp.created.
         With an avatar, session.avatar.configured comes first (after rtc.call.sdp.created); clients answer with
         session.avatar.connect before any other event, and session.started follows once the avatar is connected.
         Do not negotiate the realtime WebSocket subprotocol on this route.
@@ -4122,17 +4122,12 @@ paths:
           in: query
           required: false
           description: |-
-            Selects how audio is exchanged. Omit or send `websocket` to send and receive audio as Live events on this
-            WebSocket. Send `webrtc` to exchange audio as WebRTC media; this WebSocket then carries the SDP exchange and
-            all other Live commands and events. Send exactly one `rtc.call.sdp.create` with an audio-only offer as the
-            first message. Do not create a data channel or send `session.input_audio.append`. A `self_deployed` agent's
-            call connects directly to its GPT Live deployment. A `managed` agent's call, and a `self_deployed` agent's
-            call with input noise reduction, echo cancellation, an avatar, or an effective `store` of `true`, connects
-            through the voice service, which applies those settings and records a stored call. If WebRTC is not
-            available for the agent, the upgrade fails with `400` or `404`. A failed negotiation sends an `error` with
-            code `webrtc_negotiation_failed` and closes the WebSocket.
+            Selects how audio is exchanged. With `webrtc`, audio is WebRTC media and this WebSocket carries the SDP
+            exchange and all other Live events: send one `rtc.call.sdp.create` with an audio-only offer as the first
+            message, without a data channel. A failed negotiation sends an `error` with code `webrtc_negotiation_failed`.
           schema:
             $ref: '#/components/schemas/VoiceAgentTransport'
+            default: websocket
           explode: false
         - name: api-version
           in: query
@@ -102306,8 +102301,7 @@ components:
           $ref: '#/components/schemas/VoiceModelType'
           description: |-
             How the GPT Live model is served. `managed` uses a GPT Live model that the voice service hosts. `self_deployed`
-            uses the project's own GPT Live deployment: directly, or through the voice service when the definition sets
-            input noise reduction, echo cancellation, or an avatar.
+            uses the project's own GPT Live deployment.
         model:
           type: string
           minLength: 1
@@ -102323,20 +102317,15 @@ components:
           description: |-
             Delegation settings. Omit for client mode. For `self_deployed`, responses.model is a backend deployment name in the
             Live resource, not a model catalog ID. For `managed`, responses.model is one of the managed model's Responses
-            delegation models, only function tools are supported, and service_tier must be omitted, `auto`, or `default`.
+            delegation models.
         avatar:
           $ref: '#/components/schemas/VoiceAgentAvatarConfig'
-          description: |-
-            Optional avatar. `output_protocol` must be omitted or `webrtc`, and `video.codec` omitted or `h264`. The avatar
-            has its own WebRTC peer connection, which the client negotiates on the Live WebSocket before `session.started`:
-            it answers `session.avatar.configured` with `session.avatar.connect` and applies `session.avatar.connecting`. The
-            avatar then plays the agent's audio: a `transport=webrtc` call does not, and `session.output_audio.delta` carries
-            it only when `output_audit_audio` is true.
+          description: Optional avatar configuration.
       allOf:
         - $ref: '#/components/schemas/VoiceAgentBaseDefinition'
       description: |-
         The Live voice agent definition. Its configuration (model, instructions, audio, and delegation) drives a
-        managed speech-to-speech experience using a Foundry GPT Live deployment. Establish Live voice sessions through
+        managed speech-to-speech experience using a GPT Live model. Establish Live voice sessions through
         `GET /agents/{agent_name}/endpoint/protocols/voice/live/sessions`. Every create or update produces a new immutable version.
       x-ms-foundry-meta:
         required_previews:
@@ -102643,7 +102632,7 @@ components:
           description: The SDP answer. Apply it as the peer connection's remote description.
         session_id:
           type: string
-          description: The Live session ID, the same as `session.id` in the following `session.started`. Sent when the call connects directly to a `self_deployed` deployment.
+          description: The Live session ID, the same as `session.id` in the following `session.started`.
       allOf:
         - $ref: '#/components/schemas/OpenAI.LiveServerEvent'
       description: 'The `rtc.call.sdp.created` Live server event: the SDP answer for a `transport=webrtc` session. `session.started` follows.'

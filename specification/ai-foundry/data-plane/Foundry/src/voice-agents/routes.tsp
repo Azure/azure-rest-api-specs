@@ -83,7 +83,7 @@ interface VoiceAgentWebSocket {
        * then carries only SDP signaling (`rtc.call.sdp.create` / `rtc.call.sdp.created`) while media and the data
        * channel are peer-to-peer.
        */
-      @query transport?: VoiceAgentTransport;
+      @query transport?: VoiceAgentTransport = VoiceAgentTransport.websocket;
 
       /**
        * Whether to persist the conversation created by this WebSocket session. If omitted, the service honors the
@@ -123,9 +123,8 @@ model VoiceAgentLiveWebSocketUpgradeResult {
 @tag("Voice Agent Live WebSocket")
 interface VoiceAgentLiveWebSocket {
   /**
-   * Opens a Live session. Foundry sends session.start; clients wait for session.started.
-   * With transport=webrtc, clients first send rtc.call.sdp.create; Foundry creates the session and returns
-   * rtc.call.sdp.created, then session.started.
+   * Opens a Live session from the agent definition; clients wait for session.started.
+   * With transport=webrtc, clients first send rtc.call.sdp.create and receive rtc.call.sdp.created.
    * With an avatar, session.avatar.configured comes first (after rtc.call.sdp.created); clients answer with
    * session.avatar.connect before any other event, and session.started follows once the avatar is connected.
    * Do not negotiate the realtime WebSocket subprotocol on this route.
@@ -160,17 +159,11 @@ interface VoiceAgentLiveWebSocket {
       @query store?: boolean;
 
       /**
-       * Selects how audio is exchanged. Omit or send `websocket` to send and receive audio as Live events on this
-       * WebSocket. Send `webrtc` to exchange audio as WebRTC media; this WebSocket then carries the SDP exchange and
-       * all other Live commands and events. Send exactly one `rtc.call.sdp.create` with an audio-only offer as the
-       * first message. Do not create a data channel or send `session.input_audio.append`. A `self_deployed` agent's
-       * call connects directly to its GPT Live deployment. A `managed` agent's call, and a `self_deployed` agent's
-       * call with input noise reduction, echo cancellation, an avatar, or an effective `store` of `true`, connects
-       * through the voice service, which applies those settings and records a stored call. If WebRTC is not
-       * available for the agent, the upgrade fails with `400` or `404`. A failed negotiation sends an `error` with
-       * code `webrtc_negotiation_failed` and closes the WebSocket.
+       * Selects how audio is exchanged. With `webrtc`, audio is WebRTC media and this WebSocket carries the SDP
+       * exchange and all other Live events: send one `rtc.call.sdp.create` with an audio-only offer as the first
+       * message, without a data channel. A failed negotiation sends an `error` with code `webrtc_negotiation_failed`.
        */
-      @query transport?: VoiceAgentTransport;
+      @query transport?: VoiceAgentTransport = VoiceAgentTransport.websocket;
     },
     VoiceAgentLiveWebSocketUpgradeResult
   >;
