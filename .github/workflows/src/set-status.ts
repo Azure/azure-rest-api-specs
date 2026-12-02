@@ -360,45 +360,56 @@ export async function syncMonitoredStatusesImpl({
 
   const existingByContext = new Map(latestStatuses.map((status) => [status.context, status]));
   let armSignoffRecheckEmitted = false;
+  const failures: string[] = [];
 
   for (const check of checks) {
-    const desired = await resolveDesiredStatus({
-      owner,
-      repo,
-      issue_number,
-      defaultTargetUrl: target_url,
-      github,
-      core,
-      prLabels,
-      workflowRuns,
-      check,
-    });
-
-    if (isStatusUnchanged(existingByContext.get(check.requiredStatusName), desired)) {
-      core.info(
-        `Status for '${check.requiredStatusName}' is already '${desired.state}'; skipping redundant write.`,
-      );
-    } else {
-      core.info(`Setting status to '${desired.state}' for '${check.requiredStatusName}'`);
-      await github.rest.repos.createCommitStatus({
+    try {
+      const desired = await resolveDesiredStatus({
         owner,
         repo,
-        sha: head_sha,
-        state: desired.state,
-        context: check.requiredStatusName,
-        ...(desired.description !== undefined ? { description: desired.description } : {}),
-        target_url: desired.target_url,
+        issue_number,
+        defaultTargetUrl: target_url,
+        github,
+        core,
+        prLabels,
+        workflowRuns,
+        check,
       });
-    }
 
-    // Publish immediately so a later check error in the same loop cannot suppress ARM recheck.
-    if (!armSignoffRecheckEmitted && ARM_SIGNOFF_STATUS_CONTEXTS.has(check.requiredStatusName)) {
-      armSignoffRecheckEmitted = true;
-      core.setOutput("arm_signoff_recheck_needed", "true");
+      if (isStatusUnchanged(existingByContext.get(check.requiredStatusName), desired)) {
+        core.info(
+          `Status for '${check.requiredStatusName}' is already '${desired.state}'; skipping redundant write.`,
+        );
+      } else {
+        core.info(`Setting status to '${desired.state}' for '${check.requiredStatusName}'`);
+        await github.rest.repos.createCommitStatus({
+          owner,
+          repo,
+          sha: head_sha,
+          state: desired.state,
+          context: check.requiredStatusName,
+          ...(desired.description !== undefined ? { description: desired.description } : {}),
+          target_url: desired.target_url,
+        });
+      }
+
+      // Publish immediately so a later check error in the same loop cannot suppress ARM recheck.
+      if (!armSignoffRecheckEmitted && ARM_SIGNOFF_STATUS_CONTEXTS.has(check.requiredStatusName)) {
+        armSignoffRecheckEmitted = true;
+        core.setOutput("arm_signoff_recheck_needed", "true");
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      core.error(`Failed to sync status '${check.requiredStatusName}': ${message}`);
+      failures.push(`${check.requiredStatusName}: ${message}`);
     }
   }
 
   if (!armSignoffRecheckEmitted) {
     core.setOutput("arm_signoff_recheck_needed", "false");
+  }
+
+  if (failures.length > 0) {
+    throw new Error(`Failed to sync ${failures.length} check status(es): ${failures.join("; ")}`);
   }
 }

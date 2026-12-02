@@ -281,6 +281,38 @@ describe("syncMonitoredStatusesImpl", () => {
     });
   });
 
+  it("isolates per-check sync errors so sibling checks and ARM recheck still complete before failing", async () => {
+    github.rest.repos.createCommitStatus
+      .mockRejectedValueOnce(new Error("transient API error"))
+      .mockResolvedValueOnce({});
+
+    await expect(
+      syncMonitoredStatusesImpl({
+        owner: "test-owner",
+        repo: "test-repo",
+        head_sha: fullGitSha,
+        issue_number: 123,
+        target_url: "https://test.com/run",
+        github,
+        core,
+        checks: MONITORED_STATUS_CHECKS.filter((c) =>
+          ["Swagger ModelValidation", "Swagger Avocado"].includes(c.requiredStatusName),
+        ),
+      }),
+    ).rejects.toThrow("Failed to sync 1 check status(es): Swagger Avocado: transient API error");
+
+    // First check (Swagger Avocado) failed, yet sibling check (Swagger ModelValidation) still wrote.
+    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledTimes(2);
+    expect(github.rest.repos.createCommitStatus).toHaveBeenNthCalledWith(
+      2,
+      expect.objectContaining({ context: "Swagger ModelValidation" }),
+    );
+    expect(core.error).toHaveBeenCalledWith(
+      "Failed to sync status 'Swagger Avocado': transient API error",
+    );
+    expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "false");
+  });
+
   it("emits arm_signoff_recheck_needed immediately so a later check failure cannot suppress ARM dispatch", async () => {
     github.rest.repos.createCommitStatus
       .mockResolvedValueOnce({})
@@ -299,7 +331,9 @@ describe("syncMonitoredStatusesImpl", () => {
           ["Swagger Avocado", "Swagger ModelValidation"].includes(c.requiredStatusName),
         ),
       }),
-    ).rejects.toThrow("transient API error");
+    ).rejects.toThrow(
+      "Failed to sync 1 check status(es): Swagger ModelValidation: transient API error",
+    );
 
     expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "true");
   });

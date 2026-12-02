@@ -137,8 +137,10 @@ jobs:
 
       # Update bypassable check statuses before installing npm dependencies so PR check badges
       # refresh immediately and summarize-checks sees the updated statuses in the same run.
+      # Allow later summary steps to run after a partial sync failure, then fail the job at the end.
       - id: sync-statuses
         name: Sync Check Statuses
+        continue-on-error: true
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
@@ -193,6 +195,12 @@ jobs:
         with:
           name: head-sha
           value: ${{ steps.summarize-checks.outputs.head_sha }}
+
+      - name: Report check status sync failure
+        if: ${{ steps.sync-statuses.outcome == 'failure' }}
+        run: |
+          echo "::error::One or more monitored check status updates failed in Sync Check Statuses."
+          exit 1
 
   dispatch-arm-review:
     needs: run-summarize-checks
