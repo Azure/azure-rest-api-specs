@@ -141,7 +141,10 @@ interface KnowledgeSources {
     FoundryFeaturesOptInKeys.knowledge_v1_preview,
     {
       /** The kind-specific source definition. */
-      @body knowledge_source: KnowledgeSourceCreate;
+      // Explicit variants preserve derived create-only fields in OpenAPI.
+      @Azure.ClientGenerator.Core.alternateType(KnowledgeSource)
+      @body
+      knowledge_source: KnowledgeSourceInput;
     },
     KnowledgeSource
   >;

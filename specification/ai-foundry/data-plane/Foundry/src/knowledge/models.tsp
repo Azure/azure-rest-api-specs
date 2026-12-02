@@ -129,8 +129,8 @@ model KnowledgeBase {
   /** Model/deployment pairs used for retrieval planning and synthesis. */
   models?: KnowledgeBaseModelReference[];
 
-  /** The retrieval output mode. If omitted, the service returns extracted source content without answer synthesis. */
-  output_mode?: KnowledgeRetrievalOutputMode;
+  /** The retrieval output mode. If omitted, the service defaults to extractive_data. */
+  output_mode?: KnowledgeRetrievalOutputMode = KnowledgeRetrievalOutputMode.extractive_data;
 
   /** Instructions used for retrieval. */
   retrieval_instructions?: string | null;
@@ -162,6 +162,18 @@ union KnowledgeSourceKind {
 
   /** Content retrieved from the web. */
   web: "web",
+}
+
+/** Content extraction modes supported during source ingestion. */
+@extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
+union KnowledgeSourceContentExtractionMode {
+  string,
+
+  /** Extract essential metadata and defer further content processing. */
+  minimal: "minimal",
+
+  /** Perform the full content extraction pipeline. */
+  standard: "standard",
 }
 
 /** A reusable, project-scoped knowledge source with explicitly modeled configuration. */
@@ -201,7 +213,7 @@ model FileKnowledgeSource extends KnowledgeSource {
   embedding_model_name: string;
 
   /** The content extraction mode used during file ingestion. */
-  content_extraction_mode?: string | null;
+  content_extraction_mode?: KnowledgeSourceContentExtractionMode | null;
 
   /** Metadata for the currently embedded page of files. */
   @visibility(Lifecycle.Read)
@@ -223,45 +235,21 @@ model AzureBlobKnowledgeSource extends KnowledgeSource {
 }
 
 /** Source definitions accepted when creating a File, Blob, or Web source. */
+#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Union extends requires an experimental compiler feature. Explicit variants preserve derived create-only properties in OpenAPI; SDKs reuse KnowledgeSource."
 @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
-model KnowledgeSourceCreate is KnowledgeSource;
-
-/** A File source being created with its embedding deployment. */
-@extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
-model FileKnowledgeSourceCreate extends KnowledgeSourceCreate {
-  /** The source kind. */
-  kind: KnowledgeSourceKind.file;
-
-  /** The project embedding deployment name, not the backing model name. */
-  embedding_model_name: string;
-
-  /** The content extraction mode used during file ingestion. */
-  content_extraction_mode?: string | null;
-}
-
-/** An Azure Blob source being created with its required project connection. */
-@extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
-model AzureBlobKnowledgeSourceCreate extends KnowledgeSourceCreate {
-  /** The source kind. */
-  kind: KnowledgeSourceKind.azure_blob;
-
-  /** Storage location and the project connection used for ingestion. */
-  azure_blob_parameters: AzureBlobKnowledgeSourceCreateParameters;
-}
-
-/** A Web source being created with optional domain settings. */
-@extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
-model WebKnowledgeSourceCreate extends KnowledgeSourceCreate {
-  /** The source kind. */
-  kind: KnowledgeSourceKind.web;
-
-  /** Web domain configuration. Omit or supply an empty object to apply no domain allow/block restrictions. */
-  web_parameters?: WebKnowledgeSourceParameters;
+union KnowledgeSourceInput {
+  file: FileKnowledgeSource,
+  azure_blob: AzureBlobKnowledgeSource,
+  web: WebKnowledgeSource,
 }
 
 /** Managed Blob location settings. Credentials, identities and backing Search endpoints are not exposed. */
 @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
 model AzureBlobKnowledgeSourceParameters {
+  /** The project connection name used to access the Blob container, not an ARM resource ID. Required on create and not returned on read. */
+  @visibility(Lifecycle.Create)
+  project_connection_id: string;
+
   /** The Blob container to ingest. */
   container_name: string;
 
@@ -272,30 +260,26 @@ model AzureBlobKnowledgeSourceParameters {
   is_adls_gen2?: boolean;
 
   /** Source-specific ingestion settings. */
-  ingestion_parameters?: AzureBlobKnowledgeSourceIngestionParameters | null;
-}
-
-/** Blob location settings required when creating a source. */
-@extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
-model AzureBlobKnowledgeSourceCreateParameters
-  is AzureBlobKnowledgeSourceParameters {
-  /** The project connection name used to access the Blob container, not an ARM resource ID. */
-  project_connection_id: string;
+  ingestion_parameters?: KnowledgeSourceIngestionParameters | null;
 }
 
 /** Blob location settings accepted on a named source update. */
 @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
-model AzureBlobKnowledgeSourceUpdateParameters
-  is AzureBlobKnowledgeSourceParameters {
+model AzureBlobKnowledgeSourceUpdateParameters {
+  ...OmitProperties<
+    AzureBlobKnowledgeSourceParameters,
+    "project_connection_id"
+  >;
+
   /** The project connection name; omit to retain the saved connection. Never use an ARM resource ID. */
   project_connection_id?: string;
 }
 
 /** Deployment/model pairs and content extraction settings for managed Blob ingestion. */
 @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
-model AzureBlobKnowledgeSourceIngestionParameters {
+model KnowledgeSourceIngestionParameters {
   /** The content extraction mode. */
-  content_extraction_mode?: string | null;
+  content_extraction_mode?: KnowledgeSourceContentExtractionMode | null;
 
   /** The project embedding deployment name. */
   embedding_model?: string | null;
@@ -363,7 +347,7 @@ model KnowledgeSourceUpdate {
   embedding_model_name?: string;
 
   /** The content extraction mode used during file ingestion. */
-  content_extraction_mode?: string | null;
+  content_extraction_mode?: KnowledgeSourceContentExtractionMode | null;
 
   /** Blob location and ingestion settings. */
   azure_blob_parameters?: AzureBlobKnowledgeSourceUpdateParameters;
@@ -406,6 +390,21 @@ model KnowledgeSourceFile {
   extraction_mode?: string;
 }
 
+/** Source provisioning and synchronization states. */
+@extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
+union KnowledgeSourceSynchronizationStatus {
+  string,
+
+  /** The source is being provisioned. */
+  creating: "creating",
+
+  /** The source is active and synchronization runs can occur. */
+  active: "active",
+
+  /** The source is being deleted and synchronization is paused. */
+  deleting: "deleting",
+}
+
 /** Existing Search synchronization diagnostics, not a per-upload readiness guarantee. */
 @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
 model KnowledgeSourceStatus {
@@ -415,7 +414,7 @@ model KnowledgeSourceStatus {
   kind?: KnowledgeSourceKind;
 
   /** Source provisioning/synchronization status. Active does not mean a specific upload is searchable. */
-  synchronization_status?: string;
+  synchronization_status?: KnowledgeSourceSynchronizationStatus;
 
   /** The synchronization interval in seconds, when configured. */
   synchronization_interval?: FoundryDurationSeconds | null;
@@ -519,19 +518,28 @@ model KnowledgeSourceStatistics {
 @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
 model KnowledgeListResult<T> is PagedResultWithNextLink<T>;
 
+/** Name matching modes for Knowledge resource listings. */
+@extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
+union KnowledgeSearchType {
+  string,
+
+  /** Match resource names that start with the supplied search value. */
+  prefix: "prefix",
+}
+
 alias KnowledgeListParameters = {
-  /** The requested page size. The service can return fewer items. */
+  /** The requested page size, from 1 to 3,000. The service can return fewer items. */
   @query
   @pageSize
   @minValue(1)
   @maxValue(3000)
-  page_size?: int32;
+  limit?: int32;
 
   /** Filter resources by name. */
   @query
   search?: string;
 
-  /** Name matching mode. The supported and default mode is "prefix". */
+  /** Name matching mode. If omitted, the service defaults to prefix. */
   @query
-  search_type?: string;
+  search_type?: KnowledgeSearchType = KnowledgeSearchType.prefix;
 };
