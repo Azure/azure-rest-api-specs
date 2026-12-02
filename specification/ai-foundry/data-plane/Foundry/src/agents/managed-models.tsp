@@ -16,8 +16,7 @@ const ManagedAgentsConditionalPreviews = #{
 /**
  * The complete Managed definition, using the existing Agent definition base.
  * Inline Sessions do not accept the version-only definition_source property.
- * Mappable model controls stay here. Provider-specific model controls belong in model_configurations;
- * execution-specific settings belong in harness. Shared placement does not guarantee backend support.
+ * Only settings supported by the Managed harness are exposed.
  */
 @extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
 model ManagedAgentDefinition extends AgentDefinition {
@@ -36,26 +35,7 @@ model ManagedAgentDefinition extends AgentDefinition {
   /** Shared reasoning settings, validated against the selected model and harness. When omitted, the selected model's default reasoning effort is used. */
   reasoning?: ManagedAgentReasoning;
 
-  /** Shared output-format settings. When omitted, no structured-output format is requested. Provider-specific verbosity belongs in model_configurations.text. */
-  text?: TextConfig;
-
-  /** Maximum generated tokens per model call, including reasoning/thinking, not a whole-turn budget. When omitted, the selected model and harness determine the limit; no shared numeric default is specified. Validate the selected model's limits. */
-  @minValue(1)
-  max_output_tokens?: int32;
-
-  /** Shared tool-selection intent. When omitted, the selected model and harness determine tool selection; no shared default is specified. Forced choices require a supported model and an authorized declared function. */
-  tool_choice?: ToolChoice;
-
-  /** Whether a model response may contain multiple tool calls. When omitted, the selected model and harness determine this behavior; no shared default is specified. False permits at most one; true does not require multiple calls or parallel execution. */
-  parallel_tool_calls?: boolean;
-
-  /** Flat provider-specific controls selected by model, not provider-keyed blocks or overrides of common fields. Reject unknown, misplaced, incompatible or unsupported settings. */
-  model_configurations?: ModelConfigurations;
-
-  /** Shared compaction settings, subject to harness support; no shared default is implied. */
-  compaction?: Compaction | null;
-
-  /** Shared subagent settings, subject to harness support; no shared default is implied. */
+  /** Subagent settings. Enabling subagents requires the service's multi-agent feature flag. Omission or null disables subagents. */
   multi_agent?: MultiAgent | null;
 
   /** Complete typed tool declarations. Toolbox access uses the existing MCP tool. */
@@ -95,205 +75,23 @@ model ManagedMicrosoftCopilotHarness {
 
 /** Reasoning settings supported by the selected model and Managed harness. */
 model ManagedAgentReasoning {
-  /** Model-specific effort name, not a closed set of known values or a token budget. The model adapter must validate the selected deployment, provider API version and harness; reject unsupported values rather than translating them to an arbitrary budget or lower effort. Null uses the selected model's default. */
-  effort: string | null;
+  /** Model-specific effort name. Null uses the model's default. Omission uses that default at creation and keeps the current value on update. Unsupported values are rejected. */
+  effort?: string | null;
+
+  /** Reasoning-summary detail. Null selects concise. Omission selects concise at creation and keeps the current value on update. */
+  summary?: ManagedAgentReasoningSummary | null;
 }
 
-/** Output controls with an OpenAI and Claude mapping. */
-model TextConfig {
-  /** Plain text or a supported JSON Schema. Reject a schema the selected model adapter cannot enforce. */
-  format: TextFormat;
-}
-
-/** Common text-output format discriminator. */
-model TextFormatBase {
-  /** The output-format discriminator. */
-  type: string;
-}
-
-/** Common text-output format with each variant's required fields preserved. */
-@discriminated(#{ envelope: "none", discriminatorPropertyName: "type" })
-union TextFormat extends TextFormatBase {
-  text: PlainTextFormat,
-  json_schema: JsonSchemaFormat,
-}
-
-/** Unconstrained text output. The Claude adapter omits its structured-output format. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model PlainTextFormat extends TextFormatBase {
-  /** The output-format discriminator. */
-  type: "text";
-}
-
-/** Structured output using a schema supported by the selected provider and model. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model JsonSchemaFormat extends TextFormatBase {
-  /** The output-format discriminator. */
-  type: "json_schema";
-
-  /** JSON Schema object. Provider schema restrictions still apply. */
-  schema: Record<unknown>;
-}
-
-/** Common tool selection with extensible string modes. Values must be supported by the selected model and harness. */
-#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Tool selection accepts a string mode or a named-function object, not models sharing a discriminator."
-union ToolChoice {
-  string,
-
-  /** Let the model choose whether to call tools. */
-  auto: "auto",
-
-  /** Require a tool call when supported by the selected model and thinking mode. */
-  required: "required",
-
-  /** Do not allow tool calls for the model response. */
+/** Reasoning-summary modes supported by the Managed harness. */
+union ManagedAgentReasoningSummary {
+  /** Do not return reasoning summaries. */
   none: "none",
 
-  /** Require a particular declared function when supported. */
-  named_function: FunctionToolChoice,
-}
-
-/** A named function choice; provider-specific built-in tool selectors are not common choices. */
-model FunctionToolChoice {
-  /** The tool-choice discriminator. */
-  type: "function";
-
-  /** Name of an authorized function in the resolved tool set. */
-  @minLength(1)
-  name: string;
-}
-
-/** Flat model-specific settings. The deployment selects the provider; this object cannot override reasoning.effort, text.format, token limits, tool choice or compaction scheduling. */
-model ModelConfigurations {
-  /** OpenAI reasoning presentation, not shared effort. */
-  reasoning?: ModelReasoningConfig;
-
-  /** OpenAI text verbosity, not shared output format. */
-  text?: ModelTextConfig;
-
-  /** Claude thinking mode, presentation and optional manual budget. */
-  thinking?: Thinking;
-
-  /** Native provider service tier, validated against the selected model, provider API and harness. No cross-provider tier equivalence is implied. */
-  service_tier?: string | null;
-
-  /** Claude threshold-compaction pause control. Requires a supported threshold strategy and explicit compaction.async=false; it is not background scheduling. */
-  pause_after_compaction?: boolean;
-}
-
-/** Provider-specific reasoning presentation. */
-model ModelReasoningConfig {
-  /** OpenAI summary presentation. Omission or null does not request a reasoning summary. No automatic translation to Claude thinking.display. */
-  summary?: ReasoningSummary | null;
-}
-
-/** Known OpenAI reasoning-summary selections, subject to model support. */
-union ReasoningSummary {
-  string,
-
-  /** Request a concise summary. */
+  /** Return concise reasoning summaries. */
   concise: "concise",
 
-  /** Request a detailed summary. */
+  /** Request detailed reasoning summaries. */
   detailed: "detailed",
-
-  /** Let the provider select supported summary detail. */
-  auto: "auto",
-}
-
-/** Provider-specific text presentation. */
-model ModelTextConfig {
-  /** OpenAI verbosity; not a substitute for effort or an output-token limit. When omitted, the OpenAI default of medium applies for models that support verbosity. */
-  verbosity?: TextVerbosity;
-}
-
-/** Known OpenAI text-verbosity selections, subject to model support. */
-union TextVerbosity {
-  string,
-
-  /** Request less output text. */
-  low: "low",
-
-  /** Request medium output text. */
-  medium: "medium",
-
-  /** Request more output text. */
-  high: "high",
-}
-
-/** Claude thinking-mode discriminator. */
-model ThinkingBase {
-  /** The thinking-mode discriminator. */
-  type: string;
-}
-
-/** Claude thinking configuration. Validate model/API/beta support and compatibility with common effort and tool choice. */
-@discriminated(#{ envelope: "none", discriminatorPropertyName: "type" })
-union Thinking extends ThinkingBase {
-  adaptive: AdaptiveThinking,
-  enabled: ManualThinking,
-  disabled: DisabledThinking,
-  between_tools: BetweenToolsThinking,
-}
-
-/** Model-selected thinking. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model AdaptiveThinking extends ThinkingBase {
-  /** The thinking-mode discriminator. */
-  type: "adaptive";
-
-  /** Supported thinking presentation; updates requires provider beta support. */
-  display?: ThinkingDisplay;
-}
-
-/** Manual thinking on a compatible Claude model. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model ManualThinking extends ThinkingBase {
-  /** The thinking-mode discriminator. */
-  type: "enabled";
-
-  /** Thinking-token budget, at least 1024 and below the resolved per-call output-token limit. It is not inferred from reasoning.effort. */
-  @minValue(1024)
-  budget_tokens: int32;
-
-  /** Supported thinking presentation; updates requires provider beta support. */
-  display?: ThinkingDisplay;
-}
-
-/** Disabled thinking, without presentation or budget fields. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model DisabledThinking extends ThinkingBase {
-  /** The thinking-mode discriminator. */
-  type: "disabled";
-}
-
-/** Between-tools thinking on a model that supports it; no budget or display fields. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model BetweenToolsThinking extends ThinkingBase {
-  /** The thinking-mode discriminator. */
-  type: "between_tools";
-}
-
-/** Claude thinking presentation, not an OpenAI reasoning-summary enum. */
-union ThinkingDisplay {
-  /** Return summarized thinking when supported. */
-  summarized: "summarized",
-
-  /** Omit visible thinking while preserving provider state. */
-  omitted: "omitted",
-
-  /** Return progress updates when the provider beta is supported. */
-  updates: "updates",
-}
-
-/** Shared harness orchestration, not a provider request body. Accept only modes the selected harness and model adapter implement. */
-model Compaction {
-  /** True requests background compaction; false requests blocking compaction, not disabled compaction. Provider threshold and pause controls are not equivalent. Omission and null do not imply a common harness default. */
-  async?: boolean | null;
-
-  /** Input-context token threshold for requesting compaction, measured with the selected model's tokenizer. Validate provider limits and scheduling support; this is not a hard context-size cap. */
-  @minValue(1)
-  token_threshold?: int32;
 }
 
 /** Shared subagent configuration. Unsupported modes or limits must be rejected. */
@@ -301,8 +99,10 @@ model MultiAgent {
   /** Whether subagents are enabled within the caller's authorized tools and resources. */
   enabled: boolean;
 
-  /** Requested concurrent-subagent limit, subject to harness support. */
-  max_concurrent_subagents?: int32;
+  /** Maximum concurrent subagents. Defaults to four when subagents are enabled. */
+  @minValue(1)
+  @maxValue(8)
+  max_concurrent_subagents?: int32 = 4;
 }
 
 /** Supported private-preview platform Environment allocation modes. */
@@ -312,18 +112,37 @@ union PlatformEnvironmentMode {
 
   /** Prepare the platform Environment on demand. */
   on_demand: "on_demand",
-
-  /** Never allocate or execute in a platform Environment. Environment-dependent tools are unavailable. */
-  `never`: "never",
 }
 
-/** A Session-level managed Environment selector, not live allocation state or an Agent definition kind. */
-model PlatformEnvironment {
+/** Common discriminator for Session Environment selection. */
+model PlatformEnvironmentBase {
+  /** The Environment type. */
+  type: string;
+}
+
+/** A Session-level Environment selector, separate from live allocation state. */
+@discriminated(#{ envelope: "none", discriminatorPropertyName: "type" })
+union PlatformEnvironment extends PlatformEnvironmentBase {
+  managed: ManagedPlatformEnvironment,
+  none: NoPlatformEnvironment,
+}
+
+/** Selects a platform-provided Environment. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+model ManagedPlatformEnvironment extends PlatformEnvironmentBase {
   /** Use the platform-provided Environment. */
   type: "managed";
 
-  /** Explicit allocation mode when the Environment selector is supplied. */
-  provisioning_mode: PlatformEnvironmentMode;
+  /** Allocation mode. Omission selects on_demand. */
+  provisioning_mode?: PlatformEnvironmentMode = "on_demand";
+}
+
+/** Disables Environment allocation. Environment-dependent tools are unavailable. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+@example(#{ type: "none" })
+model NoPlatformEnvironment extends PlatformEnvironmentBase {
+  /** Do not allocate an Environment. No provisioning_mode is accepted. */
+  type: "none";
 }
 
 /** Content accepted in initial user messages, subject to model and harness support. */
@@ -370,18 +189,6 @@ union SessionInput {
   SessionInputMessage[],
 }
 
-/** Optional repeatability headers for Managed Session creation and event submission. Supply both headers or neither. */
-model SessionRepeatabilityRequestHeaders {
-  ...OmitProperties<
-    Azure.Core.RepeatabilityRequestHeaders,
-    "repeatabilityRequestId"
-  >;
-
-  /** Client-generated UUID for one logical request. Reuse it with the original Repeatability-First-Sent and body on retries. */
-  @header("Repeatability-Request-ID")
-  repeatabilityRequestId?: Azure.Core.uuid;
-}
-
 /** Creates a Managed Session using an explicit version reference under the route Agent. The service generates the Session ID; caller-supplied id and agent_session_id are rejected. */
 @extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
 model SessionCreateConfig {
@@ -391,7 +198,7 @@ model SessionCreateConfig {
   /** Required for session-source versions and rejected for agent-source versions. No definition_source, partial override or merge is accepted here. */
   agent_definition?: ManagedAgentDefinition;
 
-  /** Optional Environment selection. Omission is allowed; it does not inherit from the Agent or imply an allocation-mode default. */
+  /** Optional Environment selection. Omission selects a managed Environment with on_demand provisioning. */
   environment?: PlatformEnvironment;
 
   /** Optional initial input. Omission submits no work. Supplied input waits for required identity and Environment readiness. */
@@ -401,30 +208,71 @@ model SessionCreateConfig {
   metadata?: Record<string>;
 }
 
-/** The owning Agent and exact requested version resolved once at Session creation. */
-model SessionAgentReference {
-  /** The owning Agent's project-local name. */
-  name: string;
+/** Mutable Managed Session settings. At least one model, reasoning effort, reasoning summary, tools or multi_agent value must be supplied. */
+model SessionAgentConfigurationUpdate {
+  /** A model deployment permitted by the project and compatible with the Session's harness. Omission keeps the current model; null is not accepted. */
+  `model`?: string;
 
-  /** The exact version selected by version_indicator, including for session-source creation. */
-  version: string;
+  /** Merge supplied reasoning fields into the current settings. Omitted fields are unchanged; null effort or summary resets that field to its default. The reasoning object itself cannot be null. */
+  reasoning?: ManagedAgentReasoning;
+
+  /** Replace the complete tool list, using the same validation and authorization as creation. Null or an empty array removes all tools; omission keeps the current tools. */
+  tools?: OpenAI.Tool[] | null;
+
+  /** Replace the complete subagent configuration. Null disables subagents; omission keeps the current configuration. Enabling subagents requires the service's multi-agent feature flag. */
+  multi_agent?: MultiAgent | null;
 }
 
-/** Managed Session lifecycle and work states. Includes Hosted lifecycle names without inheriting Hosted compute or expiry behavior. */
+/** Updates only mutable settings of an existing Managed Session. Instructions, skills, harness, Environment and other creation fields cannot be changed. */
+@extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
+@example(#{
+  agent_definition: #{
+    `model`: "gpt-5",
+    reasoning: #{ effort: "high" },
+    tools: #[],
+  },
+})
+@example(#{
+  agent_definition: #{
+    reasoning: #{ effort: null, summary: null },
+    tools: null,
+    multi_agent: null,
+  },
+})
+model SessionUpdateConfig {
+  /** The required settings update. At least one mutable field is required. The retired agent field and a null agent_definition are not accepted. */
+  agent_definition: SessionAgentConfigurationUpdate;
+}
+
+/** The effective runtime configuration returned in a Managed Session's agent_definition field, without a definition kind. */
+model SessionAgentConfiguration {
+  /** The configuration revision. */
+  revision: int64;
+
+  ...PickProperties<
+    ManagedAgentDefinition,
+    "harness" | "model" | "instructions"
+  >;
+
+  /** The effective reasoning settings. */
+  reasoning: ManagedAgentReasoning;
+
+  /** The selected Foundry skills. */
+  skills: SkillReference[];
+
+  /** The configured tool declarations. */
+  tools: OpenAI.Tool[];
+
+  /** Subagent settings, present only when enabled. */
+  multi_agent?: MultiAgent;
+}
+
+/** Managed Session work states. Deleted Sessions return 404 rather than a deleted state. */
 union SessionStatus {
   string,
 
-  /** Session initialization is in progress. */
-  creating: "creating",
-
-  /** The Session is operational. This does not by itself indicate that a turn is running. */
-  active: "active",
-
   /** No turn is currently running. */
   idle: "idle",
-
-  /** A supported Session lifecycle update is in progress. This does not add a configuration-update operation. */
-  updating: "updating",
 
   /** A turn is in progress. */
   in_progress: "in_progress",
@@ -434,40 +282,78 @@ union SessionStatus {
 
   /** The Session failed. */
   failed: "failed",
+}
 
-  /** Session cleanup is in progress. The delete operation retains its synchronous response contract. */
-  deleting: "deleting",
+/** Committed positions reported by a Session snapshot. These are not event replay cursors. */
+model SessionWatermarks {
+  /** Committed event position. */
+  event_seq: int64;
 
-  /** The Session has been deleted. */
-  deleted: "deleted",
+  /** Committed item position. */
+  item_seq: int64;
 
-  /** The Session has expired under its retention policy; no fixed lifetime is implied. */
-  expired: "expired",
+  /** Committed turn position. */
+  turn_sequence: int64;
+}
+
+/** A failure that makes a Session read-only. */
+model SessionError {
+  ...SessionTurnError;
+
+  /** Whether the failed operation can be retried. */
+  retryable: boolean;
 }
 
 /** A Managed Session, returned by creation even when Environment preparation or a turn is still in progress. */
 @extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
 model Session {
   /** Service-generated opaque Session ID used unchanged as the existing session_id route parameter. Callers cannot select or reuse this ID at creation. */
-  id: string;
+  agent_session_id: string;
 
-  /** The owning Agent and resolved requested version. This is not a request selector. */
-  agent_reference: SessionAgentReference;
+  /** The owning Agent's project-local name, when recorded. */
+  agent_name?: string;
 
-  /** The complete effective executable definition, without the version-only definition_source. */
-  agent_definition: ManagedAgentDefinition;
+  /** The runtime configuration is stored inline in the Session. */
+  definition_origin: "inline";
+
+  /** The effective runtime configuration. */
+  agent_definition: SessionAgentConfiguration;
+
+  /** The version indicator supplied at creation, or null when none was supplied. This is not a resolved version reference. */
+  version_indicator: VersionRefIndicator | null;
+
+  /** The model profile used by the Session. */
+  model_profile_id: string;
 
   /** The current state, independent of Environment allocation state. */
   status: SessionStatus;
 
-  /** Pending client actions. When requires_action, inspect these before submitting callbacks; do not infer them from repeated stream events. */
+  /** The active root turn, or null when no turn is active. */
+  active_turn_id: string | null;
+
+  /** Pending client actions, included by GET but not by creation or Session events. */
   required_actions?: SessionRequiredAction[];
 
-  /** Environment selection and current state, when recorded or available. */
-  environment?: SessionEnvironmentState;
+  /** Environment selection and current state. */
+  environment: SessionEnvironmentState;
 
-  /** Descriptive Session labels. */
-  metadata?: Record<string>;
+  /** The committed positions represented by this snapshot. */
+  watermarks: SessionWatermarks;
+
+  /** Total usage from completed root turns, including their subagent usage. */
+  usage: SessionTokenUsage;
+
+  /** The generation of the runtime that most recently claimed the Session. */
+  runtime_generation?: int64;
+
+  /** The configured runtime idle timeout in seconds. */
+  idle_timeout_seconds?: int64;
+
+  /** Admission receipt for input submitted with Session creation. */
+  input_receipt?: SessionEventReceipt;
+
+  /** Failure details when the Session cannot be restored. */
+  error?: SessionError;
 
   /** The Unix timestamp in seconds when the Session was created. */
   @encode("unixTimestamp", int64)
@@ -479,10 +365,75 @@ model Session {
   @visibility(Lifecycle.Read)
   last_accessed_at: utcDateTime;
 
-  /** The Unix timestamp in seconds when the Session expires, when an expiry is recorded. Omission does not imply the Hosted rolling 30-day policy. */
+  /** The Unix timestamp in seconds when an idle or failed Session becomes eligible for cleanup. Active turns are not swept. */
   @encode("unixTimestamp", int64)
   @visibility(Lifecycle.Read)
-  expires_at?: utcDateTime;
+  expires_at: utcDateTime;
+}
+
+/** A Managed Session list entry. Use GET Session for configuration, status, Environment and usage. */
+@extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
+@example(#{
+  agent_session_id: "ses_example",
+  agent_name: "release-notes",
+  created_at: utcDateTime.fromISO("2026-11-05T18:00:00Z"),
+  last_accessed_at: null,
+  expires_at: null,
+})
+model SessionSummary {
+  ...PickProperties<Session, "agent_session_id" | "created_at">;
+
+  /** The owning Agent's project-local name. */
+  agent_name: string;
+
+  /** Last activity as Unix seconds, or null when the activity record is unavailable. */
+  @encode("unixTimestamp", int64)
+  @visibility(Lifecycle.Read)
+  last_accessed_at: utcDateTime | null;
+
+  /** Cleanup eligibility as Unix seconds, or null when the activity record is unavailable. */
+  @encode("unixTimestamp", int64)
+  @visibility(Lifecycle.Read)
+  expires_at: utcDateTime | null;
+}
+
+/** A page of Managed Session resources, with null cursors for an empty page. */
+model SessionPagedResult<T> {
+  /** The list object type. */
+  object: "list";
+
+  /** The requested items. */
+  @pageItems
+  data: T[];
+
+  /** The first item identifier, or null when the page is empty. */
+  first_id: string | null;
+
+  /** The last item identifier, or null when the page is empty. */
+  @continuationToken
+  last_id: string | null;
+
+  /** Whether another page is available. */
+  has_more: boolean;
+}
+
+/** Hosted lists contain their existing resources; Managed lists contain summaries. */
+#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "The route Agent selects Hosted resources or Managed summaries without a wire discriminator."
+union AgentSessionListItem {
+  AgentSessionResource,
+  SessionSummary,
+}
+
+/** Shared Session pagination. Managed-only envelope fields are optional to preserve Hosted responses. */
+model AgentSessionList {
+  ...OmitProperties<
+    SessionPagedResult<AgentSessionListItem>,
+    "object" | "first_id" | "last_id"
+  >;
+  ...OptionalProperties<PickProperties<
+    SessionPagedResult<AgentSessionListItem>,
+    "object" | "first_id" | "last_id"
+  >>;
 }
 
 /** Existing Agent definitions and the two Managed version definition shapes. definition_source is Managed-version-only. */
@@ -510,7 +461,6 @@ union AgentSessionCreateContent {
 /** The existing 201 Session-create response with the Hosted or Managed body. */
 model CreatedAgentSession {
   ...CreatedResponse;
-  ...Azure.Core.RepeatabilityResponseHeaders;
 
   /** The created Session, not a provisioning job. */
   @body body: AgentSession;

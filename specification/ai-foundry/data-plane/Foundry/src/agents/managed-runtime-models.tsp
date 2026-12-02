@@ -35,9 +35,12 @@ model SessionTokenUsage {
 
   /** Optional output-token breakdown. */
   output_tokens_details?: OpenAI.`OutputTokensDetailsResource-2`;
+
+  /** Present when some usage is unavailable and the reported totals are lower bounds. */
+  status?: "unavailable";
 }
 
-/** The current state of a Managed Session turn. */
+/** The current state of a Managed Session turn. A pending caller function waits on its item, while the turn stays in_progress. */
 union SessionTurnStatus {
   string,
 
@@ -47,8 +50,8 @@ union SessionTurnStatus {
   /** Work is running. */
   in_progress: "in_progress",
 
-  /** Work is waiting for client input. */
-  waiting: "waiting",
+  /** Cancellation has been accepted and work is stopping. */
+  cancelling: "cancelling",
 
   /** Work completed successfully. */
   completed: "completed",
@@ -128,47 +131,79 @@ union SessionEnvironmentStatus {
   /** The Environment is ready. */
   ready: "ready",
 
-  /** The Environment is connected. */
-  connected: "connected",
-
-  /** The Environment is disconnected. */
-  disconnected: "disconnected",
-
   /** The Environment is suspended. */
   suspended: "suspended",
 
   /** The Environment has expired. */
   expired: "expired",
 
+  /** The Environment is being deleted. */
+  deleting: "deleting",
+
   /** Environment preparation or connection failed. */
   failed: "failed",
 }
 
-/** Environment selection and state carried by Session inspection and runtime events, not a standalone Environment resource API. */
-model SessionEnvironmentState {
-  /** The allocated identifier, or null before allocation or when allocation is disabled. */
-  id: string | null;
+/** Common fields of a Managed Session's Environment snapshot. */
+model SessionEnvironmentStateBase {
+  /** The Environment type. */
+  type: string;
 
-  /** The current state. */
-  status: SessionEnvironmentStatus;
+  /** The pinned Environment profile. */
+  profile_id: string;
 
-  /** The recorded native Environment selection type, when known. */
-  type?: string;
-
-  /** The recorded managed provisioning mode, when supplied. Omission does not select a default. */
-  provisioning_mode?: PlatformEnvironmentMode;
-
-  /** A customer-safe preparation or connection error. */
-  error?: OpenAI.SessionEnvironmentErrorResource | null;
+  /** The pinned built-in tools. Session responses include these; Environment events omit them. */
+  tools?: string[];
 }
 
-/** Pending function, computer-use, Environment, or MCP actions. Unsupported capabilities must not be requested by a harness. */
+/** Environment selection and state carried by Session inspection and runtime events. */
+@discriminated(#{ envelope: "none", discriminatorPropertyName: "type" })
+union SessionEnvironmentState extends SessionEnvironmentStateBase {
+  managed: SessionManagedEnvironmentState,
+  none: SessionNoEnvironmentState,
+}
+
+/** Allocation modes reported by a Managed Session's Environment. */
+union SessionEnvironmentProvisioningMode {
+  PlatformEnvironmentMode,
+
+  /** Environment allocation is disabled. */
+  `never`: "never",
+}
+
+/** The selection and live state of a platform-provided Environment. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+model SessionManagedEnvironmentState extends SessionEnvironmentStateBase {
+  /** The Environment type. */
+  type: "managed";
+
+  /** The allocation mode. A Session with allocation disabled is reported as managed with provisioning_mode never, a null id and status not_allocated. */
+  provisioning_mode: SessionEnvironmentProvisioningMode;
+
+  /** The allocated identifier, or null before allocation. */
+  id: string | null;
+
+  /** The live allocation state. */
+  status: SessionEnvironmentStatus;
+}
+
+/** An older no-Environment snapshot, without provisioning_mode, id or status. Current snapshots use the managed type with provisioning_mode never. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+@example(#{
+  type: "none",
+  profile_id: "default",
+  tools: #["view", "web_fetch"],
+})
+model SessionNoEnvironmentState extends SessionEnvironmentStateBase {
+  /** Environment allocation is disabled. */
+  type: "none";
+}
+
+/** Pending caller-run functions, including older function_call records. */
 @discriminated(#{ envelope: "none", discriminatorPropertyName: "type" })
 union SessionRequiredAction extends SessionRequiredActionBase {
+  `copilot.tool.execution`: SessionToolExecutionRequiredAction,
   function_call: SessionFunctionCallRequiredAction,
-  computer_use_approval_request: SessionComputerUseRequiredAction,
-  environment_connection: SessionEnvironmentRequiredAction,
-  mcp_approval_request: SessionMcpApprovalRequiredAction,
 }
 
 /** A client function call with the original call and turn correlation. */
@@ -180,34 +215,25 @@ model SessionFunctionCallRequiredAction extends SessionRequiredActionBase {
   type: "function_call";
 }
 
-/** A typed computer-use approval. Availability remains harness- and milestone-specific. */
+/** A native tool execution waiting for a caller-supplied result. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionComputerUseRequiredAction extends SessionRequiredActionBase {
-  ...OmitProperties<
-    OpenAI.SessionRequiredActionResourceComputerUseApprovalRequest,
-    "type"
+model SessionToolExecutionRequiredAction extends SessionRequiredActionBase {
+  /** The variant discriminator. */
+  type: "copilot.tool.execution";
+
+  /** The turn waiting for the result. */
+  turn_id: string;
+
+  /** The waiting execution item. */
+  item_id: string;
+
+  ...PickProperties<
+    SessionCopilotToolExecutionData,
+    "toolCallId" | "toolName" | "arguments"
   >;
 
-  /** The variant discriminator. */
-  type: "computer_use_approval_request";
-}
-
-/** An Environment connection action, not authorization to create a new Environment. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionEnvironmentRequiredAction extends SessionRequiredActionBase {
-  ...OmitProperties<
-    OpenAI.SessionRequiredActionResourceEnvironmentConnection,
-    "type"
-  >;
-
-  /** The variant discriminator. */
-  type: "environment_connection";
-}
-
-/** A proposed Foundry MCP approval action with the call the user is deciding on. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionMcpApprovalRequiredAction extends SessionRequiredActionBase {
-  ...OmitProperties<SessionMcpApprovalRequestItem, "id" | "status">;
+  /** The configured function name. This can differ from Copilot's toolName, which uses the function's runtime name. */
+  name: string;
 }
 
 /** Client inputs. The Foundry Boolean MCP decision is not an alias for OpenAI's approve/deny/cancel response. */
@@ -254,7 +280,7 @@ model SessionCancelInputEvent extends SessionClientEventBase {
   type: "agent.session.input.cancel";
 }
 
-/** Submits a result for the specified pending function call. The service validates success/output/error consistency and rejects stale or unauthorized callbacks. */
+/** Submits a result for a pending function. For a native execution, call_id is data.toolCallId and the result completes the waiting item in place. The service rejects stale or unauthorized callbacks. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
 model SessionToolResultInputEvent extends SessionClientEventBase {
   ...OmitProperties<
@@ -306,149 +332,107 @@ model SessionSubmitEventsContent {
 }
 
 /** Admission of one client event, not completion of the work or proof that the model consumed it. */
+@example(#{
+  session_id: "ses_example",
+  type: "agent.session.input.message",
+  turn_id: "turn_1",
+  item_id: "item_input",
+})
+@example(#{
+  session_id: "ses_example",
+  type: "agent.session.input.cancel",
+  turn_id: null,
+  turn_status: null,
+})
 model SessionEventReceipt {
-  /** The accepted event identifier. */
-  event_id: string;
+  /** The Session receiving the event. */
+  session_id: string;
 
   /** The submitted client-event type. */
   type: string;
 
-  /** The turn started, steered, or otherwise affected at acceptance. */
-  turn_id: string;
+  /** The affected turn, or null when cancellation finds no turn. */
+  turn_id: string | null;
 
-  /** The affected item, or null for cancellation. */
-  item_id: string | null;
+  /** The affected item, omitted for cancellation. A native function result returns the answered execution item's ID, not a separate output item. */
+  item_id?: string;
 
-  /** The turn state observed at admission. */
-  turn_status: SessionTurnStatus;
-}
-
-/** One admission receipt per submitted event, in request order. No replay cursor is implied. */
-model SessionEventReceipts {
-  /** Ordered event receipts. */
-  @minItems(1)
-  @maxItems(1)
-  receipts: SessionEventReceipt[];
+  /** The turn state returned for cancellation, or null when there is no turn. Other receipts omit this field. */
+  turn_status?: SessionTurnStatus | null;
 }
 
 /** The accepted event-submission response. This is not a long-running-operation polling resource. */
 model SessionEventsAccepted {
-  ...AcceptedResponse;
-  ...Azure.Core.RepeatabilityResponseHeaders;
+  /** Admission returns 202; cancellation can return 200 when no running work needs cancellation. */
+  @statusCode statusCode: 200 | 202;
 
-  /** Admission receipts for the submitted events. */
-  @body body: SessionEventReceipts;
+  /** The single flat admission receipt, without a receipts wrapper. */
+  @body body: SessionEventReceipt;
 }
 
-/** Common server-event fields. Correlation is variant-specific; do not infer missing turn IDs. */
+/** Common server-event metadata. A live event ID is not a replay cursor. */
 model SessionEventBase {
   /** The server-event discriminator. */
   type: string;
 
-  /** The stable event identifier. */
+  /** The live event identifier, shared by streams relaying the same event. */
   event_id: string;
 
   /** The owning Session identifier. */
   session_id: string;
 
-  /**
-   * Additional provider parameters, preserving their names, nesting, values, and nulls.
-   * Entries must not override canonical fields and must agree when a canonical field is also present.
-   * The same authorization, filtering, redaction, and size limits apply as to typed fields.
-   * Never include credential-bearing approval submissions.
-   */
-  raw_event?: Record<unknown>;
-
-  /** Random alphanumeric padding when obfuscation is enabled. Ignore it for identity, ordering, and business logic. */
+  /** Random padding when enabled on the connection; not identity or ordering information. */
   obfuscation?: string | null;
 }
 
-/** agent.session.created. */
+/** A committed Session state change. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionCreatedEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionCreated,
-    "event_id" | "session_id" | "obfuscation" | "session"
-  >;
+model SessionStateEvent<Type extends string> extends SessionEventBase {
+  /** The lifecycle event type. */
+  type: Type;
 
   /** The current Managed Session, including pending actions. */
   session: Session;
 }
 
-/** agent.session.idle. */
+/** The Session is idle. */
+model SessionIdleEvent is SessionStateEvent<"agent.session.idle">;
+
+/** The Session is running work. */
+model SessionInProgressEvent is SessionStateEvent<"agent.session.in_progress">;
+
+/** Caller functions need answers. Their items are waiting; the turn remains in_progress. */
+model SessionRequiresActionEvent
+  is SessionStateEvent<"agent.session.requires_action">;
+
+/** The Session failed. */
+model SessionFailedEvent is SessionStateEvent<"agent.session.failed">;
+
+/** A committed root or child turn state change. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionIdleEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionIdle,
-    "event_id" | "session_id" | "obfuscation" | "session"
-  >;
+model SessionTurnEvent<Type extends string> extends SessionEventBase {
+  /** The lifecycle event type. */
+  type: Type;
 
-  /** The current Managed Session, including pending actions. */
-  session: Session;
-}
+  /** The affected Firefly turn, which can be a child turn. */
+  turn_id: string;
 
-/** agent.session.in_progress. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionInProgressEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionInProgress,
-    "event_id" | "session_id" | "obfuscation" | "session"
-  >;
-
-  /** The current Managed Session, including pending actions. */
-  session: Session;
-}
-
-/** agent.session.requires_action. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionRequiresActionEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionRequiresAction,
-    "event_id" | "session_id" | "obfuscation" | "session"
-  >;
-
-  /** The current Managed Session, including pending actions. */
-  session: Session;
-}
-
-/** agent.session.failed. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionFailedEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionFailed,
-    "event_id" | "session_id" | "obfuscation" | "session"
-  >;
-
-  /** The current Managed Session, including pending actions. */
-  session: Session;
-}
-
-/** agent.session.turn.created. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionTurnCreatedEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionTurnCreated,
-    "event_id" | "session_id" | "obfuscation" | "turn"
-  >;
-
-  /** The affected turn, including its current state and recorded outcome. */
+  /** The affected turn and its recorded state, usage, and outcome. */
   turn: SessionTurn;
 }
 
-/** agent.session.turn.in_progress. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionTurnInProgressEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionTurnInProgress,
-    "event_id" | "session_id" | "obfuscation" | "turn"
-  >;
+/** A Firefly turn was created. */
+model SessionTurnCreatedEvent is SessionTurnEvent<"agent.session.turn.created">;
 
-  /** The affected turn, including its current state and recorded outcome. */
-  turn: SessionTurn;
-}
+/** A Firefly turn is running. */
+model SessionTurnInProgressEvent
+  is SessionTurnEvent<"agent.session.turn.in_progress">;
 
-/** agent.session.turn.completed for a root or child turn. Inspect turn.subagent_id before treating this as root completion. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+/** Cancellation was accepted for the turn. */
+model SessionTurnCancellingEvent
+  is SessionTurnEvent<"agent.session.turn.cancelling">;
+
+/** A root or child turn completed. Inspect turn.subagent_id before treating this as root completion. */
 @example(#{
   type: "agent.session.turn.completed",
   event_id: "evt_child_done_1",
@@ -457,8 +441,8 @@ model SessionTurnInProgressEvent extends SessionEventBase {
   turn: #{
     id: "turn_child",
     session_id: "sess_team",
-    agent_id: "subagent_1",
-    subagent_id: "subagent_1",
+    agent_id: "sub_1",
+    subagent_id: "sub_1",
     status: "completed",
     created_at: 1795000001,
     started_at: 1795000002,
@@ -467,394 +451,511 @@ model SessionTurnInProgressEvent extends SessionEventBase {
     error: null,
   },
 })
-model SessionTurnCompletedEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionTurnCompleted,
-    "event_id" | "session_id" | "obfuscation" | "turn" | "usage"
-  >;
+model SessionTurnCompletedEvent
+  is SessionTurnEvent<"agent.session.turn.completed">;
 
-  /** The affected turn, including its current state and recorded outcome. */
-  turn: SessionTurn;
+/** The affected turn failed, not necessarily its parent turn. */
+model SessionTurnFailedEvent is SessionTurnEvent<"agent.session.turn.failed">;
 
-  /** Root-agent token usage when available. Use turn.usage for the affected turn; do not sum overlapping root and child counters. */
-  usage?: SessionTokenUsage | null;
-}
+/** The affected turn was cancelled. */
+model SessionTurnCancelledEvent
+  is SessionTurnEvent<"agent.session.turn.cancelled">;
 
-/** agent.session.turn.failed. Additional provider usage belongs in raw_event. */
+/** A committed item change. There is no output_index or content_index. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionTurnFailedEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionTurnFailed,
-    "event_id" | "session_id" | "obfuscation" | "turn" | "usage"
-  >;
+model SessionItemEvent<Type extends string> extends SessionEventBase {
+  /** The lifecycle event type. */
+  type: Type;
 
-  /** The affected turn, including its current state and recorded outcome. */
-  turn: SessionTurn;
-}
+  /** The item's containing Firefly turn. */
+  turn_id: string;
 
-/** agent.session.turn.cancelled. Additional provider usage belongs in raw_event. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionTurnCancelledEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionTurnCancelled,
-    "event_id" | "session_id" | "obfuscation" | "turn" | "usage"
-  >;
+  /** The affected item identifier, when included beside the item. */
+  item_id?: string;
 
-  /** The affected turn, including its current state and recorded outcome. */
-  turn: SessionTurn;
-}
-
-/** agent.session.turn.item.added. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-@example(#{
-  type: "agent.session.turn.item.added",
-  event_id: "evt_1",
-  session_id: "session_1",
-  item: #{ type: "reasoning", id: "item_1", turn_id: "turn_1", summary: #[] },
-  raw_event: #{ provider_data: #{ value: null } },
-  obfuscation: null,
-})
-model SessionItemAddedEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionTurnItemAdded,
-    | "turn_id"
-    | "output_index"
-    | "event_id"
-    | "session_id"
-    | "obfuscation"
-    | "item"
-  >;
-  ...OptionalProperties<PickProperties<
-    OpenAI.SessionEventAgentSessionTurnItemAdded,
-    "turn_id" | "output_index"
-  >>;
-
-  /** The saved history item, including subagent calls and interagent messages, without flattening its provider payload. */
+  /** The saved item, including its native payload or retained older shape. */
   item: SessionItem;
 }
 
-/** agent.session.turn.item.done for a completed saved item, including user input, function-call results, subagent calls, and interagent messages. This is not limited to assistant output. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+/** An item was added, including a caller function waiting for its answer. */
+@example(#{
+  type: "agent.session.turn.item.added",
+  event_id: "evt_call_1",
+  session_id: "sess_team",
+  turn_id: "turn_root",
+  item_id: "item_call_1",
+  item: #{
+    type: "copilot.tool.execution",
+    id: "item_call_1",
+    turn_id: "turn_root",
+    created_at: utcDateTime.fromISO("2026-11-25T10:00:00Z"),
+    status: "waiting",
+    data: #{
+      toolCallId: "call_1",
+      toolName: "fn-lookup_release",
+      arguments: #{ version: "1.0" },
+    },
+  },
+})
+model SessionItemAddedEvent
+  is SessionItemEvent<"agent.session.turn.item.added">;
+
+/** An item reached a terminal state, or was saved already complete. Includes user input and tool results, not only final root output. */
 @example(#{
   type: "agent.session.turn.item.done",
   event_id: "evt_delegate_1",
   session_id: "sess_team",
   turn_id: "turn_root",
-  output_index: 0,
   item: #{
-    type: "create_subagent_call",
+    type: "copilot.tool.execution",
     id: "item_delegate_1",
+    object: "agent.session.item",
+    session_id: "sess_team",
     turn_id: "turn_root",
-    status: OpenAI.FunctionCallStatusResource.completed,
-    agent_id: "provider_root",
-    content: #[],
-    `model`: null,
-    reasoning_effort: null,
+    subagent_id: null,
+    child_subagent_id: "sub_1",
+    created_at: utcDateTime.fromISO("2026-11-25T10:00:00Z"),
+    completed_at: utcDateTime.fromISO("2026-11-25T10:00:01Z"),
+    status: "completed",
+    data: #{
+      toolCallId: "call_delegate_1",
+      toolName: "task",
+      arguments: #{
+        prompt: "Summarize the release notes.",
+        mode: "background",
+      },
+      success: true,
+      result: #{ content: "Child started." },
+    },
   },
 })
 @example(#{
   type: "agent.session.turn.item.done",
   event_id: "evt_child_message_done",
   session_id: "sess_team",
-  turn_id: "turn_root",
-  output_index: 1,
+  turn_id: "turn_child",
   item: #{
-    type: "agent_message",
+    type: "copilot.assistant.message",
     id: "item_child_message",
-    turn_id: "turn_root",
-    sender_agent_id: "subagent_1",
-    recipient_agent_id: "provider_root",
-    content: #[],
+    turn_id: "turn_child",
+    subagent_id: "sub_1",
+    created_at: utcDateTime.fromISO("2026-11-25T10:00:02Z"),
+    status: "completed",
+    data: #{ content: "Retry handling improved.", phase: "final_answer" },
   },
 })
-model SessionItemDoneEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionTurnItemDone,
-    "turn_id" | "event_id" | "session_id" | "obfuscation" | "item"
-  >;
-  ...OptionalProperties<PickProperties<
-    OpenAI.SessionEventAgentSessionTurnItemDone,
-    "turn_id"
-  >>;
+model SessionItemDoneEvent is SessionItemEvent<"agent.session.turn.item.done">;
 
-  /** The completed saved item, without flattening its provider payload or treating it as final root output. */
-  item: SessionItem;
-}
-
-/** agent.session.turn.content_part.added. */
+/** An Environment state change. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionContentPartAddedEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionTurnContentPartAdded,
-    "turn_id" | "event_id" | "session_id" | "obfuscation"
-  >;
-  ...OptionalProperties<PickProperties<
-    OpenAI.SessionEventAgentSessionTurnContentPartAdded,
-    "turn_id"
-  >>;
-}
+model SessionEnvironmentEvent<Type extends string> extends SessionEventBase {
+  /** The lifecycle event type. */
+  type: Type;
 
-/** agent.session.turn.content_part.done. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionContentPartDoneEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionTurnContentPartDone,
-    "turn_id" | "event_id" | "session_id" | "obfuscation"
-  >;
-  ...OptionalProperties<PickProperties<
-    OpenAI.SessionEventAgentSessionTurnContentPartDone,
-    "turn_id"
-  >>;
-}
+  /** Environment events are not tied to a running turn. */
+  turn_id?: string | null;
 
-/** agent.session.turn.output_text.delta. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputTextDeltaEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionTurnOutputTextDelta,
-    "turn_id" | "event_id" | "session_id" | "obfuscation"
-  >;
-  ...OptionalProperties<PickProperties<
-    OpenAI.SessionEventAgentSessionTurnOutputTextDelta,
-    "turn_id"
-  >>;
-}
-
-/** agent.session.turn.output_text.done. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputTextDoneEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionTurnOutputTextDone,
-    "turn_id" | "event_id" | "session_id" | "obfuscation"
-  >;
-  ...OptionalProperties<PickProperties<
-    OpenAI.SessionEventAgentSessionTurnOutputTextDone,
-    "turn_id"
-  >>;
-}
-
-/** agent.session.turn.reasoning_summary_part.added. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionReasoningSummaryPartAddedEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionTurnReasoningSummaryPartAdded,
-    "turn_id" | "event_id" | "session_id" | "obfuscation"
-  >;
-  ...OptionalProperties<PickProperties<
-    OpenAI.SessionEventAgentSessionTurnReasoningSummaryPartAdded,
-    "turn_id"
-  >>;
-}
-
-/** agent.session.turn.reasoning_summary_part.done. Provider incomplete status belongs in raw_event. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionReasoningSummaryPartDoneEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionTurnReasoningSummaryPartDone,
-    "turn_id" | "event_id" | "session_id" | "obfuscation" | "status"
-  >;
-  ...OptionalProperties<PickProperties<
-    OpenAI.SessionEventAgentSessionTurnReasoningSummaryPartDone,
-    "turn_id"
-  >>;
-}
-
-/** agent.session.turn.reasoning_summary_text.delta. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionReasoningSummaryTextDeltaEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionTurnReasoningSummaryTextDelta,
-    "turn_id" | "event_id" | "session_id" | "obfuscation"
-  >;
-  ...OptionalProperties<PickProperties<
-    OpenAI.SessionEventAgentSessionTurnReasoningSummaryTextDelta,
-    "turn_id"
-  >>;
-}
-
-/** agent.session.turn.reasoning_summary_text.done. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionReasoningSummaryTextDoneEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionTurnReasoningSummaryTextDone,
-    "turn_id" | "event_id" | "session_id" | "obfuscation"
-  >;
-  ...OptionalProperties<PickProperties<
-    OpenAI.SessionEventAgentSessionTurnReasoningSummaryTextDone,
-    "turn_id"
-  >>;
-}
-
-/** agent.session.turn.command_execution_output.delta. Provider turn correlation belongs in raw_event. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionCommandExecutionOutputDeltaEvent extends SessionEventBase {
-  /** The native command-output event discriminator. */
-  type: "agent.session.turn.command_execution_output.delta";
-
-  ...OmitProperties<
-    OpenAI.SessionEventAgentOutputCommandExecutionOutputDelta,
-    "type" | "event_id" | "session_id" | "obfuscation" | "turn_id"
-  >;
-}
-
-/** agent.session.environment.pending. Provider turn correlation belongs in raw_event. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionEnvironmentPendingEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionEnvironmentPending,
-    "event_id" | "session_id" | "obfuscation" | "turn_id" | "environment"
-  >;
-
-  /** Current Environment snapshot; selection fields are included when known. */
+  /** The current Environment snapshot. */
   environment: SessionEnvironmentState;
+
+  /** A preparation or connection error, or null when none was reported. */
+  error?: SessionStreamErrorDetails | null;
 }
 
-/** agent.session.environment.ready. Provider turn correlation belongs in raw_event. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionEnvironmentReadyEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionEnvironmentReady,
-    "event_id" | "session_id" | "obfuscation" | "turn_id" | "environment"
-  >;
+/** Environment preparation is pending. */
+model SessionEnvironmentPendingEvent
+  is SessionEnvironmentEvent<"agent.session.environment.pending">;
 
-  /** Current Environment snapshot; selection fields are included when known. */
-  environment: SessionEnvironmentState;
+/** The Environment is ready. */
+model SessionEnvironmentReadyEvent
+  is SessionEnvironmentEvent<"agent.session.environment.ready">;
+
+/** The Environment is suspended. */
+model SessionEnvironmentSuspendedEvent
+  is SessionEnvironmentEvent<"agent.session.environment.suspended">;
+
+/** The Environment expired. */
+model SessionEnvironmentExpiredEvent
+  is SessionEnvironmentEvent<"agent.session.environment.expired">;
+
+/** Environment preparation or connection failed. */
+model SessionEnvironmentFailedEvent
+  is SessionEnvironmentEvent<"agent.session.environment.failed">;
+
+/** The Environment is being deleted. */
+model SessionEnvironmentDeletingEvent
+  is SessionEnvironmentEvent<"agent.session.environment.deleting">;
+
+/** No Environment is allocated. */
+model SessionEnvironmentNotAllocatedEvent
+  is SessionEnvironmentEvent<"agent.session.environment.not_allocated">;
+
+/** A replacement Environment became ready. The event carries its Environment snapshot. */
+model SessionEnvironmentResetEvent
+  is SessionEnvironmentEvent<"agent.session.environment.reset">;
+
+/** A committed subagent-resource change, separate from Copilot's live child progress. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+model SessionSubagentEvent<Type extends string> extends SessionEventBase {
+  /** The lifecycle event type. */
+  type: Type;
+
+  /** The parent Firefly turn, when included. */
+  turn_id?: string;
+
+  ...PickProperties<OpenAI.SessionEventAgentSessionSubagentCreated, "subagent">;
 }
 
-/** agent.session.environment.connected. Provider turn correlation belongs in raw_event. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionEnvironmentConnectedEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionEnvironmentConnected,
-    "event_id" | "session_id" | "obfuscation" | "turn_id" | "environment"
-  >;
+/** The subagent's start committed. Child turns record each run, including later write_agent inputs. */
+model SessionSubagentCreatedEvent
+  is SessionSubagentEvent<"agent.session.subagent.created">;
 
-  /** Current Environment snapshot; selection fields are included when known. */
-  environment: SessionEnvironmentState;
+/** The subagent closed. This does not by itself complete its parent turn. */
+model SessionSubagentClosedEvent
+  is SessionSubagentEvent<"agent.session.subagent.closed">;
+
+/** A customer-safe stream failure. */
+model SessionStreamErrorDetails {
+  /** The machine-readable failure category. */
+  code: string;
+
+  /** The customer-safe explanation. */
+  message: string;
+
+  /** Whether the client can retry after reconciling saved state. */
+  retryable: boolean;
 }
 
-/** agent.session.environment.disconnected. Provider turn correlation belongs in raw_event. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionEnvironmentDisconnectedEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionEnvironmentDisconnected,
-    "event_id" | "session_id" | "obfuscation" | "turn_id" | "environment"
-  >;
-
-  /** Current Environment snapshot; selection fields are included when known. */
-  environment: SessionEnvironmentState;
-}
-
-/** agent.session.environment.suspended. Provider turn correlation belongs in raw_event. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionEnvironmentSuspendedEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionEnvironmentSuspended,
-    "event_id" | "session_id" | "obfuscation" | "turn_id" | "environment"
-  >;
-
-  /** Current Environment snapshot; selection fields are included when known. */
-  environment: SessionEnvironmentState;
-}
-
-/** agent.session.environment.expired. Provider turn correlation belongs in raw_event. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionEnvironmentExpiredEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionEnvironmentExpired,
-    "event_id" | "session_id" | "obfuscation" | "turn_id" | "environment"
-  >;
-
-  /** Current Environment snapshot; selection fields are included when known. */
-  environment: SessionEnvironmentState;
-}
-
-/** agent.session.environment.failed. Provider turn correlation belongs in raw_event. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionEnvironmentFailedEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionEnvironmentFailed,
-    "event_id" | "session_id" | "obfuscation" | "turn_id" | "environment"
-  >;
-
-  /** Current Environment snapshot; selection fields are included when known. */
-  environment: SessionEnvironmentState;
-}
-
-/** agent.session.environment.reset. Preserve environment_id, reset_count, and provider turn_id in raw_event; no Environment snapshot is fabricated. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionEnvironmentResetEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionEnvironmentReset,
-    | "event_id"
-    | "session_id"
-    | "obfuscation"
-    | "turn_id"
-    | "environment_id"
-    | "reset_count"
-  >;
-}
-
-/** agent.session.subagent.created. The typed subagent retains its ID, parent agent, state, and timestamps; dedicated child inspection APIs remain deferred. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+/** The JSON payload of agent.session.stream.error. It has no type, event_id, or session_id fields. */
 @example(#{
-  type: "agent.session.subagent.created",
-  event_id: "evt_subagent_1",
+  error: #{
+    code: "dependency_unavailable",
+    message: "Service temporarily unavailable",
+    retryable: true,
+  },
+  request_id: "request_1",
+})
+model SessionStreamErrorData {
+  /** The stream failure. */
+  error: SessionStreamErrorDetails;
+
+  /** The request identifier for diagnostics. */
+  request_id: string;
+}
+
+/** The stream ends with an error. Reconnect and reconcile saved state when retryable. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+model SessionStreamErrorEvent extends SessionEventBase {
+  /** The SSE event name. It is not repeated in the JSON payload. */
+  type: "agent.session.stream.error";
+
+  /** The error payload, without a Firefly event envelope. */
+  @TypeSpec.Events.data
+  data: SessionStreamErrorData;
+}
+
+/**
+ * A live Copilot event in Firefly's routing envelope. Native data retains camelCase
+ * names after the event's field removals. Unknown approved fields are preserved.
+ * These events do not replay and cannot establish committed Session, turn, or item state.
+ */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+model SessionCopilotEvent<Type extends string, Data = Record<unknown>>
+  extends SessionEventBase {
+  /** The SDK event type prefixed with copilot. */
+  type: Type;
+
+  /** The running root Firefly turn, also on a child's events. Native data.turnId is a different, Copilot loop identifier. */
+  turn_id: string;
+
+  /** The associated item when known, otherwise null. Shell-output events identify their bash execution item. */
+  item_id: string | null;
+
+  /** The child producing the event, or the child named by copilot.subagent.*; null for the root. */
+  subagent_id: string | null;
+
+  /** The SDK event time, or Firefly's time for an event it emits, as an ISO 8601 timestamp. */
+  timestamp: utcDateTime;
+
+  /** Native Copilot data after the event-specific field filtering, without renaming or flattening. */
+  data: Data;
+}
+
+/** A streamed assistant text fragment. */
+model SessionCopilotMessageDeltaData {
+  /** The native assistant message identifier. */
+  messageId: string;
+
+  /** The next text fragment. */
+  deltaContent: string;
+
+  ...Record<unknown>;
+}
+
+/** A chunk of environment bash output. */
+model SessionCopilotShellOutputData {
+  /** The native bash tool call identifier. */
+  toolCallId: string;
+
+  /** The output text, unchanged. */
+  text: string;
+
+  /** Chunk number, starting at zero per call and shared across stdout and stderr. */
+  @minValue(0)
+  sequence: int64;
+
+  /** The stream that produced the chunk. */
+  stream: SessionShellOutputStream;
+
+  ...Record<unknown>;
+}
+
+/** Streams reported by environment shell output. */
+union SessionShellOutputStream {
+  /** Standard output. */
+  stdout: "stdout",
+
+  /** Standard error. */
+  stderr: "stderr",
+}
+
+/** The allowed native per-model-call usage fields. Copilot billing, quota, and transport fields are not returned. */
+model SessionCopilotUsageData {
+  /** The model identifier as Copilot reports it. */
+  `model`?: string | null;
+
+  /** The model display name. Clients must escape it when rendering. */
+  modelDisplayName?: string | null;
+
+  /** Input tokens for this model call. */
+  inputTokens?: float64 | null;
+
+  /** Output tokens for this model call. */
+  outputTokens?: float64 | null;
+
+  /** Input tokens read from cache. */
+  cacheReadTokens?: float64 | null;
+
+  /** Input tokens written to cache. */
+  cacheWriteTokens?: float64 | null;
+
+  /** Reasoning tokens for this model call. */
+  reasoningTokens?: float64 | null;
+
+  /** The reported reasoning effort. */
+  reasoningEffort?: string | null;
+
+  /** Model-call duration in milliseconds. */
+  duration?: float64 | null;
+
+  /** Time to first token in milliseconds. */
+  timeToFirstTokenMs?: float64 | null;
+
+  /** The native reason the model call finished. */
+  finishReason?: string | null;
+}
+
+/** The CLI receives root or child input. Omits transformedContent, interactionId, causalDependencies, responsesReasoning, and nativeDocumentPathFallbackPaths. */
+model SessionCopilotUserMessageEvent
+  is SessionCopilotEvent<"copilot.user.message">;
+
+/** A model call starts inside the Firefly turn. Native data.turnId identifies the Copilot loop turn. Omits interactionId. */
+model SessionCopilotAssistantTurnStartEvent
+  is SessionCopilotEvent<"copilot.assistant.turn_start">;
+
+/** The agent states what it is doing. */
+model SessionCopilotAssistantIntentEvent
+  is SessionCopilotEvent<"copilot.assistant.intent">;
+
+/** An assistant message starts streaming. */
+model SessionCopilotAssistantMessageStartEvent
+  is SessionCopilotEvent<"copilot.assistant.message_start">;
+
+/** Assistant text streams. Use the saved message item for final text; a delta is not durable. */
+@example(#{
+  type: "copilot.assistant.message_delta",
+  event_id: "evt_text_1",
   session_id: "sess_team",
-  subagent: #{
-    id: "subagent_1",
-    object: OpenAI.SubagentObjectResource.`agent.session.subagent`,
-    session_id: "sess_team",
-    name: "release-1-3",
-    instructions: null,
-    parent_agent_id: "provider_root",
-    status: OpenAI.SubagentStatusResource.active,
-    opened_at: 1795000001,
-    closed_at: null,
+  turn_id: "turn_root",
+  item_id: null,
+  subagent_id: "sub_1",
+  timestamp: utcDateTime.fromISO("2026-11-25T10:00:00Z"),
+  data: #{ messageId: "msg_1", deltaContent: "Hel" },
+})
+model SessionCopilotAssistantMessageDeltaEvent is SessionCopilotEvent<
+  "copilot.assistant.message_delta",
+  SessionCopilotMessageDeltaData
+>;
+
+/** Streaming progress reported as a cumulative byte count. */
+model SessionCopilotAssistantStreamingDeltaEvent
+  is SessionCopilotEvent<"copilot.assistant.streaming_delta">;
+
+/** A provider-supplied reasoning summary streams, not raw reasoning. */
+model SessionCopilotAssistantReasoningDeltaEvent
+  is SessionCopilotEvent<"copilot.assistant.reasoning_delta">;
+
+/** Native tool-call arguments stream. */
+model SessionCopilotAssistantToolCallDeltaEvent
+  is SessionCopilotEvent<"copilot.assistant.tool_call_delta">;
+
+/** A provider-hosted tool reports progress. */
+model SessionCopilotAssistantServerToolProgressEvent
+  is SessionCopilotEvent<"copilot.assistant.server_tool_progress">;
+
+/** One model call reports usage. Only the documented model, token, timing, reasoning-effort, and finish-reason fields are returned. */
+model SessionCopilotAssistantUsageEvent is SessionCopilotEvent<
+  "copilot.assistant.usage",
+  SessionCopilotUsageData
+>;
+
+/** A model call is retried. */
+model SessionCopilotAssistantTurnRetryEvent
+  is SessionCopilotEvent<"copilot.assistant.turn_retry">;
+
+/** One model call ends, not the Firefly turn. */
+model SessionCopilotAssistantTurnEndEvent
+  is SessionCopilotEvent<"copilot.assistant.turn_end">;
+
+/** The main loop is idle; background work may still run. */
+model SessionCopilotAssistantIdleEvent
+  is SessionCopilotEvent<"copilot.assistant.idle">;
+
+/** The harness and its background work are idle. Wait for Firefly's committed turn state before treating the turn as complete. */
+model SessionCopilotSessionIdleEvent
+  is SessionCopilotEvent<"copilot.session.idle">;
+
+/** The agent loop fails. Omits stack, url, providerCallId, and serviceRequestId. */
+model SessionCopilotSessionErrorEvent
+  is SessionCopilotEvent<"copilot.session.error">;
+
+/** The agent loop is aborted. */
+model SessionCopilotAbortEvent is SessionCopilotEvent<"copilot.abort">;
+
+/** The loop is interrupted mid-activity. Omits apiEndpoint and transport. */
+model SessionCopilotAgentInterruptedEvent
+  is SessionCopilotEvent<"copilot.agent.interrupted">;
+
+/** A child starts, once per child. Envelope subagent_id identifies the child. Omits workflowRunId. */
+model SessionCopilotSubagentStartedEvent
+  is SessionCopilotEvent<"copilot.subagent.started">;
+
+/** A child's first run ends, or an idle child is cancelled; later write_agent runs use Firefly child-turn events. Omits configuredModelMatchesActual, configuredModelPreference, explicitModelMatchesPreference, explicitModelOverride, firstDispatchedModel, modelOverrideReason, and modelSelectionSource. */
+model SessionCopilotSubagentCompletedEvent
+  is SessionCopilotEvent<"copilot.subagent.completed">;
+
+/** A child's first run fails. Omits configuredModelMatchesActual, configuredModelPreference, explicitModelMatchesPreference, explicitModelOverride, firstDispatchedModel, modelOverrideReason, and modelSelectionSource. */
+model SessionCopilotSubagentFailedEvent
+  is SessionCopilotEvent<"copilot.subagent.failed">;
+
+/** A tool reports progress. */
+model SessionCopilotToolExecutionProgressEvent
+  is SessionCopilotEvent<"copilot.tool.execution_progress">;
+
+/** Firefly streams environment bash output in the native shape. item_id identifies the call; subagent_id is null and the call item identifies any child. Omits fusion. */
+@example(#{
+  type: "copilot.tool.shell_output",
+  event_id: "evt_shell_1",
+  session_id: "sess_team",
+  turn_id: "turn_root",
+  item_id: "item_shell",
+  subagent_id: null,
+  timestamp: utcDateTime.fromISO("2026-11-25T10:00:01Z"),
+  data: #{
+    toolCallId: "call_shell",
+    text: "README.md\n",
+    sequence: 0,
+    stream: SessionShellOutputStream.stdout,
   },
 })
-model SessionSubagentCreatedEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionSubagentCreated,
-    "event_id" | "session_id" | "obfuscation"
-  >;
-}
+model SessionCopilotToolShellOutputEvent is SessionCopilotEvent<
+  "copilot.tool.shell_output",
+  SessionCopilotShellOutputData
+>;
 
-/** agent.session.subagent.active. Active means the child remains available, including between turns; it is not a running-turn status. Dedicated child inspection APIs remain deferred. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionSubagentActiveEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionSubagentActive,
-    "event_id" | "session_id" | "obfuscation"
-  >;
-}
+/** A runtime notice sent to the model. Omits causalDependencies and responsesReasoning. */
+model SessionCopilotSystemNotificationEvent
+  is SessionCopilotEvent<"copilot.system.notification">;
 
-/** agent.session.subagent.closed. The child is closed, not necessarily its parent or the root turn. Dedicated child inspection APIs remain deferred. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionSubagentClosedEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventAgentSessionSubagentClosed,
-    "event_id" | "session_id" | "obfuscation"
-  >;
-}
+/** The agent loads a Foundry project skill. Omits the host path. */
+model SessionCopilotSkillInvokedEvent
+  is SessionCopilotEvent<"copilot.skill.invoked">;
 
-/** error. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionErrorEvent extends SessionEventBase {
-  ...OmitProperties<
-    OpenAI.SessionEventError,
-    "event_id" | "session_id" | "obfuscation"
-  >;
-}
+/** Background agents or shells start or stop. */
+model SessionCopilotSessionBackgroundTasksChangedEvent
+  is SessionCopilotEvent<"copilot.session.background_tasks_changed">;
 
-/** Live server events. Work remains detached when the stream closes; terminal turns and subagents do not terminate the Session stream. */
+/** Context-window usage changes. */
+model SessionCopilotSessionUsageInfoEvent
+  is SessionCopilotEvent<"copilot.session.usage_info">;
+
+/** Context compaction starts. */
+model SessionCopilotSessionCompactionStartEvent
+  is SessionCopilotEvent<"copilot.session.compaction_start">;
+
+/** A background compaction summary is ready. */
+model SessionCopilotSessionCompactionSummarizedEvent
+  is SessionCopilotEvent<"copilot.session.compaction_summarized">;
+
+/** Context compaction ends. Omits checkpointPath, requestId, and serviceRequestId. */
+model SessionCopilotSessionCompactionCompleteEvent
+  is SessionCopilotEvent<"copilot.session.compaction_complete">;
+
+/** Old messages are truncated to fit the context window. */
+model SessionCopilotSessionTruncationEvent
+  is SessionCopilotEvent<"copilot.session.truncation">;
+
+/** The harness model changes. Omits providerId, previousProviderId, and providerRouting. */
+model SessionCopilotSessionModelChangeEvent
+  is SessionCopilotEvent<"copilot.session.model_change">;
+
+/** The agent sets a session title. */
+model SessionCopilotSessionTitleChangedEvent
+  is SessionCopilotEvent<"copilot.session.title_changed">;
+
+/** The agent changes a workspace file. */
+model SessionCopilotSessionWorkspaceFileChangedEvent
+  is SessionCopilotEvent<"copilot.session.workspace_file_changed">;
+
+/** An informational harness notice. */
+model SessionCopilotSessionInfoEvent
+  is SessionCopilotEvent<"copilot.session.info">;
+
+/** A harness warning. */
+model SessionCopilotSessionWarningEvent
+  is SessionCopilotEvent<"copilot.session.warning">;
+
+/** An assistant message before its item commits. Omits encryptedContent, reasoningOpaque, reasoningBlocks, reasoningWireField, reasoningText, apiCallId, interactionId, requestId, serviceRequestId, clientRequestId, providerId, fusion, and rte. */
+model SessionCopilotAssistantMessageEvent is SessionCopilotEvent<
+  "copilot.assistant.message",
+  SessionCopilotAssistantMessageData
+>;
+
+/** A reasoning summary before its item commits. Omits apiCallId, isByok, and rte. */
+model SessionCopilotAssistantReasoningEvent is SessionCopilotEvent<
+  "copilot.assistant.reasoning",
+  SessionCopilotAssistantReasoningData
+>;
+
+/** A tool starts. Omits fusion, rte, mcpConfigSource, mcpConfigServerName, and mcpTransport. */
+model SessionCopilotToolExecutionStartEvent
+  is SessionCopilotEvent<"copilot.tool.execution_start">;
+
+/** A tool completes in the harness, not necessarily in durable state. Omits toolTelemetry, causalDependencies, interactionId, fusion, rte, result.binaryResultsForLlm, and result.uiResource. */
+model SessionCopilotToolExecutionCompleteEvent
+  is SessionCopilotEvent<"copilot.tool.execution_complete">;
+
+/**
+ * Firefly lifecycle events and native Copilot live events. State comes only from
+ * agent.session.* events, saved items, and GET responses, which win on conflict.
+ * copilot.* events are optional display information and may be lost on disconnect
+ * or takeover. Closing the stream does not cancel work; terminal turns and
+ * subagents do not terminate the Session stream. Ignore unknown event types.
+ */
 @TypeSpec.Events.events
 @discriminated(#{ envelope: "none", discriminatorPropertyName: "type" })
 @extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
 union SessionEvent extends SessionEventBase {
-  @TypeSpec.Events.contentType("application/json")
-  `agent.session.created`: SessionCreatedEvent,
-
   @TypeSpec.Events.contentType("application/json")
   `agent.session.idle`: SessionIdleEvent,
 
@@ -874,6 +975,9 @@ union SessionEvent extends SessionEventBase {
   `agent.session.turn.in_progress`: SessionTurnInProgressEvent,
 
   @TypeSpec.Events.contentType("application/json")
+  `agent.session.turn.cancelling`: SessionTurnCancellingEvent,
+
+  @TypeSpec.Events.contentType("application/json")
   `agent.session.turn.completed`: SessionTurnCompletedEvent,
 
   @TypeSpec.Events.contentType("application/json")
@@ -889,43 +993,10 @@ union SessionEvent extends SessionEventBase {
   `agent.session.turn.item.done`: SessionItemDoneEvent,
 
   @TypeSpec.Events.contentType("application/json")
-  `agent.session.turn.content_part.added`: SessionContentPartAddedEvent,
-
-  @TypeSpec.Events.contentType("application/json")
-  `agent.session.turn.content_part.done`: SessionContentPartDoneEvent,
-
-  @TypeSpec.Events.contentType("application/json")
-  `agent.session.turn.output_text.delta`: SessionOutputTextDeltaEvent,
-
-  @TypeSpec.Events.contentType("application/json")
-  `agent.session.turn.output_text.done`: SessionOutputTextDoneEvent,
-
-  @TypeSpec.Events.contentType("application/json")
-  `agent.session.turn.reasoning_summary_part.added`: SessionReasoningSummaryPartAddedEvent,
-
-  @TypeSpec.Events.contentType("application/json")
-  `agent.session.turn.reasoning_summary_part.done`: SessionReasoningSummaryPartDoneEvent,
-
-  @TypeSpec.Events.contentType("application/json")
-  `agent.session.turn.reasoning_summary_text.delta`: SessionReasoningSummaryTextDeltaEvent,
-
-  @TypeSpec.Events.contentType("application/json")
-  `agent.session.turn.reasoning_summary_text.done`: SessionReasoningSummaryTextDoneEvent,
-
-  @TypeSpec.Events.contentType("application/json")
-  `agent.session.turn.command_execution_output.delta`: SessionCommandExecutionOutputDeltaEvent,
-
-  @TypeSpec.Events.contentType("application/json")
   `agent.session.environment.pending`: SessionEnvironmentPendingEvent,
 
   @TypeSpec.Events.contentType("application/json")
   `agent.session.environment.ready`: SessionEnvironmentReadyEvent,
-
-  @TypeSpec.Events.contentType("application/json")
-  `agent.session.environment.connected`: SessionEnvironmentConnectedEvent,
-
-  @TypeSpec.Events.contentType("application/json")
-  `agent.session.environment.disconnected`: SessionEnvironmentDisconnectedEvent,
 
   @TypeSpec.Events.contentType("application/json")
   `agent.session.environment.suspended`: SessionEnvironmentSuspendedEvent,
@@ -937,17 +1008,137 @@ union SessionEvent extends SessionEventBase {
   `agent.session.environment.failed`: SessionEnvironmentFailedEvent,
 
   @TypeSpec.Events.contentType("application/json")
+  `agent.session.environment.deleting`: SessionEnvironmentDeletingEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `agent.session.environment.not_allocated`: SessionEnvironmentNotAllocatedEvent,
+
+  @TypeSpec.Events.contentType("application/json")
   `agent.session.environment.reset`: SessionEnvironmentResetEvent,
 
   @TypeSpec.Events.contentType("application/json")
   `agent.session.subagent.created`: SessionSubagentCreatedEvent,
 
   @TypeSpec.Events.contentType("application/json")
-  `agent.session.subagent.active`: SessionSubagentActiveEvent,
-
-  @TypeSpec.Events.contentType("application/json")
   `agent.session.subagent.closed`: SessionSubagentClosedEvent,
 
   @TypeSpec.Events.contentType("application/json")
-  error: SessionErrorEvent,
+  `agent.session.stream.error`: SessionStreamErrorEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.user.message`: SessionCopilotUserMessageEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.assistant.turn_start`: SessionCopilotAssistantTurnStartEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.assistant.intent`: SessionCopilotAssistantIntentEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.assistant.message_start`: SessionCopilotAssistantMessageStartEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.assistant.message_delta`: SessionCopilotAssistantMessageDeltaEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.assistant.streaming_delta`: SessionCopilotAssistantStreamingDeltaEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.assistant.reasoning_delta`: SessionCopilotAssistantReasoningDeltaEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.assistant.tool_call_delta`: SessionCopilotAssistantToolCallDeltaEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.assistant.server_tool_progress`: SessionCopilotAssistantServerToolProgressEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.assistant.usage`: SessionCopilotAssistantUsageEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.assistant.turn_retry`: SessionCopilotAssistantTurnRetryEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.assistant.turn_end`: SessionCopilotAssistantTurnEndEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.assistant.idle`: SessionCopilotAssistantIdleEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.session.idle`: SessionCopilotSessionIdleEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.session.error`: SessionCopilotSessionErrorEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.abort`: SessionCopilotAbortEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.agent.interrupted`: SessionCopilotAgentInterruptedEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.subagent.started`: SessionCopilotSubagentStartedEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.subagent.completed`: SessionCopilotSubagentCompletedEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.subagent.failed`: SessionCopilotSubagentFailedEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.tool.execution_progress`: SessionCopilotToolExecutionProgressEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.tool.shell_output`: SessionCopilotToolShellOutputEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.system.notification`: SessionCopilotSystemNotificationEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.skill.invoked`: SessionCopilotSkillInvokedEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.session.background_tasks_changed`: SessionCopilotSessionBackgroundTasksChangedEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.session.usage_info`: SessionCopilotSessionUsageInfoEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.session.compaction_start`: SessionCopilotSessionCompactionStartEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.session.compaction_summarized`: SessionCopilotSessionCompactionSummarizedEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.session.compaction_complete`: SessionCopilotSessionCompactionCompleteEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.session.truncation`: SessionCopilotSessionTruncationEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.session.model_change`: SessionCopilotSessionModelChangeEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.session.title_changed`: SessionCopilotSessionTitleChangedEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.session.workspace_file_changed`: SessionCopilotSessionWorkspaceFileChangedEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.session.info`: SessionCopilotSessionInfoEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.session.warning`: SessionCopilotSessionWarningEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.assistant.message`: SessionCopilotAssistantMessageEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.assistant.reasoning`: SessionCopilotAssistantReasoningEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.tool.execution_start`: SessionCopilotToolExecutionStartEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `copilot.tool.execution_complete`: SessionCopilotToolExecutionCompleteEvent,
 }

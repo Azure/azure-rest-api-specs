@@ -2,231 +2,497 @@ using TypeSpec.OpenAPI;
 
 namespace Azure.AI.Projects;
 
-/** Common history discriminator. Individual variants retain their own required fields and nullability. */
+/** Firefly's saved-item envelope. Resource metadata may be absent on older stored items. */
 model SessionItemBase {
-  /** The variant discriminator. */
+  /** The item discriminator. */
   type: string;
+
+  /** The stable item identifier. */
+  id: string;
+
+  /** The resource kind, when returned. */
+  object?: "agent.session.item";
+
+  /** The owning Session, when returned. */
+  session_id?: string;
+
+  /** The containing turn, not the target turn of a subagent call. */
+  turn_id: string;
+
+  /** The child that ran or received the item, or null for the root. A task's child link is child_subagent_id instead. */
+  subagent_id?: string | null;
+
+  /** Creation time as Unix seconds. */
+  @encode("unixTimestamp", int64)
+  created_at: utcDateTime;
+
+  /** Completion time as Unix seconds, when returned, or null before completion. */
+  @encode("unixTimestamp", int64)
+  completed_at?: utcDateTime | null;
+
+  /** The item's current state. Tool calls are completed in place. */
+  status: SessionItemStatus;
 }
 
-/** Common output discriminator, separate from history-only messages and callback records. */
-model SessionOutputItemBase {
-  /** The variant discriminator. */
-  type: string;
+/** States of a saved message or tool execution. */
+union SessionItemStatus {
+  string,
+
+  /** The item is being produced or executed. */
+  in_progress: "in_progress",
+
+  /** A caller-run function is waiting for its result. */
+  waiting: "waiting",
+
+  /** The item completed successfully. */
+  completed: "completed",
+
+  /** The turn ended before the item completed. */
+  incomplete: "incomplete",
+
+  /** The item failed. */
+  failed: "failed",
 }
 
-/** Common discriminator for credential-free browser approval history. */
-model SessionBrowserAuthenticationHistoryResponseBase {
-  /** The variant discriminator. */
-  action: string;
-}
-
-/** Common discriminator for typed web-search actions. */
-model SessionWebSearchActionBase {
-  /** The variant discriminator. */
-  type: string;
-}
-
-/** Saved Session items, including foreground delegation, provider-specific subagent coordination, and interagent messages. item.turn_id identifies the containing turn, not the target child's turn. Variant availability depends on the harness; Copilot private preview does not support resume or interrupt. */
+/** Four current item kinds and older shapes returned as stored until their Sessions expire. Clients must ignore unknown item types and fields. */
 @discriminated(#{ envelope: "none", discriminatorPropertyName: "type" })
 @extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
 union SessionItem extends SessionItemBase {
+  `user.message`: SessionUserMessageItem,
+  `copilot.assistant.message`: SessionCopilotAssistantMessageItem,
+  `copilot.assistant.reasoning`: SessionCopilotAssistantReasoningItem,
+  `copilot.tool.execution`: SessionCopilotToolExecutionItem,
   message: SessionMessageItem,
   reasoning: SessionReasoningItem,
   function_call: SessionFunctionCallItem,
   function_call_output: SessionFunctionCallOutputItem,
-  agent_message: SessionAgentMessageItem,
   mcp_call: SessionMcpCallItem,
-  computer_use_call: SessionComputerUseCallItem,
-  computer_use_approval_request: SessionComputerUseApprovalRequestItem,
-  computer_use_approval_request_result: SessionComputerUseApprovalResponseItem,
-  web_search_call: SessionWebSearchCallItem,
   command_execution: SessionCommandExecutionItem,
+  tool_call: SessionLegacyToolCallItem,
   subagent_call: SessionSubagentCallItem,
   create_subagent_call: SessionCreateSubagentCallItem,
   send_subagent_input_call: SessionSendSubagentInputCallItem,
-  resume_subagent_call: SessionResumeSubagentCallItem,
   wait_for_subagents_call: SessionWaitForSubagentsCallItem,
-  interrupt_subagent_call: SessionInterruptSubagentCallItem,
-  close_subagent_call: SessionCloseSubagentCallItem,
-  tool_call: SessionToolCallItem,
-  tool_result: SessionToolResultItem,
-  mcp_approval_request: SessionMcpApprovalRequestItem,
-  mcp_approval_response: SessionMcpApprovalResponseItem,
+  agent_message: SessionAgentMessageItem,
+  task_call: SessionTaskCallItem,
+  read_agent_call: SessionReadAgentCallItem,
+  write_agent_call: SessionWriteAgentCallItem,
+  bash_call: SessionBashCallItem,
+  read_bash_call: SessionReadBashCallItem,
+  stop_bash_call: SessionStopBashCallItem,
+  list_bash_call: SessionListBashCallItem,
+  view_call: SessionViewCallItem,
+  create_call: SessionCreateCallItem,
+  edit_call: SessionEditCallItem,
+  glob_call: SessionGlobCallItem,
+  grep_call: SessionGrepCallItem,
+  web_fetch_call: SessionWebFetchCallItem,
+  todo_create_call: SessionTodoCreateCallItem,
+  todo_update_call: SessionTodoUpdateCallItem,
+  todo_list_call: SessionTodoListCallItem,
+  todo_get_call: SessionTodoGetCallItem,
 }
 
-/** Preserves the OpenAI message history item, including optional provider fields. */
+/** A user message saved by the service. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+@example(#{
+  type: "user.message",
+  id: "item_input",
+  turn_id: "turn_1",
+  created_at: utcDateTime.fromISO("2026-11-05T18:00:00Z"),
+  status: "completed",
+  data: #{ content: "Summarize the release notes." },
+})
+model SessionUserMessageItem extends SessionItemBase {
+  /** The item discriminator. */
+  type: "user.message";
+
+  /** The message text and retained file attachments. */
+  data: SessionUserMessageData;
+}
+
+/** The native user-message payload. */
+model SessionUserMessageData {
+  /** The message text. */
+  content: string;
+
+  /** Public file references; internal file digests are not returned. */
+  attachments?: SessionItemInputFile[];
+
+  ...Record<unknown>;
+}
+
+/** A root assistant message, including commentary, or a child's final message. Split messages are joined into one saved item. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+model SessionCopilotAssistantMessageItem extends SessionItemBase {
+  /** The item discriminator. */
+  type: "copilot.assistant.message";
+
+  /** The native message payload. */
+  data: SessionCopilotAssistantMessageData;
+}
+
+/** Assistant message text and available Copilot metadata. Copied metadata may be omitted to meet item size limits. */
+model SessionCopilotAssistantMessageData {
+  /** The message text. */
+  content: string;
+
+  /** The Copilot message identifier, when retained. */
+  messageId?: string;
+
+  /** Whether the text is commentary or a final answer. */
+  phase?: SessionMessagePhase;
+
+  /** The model that produced the message. */
+  `model`?: string;
+
+  /** The output token count reported by Copilot. */
+  outputTokens?: int64;
+
+  /** Native tool requests, including their Copilot names and metadata. Arguments may be omitted; the execution item retains them. */
+  toolRequests?: Record<unknown>[];
+
+  ...Record<unknown>;
+}
+
+/** A provider-supplied reasoning summary, not raw reasoning. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+model SessionCopilotAssistantReasoningItem extends SessionItemBase {
+  /** The item discriminator. */
+  type: "copilot.assistant.reasoning";
+
+  /** The native summary payload. */
+  data: SessionCopilotAssistantReasoningData;
+}
+
+/** Reasoning-summary text and available Copilot metadata. */
+model SessionCopilotAssistantReasoningData {
+  /** The reasoning summary. */
+  content: string;
+
+  /** The Copilot reasoning identifier, when retained. */
+  reasoningId?: string;
+
+  /** The model that produced the summary. */
+  `model`?: string;
+
+  ...Record<unknown>;
+}
+
+/** One built-in, MCP, subagent, or caller-run function execution, updated in place with its result. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+@example(#{
+  type: "copilot.tool.execution",
+  id: "item_tool",
+  turn_id: "turn_1",
+  created_at: utcDateTime.fromISO("2026-11-05T18:00:01Z"),
+  status: "waiting",
+  data: #{
+    toolCallId: "call_1",
+    toolName: "fn-lookup_release",
+    arguments: #{ version: "1.0" },
+  },
+})
+@example(#{
+  type: "copilot.tool.execution",
+  id: "item_shell",
+  turn_id: "turn_1",
+  created_at: utcDateTime.fromISO("2026-11-05T18:00:02Z"),
+  status: "completed",
+  data: #{
+    toolCallId: "call_2",
+    toolName: "bash",
+    arguments: #{ command: "pwd", description: "Show the working directory" },
+    success: true,
+    result: #{ content: "/workspace" },
+    shellExecution: #{ exitCode: 0 },
+  },
+})
+model SessionCopilotToolExecutionItem extends SessionItemBase {
+  /** The item discriminator. */
+  type: "copilot.tool.execution";
+
+  /** The child started by a task call, or null when no child was linked. This is not the child executing the item. */
+  child_subagent_id?: string | null;
+
+  /** Native Copilot start fields and, once ended, completion fields. */
+  data: SessionCopilotToolExecutionData;
+}
+
+/** Native start and completion data after Firefly's field filtering. Additional native fields retain their names and values. */
+model SessionCopilotToolExecutionData {
+  /** The tool call identifier, also used to answer a caller-run function. */
+  toolCallId: string;
+
+  /** Copilot's tool name, such as bash, task, read_agent, an MCP tool, or a caller function's fn- runtime name. */
+  toolName: string;
+
+  /** The model's tool arguments, unchanged. */
+  arguments: Record<unknown>;
+
+  /** The configured MCP server label, when applicable. */
+  mcpServerName?: string;
+
+  /** The tool name on its MCP server, when applicable. */
+  mcpToolName?: string;
+
+  /** Whether the execution succeeded, present after completion. */
+  success?: boolean;
+
+  /** The successful result as received by the model. */
+  result?: SessionCopilotToolExecutionResult;
+
+  /** The failure as received by the model. */
+  error?: SessionCopilotToolExecutionError;
+
+  /** The environment-reported exit code for a shell execution. */
+  shellExecution?: SessionShellExecutionResult;
+
+  ...Record<unknown>;
+}
+
+/** The native successful result, including available detailed or structured content and citations. Internal binaryResultsForLlm and uiResource fields are not returned. */
+model SessionCopilotToolExecutionResult {
+  /** The full result text. */
+  content: string;
+
+  ...Record<unknown>;
+}
+
+/** A failed or interrupted tool execution. */
+model SessionCopilotToolExecutionError {
+  /** The failure text received by the model. */
+  message: string;
+
+  /** A failure category, when available. */
+  code?: string;
+
+  ...Record<unknown>;
+}
+
+/** The shell result reported by the Environment. */
+model SessionShellExecutionResult {
+  /** The process exit code. A nonzero code does not by itself mean the tool failed. */
+  exitCode: int64;
+}
+
+/** The purpose of an assistant message. */
+union SessionMessagePhase {
+  string,
+
+  /** Progress or explanatory text. */
+  commentary: "commentary",
+
+  /** A final answer. */
+  final_answer: "final_answer",
+}
+
+/** Common discriminator for content in older saved messages. */
+model SessionItemContentBase {
+  /** The content discriminator. */
+  type: string;
+}
+
+/** Content parts preserved in older saved messages. */
+@discriminated(#{ envelope: "none", discriminatorPropertyName: "type" })
+union SessionItemContent extends SessionItemContentBase {
+  input_text: SessionItemInputText,
+  output_text: SessionItemOutputText,
+  input_file: SessionItemInputFile,
+}
+
+/** A saved input text part. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+model SessionItemInputText extends SessionItemContentBase {
+  /** The content discriminator. */
+  type: "input_text";
+
+  /** The input text. */
+  text: string;
+}
+
+/** A saved output text part. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+model SessionItemOutputText extends SessionItemContentBase {
+  /** The content discriminator. */
+  type: "output_text";
+
+  /** The output text. */
+  text: string;
+}
+
+/** A public file attachment in a saved message. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+model SessionItemInputFile extends SessionItemContentBase {
+  /** The content discriminator. */
+  type: "input_file";
+
+  /** The file's workspace path. */
+  path: string;
+
+  /** The Foundry file identifier, when referenced. */
+  file_id?: string;
+
+  /** The supplied filename, when available. */
+  filename?: string;
+
+  /** The file size, when known. */
+  bytes?: int64;
+}
+
+/** An older message record. New messages use user.message or copilot.assistant.message. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
 model SessionMessageItem extends SessionItemBase {
-  ...OmitProperties<OpenAI.MessageItemResource, "id" | "phase" | "type">;
-
-  /** The variant discriminator. */
+  /** The item discriminator. */
   type: "message";
 
-  ...OptionalProperties<PickProperties<
-    OpenAI.MessageItemResource,
-    "id" | "phase"
-  >>;
+  /** The message author. */
+  role: SessionMessageRole;
+
+  /** The assistant message phase, when recorded. */
+  phase?: SessionMessagePhase;
+
+  /** The saved message content. */
+  content: SessionItemContent[];
 }
 
-/** Preserves the OpenAI reasoning history item, including optional provider fields. */
+/** Authors of older saved message items. */
+union SessionMessageRole {
+  /** A caller-supplied message. */
+  user: "user",
+
+  /** A harness-generated message. */
+  assistant: "assistant",
+}
+
+/** An older reasoning-summary record. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-@example(#{
-  type: "reasoning",
-  id: "item_reasoning",
-  turn_id: "turn_1",
-  summary: #[#{ type: "summary_text", text: "Summary" }],
-  status: null,
-})
 model SessionReasoningItem extends SessionItemBase {
-  ...OmitProperties<OpenAI.ReasoningItemResource, "status">;
-  ...OptionalProperties<PickProperties<OpenAI.ReasoningItemResource, "status">>;
+  /** The item discriminator. */
+  type: "reasoning";
+
+  /** The saved summary parts. */
+  summary: SessionSummaryText[];
 }
 
-/** Preserves the OpenAI function_call history item, including optional provider fields. */
+/** A reasoning-summary text part. */
+model SessionSummaryText {
+  /** The content discriminator. */
+  type: "summary_text";
+
+  /** The summary text. */
+  text: string;
+}
+
+/** An older caller-run function record. New calls use copilot.tool.execution. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
 model SessionFunctionCallItem extends SessionItemBase {
-  ...OpenAI.FunctionCallItemResource;
+  /** The item discriminator. */
+  type: "function_call";
+
+  /** The function call identifier. */
+  call_id: string;
+
+  /** The configured function name. */
+  name: string;
+
+  /** The function arguments as JSON text. */
+  arguments: string;
 }
 
-/** Preserves the OpenAI function_call_output history item, including optional provider fields. */
+/** An older caller-run function result. New results complete their execution item in place. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
 model SessionFunctionCallOutputItem extends SessionItemBase {
-  ...OmitProperties<
-    OpenAI.FunctionCallOutputItemResource,
-    "output" | "error" | "type"
-  >;
-
-  /** The variant discriminator. */
+  /** The item discriminator. */
   type: "function_call_output";
 
-  ...OptionalProperties<PickProperties<
-    OpenAI.FunctionCallOutputItemResource,
-    "output" | "error"
-  >>;
+  /** The answered function call. */
+  call_id: string;
+
+  /** The successful output, omitted on failure. */
+  output?: SessionFunctionCallOutput;
+
+  /** The caller's error text, omitted on success. */
+  error?: string;
 }
 
-/** An interagent message in saved history and item events. Sender and recipient are runtime agent IDs. The record has no call status and is not the root's final answer. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-@example(#{
-  type: "agent_message",
-  id: "item_child_message",
-  turn_id: "turn_root",
-  sender_agent_id: "subagent_1",
-  recipient_agent_id: "provider_root",
-  content: #[],
-})
-model SessionAgentMessageItem extends SessionItemBase {
-  ...OmitProperties<OpenAI.AgentMessageItemResource, "type">;
-
-  /** The variant discriminator. */
-  type: "agent_message";
+/** The successful output of an older caller-run function. */
+#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Function output accepts text or an array of text parts, not models with a shared discriminator."
+union SessionFunctionCallOutput {
+  string,
+  SessionItemInputText[],
 }
 
-/** Preserves the OpenAI mcp_call history item, including optional provider fields. */
+/** An older MCP execution record. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
 model SessionMcpCallItem extends SessionItemBase {
-  ...OpenAI.McpCallItemResource;
+  /** The item discriminator. */
+  type: "mcp_call";
+
+  /** The MCP tool name. */
+  name: string;
+
+  /** The configured server label. */
+  server_label: string;
+
+  /** The arguments as JSON text. */
+  arguments: string;
+
+  /** The result, or null before completion or on failure. */
+  output: string | null;
+
+  /** The recorded JSON error, or null when no error was reported. */
+  error: unknown;
+
+  /** The child whose call this is, when applicable. */
+  subagent_id?: string;
 }
 
-/** Preserves the OpenAI computer_use_call history item, including optional provider fields. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionComputerUseCallItem extends SessionItemBase {
-  ...OmitProperties<OpenAI.ComputerUseCallItemResource, "title" | "output">;
-  ...OptionalProperties<PickProperties<
-    OpenAI.ComputerUseCallItemResource,
-    "title" | "output"
-  >>;
-}
-
-/** Preserves the OpenAI computer_use_approval_request history item, including optional provider fields. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionComputerUseApprovalRequestItem extends SessionItemBase {
-  ...OmitProperties<OpenAI.BrowserAuthenticationRequestItemResource, "request">;
-
-  /** Credential-free browser request, including form descriptors and options. */
-  request: SessionBrowserAuthenticationContent;
-}
-
-/** Preserves the OpenAI computer_use_approval_request_result history item, including optional provider fields. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionComputerUseApprovalResponseItem extends SessionItemBase {
-  ...OmitProperties<
-    OpenAI.ComputerUseApprovalRequestResultItemResource,
-    "response" | "type"
-  >;
-
-  /** The variant discriminator. */
-  type: "computer_use_approval_request_result";
-
-  /** Admitted decision without submitted credential values. */
-  response: SessionBrowserAuthenticationHistoryResponse;
-}
-
-/** Preserves the OpenAI web_search_call history item, including optional provider fields. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionWebSearchCallItem extends SessionItemBase {
-  ...OmitProperties<OpenAI.WebSearchCallItemResource, "action">;
-
-  /** The typed search, open-page, find, or other action, when recorded. */
-  action?: SessionWebSearchAction | null;
-}
-
-/** Preserves the OpenAI command_execution history item, including optional provider fields. */
+/** An older command execution record. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
 model SessionCommandExecutionItem extends SessionItemBase {
-  ...OmitProperties<
-    OpenAI.CommandExecutionItemResource,
-    "cwd" | "duration_ms" | "exit_code" | "output"
-  >;
-  ...OptionalProperties<PickProperties<
-    OpenAI.CommandExecutionItemResource,
-    "cwd" | "duration_ms" | "exit_code" | "output"
-  >>;
+  /** The item discriminator. */
+  type: "command_execution";
+
+  /** The command that ran. */
+  command: string;
+
+  /** The working directory, when recorded. */
+  cwd?: string;
+
+  /** The process exit code, when recorded. */
+  exit_code?: int64;
+
+  /** The captured output, when recorded. */
+  output?: string;
+
+  /** The elapsed duration in milliseconds, when recorded. */
+  duration_ms?: int64;
+
+  /** The child whose command this is, when applicable. */
+  subagent_id?: string;
 }
 
-/** Informational token usage reported for a foreground subagent call. */
+/** Informational child token usage, already included in root-turn usage. */
 model SessionSubagentUsage {
-  /** Total tokens reported for the child, not an additional root-turn charge. */
+  /** The child's total token count. */
   @minValue(0)
   total_tokens: int64;
 }
 
-/** A foreground delegation call that completes when its child returns. Unlike create_subagent_call, it carries the child's output. */
+/** An older foreground delegation record. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-@example(#{
-  type: "subagent_call",
-  id: "item_foreground",
-  turn_id: "turn_root",
-  status: OpenAI.FunctionCallStatusResource.completed,
-  subagent_id: "subagent_1",
-  agent_type: "explore",
-  name: "release-notes",
-  description: "Compare the supplied release notes.",
-  prompt: "Find the changes in the supplied notes.",
-  output: "Retry handling improved.",
-  error: null,
-  usage: #{ total_tokens: 42 },
-})
 model SessionSubagentCallItem extends SessionItemBase {
   /** The item discriminator. */
   type: "subagent_call";
 
-  /** The stable delegation item identifier. */
-  id: string;
-
-  /** The turn that issued the delegation. */
-  turn_id: string;
-
-  /** The delegation call state, independent of the parent turn's state. */
-  status: OpenAI.FunctionCallStatusResource;
-
-  /** The child executing this call. */
+  /** The child executing the call. */
   subagent_id: string;
 
   /** The harness-defined child agent type. */
   agent_type: string;
 
-  /** The child name recorded for this call. */
+  /** The child name. */
   name: string;
 
   /** The delegated task description. */
@@ -238,465 +504,250 @@ model SessionSubagentCallItem extends SessionItemBase {
   /** The child's output, or null before a result is available. */
   output: string | null;
 
-  /** The harness-provided JSON error, or null when no error was reported. */
+  /** The recorded JSON error, or null when no error was reported. */
   error: unknown;
 
-  /** Informational child token usage, when reported. */
+  /** Child token usage, when reported. */
   usage?: SessionSubagentUsage;
 }
 
-/** A background delegation call. agent_id identifies the requesting agent; subagent_id identifies the new child when available. Completing this call does not complete the child's work. */
+/** An older background delegation record. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
 model SessionCreateSubagentCallItem extends SessionItemBase {
-  ...OmitProperties<
-    OpenAI.CreateSubagentCallItemResource,
-    "model" | "reasoning_effort"
-  >;
-  ...OptionalProperties<PickProperties<
-    OpenAI.CreateSubagentCallItemResource,
-    "model" | "reasoning_effort"
-  >>;
+  /** The item discriminator. */
+  type: "create_subagent_call";
 
-  /** The created child, or null when creation was refused. */
-  subagent_id?: string | null;
+  /** The requesting agent. */
+  agent_id: string;
 
-  /** The harness-defined child agent type, when known. */
-  agent_type?: string | null;
+  /** The created child, or null when refused. */
+  subagent_id: string | null;
+
+  /** The child agent type, when known. */
+  agent_type: string | null;
 
   /** The child name, when known. */
-  name?: string | null;
+  name: string | null;
 
-  /** The harness-provided JSON error, or null when no error was reported. */
-  error?: unknown;
+  /** The prompt as saved content parts. */
+  content: SessionItemContent[];
+
+  /** The selected model, when known. */
+  `model`: string | null;
+
+  /** The selected effort, when known. */
+  reasoning_effort: string | null;
+
+  /** The recorded JSON error, or null when no error was reported. */
+  error: unknown;
 }
 
-/** Preserves the OpenAI send_subagent_input_call history item, including optional provider fields. */
+/** An older message sent to one child. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-@example(#{
-  type: "send_subagent_input_call",
-  id: "item_failed_send",
-  turn_id: "turn_root",
-  sender_agent_id: "provider_root",
-  recipient_agent_id: null,
-  content: #[],
-  status: OpenAI.FunctionCallStatusResource.failed,
-  error: #{
-    code: "invalid_recipient",
-    message: "The target subagent could not be resolved.",
-  },
-})
 model SessionSendSubagentInputCallItem extends SessionItemBase {
-  ...OmitProperties<
-    OpenAI.SendSubagentInputCallItemResource,
-    "recipient_agent_id"
-  >;
+  /** The item discriminator. */
+  type: "send_subagent_input_call";
 
-  /** The target child, or null when the call failed before resolving a recipient. */
+  /** The requesting agent. */
+  sender_agent_id: string;
+
+  /** The target child, or null if it could not be resolved. */
   recipient_agent_id: string | null;
 
-  /** The harness-provided JSON error, or null when no error was reported. */
-  error?: unknown;
+  /** The message as saved content parts. */
+  content: SessionItemContent[];
+
+  /** The recorded JSON error, or null when no error was reported. */
+  error: unknown;
 }
 
-/** Preserves the OpenAI resume_subagent_call history item. Not supported by the Copilot private-preview harness. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionResumeSubagentCallItem extends SessionItemBase {
-  ...OpenAI.ResumeSubagentCallItemResource;
-}
-
-/** Preserves the OpenAI wait_for_subagents_call history item, including optional provider fields. */
+/** An older child-status read. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
 model SessionWaitForSubagentsCallItem extends SessionItemBase {
-  ...OpenAI.WaitForSubagentsCallItemResource;
-
-  /** The harness-provided JSON error, or null when no error was reported. */
-  error?: unknown;
-}
-
-/** Preserves the OpenAI interrupt_subagent_call history item. Not supported by the Copilot private-preview harness. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionInterruptSubagentCallItem extends SessionItemBase {
-  ...OpenAI.InterruptSubagentCallItemResource;
-}
-
-/** Preserves the OpenAI close_subagent_call history item, including optional provider fields. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionCloseSubagentCallItem extends SessionItemBase {
-  ...OpenAI.CloseSubagentCallItemResource;
-}
-
-/** Credential-free browser authentication request; nullable optional fields may be absent. */
-model SessionBrowserAuthenticationContent {
-  ...OmitProperties<
-    OpenAI.BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication,
-    "credential_origin" | "reason"
-  >;
-  ...OptionalProperties<PickProperties<
-    OpenAI.BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication,
-    "credential_origin" | "reason"
-  >>;
-}
-
-/** Credential-free submit or cancel history, distinct from the credential-bearing input response. */
-@discriminated(#{ envelope: "none", discriminatorPropertyName: "action" })
-union SessionBrowserAuthenticationHistoryResponse
-  extends SessionBrowserAuthenticationHistoryResponseBase {
-  submit: SessionBrowserAuthenticationSubmitted,
-  cancel: SessionBrowserAuthenticationCancelled,
-}
-
-/** An admitted browser submission with only its selected option retained. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionBrowserAuthenticationSubmitted
-  extends SessionBrowserAuthenticationHistoryResponseBase {
-  ...OmitProperties<
-    OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource,
-    "selected_option" | "action"
-  >;
-
-  /** The action discriminator. */
-  action: "submit";
-
-  ...OptionalProperties<PickProperties<
-    OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource,
-    "selected_option"
-  >>;
-}
-
-/** A cancelled browser authentication request. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionBrowserAuthenticationCancelled
-  extends SessionBrowserAuthenticationHistoryResponseBase {
-  ...OmitProperties<
-    OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource,
-    "action"
-  >;
-
-  /** The action discriminator. */
-  action: "cancel";
-}
-
-/** The complete upstream web-search action family with optional nullable provider fields preserved. */
-@discriminated(#{ envelope: "none", discriminatorPropertyName: "type" })
-union SessionWebSearchAction extends SessionWebSearchActionBase {
-  search: SessionWebSearchQuery,
-  open_page: SessionWebSearchOpenPage,
-  find_in_page: SessionWebSearchFindInPage,
-  other: SessionWebSearchOther,
-}
-
-/** Preserves the upstream Search web-search action. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionWebSearchQuery extends SessionWebSearchActionBase {
-  ...OmitProperties<
-    OpenAI.WebSearchActionResourceSearch,
-    "query" | "queries" | "type"
-  >;
-
-  /** The variant discriminator. */
-  type: "search";
-
-  ...OptionalProperties<PickProperties<
-    OpenAI.WebSearchActionResourceSearch,
-    "query" | "queries"
-  >>;
-}
-
-/** Preserves the upstream OpenPage web-search action. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionWebSearchOpenPage extends SessionWebSearchActionBase {
-  ...OmitProperties<OpenAI.WebSearchActionResourceOpenPage, "url" | "type">;
-
-  /** The variant discriminator. */
-  type: "open_page";
-
-  ...OptionalProperties<PickProperties<
-    OpenAI.WebSearchActionResourceOpenPage,
-    "url"
-  >>;
-}
-
-/** Preserves the upstream FindInPage web-search action. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionWebSearchFindInPage extends SessionWebSearchActionBase {
-  ...OmitProperties<
-    OpenAI.WebSearchActionResourceFindInPage,
-    "pattern" | "url" | "type"
-  >;
-
-  /** The variant discriminator. */
-  type: "find_in_page";
-
-  ...OptionalProperties<PickProperties<
-    OpenAI.WebSearchActionResourceFindInPage,
-    "pattern" | "url"
-  >>;
-}
-
-/** Preserves the upstream Other web-search action. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionWebSearchOther extends SessionWebSearchActionBase {
-  ...OmitProperties<OpenAI.WebSearchActionResourceOther, "type">;
-
-  /** The variant discriminator. */
-  type: "other";
-}
-
-/** A Foundry tool invocation used only when no upstream item type applies. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionToolCallItem extends SessionItemBase {
   /** The item discriminator. */
-  type: "tool_call";
+  type: "wait_for_subagents_call";
 
-  /** The stable item identifier. */
-  id: string;
+  /** The requesting agent. */
+  sender_agent_id: string;
 
-  /** The owning turn identifier. */
-  turn_id: string;
+  /** The children whose status was requested. */
+  recipient_agent_ids: string[];
 
-  /** The tool-call state. */
-  status: OpenAI.FunctionCallStatusResource;
+  /** The recorded JSON error, or null when no error was reported. */
+  error: unknown;
+}
 
-  /** The tool name. */
-  tool_name: string;
+/** An older child-to-parent message. New child answers are returned in the read_agent execution result. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+model SessionAgentMessageItem extends SessionItemBase {
+  /** The original item discriminator. */
+  type: "agent_message";
 
-  /** The tool's protocol or category. */
-  tool_type: string;
+  /** The child sending the message. */
+  sender_agent_id: string;
 
-  /** The MCP server label, when applicable. */
-  server_label?: string;
+  /** The agent receiving the message. */
+  recipient_agent_id: string;
 
-  /** Tool-defined JSON arguments. */
+  /** The saved answer text. */
+  content: SessionItemOutputText[];
+}
+
+/** An older Copilot task call. New task calls use copilot.tool.execution. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+model SessionTaskCallItem extends SessionItemBase {
+  /** The item discriminator. */
+  type: "task_call";
+
+  /** The native task arguments as JSON text. */
+  arguments: string;
+
+  /** The child started by the call, or null when refused. */
+  subagent_id: string | null;
+
+  /** The foreground child's output, when available. */
+  output?: string;
+
+  /** The foreground child's token usage, when available. */
+  usage?: SessionSubagentUsage;
+
+  /** The recorded JSON error, or null when no error was reported. */
+  error: unknown;
+}
+
+/** An older Copilot read_agent call. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+model SessionReadAgentCallItem extends SessionItemBase {
+  /** The item discriminator. */
+  type: "read_agent_call";
+
+  /** The native arguments as JSON text. */
+  arguments: string;
+
+  /** The result received by the model, when available. */
+  output?: string;
+
+  /** The recorded JSON error, or null when no error was reported. */
+  error: unknown;
+}
+
+/** An older Copilot write_agent call. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+model SessionWriteAgentCallItem extends SessionItemBase {
+  /** The item discriminator. */
+  type: "write_agent_call";
+
+  /** The native arguments as JSON text. */
+  arguments: string;
+
+  /** The recorded JSON error, or null when no error was reported. */
+  error: unknown;
+}
+
+/** An older built-in tool record, retained under its original discriminator. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+model SessionBuiltinCallItem<Type extends string> extends SessionItemBase {
+  /** The original built-in call discriminator. */
+  type: Type;
+
+  /** The model's call identifier. */
+  call_id: string;
+
+  /** The native arguments, unchanged. */
   arguments: unknown;
+
+  /** The result received by the model, or null when unavailable. */
+  output: string | null;
+
+  /** The recorded JSON error, or null when no error was reported. */
+  error: unknown;
+
+  /** The child whose call this is, when applicable. */
+  subagent_id?: string;
+
+  /** The process exit code, when recorded. */
+  exit_code?: int64;
+
+  /** The shell identifier, when recorded. */
+  shell_id?: string;
+
+  /** The elapsed duration in milliseconds, when recorded. */
+  duration_ms?: int64;
 }
 
-/** A Foundry tool's output, without projecting an existing typed upstream item into this shape. */
-model SessionToolResultOutput {
-  /** Tool-defined JSON content, including structured or multimodal content. */
-  content: unknown;
+/** An older generic tool invocation accepted by the gateway. New calls use copilot.tool.execution. */
+model SessionLegacyToolCallItem is SessionBuiltinCallItem<"tool_call">;
 
-  /** Whether the tool reported an error. */
-  is_error: boolean;
+/** An older bash invocation. */
+model SessionBashCallItem is SessionBuiltinCallItem<"bash_call">;
 
-  /** Whether content was truncated. */
-  truncated: boolean;
+/** An older read_bash invocation. */
+model SessionReadBashCallItem is SessionBuiltinCallItem<"read_bash_call">;
 
-  /** References to retained output artifacts. */
-  artifact_ids: string[];
+/** An older stop_bash invocation. */
+model SessionStopBashCallItem is SessionBuiltinCallItem<"stop_bash_call">;
+
+/** An older list_bash invocation. */
+model SessionListBashCallItem is SessionBuiltinCallItem<"list_bash_call">;
+
+/** An older view invocation. */
+model SessionViewCallItem is SessionBuiltinCallItem<"view_call">;
+
+/** An older create invocation. */
+model SessionCreateCallItem is SessionBuiltinCallItem<"create_call">;
+
+/** An older edit invocation. */
+model SessionEditCallItem is SessionBuiltinCallItem<"edit_call">;
+
+/** An older glob invocation. */
+model SessionGlobCallItem is SessionBuiltinCallItem<"glob_call">;
+
+/** An older grep invocation. */
+model SessionGrepCallItem is SessionBuiltinCallItem<"grep_call">;
+
+/** An older web_fetch invocation. */
+model SessionWebFetchCallItem is SessionBuiltinCallItem<"web_fetch_call">;
+
+/** An older todo_create invocation. */
+model SessionTodoCreateCallItem is SessionBuiltinCallItem<"todo_create_call">;
+
+/** An older todo_update invocation. */
+model SessionTodoUpdateCallItem is SessionBuiltinCallItem<"todo_update_call">;
+
+/** An older todo_list invocation. */
+model SessionTodoListCallItem is SessionBuiltinCallItem<"todo_list_call">;
+
+/** An older todo_get invocation. */
+model SessionTodoGetCallItem is SessionBuiltinCallItem<"todo_get_call">;
+
+/** Common fields for current harness output items. */
+model SessionOutputItemBase {
+  ...SessionItemBase;
 }
 
-/** A Foundry tool result used only when no upstream item type applies. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionToolResultItem extends SessionItemBase {
-  /** The item discriminator. */
-  type: "tool_result";
-
-  /** The stable item identifier. */
-  id: string;
-
-  /** The owning turn identifier. */
-  turn_id: string;
-
-  /** The tool-result state. */
-  status: OpenAI.FunctionCallStatusResource;
-
-  /** The corresponding tool-call item identifier. */
-  call_item_id: string;
-
-  /** The recorded tool output. */
-  output: SessionToolResultOutput;
-}
-
-/** A proposed Foundry MCP approval request recorded in item history. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionMcpApprovalRequestItem extends SessionItemBase {
-  /** The item discriminator. */
-  type: "mcp_approval_request";
-
-  /** The stable item identifier. */
-  id: string;
-
-  /** The owning turn identifier. */
-  turn_id: string;
-
-  /** The approval-request state. */
-  status: OpenAI.FunctionCallStatusResource;
-
-  /** The pending request identifier. */
-  request_id: string;
-
-  /** The MCP server label. */
-  server_label: string;
-
-  /** The tool awaiting approval. */
-  name: string;
-
-  /** The proposed tool arguments. */
-  arguments: unknown;
-}
-
-/** A proposed Foundry MCP approval response recorded in item history. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionMcpApprovalResponseItem extends SessionItemBase {
-  /** The item discriminator. */
-  type: "mcp_approval_response";
-
-  /** The stable item identifier. */
-  id: string;
-
-  /** The owning turn identifier. */
-  turn_id: string;
-
-  /** The response state. */
-  status: OpenAI.FunctionCallStatusResource;
-
-  /** The request being answered. */
-  request_id: string;
-
-  /** Whether the caller approved the call. */
-  approve: boolean;
-
-  /** The caller's explanation, when supplied. */
-  reason?: string;
-}
-
-/** OpenAI AgentOutputItem variants plus applicable Foundry output variants, distinct from saved Session history. */
+/** Current Copilot output, excluding user messages and older history-only shapes. */
 @discriminated(#{ envelope: "none", discriminatorPropertyName: "type" })
 @extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
 union SessionOutputItem extends SessionOutputItemBase {
-  message: SessionOutputMessageItem,
-  reasoning: SessionOutputReasoningItem,
-  function_call: SessionOutputFunctionCallItem,
-  mcp_call: SessionOutputMcpCallItem,
-  computer_use_call: SessionOutputComputerUseCallItem,
-  computer_use_approval_request: SessionOutputComputerUseApprovalRequestItem,
-  web_search_call: SessionOutputWebSearchCallItem,
-  command_execution: SessionOutputCommandExecutionItem,
-  subagent_call: SessionOutputSubagentCallItem,
-  create_subagent_call: SessionOutputCreateSubagentCallItem,
-  send_subagent_input_call: SessionOutputSendSubagentInputCallItem,
-  resume_subagent_call: SessionOutputResumeSubagentCallItem,
-  wait_for_subagents_call: SessionOutputWaitForSubagentsCallItem,
-  interrupt_subagent_call: SessionOutputInterruptSubagentCallItem,
-  close_subagent_call: SessionOutputCloseSubagentCallItem,
-  tool_call: SessionOutputToolCallItem,
-  tool_result: SessionOutputToolResultItem,
-  mcp_approval_request: SessionOutputMcpApprovalRequestItem,
+  `copilot.assistant.message`: SessionOutputMessageItem,
+  `copilot.assistant.reasoning`: SessionOutputReasoningItem,
+  `copilot.tool.execution`: SessionOutputToolExecutionItem,
 }
 
-/** Preserves the message output item without accepting its history-only counterparts. */
+/** A native assistant message returned as output. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
 model SessionOutputMessageItem extends SessionOutputItemBase {
-  ...OmitProperties<OpenAI.AssistantMessageItemResource, "phase" | "type">;
-
-  /** The variant discriminator. */
-  type: "message";
-
-  ...OptionalProperties<PickProperties<
-    OpenAI.AssistantMessageItemResource,
-    "phase"
-  >>;
+  ...SessionCopilotAssistantMessageItem;
 }
 
-/** Preserves the reasoning output item without accepting its history-only counterparts. */
+/** A native reasoning summary returned as output. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
 model SessionOutputReasoningItem extends SessionOutputItemBase {
-  ...SessionReasoningItem;
+  ...SessionCopilotAssistantReasoningItem;
 }
 
-/** Preserves the function_call output item without accepting its history-only counterparts. */
+/** A native tool execution returned as output. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputFunctionCallItem extends SessionOutputItemBase {
-  ...SessionFunctionCallItem;
-}
-
-/** Preserves the mcp_call output item without accepting its history-only counterparts. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputMcpCallItem extends SessionOutputItemBase {
-  ...SessionMcpCallItem;
-}
-
-/** Preserves the computer_use_call output item without accepting its history-only counterparts. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputComputerUseCallItem extends SessionOutputItemBase {
-  ...SessionComputerUseCallItem;
-}
-
-/** Preserves the computer_use_approval_request output item without accepting its history-only counterparts. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputComputerUseApprovalRequestItem
-  extends SessionOutputItemBase {
-  ...SessionComputerUseApprovalRequestItem;
-}
-
-/** Preserves the web_search_call output item without accepting its history-only counterparts. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputWebSearchCallItem extends SessionOutputItemBase {
-  ...SessionWebSearchCallItem;
-}
-
-/** Preserves the command_execution output item without accepting its history-only counterparts. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputCommandExecutionItem extends SessionOutputItemBase {
-  ...SessionCommandExecutionItem;
-}
-
-/** Preserves the foreground subagent_call output item. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputSubagentCallItem extends SessionOutputItemBase {
-  ...SessionSubagentCallItem;
-}
-
-/** Preserves the create_subagent_call output item without accepting its history-only counterparts. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputCreateSubagentCallItem extends SessionOutputItemBase {
-  ...SessionCreateSubagentCallItem;
-}
-
-/** Preserves the send_subagent_input_call output item without accepting its history-only counterparts. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputSendSubagentInputCallItem extends SessionOutputItemBase {
-  ...SessionSendSubagentInputCallItem;
-}
-
-/** Preserves the resume_subagent_call output item without accepting its history-only counterparts. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputResumeSubagentCallItem extends SessionOutputItemBase {
-  ...SessionResumeSubagentCallItem;
-}
-
-/** Preserves the wait_for_subagents_call output item without accepting its history-only counterparts. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputWaitForSubagentsCallItem extends SessionOutputItemBase {
-  ...SessionWaitForSubagentsCallItem;
-}
-
-/** Preserves the interrupt_subagent_call output item without accepting its history-only counterparts. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputInterruptSubagentCallItem extends SessionOutputItemBase {
-  ...SessionInterruptSubagentCallItem;
-}
-
-/** Preserves the close_subagent_call output item without accepting its history-only counterparts. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputCloseSubagentCallItem extends SessionOutputItemBase {
-  ...SessionCloseSubagentCallItem;
-}
-
-/** Preserves the tool_call output item without accepting its history-only counterparts. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputToolCallItem extends SessionOutputItemBase {
-  ...SessionToolCallItem;
-}
-
-/** Preserves the tool_result output item without accepting its history-only counterparts. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputToolResultItem extends SessionOutputItemBase {
-  ...SessionToolResultItem;
-}
-
-/** Preserves the mcp_approval_request output item without accepting its history-only counterparts. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputMcpApprovalRequestItem extends SessionOutputItemBase {
-  ...SessionMcpApprovalRequestItem;
+model SessionOutputToolExecutionItem extends SessionOutputItemBase {
+  ...SessionCopilotToolExecutionItem;
 }

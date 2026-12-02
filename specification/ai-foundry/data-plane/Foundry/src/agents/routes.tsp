@@ -540,9 +540,6 @@ interface Agents {
    * It validates the complete definition from that version or the Session according to definition_source,
    * without a merge. Managed rejects caller-supplied id and agent_session_id and always generates the routing ID.
    * Managed creation returns the Session with 201; Environment preparation and turns can proceed asynchronously.
-   * Managed repeatability is optional: send both Repeatability-Request-ID and Repeatability-First-Sent or neither.
-   * An identical retained-ID retry returns the original result and resolved version; changed input conflicts.
-   * Without the pair, deduplication is not guaranteed. Hosted behavior is unchanged.
    * Managed requests use existing endpoint interact/action authorization and enforce creator isolation.
    */
   @summary("Create a session")
@@ -556,8 +553,6 @@ interface Agents {
 
       /** The name of the agent to create a session for. */
       @path("name") agent_name: string;
-
-      ...SessionRepeatabilityRequestHeaders;
 
       /** The owning Agent's definition kind selects Hosted or Managed validation, not a new Session-body discriminator. */
       @body body: AgentSessionCreateContent;
@@ -585,6 +580,39 @@ interface Agents {
       @path("session_name") session_id: string;
     },
     AgentSession
+  >;
+
+  /**
+   * Updates mutable settings of a Managed Session and returns the complete updated Session.
+   * The agent_definition object must supply at least one model, reasoning effort,
+   * reasoning summary, tools or multi_agent value. Omitted fields keep their current values.
+   * Tools and multi_agent replace their complete values; null clears them.
+   * A null reasoning effort or summary resets that field to its default.
+   * Instructions, skills, harness, Environment and other creation fields cannot be updated.
+   * Updates apply from the next turn. Failed Sessions are read-only and return 409.
+   * Uses existing endpoint interact/action authorization and service-side creator isolation.
+   */
+  @summary("Update a session")
+  @patch(#{ implicitOptionality: false })
+  @route("/agents/{name}/endpoint/sessions/{session_name}")
+  @tag("Agent Sessions")
+  @extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
+  updateSession is FoundryDataPlaneRequiredPreviewOperation<
+    AgentDefinitionOptInKeys.managed_agents_v1_preview,
+    {
+      /** The owning Agent's project-local name. */
+      @path("name") agent_name: string;
+
+      /** The opaque Session identifier. */
+      @path("session_name") session_id: string;
+
+      /** The content type accepted by the Managed Session update endpoint. */
+      @header("Content-Type") contentType: "application/json";
+
+      /** The required settings update, not a replacement Session definition. */
+      @body body: SessionUpdateConfig;
+    },
+    Session
   >;
 
   /**
@@ -642,6 +670,7 @@ interface Agents {
   /**
    * Returns a paged collection of sessions associated with the specified agent endpoint.
    * Managed uses the existing endpoint interact/action permission and filters every result to the creator.
+   * Managed entries contain identifiers and activity timestamps, not full Session snapshots. Use GET Session for details.
    * The Agent's definition kind selects the Hosted or Managed response; existing Hosted paging is unchanged.
    */
   @summary("List sessions for an agent")
@@ -659,18 +688,14 @@ interface Agents {
 
       ...CommonPageQueryParameters;
     },
-    AgentsPagedResult<AgentSession>
+    AgentSessionList
   >;
 
   /**
-   * Submits one client event in an events array to a Managed Session and returns admission receipts, not completed work.
+   * Submits one client event in an events array to a Managed Session and returns one flat admission receipt, not completed work.
    * Private preview accepts exactly one event per request; multi-event batches are not supported.
    * A message starts a root turn when idle or steers the active root turn.
    * Cancellation targets the root turn active at acceptance; closing an event stream does not cancel it.
-   * Optional repeatability requires both Repeatability-Request-ID and Repeatability-First-Sent.
-   * An identical retained-ID retry returns the original receipts; a different body conflicts with 409.
-   * Reuse the original UUID, first-sent timestamp, and body. Without the pair, deduplication is not guaranteed.
-   * Repeatability does not guarantee exactly-once external tool effects.
    * Uses existing endpoint interact/action authorization and service-side creator isolation for every event.
    */
   @summary("Submit session events")
@@ -687,8 +712,6 @@ interface Agents {
       /** The opaque Session identifier. */
       @path("session_name") session_id: string;
 
-      ...SessionRepeatabilityRequestHeaders;
-
       /** Exactly one message, cancellation, function result, or supported approval response in an events array. */
       @body body: SessionSubmitEventsContent;
     },
@@ -696,11 +719,16 @@ interface Agents {
   >;
 
   /**
-   * Streams live Managed Session events as SSE, including typed subagent lifecycle, turn, and item events.
+   * Streams Firefly lifecycle events and native Copilot events as SSE.
+   * Build state from agent.session.* events, saved items, and GET responses. These win on conflict.
+   * copilot.* events carry native camelCase data for live text, reasoning, tool progress, usage, and notices.
+   * They can be ignored without losing durable state and must not drive client state transitions.
    * Root and child turns share event types; turn.subagent_id distinguishes them when a turn is present.
+   * A native event's turn_id is the running root Firefly turn; data.turnId, when present, is a Copilot loop turn.
+   * Native subagent_id identifies the child. Item history uses the item's own containing turn_id.
    * This is not a durable event list, replay API, or dedicated child-history endpoint.
    * No Last-Event-ID or sequence cursor is accepted. Reconnect by buffering a new stream and
-   * reconciling Session, turn, and item snapshots. Text deltas are previews, not authoritative history.
+   * reconciling Session, turn, and item snapshots. Live events can be lost on disconnect or takeover.
    * Uses existing endpoint interact/action authorization and service-side creator isolation.
    */
   @summary("Stream session events")
@@ -743,9 +771,9 @@ interface Agents {
       /** The opaque Session identifier. */
       @path("session_name") session_id: string;
 
-      ...CommonPageQueryParameters;
+      ...OmitProperties<CommonPageQueryParameters, "before">;
     },
-    AgentsPagedResult<SessionTurn>
+    SessionPagedResult<SessionTurn>
   >;
 
   /**
@@ -773,7 +801,8 @@ interface Agents {
   >;
 
   /**
-   * Lists typed saved items for one turn, preserving the full upstream item payloads.
+   * Lists saved items for one root turn, with the same native payloads and page shape as the Session items list.
+   * A missing turn or a child/subagent turn returns 404 on this root-turn route.
    * Uses existing endpoint interact/action authorization and service-side creator isolation.
    */
   @summary("List turn items")
@@ -791,12 +820,12 @@ interface Agents {
       /** The opaque Session identifier. */
       @path("session_name") session_id: string;
 
-      /** The requested turn identifier. */
+      /** The requested root turn identifier. Child/subagent turns are not accepted by this route. */
       @path turn_id: string;
 
-      ...CommonPageQueryParameters;
+      ...OmitProperties<CommonPageQueryParameters, "before">;
     },
-    AgentsPagedResult<SessionItem>
+    SessionPagedResult<SessionItem>
   >;
 
   /**
@@ -818,9 +847,9 @@ interface Agents {
       /** The opaque Session identifier. */
       @path("session_name") session_id: string;
 
-      ...CommonPageQueryParameters;
+      ...OmitProperties<CommonPageQueryParameters, "before">;
     },
-    AgentsPagedResult<SessionItem>
+    SessionPagedResult<SessionItem>
   >;
 
   /**

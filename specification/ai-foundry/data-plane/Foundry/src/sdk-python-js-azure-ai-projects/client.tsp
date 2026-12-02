@@ -397,19 +397,51 @@ namespace JavaScriptToolCompatibility {
 namespace PythonSessionCompatibility {
   /**
    * A Hosted or Managed Session returned by the shared Session operations.
-   * Hosted Sessions expose agent_session_id and version_indicator; Managed
-   * Sessions expose id, agent_reference and agent_definition. Fields absent
-   * from the service response remain unset.
+   * Both expose agent_session_id and version_indicator. Managed Sessions also
+   * expose agent, agent_name and runtime state. Fields absent from the service
+   * response remain unset.
    */
   model AgentSessionResult {
-    ...PickProperties<Session, "status" | "created_at" | "last_accessed_at">;
+    ...PickProperties<
+      Session,
+      "agent_session_id" | "status" | "created_at" | "last_accessed_at"
+    >;
+
+    /** The supplied version indicator, or null for a Managed Session created without one. */
+    version_indicator: VersionIndicator | null;
+
     ...OptionalProperties<OmitProperties<
       Session,
-      "status" | "created_at" | "last_accessed_at"
+      | "agent_session_id"
+      | "version_indicator"
+      | "status"
+      | "created_at"
+      | "last_accessed_at"
     >>;
     ...OptionalProperties<OmitProperties<
       AgentSessionResource,
-      "status" | "created_at" | "last_accessed_at" | "expires_at"
+      | "agent_session_id"
+      | "version_indicator"
+      | "status"
+      | "created_at"
+      | "last_accessed_at"
+      | "expires_at"
+    >>;
+  }
+
+  /** A Hosted resource or Managed summary returned by list Sessions. */
+  model AgentSessionListItemResult {
+    ...PickProperties<
+      SessionSummary,
+      "agent_session_id" | "created_at" | "last_accessed_at" | "expires_at"
+    >;
+    ...OptionalProperties<PickProperties<
+      SessionSummary,
+      "object" | "agent_name"
+    >>;
+    ...OptionalProperties<OmitProperties<
+      AgentSessionResource,
+      "agent_session_id" | "created_at" | "last_accessed_at" | "expires_at"
     >>;
   }
 }
@@ -417,6 +449,11 @@ namespace PythonSessionCompatibility {
 @@alternateType(
   AgentSession,
   PythonSessionCompatibility.AgentSessionResult,
+  "python"
+);
+@@alternateType(
+  AgentSessionListItem,
+  PythonSessionCompatibility.AgentSessionListItemResult,
   "python"
 );
 @@usage(AgentSessionResource, Usage.output | Usage.json, "python");
