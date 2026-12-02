@@ -7,7 +7,41 @@ using Storage.Queues;
 
 namespace Customizations;
 
-@@alternateType(MetadataHeaders.metadata, Record<string>, "rust,go");
+// Customizations shared by several languages
+@@alternateType(
+  MetadataHeaders.metadata,
+  Record<string>,
+  "rust,go,csharp,java,cpp"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option"
+@@clientOption(
+  MetadataHeaders.metadata,
+  "collectionHeaderPrefix",
+  "x-ms-meta-",
+  "csharp,java,cpp"
+);
+
+@@clientName(QueueServiceStats, "QueueServiceStatistics", "csharp");
+@@clientName(StorageErrorCode, "QueueErrorCode", "csharp,java");
+@@clientName(Logging, "QueueAnalyticsLogging", "csharp,java");
+@@clientName(Metrics, "QueueMetrics", "csharp,java");
+@@clientName(CorsRule, "QueueCorsRule", "csharp,java");
+@@clientName(RetentionPolicy, "QueueRetentionPolicy", "csharp,java");
+@@clientName(SignedIdentifier, "QueueSignedIdentifier", "csharp,java");
+@@clientName(AccessPolicy, "QueueAccessPolicy", "csharp,java");
+@@clientName(ListQueuesResponse, "ListQueuesSegmentResponse", "go,java");
+
+@@alternateType(AccessPolicy.start, utcDateTime, "go,csharp,java");
+@@alternateType(AccessPolicy.expiry, utcDateTime, "go,csharp,java");
+@@clientName(AccessPolicy.start, "startsOn", "javascript,java");
+@@clientName(AccessPolicy.expiry, "expiresOn", "javascript,java");
+@@clientName(AccessPolicy.permission, "permissions", "javascript,java");
+@@clientName(UserDelegationKey.signedOid, "signedObjectId", "javascript,java");
+@@clientName(UserDelegationKey.signedTid, "signedTenantId", "javascript,java");
+
+// The service expects whole-second UTC timestamps, and an empty Start element when no start time is given.
+@@alternateType(KeyInfo.start, string, "go,javascript,python,csharp,java,cpp");
+@@alternateType(KeyInfo.expiry, string, "go,javascript,python,csharp,java,cpp");
 
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Existing API"
 @client(
@@ -95,19 +129,14 @@ model ReceivedMessagesGo is Array<ReceivedMessage>;
 /** Represents an array of signed identifiers */
 @clientName("SignedIdentifiers", "go")
 model SignedIdentifiersGo is Array<SignedIdentifier>;
-@@alternateType(AccessPolicy.start, utcDateTime, "go");
-@@alternateType(AccessPolicy.expiry, utcDateTime, "go");
-@@alternateType(KeyInfo.expiry, string, "go");
-@@alternateType(KeyInfo.start, string, "go");
 @@alternateType(ListOfSentMessage, ListOfSentMessageGo, "go");
 @@alternateType(PeekedMessages, PeekedMessagesGo, "go");
 @@alternateType(ReceivedMessages, ReceivedMessagesGo, "go");
 @@alternateType(SignedIdentifiers, SignedIdentifiersGo, "go");
-@@clientName(Metrics.includeApis, "includeAPIs", "go");
+@@clientName(Metrics.includeApis, "includeAPIs", "go,javascript");
 @@clientName(ClientRequestIdParameter.clientRequestId, "RequestID", "go");
 @@clientName(CorsRule, "CORSRule", "go");
 @@clientName(KeyInfo.delegatedUserTid, "DelegatedUserTenantID", "go");
-@@clientName(ListQueuesResponse, "ListQueuesSegmentResponse", "go");
 @@clientName(ListQueuesResponse.queueItems, "Queues", "go");
 @@clientName(QueueItem, "Queue", "go");
 @@clientName(QueueServiceClient, "ServiceClient", "go");
@@ -210,13 +239,8 @@ model SignedIdentifiersGo is Array<SignedIdentifier>;
 );
 @@alternateType(AccessPolicy.start, string, "javascript, python");
 @@alternateType(AccessPolicy.expiry, string, "javascript, python");
-@@clientName(AccessPolicy.start, "startsOn", "javascript");
-@@clientName(AccessPolicy.expiry, "expiresOn", "javascript");
-@@clientName(AccessPolicy.permission, "permissions", "javascript");
-@@clientName(UserDelegationKey.signedOid, "signedObjectId", "javascript");
-@@clientName(UserDelegationKey.signedTid, "signedTenantId", "javascript");
-@@alternateType(UserDelegationKey.signedStart, string, "javascript");
-@@alternateType(UserDelegationKey.signedExpiry, string, "javascript");
+@@alternateType(UserDelegationKey.signedStart, string, "javascript,python");
+@@alternateType(UserDelegationKey.signedExpiry, string, "javascript,python");
 @@clientName(UserDelegationKey.signedStart, "signedStartsOn", "javascript");
 @@clientName(UserDelegationKey.signedExpiry, "signedExpiresOn", "javascript");
 @@clientName(
@@ -229,9 +253,6 @@ model SignedIdentifiersGo is Array<SignedIdentifier>;
 @@clientName(ListQueuesResponse.maxResults, "maxPageSize", "javascript");
 @@clientName(ListQueuesResponse.nextMarker, "continuationToken", "javascript");
 @@clientName(TimeoutParameter.timeout, "timeoutInSeconds", "javascript");
-@@clientName(Metrics.includeApis, "includeAPIs", "javascript");
-@@alternateType(KeyInfo.start, string, "javascript, python");
-@@alternateType(KeyInfo.expiry, string, "javascript, python");
 @@clientName(KeyInfo.start, "startsOn", "javascript");
 @@clientName(KeyInfo.expiry, "expiresOn", "javascript");
 #suppress "@azure-tools/typespec-client-generator-core/client-option"
@@ -252,11 +273,13 @@ model SignedIdentifiersGo is Array<SignedIdentifier>;
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Legacy sdks"
 @@Legacy.disablePageable(Service.getQueues, "python,javascript,csharp,java");
 
-@@alternateType(UserDelegationKey.signedExpiry, string, "python");
-@@alternateType(UserDelegationKey.signedStart, string, "python");
-
 #suppress "@azure-tools/typespec-client-generator-core/client-option"
-@@clientOption(Storage.Queues, "omitSlashFromEmptyRoute", true, "python");
+@@clientOption(
+  Storage.Queues,
+  "omitSlashFromEmptyRoute",
+  true,
+  "python,csharp"
+);
 
 /** ----- This section overrides the setAccessPolicy operation for Rust to require the queueAcl body ----- */
 /** Sets the permissions for the specified queue. */
@@ -311,15 +334,9 @@ op setMetadataRequiredMetadataQueue is StorageOperationNoBody<
 @@override(Queue.setMetadata, setMetadataRequiredMetadataQueue, "rust");
 
 // csharp customizations
-@@alternateType(AccessPolicy.start, utcDateTime, "csharp");
-@@alternateType(AccessPolicy.expiry, utcDateTime, "csharp");
-@@alternateType(MetadataHeaders.metadata, Record<string>, "csharp");
 @@alternateType(ListQueuesIncludeType, string, "csharp");
-@@alternateType(KeyInfo.start, string, "csharp");
-@@alternateType(KeyInfo.expiry, string, "csharp");
 
 @@clientName(Storage.Queues, "QueueClient", "csharp");
-@@clientName(AccessPolicy, "QueueAccessPolicy", "csharp");
 @@clientName(AccessPolicy.start, "StartsOn", "csharp");
 @@clientName(AccessPolicy.expiry, "ExpiresOn", "csharp");
 @@clientName(AccessPolicy.permission, "Permissions", "csharp");
@@ -327,9 +344,7 @@ op setMetadataRequiredMetadataQueue is StorageOperationNoBody<
 @@clientName(Queue, "QueueRestClient", "csharp");
 @@clientName(GeoReplication, "QueueGeoReplication", "csharp");
 @@clientName(GeoReplicationStatus, "QueueGeoReplicationStatus", "csharp");
-@@clientName(QueueServiceStats, "QueueServiceStatistics", "csharp");
 @@clientName(SentMessage, "SendReceipt", "csharp");
-@@clientName(StorageErrorCode, "QueueErrorCode", "csharp");
 #suppress "@azure-tools/typespec-client-generator-core/duplicate-client-name-warning" ""
 @@clientName(Queue.receiveMessages, "Dequeue", "csharp");
 #suppress "@azure-tools/typespec-client-generator-core/duplicate-client-name-warning" ""
@@ -339,13 +354,8 @@ op setMetadataRequiredMetadataQueue is StorageOperationNoBody<
 #suppress "@azure-tools/typespec-client-generator-core/duplicate-client-name-warning" ""
 @@clientName(Queue.updateMessage, "Update", "csharp");
 #suppress "@azure-tools/typespec-client-generator-core/duplicate-client-name-warning" ""
-@@clientName(Queue.deleteMessage, "Delete", "csharp");
+@@clientName(Queue.deleteMessage, "Delete", "csharp,java");
 @@clientName(Service.getQueues, "GetQueuesSegment", "csharp");
-@@clientName(CorsRule, "QueueCorsRule", "csharp");
-@@clientName(Metrics, "QueueMetrics", "csharp");
-@@clientName(RetentionPolicy, "QueueRetentionPolicy", "csharp");
-@@clientName(Logging, "QueueAnalyticsLogging", "csharp");
-@@clientName(SignedIdentifier, "QueueSignedIdentifier", "csharp");
 @@clientName(SignedIdentifiers, "QueueSignedIdentifiers", "csharp");
 
 @@clientLocation(Queue.receiveMessages, "MessagesRestClient", "csharp");
@@ -355,54 +365,18 @@ op setMetadataRequiredMetadataQueue is StorageOperationNoBody<
 @@clientLocation(Queue.updateMessage, "MessageIdRestClient", "csharp");
 @@clientLocation(Queue.deleteMessage, "MessageIdRestClient", "csharp");
 
-#suppress "@azure-tools/typespec-client-generator-core/client-option"
-@@clientOption(
-  MetadataHeaders.metadata,
-  "collectionHeaderPrefix",
-  "x-ms-meta-",
-  "csharp"
-);
-#suppress "@azure-tools/typespec-client-generator-core/client-option"
-@@clientOption(Storage.Queues, "omitSlashFromEmptyRoute", true, "csharp");
-
-@@alternateType(MetadataHeaders.metadata, Record<string>, "java");
-#suppress "@azure-tools/typespec-client-generator-core/client-option"
-@@clientOption(
-  MetadataHeaders.metadata,
-  "collectionHeaderPrefix",
-  "x-ms-meta-",
-  "java"
-);
-
+// Java customizations
 @@clientName(SentMessage, "SendMessageResult", "java");
 @@clientName(ReceivedMessage, "QueueMessageItemInternal", "java");
 @@clientName(PeekedMessage, "PeekedMessageItemInternal", "java");
 
-@@clientName(StorageErrorCode, "QueueErrorCode", "java");
-@@clientName(Logging, "QueueAnalyticsLogging", "java");
-@@clientName(Metrics, "QueueMetrics", "java");
-@@clientName(CorsRule, "QueueCorsRule", "java");
-@@clientName(RetentionPolicy, "QueueRetentionPolicy", "java");
-@@clientName(SignedIdentifier, "QueueSignedIdentifier", "java");
-@@clientName(AccessPolicy, "QueueAccessPolicy", "java");
-
 @@clientName(QueueServiceProperties.logging, "analyticsLogging", "java");
-@@clientName(AccessPolicy.start, "startsOn", "java");
-@@clientName(AccessPolicy.expiry, "expiresOn", "java");
-@@clientName(AccessPolicy.permission, "permissions", "java");
-@@alternateType(AccessPolicy.start, utcDateTime, "java");
-@@alternateType(AccessPolicy.expiry, utcDateTime, "java");
-@@clientName(UserDelegationKey.signedOid, "signedObjectId", "java");
-@@clientName(UserDelegationKey.signedTid, "signedTenantId", "java");
 @@clientName(
   UserDelegationKey.signedDelegatedUserTid,
   "signedDelegatedUserTenantId",
   "java"
 );
 @@clientName(KeyInfo.delegatedUserTid, "delegatedUserTenantId", "java");
-// The service expects whole-second UTC timestamps, and an empty Start element when no start time is given.
-@@alternateType(KeyInfo.start, string, "java");
-@@alternateType(KeyInfo.expiry, string, "java");
 
 @@clientName(Storage.Queues, "AzureQueueStorage", "java");
 
@@ -416,14 +390,11 @@ op setMetadataRequiredMetadataQueue is StorageOperationNoBody<
 @@clientName(Queue.sendMessage, "enqueue", "java");
 @@clientName(Queue.peekMessages, "peek", "java");
 @@clientName(Queue.updateMessage, "update", "java");
-@@clientName(Queue.deleteMessage, "Delete", "java");
 
 #suppress "@azure-tools/typespec-client-generator-core/client-option"
 @@clientOption(Queue.getProperties, "responseHeadersAsModel", true, "java");
 #suppress "@azure-tools/typespec-client-generator-core/client-option"
 @@clientOption(Queue.updateMessage, "responseHeadersAsModel", true, "java");
-
-@@clientName(ListQueuesResponse, "ListQueuesSegmentResponse", "java");
 
 /** The error returned by the Queue service, including the fields the Java SDK surfaces on QueueStorageException. */
 @error
@@ -464,16 +435,6 @@ model QueueServiceStatsJava {
 @@alternateType(QueueServiceStats, QueueServiceStatsJava, "java");
 
 // C++ customizations
-@@alternateType(MetadataHeaders.metadata, Record<string>, "cpp");
-#suppress "@azure-tools/typespec-client-generator-core/client-option" "C++ prefix header collection support."
-@@clientOption(
-  MetadataHeaders.metadata,
-  "collectionHeaderPrefix",
-  "x-ms-meta-",
-  "cpp"
-);
-@@alternateType(KeyInfo.start, string, "cpp");
-@@alternateType(KeyInfo.expiry, string, "cpp");
 @@alternateType(GeoReplication.lastSyncTime, utcDateTime | null, "cpp");
 
 /** Statistics returned to the C++ queue protocol client. */
