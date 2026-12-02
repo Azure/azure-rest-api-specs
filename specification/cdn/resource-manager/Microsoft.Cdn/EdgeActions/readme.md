@@ -52,9 +52,16 @@ The 202 examples use `edgeActionOperations` URLs for operation status and `opera
 URLs for the final result. Completion endpoints return an empty 202 response while the operation
 is running and the operation's final response only after completion.
 
-Both preview versions retain their existing contracts. The internal
+Apart from the operation-results route documented below, both preview versions retain their existing contracts. The internal
 `addAttachment` and `deleteAttachment` operations used exclusively by the AFD RP remain absent, as
 they have been since `2025-12-01-preview`.
+
+The subscription-scoped `GET /subscriptions/{subscriptionId}/providers/Microsoft.Cdn/edgeActionOperationResults/{operationId}`
+route is documented in all three TypeSpec-managed versions and in the legacy
+`Cdn/preview/2024-07-22-preview/edgeaction.json` Swagger source. It returns an empty
+202 while pending, a generic JSON object containing the saved response for a completed
+body-producing operation, or an empty successful response (200 for DELETE, or 204).
+Errors use the standard ARM `ErrorResponse`. No dedicated result payload model is defined.
 
 The stable examples use valid resource names and supported property values, consistent resource
 identifiers, and the `2026-10-01` api-version. They declare the polling and `Retry-After` headers

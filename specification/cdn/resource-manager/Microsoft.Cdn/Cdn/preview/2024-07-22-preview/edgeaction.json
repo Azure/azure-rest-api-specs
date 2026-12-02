@@ -34,6 +34,9 @@
   },
   "tags": [
     {
+      "name": "EdgeActionOperationResults"
+    },
+    {
       "name": "Operations"
     },
     {
@@ -47,6 +50,58 @@
     }
   ],
   "paths": {
+    "/subscriptions/{subscriptionId}/providers/Microsoft.Cdn/edgeActionOperationResults/{operationId}": {
+      "get": {
+        "operationId": "EdgeActionOperationResults_Get",
+        "tags": [
+          "EdgeActionOperationResults"
+        ],
+        "description": "Gets the result of an asynchronous Edge Action operation.",
+        "x-ms-examples": {
+          "GetEdgeActionOperationResult": {
+            "$ref": "./examples/EdgeActionOperationResults_Get.json"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "name": "operationId",
+            "in": "path",
+            "description": "The operation id",
+            "required": true,
+            "type": "string",
+            "maxLength": 50,
+            "pattern": "[a-zA-Z0-9]+"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The operation completed successfully. Body-producing operations return their saved response; a successful DELETE has no body.",
+            "schema": {
+              "type": "object",
+              "additionalProperties": {}
+            }
+          },
+          "202": {
+            "description": "The operation is still in progress."
+          },
+          "204": {
+            "description": "The operation completed successfully with no response body."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
     "/subscriptions/{subscriptionId}/providers/Microsoft.Cdn/edgeActions": {
       "get": {
         "operationId": "EdgeActions_ListBySubscription",
