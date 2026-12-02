@@ -5,6 +5,73 @@ import "@azure-tools/typespec-client-generator-core";
 using Azure.ClientGenerator.Core;
 using Microsoft.AzureStackHCI;
 
+@@clientName(
+  EdgeMachineSshCertificateRequest,
+  "EdgeMachineSshCertificateContent",
+  "csharp"
+);
+@@clientName(
+  EdgeMachineSshCertificateResponse,
+  "IssueSshCertificateResult",
+  "csharp"
+);
+@@clientName(
+  EdgeMachineSshTrustAnchorResponse,
+  "EdgeMachineSshTrustAnchorResult",
+  "csharp"
+);
+
+// Use Go initialism casing for the new SSH API surface.
+@@clientName(
+  EdgeMachines.issueSshCertificateForAdmin,
+  "IssueSSHCertificateForAdmin",
+  "go"
+);
+@@clientName(
+  EdgeMachines.issueSshCertificateForContributor,
+  "IssueSSHCertificateForContributor",
+  "go"
+);
+@@clientName(EdgeMachines.getSshTrustAnchor, "GetSSHTrustAnchor", "go");
+@@clientName(
+  EdgeMachineSshCertificateRequest,
+  "EdgeMachineSSHCertificateRequest",
+  "go"
+);
+@@clientName(
+  EdgeMachineSshCertificateResponse,
+  "EdgeMachineSSHCertificateResponse",
+  "go"
+);
+@@clientName(
+  EdgeMachineSshTrustAnchorResponse,
+  "EdgeMachineSSHTrustAnchorResponse",
+  "go"
+);
+@@clientName(
+  EdgeMachineSshCertificateResponse.userSshJsonWebSignature,
+  "UserSSHJSONWebSignature",
+  "go"
+);
+
+@@clientName(EdgeMachineGpus, "EdgeMachineGPUs", "go");
+@@clientName(EdgeMachineGpuJobs, "EdgeMachineGPUJobs", "go");
+@@clientName(EdgeMachineGpu, "EdgeMachineGPU", "go");
+@@clientName(EdgeMachineGpuJob, "EdgeMachineGPUJob", "go");
+@@clientName(EdgeMachineGpuJobProperties, "EdgeMachineGPUJobProperties", "go");
+@@clientName(GpuList, "GPUList", "go");
+@@clientName(EdgeMachineGpuJobType, "EdgeMachineGPUJobType", "go");
+@@clientName(GpuMode, "GPUMode", "go");
+@@clientName(IgvmStatus, "IGVMStatus", "go");
+@@clientName(IgvmStatusDetail, "IGVMStatusDetail", "go");
+@@clientName(ConfidentialVmProfile.igvmStatus, "IGVMStatus", "go");
+@@clientName(HciJobType.GpuCreatePartition, "GPUCreatePartition", "go");
+@@clientName(
+  HciJobType.ConfigureGpuConfidentialComputeMode,
+  "ConfigureGPUConfidentialComputeMode",
+  "go"
+);
+
 @@clientName(Microsoft.AzureStackHCI.Update, "HciUpdate", "java");
 @@clientName(
   RemoteSupportProperties.expirationTimeStamp,
