@@ -41,7 +41,6 @@ import {
 import { intersect } from "../../../shared/src/set.ts";
 import { byDate, invert } from "../../../shared/src/sort.ts";
 import { parseSignoffDispatchInputs } from "../arm-auto-signoff/arm-signoff-dispatch.ts";
-import { parseResolvedTargetFromEnv } from "./resolve-target.ts";
 import { commentOrUpdate } from "@azure-tools/github-core/comment";
 import {
   CONTRIBUTOR_ONBOARDING_URL,
@@ -298,24 +297,15 @@ export default async function summarizeChecks({
   context,
   core,
 }: GitHubScriptArgs): Promise<void> {
-  const forwarded = parseResolvedTargetFromEnv(process.env, context.repo);
-  let owner: string;
-  let repo: string;
-  let issue_number: number;
-  let head_sha: string;
+  const extracted = await extractInputs(github, context, core);
+  const { owner, repo } = extracted;
+  let { issue_number, head_sha } = extracted;
 
-  if (forwarded) {
-    ({ owner, repo, issue_number, head_sha } = forwarded);
-  } else {
-    const extracted = await extractInputs(github, context, core);
-    ({ owner, repo, issue_number, head_sha } = extracted);
-
-    // Dispatched by Update Labels, which has no PR payload.
-    if (context.eventName === "workflow_dispatch") {
-      ({ issue_number, head_sha } = parseSignoffDispatchInputs(
-        (context.payload as WebhookEvent<"workflow-dispatch">).inputs,
-      ));
-    }
+  // Dispatched by Update Labels, which has no PR payload.
+  if (context.eventName === "workflow_dispatch") {
+    ({ issue_number, head_sha } = parseSignoffDispatchInputs(
+      (context.payload as WebhookEvent<"workflow-dispatch">).inputs,
+    ));
   }
 
   if (!issue_number) {

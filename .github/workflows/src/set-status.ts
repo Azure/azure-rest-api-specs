@@ -21,7 +21,6 @@ import type {
   WorkflowRuns,
 } from "../../packages/github-core/src/github.ts";
 import { TYPESPEC_SUPPRESSIONS_APPROVED_LABEL } from "./label.ts";
-import { parseResolvedTargetFromEnv } from "./summarize-checks/resolve-target.ts";
 
 export type MonitoredStatusCheck = {
   monitoredWorkflowName: string;
@@ -88,12 +87,7 @@ export const MONITORED_STATUS_CHECKS: readonly MonitoredStatusCheck[] = [
   },
 ];
 
-/** Commit statuses whose updates require re-evaluating ARM Universal Auto SignOff. */
 const ARM_SIGNOFF_STATUS_CONTEXTS = new Set(["Swagger Avocado", "Swagger LintDiff"]);
-
-const TYPESPEC_SUPPRESSIONS_STATUS_CONTEXT = "TypeSpec Suppressions";
-const TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME = "TypeSpec Suppressions - Analyze Code";
-
 const PR_FULL_SYNC_ACTIONS = new Set(["opened", "synchronize", "reopened"]);
 
 function matchesMonitoredWorkflow(
@@ -104,33 +98,8 @@ function matchesMonitoredWorkflow(
 }
 
 /**
- * Determines whether the incoming event should reconcile all monitored check statuses.
- * Because `run-summarize-checks` is serialized per PR, reconciling all monitored checks
- * ensures a surviving run catches updates from any pending run superseded by concurrency.
- */
-export function shouldSyncStatusesForEvent(
-  context: Pick<Context, "eventName" | "payload">,
-): boolean {
-  if (context.eventName === "workflow_run") {
-    const workflowRun = (context.payload as WebhookEvent<"workflow-run">).workflow_run;
-    return Boolean(workflowRun && workflowRun.conclusion !== CheckConclusion.SKIPPED);
-  }
-
-  if (context.eventName === "pull_request_target") {
-    const payload = context.payload as WebhookEvent<"pull-request">;
-    return payload.pull_request?.state === "open";
-  }
-
-  if (context.eventName === "workflow_dispatch") {
-    return true;
-  }
-
-  return false;
-}
-
-/**
- * Selects the monitored checks directly targeted by the triggering event (used to determine
- * retry-safe ARM signoff eligibility without creating dispatch cycles).
+ * Selects only the monitored checks affected by the incoming GitHub event so unrelated triggers
+ * (other workflows, non-override labels, or `workflow_dispatch`) exit without API calls.
  */
 export function selectChecksForEvent(
   context: Pick<Context, "eventName" | "payload">,
@@ -151,11 +120,10 @@ export function selectChecksForEvent(
     if (payload.pull_request?.state !== "open") {
       return [];
     }
-    const action = payload.action;
-    if (PR_FULL_SYNC_ACTIONS.has(action)) {
+    if (PR_FULL_SYNC_ACTIONS.has(payload.action)) {
       return [...checks];
     }
-    if (action === "labeled" || action === "unlabeled") {
+    if (payload.action === "labeled" || payload.action === "unlabeled") {
       const labelName = (payload as WebhookEvent<"pull-request", "labeled">).label?.name;
       if (!labelName) {
         return [];
@@ -165,27 +133,6 @@ export function selectChecksForEvent(
   }
 
   return [];
-}
-
-/**
- * Returns status contexts whose override labels must not be honored because the upstream
- * approval-invalidation step did not verify them for this analysis run.
- */
-export function getUnverifiedOverrideContexts(
-  context: Pick<Context, "eventName" | "payload">,
-  env: { suppressionsJobResult?: string; suppressionsApprovalVerified?: string },
-): Set<string> {
-  const unverified = new Set<string>();
-  if (context.eventName === "workflow_run") {
-    const workflowRun = (context.payload as WebhookEvent<"workflow-run">).workflow_run;
-    if (
-      matchesMonitoredWorkflow(workflowRun?.name, TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME) &&
-      (env.suppressionsJobResult !== "success" || env.suppressionsApprovalVerified !== "true")
-    ) {
-      unverified.add(TYPESPEC_SUPPRESSIONS_STATUS_CONTEXT);
-    }
-  }
-  return unverified;
 }
 
 /* v8 ignore start */
@@ -199,18 +146,16 @@ export async function syncMonitoredStatuses({
   context,
   core,
 }: GitHubScriptArgs): Promise<void> {
-  if (!shouldSyncStatusesForEvent(context)) {
+  const checks = selectChecksForEvent(context);
+  if (checks.length === 0) {
     core.info(
-      `Skipping monitored check status sync for event '${context.eventName}:${context.payload.action ?? ""}'.`,
+      `No monitored check statuses apply to event '${context.eventName}:${context.payload.action ?? ""}'.`,
     );
     core.setOutput("arm_signoff_recheck_needed", "false");
     return;
   }
 
-  const resolved =
-    parseResolvedTargetFromEnv(process.env, context.repo) ??
-    (await extractInputs(github, context, core));
-  const { owner, repo, head_sha, issue_number } = resolved;
+  const { owner, repo, head_sha, issue_number } = await extractInputs(github, context, core);
   if (!issue_number || !head_sha) {
     core.warning(
       `No PR correlation found for event '${context.eventName}:${context.payload.action ?? ""}' ` +
@@ -225,21 +170,7 @@ export async function syncMonitoredStatuses({
     `https://github.com/${context.repo.owner}/${context.repo.repo}` +
     `/actions/runs/${context.runId}`;
 
-  const unverifiedOverrideContexts = getUnverifiedOverrideContexts(context, {
-    suppressionsJobResult: process.env.SUPPRESSIONS_JOB_RESULT,
-    suppressionsApprovalVerified: process.env.SUPPRESSIONS_APPROVAL_VERIFIED,
-  });
-  if (unverifiedOverrideContexts.size > 0) {
-    core.warning(
-      `Failing closed on unverified override labels for: ${[...unverifiedOverrideContexts].join(", ")}`,
-    );
-  }
-
-  const eventTargetsArmSignoff = selectChecksForEvent(context).some((check) =>
-    ARM_SIGNOFF_STATUS_CONTEXTS.has(check.requiredStatusName),
-  );
-
-  const result = await syncMonitoredStatusesImpl({
+  await syncMonitoredStatusesImpl({
     owner,
     repo,
     head_sha,
@@ -247,38 +178,7 @@ export async function syncMonitoredStatuses({
     target_url,
     github,
     core,
-    checks: MONITORED_STATUS_CHECKS,
-    eventTargetsArmSignoff,
-    unverifiedOverrideContexts,
-  });
-
-  core.setOutput("arm_signoff_recheck_needed", String(result.armSignoffRecheckNeeded));
-}
-
-export default async function setStatus(
-  { github, context, core }: GitHubScriptArgs,
-  monitoredWorkflowName: string,
-  requiredStatusName: string,
-  overridingLabel: string,
-): Promise<void> {
-  const { owner, repo, head_sha, issue_number } = await extractInputs(github, context, core);
-
-  // Default target is this run itself
-  const target_url =
-    `https://github.com/${context.repo.owner}/${context.repo.repo}` +
-    `/actions/runs/${context.runId}`;
-
-  return await setStatusImpl({
-    owner,
-    repo,
-    head_sha,
-    issue_number,
-    target_url,
-    github,
-    core,
-    monitoredWorkflowName,
-    requiredStatusName,
-    overridingLabel,
+    checks,
   });
 }
 /* v8 ignore stop */
@@ -293,35 +193,6 @@ type DesiredCommitStatus = {
   hasAnalyzerRun: boolean;
 };
 
-function isSameFailedRunTarget(
-  existing: LatestCommitStatus | undefined,
-  run: WorkflowRuns[0],
-  expectedState: string,
-  expectedDescription: string | undefined,
-): boolean {
-  if (!existing || existing.state !== expectedState) {
-    return false;
-  }
-  if ((existing.description ?? "") !== (expectedDescription ?? "")) {
-    return false;
-  }
-  const url = existing.target_url ?? "";
-  if (url === run.html_url) {
-    return true;
-  }
-  if (!url.startsWith(`${run.html_url}/job/`)) {
-    return false;
-  }
-  // Rerunning a workflow preserves run.html_url while creating new job IDs. Only reuse a
-  // job-specific link when the status was recorded at or after the latest run attempt update.
-  const runUpdatedMs = Date.parse(run.updated_at);
-  const existingUpdatedMs = Date.parse(existing.updated_at);
-  if (!Number.isFinite(runUpdatedMs) || !Number.isFinite(existingUpdatedMs)) {
-    return (run.run_attempt ?? 1) === 1;
-  }
-  return existingUpdatedMs >= runUpdatedMs;
-}
-
 async function resolveDesiredStatus({
   owner,
   repo,
@@ -332,9 +203,6 @@ async function resolveDesiredStatus({
   prLabels,
   workflowRuns,
   check,
-  existing,
-  skipUnchanged,
-  ignoreOverrides,
 }: {
   owner: string;
   repo: string;
@@ -345,96 +213,50 @@ async function resolveDesiredStatus({
   prLabels: readonly string[];
   workflowRuns: WorkflowRuns;
   check: MonitoredStatusCheck;
-  existing?: LatestCommitStatus;
-  skipUnchanged: boolean;
-  ignoreOverrides: boolean;
 }): Promise<DesiredCommitStatus> {
   const { monitoredWorkflowName, overridingLabels } = check;
   let target_url = defaultTargetUrl;
 
-  const targetRuns = workflowRuns
+  const run = workflowRuns
     .filter((wf) => matchesMonitoredWorkflow(wf.name, monitoredWorkflowName))
-    // Sort by "updated_at" descending
-    .sort(invert(byDate((r) => r.updated_at)));
-
-  // Sorted by "updated_at" descending, so most recent run is at index 0.
-  const run = targetRuns[0];
+    .sort(invert(byDate((r) => r.updated_at)))[0];
 
   if (!run) {
-    console.log(
+    core.info(
       `No workflow runs found for '${monitoredWorkflowName}' or '[TEST-IGNORE] ${monitoredWorkflowName}'.`,
     );
-  }
-
-  const foundOverridingLabel = ignoreOverrides
-    ? undefined
-    : overridingLabels.find((label) => prLabels.includes(label));
-  const expectedState = foundOverridingLabel
-    ? CommitStatusState.SUCCESS
-    : run?.status === CheckStatus.COMPLETED
-      ? run.conclusion === CheckConclusion.SUCCESS
-        ? CommitStatusState.SUCCESS
-        : CommitStatusState.FAILURE
-      : CommitStatusState.PENDING;
-  const expectedDescription = foundOverridingLabel
-    ? `Found label '${foundOverridingLabel}'`
-    : undefined;
-
-  if (run) {
-    /**
-     * Update target to the "Analyze Code" run, which contains the meaningful output.
-     * @example https://github.com/Azure/azure-rest-api-specs/actions/runs/14509047569
-     */
+  } else {
     target_url = run.html_url;
 
     if (run.conclusion === CheckConclusion.FAILURE) {
-      if (
-        skipUnchanged &&
-        isSameFailedRunTarget(existing, run, expectedState, expectedDescription)
-      ) {
-        target_url = existing?.target_url ?? run.html_url;
-      } else {
-        const jobSummaryArtifactName = "job-summary";
+      const jobSummaryArtifacts = await github.paginate(
+        github.rest.actions.listWorkflowRunArtifacts,
+        {
+          owner,
+          repo,
+          run_id: run.id,
+          name: "job-summary",
+          per_page: PER_PAGE_MAX,
+        },
+      );
 
-        // Check if run has a custom job summary
-        core.info(
-          `listWorkflowRunArtifacts(${owner}, ${repo}, ${run.id}, ${jobSummaryArtifactName})`,
-        );
-        const jobSummaryArtifacts = await github.paginate(
-          github.rest.actions.listWorkflowRunArtifacts,
-          {
-            owner: owner,
-            repo: repo,
-            run_id: run.id,
-            name: jobSummaryArtifactName,
-            per_page: PER_PAGE_MAX,
-          },
-        );
-
-        const hasJobSummary = jobSummaryArtifacts.length > 0;
-        core.info(`hasJobSummary: ${hasJobSummary}`);
-
-        if (!hasJobSummary) {
-          /**
-           * Update target to point directly to the first failed job
-           * @example https://github.com/Azure/azure-rest-api-specs/actions/runs/14509047569/job/40703679014?pr=18
-           */
-          const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
-            owner,
-            repo,
-            run_id: run.id,
-            per_page: PER_PAGE_MAX,
-          });
-          const failedJobs = jobs.filter((job) => job.conclusion === CheckConclusion.FAILURE);
-          const failedJob = failedJobs[0];
-          if (failedJob?.html_url) {
-            target_url = `${failedJob.html_url}?pr=${issue_number}`;
-          }
+      if (jobSummaryArtifacts.length === 0) {
+        const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
+          owner,
+          repo,
+          run_id: run.id,
+          per_page: PER_PAGE_MAX,
+        });
+        const failedJob = jobs.find((job) => job.conclusion === CheckConclusion.FAILURE);
+        if (failedJob?.html_url) {
+          target_url = `${failedJob.html_url}?pr=${issue_number}`;
         }
       }
     }
   }
 
+  // Check overriding labels after resolving the analyzer run so approved statuses still link to its report.
+  const foundOverridingLabel = overridingLabels.find((label) => prLabels.includes(label));
   if (foundOverridingLabel) {
     const description = `Found label '${foundOverridingLabel}'`;
     core.info(description);
@@ -447,21 +269,16 @@ async function resolveDesiredStatus({
   }
 
   if (run?.status === CheckStatus.COMPLETED) {
-    const state =
-      run.conclusion === CheckConclusion.SUCCESS
-        ? CommitStatusState.SUCCESS
-        : CommitStatusState.FAILURE;
     return {
-      state,
+      state:
+        run.conclusion === CheckConclusion.SUCCESS
+          ? CommitStatusState.SUCCESS
+          : CommitStatusState.FAILURE,
       target_url,
       hasAnalyzerRun: true,
     };
   }
 
-  core.info(
-    `No workflow runs found for '${monitoredWorkflowName}' or '[TEST-IGNORE] ${monitoredWorkflowName}'.` +
-      ` Setting status to ${CommitStatusState.PENDING} for required status: ${check.requiredStatusName}.`,
-  );
   return {
     state: CommitStatusState.PENDING,
     target_url,
@@ -473,13 +290,11 @@ function isStatusUnchanged(
   existing: LatestCommitStatus | undefined,
   desired: DesiredCommitStatus,
 ): boolean {
-  if (!existing) {
-    return false;
-  }
-  if (existing.state !== desired.state) {
-    return false;
-  }
-  if ((existing.description ?? "") !== (desired.description ?? "")) {
+  if (
+    !existing ||
+    existing.state !== desired.state ||
+    (existing.description ?? "") !== (desired.description ?? "")
+  ) {
     return false;
   }
   // Avoid rewriting a pending fallback status solely because this run has a newer run ID.
@@ -498,9 +313,6 @@ export async function syncMonitoredStatusesImpl({
   github,
   core,
   checks,
-  skipUnchanged = true,
-  eventTargetsArmSignoff = false,
-  unverifiedOverrideContexts,
 }: {
   owner: string;
   repo: string;
@@ -510,10 +322,7 @@ export async function syncMonitoredStatusesImpl({
   github: GitHub;
   core: Core;
   checks: readonly MonitoredStatusCheck[];
-  skipUnchanged?: boolean;
-  eventTargetsArmSignoff?: boolean;
-  unverifiedOverrideContexts?: ReadonlySet<string>;
-}): Promise<{ changedContexts: string[]; armSignoffRecheckNeeded: boolean }> {
+}): Promise<void> {
   if (!isFullGitSha(head_sha)) {
     throw new Error(`head_sha is not a valid full git SHA: '${head_sha}'`);
   }
@@ -525,14 +334,15 @@ export async function syncMonitoredStatusesImpl({
   core.setOutput("issue_number", issue_number);
 
   if (checks.length === 0) {
-    return { changedContexts: [], armSignoffRecheckNeeded: eventTargetsArmSignoff };
+    core.setOutput("arm_signoff_recheck_needed", "false");
+    return;
   }
 
   const [labels, workflowRuns, latestStatuses] = await Promise.all([
     github.paginate(github.rest.issues.listLabelsOnIssue, {
-      owner: owner,
-      repo: repo,
-      issue_number: issue_number,
+      owner,
+      repo,
+      issue_number,
       per_page: PER_PAGE_MAX,
     }),
     github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
@@ -542,22 +352,16 @@ export async function syncMonitoredStatusesImpl({
       head_sha,
       per_page: PER_PAGE_MAX,
     }),
-    skipUnchanged ? getLatestCommitStatuses(github, owner, repo, head_sha) : Promise.resolve([]),
+    getLatestCommitStatuses(github, owner, repo, head_sha),
   ]);
 
   const prLabels = labels.map((label) => label.name);
   core.info(`Labels: ${inspect(prLabels)}`);
 
-  core.info("Workflow Runs:");
-  workflowRuns.forEach((wf) => {
-    core.info(`- ${wf.name}: ${wf.conclusion || wf.status}`);
-  });
-
   const existingByContext = new Map(latestStatuses.map((status) => [status.context, status]));
-  const changedContexts: string[] = [];
+  let armSignoffRecheckEmitted = false;
 
   for (const check of checks) {
-    const existing = existingByContext.get(check.requiredStatusName);
     const desired = await resolveDesiredStatus({
       owner,
       repo,
@@ -568,78 +372,33 @@ export async function syncMonitoredStatusesImpl({
       prLabels,
       workflowRuns,
       check,
-      existing,
-      skipUnchanged,
-      ignoreOverrides: Boolean(unverifiedOverrideContexts?.has(check.requiredStatusName)),
     });
 
-    if (skipUnchanged && isStatusUnchanged(existing, desired)) {
+    if (isStatusUnchanged(existingByContext.get(check.requiredStatusName), desired)) {
       core.info(
         `Status for '${check.requiredStatusName}' is already '${desired.state}'; skipping redundant write.`,
       );
-      continue;
+    } else {
+      core.info(`Setting status to '${desired.state}' for '${check.requiredStatusName}'`);
+      await github.rest.repos.createCommitStatus({
+        owner,
+        repo,
+        sha: head_sha,
+        state: desired.state,
+        context: check.requiredStatusName,
+        ...(desired.description !== undefined ? { description: desired.description } : {}),
+        target_url: desired.target_url,
+      });
     }
 
-    core.info(`Setting status to '${desired.state}' for '${check.requiredStatusName}'`);
-    await github.rest.repos.createCommitStatus({
-      owner,
-      repo,
-      sha: head_sha,
-      state: desired.state,
-      context: check.requiredStatusName,
-      ...(desired.description !== undefined ? { description: desired.description } : {}),
-      target_url: desired.target_url,
-    });
-
-    changedContexts.push(check.requiredStatusName);
+    // Publish immediately so a later check error in the same loop cannot suppress ARM recheck.
+    if (!armSignoffRecheckEmitted && ARM_SIGNOFF_STATUS_CONTEXTS.has(check.requiredStatusName)) {
+      armSignoffRecheckEmitted = true;
+      core.setOutput("arm_signoff_recheck_needed", "true");
+    }
   }
 
-  const armSignoffRecheckNeeded =
-    eventTargetsArmSignoff ||
-    changedContexts.some((context) => ARM_SIGNOFF_STATUS_CONTEXTS.has(context));
-
-  return { changedContexts, armSignoffRecheckNeeded };
-}
-
-export async function setStatusImpl({
-  owner,
-  repo,
-  head_sha,
-  issue_number,
-  target_url,
-  github,
-  core,
-  monitoredWorkflowName,
-  requiredStatusName,
-  overridingLabel,
-}: {
-  owner: string;
-  repo: string;
-  head_sha: string;
-  issue_number: number;
-  target_url: string;
-  github: GitHub;
-  core: Core;
-  monitoredWorkflowName: string;
-  requiredStatusName: string;
-  overridingLabel: string;
-}): Promise<void> {
-  const overridingLabels = overridingLabel
-    ? overridingLabel
-        .split(",")
-        .map((label) => label.trim())
-        .filter((label) => label)
-    : [];
-
-  await syncMonitoredStatusesImpl({
-    owner,
-    repo,
-    head_sha,
-    issue_number,
-    target_url,
-    github,
-    core,
-    checks: [{ monitoredWorkflowName, requiredStatusName, overridingLabels }],
-    skipUnchanged: false,
-  });
+  if (!armSignoffRecheckEmitted) {
+    core.setOutput("arm_signoff_recheck_needed", "false");
+  }
 }
