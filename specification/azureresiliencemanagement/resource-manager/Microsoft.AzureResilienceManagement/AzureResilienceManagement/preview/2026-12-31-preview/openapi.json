@@ -5908,28 +5908,34 @@
       "type": "string",
       "description": "The backup mechanism used to select recovery points.",
       "enum": [
-        "Streaming",
-        "Log",
-        "Snapshot"
+        "FullDifferential",
+        "FullDifferentialAndLog",
+        "Snapshot",
+        "SnapshotAndLog"
       ],
       "x-ms-enum": {
         "name": "BackupType",
         "modelAsString": true,
         "values": [
           {
-            "name": "Streaming",
-            "value": "Streaming",
-            "description": "Streaming backups, including full, differential, incremental, and other supported backup categories."
+            "name": "FullDifferential",
+            "value": "FullDifferential",
+            "description": "Full and differential backups."
           },
           {
-            "name": "Log",
-            "value": "Log",
-            "description": "Log backups that provide point-in-time recovery candidates."
+            "name": "FullDifferentialAndLog",
+            "value": "FullDifferentialAndLog",
+            "description": "Full and differential backups, plus log backups that provide point-in-time recovery candidates."
           },
           {
             "name": "Snapshot",
             "value": "Snapshot",
             "description": "Snapshot backups."
+          },
+          {
+            "name": "SnapshotAndLog",
+            "value": "SnapshotAndLog",
+            "description": "Snapshot backups, plus log backups that provide point-in-time recovery candidates."
           }
         ]
       }
@@ -8886,6 +8892,24 @@
         ]
       }
     },
+    "JobAdditionalDetail": {
+      "type": "object",
+      "description": "A name-value pair that provides an additional job detail.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the job detail."
+        },
+        "value": {
+          "type": "string",
+          "description": "The value of the job detail."
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ]
+    },
     "JobErrorInfo": {
       "type": "object",
       "description": "Job Error information.",
@@ -8969,6 +8993,17 @@
           "type": "string",
           "description": "Non localized error message on job execution.",
           "readOnly": true
+        },
+        "additionalDetails": {
+          "type": "array",
+          "description": "Additional job details as name-value pairs. The service can add new names without an API version change; clients should ignore unrecognized names.",
+          "items": {
+            "$ref": "#/definitions/JobAdditionalDetail"
+          },
+          "readOnly": true,
+          "x-ms-identifiers": [
+            "name"
+          ]
         }
       }
     },
@@ -11312,7 +11347,7 @@
         },
         "backupType": {
           "type": "array",
-          "description": "The explicit, non-empty list of unique backup mechanisms to consider. Random selection cannot include Log, even when other mechanisms are also selected.",
+          "description": "The explicit, non-empty list of unique backup mechanisms to consider. Random selection cannot include a backup type that contains log backups, even when other mechanisms are also selected.",
           "minItems": 1,
           "items": {
             "$ref": "#/definitions/BackupType"
@@ -11377,7 +11412,7 @@
         },
         "backupType": {
           "type": "array",
-          "description": "The explicit, non-empty list of unique backup mechanisms to consider. Random selection cannot include Log, even when other mechanisms are also selected.",
+          "description": "The explicit, non-empty list of unique backup mechanisms to consider. Random selection cannot include a backup type that contains log backups, even when other mechanisms are also selected.",
           "minItems": 1,
           "items": {
             "$ref": "#/definitions/BackupType"
@@ -13300,6 +13335,10 @@
         "isNonRecoverable": {
           "type": "boolean",
           "description": "Indicates whether the database is left in the NORECOVERY state after restore."
+        },
+        "targetPhysicalPath": {
+          "type": "string",
+          "description": "The target physical directory path on the target virtual machine where the restored database data (.mdf), log (.ldf), and secondary data (.ndf) files are placed."
         }
       },
       "required": [
@@ -13329,6 +13368,10 @@
         "isNonRecoverable": {
           "type": "boolean",
           "description": "Indicates whether the database is left in the NORECOVERY state after restore."
+        },
+        "targetPhysicalPath": {
+          "type": "string",
+          "description": "The target physical directory path on the target virtual machine where the restored database data (.mdf), log (.ldf), and secondary data (.ndf) files are placed."
         }
       },
       "allOf": [
@@ -14183,12 +14226,6 @@
           }
         }
       },
-      "required": [
-        "resourceGroup",
-        "virtualNetwork",
-        "subnet",
-        "storageAccount"
-      ],
       "allOf": [
         {
           "$ref": "#/definitions/WorkloadConfig"
