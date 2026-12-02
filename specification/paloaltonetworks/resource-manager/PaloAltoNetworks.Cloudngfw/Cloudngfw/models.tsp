@@ -2746,16 +2746,11 @@ model AiGatewayLogStorageAccount {
 }
 
 /**
- * Current state of the partner's AI Gateway log configuration. Callers poll GET until Success or Failed.
+ * Terminal outcome of the partner's AI Gateway log configuration.
  */
 @added(Versions.v2026_11_27_preview)
 union AiGatewayLogSettingsStatus {
   string,
-
-  /**
-   * The partner is still applying the log settings.
-   */
-  InProgress: "InProgress",
 
   /**
    * The partner applied the log settings successfully.
@@ -2771,36 +2766,30 @@ union AiGatewayLogSettingsStatus {
 /**
  * AI Gateway log settings for an AIRSM firewall.
  */
-#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "Sync proxy resource: the Azure PUT accepts the log settings, and read-only status tracks the partner's configuration work. Callers poll GET for Success or Failed; this is not an Azure long-running provisioning operation."
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "Sync proxy resource: PUT waits for the partner to finish applying the log settings; read-only status reports the terminal partner outcome, not Azure resource provisioning."
 @added(Versions.v2026_11_27_preview)
 model AiGatewayLogSettingsProperties {
   /**
-   * Log destination type, including while the configuration is in progress.
+   * Log destination type.
    */
   targetType: AiGatewayLogTargetType;
 
   /**
-   * Storage account destination, including while the configuration is in progress.
+   * Storage account destination for the logs.
    */
   storageAccount: AiGatewayLogStorageAccount;
 
   /**
-   * Current partner configuration status. Callers poll GET until Success or Failed.
+   * Terminal partner configuration status.
    */
   @visibility(Lifecycle.Read)
-  status?: AiGatewayLogSettingsStatus;
+  status: AiGatewayLogSettingsStatus;
 
   /**
    * Detailed reason for the current status, typically populated when status is Failed.
    */
   @visibility(Lifecycle.Read)
   statusReason?: string;
-
-  /**
-   * Polling interval in seconds while status is InProgress. Omitted on Success or Failed.
-   */
-  @visibility(Lifecycle.Read)
-  nextCheckInSeconds?: int32;
 
   /**
    * Human-readable message describing the partner configuration status.
