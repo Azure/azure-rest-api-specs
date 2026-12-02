@@ -6,103 +6,89 @@
 
 import "../../common/models.tsp";
 import "@typespec/http";
-import "@typespec/openapi";
+import "@azure-tools/openai-typespec/models/images";
 using TypeSpec.Http;
 using OpenAI;
-using TypeSpec.OpenAPI;
 namespace Azure.AI.Projects;
 @route("openai/v1/images")
 @tag("Images")
 interface Images {
-  /**
-   * Creates an image edit multipart from the supplied request.
-   */
+  /** Creates an edited or extended image given one or more source images and a prompt. This endpoint supports GPT Image models. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/byos" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Create an image edit multipart")
   @sharedRoute
   @route("edits")
   @post
-  @extension("x-ms-request-body-description-override", "The request body.")
+  @summary("Create an image edit")
   createImageEditMultipart is OpenAIOperation<
     {
-      /** The content type of the request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @header
       contentType: "multipart/form-data";
 
-      /** The multipart request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @multipartBody
       body: OpenAI.CreateImageEditRequest;
     },
     OpenAI.ImagesResponse
   >;
 
-  /**
-   * Creates an image edit json from the supplied request.
-   */
+  /** Creates an edited or extended image given one or more source images and a prompt. This endpoint supports GPT Image models. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Create an image edit json")
   @sharedRoute
   @route("edits")
   @post
-  @extension("x-ms-request-body-description-override", "The request body.")
+  @summary("Create an image edit")
   createImageEditJson is OpenAIOperation<
     {
-      /** The request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
       body: OpenAI.EditImageBodyJsonParam;
     },
     OpenAI.ImagesResponse
   >;
 
-  /**
-   * Creates an image from the supplied request.
-   */
+  /** Creates an image given a prompt using a GPT Image model. [Learn more](https://developers.openai.com/api/docs/guides/images-vision). */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Create an image")
   @route("generations")
   @post
+  @summary("Create an image")
   createImage is OpenAIOperation<
     {
-      /** The request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
       body: OpenAI.CreateImageRequest;
     },
     OpenAI.ImagesResponse
   >;
 
-  /**
-   * Creates an image variation from the supplied request.
-   */
-  #deprecated "This operation is deprecated and may be removed in future versions."
+  /** This endpoint is retired and no longer available. Use the image edits endpoint with a GPT Image model and a prompt to create a variation of an image. The request and response schemas below describe the legacy contract. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
+  #suppress "deprecated" "Deprecated OpenAI operation shapes intentionally reference deprecated models."
   #suppress "@azure-tools/typespec-azure-core/byos" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Create an image variation")
+  #deprecated "deprecated"
   @route("variations")
   @post
+  @summary("Create an image variation")
   createImageVariation is OpenAIOperation<
     {
-      /** The content type of the request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @header
       contentType: "multipart/form-data";
 
-      /** The multipart request body. */
-      #suppress deprecated
+      #suppress "deprecated" "Auto-suppressed warnings non-applicable rules during import."
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @multipartBody
       body: OpenAI.CreateImageVariationRequest;
     },
