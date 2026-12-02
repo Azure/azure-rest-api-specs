@@ -45,12 +45,6 @@ using Microsoft.Mission;
   "VirtualEnclaveApprovalDeletionCallbackResourceAction",
   "csharp"
 );
-// Retain the type name shipped in Azure.ResourceManager.Enclave 1.0.0.
-@@clientName(
-  CommunityPropertiesPolicyOverride,
-  "CommunityPropertiesPolicyOverride",
-  "csharp"
-);
 @@clientName(
   Azure.ResourceManager.CommonTypes.MoboBrokerResource,
   "VirtualEnclaveManagedOnBehalfOfBroker",
