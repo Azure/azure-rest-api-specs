@@ -52,7 +52,7 @@ using PureStorage.Block;
 );
 @@clientName(
   PerformanceParameters,
-  "PureStorageBlockPerformanceParametersContent",
+  "PureStorageVolumeGroupPerformanceSettings",
   "csharp"
 );
 @@clientName(
@@ -67,7 +67,7 @@ using PureStorage.Block;
 );
 @@clientName(
   ProtectionParameters,
-  "PureStorageBlockProtectionParametersContent",
+  "PureStorageVolumeGroupProtectionSettings",
   "csharp"
 );
 @@clientName(
@@ -277,6 +277,50 @@ using PureStorage.Block;
 @@clientName(
   VolumeOverwriteRequest,
   "PureStorageBlockVolumeOverwriteContent",
+  "csharp"
+);
+@@clientName(PlatformConsoleSettings.enabled, "isEnabled", "csharp");
+@@clientName(PlatformConsoleSettings.gui, "isGui", "csharp");
+@@clientName(PlatformConsoleSettings.api, "isApi", "csharp");
+@@clientName(PlatformConsoleSettings.cli, "isCli", "csharp");
+@@clientName(
+  StoragePools.configurePlatformConsoleAuth,
+  "configurePlatformConsoleAuthentication",
+  "csharp"
+);
+@@clientName(
+  PlatformConsoleAuthType,
+  "PlatformConsoleAuthenticationType",
+  "csharp"
+);
+@@clientName(
+  PlatformConsoleAuthConfig,
+  "PlatformConsoleAuthenticationConfig",
+  "csharp"
+);
+@@clientName(
+  PlatformConsoleAuthConfig.authType,
+  "authenticationType",
+  "csharp"
+);
+@@clientName(
+  SshPlatformConsoleAuthConfig,
+  "SshPlatformConsoleAuthenticationConfig",
+  "csharp"
+);
+@@clientName(
+  PlatformConsoleAuthResult,
+  "PlatformConsoleAuthenticationResult",
+  "csharp"
+);
+@@clientName(
+  PlatformConsoleAuthResult.authType,
+  "authenticationType",
+  "csharp"
+);
+@@clientName(
+  SshPlatformConsoleAuthResult,
+  "SshPlatformConsoleAuthenticationResult",
   "csharp"
 );
 @@clientName(Versions.v1_preview, "V20241001Preview", "javascript");
