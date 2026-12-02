@@ -11785,10 +11785,10 @@ paths:
             type: string
             enum:
               - Knowledge=V1Preview
-        - name: page_size
+        - name: limit
           in: query
           required: false
-          description: The requested page size. The service can return fewer items.
+          description: The requested page size, from 1 to 3,000. The service can return fewer items.
           schema:
             type: integer
             format: int32
@@ -11805,9 +11805,10 @@ paths:
         - name: search_type
           in: query
           required: false
-          description: Name matching mode. The supported and default mode is "prefix".
+          description: Name matching mode. If omitted, the service defaults to prefix.
           schema:
-            type: string
+            $ref: '#/components/schemas/KnowledgeSearchType'
+            default: prefix
           explode: false
         - name: api-version
           in: query
@@ -12105,7 +12106,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/KnowledgeSourceCreate'
+              $ref: '#/components/schemas/KnowledgeSourceInput'
         description: The kind-specific source definition.
       x-ms-examples:
         CreateFile:
@@ -12130,10 +12131,10 @@ paths:
             type: string
             enum:
               - Knowledge=V1Preview
-        - name: page_size
+        - name: limit
           in: query
           required: false
-          description: The requested page size. The service can return fewer items.
+          description: The requested page size, from 1 to 3,000. The service can return fewer items.
           schema:
             type: integer
             format: int32
@@ -12150,9 +12151,10 @@ paths:
         - name: search_type
           in: query
           required: false
-          description: Name matching mode. The supported and default mode is "prefix".
+          description: Name matching mode. If omitted, the service defaults to prefix.
           schema:
-            type: string
+            $ref: '#/components/schemas/KnowledgeSearchType'
+            default: prefix
           explode: false
         - name: api-version
           in: query
@@ -12438,10 +12440,10 @@ paths:
           description: The File source name.
           schema:
             type: string
-        - name: page_size
+        - name: limit
           in: query
           required: false
-          description: The requested page size. The service can return fewer items.
+          description: The requested page size, from 1 to 3,000. The service can return fewer items.
           schema:
             type: integer
             format: int32
@@ -12458,9 +12460,10 @@ paths:
         - name: search_type
           in: query
           required: false
-          description: Name matching mode. The supported and default mode is "prefix".
+          description: Name matching mode. If omitted, the service defaults to prefix.
           schema:
-            type: string
+            $ref: '#/components/schemas/KnowledgeSearchType'
+            default: prefix
           explode: false
         - name: prefix
           in: query
@@ -49066,72 +49069,11 @@ components:
             - azure_blob
           description: The source kind.
         azure_blob_parameters:
-          $ref: '#/components/schemas/AzureBlobKnowledgeSourceCreateParameters'
-          description: Storage location and the project connection used for ingestion.
+          $ref: '#/components/schemas/AzureBlobKnowledgeSourceParametersCreate'
+          description: Storage location and ingestion settings.
       allOf:
-        - $ref: '#/components/schemas/KnowledgeSourceCreate'
-      description: An Azure Blob source being created with its required project connection.
-      x-ms-foundry-meta:
-        required_previews:
-          - Knowledge=V1Preview
-    AzureBlobKnowledgeSourceCreateParameters:
-      type: object
-      required:
-        - container_name
-        - project_connection_id
-      properties:
-        container_name:
-          type: string
-          description: The Blob container to ingest.
-        folder_path:
-          anyOf:
-            - type: string
-            - type: 'null'
-          description: An optional path prefix within the container.
-        is_adls_gen2:
-          type: boolean
-          description: Whether the source uses ADLS Gen2 semantics.
-        ingestion_parameters:
-          anyOf:
-            - $ref: '#/components/schemas/AzureBlobKnowledgeSourceIngestionParameters'
-            - type: 'null'
-          description: Source-specific ingestion settings.
-        project_connection_id:
-          type: string
-          description: The project connection name used to access the Blob container, not an ARM resource ID.
-      description: Blob location settings required when creating a source.
-      x-ms-foundry-meta:
-        required_previews:
-          - Knowledge=V1Preview
-    AzureBlobKnowledgeSourceIngestionParameters:
-      type: object
-      properties:
-        content_extraction_mode:
-          anyOf:
-            - type: string
-            - type: 'null'
-          description: The content extraction mode.
-        embedding_model:
-          anyOf:
-            - type: string
-            - type: 'null'
-          description: The project embedding deployment name.
-        embedding_model_name:
-          anyOf:
-            - type: string
-            - type: 'null'
-          description: The actual backing model name for the embedding deployment.
-        chat_completion_model:
-          anyOf:
-            - type: string
-            - type: 'null'
-          description: The project chat completion deployment name.
-        chat_completion_model_name:
-          anyOf:
-            - type: string
-            - type: 'null'
-          description: The actual backing model name for the chat completion deployment.
-      description: Deployment/model pairs and content extraction settings for managed Blob ingestion.
+        - $ref: '#/components/schemas/KnowledgeSource'
+      description: An Azure Blob source using an explicitly provisioned project connection.
       x-ms-foundry-meta:
         required_previews:
           - Knowledge=V1Preview
@@ -49153,7 +49095,36 @@ components:
           description: Whether the source uses ADLS Gen2 semantics.
         ingestion_parameters:
           anyOf:
-            - $ref: '#/components/schemas/AzureBlobKnowledgeSourceIngestionParameters'
+            - $ref: '#/components/schemas/KnowledgeSourceIngestionParameters'
+            - type: 'null'
+          description: Source-specific ingestion settings.
+      description: Managed Blob location settings. Credentials, identities and backing Search endpoints are not exposed.
+      x-ms-foundry-meta:
+        required_previews:
+          - Knowledge=V1Preview
+    AzureBlobKnowledgeSourceParametersCreate:
+      type: object
+      required:
+        - project_connection_id
+        - container_name
+      properties:
+        project_connection_id:
+          type: string
+          description: The project connection name used to access the Blob container, not an ARM resource ID. Required on create and not returned on read.
+        container_name:
+          type: string
+          description: The Blob container to ingest.
+        folder_path:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: An optional path prefix within the container.
+        is_adls_gen2:
+          type: boolean
+          description: Whether the source uses ADLS Gen2 semantics.
+        ingestion_parameters:
+          anyOf:
+            - $ref: '#/components/schemas/KnowledgeSourceIngestionParameters'
             - type: 'null'
           description: Source-specific ingestion settings.
       description: Managed Blob location settings. Credentials, identities and backing Search endpoints are not exposed.
@@ -49178,7 +49149,7 @@ components:
           description: Whether the source uses ADLS Gen2 semantics.
         ingestion_parameters:
           anyOf:
-            - $ref: '#/components/schemas/AzureBlobKnowledgeSourceIngestionParameters'
+            - $ref: '#/components/schemas/KnowledgeSourceIngestionParameters'
             - type: 'null'
           description: Source-specific ingestion settings.
         project_connection_id:
@@ -54358,7 +54329,7 @@ components:
           description: The project embedding deployment name, not the backing model name.
         content_extraction_mode:
           anyOf:
-            - type: string
+            - $ref: '#/components/schemas/KnowledgeSourceContentExtractionMode'
             - type: 'null'
           description: The content extraction mode used during file ingestion.
         files:
@@ -54375,31 +54346,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/KnowledgeSource'
       description: Files uploaded to managed storage for ingestion. Upload acceptance is not retrieval readiness.
-      x-ms-foundry-meta:
-        required_previews:
-          - Knowledge=V1Preview
-    FileKnowledgeSourceCreate:
-      type: object
-      required:
-        - kind
-        - embedding_model_name
-      properties:
-        kind:
-          type: string
-          enum:
-            - file
-          description: The source kind.
-        embedding_model_name:
-          type: string
-          description: The project embedding deployment name, not the backing model name.
-        content_extraction_mode:
-          anyOf:
-            - type: string
-            - type: 'null'
-          description: The content extraction mode used during file ingestion.
-      allOf:
-        - $ref: '#/components/schemas/KnowledgeSourceCreate'
-      description: A File source being created with its embedding deployment.
       x-ms-foundry-meta:
         required_previews:
           - Knowledge=V1Preview
@@ -55584,7 +55530,8 @@ components:
           description: Model/deployment pairs used for retrieval planning and synthesis.
         output_mode:
           $ref: '#/components/schemas/KnowledgeRetrievalOutputMode'
-          description: The retrieval output mode. If omitted, the service returns extracted source content without answer synthesis.
+          description: The retrieval output mode. If omitted, the service defaults to extractive_data.
+          default: extractive_data
         retrieval_instructions:
           anyOf:
             - type: string
@@ -55782,6 +55729,16 @@ components:
       x-ms-foundry-meta:
         required_previews:
           - Knowledge=V1Preview
+    KnowledgeSearchType:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - prefix
+      description: Name matching modes for Knowledge resource listings.
+      x-ms-foundry-meta:
+        required_previews:
+          - Knowledge=V1Preview
     KnowledgeSource:
       type: object
       required:
@@ -55840,30 +55797,14 @@ components:
       x-ms-foundry-meta:
         required_previews:
           - Knowledge=V1Preview
-    KnowledgeSourceCreate:
-      type: object
-      required:
-        - name
-        - kind
-      properties:
-        name:
-          type: string
-          description: The source name in the current project.
-        kind:
-          $ref: '#/components/schemas/KnowledgeSourceKind'
-          description: The source kind. Unknown kinds can be returned without enabling their creation.
-        description:
-          anyOf:
-            - type: string
-            - type: 'null'
-          description: A description of the knowledge source.
-      discriminator:
-        propertyName: kind
-        mapping:
-          file: '#/components/schemas/FileKnowledgeSourceCreate'
-          azure_blob: '#/components/schemas/AzureBlobKnowledgeSourceCreate'
-          web: '#/components/schemas/WebKnowledgeSourceCreate'
-      description: Source definitions accepted when creating a File, Blob, or Web source.
+    KnowledgeSourceContentExtractionMode:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - minimal
+            - standard
+      description: Content extraction modes supported during source ingestion.
       x-ms-foundry-meta:
         required_previews:
           - Knowledge=V1Preview
@@ -55908,6 +55849,47 @@ components:
           type: string
           description: The extraction mode applied to the file.
       description: Public metadata for an uploaded file.
+      x-ms-foundry-meta:
+        required_previews:
+          - Knowledge=V1Preview
+    KnowledgeSourceIngestionParameters:
+      type: object
+      properties:
+        content_extraction_mode:
+          anyOf:
+            - $ref: '#/components/schemas/KnowledgeSourceContentExtractionMode'
+            - type: 'null'
+          description: The content extraction mode.
+        embedding_model:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: The project embedding deployment name.
+        embedding_model_name:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: The actual backing model name for the embedding deployment.
+        chat_completion_model:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: The project chat completion deployment name.
+        chat_completion_model_name:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: The actual backing model name for the chat completion deployment.
+      description: Deployment/model pairs and content extraction settings for managed Blob ingestion.
+      x-ms-foundry-meta:
+        required_previews:
+          - Knowledge=V1Preview
+    KnowledgeSourceInput:
+      anyOf:
+        - $ref: '#/components/schemas/FileKnowledgeSource'
+        - $ref: '#/components/schemas/AzureBlobKnowledgeSourceCreate'
+        - $ref: '#/components/schemas/WebKnowledgeSource'
+      description: Source definitions accepted when creating a File, Blob, or Web source.
       x-ms-foundry-meta:
         required_previews:
           - Knowledge=V1Preview
@@ -55991,7 +55973,7 @@ components:
           $ref: '#/components/schemas/KnowledgeSourceKind'
           description: The source kind, when supplied by the selected Search version.
         synchronization_status:
-          type: string
+          $ref: '#/components/schemas/KnowledgeSourceSynchronizationStatus'
           description: Source provisioning/synchronization status. Active does not mean a specific upload is searchable.
         synchronization_interval:
           anyOf:
@@ -56096,6 +56078,18 @@ components:
       x-ms-foundry-meta:
         required_previews:
           - Knowledge=V1Preview
+    KnowledgeSourceSynchronizationStatus:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - creating
+            - active
+            - deleting
+      description: Source provisioning and synchronization states.
+      x-ms-foundry-meta:
+        required_previews:
+          - Knowledge=V1Preview
     KnowledgeSourceUpdate:
       type: object
       properties:
@@ -56115,7 +56109,7 @@ components:
           description: File embedding deployment, when supplied. Must match the saved value.
         content_extraction_mode:
           anyOf:
-            - type: string
+            - $ref: '#/components/schemas/KnowledgeSourceContentExtractionMode'
             - type: 'null'
           description: The content extraction mode used during file ingestion.
         azure_blob_parameters:
@@ -107301,25 +107295,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/KnowledgeSource'
       description: A managed web knowledge source.
-      x-ms-foundry-meta:
-        required_previews:
-          - Knowledge=V1Preview
-    WebKnowledgeSourceCreate:
-      type: object
-      required:
-        - kind
-      properties:
-        kind:
-          type: string
-          enum:
-            - web
-          description: The source kind.
-        web_parameters:
-          $ref: '#/components/schemas/WebKnowledgeSourceParameters'
-          description: Web domain configuration. Omit or supply an empty object to apply no domain allow/block restrictions.
-      allOf:
-        - $ref: '#/components/schemas/KnowledgeSourceCreate'
-      description: A Web source being created with optional domain settings.
       x-ms-foundry-meta:
         required_previews:
           - Knowledge=V1Preview
