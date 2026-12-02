@@ -14,11 +14,6 @@ on: # zizmor: ignore[dangerous-triggers] Fork PR updates require this; only base
         description: "PR head SHA evaluated by the dispatching Update Labels run"
         required: true
         type: string
-      sync_statuses:
-        description: "Also reconcile monitored check statuses (set true for manual backfill)"
-        required: false
-        default: false
-        type: boolean
   workflow_run:
     workflows:
       - "Breaking Change(Cross-Version) - Analyze Code"

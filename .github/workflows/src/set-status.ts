@@ -122,9 +122,7 @@ export function shouldSyncStatusesForEvent(
   }
 
   if (context.eventName === "workflow_dispatch") {
-    const syncStatuses = (context.payload as WebhookEvent<"workflow-dispatch">).inputs
-      ?.sync_statuses;
-    return syncStatuses === true || syncStatuses === "true";
+    return true;
   }
 
   return false;
@@ -297,7 +295,7 @@ type DesiredCommitStatus = {
 
 function isSameFailedRunTarget(
   existing: LatestCommitStatus | undefined,
-  runHtmlUrl: string,
+  run: WorkflowRuns[0],
   expectedState: string,
   expectedDescription: string | undefined,
 ): boolean {
@@ -308,7 +306,20 @@ function isSameFailedRunTarget(
     return false;
   }
   const url = existing.target_url ?? "";
-  return url === runHtmlUrl || url.startsWith(`${runHtmlUrl}/job/`);
+  if (url === run.html_url) {
+    return true;
+  }
+  if (!url.startsWith(`${run.html_url}/job/`)) {
+    return false;
+  }
+  // Rerunning a workflow preserves run.html_url while creating new job IDs. Only reuse a
+  // job-specific link when the status was recorded at or after the latest run attempt update.
+  const runUpdatedMs = Date.parse(run.updated_at);
+  const existingUpdatedMs = Date.parse(existing.updated_at);
+  if (!Number.isFinite(runUpdatedMs) || !Number.isFinite(existingUpdatedMs)) {
+    return (run.run_attempt ?? 1) === 1;
+  }
+  return existingUpdatedMs >= runUpdatedMs;
 }
 
 async function resolveDesiredStatus({
@@ -379,7 +390,7 @@ async function resolveDesiredStatus({
     if (run.conclusion === CheckConclusion.FAILURE) {
       if (
         skipUnchanged &&
-        isSameFailedRunTarget(existing, run.html_url, expectedState, expectedDescription)
+        isSameFailedRunTarget(existing, run, expectedState, expectedDescription)
       ) {
         target_url = existing?.target_url ?? run.html_url;
       } else {

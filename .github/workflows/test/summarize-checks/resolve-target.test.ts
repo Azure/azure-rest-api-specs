@@ -14,6 +14,9 @@ describe("resolveSummarizeChecksTarget", () => {
   it("resolves PR number and head SHA from pull_request_target events", async () => {
     const github = createMockGithub();
     const core = createMockCore();
+    github.rest.pulls.get.mockResolvedValue({
+      data: { state: "open", head: { sha: fullGitSha } },
+    });
     const context = Object.assign(createMockContext(), {
       eventName: "pull_request_target",
       repo: { owner: "Azure", repo: "azure-rest-api-specs" },
@@ -39,6 +42,9 @@ describe("resolveSummarizeChecksTarget", () => {
   it("resolves PR number and head SHA from workflow_dispatch inputs", async () => {
     const github = createMockGithub();
     const core = createMockCore();
+    github.rest.pulls.get.mockResolvedValue({
+      data: { state: "open", head: { sha: fullGitSha } },
+    });
     const context = Object.assign(createMockContext(), {
       eventName: "workflow_dispatch",
       repo: { owner: "Azure", repo: "azure-rest-api-specs" },
@@ -58,6 +64,35 @@ describe("resolveSummarizeChecksTarget", () => {
     });
     expect(core.setOutput).toHaveBeenCalledWith("issue_number", 123);
     expect(core.setOutput).toHaveBeenCalledWith("head_sha", fullGitSha);
+  });
+
+  it("skips stale head SHAs and closed PRs before entering the concurrency group", async () => {
+    const github = createMockGithub();
+    const core = createMockCore();
+    const newerSha = "b".repeat(40);
+    github.rest.pulls.get.mockResolvedValue({
+      data: { state: "open", head: { sha: newerSha } },
+    });
+    const staleContext = Object.assign(createMockContext(), {
+      eventName: "workflow_dispatch",
+      repo: { owner: "Azure", repo: "azure-rest-api-specs" },
+      payload: {
+        repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+        inputs: { pr_number: "123", head_sha: fullGitSha },
+      },
+    });
+
+    expect(
+      await resolveSummarizeChecksTarget({ github, context: staleContext, core }),
+    ).toBeUndefined();
+    expect(core.setOutput).toHaveBeenCalledWith("issue_number", "");
+
+    github.rest.pulls.get.mockResolvedValue({
+      data: { state: "closed", head: { sha: fullGitSha } },
+    });
+    expect(
+      await resolveSummarizeChecksTarget({ github, context: staleContext, core }),
+    ).toBeUndefined();
   });
 
   it("warns and emits empty outputs when a workflow_run has no PR correlation", async () => {

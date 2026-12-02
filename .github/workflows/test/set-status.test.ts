@@ -669,6 +669,7 @@ describe("syncMonitoredStatusesImpl", () => {
             state: CommitStatusState.FAILURE,
             description: null,
             target_url: "https://test.com/actions/runs/888/job/999?pr=123",
+            updated_at: "2026-01-01T00:05:00Z",
           },
         ],
         total_count: 1,
@@ -720,36 +721,77 @@ describe("syncMonitoredStatusesImpl", () => {
     });
   });
 
-  it("syncs statuses on open PR, non-skipped workflow_run, and explicit backfill workflow_dispatch", () => {
+  it("refreshes the failed-job link when a failed workflow is rerun", async () => {
+    const core = createMockCore();
+    const github = createMockGithub();
+    github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+      data: [
+        {
+          id: 888,
+          run_attempt: 2,
+          name: "Swagger ModelValidation - Analyze Code",
+          status: CheckStatus.COMPLETED,
+          conclusion: CheckConclusion.FAILURE,
+          updated_at: "2026-01-01T01:00:00Z",
+          html_url: "https://test.com/actions/runs/888",
+        },
+      ],
+    });
+    github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({ data: [] });
+    github.rest.actions.listJobsForWorkflowRun.mockResolvedValue({
+      data: [
+        {
+          conclusion: CheckConclusion.FAILURE,
+          html_url: "https://test.com/actions/runs/888/job/1001",
+        },
+      ],
+    });
+    github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
+      data: {
+        statuses: [
+          {
+            context: "Swagger ModelValidation",
+            state: CommitStatusState.FAILURE,
+            description: null,
+            target_url: "https://test.com/actions/runs/888/job/999?pr=123",
+            updated_at: "2026-01-01T00:05:00Z",
+          },
+        ],
+        total_count: 1,
+      },
+    });
+
+    const result = await syncMonitoredStatusesImpl({
+      owner: "test-owner",
+      repo: "test-repo",
+      head_sha: fullGitSha,
+      issue_number: 123,
+      target_url: "https://test.com/current-run",
+      github,
+      core,
+      checks: MONITORED_STATUS_CHECKS.filter(
+        (c) => c.requiredStatusName === "Swagger ModelValidation",
+      ),
+    });
+
+    expect(github.rest.actions.listJobsForWorkflowRun).toHaveBeenCalledTimes(1);
+    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith({
+      owner: "test-owner",
+      repo: "test-repo",
+      sha: fullGitSha,
+      state: CommitStatusState.FAILURE,
+      context: "Swagger ModelValidation",
+      target_url: "https://test.com/actions/runs/888/job/1001?pr=123",
+    });
+    expect(result.changedContexts).toEqual(["Swagger ModelValidation"]);
+  });
+
+  it("syncs statuses on open PR, non-skipped workflow_run, and workflow_dispatch events", () => {
     expect(
       shouldSyncStatusesForEvent(
         Object.assign(createMockContext(), {
           eventName: "workflow_dispatch",
           payload: {},
-        }),
-      ),
-    ).toBe(false);
-    expect(
-      shouldSyncStatusesForEvent(
-        Object.assign(createMockContext(), {
-          eventName: "workflow_dispatch",
-          payload: { inputs: { sync_statuses: "false" } },
-        }),
-      ),
-    ).toBe(false);
-    expect(
-      shouldSyncStatusesForEvent(
-        Object.assign(createMockContext(), {
-          eventName: "workflow_dispatch",
-          payload: { inputs: { sync_statuses: "true" } },
-        }),
-      ),
-    ).toBe(true);
-    expect(
-      shouldSyncStatusesForEvent(
-        Object.assign(createMockContext(), {
-          eventName: "workflow_dispatch",
-          payload: { inputs: { sync_statuses: true } },
         }),
       ),
     ).toBe(true);

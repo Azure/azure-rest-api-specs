@@ -39,6 +39,28 @@ export async function resolveSummarizeChecksTarget({
     return undefined;
   }
 
+  // Filter out closed PRs and delayed events for superseded commits before entering the
+  // PR concurrency group so a stale-head run can never evict a pending current-head run.
+  const { data: pr } = await github.rest.pulls.get({
+    owner,
+    repo,
+    pull_number: issue_number,
+  });
+  if (pr.state !== "open") {
+    core.info(`PR #${issue_number} is ${pr.state}; skipping Summarize Checks.`);
+    core.setOutput("issue_number", "");
+    core.setOutput("head_sha", "");
+    return undefined;
+  }
+  if (head_sha && pr.head.sha !== head_sha) {
+    core.info(
+      `Skipping stale head ${head_sha} for PR #${issue_number}; live head is ${pr.head.sha}.`,
+    );
+    core.setOutput("issue_number", "");
+    core.setOutput("head_sha", "");
+    return undefined;
+  }
+
   core.setOutput("issue_number", issue_number);
   core.setOutput("head_sha", head_sha || "");
   return { owner, repo, issue_number, head_sha };
