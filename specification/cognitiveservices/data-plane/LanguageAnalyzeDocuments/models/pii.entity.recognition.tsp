@@ -772,15 +772,19 @@ union PiiCategories {
   /** UA Passport Number International */
   UAPassportNumberInternational: "UAPassportNumberInternational",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Organization */
   Organization: "Organization",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Email */
   Email: "Email",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** URL */
   URL: "URL",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Age */
   Age: "Age",
 
@@ -790,12 +794,15 @@ union PiiCategories {
   /** IP Address */
   IPAddress: "IPAddress",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Date */
   Date: "Date",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Person */
   Person: "Person",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Address */
   Address: "Address",
 }

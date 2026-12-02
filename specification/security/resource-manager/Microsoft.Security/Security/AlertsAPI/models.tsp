@@ -18,21 +18,25 @@ namespace AlertsAPI;
 union AlertSeverity {
   string,
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Informational
    */
   Informational: "Informational",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Low
    */
   Low: "Low",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Medium
    */
   Medium: "Medium",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * High
    */
@@ -45,6 +49,7 @@ union AlertSeverity {
 union Intent {
   string,
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Unknown
    */
@@ -132,11 +137,13 @@ union Intent {
 union ResourceIdentifierType {
   string,
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * AzureResource
    */
   AzureResource: "AzureResource",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * LogAnalytics
    */
@@ -188,46 +195,55 @@ union Kind {
 union BundleType {
   string,
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * AppServices
    */
   AppServices: "AppServices",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * DNS
    */
   DNS: "DNS",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * KeyVaults
    */
   KeyVaults: "KeyVaults",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * KubernetesService
    */
   KubernetesService: "KubernetesService",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * ResourceManager
    */
   ResourceManager: "ResourceManager",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * SqlServers
    */
   SqlServers: "SqlServers",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * StorageAccounts
    */
   StorageAccounts: "StorageAccounts",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * VirtualMachines
    */
   VirtualMachines: "VirtualMachines",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * CosmosDbs
    */

@@ -18,71 +18,85 @@ namespace AssessmentAPI;
 union Tactics {
   string,
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Reconnaissance
    */
   Reconnaissance: "Reconnaissance",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Resource Development
    */
   `Resource Development`: "Resource Development",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Initial Access
    */
   `Initial Access`: "Initial Access",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Execution
    */
   Execution: "Execution",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Persistence
    */
   Persistence: "Persistence",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Privilege Escalation
    */
   `Privilege Escalation`: "Privilege Escalation",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Defense Evasion
    */
   `Defense Evasion`: "Defense Evasion",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Credential Access
    */
   `Credential Access`: "Credential Access",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Discovery
    */
   Discovery: "Discovery",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Lateral Movement
    */
   `Lateral Movement`: "Lateral Movement",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Collection
    */
   Collection: "Collection",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Command and Control
    */
   `Command and Control`: "Command and Control",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Exfiltration
    */
   Exfiltration: "Exfiltration",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Impact
    */
@@ -95,521 +109,625 @@ union Tactics {
 union Techniques {
   string,
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Abuse Elevation Control Mechanism
    */
   `Abuse Elevation Control Mechanism`: "Abuse Elevation Control Mechanism",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Access Token Manipulation
    */
   `Access Token Manipulation`: "Access Token Manipulation",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Account Discovery
    */
   `Account Discovery`: "Account Discovery",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Account Manipulation
    */
   `Account Manipulation`: "Account Manipulation",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Active Scanning
    */
   `Active Scanning`: "Active Scanning",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Application Layer Protocol
    */
   `Application Layer Protocol`: "Application Layer Protocol",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Audio Capture
    */
   `Audio Capture`: "Audio Capture",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Boot or Logon Autostart Execution
    */
   `Boot or Logon Autostart Execution`: "Boot or Logon Autostart Execution",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Boot or Logon Initialization Scripts
    */
   `Boot or Logon Initialization Scripts`: "Boot or Logon Initialization Scripts",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Brute Force
    */
   `Brute Force`: "Brute Force",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Cloud Infrastructure Discovery
    */
   `Cloud Infrastructure Discovery`: "Cloud Infrastructure Discovery",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Cloud Service Dashboard
    */
   `Cloud Service Dashboard`: "Cloud Service Dashboard",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Cloud Service Discovery
    */
   `Cloud Service Discovery`: "Cloud Service Discovery",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Command and Scripting Interpreter
    */
   `Command and Scripting Interpreter`: "Command and Scripting Interpreter",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Compromise Client Software Binary
    */
   `Compromise Client Software Binary`: "Compromise Client Software Binary",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Compromise Infrastructure
    */
   `Compromise Infrastructure`: "Compromise Infrastructure",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Container and Resource Discovery
    */
   `Container and Resource Discovery`: "Container and Resource Discovery",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Create Account
    */
   `Create Account`: "Create Account",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Create or Modify System Process
    */
   `Create or Modify System Process`: "Create or Modify System Process",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Credentials from Password Stores
    */
   `Credentials from Password Stores`: "Credentials from Password Stores",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Data Destruction
    */
   `Data Destruction`: "Data Destruction",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Data Encrypted for Impact
    */
   `Data Encrypted for Impact`: "Data Encrypted for Impact",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Data from Cloud Storage Object
    */
   `Data from Cloud Storage Object`: "Data from Cloud Storage Object",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Data from Configuration Repository
    */
   `Data from Configuration Repository`: "Data from Configuration Repository",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Data from Information Repositories
    */
   `Data from Information Repositories`: "Data from Information Repositories",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Data from Local System
    */
   `Data from Local System`: "Data from Local System",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Data Manipulation
    */
   `Data Manipulation`: "Data Manipulation",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Data Staged
    */
   `Data Staged`: "Data Staged",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Defacement
    */
   Defacement: "Defacement",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Deobfuscate/Decode Files or Information
    */
   `Deobfuscate/Decode Files or Information`: "Deobfuscate/Decode Files or Information",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Disk Wipe
    */
   `Disk Wipe`: "Disk Wipe",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Domain Trust Discovery
    */
   `Domain Trust Discovery`: "Domain Trust Discovery",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Drive-by Compromise
    */
   `Drive-by Compromise`: "Drive-by Compromise",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Dynamic Resolution
    */
   `Dynamic Resolution`: "Dynamic Resolution",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Endpoint Denial of Service
    */
   `Endpoint Denial of Service`: "Endpoint Denial of Service",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Event Triggered Execution
    */
   `Event Triggered Execution`: "Event Triggered Execution",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Exfiltration Over Alternative Protocol
    */
   `Exfiltration Over Alternative Protocol`: "Exfiltration Over Alternative Protocol",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Exploit Public-Facing Application
    */
   `Exploit Public-Facing Application`: "Exploit Public-Facing Application",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Exploitation for Client Execution
    */
   `Exploitation for Client Execution`: "Exploitation for Client Execution",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Exploitation for Credential Access
    */
   `Exploitation for Credential Access`: "Exploitation for Credential Access",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Exploitation for Defense Evasion
    */
   `Exploitation for Defense Evasion`: "Exploitation for Defense Evasion",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Exploitation for Privilege Escalation
    */
   `Exploitation for Privilege Escalation`: "Exploitation for Privilege Escalation",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Exploitation of Remote Services
    */
   `Exploitation of Remote Services`: "Exploitation of Remote Services",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * External Remote Services
    */
   `External Remote Services`: "External Remote Services",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Fallback Channels
    */
   `Fallback Channels`: "Fallback Channels",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * File and Directory Discovery
    */
   `File and Directory Discovery`: "File and Directory Discovery",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Gather Victim Network Information
    */
   `Gather Victim Network Information`: "Gather Victim Network Information",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Hide Artifacts
    */
   `Hide Artifacts`: "Hide Artifacts",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Hijack Execution Flow
    */
   `Hijack Execution Flow`: "Hijack Execution Flow",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Impair Defenses
    */
   `Impair Defenses`: "Impair Defenses",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Implant Container Image
    */
   `Implant Container Image`: "Implant Container Image",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Indicator Removal on Host
    */
   `Indicator Removal on Host`: "Indicator Removal on Host",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Indirect Command Execution
    */
   `Indirect Command Execution`: "Indirect Command Execution",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Ingress Tool Transfer
    */
   `Ingress Tool Transfer`: "Ingress Tool Transfer",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Input Capture
    */
   `Input Capture`: "Input Capture",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Inter-Process Communication
    */
   `Inter-Process Communication`: "Inter-Process Communication",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Lateral Tool Transfer
    */
   `Lateral Tool Transfer`: "Lateral Tool Transfer",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Man-in-the-Middle
    */
   `Man-in-the-Middle`: "Man-in-the-Middle",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Masquerading
    */
   Masquerading: "Masquerading",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Modify Authentication Process
    */
   `Modify Authentication Process`: "Modify Authentication Process",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Modify Registry
    */
   `Modify Registry`: "Modify Registry",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Network Denial of Service
    */
   `Network Denial of Service`: "Network Denial of Service",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Network Service Scanning
    */
   `Network Service Scanning`: "Network Service Scanning",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Network Sniffing
    */
   `Network Sniffing`: "Network Sniffing",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Non-Application Layer Protocol
    */
   `Non-Application Layer Protocol`: "Non-Application Layer Protocol",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Non-Standard Port
    */
   `Non-Standard Port`: "Non-Standard Port",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Obtain Capabilities
    */
   `Obtain Capabilities`: "Obtain Capabilities",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Obfuscated Files or Information
    */
   `Obfuscated Files or Information`: "Obfuscated Files or Information",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Office Application Startup
    */
   `Office Application Startup`: "Office Application Startup",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * OS Credential Dumping
    */
   `OS Credential Dumping`: "OS Credential Dumping",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Permission Groups Discovery
    */
   `Permission Groups Discovery`: "Permission Groups Discovery",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Phishing
    */
   Phishing: "Phishing",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Pre-OS Boot
    */
   `Pre-OS Boot`: "Pre-OS Boot",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Process Discovery
    */
   `Process Discovery`: "Process Discovery",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Process Injection
    */
   `Process Injection`: "Process Injection",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Protocol Tunneling
    */
   `Protocol Tunneling`: "Protocol Tunneling",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Proxy
    */
   Proxy: "Proxy",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Query Registry
    */
   `Query Registry`: "Query Registry",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Remote Access Software
    */
   `Remote Access Software`: "Remote Access Software",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Remote Service Session Hijacking
    */
   `Remote Service Session Hijacking`: "Remote Service Session Hijacking",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Remote Services
    */
   `Remote Services`: "Remote Services",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Remote System Discovery
    */
   `Remote System Discovery`: "Remote System Discovery",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Resource Hijacking
    */
   `Resource Hijacking`: "Resource Hijacking",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Scheduled Task/Job
    */
   `Scheduled Task/Job`: "Scheduled Task/Job",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Screen Capture
    */
   `Screen Capture`: "Screen Capture",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Search Victim-Owned Websites
    */
   `Search Victim-Owned Websites`: "Search Victim-Owned Websites",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Server Software Component
    */
   `Server Software Component`: "Server Software Component",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Service Stop
    */
   `Service Stop`: "Service Stop",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Signed Binary Proxy Execution
    */
   `Signed Binary Proxy Execution`: "Signed Binary Proxy Execution",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Software Deployment Tools
    */
   `Software Deployment Tools`: "Software Deployment Tools",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * SQL Stored Procedures
    */
   `SQL Stored Procedures`: "SQL Stored Procedures",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Steal or Forge Kerberos Tickets
    */
   `Steal or Forge Kerberos Tickets`: "Steal or Forge Kerberos Tickets",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Subvert Trust Controls
    */
   `Subvert Trust Controls`: "Subvert Trust Controls",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Supply Chain Compromise
    */
   `Supply Chain Compromise`: "Supply Chain Compromise",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * System Information Discovery
    */
   `System Information Discovery`: "System Information Discovery",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Taint Shared Content
    */
   `Taint Shared Content`: "Taint Shared Content",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Traffic Signaling
    */
   `Traffic Signaling`: "Traffic Signaling",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Transfer Data to Cloud Account
    */
   `Transfer Data to Cloud Account`: "Transfer Data to Cloud Account",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Trusted Relationship
    */
   `Trusted Relationship`: "Trusted Relationship",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Unsecured Credentials
    */
   `Unsecured Credentials`: "Unsecured Credentials",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * User Execution
    */
   `User Execution`: "User Execution",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Valid Accounts
    */
   `Valid Accounts`: "Valid Accounts",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Windows Management Instrumentation
    */
   `Windows Management Instrumentation`: "Windows Management Instrumentation",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * File and Directory Permissions Modification
    */
@@ -622,36 +740,43 @@ union Techniques {
 union Categories {
   string,
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Compute
    */
   Compute: "Compute",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Networking
    */
   Networking: "Networking",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Data
    */
   Data: "Data",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * IdentityAndAccess
    */
   IdentityAndAccess: "IdentityAndAccess",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * IoT
    */
   IoT: "IoT",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Container
    */
   Container: "Container",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * AppServices
    */
@@ -664,16 +789,19 @@ union Categories {
 union UserImpact {
   string,
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Low
    */
   Low: "Low",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Moderate
    */
   Moderate: "Moderate",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * High
    */
@@ -686,16 +814,19 @@ union UserImpact {
 union ImplementationEffort {
   string,
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Low
    */
   Low: "Low",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Moderate
    */
   Moderate: "Moderate",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * High
    */
@@ -708,41 +839,49 @@ union ImplementationEffort {
 union Threats {
   string,
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * accountBreach
    */
   accountBreach: "accountBreach",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * dataExfiltration
    */
   dataExfiltration: "dataExfiltration",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * dataSpillage
    */
   dataSpillage: "dataSpillage",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * maliciousInsider
    */
   maliciousInsider: "maliciousInsider",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * elevationOfPrivilege
    */
   elevationOfPrivilege: "elevationOfPrivilege",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * threatResistance
    */
   threatResistance: "threatResistance",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * missingCoverage
    */
   missingCoverage: "missingCoverage",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * denialOfService
    */
@@ -839,26 +978,31 @@ union AssessmentStatusCode {
 union RiskLevel {
   string,
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * None
    */
   None: "None",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Low
    */
   Low: "Low",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Medium
    */
   Medium: "Medium",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * High
    */
   High: "High",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Critical
    */

@@ -724,6 +724,7 @@ model DatasetV2 {
   /** The user who last modified this dataset. */
   modifiedBy?: User;
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Properties. */
   properties?: Record<string>;
 

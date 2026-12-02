@@ -601,46 +601,55 @@ namespace Microsoft.EventHub {
    */
   #suppress "@azure-tools/typespec-azure-core/no-enum" "This is a fixed enum from the original OpenAPI specification. Changing to an extensible union would be a breaking change for existing clients."
   enum EventHubEntityStatus {
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     /**
      * Unknown
      */
     Unknown,
 
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     /**
      * Active
      */
     Active,
 
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     /**
      * Disabled
      */
     Disabled,
 
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     /**
      * Restoring
      */
     Restoring,
 
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     /**
      * SendDisabled
      */
     SendDisabled,
 
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     /**
      * ReceiveDisabled
      */
     ReceiveDisabled,
 
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     /**
      * Creating
      */
     Creating,
 
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     /**
      * Deleting
      */
     Deleting,
 
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     /**
      * Renaming
      */

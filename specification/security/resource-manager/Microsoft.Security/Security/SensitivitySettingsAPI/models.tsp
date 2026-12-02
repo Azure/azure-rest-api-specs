@@ -19,21 +19,25 @@ namespace SensitivitySettingsAPI;
 union MipIntegrationStatus {
   string,
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Ok
    */
   Ok: "Ok",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * noConsent
    */
   noConsent: "noConsent",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * noAutoLabelingRules
    */
   noAutoLabelingRules: "noAutoLabelingRules",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * noMipLabels
    */

@@ -17,6 +17,7 @@ namespace ActionGroupsApi;
 union IncidentManagementService {
   string,
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Icm
    */
