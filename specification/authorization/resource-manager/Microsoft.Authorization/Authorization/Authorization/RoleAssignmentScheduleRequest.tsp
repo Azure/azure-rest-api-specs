@@ -73,6 +73,7 @@ interface RoleAssignmentScheduleRequests {
   /**
    * Cancels a pending role assignment schedule request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published role assignment schedule request cancel operation returns HTTP 200 without a response body."
   @tag("RoleAssignmentScheduleRequests")
   cancel is Extension.ActionSync<
     Extension.ScopeParameter,
