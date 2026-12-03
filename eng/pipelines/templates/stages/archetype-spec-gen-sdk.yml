@@ -404,6 +404,7 @@ stages:
                   exit 0
                 workingDirectory: $(SdkRepoDirectory)
                 displayName: "Skip commit-SHA-only tsp-location.yaml changes"
+                condition: and(succeeded(), eq(variables['Agent.JobStatus'], 'Succeeded'))
                 env:
                   GH_TOKEN: $(GH_TOKEN)
                   SPEC_REPO: $(SpecRepoOwner)/$(SpecRepoName)
