@@ -280,6 +280,32 @@ using PureStorage.Block;
   "PureStorageBlockVolumeOverwriteContent",
   "csharp"
 );
+@@clientName(
+  AzureVolumeProperties,
+  "PureStorageBlockVolumeProperties",
+  "csharp"
+);
+@@clientName(
+  DestroyedStateProperties.eradicationTimestamp,
+  "EradicatedOn",
+  "csharp"
+);
+@@alternateType(
+  LatestLinkedSaaSResponse.saaSResourceId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  LinkSaaSRequest.saaSResourceId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@clientName(
+  PlatformConsoleSubnet.serviceBackendIps,
+  "ServiceBackendIPs",
+  "csharp"
+);
+@@clientName(VolumeSnapshotInfo, "PureStorageVolumeSnapshot", "csharp");
 @@clientName(PlatformConsoleSettings.enabled, "isEnabled", "csharp");
 @@clientName(PlatformConsoleSettings.gui, "isGui", "csharp");
 @@clientName(PlatformConsoleSettings.api, "isApi", "csharp");
@@ -290,13 +316,18 @@ using PureStorage.Block;
   "csharp"
 );
 @@clientName(
+  StoragePools.configurePlatformConsoleAuth::parameters.config,
+  "configuration",
+  "csharp"
+);
+@@clientName(
   PlatformConsoleAuthType,
   "PlatformConsoleAuthenticationType",
   "csharp"
 );
 @@clientName(
   PlatformConsoleAuthConfig,
-  "PlatformConsoleAuthenticationConfig",
+  "PlatformConsoleAuthenticationConfiguration",
   "csharp"
 );
 @@clientName(
@@ -306,7 +337,7 @@ using PureStorage.Block;
 );
 @@clientName(
   SshPlatformConsoleAuthConfig,
-  "SshPlatformConsoleAuthenticationConfig",
+  "SshPlatformConsoleAuthenticationConfiguration",
   "csharp"
 );
 @@clientName(
