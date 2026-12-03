@@ -42,6 +42,10 @@ interface Microsoft365Publishing {
    * In legacy delegated-user cleanup flows, if the published title is owned by a delegated publisher, the caller must
    * also be authorized to remove that title. This is a conditional legacy ownership requirement, not a universal
    * requirement for all unpublish operations.
+   *
+   * The optional `unpublishUserObjectId` query parameter is used only for service-side validation, not forwarded
+   * to Microsoft 365. In app-token flows, a nonblank value must be a valid GUID other than the empty or system
+   * GUID; otherwise the service returns 400. Delegated-user flows ignore it. Omitting it remains supported.
    */
   @summary("Unpublish an agent from Microsoft 365")
   @post
@@ -50,6 +54,12 @@ interface Microsoft365Publishing {
     {
       /** The name of the agent to unpublish. */
       @path agent_name: string;
+
+      /**
+       * Optional Microsoft Entra user object ID used only for service-side validation in app-token flows.
+       * Ignored in delegated-user flows. Does not change the authenticated identity or grant permissions.
+       */
+      @query unpublishUserObjectId?: string;
     },
     NoContentResponse
   >;
