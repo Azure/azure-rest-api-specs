@@ -14,10 +14,10 @@ namespace Microsoft.EdgeOperator;
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "The SDK entrypoint client.tsp applies the C# CollectLogsContent override without changing the REST model name."
 model CollectLogsRequest {
   /** The start of the log collection time range, in UTC. */
-  fromDate: utcDateTime;
+  logRangeStartTime: utcDateTime;
 
-  /** The end of the log collection time range, in UTC. Must be later than fromDate. */
-  toDate: utcDateTime;
+  /** The end of the log collection time range, in UTC. Must be later than logRangeStartTime. */
+  logRangeEndTime: utcDateTime;
 
   /** The roles to collect logs from. Omit to use the service's default role selection. */
   filterRoles?: string[];
@@ -27,10 +27,10 @@ model CollectLogsRequest {
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "The SDK entrypoint client.tsp applies the C# CollectLogsIndirectContent override without changing the REST model name."
 model CollectLogsIndirectRequest {
   /** The start of the log collection time range, in UTC. */
-  fromDate: utcDateTime;
+  logRangeStartTime: utcDateTime;
 
-  /** The end of the log collection time range, in UTC. Must be later than fromDate. */
-  toDate: utcDateTime;
+  /** The end of the log collection time range, in UTC. Must be later than logRangeStartTime. */
+  logRangeEndTime: utcDateTime;
 
   /**
    * The absolute UNC path to the destination file share where the collected logs
@@ -119,15 +119,15 @@ model LogCollectionProperties {
 
   /** The job start time in UTC, when available. */
   @visibility(Lifecycle.Read)
-  startTime?: utcDateTime;
+  jobStartTime?: utcDateTime;
 
   /** The job completion time in UTC, when available. */
   @visibility(Lifecycle.Read)
-  endTime?: utcDateTime;
+  jobEndTime?: utcDateTime;
 
   /** The collection start time in UTC, when available in job history. */
   @visibility(Lifecycle.Read)
-  collectionTime?: utcDateTime;
+  collectionStartTime?: utcDateTime;
 
   /** The collection completion time in UTC, when available in job history. */
   @visibility(Lifecycle.Read)
@@ -135,11 +135,11 @@ model LogCollectionProperties {
 
   /** The requested start of the log time range in UTC, when available in job history. */
   @visibility(Lifecycle.Read)
-  fromDate?: utcDateTime;
+  logRangeStartTime?: utcDateTime;
 
   /** The requested end of the log time range in UTC, when available in job history. */
   @visibility(Lifecycle.Read)
-  toDate?: utcDateTime;
+  logRangeEndTime?: utcDateTime;
 
   /** The job type, when available in job history. */
   @visibility(Lifecycle.Read)
@@ -192,7 +192,7 @@ model LogCollectionHistoryParameters {
    * so this is a typed parameter rather than an OData $filter expression.
    */
   @query
-  fromDate: utcDateTime;
+  logRangeStartTime: utcDateTime;
 }
 
 /** A page of log collection job history. The service currently returns all matching jobs in a single page. */
