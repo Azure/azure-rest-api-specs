@@ -60,6 +60,13 @@ input-file:
 directive:
   - suppress: PatchBodyParametersSchema
     from: openapi.json
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/sandboxGroups/{sandboxGroupName}"].patch.parameters[4].schema.properties.properties
+    reason: |
+      Omitting encryption preserves the existing configuration. When supplied,
+      encryption replaces the whole configuration and requires the keySource
+      discriminator to determine whether customerManagedKeyEncryption is required.
+  - suppress: PatchBodyParametersSchema
+    from: openapi.json
     where:
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}"].patch.parameters[4].schema
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}"].patch.parameters[4].schema.properties.properties

@@ -136,9 +136,9 @@ model SandboxGroupPatchProperties {
   @added(Versions.v2026_11_01_preview)
   telemetryConfig?: OptionalProperties<SandboxGroupTelemetryConfig>;
 
-  /** Encryption-at-rest configuration. Omit to preserve the current configuration; a supplied configuration replaces it. Encryption cannot be added to or removed from an existing sandbox group. */
+  /** Encryption-at-rest configuration. Omit to preserve the current configuration. To replace it, specify keySource and, when keySource is CustomerManaged, customerManagedKeyEncryption. Encryption cannot be added to or removed from an existing sandbox group. */
   @added(Versions.v2026_11_01_preview)
-  encryption?: OptionalProperties<SandboxGroupEncryption>;
+  encryption?: SandboxGroupEncryption;
 }
 
 /** Encryption-at-rest configuration for a sandbox group. */
