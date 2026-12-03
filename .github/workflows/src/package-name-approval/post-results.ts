@@ -10,7 +10,7 @@ import type { Core, GitHub, GitHubScriptArgs } from "@azure-tools/github-core/gi
 import { loadApproversConfig } from "./approvers.ts";
 import { buildApprovalResetComment } from "../label-policy-comments.ts";
 import { ALLOWED_BOT_LOGINS } from "./policy.ts";
-import { removeLabelIfPresent } from "./labels.ts";
+import { removeLabelIfPresent } from "@azure-tools/github-core/label";
 
 const FormatValidationResultSchema = z.object({
   valid: z.boolean(),
