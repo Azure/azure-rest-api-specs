@@ -558,6 +558,18 @@ union DnsEndpointType {
   Standard: "Standard",
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   AzureDnsZone: "AzureDnsZone",
+
+  /** Endpoints bound to the storage account's tenant. */
+  @added(Versions.v2026_12_01)
+  TenantBound: "TenantBound",
+
+  /** Endpoints bound to the storage account's subscription. */
+  @added(Versions.v2026_12_01)
+  SubscriptionBound: "SubscriptionBound",
+
+  /** Endpoints bound to the storage account's resource group. */
+  @added(Versions.v2026_12_01)
+  ResourceGroupBound: "ResourceGroupBound",
 }
 
 /**
