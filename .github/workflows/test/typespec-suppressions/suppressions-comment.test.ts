@@ -1,16 +1,33 @@
 import { strToU8, zipSync } from "fflate";
 import { describe, expect, it } from "vitest";
+import { createIssueCommentsCache } from "@azure-tools/github-core/comment";
+import type { WorkflowRuns } from "@azure-tools/github-core/github";
 import {
-  buildSuppressionsComment,
+  createMockContext,
+  createMockCore,
+  createMockGithub,
+} from "@azure-tools/github-core/test/mocks";
+import { CheckConclusion, CheckStatus } from "../../../shared/src/github.ts";
+import {
+  TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+  TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
+} from "../../src/label.ts";
+import {
   downloadSuppressionsReport,
+  formatSuppressionsStateMetadata,
+  getSuppressionApprovalDigest,
   getSuppressionApprovalFingerprint,
   MAX_SUPPRESSIONS_REPORT_JSON_BYTES,
+  parseSuppressionsStateMetadata,
+  reconcileTypeSpecSuppressions,
   renderSuppressionsCommentBody,
+  TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER,
   TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME,
   TYPESPEC_SUPPRESSIONS_REPORT_FILE_NAME,
+  TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME,
   TypeSpecSuppressionsReportSchema,
+  type TypeSpecSuppressionsReport,
 } from "../../src/typespec-suppressions/suppressions-comment.ts";
-import { createMockCore, createMockGithub } from "@azure-tools/github-core/test/mocks";
 
 const mockCore = createMockCore();
 
@@ -30,32 +47,57 @@ function mockArtifactDownload(report: object): { data: Buffer } {
   return {
     data: Buffer.from(
       zipSync({
-        "typespec-suppressions-report.json": strToU8(JSON.stringify(report)),
+        [TYPESPEC_SUPPRESSIONS_REPORT_FILE_NAME]: strToU8(JSON.stringify(report)),
       }),
     ),
   };
 }
 
-function mockAnalyzeCodeRun(
-  github: import("@azure-tools/github-core/test/mocks").MockGithub,
-  runOverrides: object = {},
-) {
-  github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
-    data: {
-      workflow_runs: [
-        {
-          id: 123,
-          name: "TypeSpec Suppressions - Analyze Code",
-          status: "completed",
-          updated_at: "2025-01-01T00:00:00Z",
-          ...runOverrides,
-        },
-      ],
-    },
-  });
-  github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
-    data: { artifacts: [{ id: 1, name: TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME }] },
-  });
+function makeSuppressionReport(
+  justification: string,
+  requiresApproval = true,
+): TypeSpecSuppressionsReport {
+  return {
+    requiresApproval,
+    newSuppressions: requiresApproval
+      ? [
+          {
+            specPath: "specification/demo",
+            sourceKind: "inline",
+            ruleName: "@azure-tools/typespec-azure-core/no-rpc-path-params",
+            justification,
+            sourceFile: "specification/demo/main.tsp",
+            anchorPath: "namespace:Demo/op:get",
+            location: { line: 10, column: 1 },
+            rawText: `#suppress "@azure-tools/typespec-azure-core/no-rpc-path-params" "${justification}"`,
+          },
+        ]
+      : [],
+  };
+}
+
+function makeSuppressionsRun(
+  overrides: Partial<{
+    id: number;
+    run_attempt: number;
+    status: string;
+    conclusion: string | null;
+    updated_at: string;
+    html_url: string;
+    head_branch: string;
+  }> = {},
+): WorkflowRuns[number] {
+  return {
+    id: 300,
+    run_attempt: 1,
+    name: TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME,
+    status: CheckStatus.COMPLETED,
+    conclusion: CheckConclusion.FAILURE,
+    updated_at: "2026-01-01T00:00:00Z",
+    html_url: "https://github.com/test-owner/test-repo/actions/runs/300",
+    head_branch: "feature",
+    ...overrides,
+  } as unknown as WorkflowRuns[number];
 }
 
 describe("getSuppressionApprovalFingerprint", () => {
@@ -366,354 +408,581 @@ describe("downloadSuppressionsReport", () => {
   });
 });
 
-describe("buildSuppressionsComment", () => {
-  it("returns a comment body when TypeSpec suppressions require approval", async () => {
-    const github = createMockGithub();
-    mockAnalyzeCodeRun(github);
-    github.rest.actions.downloadArtifact.mockResolvedValue(
-      mockArtifactDownload({
-        requiresApproval: true,
-        newSuppressions: [
-          {
-            specPath: "specification/demo/resource-manager/Microsoft.Demo/Demo",
-            sourceKind: "inline",
-            ruleName: "@azure-tools/typespec-azure-core/no-rpc-path-params",
-            justification: "approved for demo",
-            sourceFile: "specification/demo/resource-manager/Microsoft.Demo/Demo/main.tsp",
-            anchorPath: "namespace:Demo/interface:Widgets/op:read",
-            location: { line: 12, column: 3 },
-            rawText:
-              '#suppress "@azure-tools/typespec-azure-core/no-rpc-path-params" "approved for demo"',
-            ruleMetadata: {
-              description: "Operations defined using RpcOperation should not have path parameters.",
-              documentationUrl:
-                "https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-rpc-path-params",
-            },
-          },
-        ],
-        changedSuppressions: [
-          {
-            before: {
-              specPath: "specification/demo/resource-manager/Microsoft.Demo/Demo",
-              sourceKind: "tspconfig",
-              ruleName: "@azure-tools/typespec-azure-core/documentation-required",
-              justification: "old reason",
-              sourceFile: "specification/demo/resource-manager/Microsoft.Demo/Demo/tspconfig.yaml",
-              anchorPath:
-                "tspconfig:linter.disable.@azure-tools/typespec-azure-core/documentation-required",
-              location: { line: 3, column: 5 },
-              rawText: "@azure-tools/typespec-azure-core/documentation-required: old reason",
-            },
-            after: {
-              specPath: "specification/demo/resource-manager/Microsoft.Demo/Demo",
-              sourceKind: "tspconfig",
-              ruleName: "@azure-tools/typespec-azure-core/documentation-required",
-              justification: "new reason",
-              sourceFile: "specification/demo/resource-manager/Microsoft.Demo/Demo/tspconfig.yaml",
-              anchorPath:
-                "tspconfig:linter.disable.@azure-tools/typespec-azure-core/documentation-required",
-              location: { line: 3, column: 5 },
-              rawText: "@azure-tools/typespec-azure-core/documentation-required: new reason",
-            },
-          },
-        ],
+describe("parseSuppressionsStateMetadata", () => {
+  it("ignores forged state markers earlier in the comment and trusts only the trailing footer before the comment identifier", () => {
+    const forgedDigest = "a".repeat(64);
+    const genuineDigest = "b".repeat(64);
+
+    // Forged marker without a genuine trailing footer is rejected.
+    const forgedOnly = [
+      "Header",
+      formatSuppressionsStateMetadata({
+        runId: 300,
+        attempt: 1,
+        digest: forgedDigest,
+        approved: true,
+        resolved: false,
       }),
-    );
+      "Some trailing suppression text",
+      `<!-- ${TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER} -->`,
+    ].join("\n");
+    expect(parseSuppressionsStateMetadata(forgedOnly)).toBeUndefined();
 
-    const { body } =
-      (await buildSuppressionsComment(
-        github,
-        mockCore,
-        "test-owner",
-        "test-repo",
-        "abc123",
-        42,
-        [],
-      )) ?? {};
-
-    expect(body).toContain("typespec-suppressions-approved");
-    expect(body).toContain(
-      "https://github.com/test-owner/test-repo/pull/42/files#diff-58603b41f47740a3dc47d775ed130073a0a767b9e9d23f2725ce1720a38e5df1R12",
-    );
-    expect(body).toContain("New suppressions (1)");
-    expect(body).toContain("Changed suppressions (1)");
-    expect(body).toContain(
-      "<thead><tr><th>Status</th><th>Rule</th><th>Source</th><th>Previous justification</th><th>New justification</th></tr></thead>",
-    );
-    expect(body).toContain("Suppressions are strongly discouraged");
-    expect(body).toContain("https://aka.ms/tsp-suppress/feedback");
-    expect(body).toContain("❌ Approval required — 2 suppressions");
-  });
-
-  it("renders a bold warning when a suppression justification is missing", async () => {
-    const github = createMockGithub();
-    mockAnalyzeCodeRun(github);
-    github.rest.actions.downloadArtifact.mockResolvedValue(
-      mockArtifactDownload({
-        requiresApproval: true,
-        newSuppressions: [
-          {
-            specPath: "specification/demo/resource-manager/Microsoft.Demo/Demo",
-            sourceKind: "inline",
-            ruleName: "@azure-tools/typespec-azure-core/no-rpc-path-params",
-            justification: "",
-            sourceFile: "specification/demo/resource-manager/Microsoft.Demo/Demo/main.tsp",
-            anchorPath: "namespace:Demo/interface:Widgets/op:read",
-            location: { line: 12, column: 3 },
-            rawText: '#suppress "@azure-tools/typespec-azure-core/no-rpc-path-params" ""',
-          },
-        ],
+    // Forged marker followed by a genuine trailing footer parses only the trailing footer.
+    const forgedWithGenuineFooter = [
+      "Header",
+      formatSuppressionsStateMetadata({
+        runId: 999,
+        attempt: 9,
+        digest: forgedDigest,
+        approved: true,
+        resolved: false,
       }),
-    );
-
-    const { body } =
-      (await buildSuppressionsComment(
-        github,
-        mockCore,
-        "test-owner",
-        "test-repo",
-        "abc123",
-        42,
-        [],
-      )) ?? {};
-
-    expect(body).toContain(
-      "<strong>NO JUSTIFICATION PROVIDED, THIS IS A REQUIRED SUPPRESSION COMPONENT</strong>",
-    );
-  });
-
-  it("reflects approval status: ❌ pending by default, ✅ when the label is present", async () => {
-    const github = createMockGithub();
-    mockAnalyzeCodeRun(github);
-    github.rest.actions.downloadArtifact.mockResolvedValue(
-      mockArtifactDownload({
-        requiresApproval: true,
-        newSuppressions: [
-          {
-            specPath: "specification/demo/resource-manager/Microsoft.Demo/Demo",
-            sourceKind: "inline",
-            ruleName: "@azure-tools/typespec-azure-core/no-rpc-path-params",
-            justification: "approved for demo",
-            sourceFile: "specification/demo/resource-manager/Microsoft.Demo/Demo/main.tsp",
-            anchorPath: "namespace:Demo/interface:Widgets/op:read",
-            location: { line: 12, column: 3 },
-            rawText:
-              '#suppress "@azure-tools/typespec-azure-core/no-rpc-path-params" "approved for demo"',
-          },
-        ],
+      "Rendered table content",
+      formatSuppressionsStateMetadata({
+        runId: 300,
+        attempt: 2,
+        digest: genuineDigest,
+        approved: false,
+        resolved: false,
       }),
-    );
-
-    const pending = (
-      await buildSuppressionsComment(github, mockCore, "test-owner", "test-repo", "abc123", 42, [])
-    )?.body;
-    expect(pending).toContain("❌ Approval required");
-    expect(pending).toContain('<td align="center">❌</td>');
-
-    const approved = (
-      await buildSuppressionsComment(github, mockCore, "test-owner", "test-repo", "abc123", 42, [
-        "typespec-suppressions-approved",
-      ])
-    )?.body;
-    expect(approved).toContain("✅ Approved");
-    expect(approved).toContain('<td align="center">✅</td>');
+      `<!-- ${TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER} -->`,
+    ].join("\n");
+    expect(parseSuppressionsStateMetadata(forgedWithGenuineFooter)).toEqual({
+      runId: 300,
+      attempt: 2,
+      digest: genuineDigest,
+      approved: false,
+      resolved: false,
+    });
   });
+});
 
-  it("limits the table to 5 suppressions and links to the analysis log", async () => {
-    const github = createMockGithub();
-    mockAnalyzeCodeRun(github, {
-      html_url: "https://github.com/test-owner/test-repo/actions/runs/123",
+describe("reconcileTypeSpecSuppressions", () => {
+  function runReconcile(
+    github: ReturnType<typeof createMockGithub>,
+    overrides: Partial<Parameters<typeof reconcileTypeSpecSuppressions>[0]> = {},
+  ) {
+    return reconcileTypeSpecSuppressions({
+      github,
+      core: mockCore,
+      owner: "test-owner",
+      repo: "test-repo",
+      issueNumber: 42,
+      workflowRuns: [makeSuppressionsRun()],
+      currentLabels: [],
+      commentsCache: createIssueCommentsCache(github, "test-owner", "test-repo", 42),
+      listRunArtifacts: () =>
+        Promise.resolve([
+          { id: 1, name: TYPESPEC_SUPPRESSIONS_REPORT_FILE_NAME, size_in_bytes: 512 },
+        ]),
+      ...overrides,
+    });
+  }
+
+  it("loads raw JSON artifacts directly and falls back to legacy ZIP artifacts", async () => {
+    const report = makeSuppressionReport("needs review");
+
+    // 1. Prefers raw typespec-suppressions-report.json when both raw and legacy ZIP exist.
+    const githubRaw = createMockGithub();
+    githubRaw.rest.issues.listComments.mockResolvedValue({ data: [] });
+    githubRaw.rest.actions.downloadArtifact.mockResolvedValue(mockRawReportDownload(report));
+
+    const rawResult = await runReconcile(githubRaw, {
+      listRunArtifacts: () =>
+        Promise.resolve([
+          { id: 10, name: TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME, size_in_bytes: 512 },
+          { id: 11, name: TYPESPEC_SUPPRESSIONS_REPORT_FILE_NAME, size_in_bytes: 512 },
+        ]),
     });
 
-    const newSuppressions = Array.from({ length: 7 }, (_, i) => ({
-      specPath: "specification/demo/resource-manager/Microsoft.Demo/Demo",
-      sourceKind: "inline",
-      ruleName: "@azure-tools/typespec-azure-core/no-rpc-path-params",
-      justification: `reason-${i}`,
-      sourceFile: "specification/demo/resource-manager/Microsoft.Demo/Demo/main.tsp",
-      anchorPath: `namespace:Demo/interface:Widgets/op:read${i}`,
-      location: { line: 12 + i, column: 3 },
-      rawText: `#suppress "@azure-tools/typespec-azure-core/no-rpc-path-params" "reason-${i}"`,
-    }));
-
-    github.rest.actions.downloadArtifact.mockResolvedValue(
-      mockArtifactDownload({ requiresApproval: true, newSuppressions }),
-    );
-
-    const { body } =
-      (await buildSuppressionsComment(
-        github,
-        mockCore,
-        "test-owner",
-        "test-repo",
-        "abc123",
-        42,
-        [],
-      )) ?? {};
-
-    // Only the first 5 rows are rendered.
-    expect(body).toContain("reason-0");
-    expect(body).toContain("reason-4");
-    expect(body).not.toContain("reason-5");
-    expect(body).not.toContain("reason-6");
-    expect(((body ?? "").match(/<td align="center">/g) ?? []).length).toBe(5);
-    expect(body).toContain("Showing 5 of 7 suppressions");
-    expect(body).toContain(
-      '<a href="https://github.com/test-owner/test-repo/actions/runs/123">full analysis log</a>',
-    );
-  });
-
-  it("caps new and changed tables independently at 5 rows each so both render", async () => {
-    const github = createMockGithub();
-    mockAnalyzeCodeRun(github, {
-      html_url: "https://github.com/test-owner/test-repo/actions/runs/123",
+    expect(rawResult).toEqual({
+      labels: [TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL],
+      unverifiedOverride: false,
+      errors: [],
     });
-
-    const makeSuppression = (label: string, i: number) => ({
-      specPath: "specification/demo/resource-manager/Microsoft.Demo/Demo",
-      sourceKind: "inline",
-      ruleName: "@azure-tools/typespec-azure-core/no-rpc-path-params",
-      justification: `${label}-${i}`,
-      sourceFile: "specification/demo/resource-manager/Microsoft.Demo/Demo/main.tsp",
-      anchorPath: `namespace:Demo/interface:Widgets/op:read${label}${i}`,
-      location: { line: 12 + i, column: 3 },
-      rawText: `#suppress "@azure-tools/typespec-azure-core/no-rpc-path-params" "${label}-${i}"`,
-    });
-
-    const newSuppressions = Array.from({ length: 7 }, (_, i) => makeSuppression("new", i));
-    const changedSuppressions = Array.from({ length: 7 }, (_, i) => ({
-      before: makeSuppression("old", i),
-      after: makeSuppression("changed", i),
-    }));
-
-    github.rest.actions.downloadArtifact.mockResolvedValue(
-      mockArtifactDownload({
-        requiresApproval: true,
-        newSuppressions,
-        changedSuppressions,
+    expect(githubRaw.rest.actions.downloadArtifact).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        artifact_id: 11,
+        request: { parseSuccessResponseBody: false },
       }),
     );
+    expect(githubRaw.rest.issues.createComment).toHaveBeenCalledTimes(1);
 
-    const { body } =
-      (await buildSuppressionsComment(
-        github,
-        mockCore,
-        "test-owner",
-        "test-repo",
-        "abc123",
-        42,
-        [],
-      )) ?? {};
+    // 2. Falls back to legacy ZIP artifact when raw JSON artifact is absent.
+    const githubZip = createMockGithub();
+    githubZip.rest.issues.listComments.mockResolvedValue({ data: [] });
+    githubZip.rest.actions.downloadArtifact.mockResolvedValue(mockArtifactDownload(report));
 
-    // Both tables render, each capped at 5 rows (10 status cells total).
-    expect(body).toContain("New suppressions (7)");
-    expect(body).toContain("Changed suppressions (7)");
-    expect(body).toContain("new-4");
-    expect(body).not.toContain("new-5");
-    expect(body).toContain("changed-4");
-    expect(body).not.toContain("changed-5");
-    expect(((body ?? "").match(/<td align="center">/g) ?? []).length).toBe(10);
-    expect(body).toContain("Showing 10 of 14 suppressions");
+    const zipResult = await runReconcile(githubZip, {
+      listRunArtifacts: () =>
+        Promise.resolve([
+          { id: 20, name: TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME, size_in_bytes: 512 },
+        ]),
+    });
+
+    expect(zipResult).toEqual({
+      labels: [TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL],
+      unverifiedOverride: false,
+      errors: [],
+    });
+    expect(githubZip.rest.actions.downloadArtifact).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        artifact_id: 20,
+        request: { parseSuccessResponseBody: false },
+      }),
+    );
+    expect(githubZip.rest.issues.createComment).toHaveBeenCalledTimes(1);
   });
 
-  it("renders only the checked subset when a check-rules file was used", async () => {
+  it("skips artifact listing and download on clean PRs with no prior comment or labels", async () => {
     const github = createMockGithub();
-    mockAnalyzeCodeRun(github);
+    github.rest.issues.listComments.mockResolvedValue({ data: [] });
+    let artifactListings = 0;
 
-    const inScope = {
-      specPath: "specification/demo/resource-manager/Microsoft.Demo/Demo",
-      sourceKind: "inline",
-      ruleName: "@azure-tools/typespec-azure-core/in-scope-rule",
-      justification: "in scope",
-      sourceFile: "specification/demo/resource-manager/Microsoft.Demo/Demo/main.tsp",
-      anchorPath: "namespace:Demo/interface:Widgets/op:read",
-      location: { line: 12, column: 3 },
-      rawText: '#suppress "@azure-tools/typespec-azure-core/in-scope-rule" "in scope"',
-    };
-    const outOfScope = {
-      ...inScope,
-      ruleName: "@azure-tools/typespec-azure-core/out-of-scope-rule",
-      justification: "out of scope",
-      rawText: '#suppress "@azure-tools/typespec-azure-core/out-of-scope-rule" "out of scope"',
-    };
+    const result = await runReconcile(github, {
+      workflowRuns: [makeSuppressionsRun({ conclusion: CheckConclusion.SUCCESS })],
+      listRunArtifacts: () => {
+        artifactListings += 1;
+        return Promise.resolve([]);
+      },
+    });
 
-    github.rest.actions.downloadArtifact.mockResolvedValue(
-      mockArtifactDownload({
-        // Full diff has both suppressions...
-        requiresApproval: true,
-        newSuppressions: [inScope, outOfScope],
-        changedSuppressions: [],
-        // ...but only the in-scope one is checked.
-        checkedSuppressions: {
-          checkRules: ["@azure-tools/typespec-azure-core/in-scope-rule"],
-          requiresApproval: true,
-          newSuppressions: [inScope],
-          removedSuppressions: [],
-          changedSuppressions: [],
+    expect(result).toEqual({ labels: [], unverifiedOverride: false, errors: [] });
+    expect(artifactListings).toBe(0);
+    expect(github.rest.actions.downloadArtifact).not.toHaveBeenCalled();
+    expect(github.rest.issues.createComment).not.toHaveBeenCalled();
+  });
+
+  it("invalidates legacy approved comment without state metadata on any trigger without listing historical runs", async () => {
+    const github = createMockGithub();
+    const report = makeSuppressionReport("legacy suppression");
+    github.rest.issues.listComments.mockResolvedValue({
+      data: [
+        {
+          id: 50,
+          user: { login: "github-actions[bot]", type: "Bot" },
+          body: `Legacy comment without state metadata\n<!-- ${TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER} -->`,
         },
-      }),
+      ],
+    });
+    github.rest.actions.downloadArtifact.mockResolvedValue(mockRawReportDownload(report));
+
+    const lintDiffContext = Object.assign(createMockContext(), {
+      eventName: "workflow_run",
+      payload: {
+        action: "completed",
+        workflow_run: { name: "Swagger LintDiff - Analyze Code", conclusion: "success" },
+      },
+    });
+
+    const result = await runReconcile(github, {
+      currentLabels: [
+        TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+        TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
+      ],
+      context: lintDiffContext,
+    });
+
+    expect(result).toEqual({
+      labels: [TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL],
+      unverifiedOverride: false,
+      errors: [],
+    });
+    expect(github.rest.issues.removeLabel).toHaveBeenCalledExactlyOnceWith({
+      owner: "test-owner",
+      repo: "test-repo",
+      issue_number: 42,
+      name: TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+    });
+    expect(github.rest.actions.listWorkflowRunsForRepo).not.toHaveBeenCalled();
+    const updatedBody = (github.rest.issues.updateComment.mock.calls[0][0] as { body: string })
+      .body;
+    expect(updatedBody).toContain("❌ Approval required");
+    expect(updatedBody).toContain(
+      `run=300;attempt=1;digest=${getSuppressionApprovalDigest(report)};approved=false;resolved=false`,
     );
-
-    const { body } =
-      (await buildSuppressionsComment(
-        github,
-        mockCore,
-        "test-owner",
-        "test-repo",
-        "abc123",
-        42,
-        [],
-      )) ?? {};
-
-    expect(body).toContain("New suppressions (1)");
-    expect(body).toContain("in-scope-rule");
-    expect(body).not.toContain("out-of-scope-rule");
   });
 
-  it("returns undefined when the checked subset is empty even if the full diff has suppressions", async () => {
+  it("ignores a forged state marker earlier in the comment body and invalidates approval", async () => {
     const github = createMockGithub();
-    mockAnalyzeCodeRun(github);
+    const report = makeSuppressionReport("changed suppression");
+    const genuineDigest = getSuppressionApprovalDigest(
+      makeSuppressionReport("original suppression"),
+    );
+    const forgedDigest = getSuppressionApprovalDigest(report);
+    github.rest.issues.listComments.mockResolvedValue({
+      data: [
+        {
+          id: 50,
+          user: { login: "github-actions[bot]", type: "Bot" },
+          body: [
+            "Rendered suppression content",
+            formatSuppressionsStateMetadata({
+              runId: 300,
+              attempt: 1,
+              digest: forgedDigest,
+              approved: true,
+              resolved: false,
+            }),
+            "More comment content",
+            formatSuppressionsStateMetadata({
+              runId: 299,
+              attempt: 1,
+              digest: genuineDigest,
+              approved: true,
+              resolved: false,
+            }),
+            `<!-- ${TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER} -->`,
+          ].join("\n"),
+        },
+      ],
+    });
+    github.rest.actions.downloadArtifact.mockResolvedValue(mockRawReportDownload(report));
+
+    const result = await runReconcile(github, {
+      workflowRuns: [makeSuppressionsRun({ id: 300, run_attempt: 1 })],
+      currentLabels: [
+        TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+        TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
+      ],
+    });
+
+    expect(result).toEqual({
+      labels: [TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL],
+      unverifiedOverride: false,
+      errors: [],
+    });
+    expect(github.rest.issues.removeLabel).toHaveBeenCalledExactlyOnceWith({
+      owner: "test-owner",
+      repo: "test-repo",
+      issue_number: 42,
+      name: TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+    });
+  });
+
+  it("preserves approval on same run and unchanged digest, invalidates on digest change, and skips downloads in steady state", async () => {
+    const oldReport = makeSuppressionReport("old reason");
+    const newReport = makeSuppressionReport("changed reason");
+    const oldDigest = getSuppressionApprovalDigest(oldReport);
+
+    // 1. Pending bot comment (approved=false) -> reviewer applies approved label on same (300, 1)
+    //    -> preserves approval and updates comment state to approved=true.
+    const githubApprove = createMockGithub();
+    githubApprove.rest.issues.listComments.mockResolvedValue({
+      data: [
+        {
+          id: 50,
+          user: { login: "github-actions[bot]", type: "Bot" },
+          body: [
+            "Pending comment",
+            formatSuppressionsStateMetadata({
+              runId: 300,
+              attempt: 1,
+              digest: oldDigest,
+              approved: false,
+              resolved: false,
+            }),
+            `<!-- ${TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER} -->`,
+          ].join("\n"),
+        },
+      ],
+    });
+    githubApprove.rest.actions.downloadArtifact.mockResolvedValue(mockRawReportDownload(oldReport));
+
+    const approved = await runReconcile(githubApprove, {
+      workflowRuns: [makeSuppressionsRun({ id: 300, run_attempt: 1 })],
+      currentLabels: [
+        TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+        TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
+      ],
+    });
+    expect(approved.unverifiedOverride).toBe(false);
+    expect(approved.labels).toContain(TYPESPEC_SUPPRESSIONS_APPROVED_LABEL);
+    expect(githubApprove.rest.issues.removeLabel).not.toHaveBeenCalled();
+    const approvedBody = (
+      githubApprove.rest.issues.updateComment.mock.calls[0][0] as { body: string }
+    ).body;
+    expect(approvedBody).toContain("✅ Approved");
+    expect(approvedBody).toContain(
+      `run=300;attempt=1;digest=${oldDigest};approved=true;resolved=false`,
+    );
+
+    // 2. Newer run 302 with UNCHANGED digest -> preserves approval.
+    const github2 = createMockGithub();
+    github2.rest.issues.listComments.mockResolvedValue({
+      data: [
+        {
+          id: 50,
+          user: { login: "github-actions[bot]", type: "Bot" },
+          body: [
+            "Approved comment",
+            formatSuppressionsStateMetadata({
+              runId: 300,
+              attempt: 1,
+              digest: oldDigest,
+              approved: true,
+              resolved: false,
+            }),
+            `<!-- ${TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER} -->`,
+          ].join("\n"),
+        },
+      ],
+    });
+    github2.rest.actions.downloadArtifact.mockResolvedValue(mockRawReportDownload(oldReport));
+
+    const unchanged = await runReconcile(github2, {
+      workflowRuns: [makeSuppressionsRun({ id: 302 })],
+      currentLabels: [
+        TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+        TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
+      ],
+    });
+
+    expect(unchanged.unverifiedOverride).toBe(false);
+    expect(unchanged.labels).toContain(TYPESPEC_SUPPRESSIONS_APPROVED_LABEL);
+    expect(github2.rest.issues.removeLabel).not.toHaveBeenCalled();
+
+    // 3. Digest changed on newer run 303 -> invalidates approval.
+    const github3 = createMockGithub();
+    github3.rest.issues.listComments.mockResolvedValue({
+      data: [
+        {
+          id: 50,
+          user: { login: "github-actions[bot]", type: "Bot" },
+          body: [
+            "Approved comment",
+            formatSuppressionsStateMetadata({
+              runId: 302,
+              attempt: 1,
+              digest: oldDigest,
+              approved: true,
+              resolved: false,
+            }),
+            `<!-- ${TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER} -->`,
+          ].join("\n"),
+        },
+      ],
+    });
+    github3.rest.actions.downloadArtifact.mockResolvedValue(mockRawReportDownload(newReport));
+
+    const changed = await runReconcile(github3, {
+      workflowRuns: [makeSuppressionsRun({ id: 303 })],
+      currentLabels: [
+        TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+        TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
+      ],
+    });
+
+    expect(changed.unverifiedOverride).toBe(false);
+    expect(changed.labels).toEqual([TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL]);
+    expect(github3.rest.issues.removeLabel).toHaveBeenCalledExactlyOnceWith({
+      owner: "test-owner",
+      repo: "test-repo",
+      issue_number: 42,
+      name: TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+    });
+
+    // 4. Steady-state same run 300 attempt 1 -> skips artifact download completely.
+    const github4 = createMockGithub();
+    github4.rest.issues.listComments.mockResolvedValue({
+      data: [
+        {
+          id: 50,
+          user: { login: "github-actions[bot]", type: "Bot" },
+          body: [
+            "Approved comment",
+            formatSuppressionsStateMetadata({
+              runId: 300,
+              attempt: 1,
+              digest: oldDigest,
+              approved: true,
+              resolved: false,
+            }),
+            `<!-- ${TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER} -->`,
+          ].join("\n"),
+        },
+      ],
+    });
+    const steady = await runReconcile(github4, {
+      workflowRuns: [makeSuppressionsRun({ id: 300, run_attempt: 1 })],
+      currentLabels: [
+        TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+        TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
+      ],
+    });
+    expect(steady.unverifiedOverride).toBe(false);
+    expect(github4.rest.actions.downloadArtifact).not.toHaveBeenCalled();
+  });
+
+  it("re-verifies rerun attempt 2 even when run ID matches attempt 1", async () => {
+    const github = createMockGithub();
+    const attempt1Report = makeSuppressionReport("attempt 1 reason");
+    const attempt2Report = makeSuppressionReport("attempt 2 changed reason");
+    github.rest.issues.listComments.mockResolvedValue({
+      data: [
+        {
+          id: 50,
+          user: { login: "github-actions[bot]", type: "Bot" },
+          body: [
+            "Attempt 1 approved",
+            formatSuppressionsStateMetadata({
+              runId: 300,
+              attempt: 1,
+              digest: getSuppressionApprovalDigest(attempt1Report),
+              approved: true,
+              resolved: false,
+            }),
+            `<!-- ${TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER} -->`,
+          ].join("\n"),
+        },
+      ],
+    });
+    github.rest.actions.downloadArtifact.mockResolvedValue(mockRawReportDownload(attempt2Report));
+
+    const result = await runReconcile(github, {
+      workflowRuns: [makeSuppressionsRun({ id: 300, run_attempt: 2 })],
+      currentLabels: [
+        TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+        TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
+      ],
+    });
+
+    expect(github.rest.actions.downloadArtifact).toHaveBeenCalledTimes(1);
+    expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
+      expect.objectContaining({ name: TYPESPEC_SUPPRESSIONS_APPROVED_LABEL }),
+    );
+    expect(result.labels).toEqual([TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL]);
+  });
+
+  it("resolves an existing comment and removes review-required when suppressions are cleared", async () => {
+    const github = createMockGithub();
+    github.rest.issues.listComments.mockResolvedValue({
+      data: [
+        {
+          id: 50,
+          user: { login: "github-actions[bot]", type: "Bot" },
+          body: `Previous review comment\n<!-- ${TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER} -->`,
+        },
+      ],
+    });
     github.rest.actions.downloadArtifact.mockResolvedValue(
-      mockArtifactDownload({
-        // Full diff has a suppression, but with an empty ruleset the checked
-        // subset is empty, so nothing should be reported.
-        requiresApproval: true,
-        newSuppressions: [
+      mockRawReportDownload(makeSuppressionReport("", false)),
+    );
+
+    const result = await runReconcile(github, {
+      workflowRuns: [makeSuppressionsRun({ conclusion: CheckConclusion.SUCCESS })],
+      currentLabels: [TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL],
+    });
+
+    expect(result).toEqual({ labels: [], unverifiedOverride: false, errors: [] });
+    expect(github.rest.issues.removeLabel).toHaveBeenCalledExactlyOnceWith({
+      owner: "test-owner",
+      repo: "test-repo",
+      issue_number: 42,
+      name: TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
+    });
+    expect(github.rest.issues.updateComment).toHaveBeenCalledTimes(1);
+    expect((github.rest.issues.updateComment.mock.calls[0][0] as { body: string }).body).toContain(
+      "No TypeSpec suppressions require review",
+    );
+    expect(github.rest.issues.createComment).not.toHaveBeenCalled();
+  });
+
+  it("fails closed on cancelled runs and malformed reports", async () => {
+    // 1. Cancelled run with approved label -> unverifiedOverride: true.
+    const githubCancelled = createMockGithub();
+    const cancelled = await runReconcile(githubCancelled, {
+      workflowRuns: [makeSuppressionsRun({ conclusion: CheckConclusion.CANCELLED })],
+      currentLabels: [TYPESPEC_SUPPRESSIONS_APPROVED_LABEL],
+    });
+    expect(cancelled.unverifiedOverride).toBe(true);
+
+    // 2. Malformed JSON report missing requiresApproval -> fails closed + reports error.
+    const githubMalformed = createMockGithub();
+    githubMalformed.rest.issues.listComments.mockResolvedValue({ data: [] });
+    githubMalformed.rest.actions.downloadArtifact.mockResolvedValue(mockRawReportDownload({}));
+    const malformed = await runReconcile(githubMalformed, {
+      currentLabels: [TYPESPEC_SUPPRESSIONS_APPROVED_LABEL],
+    });
+    expect(malformed.unverifiedOverride).toBe(true);
+    expect(malformed.errors).toHaveLength(1);
+  });
+
+  it("does not advance comment state when stale-approval removal fails and retries removal on the next reconciliation", async () => {
+    const oldDigest = getSuppressionApprovalDigest(makeSuppressionReport("old"));
+    const changedReport = makeSuppressionReport("changed");
+    const changedDigest = getSuppressionApprovalDigest(changedReport);
+
+    let storedCommentBody = [
+      "Old comment",
+      formatSuppressionsStateMetadata({
+        runId: 299,
+        attempt: 1,
+        digest: oldDigest,
+        approved: true,
+        resolved: false,
+      }),
+      `<!-- ${TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER} -->`,
+    ].join("\n");
+
+    const github = createMockGithub();
+    github.rest.issues.listComments.mockImplementation(() =>
+      Promise.resolve({
+        data: [
           {
-            specPath: "specification/demo/resource-manager/Microsoft.Demo/Demo",
-            sourceKind: "inline",
-            ruleName: "@azure-tools/typespec-azure-core/no-rpc-path-params",
-            justification: "not in scope",
-            sourceFile: "specification/demo/resource-manager/Microsoft.Demo/Demo/main.tsp",
-            anchorPath: "namespace:Demo/interface:Widgets/op:read",
-            location: { line: 12, column: 3 },
-            rawText:
-              '#suppress "@azure-tools/typespec-azure-core/no-rpc-path-params" "not in scope"',
+            id: 50,
+            user: { login: "github-actions[bot]", type: "Bot" },
+            body: storedCommentBody,
           },
         ],
-        changedSuppressions: [],
-        checkedSuppressions: {
-          checkRules: [],
-          requiresApproval: false,
-          newSuppressions: [],
-          removedSuppressions: [],
-          changedSuppressions: [],
-        },
       }),
     );
+    github.rest.issues.updateComment.mockImplementation(({ body }: { body: string }) => {
+      storedCommentBody = body;
+      return Promise.resolve({ data: { id: 50, body } });
+    });
+    github.rest.actions.downloadArtifact.mockImplementation(() =>
+      Promise.resolve(mockRawReportDownload(changedReport)),
+    );
 
-    await expect(
-      buildSuppressionsComment(github, mockCore, "test-owner", "test-repo", "abc123", 42, []),
-    ).resolves.toMatchObject({ body: undefined, requiresApproval: false });
-  });
+    // First reconciliation: removeLabel fails -> fails closed and leaves prior comment untouched.
+    github.rest.issues.removeLabel.mockRejectedValueOnce(new Error("GitHub 500"));
+    const first = await runReconcile(github, {
+      workflowRuns: [makeSuppressionsRun({ id: 300 })],
+      currentLabels: [
+        TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+        TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
+      ],
+    });
 
-  it("returns undefined when no completed Analyze Code run is available", async () => {
-    const github = createMockGithub();
+    expect(first.unverifiedOverride).toBe(true);
+    expect(first.labels).toEqual([
+      TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+      TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
+    ]);
+    expect(first.errors.map((e) => e.message)).toEqual(["GitHub 500"]);
+    expect(github.rest.issues.updateComment).not.toHaveBeenCalled();
+    expect(github.rest.issues.createComment).not.toHaveBeenCalled();
+    expect(storedCommentBody).toContain(`run=299;attempt=1;digest=${oldDigest};approved=true`);
 
-    // No workflow runs are mocked (createMockGithub defaults to an empty list),
-    // so there is no completed Analyze Code run / report artifact to render.
-    await expect(
-      buildSuppressionsComment(github, mockCore, "test-owner", "test-repo", "abc123", 42, []),
-    ).resolves.toBeUndefined();
+    // Second reconciliation: retries removeLabel, succeeds, updates comment to pending, clears unverifiedOverride.
+    github.rest.issues.removeLabel.mockResolvedValueOnce({ data: [] });
+    const second = await runReconcile(github, {
+      workflowRuns: [makeSuppressionsRun({ id: 300 })],
+      currentLabels: first.labels,
+    });
+
+    expect(second).toEqual({
+      labels: [TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL],
+      unverifiedOverride: false,
+      errors: [],
+    });
+    expect(github.rest.issues.removeLabel).toHaveBeenCalledTimes(2);
+    expect(github.rest.issues.updateComment).toHaveBeenCalledTimes(1);
+    expect(storedCommentBody).toContain("❌ Approval required");
+    expect(storedCommentBody).toContain(
+      `run=300;attempt=1;digest=${changedDigest};approved=false;resolved=false`,
+    );
   });
 });
