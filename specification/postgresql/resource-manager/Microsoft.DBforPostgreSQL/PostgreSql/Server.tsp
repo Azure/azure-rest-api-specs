@@ -233,7 +233,7 @@ union GeographicallyRedundantBackup {
 /**
  * Indicates if the server is configured to create immutable backups.
  */
-@added(Versions.v2026_07_01)
+@added(Versions.v2026_10_01)
 union ImmutableBackup {
   string,
 
@@ -247,7 +247,7 @@ union ImmutableBackup {
 /**
  * Indicates if FIPS (Federal Information Processing Standards) mode is enabled on the server.
  */
-@added(Versions.v2026_07_01)
+@added(Versions.v2026_10_01)
 union FipsMode {
   string,
 
@@ -701,7 +701,7 @@ model ServerProperties {
   cluster?: Cluster;
 
   @doc("Indicates if FIPS (Federal Information Processing Standards) mode is enabled on the server. If not specified on create, it defaults to Disabled.")
-  @added(Versions.v2026_07_01)
+  @added(Versions.v2026_10_01)
   fipsMode?: FipsMode = FipsMode.Disabled;
 }
 
@@ -721,14 +721,14 @@ model Storage {
   autoGrow?: StorageAutoGrow;
 
   @doc("Maximum allocated storage size to which storage autogrow may grow, in MB. This value is not a disk-utilization trigger threshold and must be at least the effective current or requested storage size. Storage conversion uses 1 GB = 1,024 MB.")
-  @added(Versions.v2026_07_01)
+  @added(Versions.v2026_10_01)
   @visibility(Lifecycle.Read, Lifecycle.Create, Lifecycle.Update)
   @minValue(1)
   @maxValue(67108864)
   autoGrowMaxThresholdMb?: int32;
 
   @doc("Storage autogrow increment as a percentage of the current allocated storage size. This value is not an absolute size increment or a utilization threshold.")
-  @added(Versions.v2026_07_01)
+  @added(Versions.v2026_10_01)
   @visibility(Lifecycle.Read, Lifecycle.Create, Lifecycle.Update)
   @minValue(1)
   @maxValue(100)
@@ -820,12 +820,12 @@ model DataEncryption {
 
   #suppress "azure-core/no-guid-usage" "The client id of primary federated identity is to be defined as GUID following recommendation by Azure Resource Manager guidelines."
   @doc("Client id of multi-tenant Microsoft Entra application.")
-  @added(Versions.v2026_04_01)
+  @added(Versions.v2026_10_01)
   primaryFederatedIdentityClientId?: uuid;
 
   #suppress "azure-core/no-guid-usage" "The client id of backup federated identity is to be defined as GUID following recommendation by Azure Resource Manager guidelines."
   @doc("Client id of multi-tenant Microsoft Entra application for when it is configured to support geographically redundant backups.")
-  @added(Versions.v2026_04_01)
+  @added(Versions.v2026_10_01)
   geoBackupFederatedIdentityClientId?: uuid;
 }
 
@@ -847,7 +847,7 @@ model Backup {
   /**
    * Indicates if the server is configured to create immutable backups.
    */
-  @added(Versions.v2026_07_01)
+  @added(Versions.v2026_10_01)
   immutableBackup?: ImmutableBackup;
 
   /**
@@ -1091,7 +1091,7 @@ model ServerPropertiesForPatch {
   /**
    * Identifier of the server to be used as the source of the new server.
    */
-  @added(Versions.v2026_04_01)
+  @added(Versions.v2026_10_01)
   @visibility(Lifecycle.Update)
   sourceServerResourceId?: armResourceIdentifier<[
     {
@@ -1122,7 +1122,7 @@ model ServerPropertiesForPatch {
   cluster?: Cluster;
 
   @doc("Indicates if FIPS (Federal Information Processing Standards) mode is enabled on the server. If not specified, the current value is preserved.")
-  @added(Versions.v2026_07_01)
+  @added(Versions.v2026_10_01)
   fipsMode?: FipsMode;
 }
 
@@ -1144,7 +1144,7 @@ model BackupForPatch {
   /**
    * Indicates if the server is configured to create immutable backups.
    */
-  @added(Versions.v2026_07_01)
+  @added(Versions.v2026_10_01)
   immutableBackup?: ImmutableBackup;
 
   /**
@@ -1515,7 +1515,7 @@ interface Servers {
   /**
    * Migrates an Azure Database for PostgreSQL server from VNet integration to a Private Link network model.
    */
-  @added(Versions.v2026_01_01)
+  @added(Versions.v2026_10_01)
   @action("migrateNetwork")
   migrateNetworkMode is ArmResourceActionAsyncBase<
     Server,
@@ -1528,7 +1528,7 @@ interface Servers {
   >;
 
   @doc("Start Major Version Upgrade Prechecks.")
-  @added(Versions.v2026_04_01)
+  @added(Versions.v2026_10_01)
   @action("startMajorVersionUpgradePrecheck")
   startMajorVersionUpgradePrecheck is ArmResourceActionAsyncBase<
     Server,

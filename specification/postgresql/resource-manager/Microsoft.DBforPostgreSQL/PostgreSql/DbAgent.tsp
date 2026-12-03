@@ -16,10 +16,7 @@ using TypeSpec.OpenAPI;
 
 namespace Microsoft.DBforPostgreSQL;
 
-// Re-additions preserve the gap in availability for the 2026-10-01 stable release.
 @doc("The database agent configuration for a PostgreSQL flexible server.")
-@added(Versions.v2026_07_01)
-@removed(Versions.v2026_10_01)
 @added(Versions.v2027_01_01)
 @singleton("Default")
 @parentResource(Server)
@@ -33,8 +30,6 @@ model DbAgent is Azure.ResourceManager.ProxyResource<DbAgentProperties> {
 }
 
 @doc("Properties of the database agent configuration.")
-@added(Versions.v2026_07_01)
-@removed(Versions.v2026_10_01)
 @added(Versions.v2027_01_01)
 model DbAgentProperties {
   @doc("The state of the database agent.")
@@ -51,8 +46,6 @@ model DbAgentProperties {
 }
 
 @doc("A request to enable or disable the database agent.")
-@added(Versions.v2026_07_01)
-@removed(Versions.v2026_10_01)
 @added(Versions.v2027_01_01)
 model DbAgentForUpdate {
   @doc("The requested database agent properties.")
@@ -60,8 +53,6 @@ model DbAgentForUpdate {
 }
 
 @doc("Writable properties of the database agent configuration.")
-@added(Versions.v2026_07_01)
-@removed(Versions.v2026_10_01)
 @added(Versions.v2027_01_01)
 model DbAgentForUpdateProperties {
   @doc("The requested state of the database agent.")
@@ -69,8 +60,6 @@ model DbAgentForUpdateProperties {
 }
 
 @doc("The state of the database agent.")
-@added(Versions.v2026_07_01)
-@removed(Versions.v2026_10_01)
 @added(Versions.v2027_01_01)
 union DbAgentState {
   string,
@@ -92,8 +81,6 @@ union DbAgentState {
 }
 
 @doc("The provisioning state of the database agent resource.")
-@added(Versions.v2026_07_01)
-@removed(Versions.v2026_10_01)
 @added(Versions.v2027_01_01)
 union DbAgentProvisioningState {
   ResourceProvisioningState,
@@ -104,8 +91,6 @@ union DbAgentProvisioningState {
 
 #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "PUT requests accept only Enabled or Disabled; additional values must be rejected."
 @doc("The database agent states accepted in a write request.")
-@added(Versions.v2026_07_01)
-@removed(Versions.v2026_10_01)
 @added(Versions.v2027_01_01)
 union DbAgentForUpdateState {
   @doc("Enable the database agent.")
@@ -116,8 +101,6 @@ union DbAgentForUpdateState {
 }
 
 @doc("The response returned when a database agent write is accepted.")
-@added(Versions.v2026_07_01)
-@removed(Versions.v2026_10_01)
 @added(Versions.v2027_01_01)
 model DbAgentAcceptedResponse {
   ...AcceptedResponse;
@@ -131,8 +114,6 @@ model DbAgentAcceptedResponse {
 
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "The database agent is enabled or disabled through PUT and the service does not support DELETE."
 @armResourceOperations
-@added(Versions.v2026_07_01)
-@removed(Versions.v2026_10_01)
 @added(Versions.v2027_01_01)
 interface DbAgents {
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "The service contract requires the DBAgent_List operation ID."
