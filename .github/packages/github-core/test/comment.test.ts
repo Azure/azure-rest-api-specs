@@ -139,4 +139,36 @@ describe("commentOrUpdate and IssueCommentsCache", () => {
     });
     expect(github.rest.issues.listComments).toHaveBeenCalledTimes(1);
   });
+
+  it("deduplicates concurrent get() calls and retries after a failed fetch", async () => {
+    const github = createMockGithub();
+    const commentsCache = createIssueCommentsCache(github, "Azure", "specs", 42);
+
+    // First attempt fails; pending promise is cleared so a retry can succeed.
+    github.rest.issues.listComments.mockRejectedValueOnce(new Error("transient failure"));
+    await expect(commentsCache.get()).rejects.toThrow("transient failure");
+
+    // Concurrent calls share a single in-flight fetch and return the same mutable array.
+    let resolveFetch!: (value: { data: Array<{ id: number; body: string }> }) => void;
+    github.rest.issues.listComments.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveFetch = resolve;
+        }),
+    );
+
+    const first = commentsCache.get();
+    const second = commentsCache.get();
+    expect(github.rest.issues.listComments).toHaveBeenCalledTimes(2);
+
+    resolveFetch({ data: [{ id: 1, body: "Existing\n<!-- TestMarker -->" }] });
+    const [firstComments, secondComments] = await Promise.all([first, second]);
+    expect(firstComments).toBe(secondComments);
+    expect(firstComments).toEqual([{ id: 1, body: "Existing\n<!-- TestMarker -->" }]);
+
+    // Subsequent calls reuse the cached array without another fetch.
+    commentsCache.recordCreated({ id: 2, body: "Created\n<!-- OtherMarker -->" });
+    expect(await commentsCache.get()).toHaveLength(2);
+    expect(github.rest.issues.listComments).toHaveBeenCalledTimes(2);
+  });
 });

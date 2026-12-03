@@ -27,19 +27,30 @@ export function createIssueCommentsCache(
   issue_number: number,
 ): IssueCommentsCache {
   let cached: IssueComment[] | undefined;
+  let pending: Promise<IssueComment[]> | undefined;
 
   return {
-    async get(): Promise<IssueComment[]> {
-      if (cached === undefined) {
-        const fetched = (await github.paginate(github.rest.issues.listComments, {
-          owner,
-          repo,
-          issue_number,
-          per_page: PER_PAGE_MAX,
-        })) as IssueComment[];
-        cached = [...fetched];
+    get(): Promise<IssueComment[]> {
+      if (cached !== undefined) {
+        return Promise.resolve(cached);
       }
-      return cached;
+      if (pending === undefined) {
+        pending = (async () => {
+          try {
+            const fetched = (await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number,
+              per_page: PER_PAGE_MAX,
+            })) as IssueComment[];
+            cached = [...fetched];
+            return cached;
+          } finally {
+            pending = undefined;
+          }
+        })();
+      }
+      return pending;
     },
     recordCreated(comment: IssueComment): void {
       if (cached !== undefined) {
