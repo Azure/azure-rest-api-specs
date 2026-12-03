@@ -581,9 +581,9 @@
             "description": "The name of the AppNetProfile",
             "required": true,
             "type": "string",
-            "minLength": 1,
-            "maxLength": 63,
-            "pattern": "^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$"
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9][-a-z0-9]{1,22}[a-z0-9]$"
           }
         ],
         "responses": {
@@ -660,9 +660,9 @@
             "description": "The name of the AppNetProfile",
             "required": true,
             "type": "string",
-            "minLength": 1,
-            "maxLength": 63,
-            "pattern": "^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$"
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9][-a-z0-9]{1,22}[a-z0-9]$"
           },
           {
             "name": "resource",
@@ -723,7 +723,7 @@
         "tags": [
           "AppNetProfiles"
         ],
-        "description": "Delete a AppNetProfile",
+        "description": "Deletes an AppNet profile and its associated AppNet resource. Deletion is blocked while\nAppNet members remain. Select no members and apply the selector before deleting the profile.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
@@ -758,9 +758,9 @@
             "description": "The name of the AppNetProfile",
             "required": true,
             "type": "string",
-            "minLength": 1,
-            "maxLength": 63,
-            "pattern": "^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$"
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9][-a-z0-9]{1,22}[a-z0-9]$"
           }
         ],
         "responses": {
@@ -840,9 +840,9 @@
             "description": "The name of the AppNetProfile",
             "required": true,
             "type": "string",
-            "minLength": 1,
-            "maxLength": 63,
-            "pattern": "^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$"
+            "minLength": 3,
+            "maxLength": 24,
+            "pattern": "^[a-z0-9][-a-z0-9]{1,22}[a-z0-9]$"
           }
         ],
         "responses": {
@@ -4144,7 +4144,7 @@
           {
             "name": "Deleting",
             "value": "Deleting",
-            "description": "The AppNet profile and its associated AppNet resources are being deleted."
+            "description": "The AppNet profile and its associated empty AppNet resource are being deleted."
           }
         ]
       },

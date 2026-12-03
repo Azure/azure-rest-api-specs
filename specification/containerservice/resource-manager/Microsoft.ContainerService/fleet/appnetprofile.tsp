@@ -18,13 +18,13 @@ model AppNetProfile
     AppNetProfile,
     KeyName = "appNetProfileName",
     SegmentName = "appNetProfiles",
-    NamePattern = "^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$"
+    NamePattern = "^[a-z0-9][-a-z0-9]{1,22}[a-z0-9]$"
   >;
   ...EntityTagProperty;
 }
 
-@@minLength(AppNetProfile.name, 1);
-@@maxLength(AppNetProfile.name, 63);
+@@minLength(AppNetProfile.name, 3);
+@@maxLength(AppNetProfile.name, 24);
 
 @doc("The properties of an AppNet profile.")
 @added(Versions.v2027_02_02_preview)
@@ -61,7 +61,7 @@ union AppNetProfileProvisioningState {
   @doc("The AppNet profile is being applied to the selected Fleet members.")
   Applying: "Applying",
 
-  @doc("The AppNet profile and its associated AppNet resources are being deleted.")
+  @doc("The AppNet profile and its associated empty AppNet resource are being deleted.")
   Deleting: "Deleting",
 }
 
@@ -101,6 +101,10 @@ interface AppNetProfiles {
       IfNoneMatchParameters<AppNetProfile>
   >;
 
+  @doc("""
+    Deletes an AppNet profile and its associated AppNet resource. Deletion is blocked while
+    AppNet members remain. Select no members and apply the selector before deleting the profile.
+    """)
   delete is ArmResourceDeleteWithoutOkAsync<
     AppNetProfile,
     BaseParameters<AppNetProfile> & IfMatchParameters<AppNetProfile>
