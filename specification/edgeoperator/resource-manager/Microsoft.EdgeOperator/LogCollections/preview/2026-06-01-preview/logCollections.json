@@ -268,15 +268,15 @@
       "type": "object",
       "description": "The time range, destination, and optional credentials for indirect log collection.",
       "properties": {
-        "fromDate": {
+        "logRangeStartTime": {
           "type": "string",
           "format": "date-time",
           "description": "The start of the log collection time range, in UTC."
         },
-        "toDate": {
+        "logRangeEndTime": {
           "type": "string",
           "format": "date-time",
-          "description": "The end of the log collection time range, in UTC. Must be later than fromDate."
+          "description": "The end of the log collection time range, in UTC. Must be later than logRangeStartTime."
         },
         "saveToPath": {
           "type": "string",
@@ -302,8 +302,8 @@
         }
       },
       "required": [
-        "fromDate",
-        "toDate",
+        "logRangeStartTime",
+        "logRangeEndTime",
         "saveToPath"
       ]
     },
@@ -311,15 +311,15 @@
       "type": "object",
       "description": "The time range and optional role filter for collecting logs.",
       "properties": {
-        "fromDate": {
+        "logRangeStartTime": {
           "type": "string",
           "format": "date-time",
           "description": "The start of the log collection time range, in UTC."
         },
-        "toDate": {
+        "logRangeEndTime": {
           "type": "string",
           "format": "date-time",
-          "description": "The end of the log collection time range, in UTC. Must be later than fromDate."
+          "description": "The end of the log collection time range, in UTC. Must be later than logRangeStartTime."
         },
         "filterRoles": {
           "type": "array",
@@ -330,8 +330,8 @@
         }
       },
       "required": [
-        "fromDate",
-        "toDate"
+        "logRangeStartTime",
+        "logRangeEndTime"
       ]
     },
     "LogCollection": {
@@ -421,19 +421,19 @@
           "description": "The provisioning state derived from the log collection service's job state.",
           "readOnly": true
         },
-        "startTime": {
+        "jobStartTime": {
           "type": "string",
           "format": "date-time",
           "description": "The job start time in UTC, when available.",
           "readOnly": true
         },
-        "endTime": {
+        "jobEndTime": {
           "type": "string",
           "format": "date-time",
           "description": "The job completion time in UTC, when available.",
           "readOnly": true
         },
-        "collectionTime": {
+        "collectionStartTime": {
           "type": "string",
           "format": "date-time",
           "description": "The collection start time in UTC, when available in job history.",
@@ -445,13 +445,13 @@
           "description": "The collection completion time in UTC, when available in job history.",
           "readOnly": true
         },
-        "fromDate": {
+        "logRangeStartTime": {
           "type": "string",
           "format": "date-time",
           "description": "The requested start of the log time range in UTC, when available in job history.",
           "readOnly": true
         },
-        "toDate": {
+        "logRangeEndTime": {
           "type": "string",
           "format": "date-time",
           "description": "The requested end of the log time range in UTC, when available in job history.",
@@ -582,7 +582,7 @@
   },
   "parameters": {
     "LogCollectionHistoryParameters": {
-      "name": "fromDate",
+      "name": "logRangeStartTime",
       "in": "query",
       "description": "The earliest date and time in UTC for which job history is requested.\nThe downstream log collection service requires a history start time and supports no other filter criteria,\nso this is a typed parameter rather than an OData $filter expression.",
       "required": true,

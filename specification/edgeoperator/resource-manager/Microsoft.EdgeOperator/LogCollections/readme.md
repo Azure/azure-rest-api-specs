@@ -18,18 +18,23 @@ This API exposes the public Azure Resource Manager routes, not the internal RPaa
 - `POST /subscriptions/{subscriptionId}/providers/Microsoft.EdgeOperator/collectLogs`
 - `POST /subscriptions/{subscriptionId}/providers/Microsoft.EdgeOperator/collectLogsIndirect`
 - `GET /subscriptions/{subscriptionId}/providers/Microsoft.EdgeOperator/logCollections/{jobId}`
-- `GET /subscriptions/{subscriptionId}/providers/Microsoft.EdgeOperator/logCollections?fromDate={fromDate}`
+- `GET /subscriptions/{subscriptionId}/providers/Microsoft.EdgeOperator/logCollections?logRangeStartTime={logRangeStartTime}`
 
 Both POST actions return an empty `202` response with `Azure-AsyncOperation`,
 `Location`, and `Retry-After` headers supplied through RPaaS. Poll the
 `Azure-AsyncOperation` URL unchanged,
 including its query string, until completion. On success, the operation status's
 `properties.resourceId` identifies the job resource to retrieve. History requires
-an ISO 8601 `fromDate` query parameter. Its pageable response contains `value` and
+an ISO 8601 `logRangeStartTime` query parameter. Its pageable response contains `value` and
 an optional `nextLink`. Generated SDKs can expose this operation as a pageable sequence.
 The action specifications also declare bodyless `204` completion; initial submission
 still returns `202`, and polling the status-monitor URL still returns a status document.
-The collection request's `toDate` must be later than `fromDate`.
+The collection request's `logRangeEndTime` must be later than `logRangeStartTime`.
+
+Job responses report `jobStartTime` and `jobEndTime`, `collectionStartTime` and
+`collectionEndTime`, and `logRangeStartTime` and `logRangeEndTime` as UTC timestamps
+when available. Request bodies use `logRangeStartTime` and `logRangeEndTime`; history
+uses the `logRangeStartTime` query parameter.
 
 ## Configuration
 
