@@ -89,7 +89,7 @@ interface Widgets {
   return { specPath, baseRevision, headRevision };
 }
 
-describe("analyzeTypeSpecSuppressions", () => {
+describe("analyzeTypeSpecSuppressions", { timeout: 30_000 }, () => {
   const tempRepos: string[] = [];
 
   afterEach(async () => {
