@@ -176,7 +176,8 @@ interface Tasks {
    */
   getResourceGroupLevelTask is TaskOps.Read<
     SecurityTask,
-    OverrideErrorType = CloudError
+    OverrideErrorType = CloudError,
+    OverrideResourceName = "LocationsTasksResourceGroup"
   >;
 
   /**
