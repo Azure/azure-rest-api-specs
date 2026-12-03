@@ -19,6 +19,27 @@ using Azure.ClientGenerator.Core;
   Access.public
 );
 @@usage(
+  Microsoft.EventGrid.SystemEvents.StorageBlobMetadataUpdatedEventData,
+  Usage.output | Usage.json
+);
+@@access(
+  Microsoft.EventGrid.SystemEvents.StorageBlobMetadataUpdatedEventData,
+  Access.public
+);
+@@usage(
+  Microsoft.EventGrid.SystemEvents.StorageBlobPropertyChange,
+  Usage.output | Usage.json
+);
+@@access(
+  Microsoft.EventGrid.SystemEvents.StorageBlobPropertyChange,
+  Access.public
+);
+@@usage(
+  Microsoft.EventGrid.SystemEvents.StorageBlobTagsChange,
+  Usage.output | Usage.json
+);
+@@access(Microsoft.EventGrid.SystemEvents.StorageBlobTagsChange, Access.public);
+@@usage(
   Microsoft.EventGrid.SystemEvents.StorageDirectoryCreatedEventData,
   Usage.output | Usage.json
 );
@@ -156,6 +177,10 @@ using Azure.ClientGenerator.Core;
 );
 @@useSystemTextJsonConverter(
   Microsoft.EventGrid.SystemEvents.StorageBlobDeletedEventData,
+  "csharp"
+);
+@@useSystemTextJsonConverter(
+  Microsoft.EventGrid.SystemEvents.StorageBlobMetadataUpdatedEventData,
   "csharp"
 );
 @@useSystemTextJsonConverter(
