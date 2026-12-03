@@ -1,0 +1,55 @@
+{
+  "title": "TelemetryTargets_Create",
+  "operationId": "TelemetryTargets_Create",
+  "parameters": {
+    "api-version": "2026-11-01-preview",
+    "subscriptionId": "11111111-1111-1111-1111-111111111111",
+    "resourceGroupName": "rgpurestorage",
+    "storagePoolName": "storagepool-01",
+    "telemetryTargetName": "default",
+    "resource": {
+      "properties": {
+        "telemetryTargetResourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rgmonitor/providers/Microsoft.Insights/components/pool-telemetry",
+        "targetType": "ApplicationInsights",
+        "logIngestionUrl": "https://pool-telemetry.eastus-1.ingest.monitor.azure.com/dataCollectionRules/dcr-69c21f8a659d4eba8791a99553dfe8b4/streams/Microsoft-OTLP-Logs/otlp/v1/logs",
+        "metricIngestionUrl": "https://pool-telemetry.eastus-1.metrics.ingest.monitor.azure.com/dataCollectionRules/dcr-69c21f8a659d4eba8791a99553dfe8b4/streams/Microsoft-OtelMetrics/otlp/v1/metrics"
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rgpurestorage/providers/PureStorage.Block/storagePools/storagepool-01/telemetryTargets/default",
+        "name": "default",
+        "type": "PureStorage.Block/storagePools/telemetryTargets",
+        "properties": {
+          "telemetryTargetResourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rgmonitor/providers/Microsoft.Insights/components/pool-telemetry",
+          "targetType": "ApplicationInsights",
+          "logIngestionUrl": "https://pool-telemetry.eastus-1.ingest.monitor.azure.com/dataCollectionRules/dcr-69c21f8a659d4eba8791a99553dfe8b4/streams/Microsoft-OTLP-Logs/otlp/v1/logs",
+          "metricIngestionUrl": "https://pool-telemetry.eastus-1.metrics.ingest.monitor.azure.com/dataCollectionRules/dcr-69c21f8a659d4eba8791a99553dfe8b4/streams/Microsoft-OtelMetrics/otlp/v1/metrics",
+          "status": "Healthy",
+          "provisioningState": "Succeeded"
+        }
+      }
+    },
+    "201": {
+      "headers": {
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/11111111-1111-1111-1111-111111111111/providers/PureStorage.Block/locations/eastus/operationStatuses/telemetry-create-01?api-version=2026-11-01-preview",
+        "Location": "https://management.azure.com/subscriptions/11111111-1111-1111-1111-111111111111/providers/PureStorage.Block/locations/eastus/operationResults/telemetry-create-01?api-version=2026-11-01-preview",
+        "Retry-After": 10
+      },
+      "body": {
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rgpurestorage/providers/PureStorage.Block/storagePools/storagepool-01/telemetryTargets/default",
+        "name": "default",
+        "type": "PureStorage.Block/storagePools/telemetryTargets",
+        "properties": {
+          "telemetryTargetResourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rgmonitor/providers/Microsoft.Insights/components/pool-telemetry",
+          "targetType": "ApplicationInsights",
+          "logIngestionUrl": "https://pool-telemetry.eastus-1.ingest.monitor.azure.com/dataCollectionRules/dcr-69c21f8a659d4eba8791a99553dfe8b4/streams/Microsoft-OTLP-Logs/otlp/v1/logs",
+          "metricIngestionUrl": "https://pool-telemetry.eastus-1.metrics.ingest.monitor.azure.com/dataCollectionRules/dcr-69c21f8a659d4eba8791a99553dfe8b4/streams/Microsoft-OtelMetrics/otlp/v1/metrics",
+          "provisioningState": "Accepted"
+        }
+      }
+    }
+  }
+}
