@@ -19,6 +19,12 @@ words:
   - logprobs
   - dedup
 overrides:
+  # Knowledge source terminology and generated API projections.
+  - filename:
+    - '**/specification/ai-foundry/data-plane/Foundry/src/knowledge/**'
+    - '**/specification/ai-foundry/data-plane/Foundry/openapi3/**/microsoft-foundry-openapi3.*'
+    words:
+      - ADLS # Azure Data Lake Storage
   # Fine-tuning algorithms, SDK tooling, and preserved preview documentation.
   - filename:
     - '**/specification/ai-foundry/data-plane/Foundry/src/session-finetuning/**'
