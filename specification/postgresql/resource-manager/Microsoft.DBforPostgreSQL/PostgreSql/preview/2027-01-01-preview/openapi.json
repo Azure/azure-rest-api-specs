@@ -6011,6 +6011,17 @@
             "name"
           ]
         },
+        "supportedElasticClustersVersions": {
+          "type": "array",
+          "description": "Supported major versions of PostgreSQL for Elastic Clusters, including their features and major version upgrade targets. This list is independent of supportedServerVersions. Location and standalone-server capabilities return deployment versions, or an empty list when Elastic Cluster provisioning is unavailable. For an existing Elastic Cluster, server capabilities retain its current version and include higher supported deployment versions when provisioning is available. Upgrade targets are evaluated independently and can be empty.",
+          "items": {
+            "$ref": "#/definitions/ServerVersionCapability"
+          },
+          "readOnly": true,
+          "x-ms-identifiers": [
+            "name"
+          ]
+        },
         "supportedFeatures": {
           "type": "array",
           "description": "Features supported.",
