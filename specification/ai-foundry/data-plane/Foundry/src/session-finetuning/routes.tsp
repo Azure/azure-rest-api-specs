@@ -24,6 +24,7 @@ op FineTuningSessionOperation<
   Response,
   ApiErrorResponse & {
     /** String error code indicating what went wrong. */
+    #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
     @header("x-ms-error-code") errorCode?: string;
   }
 >;
@@ -39,6 +40,7 @@ interface FineTuningSessions {
    * The response contains a single session identifier and a request identifier
    * to poll for session initialization.
    */
+  #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Session creation preserves POST with HTTP 200 and a request identifier for manual polling, not HTTP 201 resource creation or HTTP 202 Azure LRO."
   @post
   @summary("Create a fine-tuning session")
@@ -51,6 +53,8 @@ interface FineTuningSessions {
   >;
 
   /** List fine-tuning sessions in this project using offset-based pagination. */
+  #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
+  #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Session listing preserves offset-based pagination and the existing response envelope rather than the standard resource-list contract."
   @get
   @list
@@ -71,6 +75,7 @@ interface FineTuningSessions {
   >;
 
   /** Get information about a specific fine-tuning session. */
+  #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Session retrieval preserves the fixed /fine_tuning/sessions/{sessionId} GET route and existing session representation rather than a standard resource template."
   @get
   @route("{sessionId}")
@@ -78,6 +83,7 @@ interface FineTuningSessions {
   get is FineTuningSessionOperation<
     {
       /** Identifier of the fine-tuning session to retrieve. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @minLength(1)
       @path
       sessionId: string;
@@ -89,6 +95,7 @@ interface FineTuningSessions {
    * Delete a fine-tuning session and mark its associated resources for cleanup.
    * Repeating deletion for an already-deleted session returns HTTP 200.
    */
+  #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Session deletion is idempotent and returns HTTP 200 with a JSON response, including repeated deletion, rather than HTTP 204."
   @delete
   @route("{sessionId}")
@@ -96,6 +103,7 @@ interface FineTuningSessions {
   delete is FineTuningSessionOperation<
     {
       /** Identifier of the fine-tuning session to delete. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @minLength(1)
       @path
       sessionId: string;
@@ -108,6 +116,8 @@ interface FineTuningSessions {
    * Unsaved in-memory LoRA weights are lost; save a checkpoint first.
    * Poll the returned request identifier to track completion.
    */
+  #suppress "@azure-tools/typespec-foundry-core/action-separator" "Back compat: Existing route uses a path segment for this action; changing it would break clients."
+  #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Session unload preserves POST to the fixed session completion route with HTTP 200 and a request identifier for manual polling, not an Azure LRO."
   @post
   @route("{sessionId}/complete")
@@ -115,6 +125,7 @@ interface FineTuningSessions {
   unload is FineTuningSessionOperation<
     {
       /** Identifier of the fine-tuning session to unload. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @minLength(1)
       @path
       sessionId: string;
@@ -126,6 +137,7 @@ interface FineTuningSessions {
    * Refresh an active session to prevent idle expiry.
    * Returns 404 if the session is not found.
    */
+  #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Session heartbeat preserves the fixed /fine_tuning/sessions/{sessionId}/heartbeat POST action with an HTTP 200 response."
   @post
   @route("{sessionId}/heartbeat")
@@ -133,6 +145,7 @@ interface FineTuningSessions {
   heartbeat is FineTuningSessionOperation<
     {
       /** Identifier of the fine-tuning session to keep active. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @minLength(1)
       @path
       sessionId: string;
@@ -152,6 +165,7 @@ interface Training {
    * Gradients accumulate until an optimizer step is issued.
    * Poll the returned request identifier for the result.
    */
+  #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Forward-backward training preserves POST to the session-scoped forward_backward path with HTTP 200 and a request identifier for manual polling, not an Azure LRO."
   @post
   @route("forward_backward")
@@ -159,6 +173,7 @@ interface Training {
   forwardBackward is FineTuningSessionOperation<
     {
       /** Identifier of the fine-tuning session that will process the batch. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @minLength(1)
       @path
       sessionId: string;
@@ -173,6 +188,7 @@ interface Training {
    * Submit a mini-batch for a forward-only pass without accumulating gradients.
    * Poll the returned request identifier for the result.
    */
+  #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Forward-only training preserves POST to the session-scoped forward path with HTTP 200 and a request identifier for manual polling, not an Azure LRO."
   @post
   @route("forward")
@@ -180,6 +196,7 @@ interface Training {
   forward is FineTuningSessionOperation<
     {
       /** Identifier of the fine-tuning session that will process the batch. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @minLength(1)
       @path
       sessionId: string;
@@ -194,6 +211,7 @@ interface Training {
    * Apply accumulated gradients to the LoRA weights using the Adam optimizer.
    * Poll the returned request identifier for the result.
    */
+  #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "The optimizer step preserves POST to the session-scoped optim_step path with HTTP 200 and a request identifier for manual polling, not an Azure LRO."
   @post
   @route("optim_step")
@@ -201,6 +219,7 @@ interface Training {
   optimizerStep is FineTuningSessionOperation<
     {
       /** Identifier of the fine-tuning session whose weights will be updated. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @minLength(1)
       @path
       sessionId: string;
@@ -222,6 +241,7 @@ interface Checkpoints {
    * Save a training checkpoint containing LoRA weights and optimizer state.
    * Poll the returned request identifier for the result.
    */
+  #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Saving a training checkpoint preserves the session-scoped checkpoint POST action with HTTP 200 and a request identifier for manual polling, not an Azure LRO."
   @post
   @route("checkpoint")
@@ -229,6 +249,7 @@ interface Checkpoints {
   save is FineTuningSessionOperation<
     {
       /** Identifier of the fine-tuning session to checkpoint. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @minLength(1)
       @path
       sessionId: string;
@@ -243,6 +264,7 @@ interface Checkpoints {
    * Save sampler-compatible weights without optimizer state for generation.
    * Poll the returned request identifier before sampling from the checkpoint.
    */
+  #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Saving sampler weights preserves the session-scoped checkpoint_sample POST action with HTTP 200 and a request identifier for manual polling, not an Azure LRO."
   @post
   @route("checkpoint_sample")
@@ -250,6 +272,7 @@ interface Checkpoints {
   saveSamplerWeights is FineTuningSessionOperation<
     {
       /** Identifier of the fine-tuning session whose sampler weights will be saved. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @minLength(1)
       @path
       sessionId: string;
@@ -261,6 +284,8 @@ interface Checkpoints {
   >;
 
   /** List all training and sampler checkpoints for this session in a single page. */
+  #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
+  #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Checkpoint listing preserves a flat list in one response without pagination rather than a standard paged resource-list contract."
   @get
   @list
@@ -269,6 +294,7 @@ interface Checkpoints {
   list is FineTuningSessionOperation<
     {
       /** Identifier of the fine-tuning session whose checkpoints will be listed. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @minLength(1)
       @path
       sessionId: string;
@@ -277,6 +303,7 @@ interface Checkpoints {
   >;
 
   /** Get metadata for a specific checkpoint. */
+  #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Checkpoint retrieval preserves the fixed /fine_tuning/sessions/{sessionId}/checkpoints/{checkpointId} GET route and existing checkpoint metadata representation."
   @get
   @route("checkpoints/{checkpointId}")
@@ -284,11 +311,13 @@ interface Checkpoints {
   get is FineTuningSessionOperation<
     {
       /** Identifier of the fine-tuning session containing the checkpoint. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @minLength(1)
       @path
       sessionId: string;
 
       /** Identifier of the checkpoint to retrieve. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @minLength(1)
       @path
       checkpointId: string;
@@ -308,6 +337,7 @@ interface Sampling {
    * The sampler-weights save request must have completed before sampling.
    * Poll the returned request identifier for the result.
    */
+  #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Sampling preserves the session-scoped sample POST action, required checkpoint_id query, and HTTP 200 request identifier for manual polling, not an Azure LRO."
   @post
   @route("sample")
@@ -315,11 +345,13 @@ interface Sampling {
   sample is FineTuningSessionOperation<
     {
       /** Identifier of the fine-tuning session containing the sampler checkpoint. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @minLength(1)
       @path
       sessionId: string;
 
       /** Identifier of the completed sampler checkpoint to use for generation. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @minLength(1)
       @query("checkpoint_id")
       checkpointId: string;
@@ -342,17 +374,20 @@ interface Operations {
    * Returns HTTP 200 with status pending while processing, completed with the
    * raw result on success, or failed with error details on failure.
    */
+  #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Request polling preserves HTTP 200 with custom pending, completed, or failed payloads at the fixed session request route, not the Azure LRO status protocol."
   @get
   @summary("Poll request status")
   get is FineTuningSessionOperation<
     {
       /** Identifier of the fine-tuning session associated with the request. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @minLength(1)
       @path
       sessionId: string;
 
       /** Request identifier returned when the work was submitted. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @minLength(1)
       @path
       requestId: string;

@@ -11,7 +11,7 @@ describe("use-data-plane-operation", () => {
         model Widget { id: string; }
         @route("/widgets/{id}") @get op raw(@path id: string): Widget;
         @route("/widgets") @get op templated is FoundryDataPlaneOperation<{}, Widget>;
-        @route("/widget_jobs/{jobId}") interface WidgetJobs { get is queryJobStatus<Widget>; }
+        @route("/widget_jobs/{job_id}") interface WidgetJobs { get is queryJobStatus<Widget>; }
         @route("/openai/v1/widgets") @get op openai(): Widget;
         `,
       ),
@@ -181,7 +181,7 @@ describe("complete-job-operations", () => {
           create is postJob<WidgetExportJob>;
           getStatus is queryJobStatus<WidgetExportJob>;
           list is listJobs<WidgetExportJob>;
-          @route("{jobId}:cancel") cancel is cancelJob<WidgetExportJob>;
+          @route("{job_id}:cancel") cancel is cancelJob<WidgetExportJob>;
           delete is deleteJob;
         }
         `,

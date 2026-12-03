@@ -140,6 +140,7 @@ model SessionComputeVolume {
 @extension("x-ms-foundry-meta", SessionComputeRequiredPreviews)
 @removed(Versions.v1)
 model SessionCompute {
+  #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: Existing object property; removing it would break clients."
   @doc("The object type, which is always `session.compute`.")
   object: "session.compute";
 
@@ -167,14 +168,17 @@ model SessionCompute {
   @maxItems(4)
   volumes: SessionComputeVolume[];
 
+  #suppress "@azure-tools/typespec-foundry-core/use-foundry-timestamp" "Back compat: Existing date-time wire format; changing it to Unix seconds would break clients."
   @doc("The Unix timestamp (in seconds) when the compute was created.")
   @encode("unixTimestamp", int64)
   created_at: utcDateTime;
 
+  #suppress "@azure-tools/typespec-foundry-core/use-foundry-timestamp" "Back compat: Existing date-time wire format; changing it to Unix seconds would break clients."
   @doc("The Unix timestamp (in seconds) when the compute was last accessed.")
   @encode("unixTimestamp", int64)
   last_accessed_at: utcDateTime;
 
+  #suppress "@azure-tools/typespec-foundry-core/use-foundry-timestamp" "Back compat: Existing date-time wire format; changing it to Unix seconds would break clients."
   @doc("The Unix timestamp (in seconds) when the compute stopped. Present only when the compute is stopped.")
   @encode("unixTimestamp", int64)
   stopped_at?: utcDateTime | null;
@@ -199,11 +203,14 @@ model SessionComputeProviderOptions {
 @doc("Request to run a one-shot shell command inside a session compute.")
 @removed(Versions.v1)
 model SessionComputeExecRequest {
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The shell command line executed inside the compute. Maximum 32 KiB.")
   @maxLength(32768)
   @example("ls -la /home")
   command: string;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("""
     The wall-clock budget in seconds. On expiry the call returns `200` with `timed_out: true`; the command may
     still be running inside the compute and side effects are not rolled back.
@@ -220,6 +227,7 @@ model SessionComputeExecRequest {
 @extension("x-ms-foundry-meta", SessionComputeRequiredPreviews)
 @removed(Versions.v1)
 model SessionComputeExecResult {
+  #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: Existing object property; removing it would break clients."
   @doc("The object type, which is always `session.compute.exec_result`.")
   object: "session.compute.exec_result";
 
@@ -268,11 +276,13 @@ union SessionComputePortProtocol {
 @doc("Request to expose a port of a session compute through the Foundry proxy. The port number is taken from the path.")
 @removed(Versions.v1)
 model SessionComputePortRequest {
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The port name. Defaults to `port-<n>` when omitted. Must be unique per compute.")
   @maxLength(32)
   @pattern("^[a-z0-9]([a-z0-9-]{0,30}[a-z0-9])?$")
   name?: string;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("The application protocol.")
   protocol?: SessionComputePortProtocol = SessionComputePortProtocol.http;
 
@@ -284,6 +294,7 @@ model SessionComputePortRequest {
 @extension("x-ms-foundry-meta", SessionComputeRequiredPreviews)
 @removed(Versions.v1)
 model SessionComputePort {
+  #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: Existing object property; removing it would break clients."
   @doc("The object type, which is always `session.compute.port`.")
   object: "session.compute.port";
 
@@ -357,6 +368,7 @@ union SessionComputeEgressManagedBy {
 @extension("x-ms-foundry-meta", SessionComputeRequiredPreviews)
 @removed(Versions.v1)
 model SessionComputeEgressPolicy {
+  #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: Existing object property; removing it would break clients."
   @doc("The object type, which is always `session.compute.egress_policy`.")
   object: "session.compute.egress_policy";
 

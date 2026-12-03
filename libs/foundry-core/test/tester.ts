@@ -1,11 +1,11 @@
-import { getSourceLocation, type Diagnostic } from "@typespec/compiler";
+import { getSourceLocation, type Diagnostic, type RuleRef } from "@typespec/compiler";
 import { createTester, mockFile } from "@typespec/compiler/testing";
 import { resolve } from "node:path";
 import { expect } from "vitest";
 import { $lib, $linter } from "../src/index.ts";
 
 const tester = createTester(resolve(import.meta.dirname, ".."), {
-  libraries: ["@typespec/http"],
+  libraries: ["@typespec/http", "@azure-tools/typespec-azure-core"],
 }).files({
   [`node_modules/${$lib.name}/package.json`]: JSON.stringify({
     name: $lib.name,
@@ -19,7 +19,7 @@ const tester = createTester(resolve(import.meta.dirname, ".."), {
 export const foundryTemplates = `
   op FoundryDataPlaneOperation<Params extends Reflection.Model, Response>(
     ...Params,
-    @query("api-version") apiVersion: string,
+    @query("api-version") api_version: string,
   ): Response;
 
   model AgentsPagedResult<T> {
@@ -46,12 +46,12 @@ export const foundryTemplates = `
   @post op postJob<TJob extends Reflection.Model>
     is FoundryDataPlaneOperation<{ @body job: TJob }, TJob>;
   @get op queryJobStatus<TJob extends Reflection.Model>
-    is FoundryDataPlaneOperation<{ @path jobId: string }, TJob>;
+    is FoundryDataPlaneOperation<{ @path job_id: string }, TJob>;
   @get @list op listJobs<TJob extends Reflection.Model>
     is FoundryDataPlaneOperation<CommonPageQueryParameters, AgentsPagedResult<TJob>>;
   @post op cancelJob<TJob extends Reflection.Model>
-    is FoundryDataPlaneOperation<{ @path jobId: string }, TJob>;
-  @delete op deleteJob is FoundryDataPlaneOperation<{ @path jobId: string }, void>;
+    is FoundryDataPlaneOperation<{ @path job_id: string }, TJob>;
+  @delete op deleteJob is FoundryDataPlaneOperation<{ @path job_id: string }, void>;
 `;
 
 export interface LintResult {
@@ -67,8 +67,11 @@ function getPosition(diagnostic: Diagnostic): number {
 
 function toResult(diagnostic: Diagnostic): LintResult {
   const location = getSourceLocation(diagnostic.target, { locateId: true });
+  const prefix = `${$lib.name}/`;
   return {
-    rule: diagnostic.code.slice($lib.name.length + 1),
+    rule: diagnostic.code.startsWith(prefix)
+      ? diagnostic.code.slice(prefix.length)
+      : diagnostic.code,
     message: diagnostic.message,
     target: location?.file.text.slice(location.pos, location.end),
   };
@@ -78,12 +81,8 @@ function toResult(diagnostic: Diagnostic): LintResult {
  * Compiles `code` after the HTTP library imports and returns Foundry Core lint findings for the
  * given rule in source order. Throws if the code produces diagnostics from anything else.
  */
-export async function lint(
-  rule: string,
-  code: string,
-  options: boolean | Record<string, unknown> = true,
-): Promise<LintResult[]> {
-  const diagnostics = await diagnose(rule, code, options);
+export async function lint(rule: string, code: string): Promise<LintResult[]> {
+  const diagnostics = await diagnose(rule, code);
   const unexpected = diagnostics.filter(
     (diagnostic) => !diagnostic.code.startsWith(`${$lib.name}/`),
   );
@@ -95,22 +94,27 @@ export async function lint(
   return [...diagnostics].sort((a, b) => getPosition(a) - getPosition(b)).map(toResult);
 }
 
-/** Compiles `code` with the given ruleset and returns Foundry Core findings in source order. */
-export async function lintWithRuleSet(code: string, ruleSet: string): Promise<LintResult[]> {
+/**
+ * Compiles `code` with a Foundry Core ruleset, extended after any `baseRuleSets`, and returns every
+ * finding in source order. Rule names of other libraries are fully qualified.
+ */
+export async function lintWithRuleSet(
+  code: string,
+  ruleSet: string,
+  baseRuleSets: RuleRef[] = [],
+): Promise<LintResult[]> {
   const diagnostics = await tester.diagnose(`import "@typespec/http";\nusing Http;\n${code}`, {
-    compilerOptions: { linterRuleSet: { extends: [`${$lib.name}/${ruleSet}`] } },
+    compilerOptions: {
+      linterRuleSet: { extends: [...baseRuleSets, `${$lib.name}/${ruleSet}`] },
+    },
   });
   return [...diagnostics].sort((a, b) => getPosition(a) - getPosition(b)).map(toResult);
 }
 
 /** Compiles `code` with one rule enabled and returns every diagnostic. */
-export async function diagnose(
-  rule: string,
-  code: string,
-  options: boolean | Record<string, unknown> = true,
-): Promise<readonly Diagnostic[]> {
+async function diagnose(rule: string, code: string): Promise<readonly Diagnostic[]> {
   return tester.diagnose(`import "@typespec/http";\nusing Http;\n${code}`, {
-    compilerOptions: { linterRuleSet: { enable: { [`${$lib.name}/${rule}`]: options } } },
+    compilerOptions: { linterRuleSet: { enable: { [`${$lib.name}/${rule}`]: true } } },
   });
 }
 

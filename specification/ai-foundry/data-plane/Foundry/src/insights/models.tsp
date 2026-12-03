@@ -27,6 +27,7 @@ model Insight {
   @visibility(Lifecycle.Read)
   state: OperationState;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("User friendly display name for the insight.")
   displayName: string;
 
@@ -41,6 +42,7 @@ model Insight {
 @doc("Configuration of the model used in the insight generation.")
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model InsightModelConfiguration {
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("The model deployment to be evaluated. Accepts either the deployment name alone or with the connection name as '{connectionName}/<modelDeploymentName>'.")
   modelDeploymentName: string;
 }
@@ -61,12 +63,15 @@ model EvaluationRunClusterInsightRequest extends InsightRequest {
   @doc("The type of insights request.")
   type: InsightType.EvaluationRunClusterInsight;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Evaluation Id for the insights.")
   evalId: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("List of evaluation run IDs for the insights.")
   runIds: string[];
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Configuration of the model used in the insight generation.")
   modelConfiguration?: InsightModelConfiguration;
 }
@@ -78,9 +83,11 @@ model AgentClusterInsightRequest extends InsightRequest {
   @doc("The type of request.")
   type: InsightType.AgentClusterInsight;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Identifier for the agent.")
   agentName: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Configuration of the model used in the insight generation.")
   modelConfiguration?: InsightModelConfiguration;
 }
@@ -92,12 +99,15 @@ model EvaluationComparisonInsightRequest extends InsightRequest {
   @doc("The type of request.")
   type: InsightType.EvaluationComparison;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Identifier for the evaluation.")
   evalId: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("The baseline run ID for comparison.")
   baselineRunId: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("List of treatment run IDs for comparison.")
   treatmentRunIds: string[];
 }
@@ -107,12 +117,15 @@ model EvaluationComparisonInsightRequest extends InsightRequest {
 union InsightType {
   string,
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Insights on an Evaluation run result.")
   EvaluationRunClusterInsight: "EvaluationRunClusterInsight",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Cluster Insight on an Agent.")
   AgentClusterInsight: "AgentClusterInsight",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Evaluation Comparison.")
   EvaluationComparison: "EvaluationComparison",
 }
@@ -120,9 +133,13 @@ union InsightType {
 @doc("Metadata about the insights.")
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model InsightsMetadata {
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
+  #suppress "@azure-tools/typespec-foundry-core/use-foundry-timestamp" "Back compat: Existing date-time wire format; changing it to Unix seconds would break clients."
   @doc("The timestamp when the insights were created.")
   createdAt: utcDateTime;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
+  #suppress "@azure-tools/typespec-foundry-core/use-foundry-timestamp" "Back compat: Existing date-time wire format; changing it to Unix seconds would break clients."
   @doc("The timestamp when the insights were completed.")
   completedAt?: utcDateTime;
 }
@@ -151,6 +168,7 @@ model EvaluationComparisonInsightResult extends InsightResult {
 @doc("Comparison results for treatment runs against the baseline.")
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model EvalRunResultComparison {
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Name of the testing criteria.")
   testingCriteria: string;
 
@@ -160,9 +178,11 @@ model EvalRunResultComparison {
   @doc("Name of the evaluator for this testing criteria.")
   evaluator: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Summary statistics of the baseline run.")
   baselineRunSummary: EvalRunResultSummary;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("List of comparison results for each treatment run.")
   compareItems: EvalRunResultCompareItem[];
 }
@@ -170,15 +190,18 @@ model EvalRunResultComparison {
 @doc("Summary statistics of a metric in an evaluation run.")
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model EvalRunResultSummary {
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("The evaluation run ID.")
   runId: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Number of samples in the evaluation run.")
   sampleCount: int32;
 
   @doc("Average value of the metric in the evaluation run.")
   average: float32;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Standard deviation of the metric in the evaluation run.")
   standardDeviation: float32;
 }
@@ -186,18 +209,23 @@ model EvalRunResultSummary {
 @doc("Metric comparison for a treatment against the baseline.")
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model EvalRunResultCompareItem {
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("The treatment run ID.")
   treatmentRunId: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Summary statistics of the treatment run.")
   treatmentRunSummary: EvalRunResultSummary;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Estimated difference between treatment and baseline.")
   deltaEstimate: float32;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("P-value for the treatment effect.")
   pValue: float32;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Type of treatment effect.")
   treatmentEffect: TreatmentEffectType;
 }
@@ -205,18 +233,23 @@ model EvalRunResultCompareItem {
 @doc("Treatment Effect Type.")
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 union TreatmentEffectType {
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Not enough samples to determine treatment effect.")
   TooFewSamples: "TooFewSamples",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("No significant difference between treatment and baseline.")
   Inconclusive: "Inconclusive",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Indicates the metric changed with statistical significance, but the direction is neutral.")
   Changed: "Changed",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Indicates the treatment significantly improved the metric compared to baseline.")
   Improved: "Improved",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Indicates the treatment significantly degraded the metric compared to baseline.")
   Degraded: "Degraded",
 
@@ -261,6 +294,7 @@ model EvaluationRunClusterInsightResult extends InsightResult {
   @doc("The type of insights result.")
   type: InsightType.EvaluationRunClusterInsight;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   clusterInsight: ClusterInsightResult;
 }
 
@@ -270,18 +304,22 @@ model AgentClusterInsightResult extends InsightResult {
   @doc("The type of insights result.")
   type: InsightType.AgentClusterInsight;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   clusterInsight: ClusterInsightResult;
 }
 
 @doc("Summary of the error cluster analysis.")
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model InsightSummary {
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Total number of samples analyzed.")
   sampleCount: int32;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Total number of unique subcluster labels.")
   uniqueSubclusterCount: int32;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Total number of unique clusters.")
   uniqueClusterCount: int32;
 
@@ -295,12 +333,15 @@ model InsightSummary {
 @doc("Token usage for cluster analysis")
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 model ClusterTokenUsage {
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("input token usage")
   inputTokenUsage: int32;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("output token usage")
   outputTokenUsage: int32;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("total token usage")
   totalTokenUsage: int32;
 }
@@ -321,6 +362,7 @@ model ChartCoordinate {
 @doc("The type of sample used in the analysis.")
 @extension("x-ms-foundry-meta", InsightsRequiredPreviews)
 union SampleType {
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("A sample from the evaluation result.")
   EvaluationResultSample: "EvaluationResultSample",
 
@@ -340,6 +382,7 @@ model InsightSample {
   @doc("Features to help with additional filtering of data in UX.")
   features: Record<unknown>;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Info about the correlation for the analysis sample.")
   correlationInfo: Record<unknown>;
 }
@@ -350,6 +393,7 @@ model EvaluationResultSample extends InsightSample {
   @doc("Evaluation Result Sample Type")
   type: SampleType.EvaluationResultSample;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Evaluation result for the analysis sample.")
   evaluationResult: EvalResult;
 }
@@ -382,6 +426,7 @@ model InsightCluster {
   @doc("Suggestion for the cluster")
   suggestion: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("The title of the suggestion for the cluster")
   suggestionTitle: string;
 
@@ -391,6 +436,7 @@ model InsightCluster {
   @doc("The weight of the analysis cluster. This indicate number of samples in the cluster.")
   weight: int32;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("List of subclusters within this cluster. Empty if no subclusters exist.")
   subClusters?: InsightCluster[];
 

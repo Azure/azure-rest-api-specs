@@ -14,14 +14,18 @@ union UserConversationSimulationSource {
 /** Configures the number, length, audio effects, and simulated user behavior of conversations. */
 model UserConversationSimulationConfiguration {
   /** Hard limit on turns in each conversation. When omitted, the service defaults to 20. */
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @minValue(1)
   max_num_turns?: int32 = 20;
 
   /** Number of independent conversation repetitions for each test case. Defaults to 1 when not specified at either the data-source or test-case level. */
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @minValue(1)
   conversation_repetitions?: int32 = 1;
 
   /** Target number of turns in each conversation. The effective value cannot exceed the effective `max_num_turns`. When omitted, no target is set and the simulation model determines the conversation length dynamically from the scenario. */
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
   @minValue(1)
   desired_num_turns?: int32;
 
@@ -37,6 +41,7 @@ model UserConversationSimulationDefaultConfiguration {
   ...UserConversationSimulationConfiguration;
 
   /** Whether to write all generated conversations to a versioned Foundry dataset. When enabled, the completed run includes a `simulated_user_conversations` entry in `output_datasets`. When omitted, the service defaults to `false`. */
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   enable_conversation_dataset_generation?: boolean = false;
 
   /** Name of the dataset to which generated conversations are written. This property is used only when `enable_conversation_dataset_generation` is `true`. When omitted, the service generates a dataset name. */
@@ -60,6 +65,7 @@ model UserConversationSimulationAudioEffectsConfiguration {
   effects?: UserConversationSimulationAudioEffect[];
 
   /** Volume of the configured audio effects, as a percentage from 1 through 100. When omitted, the service defaults to 15. */
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @minValue(1)
   @maxValue(100)
   volume_percentage?: int32 = 15;

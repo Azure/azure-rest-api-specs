@@ -1,13 +1,6 @@
 import { createRule, getMaxLength, getMinLength, paramMessage } from "@typespec/compiler";
 import { formatNumber, mentionsNumber } from "./documentation.ts";
-import {
-  createReporter,
-  defaultExcludeOptions,
-  excludeOptionSchema,
-  getDocText,
-  getRuleUrl,
-  getTypeUsage,
-} from "./utils.ts";
+import { createReporter, getDocText, getRuleUrl, getTypeUsage } from "./utils.ts";
 
 export const documentStringLengthRule = createRule({
   name: "document-string-length",
@@ -18,8 +11,6 @@ export const documentStringLengthRule = createRule({
   messages: {
     default: paramMessage`State the length limit of "${"name"}" (${"range"}) in its documentation; SDK users do not see the length decorators.`,
   },
-  defaultOptions: defaultExcludeOptions,
-  optionSchema: excludeOptionSchema,
   create(context) {
     const report = createReporter(context);
     return {

@@ -1,12 +1,5 @@
 import { createRule } from "@typespec/compiler";
-import {
-  createReporter,
-  defaultExcludeOptions,
-  excludeOptionSchema,
-  getDocText,
-  getRuleUrl,
-  getTypeUsage,
-} from "./utils.ts";
+import { createReporter, getDocText, getRuleUrl, getTypeUsage } from "./utils.ts";
 
 const serviceDefaultPhrase = /if omitted, the service defaults to/i;
 
@@ -20,8 +13,6 @@ export const documentServiceDefaultRule = createRule({
     default:
       'Document this default with the exact form "If omitted, the service defaults to ..." so that SDK users can tell the service default from the client default.',
   },
-  defaultOptions: defaultExcludeOptions,
-  optionSchema: excludeOptionSchema,
   create(context) {
     const report = createReporter(context);
     return {

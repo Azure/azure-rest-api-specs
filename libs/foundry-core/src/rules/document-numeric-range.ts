@@ -7,14 +7,7 @@ import {
   paramMessage,
 } from "@typespec/compiler";
 import { formatNumber, mentionsNumber } from "./documentation.ts";
-import {
-  createReporter,
-  defaultExcludeOptions,
-  excludeOptionSchema,
-  getDocText,
-  getRuleUrl,
-  getTypeUsage,
-} from "./utils.ts";
+import { createReporter, getDocText, getRuleUrl, getTypeUsage } from "./utils.ts";
 
 export const documentNumericRangeRule = createRule({
   name: "document-numeric-range",
@@ -25,8 +18,6 @@ export const documentNumericRangeRule = createRule({
   messages: {
     default: paramMessage`State the allowed range of "${"name"}" (${"range"}) in its documentation; SDK users do not see the bound decorators.`,
   },
-  defaultOptions: defaultExcludeOptions,
-  optionSchema: excludeOptionSchema,
   create(context) {
     const report = createReporter(context);
     return {

@@ -1,11 +1,5 @@
 import { createRule, paramMessage, type Model, type Type } from "@typespec/compiler";
-import {
-  createReporter,
-  defaultExcludeOptions,
-  excludeOptionSchema,
-  getRuleUrl,
-  getTypeUsage,
-} from "./utils.ts";
+import { createReporter, getRuleUrl, getTypeUsage } from "./utils.ts";
 
 /** Finds the named union variant or enum member with a string value, as `Type.member`. */
 function findNamedMember(type: Type, value: string, depth = 0): string | undefined {
@@ -40,8 +34,6 @@ export const useUnionVariantReferenceRule = createRule({
   messages: {
     default: paramMessage`Use "${"reference"}" instead of repeating the string value "${"value"}".`,
   },
-  defaultOptions: defaultExcludeOptions,
-  optionSchema: excludeOptionSchema,
   create(context) {
     const report = createReporter(context);
     const program = context.program;

@@ -80,6 +80,7 @@ namespace Azure.AI.ProjectsInternal {
   @extension("x-ms-foundry-meta", AgentServerPersistenceContract)
   model AgentServerTaskRecord {
     /** Envelope discriminator. Always `task`. */
+    #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: Existing object property; removing it would break clients."
     object: "task";
 
     /** Stable task identifier. */
@@ -95,10 +96,12 @@ namespace Azure.AI.ProjectsInternal {
     status: AgentServerTaskStatus;
 
     /** Human-readable title. */
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @maxLength(256)
     title: string;
 
     /** Optional human-readable description. */
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @maxLength(1024)
     description: string | null;
 
@@ -121,6 +124,7 @@ namespace Azure.AI.ProjectsInternal {
     error: AgentServerTaskError | null;
 
     /** Reason the task was suspended. */
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @maxLength(256)
     suspension_reason: string | null;
 
@@ -155,14 +159,17 @@ namespace Azure.AI.ProjectsInternal {
     session_id: string;
 
     /** Human-readable title. */
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @maxLength(256)
     title: string;
 
     /** Optional human-readable description. */
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @maxLength(1024)
     description?: string;
 
     /** Initial task status. Defaults to `pending`. */
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     status?: AgentServerTaskStatus = AgentServerTaskStatus.pending;
 
     /** Initial arbitrary JSON task payload. */
@@ -189,6 +196,7 @@ namespace Azure.AI.ProjectsInternal {
     message: string;
 
     /** Optional machine-readable error code. Defaults to `error` when omitted by the caller. */
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     code?: string = "error";
 
     /** Additional structured error fields. */
@@ -201,6 +209,7 @@ namespace Azure.AI.ProjectsInternal {
   @extension("x-ms-foundry-meta", AgentServerPersistenceContract)
   model AgentServerTaskListResponse {
     /** Object discriminator. Always `list`. */
+    #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: Existing object property; removing it would break clients."
     object: "list";
 
     /** Page of matching task records. */

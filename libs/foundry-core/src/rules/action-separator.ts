@@ -1,8 +1,6 @@
 import { createRule, paramMessage } from "@typespec/compiler";
 import {
   createReporter,
-  defaultExcludeOptions,
-  excludeOptionSchema,
   formatRoute,
   getFoundryHttpOperations,
   getRuleUrl,
@@ -84,8 +82,6 @@ export const actionSeparatorRule = createRule({
   messages: {
     default: paramMessage`"${"segment"}" names an action; append it to the resource path with ":", as in "${"suggestion"}", instead of a "/" segment.`,
   },
-  defaultOptions: defaultExcludeOptions,
-  optionSchema: excludeOptionSchema,
   create(context) {
     const report = createReporter(context);
     return {

@@ -117,6 +117,7 @@ namespace Azure.AI.Projects {
     VoiceAgentServerEventTypeExtensions
   );
 
+  #suppress "@azure-tools/typespec-foundry-core/extensible-output-union" "Back compat: Existing closed union; adding a string variant would change generated SDK types."
   @doc("The WebSocket subprotocol supported by a voice-agent connection.")
   union VoiceAgentWebSocketSubprotocol {
     realtime: "realtime",
@@ -341,6 +342,7 @@ namespace Azure.AI.Projects {
     @doc("The effective handoff topology and runtime state, when handoff is configured.")
     handoff?: VoiceAgentHandoffState | null;
 
+    #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: Existing object property; removing it would break clients."
     @doc("The object type. Always `realtime.session`.")
     object: "realtime.session";
 
@@ -398,6 +400,7 @@ namespace Azure.AI.Projects {
     audio?: VoiceResponseAudio;
   }
 
+  #suppress "@azure-tools/typespec-foundry-core/extensible-output-union" "Back compat: Existing closed union; adding a string variant would change generated SDK types."
   @doc("Additional item kinds used by the Voice Agent service.")
   union VoiceAgentConversationItemTypeExtension {
     @doc("A service-managed system-tool intent, not a provider result.")
@@ -425,6 +428,7 @@ namespace Azure.AI.Projects {
     @doc("The identifier of the generated item.")
     id?: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: Existing object property; removing it would break clients."
     @doc("The realtime item marker.")
     object?: "realtime.item";
 

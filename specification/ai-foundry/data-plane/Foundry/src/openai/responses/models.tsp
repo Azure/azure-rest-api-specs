@@ -413,6 +413,7 @@ namespace Azure.AI.Projects {
   model AgentReference {
     type: "agent_reference";
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The name of the agent.")
     @maxLength(256)
     name: string;

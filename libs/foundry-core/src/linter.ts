@@ -11,7 +11,6 @@ import { flatRoutesRule } from "./rules/flat-routes.ts";
 import { jobRouteNamingRule } from "./rules/job-route-naming.ts";
 import { noObjectMarkerRule } from "./rules/no-object-marker.ts";
 import { previewFeatureKeyRule } from "./rules/preview-feature-key.ts";
-import { propertyCasingRule } from "./rules/property-casing.ts";
 import { routeCasingRule } from "./rules/route-casing.ts";
 import { standardPaginationRule } from "./rules/standard-pagination.ts";
 import { useDataPlaneOperationRule } from "./rules/use-data-plane-operation.ts";
@@ -31,7 +30,6 @@ const rules = [
   jobRouteNamingRule,
   noObjectMarkerRule,
   previewFeatureKeyRule,
-  propertyCasingRule,
   routeCasingRule,
   standardPaginationRule,
   useDataPlaneOperationRule,
@@ -40,8 +38,23 @@ const rules = [
   useUnionVariantReferenceRule,
 ];
 
+// Extend this ruleset after the Azure rulesets, because it replaces their settings for these
+// Azure Core rules.
 const dataPlane: LinterRuleSet = {
-  enable: Object.fromEntries(rules.map((rule) => [`${$lib.name}/${rule.name}`, true])),
+  enable: {
+    ...Object.fromEntries(rules.map((rule) => [`${$lib.name}/${rule.name}`, true])),
+    // Foundry property names are snake_case. Model names keep acronyms, such as AI and MCP, and
+    // the job operation templates are camelCase, so those names are not checked.
+    "@azure-tools/typespec-azure-core/casing-style": {
+      modelProperty: "snake_case",
+      model: false,
+      operationTemplate: false,
+    },
+  },
+  disable: {
+    "@azure-tools/typespec-azure-core/use-standard-operations":
+      "Foundry operations use FoundryDataPlaneOperation instead, which use-data-plane-operation checks.",
+  },
 };
 
 export const $linter = defineLinter({

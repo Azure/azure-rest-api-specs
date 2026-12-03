@@ -1,39 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { expectFindings, lint, lintTargets } from "./tester.ts";
 
-describe("property-casing", () => {
-  it("flags non-snake_case wire names but not HTTP metadata or encoded names", async () => {
-    expect(
-      await lintTargets(
-        "property-casing",
-        `
-        model Widget {
-          widgetId: string;
-          created_at: int32;
-          @encodedName("application/json", "display_name") displayName: string;
-        }
-        @route("/widgets/{widgetId}") @get op get(
-          @path widgetId: string,
-          @header("x-ms-client-request-id") clientRequestId?: string,
-        ): Widget;
-        `,
-      ),
-    ).toEqual(["widgetId"]);
-  });
-
-  it("skips properties used only by OpenAI-compatible operations", async () => {
-    expect(
-      await lintTargets(
-        "property-casing",
-        `
-        model OpenAIWidget { widgetId: string; }
-        @route("/openai/v1/widgets") @get op list(@query pageSize?: int32): OpenAIWidget;
-        `,
-      ),
-    ).toEqual([]);
-  });
-});
-
 describe("enum-value-casing", () => {
   it("flags non-snake_case values that appear on the wire", async () => {
     const results = await lint(

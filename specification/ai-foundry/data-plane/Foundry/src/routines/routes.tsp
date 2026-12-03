@@ -62,6 +62,7 @@ interface Routines {
   >;
 
   /** Returns the routines available in the current project. */
+  #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
   @summary("List routines")
   @operationId("listRoutines")
@@ -89,6 +90,7 @@ interface Routines {
   >;
 
   /** Returns prior runs recorded for the specified routine. */
+  #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
   @summary("List prior runs for a routine")
   @operationId("listRoutineRuns")

@@ -15,7 +15,7 @@ import {
   type Type,
   type VisibilityFilter,
 } from "@typespec/compiler";
-import { SyntaxKind, type NamespaceStatementNode, type Node } from "@typespec/compiler/ast";
+import type { Node } from "@typespec/compiler/ast";
 import {
   getAllHttpServices,
   isBody,
@@ -34,86 +34,7 @@ export function isInProject(program: Program, target: DiagnosticTarget): boolean
   return getLocationContext(program, target).type === "project";
 }
 
-// #region Rule options and reporting
-
-/** Options shared by every Foundry Core rule. */
-export type ExcludeOptions = {
-  /**
-   * Declaration paths to skip, such as `Azure.AI.Projects.Widget` or
-   * `Azure.AI.Projects.Widget.createdAt`. A path also excludes the declarations it contains.
-   */
-  exclude?: string[];
-};
-
-export const defaultExcludeOptions: ExcludeOptions = {};
-
-export const excludeOptionSchema = {
-  type: "object",
-  additionalProperties: false,
-  properties: {
-    exclude: {
-      type: "array",
-      uniqueItems: true,
-      items: { type: "string", minLength: 1, pattern: "^\\S+$" },
-    },
-  },
-};
-
-/**
- * Returns the dotted path of the declarations that contain a node, such as
- * `Azure.AI.Projects.Widgets.list.limit` for a parameter of operation `list` in interface
- * `Widgets`. Unnamed union variants and expressions contribute no segment.
- */
-export function getDeclarationPath(node: Node): string {
-  const names: string[] = [];
-  let current: Node | undefined = node;
-  for (; current; current = current.parent) {
-    switch (current.kind) {
-      case SyntaxKind.NamespaceStatement:
-      case SyntaxKind.ModelStatement:
-      case SyntaxKind.ModelProperty:
-      case SyntaxKind.ScalarStatement:
-      case SyntaxKind.InterfaceStatement:
-      case SyntaxKind.OperationStatement:
-      case SyntaxKind.UnionStatement:
-      case SyntaxKind.EnumStatement:
-      case SyntaxKind.EnumMember:
-      case SyntaxKind.AliasStatement:
-        names.unshift(current.id.sv);
-        break;
-      case SyntaxKind.UnionVariant:
-        if (current.id) names.unshift(current.id.sv);
-        break;
-      case SyntaxKind.TypeSpecScript:
-        // A blockless `namespace A.B;` must precede the file's declarations and contains them,
-        // but they are children of the script rather than of the namespace statement.
-        for (const statement of current.statements) {
-          if (statement.kind !== SyntaxKind.NamespaceStatement) continue;
-          const blockless = getBlocklessNamespaceName(statement);
-          if (blockless !== undefined) names.unshift(...blockless);
-        }
-        break;
-      default:
-        break;
-    }
-  }
-  return names.join(".");
-}
-
-function getBlocklessNamespaceName(namespace: NamespaceStatementNode): string[] | undefined {
-  const names = [namespace.id.sv];
-  let current = namespace;
-  while (current.statements !== undefined && "kind" in current.statements) {
-    current = current.statements;
-    names.push(current.id.sv);
-  }
-  return current.statements === undefined ? names : undefined;
-}
-
-/** Returns true when the path is, or is contained by, one of the excluded declaration paths. */
-export function isExcludedPath(path: string, exclude: readonly string[]): boolean {
-  return exclude.some((entry) => path === entry || path.startsWith(`${entry}.`));
-}
+// #region Reporting
 
 type TypeReport<DM extends DiagnosticMessages, M extends keyof DM> = LinterRuleDiagnosticReport<
   DM,
@@ -121,20 +42,18 @@ type TypeReport<DM extends DiagnosticMessages, M extends keyof DM> = LinterRuleD
 > & { target: Type };
 
 /**
- * Creates a reporter that reports each source declaration at most once and skips declarations
- * listed in the rule's `exclude` option.
+ * Creates a reporter that reports each source declaration at most once, even when template
+ * instances or spread copies of it are visited separately.
  */
 export function createReporter<DM extends DiagnosticMessages>(
-  context: LinterRuleContext<DM, ExcludeOptions>,
+  context: LinterRuleContext<DM>,
 ): <M extends keyof DM>(report: TypeReport<DM, M>) => void {
-  const exclude = context.options.exclude ?? [];
   const seen = new Set<Node>();
   return (report) => {
     const node = report.target.node;
     if (node !== undefined) {
       if (seen.has(node)) return;
       seen.add(node);
-      if (exclude.length > 0 && isExcludedPath(getDeclarationPath(node), exclude)) return;
     }
     context.reportDiagnostic(report);
   };
@@ -422,9 +341,6 @@ export function isHttpMetadataOrBody(program: Program, property: ModelProperty):
 export function getDocText(program: Program, target: Type): string {
   return getDoc(program, target) ?? "";
 }
-
-/** `snake_case`: lowercase words separated by single underscores. */
-export const snakeCasePattern = /^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$/;
 
 /** Converts camelCase, PascalCase, kebab-case or spaced text to `snake_case`. */
 export function toSnakeCase(text: string): string {

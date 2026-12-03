@@ -6,14 +6,7 @@ import {
   type Scalar,
   type Type,
 } from "@typespec/compiler";
-import {
-  createReporter,
-  defaultExcludeOptions,
-  excludeOptionSchema,
-  getRuleUrl,
-  getTypeUsage,
-  isHttpMetadataOrBody,
-} from "./utils.ts";
+import { createReporter, getRuleUrl, getTypeUsage, isHttpMetadataOrBody } from "./utils.ts";
 
 const dateTimeScalars = new Set(["utcDateTime", "offsetDateTime"]);
 
@@ -45,8 +38,6 @@ export const useFoundryTimestampRule = createRule({
   messages: {
     default: paramMessage`Use FoundryTimestamp (Unix epoch seconds) for "${"name"}" instead of "${"type"}".`,
   },
-  defaultOptions: defaultExcludeOptions,
-  optionSchema: excludeOptionSchema,
   create(context) {
     const report = createReporter(context);
     const program = context.program;

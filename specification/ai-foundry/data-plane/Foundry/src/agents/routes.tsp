@@ -80,14 +80,17 @@ interface Agents {
       ...WithConditionalFoundryPreviewHeader<AgentDefinitionOptInKeys>;
 
       /** The content type of the request body. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @header contentType: "multipart/form-data";
 
       /** The unique name that identifies the agent. Max 63 chars, must start and end with alphanumeric, hyphens allowed in the middle. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @header("x-ms-agent-name")
       @maxLength(63)
       agentName: string;
 
       /** SHA-256 hex digest of the uploaded code zip. Used for change detection (dedup) and integrity verification. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @header("x-ms-code-zip-sha256")
       codeZipSha256: string;
 
@@ -153,9 +156,11 @@ interface Agents {
       agent_name: string;
 
       /** The content type of the request body. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @header contentType: "multipart/form-data";
 
       /** SHA-256 hex digest of the uploaded code zip. Used for change detection (dedup) and integrity verification. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @header("x-ms-code-zip-sha256")
       codeZipSha256: string;
 
@@ -188,6 +193,7 @@ interface Agents {
    * Updates the agent from a manifest by adding a new version if there are any changes to the agent definition.
    * If no changes, returns the existing agent version.
    */
+  #suppress "@azure-tools/typespec-foundry-core/action-separator" "Back compat: Existing route uses a path segment for this action; changing it would break clients."
   @summary("Update an agent from a manifest")
   @post
   @route("/agents/{agent_name}/import")
@@ -223,6 +229,7 @@ interface Agents {
       @path agent_name: string;
 
       /** For Hosted Agents, if `true`, force-deletes the agent even if its versions have active sessions, cascading deletion to all associated sessions. The service defaults to `false` if a value is not specified by the caller. This value is not relevant for other Agent types. */
+      #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
       @query force?: boolean = false;
     },
     DeleteAgentResponse
@@ -340,6 +347,7 @@ interface Agents {
       @path agent_version: string;
 
       /** For Hosted Agents, if `true`, force-deletes the version even if it has active sessions, cascading deletion to all associated sessions. The service defaults to `false` if a value is not specified by the caller. This value is not relevant for other Agent types. */
+      #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
       @query force?: boolean = false;
     },
     DeleteAgentVersionResponse
@@ -368,6 +376,7 @@ interface Agents {
       ...WithConditionalFoundryPreviewHeader<AgentDefinitionOptInKeys.draft_agents_v1_preview>;
 
       /** (Preview) Whether to include draft versions in the listing. The service defaults to `false` if a value is not specified by the caller (only non-draft versions are returned). */
+      #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
       @extension(
         "x-ms-foundry-meta",
         #{
@@ -404,6 +413,7 @@ interface Agents {
       agent_name: string;
 
       /** The content type of the request body. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @header("Content-Type") contentType: "application/merge-patch+json";
 
       ...PatchAgentRequest;
@@ -440,9 +450,11 @@ interface Agents {
       agent_name: string;
 
       /** The content type of the request body. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @header contentType: "multipart/form-data";
 
       /** SHA-256 hex digest of the uploaded code zip. Used for change detection (dedup) and integrity verification. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @header("x-ms-code-zip-sha256")
       codeZipSha256: string;
 

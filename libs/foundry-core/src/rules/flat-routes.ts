@@ -1,12 +1,5 @@
 import { createRule, paramMessage } from "@typespec/compiler";
-import {
-  createReporter,
-  defaultExcludeOptions,
-  excludeOptionSchema,
-  getFoundryHttpOperations,
-  getRuleUrl,
-  parseRoute,
-} from "./utils.ts";
+import { createReporter, getFoundryHttpOperations, getRuleUrl, parseRoute } from "./utils.ts";
 
 export const flatRoutesRule = createRule({
   name: "flat-routes",
@@ -17,8 +10,6 @@ export const flatRoutesRule = createRule({
   messages: {
     default: paramMessage`Route "/${"first"}/${"second"}" nests a collection under a static segment; give independent resources a top-level collection such as "/${"first"}_${"second"}", and nest contained resources under an identifier such as "/${"first"}/{id}/${"second"}".`,
   },
-  defaultOptions: defaultExcludeOptions,
-  optionSchema: excludeOptionSchema,
   create(context) {
     const report = createReporter(context);
     return {

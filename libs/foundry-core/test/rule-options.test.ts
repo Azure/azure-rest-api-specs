@@ -1,12 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  diagnose,
-  expectFindings,
-  foundryTemplates,
-  lint,
-  lintTargets,
-  lintWithRuleSet,
-} from "./tester.ts";
+import { foundryTemplates, lint, lintTargets, lintWithRuleSet } from "./tester.ts";
 
 describe("data-plane ruleset", () => {
   it("enables the Foundry rules through the package name", async () => {
@@ -19,8 +12,8 @@ describe("data-plane ruleset", () => {
       "data-plane",
     );
     expect(results.map((result) => result.rule).sort()).toEqual([
+      "@azure-tools/typespec-azure-core/casing-style",
       "action-separator",
-      "property-casing",
       "route-casing",
       "use-data-plane-operation",
       "use-foundry-timestamp",
@@ -36,7 +29,7 @@ describe("data-plane ruleset", () => {
         create is postJob<WidgetExportJob>;
         getStatus is queryJobStatus<WidgetExportJob>;
         list is listJobs<WidgetExportJob>;
-        @route("{jobId}:cancel") cancel is cancelJob<WidgetExportJob>;
+        @route("{job_id}:cancel") cancel is cancelJob<WidgetExportJob>;
         delete is deleteJob;
       }
       `,
@@ -44,78 +37,39 @@ describe("data-plane ruleset", () => {
     );
     expect(results).toEqual([]);
   });
+
+  it("replaces the conflicting Azure Core settings of the rulesets that precede it", async () => {
+    const results = await lintWithRuleSet(
+      `
+      ${foundryTemplates}
+      model AzureAISearchIndex { index_name: string; indexName: string; }
+      @route("/indexes") @get op getIndex is FoundryDataPlaneOperation<{}, AzureAISearchIndex>;
+      `,
+      "data-plane",
+      ["@azure-tools/typespec-azure-core/all"],
+    );
+    const azureCoreRules = [
+      "@azure-tools/typespec-azure-core/casing-style",
+      "@azure-tools/typespec-azure-core/use-standard-operations",
+    ];
+    // Only the camelCase property is reported: not the model name with an acronym, the camelCase
+    // job operation templates, or the operation that is not an Azure.Core signature.
+    expect(
+      results
+        .filter((result) => azureCoreRules.includes(result.rule))
+        .map((result) => [result.rule, result.target]),
+    ).toEqual([["@azure-tools/typespec-azure-core/casing-style", "indexName"]]);
+  });
 });
 
-describe("exclude option", () => {
-  const widgets = `
-    namespace Contoso.Widgets;
-    model Widget { widgetId: string; displayName: string; }
-    model Gadget { gadgetId: string; }
-    model WidgetExtra { extraId: string; }
-    interface WidgetOperations {
-      @route("/widgets") @get list(@query pageSize?: int32): Widget[];
-    }
-    alias Paging = { @query nextToken?: string; maxCount?: int32 };
-    model Page { ...Paging; }
-  `;
-
-  it("skips excluded declarations and their members, matching whole path segments", async () => {
-    const results = await lint("property-casing", widgets, {
-      exclude: [
-        "Contoso.Widgets.Widget",
-        "Contoso.Widgets.Gadget.gadgetId",
-        "Contoso.Widgets.Paging",
-      ],
-    });
-    // Excluding Widget does not exclude WidgetExtra.
-    expect(results.map((result) => result.target)).toEqual(["extraId"]);
-  });
-
-  it("includes a blockless namespace in the paths of block namespaces that follow it", async () => {
-    const results = await lint(
-      "property-casing",
-      `
-      namespace Contoso;
-      namespace Widgets { model Widget { widgetId: string; } }
-      model Gadget { gadgetId: string; }
-      `,
-      { exclude: ["Contoso.Widgets.Widget"] },
-    );
-    expect(results.map((result) => result.target)).toEqual(["gadgetId"]);
-  });
-
-  it("names operations by interface and operation", async () => {
-    const results = await lint(
-      "route-casing",
-      `
-      @service
-      namespace Contoso.Widgets {
-        interface Legacy { @route("/legacyWidgets") @get list(): void; }
-        interface Current { @route("/newWidgets") @get list(): void; }
-      }
-      `,
-      { exclude: ["Contoso.Widgets.Legacy.list"] },
-    );
-    expectFindings(results, [["list", "newWidgets"]]);
-  });
-
-  it.each([{ exclude: "Contoso.Widgets.Widget" }, { exclude: [""] }, { excludes: [] }])(
-    "rejects invalid options: %j",
-    async (options) => {
-      const diagnostics = await diagnose("property-casing", "", options);
-      expect(diagnostics.map((diagnostic) => diagnostic.code)).toEqual(["invalid-rule-options"]);
-    },
-  );
-
-  it("supports #suppress for intentional exceptions", async () => {
+describe("exceptions", () => {
+  it("are suppressed with #suppress on the declaration", async () => {
     expect(
       await lintTargets(
-        "property-casing",
+        "route-casing",
         `
-        model Widget {
-          #suppress "@azure-tools/typespec-foundry-core/property-casing" "External contract"
-          widgetId: string;
-        }
+        #suppress "@azure-tools/typespec-foundry-core/route-casing" "External contract"
+        @route("/legacyWidgets") @get op list(): void;
         `,
       ),
     ).toEqual([]);

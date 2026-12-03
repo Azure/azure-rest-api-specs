@@ -22,6 +22,9 @@ linter:
     - "@azure-tools/typespec-foundry-core/data-plane"
 ```
 
+The order matters, because the ruleset also replaces the settings of two Azure Core rules that
+conflict with the Foundry patterns. See [Azure Core rule settings](#azure-core-rule-settings).
+
 TypeSpec Validation compiles with warnings treated as errors, so every finding must be fixed or
 explicitly excepted before a pull request can merge.
 
@@ -30,7 +33,8 @@ explicitly excepted before a pull request can merge.
 Foundry serves OpenAI-compatible APIs under `/openai/`. Those routes, and the models used only by
 them, follow the external OpenAI wire contract, which takes precedence over Foundry patterns.
 Route and operation rules skip `/openai/` routes, and model rules skip types that only those
-routes use.
+routes use. The Azure Core casing check described in
+[Azure Core rule settings](#azure-core-rule-settings) does not make this distinction.
 
 Some rules depend on the direction in which data travels. The value-casing rule checks values
 that appear in requests or responses. The documentation rules check properties that callers can
@@ -55,25 +59,35 @@ union TranscriptionModel {
 }
 ```
 
-Declarations that predate the rules are listed in a baseline instead, so that adopting the rules
-does not require editing every existing declaration. Every rule accepts an `exclude` option with
-declaration paths: the namespace, declaration and member names joined with dots, such as
-`Azure.AI.Projects.Connection.connectionType` for a property or
-`Azure.AI.Projects.Connections.list` for an interface operation. A path also excludes the
-declarations it contains. The Foundry project keeps its baseline in
-[`linter-baseline.yaml`](../../../specification/ai-foundry/data-plane/Foundry/linter-baseline.yaml),
-a linter ruleset file that its `tspconfig.yaml` extends with a `file:` reference after the
-`data-plane` ruleset:
+Declarations that predate the rules are suppressed the same way. Most suppressions give a reason
+that starts with `Back compat:`, because a fix would change the released wire or SDK contract.
+Suppressions of the documentation and modeling rules instead say that the declaration predates
+the rule, because those fixes do not break clients. Remove a suppression when you fix its
+declaration, and do not copy suppressions to new code.
 
-```yaml
-enable:
-  "@azure-tools/typespec-foundry-core/property-casing":
-    exclude:
-      - "Azure.AI.Projects.Connection.connectionType"
+## Azure Core rule settings
+
+The `data-plane` ruleset replaces the settings of two rules that the Azure rulesets enable,
+because their defaults conflict with the Foundry patterns:
+
+- [`@azure-tools/typespec-azure-core/casing-style`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/casing-style)
+  requires `snake_case` property names instead of `camelCase`. It checks the TypeSpec name of
+  every property in the project, including headers, query and path parameters, so give a
+  parameter a `snake_case` name and its wire name in the decorator, such as
+  `@header("Content-Type") content_type`. Model and operation template names are not checked,
+  because Foundry model names keep acronyms such as `AI` and `MCP`, and the job operation
+  templates are `camelCase`. Operation, interface and namespace names keep the Azure casing.
+- [`@azure-tools/typespec-azure-core/use-standard-operations`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/use-standard-operations)
+  is disabled, because Foundry operations use `FoundryDataPlaneOperation` rather than the
+  `Azure.Core` operation signatures. [`use-data-plane-operation`](#use-data-plane-operation)
+  checks them instead.
+
+```tsp
+model Widget {
+  widgetId: string; // ❌ casing-style
+  created_at: FoundryTimestamp; // ✅
+}
 ```
-
-Remove entries as declarations are fixed. Do not baseline new code; fix the finding, or suppress
-it with a reason.
 
 ## What the rules do not check
 
@@ -104,7 +118,6 @@ remain part of the TypeSpec review rather than lint rules:
 | [`standard-pagination`](#standard-pagination)                 | List operations use `AgentsPagedResult<T>` and the common page query. |
 | [`use-job-templates`](#use-job-templates)                     | Job operations use the job templates and `JobLike` models.            |
 | [`complete-job-operations`](#complete-job-operations)         | Job collections expose all five standard operations.                  |
-| [`property-casing`](#property-casing)                         | Property wire names are `snake_case`.                                 |
 | [`enum-value-casing`](#enum-value-casing)                     | String values on the wire are `snake_case`.                           |
 | [`extensible-output-union`](#extensible-output-union)         | Response values use extensible unions with a `string` variant.        |
 | [`use-union-variant-reference`](#use-union-variant-reference) | Literals reference the named union member that they repeat.           |
@@ -259,19 +272,6 @@ A job collection exposes all five standard operations: create, get, list, cancel
 rule reports the create operation of a collection that is missing any of the others. If the
 reviewed design deliberately omits one, suppress the finding on the create operation and give
 the reason.
-
-### property-casing
-
-Model property wire names are `snake_case`. The rule checks the JSON name, so a property renamed
-with `@encodedName("application/json", ...)` is checked by its wire name. Headers, query and path
-parameters, and body parameters are not checked.
-
-```tsp
-model Widget {
-  widgetId: string; // ❌
-  created_at: FoundryTimestamp; // ✅
-}
-```
 
 ### enum-value-casing
 

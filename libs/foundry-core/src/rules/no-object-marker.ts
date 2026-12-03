@@ -6,13 +6,7 @@ import {
   type Program,
   type Type,
 } from "@typespec/compiler";
-import {
-  createReporter,
-  defaultExcludeOptions,
-  excludeOptionSchema,
-  getRuleUrl,
-  getTypeUsage,
-} from "./utils.ts";
+import { createReporter, getRuleUrl, getTypeUsage } from "./utils.ts";
 
 function isSingleStringValue(type: Type): boolean {
   return (
@@ -39,8 +33,6 @@ export const noObjectMarkerRule = createRule({
     default:
       'Remove this "object" marker property; it only repeats the model type, which SDK emitters already know.',
   },
-  defaultOptions: defaultExcludeOptions,
-  optionSchema: excludeOptionSchema,
   create(context) {
     const report = createReporter(context);
     const program = context.program;

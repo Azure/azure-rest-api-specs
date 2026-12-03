@@ -1,11 +1,5 @@
 import { createRule, paramMessage, type Union } from "@typespec/compiler";
-import {
-  createReporter,
-  defaultExcludeOptions,
-  excludeOptionSchema,
-  getRuleUrl,
-  getTypeUsage,
-} from "./utils.ts";
+import { createReporter, getRuleUrl, getTypeUsage } from "./utils.ts";
 
 /** Returns the number of string literal variants, or undefined if it is not a closed string union. */
 function countClosedStringLiterals(union: Union): number | undefined {
@@ -31,8 +25,6 @@ export const extensibleOutputUnionRule = createRule({
     inline:
       'Declare these response values as a named union with a "string" variant instead of an inline closed union.',
   },
-  defaultOptions: defaultExcludeOptions,
-  optionSchema: excludeOptionSchema,
   create(context) {
     const report = createReporter(context);
     return {

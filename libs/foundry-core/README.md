@@ -28,11 +28,14 @@ The library's linter checks the Foundry data-plane API patterns, such as route
 and property naming, the shared operation, pagination and job templates,
 preview opt-in keys, extensible response values, `FoundryTimestamp`, and the
 documentation of defaults and limits. A project opts in by extending the
-`data-plane` ruleset in its `tspconfig.yaml`:
+`data-plane` ruleset in its `tspconfig.yaml`, after the Azure rulesets, because
+the ruleset also replaces the Azure Core settings that conflict with these
+patterns, such as the `camelCase` property names that `casing-style` expects:
 
 ```yaml
 linter:
   extends:
+    - "@azure-tools/typespec-azure-rulesets/data-plane"
     - "@azure-tools/typespec-foundry-core/data-plane"
 ```
 
@@ -100,9 +103,8 @@ dependency after `pnpm install`.
 
 1. Define the rule with `createRule` from `@typespec/compiler` in
    `src/rules/<rule-name>.ts`, using `.ts` imports for local modules. Report
-   findings through `createReporter` from `src/rules/utils.ts`, and declare
-   `defaultExcludeOptions` and `excludeOptionSchema`, so that the rule reports
-   each declaration once and supports the shared `exclude` baseline option.
+   findings through `createReporter` from `src/rules/utils.ts`, so that the
+   rule reports each declaration once.
 2. Import and register it in the `rules` array in `src/linter.ts`, which also
    adds it to the `data-plane` ruleset.
 3. Document it in [docs/linter.md](docs/linter.md); the rule's `url` links to
@@ -112,8 +114,9 @@ dependency after `pnpm install`.
 
 Projects that extend the `data-plane` ruleset run a new rule as soon as it
 merges, and TypeSpec Validation treats its findings as errors. Before you add a
-rule, compile those projects with it and fix, suppress, or baseline the
-existing findings in the same pull request.
+rule, compile those projects with it and, in the same pull request, fix the
+existing findings or suppress them with `#suppress` directives that give the
+reason.
 
 ## Publishing
 

@@ -1,12 +1,6 @@
 import { createRule, paramMessage } from "@typespec/compiler";
 import { classifyJobOperation, type JobLifecycleOperation, type JobOperationKind } from "./jobs.ts";
-import {
-  createReporter,
-  defaultExcludeOptions,
-  excludeOptionSchema,
-  getFoundryHttpOperations,
-  getRuleUrl,
-} from "./utils.ts";
+import { createReporter, getFoundryHttpOperations, getRuleUrl } from "./utils.ts";
 
 const requiredOperations: JobOperationKind[] = ["get", "list", "cancel", "delete"];
 
@@ -19,8 +13,6 @@ export const completeJobOperationsRule = createRule({
   messages: {
     default: paramMessage`Job collection "${"collection"}" is missing the standard ${"missing"} operation(s); include all five job operations unless a documented reason applies.`,
   },
-  defaultOptions: defaultExcludeOptions,
-  optionSchema: excludeOptionSchema,
   create(context) {
     const report = createReporter(context);
     return {

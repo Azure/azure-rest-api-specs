@@ -31,6 +31,7 @@ interface AgentWebsocket {
     },
     {
       /** Session ID for this WebSocket connection. Returns the provided session ID or an auto-generated one if not provided in the request. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @header("x-agent-session-id") sessionId: string;
 
       /** The response body (101 Switching Protocols). */

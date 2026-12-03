@@ -1,12 +1,6 @@
 import { createRule, isList, paramMessage, type Model } from "@typespec/compiler";
 import type { HttpOperation, HttpStatusCodesEntry } from "@typespec/http";
-import {
-  createReporter,
-  defaultExcludeOptions,
-  excludeOptionSchema,
-  getFoundryHttpOperations,
-  getRuleUrl,
-} from "./utils.ts";
+import { createReporter, getFoundryHttpOperations, getRuleUrl } from "./utils.ts";
 
 const pagedResultProperties = ["data", "first_id", "last_id", "has_more"];
 const pageQueryParameters = ["limit", "order", "after", "before"];
@@ -50,8 +44,6 @@ export const standardPaginationRule = createRule({
       "Return AgentsPagedResult<T> from this list operation so that it uses the shared cursor contract: data, first_id, last_id and has_more.",
     parameters: paramMessage`Spread CommonPageQueryParameters into this list operation; it is missing the ${"missing"} query parameter(s).`,
   },
-  defaultOptions: defaultExcludeOptions,
-  optionSchema: excludeOptionSchema,
   create(context) {
     const reportResponse = createReporter(context);
     const reportParameters = createReporter(context);

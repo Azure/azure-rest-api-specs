@@ -1,8 +1,6 @@
 import { createRule } from "@typespec/compiler";
 import {
   createReporter,
-  defaultExcludeOptions,
-  excludeOptionSchema,
   findTemplateInLineage,
   getFoundryHttpOperations,
   getRuleUrl,
@@ -25,8 +23,6 @@ export const useDataPlaneOperationRule = createRule({
     default:
       "Define this operation with FoundryDataPlaneOperation, FoundryDataPlanePreviewOperation, FoundryDataPlaneRequiredPreviewOperation or a job template instead of a raw HTTP operation.",
   },
-  defaultOptions: defaultExcludeOptions,
-  optionSchema: excludeOptionSchema,
   create(context) {
     const report = createReporter(context);
     return {

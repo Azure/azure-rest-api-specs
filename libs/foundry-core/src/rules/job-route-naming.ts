@@ -1,12 +1,5 @@
 import { createRule, paramMessage } from "@typespec/compiler";
-import {
-  createReporter,
-  defaultExcludeOptions,
-  excludeOptionSchema,
-  getFoundryHttpOperations,
-  getRuleUrl,
-  parseRoute,
-} from "./utils.ts";
+import { createReporter, getFoundryHttpOperations, getRuleUrl, parseRoute } from "./utils.ts";
 
 export const jobRouteNamingRule = createRule({
   name: "job-route-naming",
@@ -18,8 +11,6 @@ export const jobRouteNamingRule = createRule({
     bare: paramMessage`Name the job collection "<attributive_noun>_jobs", such as "/widget_export_jobs", instead of "${"segment"}".`,
     singular: paramMessage`Pluralize the head noun of job collection "${"segment"}" as "${"suggestion"}".`,
   },
-  defaultOptions: defaultExcludeOptions,
-  optionSchema: excludeOptionSchema,
   create(context) {
     const report = createReporter(context);
     return {

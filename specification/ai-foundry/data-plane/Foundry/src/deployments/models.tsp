@@ -23,14 +23,17 @@ model ModelDeployment extends Deployment {
   @doc("The type of the deployment")
   type: DeploymentType.ModelDeployment;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Publisher-specific name of the deployed model")
   @visibility(Lifecycle.Read)
   modelName: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Publisher-specific version of the deployed model")
   @visibility(Lifecycle.Read)
   modelVersion: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Name of the deployed model's publisher")
   @visibility(Lifecycle.Read)
   modelPublisher: string;
@@ -43,6 +46,7 @@ model ModelDeployment extends Deployment {
   @visibility(Lifecycle.Read)
   sku: Sku;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Name of the connection the deployment comes from")
   @visibility(Lifecycle.Read)
   connectionName?: string;
@@ -69,6 +73,7 @@ model Sku {
 union DeploymentType {
   string,
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Model deployment")
   ModelDeployment: "ModelDeployment",
 }

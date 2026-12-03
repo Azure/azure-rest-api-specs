@@ -103,6 +103,7 @@ interface Skills {
       name: SkillName;
 
       /** The content type of the request body. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @header contentType: "multipart/form-data";
 
       /** The multipart request content. */

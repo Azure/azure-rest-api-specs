@@ -2,9 +2,7 @@ import { createRule, paramMessage } from "@typespec/compiler";
 import { classifyJobOperation, jobTemplateDisplayNames, jobTemplates } from "./jobs.ts";
 import {
   createReporter,
-  defaultExcludeOptions,
   derivesFromModelTemplate,
-  excludeOptionSchema,
   findTemplateInLineage,
   getFoundryHttpOperations,
   getRuleUrl,
@@ -21,8 +19,6 @@ export const useJobTemplatesRule = createRule({
     template: paramMessage`Define this job ${"kind"} operation with ${"template"} instead of a hand-written operation.`,
     jobLike: paramMessage`Define job model "${"model"}" with "is JobLike<TResult, TInputs>" so that it uses the shared job status lifecycle.`,
   },
-  defaultOptions: defaultExcludeOptions,
-  optionSchema: excludeOptionSchema,
   create(context) {
     const report = createReporter(context);
     return {

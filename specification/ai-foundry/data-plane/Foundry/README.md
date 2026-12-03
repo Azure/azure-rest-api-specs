@@ -72,10 +72,9 @@ preview opt-in keys, extensible response values, timestamps, and the documentati
 of defaults and limits. Validation treats their findings as errors.
 
 Fix each finding in the code that you add or change. If a reviewed design deliberately
-departs from a pattern, add a `#suppress` directive that explains why.
-[`linter-baseline.yaml`](linter-baseline.yaml) lists the declarations that predate the
-rules. Remove entries when you fix those declarations, but do not add entries for new
-code.
+departs from a pattern, add a `#suppress` directive that explains why. Declarations that
+predate the rules carry `#suppress` directives too, most with a `Back compat:` reason.
+Remove them when you fix those declarations, but do not copy them to new code.
 
 ## Conversation-level trace data generation
 

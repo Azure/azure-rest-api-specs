@@ -7,8 +7,6 @@ import {
 } from "@typespec/compiler";
 import {
   createReporter,
-  defaultExcludeOptions,
-  excludeOptionSchema,
   getRuleUrl,
   getTypeUsage,
   isHttpMetadataOrBody,
@@ -29,8 +27,6 @@ export const enumValueCasingRule = createRule({
   messages: {
     default: paramMessage`String value "${"value"}" must be snake_case, such as "${"suggestion"}".`,
   },
-  defaultOptions: defaultExcludeOptions,
-  optionSchema: excludeOptionSchema,
   create(context) {
     const report = createReporter(context);
     const check = (value: string, target: UnionVariant | EnumMember | ModelProperty): void => {

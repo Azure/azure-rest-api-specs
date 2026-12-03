@@ -1,8 +1,6 @@
 import { createRule, paramMessage } from "@typespec/compiler";
 import {
   createReporter,
-  defaultExcludeOptions,
-  excludeOptionSchema,
   getFoundryHttpOperations,
   getRuleUrl,
   parseRoute,
@@ -20,8 +18,6 @@ export const routeCasingRule = createRule({
   messages: {
     default: paramMessage`Route segment "${"segment"}" must be lowercase with "_" as the word delimiter, such as "${"suggestion"}".`,
   },
-  defaultOptions: defaultExcludeOptions,
-  optionSchema: excludeOptionSchema,
   create(context) {
     const report = createReporter(context);
     return {
