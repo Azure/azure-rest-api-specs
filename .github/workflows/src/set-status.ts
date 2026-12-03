@@ -340,6 +340,11 @@ function isStatusUnchanged(
   return (existing.target_url ?? "") === desired.target_url;
 }
 
+export type SyncMonitoredStatusesResult = {
+  armSignoffRecheckNeeded: boolean;
+  errors: Error[];
+};
+
 export async function syncMonitoredStatusesImpl({
   owner,
   repo,
@@ -370,20 +375,17 @@ export async function syncMonitoredStatusesImpl({
   prLabels?: readonly string[];
   workflowRuns?: WorkflowRuns;
   listRunArtifacts?: (runId: number) => Promise<ReadonlyArray<{ name: string }>>;
-}): Promise<void> {
+}): Promise<SyncMonitoredStatusesResult> {
   if (!isFullGitSha(head_sha)) {
     throw new Error(`head_sha is not a valid full git SHA: '${head_sha}'`);
   }
-  core.setOutput("head_sha", head_sha);
 
   if (!Number.isInteger(issue_number) || issue_number <= 0) {
     throw new Error(`issue_number must be a positive integer: ${issue_number}`);
   }
-  core.setOutput("issue_number", issue_number);
 
   if (checks.length === 0) {
-    core.setOutput("arm_signoff_recheck_needed", "false");
-    return;
+    return { armSignoffRecheckNeeded: false, errors: [] };
   }
 
   const [prLabels, workflowRuns, latestStatuses] = await Promise.all([
@@ -412,8 +414,8 @@ export async function syncMonitoredStatusesImpl({
   core.info(`Labels: ${inspect(prLabels)}`);
 
   const existingByContext = new Map(latestStatuses.map((status) => [status.context, status]));
-  let armSignoffRecheckEmitted = false;
-  const failures: string[] = [];
+  let armSignoffRecheckNeeded = false;
+  const errors: Error[] = [];
 
   for (const check of checks) {
     try {
@@ -452,30 +454,23 @@ export async function syncMonitoredStatusesImpl({
         statusChanged = true;
       }
 
-      // Publish immediately so a later check error in the same loop cannot suppress ARM recheck.
+      // Record immediately so a later check error in the same loop cannot suppress ARM recheck.
       // Trigger on actual ARM status transitions or when the triggering event directly targeted
       // an ARM status check (retry safety), avoiding dispatch loops on unchanged workflow_dispatch.
       if (
-        !armSignoffRecheckEmitted &&
+        !armSignoffRecheckNeeded &&
         armSignoffEligible &&
         ARM_SIGNOFF_STATUS_CONTEXTS.has(check.requiredStatusName) &&
         (statusChanged || Boolean(eventTargetedContexts?.has(check.requiredStatusName)))
       ) {
-        armSignoffRecheckEmitted = true;
-        core.setOutput("arm_signoff_recheck_needed", "true");
+        armSignoffRecheckNeeded = true;
       }
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       core.error(`Failed to sync status '${check.requiredStatusName}': ${message}`);
-      failures.push(`${check.requiredStatusName}: ${message}`);
+      errors.push(new Error(`${check.requiredStatusName}: ${message}`));
     }
   }
 
-  if (!armSignoffRecheckEmitted) {
-    core.setOutput("arm_signoff_recheck_needed", "false");
-  }
-
-  if (failures.length > 0) {
-    throw new Error(`Failed to sync ${failures.length} check status(es): ${failures.join("; ")}`);
-  }
+  return { armSignoffRecheckNeeded, errors };
 }

@@ -397,7 +397,7 @@ describe("ARM review label handoff", () => {
       });
 
       // Avocado and LintDiff were already up-to-date, so no ARM signoff loop is dispatched.
-      expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "false");
+      expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", false);
       // Missing monitored statuses (e.g. Swagger ModelValidation) are still backfilled.
       expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -474,7 +474,7 @@ describe("ARM review label handoff", () => {
         expect(github.rest.issues.listComments).toHaveBeenCalledTimes(1);
         expect(core.setOutput).toHaveBeenCalledWith("issue_number", 123);
         expect(core.setOutput).toHaveBeenCalledWith("head_sha", fullGitSha);
-        expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "true");
+        expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", true);
         expect(github.rest.issues.createComment).toHaveBeenCalledTimes(1);
       } finally {
         if (prevIssue === undefined) delete process.env.RESOLVED_ISSUE_NUMBER;
@@ -595,7 +595,7 @@ describe("ARM review label handoff", () => {
         expect(call.sha).toBe(liveHeadSha);
       }
       // Stale Avocado event targeting was cleared, so unchanged ARM statuses do not re-trigger signoff.
-      expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "false");
+      expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", false);
       expect(github.rest.issues.createComment).toHaveBeenCalledTimes(1);
     });
 
@@ -638,7 +638,7 @@ describe("ARM review label handoff", () => {
         "workflow runs API error",
       );
 
-      expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "false");
+      expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", false);
       expect(github.rest.issues.createComment).toHaveBeenCalledTimes(1);
     });
 
@@ -788,7 +788,7 @@ describe("ARM review label handoff", () => {
       );
 
       // Sibling status write failure did not block Avocado status, ARM signoff signal, or Next Steps.
-      expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "true");
+      expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", true);
       expect(github.rest.issues.createComment).toHaveBeenCalledTimes(1);
     });
   });

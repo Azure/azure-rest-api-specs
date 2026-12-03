@@ -33,27 +33,22 @@ export async function resolveSummarizeChecksTarget({
     ));
   }
 
+  let target: ResolvedSummarizeTarget | undefined;
   if (!Number.isSafeInteger(issue_number) || issue_number <= 0) {
     core.warning(
       `No PR correlation found for event '${context.eventName}:${context.payload.action ?? ""}'; skipping Summarize Checks.`,
     );
-    core.setOutput("issue_number", "");
-    core.setOutput("head_sha", "");
-    return undefined;
-  }
-
-  if (!head_sha || !isFullGitSha(head_sha)) {
+  } else if (!head_sha || !isFullGitSha(head_sha)) {
     core.warning(
       `Missing or invalid head_sha ('${head_sha}') for PR #${issue_number}; skipping Summarize Checks.`,
     );
-    core.setOutput("issue_number", "");
-    core.setOutput("head_sha", "");
-    return undefined;
+  } else {
+    target = { owner, repo, issue_number, head_sha };
   }
 
-  core.setOutput("issue_number", issue_number);
-  core.setOutput("head_sha", head_sha);
-  return { owner, repo, issue_number, head_sha };
+  core.setOutput("issue_number", target?.issue_number ?? "");
+  core.setOutput("head_sha", target?.head_sha ?? "");
+  return target;
 }
 
 /**

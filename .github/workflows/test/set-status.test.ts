@@ -222,7 +222,7 @@ describe("syncMonitoredStatusesImpl", () => {
         }
       }
 
-      await syncMonitoredStatusesImpl({
+      const result = await syncMonitoredStatusesImpl({
         owner: "test-owner",
         repo: "test-repo",
         head_sha: fullGitSha,
@@ -241,7 +241,8 @@ describe("syncMonitoredStatusesImpl", () => {
         context: "Swagger Avocado",
         target_url: expectedUrl,
       });
-      expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "true");
+      expect(result).toEqual({ armSignoffRecheckNeeded: true, errors: [] });
+      expect(core.setOutput).not.toHaveBeenCalled();
     },
   );
 
@@ -321,25 +322,23 @@ describe("syncMonitoredStatusesImpl", () => {
     });
   });
 
-  it("isolates per-check sync errors so sibling checks and ARM recheck still complete before failing", async () => {
+  it("isolates per-check sync errors so sibling checks still run and returns errors", async () => {
     github.rest.repos.createCommitStatus
       .mockRejectedValueOnce(new Error("transient API error"))
       .mockResolvedValueOnce({});
 
-    await expect(
-      syncMonitoredStatusesImpl({
-        owner: "test-owner",
-        repo: "test-repo",
-        head_sha: fullGitSha,
-        issue_number: 123,
-        target_url: "https://test.com/run",
-        github,
-        core,
-        checks: MONITORED_STATUS_CHECKS.filter((c) =>
-          ["Swagger ModelValidation", "Swagger Avocado"].includes(c.requiredStatusName),
-        ),
-      }),
-    ).rejects.toThrow("Failed to sync 1 check status(es): Swagger Avocado: transient API error");
+    const result = await syncMonitoredStatusesImpl({
+      owner: "test-owner",
+      repo: "test-repo",
+      head_sha: fullGitSha,
+      issue_number: 123,
+      target_url: "https://test.com/run",
+      github,
+      core,
+      checks: MONITORED_STATUS_CHECKS.filter((c) =>
+        ["Swagger ModelValidation", "Swagger Avocado"].includes(c.requiredStatusName),
+      ),
+    });
 
     // First check (Swagger Avocado) failed, yet sibling check (Swagger ModelValidation) still wrote.
     expect(github.rest.repos.createCommitStatus).toHaveBeenCalledTimes(2);
@@ -350,36 +349,36 @@ describe("syncMonitoredStatusesImpl", () => {
     expect(core.error).toHaveBeenCalledWith(
       "Failed to sync status 'Swagger Avocado': transient API error",
     );
-    expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "false");
+    expect(result.armSignoffRecheckNeeded).toBe(false);
+    expect(result.errors.map((e) => e.message)).toEqual(["Swagger Avocado: transient API error"]);
   });
 
-  it("emits arm_signoff_recheck_needed immediately so a later check failure cannot suppress ARM dispatch", async () => {
+  it("preserves armSignoffRecheckNeeded when a later check fails", async () => {
     github.rest.repos.createCommitStatus
       .mockResolvedValueOnce({})
       .mockRejectedValueOnce(new Error("transient API error"));
 
-    await expect(
-      syncMonitoredStatusesImpl({
-        owner: "test-owner",
-        repo: "test-repo",
-        head_sha: fullGitSha,
-        issue_number: 123,
-        target_url: "https://test.com/run",
-        github,
-        core,
-        checks: MONITORED_STATUS_CHECKS.filter((c) =>
-          ["Swagger Avocado", "Swagger ModelValidation"].includes(c.requiredStatusName),
-        ),
-      }),
-    ).rejects.toThrow(
-      "Failed to sync 1 check status(es): Swagger ModelValidation: transient API error",
-    );
+    const result = await syncMonitoredStatusesImpl({
+      owner: "test-owner",
+      repo: "test-repo",
+      head_sha: fullGitSha,
+      issue_number: 123,
+      target_url: "https://test.com/run",
+      github,
+      core,
+      checks: MONITORED_STATUS_CHECKS.filter((c) =>
+        ["Swagger Avocado", "Swagger ModelValidation"].includes(c.requiredStatusName),
+      ),
+    });
 
-    expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "true");
+    expect(result.armSignoffRecheckNeeded).toBe(true);
+    expect(result.errors.map((e) => e.message)).toEqual([
+      "Swagger ModelValidation: transient API error",
+    ]);
   });
 
-  it("sets arm_signoff_recheck_needed to false for non-ARM checks", async () => {
-    await syncMonitoredStatusesImpl({
+  it("returns armSignoffRecheckNeeded false for non-ARM checks", async () => {
+    const result = await syncMonitoredStatusesImpl({
       owner: "test-owner",
       repo: "test-repo",
       head_sha: fullGitSha,
@@ -392,7 +391,7 @@ describe("syncMonitoredStatusesImpl", () => {
       ),
     });
 
-    expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "false");
+    expect(result).toEqual({ armSignoffRecheckNeeded: false, errors: [] });
   });
 
   it("avoids ARM signoff loops on unchanged non-targeted runs and preserves targeted retries", async () => {
@@ -423,7 +422,7 @@ describe("syncMonitoredStatusesImpl", () => {
     });
 
     // Unchanged status on workflow_dispatch (empty eventTargetedContexts) -> no ARM loop.
-    await syncMonitoredStatusesImpl({
+    const backfillResult = await syncMonitoredStatusesImpl({
       owner: "test-owner",
       repo: "test-repo",
       head_sha: fullGitSha,
@@ -434,10 +433,10 @@ describe("syncMonitoredStatusesImpl", () => {
       checks: [AVOCADO_CHECK],
       eventTargetedContexts: new Set(),
     });
-    expect(core.setOutput).toHaveBeenLastCalledWith("arm_signoff_recheck_needed", "false");
+    expect(backfillResult).toEqual({ armSignoffRecheckNeeded: false, errors: [] });
 
-    // Unchanged status on an Avocado-targeted retry -> still emits recheck.
-    await syncMonitoredStatusesImpl({
+    // Unchanged status on an Avocado-targeted retry -> still signals recheck.
+    const retryResult = await syncMonitoredStatusesImpl({
       owner: "test-owner",
       repo: "test-repo",
       head_sha: fullGitSha,
@@ -448,7 +447,7 @@ describe("syncMonitoredStatusesImpl", () => {
       checks: [AVOCADO_CHECK],
       eventTargetedContexts: new Set(["Swagger Avocado"]),
     });
-    expect(core.setOutput).toHaveBeenLastCalledWith("arm_signoff_recheck_needed", "true");
+    expect(retryResult).toEqual({ armSignoffRecheckNeeded: true, errors: [] });
   });
 
   it("fails closed on unverified overrides and re-resolves failed job links on rerun attempt 2", async () => {
