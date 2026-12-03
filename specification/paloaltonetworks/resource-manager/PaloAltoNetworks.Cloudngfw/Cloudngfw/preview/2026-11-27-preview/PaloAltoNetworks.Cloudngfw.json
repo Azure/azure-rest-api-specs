@@ -3202,7 +3202,7 @@
         "tags": [
           "AiGatewayLogSettingsResources"
         ],
-        "description": "Get the AI Gateway log settings for a firewall. Returns 200 OK with the terminal partner configuration status, or 404 when no settings exist.",
+        "description": "Get the AI Gateway log settings for a firewall. Returns 200 OK when settings exist, or 404 when no settings exist.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
@@ -3239,9 +3239,6 @@
         "x-ms-examples": {
           "AiGatewayLogSettingsResources_Get": {
             "$ref": "./examples/AiGatewayLogSettingsResources_Get.json"
-          },
-          "AiGatewayLogSettingsResources_Get_Failed": {
-            "$ref": "./examples/AiGatewayLogSettingsResources_Get_Failed.json"
           }
         }
       },
@@ -3250,7 +3247,7 @@
         "tags": [
           "AiGatewayLogSettingsResources"
         ],
-        "description": "Create or update the AI Gateway log settings for a firewall. SYNC — waits for the partner to finish applying the settings, then returns 201 on create or 200 on update with a terminal status of Success or Failed.",
+        "description": "Create or update the AI Gateway log settings for a firewall. SYNC — waits for the partner to apply the settings, then returns 201 on create or 200 on update. Failures are returned as an error response.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
@@ -3302,6 +3299,9 @@
         "x-ms-examples": {
           "AiGatewayLogSettingsResources_CreateOrUpdate_Create": {
             "$ref": "./examples/AiGatewayLogSettingsResources_CreateOrUpdate_Create.json"
+          },
+          "AiGatewayLogSettingsResources_CreateOrUpdate_Failed": {
+            "$ref": "./examples/AiGatewayLogSettingsResources_CreateOrUpdate_Failed.json"
           },
           "AiGatewayLogSettingsResources_CreateOrUpdate_Update": {
             "$ref": "./examples/AiGatewayLogSettingsResources_CreateOrUpdate_Update.json"
@@ -6657,21 +6657,6 @@
         "storageAccount": {
           "$ref": "#/definitions/AiGatewayLogStorageAccount",
           "description": "Storage account destination for the logs."
-        },
-        "status": {
-          "$ref": "#/definitions/AiGatewayLogSettingsStatus",
-          "description": "Terminal partner configuration status.",
-          "readOnly": true
-        },
-        "statusReason": {
-          "type": "string",
-          "description": "Detailed reason for the current status, typically populated when status is Failed.",
-          "readOnly": true
-        },
-        "message": {
-          "type": "string",
-          "description": "Human-readable message describing the partner configuration status.",
-          "readOnly": true
         }
       },
       "required": [
@@ -6681,7 +6666,7 @@
     },
     "AiGatewayLogSettingsResource": {
       "type": "object",
-      "description": "AI Gateway log settings on an AIRSM firewall (singleton — the name is always 'default'). The firewall must be in AIRSM mode and have a user-assigned managed identity. Synchronous child resource — create or update waits for the partner to finish applying the settings and returns a terminal Success or Failed status.",
+      "description": "AI Gateway log settings on an AIRSM firewall (singleton — the name is always 'default'). The firewall must be in AIRSM mode and have a user-assigned managed identity. Synchronous child resource — create or update waits for the partner to apply the settings; failures are returned as an error response.",
       "properties": {
         "properties": {
           "$ref": "#/definitions/AiGatewayLogSettingsProperties",
@@ -6727,30 +6712,6 @@
       "required": [
         "value"
       ]
-    },
-    "AiGatewayLogSettingsStatus": {
-      "type": "string",
-      "description": "Terminal outcome of the partner's AI Gateway log configuration.",
-      "enum": [
-        "Success",
-        "Failed"
-      ],
-      "x-ms-enum": {
-        "name": "AiGatewayLogSettingsStatus",
-        "modelAsString": true,
-        "values": [
-          {
-            "name": "Success",
-            "value": "Success",
-            "description": "The partner applied the log settings successfully."
-          },
-          {
-            "name": "Failed",
-            "value": "Failed",
-            "description": "The partner failed to apply the log settings."
-          }
-        ]
-      }
     },
     "AiGatewayLogStorageAccount": {
       "type": "object",
