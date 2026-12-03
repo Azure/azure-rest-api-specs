@@ -88,6 +88,9 @@
       "name": "MajorVersionUpgradePrecheck"
     },
     {
+      "name": "MajorVersionUpgrades"
+    },
+    {
       "name": "DbAgents"
     }
   ],
@@ -3316,6 +3319,115 @@
         "x-ms-examples": {
           "Get information about a major version upgrade precheck validation.": {
             "$ref": "./examples/MajorVersionUpgradePrecheckGet.json"
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforPostgreSQL/flexibleServers/{serverName}/majorVersionUpgrades": {
+      "get": {
+        "operationId": "MajorVersionUpgrades_ListByServer",
+        "tags": [
+          "MajorVersionUpgrades"
+        ],
+        "description": "Lists retained major version upgrade executions for the specified flexible server. An existing server with no retained executions returns an empty value array. Follow nextLink unchanged until it is absent, including after an empty page.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "serverName",
+            "in": "path",
+            "description": "The name of the server.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 63,
+            "pattern": "^[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/MajorVersionUpgradeListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "List retained major version upgrade executions for a flexible server.": {
+            "$ref": "./examples/MajorVersionUpgradesListByServer.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforPostgreSQL/flexibleServers/{serverName}/majorVersionUpgrades/{majorVersionUpgradeId}": {
+      "get": {
+        "operationId": "MajorVersionUpgrades_Get",
+        "tags": [
+          "MajorVersionUpgrades"
+        ],
+        "description": "Gets a retained major version upgrade execution for a flexible server. A retained failed execution returns HTTP 200 with its failure information; an unknown execution returns a standard resource-not-found error.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "serverName",
+            "in": "path",
+            "description": "The name of the server.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 63,
+            "pattern": "^[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*"
+          },
+          {
+            "name": "majorVersionUpgradeId",
+            "in": "path",
+            "description": "The opaque, service-generated identifier of the major version upgrade execution.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9-]*$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/MajorVersionUpgrade"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Get a successful major version upgrade execution with a post-upgrade recommendation.": {
+            "$ref": "./examples/MajorVersionUpgradesGet.json"
           }
         }
       }
@@ -7794,6 +7906,68 @@
         }
       }
     },
+    "MajorVersionUpgrade": {
+      "type": "object",
+      "description": "A retained major version upgrade execution for a PostgreSQL flexible server. Records are managed by the service independently of transient asynchronous-operation records and execution workflows.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/MajorVersionUpgradeProperties",
+          "description": "The resource-specific properties for this resource.",
+          "readOnly": true
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "MajorVersionUpgradeError": {
+      "type": "object",
+      "description": "Failure information for an unsuccessful major version upgrade execution, without an additional error wrapper.",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "A stable, machine-readable failure code.",
+          "readOnly": true
+        },
+        "target": {
+          "type": "string",
+          "description": "The affected resource or object, when available.",
+          "readOnly": true
+        },
+        "message": {
+          "type": "string",
+          "description": "Customer-safe failure details. Clients must not parse this text for machine-readable behavior.",
+          "readOnly": true
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "MajorVersionUpgradeListResult": {
+      "type": "object",
+      "description": "The response of a MajorVersionUpgrade list operation.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The MajorVersionUpgrade items on this page",
+          "items": {
+            "$ref": "#/definitions/MajorVersionUpgrade"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
     "MajorVersionUpgradePrecheckResource": {
       "type": "object",
       "description": "Major version upgrade precheck resource for a PostgreSQL flexible server.",
@@ -7895,6 +8069,145 @@
             "name": "Canceled",
             "value": "Canceled",
             "description": "Validation canceled"
+          }
+        ]
+      }
+    },
+    "MajorVersionUpgradeProperties": {
+      "type": "object",
+      "description": "Persisted status and results of one major version upgrade execution.",
+      "properties": {
+        "sourceVersion": {
+          "type": "string",
+          "description": "The PostgreSQL version before this execution.",
+          "readOnly": true
+        },
+        "targetVersion": {
+          "type": "string",
+          "description": "The requested target PostgreSQL version, including when the execution is unsuccessful.",
+          "readOnly": true
+        },
+        "status": {
+          "$ref": "#/definitions/MajorVersionUpgradeStatus",
+          "description": "The overall execution status. Successful executions remain Succeeded when recommendations are present.",
+          "readOnly": true
+        },
+        "currentPhase": {
+          "type": "string",
+          "description": "The customer-facing execution phase, when available. This value does not expose internal workflow state names.",
+          "readOnly": true
+        },
+        "percentComplete": {
+          "type": "number",
+          "format": "double",
+          "description": "Reported progress as a percentage from 0 to 100, when available. Status, not percentage, determines the outcome.",
+          "minimum": 0,
+          "maximum": 100,
+          "readOnly": true
+        },
+        "startTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The execution start time in UTC. Omitted when unavailable.",
+          "readOnly": true
+        },
+        "endTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The execution completion time in UTC. Omitted for running executions or when unavailable.",
+          "readOnly": true
+        },
+        "lastUpdatedTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The time of the last persisted execution update in UTC. Omitted when unavailable.",
+          "readOnly": true
+        },
+        "error": {
+          "$ref": "#/definitions/MajorVersionUpgradeError",
+          "description": "Actual failure information for an unsuccessful execution, when available. Retrieving a retained failed execution returns HTTP 200 with this failure information.",
+          "readOnly": true
+        },
+        "recommendations": {
+          "type": "array",
+          "description": "Customer-actionable findings from this execution, not assertions about current server health. Empty when there are no findings.",
+          "items": {
+            "$ref": "#/definitions/MajorVersionUpgradeRecommendation"
+          },
+          "readOnly": true,
+          "x-ms-identifiers": []
+        }
+      },
+      "required": [
+        "sourceVersion",
+        "targetVersion",
+        "status",
+        "recommendations"
+      ]
+    },
+    "MajorVersionUpgradeRecommendation": {
+      "type": "object",
+      "description": "A customer-actionable finding associated with a major version upgrade execution.",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "A stable, machine-readable recommendation code that clients can use to select a localized description.",
+          "readOnly": true
+        },
+        "description": {
+          "type": "string",
+          "description": "A customer-independent explanation of the issue, its impact, and recommended action. The description is constant for a given code and contains no execution-specific substitutions.",
+          "readOnly": true
+        },
+        "target": {
+          "type": "string",
+          "description": "A structured identifier of the affected object, such as appdb/postgis, when available.",
+          "readOnly": true
+        },
+        "message": {
+          "type": "string",
+          "description": "Bounded, customer-safe details of this execution. Clients must not parse this text for machine-readable behavior. Raw exceptions, stack traces, and internal infrastructure identifiers are not exposed.",
+          "readOnly": true
+        }
+      },
+      "required": [
+        "code",
+        "description",
+        "message"
+      ]
+    },
+    "MajorVersionUpgradeStatus": {
+      "type": "string",
+      "description": "The overall outcome or running status of a major version upgrade execution.",
+      "enum": [
+        "InProgress",
+        "Succeeded",
+        "Failed",
+        "Canceled"
+      ],
+      "x-ms-enum": {
+        "name": "MajorVersionUpgradeStatus",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "InProgress",
+            "value": "InProgress",
+            "description": "The execution is running."
+          },
+          {
+            "name": "Succeeded",
+            "value": "Succeeded",
+            "description": "The execution completed successfully, possibly with recommendations."
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "The execution failed."
+          },
+          {
+            "name": "Canceled",
+            "value": "Canceled",
+            "description": "The execution was canceled."
           }
         ]
       }

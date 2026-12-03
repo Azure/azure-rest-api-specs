@@ -1,0 +1,40 @@
+{
+  "parameters": {
+    "subscriptionId": "00000000-0000-0000-0000-000000000001",
+    "resourceGroupName": "example-rg",
+    "serverName": "example-server",
+    "api-version": "2027-01-01-preview"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "value": [
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/example-rg/providers/Microsoft.DBforPostgreSQL/flexibleServers/example-server/majorVersionUpgrades/11111111-1111-1111-1111-111111111111",
+            "name": "11111111-1111-1111-1111-111111111111",
+            "type": "Microsoft.DBforPostgreSQL/flexibleServers/majorVersionUpgrades",
+            "properties": {
+              "sourceVersion": "16",
+              "targetVersion": "17",
+              "status": "Succeeded",
+              "percentComplete": 100,
+              "startTime": "2027-02-26T10:00:00Z",
+              "endTime": "2027-02-26T10:20:00Z",
+              "lastUpdatedTime": "2027-02-26T10:20:00Z",
+              "recommendations": [
+                {
+                  "code": "ExtensionUpdateFailed",
+                  "description": "One or more extensions were not updated after the PostgreSQL major version upgrade. Review extension compatibility and update the affected extensions where required.",
+                  "target": "appdb/postgis",
+                  "message": "Extension 'postgis' in database 'appdb' could not be updated."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "operationId": "MajorVersionUpgrades_ListByServer",
+  "title": "List retained major version upgrade executions for a flexible server."
+}

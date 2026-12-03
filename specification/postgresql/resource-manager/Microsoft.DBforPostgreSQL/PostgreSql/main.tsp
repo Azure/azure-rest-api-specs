@@ -34,6 +34,7 @@ import "./QuotaUsages.tsp";
 import "./VirtualNetworkSubnetUsage.tsp";
 import "./MaintenanceEvents.tsp";
 import "./MajorVersionUpgradePrecheck.tsp";
+import "./MajorVersionUpgrade.tsp";
 import "./DbAgent.tsp";
 import "./client.tsp";
 

@@ -62,6 +62,31 @@ using Azure.ClientGenerator.Core;
 @@clientName(PostgresMajorVersion.`18`, "Eighteen", "go");
 
 // C# configuration
+@@clientName(
+  MajorVersionUpgrade,
+  "PostgreSqlFlexibleServerMajorVersionUpgrade",
+  "csharp"
+);
+@@clientName(
+  MajorVersionUpgradeProperties,
+  "PostgreSqlFlexibleServerMajorVersionUpgradeProperties",
+  "csharp"
+);
+@@clientName(
+  MajorVersionUpgradeStatus,
+  "PostgreSqlFlexibleServerMajorVersionUpgradeStatus",
+  "csharp"
+);
+@@clientName(
+  MajorVersionUpgradeError,
+  "PostgreSqlFlexibleServerMajorVersionUpgradeError",
+  "csharp"
+);
+@@clientName(
+  MajorVersionUpgradeRecommendation,
+  "PostgreSqlFlexibleServerMajorVersionUpgradeRecommendation",
+  "csharp"
+);
 @@clientName(DbAgentAcceptedResponse, "DbAgentAcceptedResult", "csharp");
 @@clientName(Cluster, "PostgreSqlFlexibleServerClusterProperties", "csharp");
 @@clientName(Configuration, "PostgreSqlFlexibleServerConfiguration", "csharp");
