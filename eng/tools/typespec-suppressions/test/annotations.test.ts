@@ -128,6 +128,36 @@ describe("emitSuppressionAnnotations", () => {
     vi.restoreAllMocks();
   });
 
+  it("annotates unused additions outside checked rules without duplicating checked additions", () => {
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    emitSuppressionAnnotations({
+      newSuppressions: [makeRecord()],
+      changedSuppressions: [],
+      unusedSuppressions: [makeRecord(), makeRecord({ location: { line: 50, column: 1 } })],
+    });
+    expect(logSpy).toHaveBeenCalledTimes(2);
+    for (const [annotation] of logSpy.mock.calls) {
+      expect(annotation).toContain("title=⚠️ New Unused Suppression");
+    }
+  });
+
+  it("requires justification only for checked additions, not advisory-only unused additions", () => {
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    emitSuppressionAnnotations({
+      newSuppressions: [makeRecord({ justification: "" })],
+      changedSuppressions: [],
+      unusedSuppressions: [
+        makeRecord({ justification: "" }),
+        makeRecord({ justification: "", location: { line: 50, column: 1 } }),
+      ],
+    });
+    expect(logSpy).toHaveBeenCalledTimes(2);
+    expect(logSpy.mock.calls[0][0]).toContain("::error ");
+    expect(logSpy.mock.calls[0][0]).toContain("title=❌ Missing Justification");
+    expect(logSpy.mock.calls[1][0]).toContain("::warning ");
+    expect(logSpy.mock.calls[1][0]).toContain("title=⚠️ New Unused Suppression");
+  });
+
   it("emits one annotation per new and changed suppression, anchored to the head location", () => {
     const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 
