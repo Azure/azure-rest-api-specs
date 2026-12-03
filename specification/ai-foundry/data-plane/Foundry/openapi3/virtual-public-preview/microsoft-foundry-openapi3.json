@@ -47729,7 +47729,7 @@
               "$ref": "#/components/schemas/CredentialDestination"
             },
             "minItems": 1,
-            "maxItems": 25,
+            "maxItems": 5,
             "description": "Where egress sets the connection credential. Every destination must set `inject: true`."
           }
         },
@@ -48611,7 +48611,7 @@
               "$ref": "#/components/schemas/CredentialMatch"
             },
             "minItems": 1,
-            "maxItems": 25,
+            "maxItems": 10,
             "description": "The requests this destination covers."
           },
           "headers": {
@@ -50289,8 +50289,8 @@
             "items": {
               "$ref": "#/components/schemas/CredentialRule"
             },
-            "maxItems": 25,
-            "description": "Unordered rules that say which credential Foundry may attach to which outbound destination. When omitted or\nempty, the version keeps today's behavior. When present, the sandbox token endpoint serves only resources covered\nby a rule or a platform audience."
+            "maxItems": 50,
+            "description": "Unordered rules that say which credential Foundry may attach to which outbound destination. When omitted or\nempty, the version keeps today's behavior. When present, the sandbox token endpoint serves only resources covered\nby a rule or a platform audience. All rules together can declare at most 50 destinations."
           }
         },
         "description": "The egress settings of a hosted agent version."
@@ -50409,7 +50409,7 @@
             "items": {
               "$ref": "#/components/schemas/CredentialDestination"
             },
-            "maxItems": 25,
+            "maxItems": 5,
             "description": "Where egress may use the credential. Required for `mask`. Optional for `real`, where every destination must set\n`inject: true`."
           }
         },
@@ -50469,7 +50469,7 @@
             "items": {
               "$ref": "#/components/schemas/CredentialDestination"
             },
-            "maxItems": 25,
+            "maxItems": 5,
             "description": "Where egress may replace a wildcard placeholder. Required for `mask`, where no destination may set `inject: true`.\nNot allowed for `real`."
           }
         },

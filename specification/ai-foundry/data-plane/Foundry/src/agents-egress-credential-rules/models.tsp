@@ -43,9 +43,9 @@ model EgressPolicy {
   @doc("""
     Unordered rules that say which credential Foundry may attach to which outbound destination. When omitted or
     empty, the version keeps today's behavior. When present, the sandbox token endpoint serves only resources covered
-    by a rule or a platform audience.
+    by a rule or a platform audience. All rules together can declare at most 50 destinations.
     """)
-  @maxItems(25)
+  @maxItems(50)
   credential_rules?: CredentialRule[];
 }
 
@@ -94,7 +94,7 @@ model EntraCredentialRule extends CredentialRule {
     Where egress may use the credential. Required for `mask`. Optional for `real`, where every destination must set
     `inject: true`.
     """)
-  @maxItems(25)
+  @maxItems(5)
   destinations?: CredentialDestination[];
 }
 
@@ -115,7 +115,7 @@ model EntraWildcardCredentialRule extends CredentialRule {
     Where egress may replace a wildcard placeholder. Required for `mask`, where no destination may set `inject: true`.
     Not allowed for `real`.
     """)
-  @maxItems(25)
+  @maxItems(5)
   destinations?: CredentialDestination[];
 }
 
@@ -134,7 +134,7 @@ model ConnectionCredentialRule extends CredentialRule {
 
   @doc("Where egress sets the connection credential. Every destination must set `inject: true`.")
   @minItems(1)
-  @maxItems(25)
+  @maxItems(5)
   destinations: CredentialDestination[];
 }
 
@@ -142,7 +142,7 @@ model ConnectionCredentialRule extends CredentialRule {
 model CredentialDestination {
   @doc("The requests this destination covers.")
   @minItems(1)
-  @maxItems(25)
+  @maxItems(10)
   match: CredentialMatch[];
 
   @doc("The headers that carry the credential. Defaults to `Authorization: Bearer <credential>`. Required for `CustomKeys` connections.")

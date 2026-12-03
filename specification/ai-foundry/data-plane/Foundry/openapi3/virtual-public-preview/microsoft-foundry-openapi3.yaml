@@ -45920,7 +45920,7 @@ components:
           items:
             $ref: '#/components/schemas/CredentialDestination'
           minItems: 1
-          maxItems: 25
+          maxItems: 5
           description: 'Where egress sets the connection credential. Every destination must set `inject: true`.'
       allOf:
         - $ref: '#/components/schemas/CredentialRule'
@@ -46605,7 +46605,7 @@ components:
           items:
             $ref: '#/components/schemas/CredentialMatch'
           minItems: 1
-          maxItems: 25
+          maxItems: 10
           description: The requests this destination covers.
         headers:
           type: array
@@ -47769,11 +47769,11 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/CredentialRule'
-          maxItems: 25
+          maxItems: 50
           description: |-
             Unordered rules that say which credential Foundry may attach to which outbound destination. When omitted or
             empty, the version keeps today's behavior. When present, the sandbox token endpoint serves only resources covered
-            by a rule or a platform audience.
+            by a rule or a platform audience. All rules together can declare at most 50 destinations.
       description: The egress settings of a hosted agent version.
     EndpointBasedEvaluatorDefinition:
       type: object
@@ -47851,7 +47851,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/CredentialDestination'
-          maxItems: 25
+          maxItems: 5
           description: |-
             Where egress may use the credential. Required for `mask`. Optional for `real`, where every destination must set
             `inject: true`.
@@ -47895,7 +47895,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/CredentialDestination'
-          maxItems: 25
+          maxItems: 5
           description: |-
             Where egress may replace a wildcard placeholder. Required for `mask`, where no destination may set `inject: true`.
             Not allowed for `real`.
