@@ -1,5 +1,6 @@
 import path from "node:path";
 import { isMain, isRecord, parseArgs, readJsonObject, runMain, writeJson } from "./cli.ts";
+import { unavailableHeadBaselineBlocker } from "./comparison-execution.ts";
 import { typeIdentity } from "./sdk-method-delta.ts";
 import { canonicalJson, stableId } from "./stable-id.ts";
 import { normalizeTcgcContract } from "./tcgc-contract.ts";
@@ -8,7 +9,7 @@ import type {
   AssessmentFact,
   DownstreamAnalysis,
   DownstreamCandidate,
-  DownstreamRootCause,
+  DownstreamIdentityEvidence,
   NormalizedTcgcContract,
   NormalizedTcgcMethod,
   NormalizedTcgcNamedType,
@@ -44,26 +45,10 @@ type CandidateDetail = {
   values?: unknown[];
 };
 
-type ReferenceGraph = {
-  projectId: string;
-  comparisonRole: "baseline" | "target";
-  nodes: Map<string, ReferenceNode>;
-  reverse: Map<string, ReferenceEdge[]>;
-  ensureFact: (key: string) => string | undefined;
-};
-type ReferenceNode = {
-  key: string;
-  factKind: string;
-  value: DownstreamValue;
-  factId?: string;
-};
-type ReferenceEdge = {
-  from: string;
-  to: string;
-  kind: string;
-  memberName?: string;
-  location?: string;
-};
+type IdentityResolution<T> =
+  | { status: "matched"; target: T; evidence?: DownstreamIdentityEvidence }
+  | { status: "removed" }
+  | { status: "blocked" };
 
 function stringField(value: unknown, field: string) {
   if (!isRecord(value)) return undefined;
@@ -311,6 +296,282 @@ function unique(values: (string | undefined)[]): string[] {
   return [...new Set(values.filter((value) => value !== undefined))].sort();
 }
 
+function decoratorText(value: SourceDeclaration["decorators"][number]) {
+  return typeof value === "string" ? value : (value.definition ?? value.name ?? "");
+}
+
+function qualifiedNameWithRenamedMember(qualifiedName: string, previousName: string) {
+  const segments = qualifiedName.split(".");
+  segments[segments.length - 1] = previousName;
+  return segments.join(".");
+}
+
+function explicitRenames(source: DownstreamEvidence, declarationKind: "model" | "operation") {
+  return source.declarations.flatMap((declaration) => {
+    if (declaration.kind !== declarationKind || declaration.source?.revision !== "current") {
+      return [];
+    }
+    const previousNames = declaration.decorators
+      .map(decoratorText)
+      .map((decorator) => /@renamedFrom\s*\(\s*[^,]+,\s*["']([^"']+)["']\s*\)/.exec(decorator)?.[1])
+      .filter((name) => name !== undefined);
+    return previousNames.map((previousName) => ({
+      declarationId: declaration.id,
+      baselineQualifiedName: qualifiedNameWithRenamedMember(
+        declaration.qualifiedName,
+        previousName,
+      ),
+      targetQualifiedName: declaration.qualifiedName,
+    }));
+  });
+}
+
+function identityMatchesQualifiedName(identity: string, qualifiedName: string) {
+  return identity === qualifiedName || identity.endsWith(`.${qualifiedName}`);
+}
+
+function addIdentityBlocker<T extends NormalizedTcgcMethod | NormalizedTcgcNamedType>(
+  blockers: PreparationBlocker[],
+  facts: Record<string, AssessmentFact>,
+  source: DownstreamEvidence,
+  projectId: string,
+  factKind: "method" | "model",
+  before: T,
+  targets: T[],
+  reason: string,
+) {
+  const evidenceFactIds = [
+    addFact(facts, projectId, "baseline", factKind, before, source.artifactComparison),
+    ...targets.map((target) =>
+      addFact(facts, projectId, "target", factKind, target, source.artifactComparison),
+    ),
+  ];
+  blockers.push({
+    code: "downstream-identity-unresolved",
+    projectId,
+    message: `Cannot deterministically resolve ${factKind} identity for ${
+      before.crossLanguageDefinitionId ?? before.identity
+    }: ${reason}`,
+    evidenceFactIds: unique(evidenceFactIds),
+  });
+}
+
+function resolveIdentity<T extends NormalizedTcgcMethod | NormalizedTcgcNamedType>(
+  before: T,
+  targets: T[],
+  source: DownstreamEvidence,
+  projectId: string,
+  factKind: "method" | "model",
+  blockers: PreparationBlocker[],
+  facts: Record<string, AssessmentFact>,
+  baselines: T[] = [before],
+): IdentityResolution<T> {
+  const baselineIdentity = before.crossLanguageDefinitionId;
+  if (!baselineIdentity) {
+    const sameGeneratedName = targets.filter((target) => target.identity === before.identity);
+    addIdentityBlocker(
+      blockers,
+      facts,
+      source,
+      projectId,
+      factKind,
+      before,
+      sameGeneratedName,
+      "the baseline artifact has no crossLanguageDefinitionId; matching generated names, shapes, or locations is not identity evidence.",
+    );
+    return { status: "blocked" };
+  }
+
+  const baselinePeers = baselines.filter(
+    (peer) => peer.crossLanguageDefinitionId === baselineIdentity,
+  );
+  const exact = targets.filter((target) => target.crossLanguageDefinitionId === baselineIdentity);
+  if (exact.length > 0) {
+    const baselineGenericIdentity =
+      factKind === "model" && "genericInstanceIdentity" in before
+        ? before.genericInstanceIdentity
+        : undefined;
+    if (typeof baselineGenericIdentity === "string") {
+      const concrete = exact.filter(
+        (target) =>
+          "genericInstanceIdentity" in target &&
+          target.genericInstanceIdentity === baselineGenericIdentity,
+      );
+      if (concrete.length === 1) return { status: "matched", target: concrete[0] };
+      if (concrete.length > 1) {
+        addIdentityBlocker(
+          blockers,
+          facts,
+          source,
+          projectId,
+          factKind,
+          before,
+          concrete,
+          "multiple target symbols have the same generic template arguments.",
+        );
+        return { status: "blocked" };
+      }
+      if (
+        exact.every(
+          (target) =>
+            "genericInstanceIdentity" in target &&
+            typeof target.genericInstanceIdentity === "string",
+        )
+      ) {
+        return { status: "removed" };
+      }
+      addIdentityBlocker(
+        blockers,
+        facts,
+        source,
+        projectId,
+        factKind,
+        before,
+        exact,
+        "target symbol lacks generic provenance needed to compare template arguments.",
+      );
+      return { status: "blocked" };
+    } else if (
+      exact.length === 1 &&
+      baselinePeers.length === 1 &&
+      !(
+        factKind === "model" &&
+        "genericInstanceIdentity" in exact[0] &&
+        typeof exact[0].genericInstanceIdentity === "string"
+      )
+    ) {
+      return { status: "matched", target: exact[0] };
+    }
+    addIdentityBlocker(
+      blockers,
+      facts,
+      source,
+      projectId,
+      factKind,
+      before,
+      exact,
+      exact.length > 1
+        ? "multiple target symbols have the same crossLanguageDefinitionId."
+        : baselinePeers.length > 1
+          ? "multiple baseline symbols share the same crossLanguageDefinitionId without generic provenance."
+          : "baseline symbol lacks generic provenance needed to compare template arguments.",
+    );
+    return { status: "blocked" };
+  }
+
+  const declarationKind = factKind === "method" ? "operation" : "model";
+  const relevantRenames = explicitRenames(source, declarationKind).filter((rename) =>
+    identityMatchesQualifiedName(baselineIdentity, rename.baselineQualifiedName),
+  );
+  if (!relevantRenames.length) return { status: "removed" };
+
+  const renamedTargets = new Map<string, { target: T; declarationIds: string[] }>();
+  for (const rename of relevantRenames) {
+    for (const target of targets) {
+      const targetIdentity = target.crossLanguageDefinitionId;
+      if (
+        !targetIdentity ||
+        !identityMatchesQualifiedName(targetIdentity, rename.targetQualifiedName)
+      ) {
+        continue;
+      }
+      const match = renamedTargets.get(target.identity) ?? { target, declarationIds: [] };
+      match.declarationIds.push(rename.declarationId);
+      renamedTargets.set(target.identity, match);
+    }
+  }
+  const matches = [...renamedTargets.values()];
+  const beforeArgs =
+    factKind === "model" && "templateArguments" in before && Array.isArray(before.templateArguments)
+      ? canonicalJson(before.templateArguments)
+      : undefined;
+  const genericRenameInvolved =
+    beforeArgs !== undefined ||
+    baselinePeers.length > 1 ||
+    matches.some(
+      ({ target }) =>
+        "genericInstanceIdentity" in target && typeof target.genericInstanceIdentity === "string",
+    );
+  if (genericRenameInvolved) {
+    if (
+      beforeArgs !== undefined &&
+      matches.length > 0 &&
+      matches.every(
+        ({ target }) => "templateArguments" in target && Array.isArray(target.templateArguments),
+      )
+    ) {
+      const argMatches = matches.filter(
+        ({ target }) =>
+          "templateArguments" in target &&
+          Array.isArray(target.templateArguments) &&
+          canonicalJson(target.templateArguments) === beforeArgs,
+      );
+      const baselineSameArgs = baselinePeers.filter(
+        (peer) =>
+          "templateArguments" in peer &&
+          Array.isArray(peer.templateArguments) &&
+          canonicalJson(peer.templateArguments) === beforeArgs,
+      );
+      if (argMatches.length === 1 && baselineSameArgs.length === 1) {
+        const [{ target, declarationIds }] = argMatches;
+        return {
+          status: "matched",
+          target,
+          evidence: {
+            basis: "typespec-renamed-from",
+            baselineIdentity,
+            targetIdentity: target.crossLanguageDefinitionId as string,
+            declarationIds: unique(declarationIds),
+          },
+        };
+      }
+      if (argMatches.length === 0) {
+        return { status: "removed" };
+      }
+    }
+    addIdentityBlocker(
+      blockers,
+      facts,
+      source,
+      projectId,
+      factKind,
+      before,
+      matches.map((item) => item.target),
+      matches.length
+        ? "explicit @renamedFrom metadata on a generic template cannot be uniquely resolved without matching template-argument provenance."
+        : "explicit @renamedFrom metadata has no uniquely matching target crossLanguageDefinitionId.",
+    );
+    return { status: "blocked" };
+  }
+  if (matches.length === 1) {
+    const [{ target, declarationIds }] = matches;
+    return {
+      status: "matched",
+      target,
+      evidence: {
+        basis: "typespec-renamed-from",
+        baselineIdentity,
+        targetIdentity: target.crossLanguageDefinitionId as string,
+        declarationIds: unique(declarationIds),
+      },
+    };
+  }
+
+  addIdentityBlocker(
+    blockers,
+    facts,
+    source,
+    projectId,
+    factKind,
+    before,
+    matches.map((item) => item.target),
+    matches.length
+      ? "explicit @renamedFrom metadata maps to multiple target symbols."
+      : "explicit @renamedFrom metadata has no uniquely matching target crossLanguageDefinitionId.",
+  );
+  return { status: "blocked" };
+}
+
 function normalizedParameterTypeContract(type: NormalizedTcgcType | undefined): unknown {
   if (!type) return typeIdentity(type);
   switch (type.kind) {
@@ -425,6 +686,9 @@ function candidateText(rule: string, symbol: string, detail: CandidateDetail | u
     case "model-property-removed":
       actual = `${symbol} no longer exposes property ${detail?.name}.`;
       break;
+    case "model-identity-changed":
+      actual = `${symbol} changed its generated SDK model name or identity.`;
+      break;
     case "model-property-changed":
       actual = `${symbol}.${detail?.name} changed type, optionality, flattening, or access.`;
       break;
@@ -469,6 +733,8 @@ function pushCandidate(
   after: DownstreamValue | undefined,
   kind: string,
   detail?: CandidateDetail,
+  identityEvidence?: DownstreamIdentityEvidence,
+  generatedSource?: ReturnType<typeof removedGenericSource>,
 ) {
   const beforeFactId = before
     ? addFact(facts, projectId, "baseline", kind, before, source.artifactComparison)
@@ -477,7 +743,8 @@ function pushCandidate(
     ? addFact(facts, projectId, "target", kind, after, source.artifactComparison)
     : undefined;
   const text = candidateText(rule, symbol, detail);
-  const ownership = candidateEvidence(source, symbol, before, after, kind, detail);
+  const ownership =
+    generatedSource ?? candidateEvidence(source, symbol, before, after, kind, detail);
 
   const candidate: Omit<DownstreamCandidate, "id"> = {
     rule,
@@ -490,8 +757,102 @@ function pushCandidate(
     hunkIds: ownership.hunkIds,
     evidenceFactIds: [beforeFactId, afterFactId].filter((id) => id !== undefined),
     reviewRequired: true,
+    ...(identityEvidence ? { identityEvidence } : {}),
   };
   candidates.push({ id: stableId("downstream", candidate), ...candidate });
+}
+
+function removedGenericSource(
+  model: NormalizedTcgcNamedType,
+  baseline: NormalizedTcgcContract,
+  source: DownstreamEvidence,
+) {
+  if (!model.templateArguments?.length || !model.crossLanguageDefinitionId) return undefined;
+  const definitionName = model.crossLanguageDefinitionId.split(".").at(-1);
+  const args = model.templateArguments;
+  const argumentNames = args.flatMap((arg) =>
+    isRecord(arg) && typeof arg.name === "string" ? [arg.name] : [],
+  );
+  if (argumentNames.length !== args.length) return undefined;
+  const declarations = new Map<string, SourceDeclaration>();
+  const reaches = (type: NormalizedTcgcType | undefined, seen = new Set<string>()): boolean => {
+    if (!type) return false;
+    if (type.id === model.identity) return true;
+    if (type.id && !seen.has(type.id)) {
+      seen.add(type.id);
+      const matches = baseline.models.filter((item) => item.identity === type.id);
+      if (matches.length === 1) {
+        const owner = matches[0];
+        if (
+          owner.templateArguments?.length &&
+          canonicalJson(owner.templateArguments) === canonicalJson(args) &&
+          (owner.properties ?? []).some((property) => reaches(property.type, seen))
+        )
+          return true;
+      }
+    }
+    return [
+      type.valueType,
+      type.type,
+      ...(type.valueTypes ?? []),
+      ...(type.variantTypes ?? []),
+    ].some((child) => reaches(child, seen));
+  };
+  for (const method of baseline.methods) {
+    if (
+      !method.crossLanguageDefinitionId ||
+      !method.parameters.some((parameter) => reaches(parameter.type))
+    )
+      continue;
+    const mapped = candidateEvidence(
+      source,
+      method.crossLanguageDefinitionId,
+      method,
+      undefined,
+      "method",
+      undefined,
+    );
+    const ids = new Set(mapped.declarationIds);
+    const operations = source.declarations.filter(
+      (declaration) => ids.has(declaration.id) && declaration.kind === "operation",
+    );
+    for (const before of operations.filter(
+      (declaration) => declaration.source.revision === "base",
+    )) {
+      const refs = before.compilerEvidence?.referencedNames ?? [];
+      if (
+        !definitionName ||
+        !refs.includes(definitionName) ||
+        !argumentNames.every((name) => refs.includes(name))
+      )
+        continue;
+      const after = operations.find(
+        (declaration) =>
+          declaration.source.revision === "current" &&
+          declaration.qualifiedName === before.qualifiedName &&
+          declaration.hunkIds.some((id) => before.hunkIds.includes(id)),
+      );
+      if (
+        !after?.compilerEvidence ||
+        after.compilerEvidence.referencedNames.includes(definitionName)
+      )
+        continue;
+      declarations.set(before.id, before);
+      declarations.set(after.id, after);
+    }
+  }
+  if (!declarations.size) return undefined;
+  const ids = new Set(declarations.keys());
+  return {
+    sourceChangeIds: source.sources
+      .filter((item) => item.declarations.some((declaration) => ids.has(declaration.id)))
+      .map((item) => item.id)
+      .sort(),
+    declarationIds: [...ids].sort(),
+    hunkIds: [
+      ...new Set([...declarations.values()].flatMap((declaration) => declaration.hunkIds)),
+    ].sort(),
+  };
 }
 
 function compareMethods(
@@ -501,27 +862,22 @@ function compareMethods(
   source: DownstreamEvidence,
   facts: Record<string, AssessmentFact>,
   candidates: DownstreamCandidate[],
+  blockers: PreparationBlocker[],
 ) {
-  const currentMethods = new Map(current.methods.map((item) => [item.identity, item]));
-
-  const currentByHttp: Map<string, NormalizedTcgcMethod[]> = new Map();
-  for (const method of current.methods) {
-    const protocol = method.operation;
-    if (!protocol?.verb || !protocol?.path) continue;
-    const key = `${protocol.verb}\u0000${protocol.path}`;
-    const values = currentByHttp.get(key) ?? [];
-    values.push(method);
-    currentByHttp.set(key, values);
-  }
   for (const before of base.methods) {
-    let after = currentMethods.get(before.identity);
-    if (!after && before.operation?.verb && before.operation?.path) {
-      const matches =
-        currentByHttp.get(`${before.operation.verb}\u0000${before.operation.path}`) ?? [];
-      if (matches.length === 1) after = matches[0];
-    }
+    const resolution = resolveIdentity(
+      before,
+      current.methods,
+      source,
+      projectId,
+      "method",
+      blockers,
+      facts,
+      base.methods,
+    );
     const symbol = before.crossLanguageDefinitionId ?? before.identity;
-    if (!after) {
+    if (resolution.status === "blocked") continue;
+    if (resolution.status === "removed") {
       pushCandidate(
         candidates,
         facts,
@@ -535,6 +891,8 @@ function compareMethods(
       );
       continue;
     }
+    const after = resolution.target;
+    const identityEvidence = resolution.evidence;
     if (before.identity !== after.identity || before.name !== after.name) {
       pushCandidate(
         candidates,
@@ -546,6 +904,8 @@ function compareMethods(
         before,
         after,
         "method",
+        undefined,
+        identityEvidence,
       );
     }
     if (before.client !== after.client) {
@@ -559,6 +919,8 @@ function compareMethods(
         before,
         after,
         "method",
+        undefined,
+        identityEvidence,
       );
     }
     if (before.kind !== after.kind) {
@@ -573,6 +935,7 @@ function compareMethods(
         after,
         "method",
         { before: before.kind, after: after.kind },
+        identityEvidence,
       );
     }
     if (
@@ -591,6 +954,8 @@ function compareMethods(
         before,
         after,
         "method",
+        undefined,
+        identityEvidence,
       );
     }
     if (!same(before.responseType, after.responseType)) {
@@ -604,6 +969,8 @@ function compareMethods(
         before,
         after,
         "method",
+        undefined,
+        identityEvidence,
       );
     }
     if (before.access === "public" && after.access !== "public") {
@@ -617,6 +984,8 @@ function compareMethods(
         before,
         after,
         "method",
+        undefined,
+        identityEvidence,
       );
     }
     if (!same(before.paging, after.paging)) {
@@ -630,6 +999,8 @@ function compareMethods(
         before,
         after,
         "method",
+        undefined,
+        identityEvidence,
       );
     }
     if (
@@ -645,6 +1016,8 @@ function compareMethods(
         before,
         after,
         "method",
+        undefined,
+        identityEvidence,
       );
     }
   }
@@ -657,12 +1030,23 @@ function compareModels(
   source: DownstreamEvidence,
   facts: Record<string, AssessmentFact>,
   candidates: DownstreamCandidate[],
+  blockers: PreparationBlocker[],
 ) {
-  const currentModels = new Map(current.models.map((item) => [item.identity, item]));
-  for (const before of base.models.filter((item) => item.reachable)) {
-    const after = currentModels.get(before.identity);
+  const reachableBaseModels = base.models.filter((item) => item.reachable);
+  for (const before of reachableBaseModels) {
+    const resolution = resolveIdentity(
+      before,
+      current.models,
+      source,
+      projectId,
+      "model",
+      blockers,
+      facts,
+      reachableBaseModels,
+    );
     const symbol = before.crossLanguageDefinitionId ?? before.identity;
-    if (!after) {
+    if (resolution.status === "blocked") continue;
+    if (resolution.status === "removed") {
       pushCandidate(
         candidates,
         facts,
@@ -673,8 +1057,28 @@ function compareModels(
         before,
         undefined,
         "model",
+        undefined,
+        undefined,
+        removedGenericSource(before, base, source),
       );
       continue;
+    }
+    const after = resolution.target;
+    const identityEvidence = resolution.evidence;
+    if (before.identity !== after.identity || before.name !== after.name) {
+      pushCandidate(
+        candidates,
+        facts,
+        source,
+        projectId,
+        "model-identity-changed",
+        symbol,
+        before,
+        after,
+        "model",
+        undefined,
+        identityEvidence,
+      );
     }
     if (
       before.access !== after.access ||
@@ -691,6 +1095,8 @@ function compareModels(
         before,
         after,
         "model",
+        undefined,
+        identityEvidence,
       );
     }
     if (
@@ -709,6 +1115,8 @@ function compareModels(
         before,
         after,
         "model",
+        undefined,
+        identityEvidence,
       );
     }
     const afterProperties = new Map((after.properties ?? []).map((item) => [item.name, item]));
@@ -727,6 +1135,7 @@ function compareModels(
           after,
           "model",
           { name: property.name },
+          identityEvidence,
         );
       } else if (canonicalJson(property) !== canonicalJson(currentProperty)) {
         pushCandidate(
@@ -740,6 +1149,7 @@ function compareModels(
           after,
           "model",
           { name: property.name },
+          identityEvidence,
         );
       }
     }
@@ -756,6 +1166,7 @@ function compareModels(
           after,
           "model",
           { name: property.name },
+          identityEvidence,
         );
       }
     }
@@ -945,358 +1356,6 @@ function compareCustomizations(
   }
 }
 
-function factRole(fact: AssessmentFact | undefined) {
-  return (
-    fact?.comparisonRole ??
-    (fact?.revision === "base" ? "baseline" : fact?.revision === "current" ? "target" : undefined)
-  );
-}
-
-function referencedTypeNames(
-  value: unknown,
-  names: Set<string> = new Set(),
-  seen: WeakSet<object> = new WeakSet(),
-): Set<string> {
-  if (!value || typeof value !== "object" || seen.has(value)) return names;
-  seen.add(value);
-  const identity = typeIdentity(value);
-  if (identity) names.add(identity);
-  for (const [key, child] of Object.entries(value)) {
-    if (["id", "projectId", "sourceCommit", "operation", "httpOperation"].includes(key)) continue;
-    if (Array.isArray(child)) child.forEach((item) => referencedTypeNames(item, names, seen));
-    else referencedTypeNames(child, names, seen);
-  }
-  return names;
-}
-
-function parameterLocation(method: NormalizedTcgcMethod, parameter: NormalizedTcgcParameter) {
-  const protocolParameters = [
-    ...(method.operation?.parameters ?? []),
-    ...(method.operation?.bodyParam ? [method.operation.bodyParam] : []),
-  ];
-  const matches = protocolParameters.filter((item) => {
-    const segments = (item.methodParameterSegments ?? []).flat(Infinity).map(String);
-    return (
-      item.name === parameter.name ||
-      item.crossLanguageDefinitionId === parameter.crossLanguageDefinitionId ||
-      (parameter.name !== undefined && segments.includes(parameter.name)) ||
-      (parameter.crossLanguageDefinitionId !== undefined &&
-        segments.includes(parameter.crossLanguageDefinitionId))
-    );
-  });
-  const kinds = new Set(matches.map((item) => item.kind));
-  if (kinds.size !== 1) return undefined;
-  const [kind] = kinds;
-  return typeof kind === "string" && ["path", "query", "header", "body"].includes(kind)
-    ? `request-${kind}`
-    : undefined;
-}
-
-function buildReferenceGraph(
-  projectId: string,
-  comparisonRole: "baseline" | "target",
-  contract: NormalizedTcgcContract,
-  source: DownstreamEvidence,
-  facts: Record<string, AssessmentFact>,
-): ReferenceGraph {
-  const nodes: Map<string, ReferenceNode> = new Map();
-
-  const reverse: Map<string, ReferenceEdge[]> = new Map();
-
-  const reverseKeys: Map<string, Set<string>> = new Map();
-
-  const addNode = (key: string, factKind: string, value: DownstreamValue) => {
-    nodes.set(key, { key, factKind, value, factId: undefined });
-  };
-  for (const method of contract.methods.filter((item) => item.access === "public")) {
-    addNode(`method:${method.identity}`, "method", method);
-  }
-
-  const namedTypes: ["model" | "enum" | "union", NormalizedTcgcNamedType[]][] = [
-    ["model", contract.models],
-    ["enum", contract.enums],
-    ["union", contract.unions],
-  ];
-  for (const [factKind, values] of namedTypes) {
-    for (const value of values) addNode(`type:${value.identity}`, factKind, value);
-  }
-
-  const addEdge = (
-    from: string,
-    targetIdentity: string,
-    detail: Omit<ReferenceEdge, "from" | "to">,
-  ) => {
-    const to = `type:${targetIdentity}`;
-    if (!nodes.has(from) || !nodes.has(to)) return;
-    const edge = { from, to, ...detail };
-    const values = reverse.get(to) ?? [];
-    const keys = reverseKeys.get(to) ?? new Set();
-    const edgeKey = canonicalJson(edge);
-    if (!keys.has(edgeKey)) {
-      keys.add(edgeKey);
-      values.push(edge);
-      reverse.set(to, values);
-      reverseKeys.set(to, keys);
-    }
-  };
-
-  const addTypeEdges = (
-    from: string,
-    value: unknown,
-    detail: Omit<ReferenceEdge, "from" | "to">,
-  ) => {
-    for (const identity of referencedTypeNames(value)) {
-      addEdge(from, identity, detail);
-    }
-  };
-  for (const method of contract.methods.filter((item) => item.access === "public")) {
-    const from = `method:${method.identity}`;
-    for (const parameter of method.parameters) {
-      addTypeEdges(from, parameter.type, {
-        kind: "parameter",
-        memberName: parameter.name,
-        location: parameterLocation(method, parameter),
-      });
-    }
-    addTypeEdges(from, method.responseType, {
-      kind: "response",
-      location: "response-body",
-    });
-    addTypeEdges(from, method.paging, {
-      kind: "paging-item",
-      location: "response-body",
-    });
-    addTypeEdges(from, method.lro, {
-      kind: "lro-result",
-      location: "response-body",
-    });
-    for (const response of method.operation?.responses ?? []) {
-      for (const header of response.headers ?? []) {
-        addTypeEdges(from, header.type, {
-          kind: "response-header",
-          memberName: stringField(header, "serializedName") ?? header.name,
-          location: "response-header",
-        });
-      }
-    }
-  }
-  for (const model of contract.models) {
-    const from = `type:${model.identity}`;
-    for (const property of model.properties ?? []) {
-      addTypeEdges(from, property.type, {
-        kind: "property",
-        memberName: property.name,
-      });
-    }
-    if (model.baseModel) addEdge(from, model.baseModel, { kind: "base-model" });
-    addTypeEdges(from, model.additionalProperties, {
-      kind: "additional-properties",
-    });
-    for (const subtype of model.discriminatedSubtypes ?? []) {
-      if (subtype.type) {
-        addEdge(from, subtype.type, {
-          kind: "discriminated-subtype",
-          memberName: subtype.name,
-        });
-      }
-    }
-  }
-  for (const item of contract.enums) {
-    addTypeEdges(`type:${item.identity}`, item.valueType, {
-      kind: "enum-value-type",
-    });
-  }
-  for (const item of contract.unions) {
-    const from = `type:${item.identity}`;
-    addTypeEdges(from, item.type, { kind: "union-value" });
-    addTypeEdges(from, item.variantTypes, { kind: "union-variant" });
-    addTypeEdges(from, item.discriminatedOptions, {
-      kind: "union-variant",
-    });
-  }
-
-  const ensureFact = (key: string) => {
-    const node = nodes.get(key);
-    if (!node) return undefined;
-    node.factId ??= addFact(
-      facts,
-      projectId,
-      comparisonRole,
-      node.factKind,
-      node.value,
-      source.artifactComparison,
-    );
-    return node.factId;
-  };
-  return { projectId, comparisonRole, nodes, reverse, ensureFact };
-}
-
-function shortestMethodPaths(graph: ReferenceGraph, typeName: string) {
-  const start = `type:${typeName}`;
-  if (!graph.nodes.has(start)) return [];
-
-  const queue: {
-    key: string;
-    path: ReferenceEdge[];
-  }[] = [{ key: start, path: [] }];
-  const visited = new Set([start]);
-
-  const results: {
-    methodKey: string;
-    location?: string;
-    path: ReferenceEdge[];
-  }[] = [];
-  for (let index = 0; index < queue.length; index += 1) {
-    const current = queue[index];
-    for (const edge of graph.reverse.get(current.key) ?? []) {
-      const path = [edge, ...current.path];
-      if (edge.from.startsWith("method:")) {
-        const location = path.find((item) => item.location)?.location;
-        results.push({
-          methodKey: edge.from,
-          location,
-          path: path.map((item) => ({
-            ...item,
-            location: item.location ?? location,
-          })),
-        });
-        continue;
-      }
-      if (visited.has(edge.from)) continue;
-      visited.add(edge.from);
-      queue.push({ key: edge.from, path });
-    }
-  }
-  return results;
-}
-
-function buildRootCauses(
-  candidates: DownstreamCandidate[],
-  facts: Record<string, AssessmentFact>,
-  graphs: ReferenceGraph[],
-): DownstreamRootCause[] {
-  const candidateFact = (candidate: DownstreamCandidate, role: "baseline" | "target") =>
-    candidate.evidenceFactIds.map((id) => facts[id]).find((fact) => factRole(fact) === role);
-  const methodCandidates = candidates.filter((candidate) => {
-    const factKind = (candidateFact(candidate, "target") ?? candidateFact(candidate, "baseline"))
-      ?.factKind;
-    return typeof factKind === "string" && ["method", "client", "customization"].includes(factKind);
-  });
-  const typeCandidates = candidates.filter((candidate) => {
-    const factKind = (candidateFact(candidate, "target") ?? candidateFact(candidate, "baseline"))
-      ?.factKind;
-    return typeof factKind === "string" && ["model", "enum", "union"].includes(factKind);
-  });
-
-  const roots: DownstreamRootCause[] = [];
-
-  const byMethod: Map<string, DownstreamCandidate[]> = new Map();
-  for (const candidate of methodCandidates) {
-    const fact = candidateFact(candidate, "target") ?? candidateFact(candidate, "baseline");
-    const key = `${fact?.projectId ?? ""}:${candidate.crossLanguageDefinitionId}`;
-    const values = byMethod.get(key) ?? [];
-    values.push(candidate);
-    byMethod.set(key, values);
-  }
-  for (const [rootKey, direct] of byMethod) {
-    const root = {
-      kind: "method-return-propagation",
-      directCandidateIds: unique(direct.map((item) => item.id)),
-      propagatedCandidateIds: [],
-      methodFactIds: unique(direct.flatMap((item) => item.evidenceFactIds)),
-      typeFactIds: [],
-      referenceEvidence: [],
-      rootKey,
-    };
-    roots.push({ id: stableId("downstream-root-cause", root), ...root });
-  }
-
-  const byType: Map<string, DownstreamCandidate[]> = new Map();
-  for (const candidate of typeCandidates) {
-    const fact = candidateFact(candidate, "target") ?? candidateFact(candidate, "baseline");
-    const identity = typeIdentity(fact);
-    const key = `${fact?.projectId ?? ""}:${identity}`;
-    const values = byType.get(key) ?? [];
-    values.push(candidate);
-    byType.set(key, values);
-  }
-  for (const [rootKey, direct] of byType) {
-    const firstCandidate = direct[0];
-    if (!firstCandidate) continue;
-    const fact =
-      candidateFact(firstCandidate, "target") ?? candidateFact(firstCandidate, "baseline");
-    const identity = typeIdentity(fact) ?? "undefined";
-    const projectGraphs = graphs.filter((graph) => graph.projectId === fact?.projectId);
-
-    const pathsByMethod: Map<
-      string,
-      {
-        graph: ReferenceGraph;
-        result: ReturnType<typeof shortestMethodPaths>[number];
-        methodIdentity: string | undefined;
-      }
-    > = new Map();
-    for (const graph of projectGraphs.sort((left, right) =>
-      right.comparisonRole.localeCompare(left.comparisonRole),
-    )) {
-      for (const result of shortestMethodPaths(graph, identity)) {
-        const method = graph.nodes.get(result.methodKey)?.value;
-        const methodIdentity =
-          stringField(method, "crossLanguageDefinitionId") ?? stringField(method, "identity");
-        const key = `${methodIdentity ?? result.methodKey}:${result.location ?? ""}`;
-        if (!pathsByMethod.has(key)) pathsByMethod.set(key, { graph, result, methodIdentity });
-      }
-    }
-
-    const methodFactIds: (string | undefined)[] = [];
-    const typeFactIds = direct.flatMap((item) => item.evidenceFactIds);
-
-    const referenceEvidence: DownstreamRootCause["referenceEvidence"] = [];
-    for (const { graph, result } of pathsByMethod.values()) {
-      const methodFactId = graph.ensureFact(result.methodKey);
-      methodFactIds.push(methodFactId);
-      for (const edge of result.path) {
-        const fromFactId = graph.ensureFact(edge.from);
-        const toFactId = graph.ensureFact(edge.to);
-        if (edge.to.startsWith("type:") && toFactId !== undefined) {
-          typeFactIds.push(toFactId);
-        }
-        referenceEvidence.push({
-          fromFactId,
-          toFactId,
-          kind: edge.kind,
-          ...(edge.memberName ? { memberName: edge.memberName } : {}),
-          ...(edge.location ? { location: edge.location } : {}),
-        });
-      }
-    }
-    const kind =
-      fact?.factKind === "model" ? "type-contract-propagation" : "enum-union-propagation";
-    const root = {
-      kind: methodFactIds.length ? kind : "unresolved",
-      directCandidateIds: unique(direct.map((item) => item.id)),
-      propagatedCandidateIds: [],
-      methodFactIds: unique(methodFactIds),
-      typeFactIds: unique(typeFactIds),
-      referenceEvidence: [
-        ...new Map(referenceEvidence.map((item) => [canonicalJson(item), item])).values(),
-      ],
-      rootKey,
-    };
-    roots.push({ id: stableId("downstream-root-cause", root), ...root });
-  }
-  for (const candidate of candidates) {
-    candidate.rootCauseIds = roots
-      .filter(
-        (root) =>
-          root.directCandidateIds.includes(candidate.id) ||
-          root.propagatedCandidateIds.includes(candidate.id),
-      )
-      .map((root) => root.id);
-  }
-  return roots.sort((left, right) => left.id.localeCompare(right.id));
-}
-
 export function analyzeDownstreamBreaking(options: {
   manifest: string | PreparationManifest;
   manifestPath?: string;
@@ -1310,13 +1369,20 @@ export function analyzeDownstreamBreaking(options: {
 
   const candidates: DownstreamCandidate[] = [];
 
-  const graphs: ReferenceGraph[] = [];
-
   const blockers: PreparationBlocker[] = [];
   let analyzedProjects = 0;
   for (const project of [...(manifest.projects ?? [])].sort((left, right) =>
     left.id.localeCompare(right.id),
   )) {
+    const baselineBlocker = unavailableHeadBaselineBlocker(project);
+    if (baselineBlocker) {
+      blockers.push(baselineBlocker);
+      continue;
+    }
+    if (project.classification === "new" || project.artifactComparison?.mode === "new-project") {
+      analyzedProjects += 1;
+      continue;
+    }
     const baseArtifact = project.artifacts?.baseline?.tcgc ?? project.artifacts?.base?.tcgc;
     const currentArtifact = project.artifacts?.target?.tcgc ?? project.artifacts?.current?.tcgc;
     if (!artifactReady(baseArtifact) || !artifactReady(currentArtifact)) {
@@ -1332,28 +1398,12 @@ export function analyzeDownstreamBreaking(options: {
       const current = normalizeTcgcContract({ workRoot, artifact: currentArtifact });
       const source = evidence(project, sourceIndex);
       source.artifactComparison = project.artifactComparison;
-      const candidateStart = candidates.length;
-      compareMethods(project.id, base, current, source, facts, candidates);
-      compareModels(project.id, base, current, source, facts, candidates);
+      compareMethods(project.id, base, current, source, facts, candidates, blockers);
+      compareModels(project.id, base, current, source, facts, candidates, blockers);
       compareEnums(project.id, base, current, source, facts, candidates);
       compareUnions(project.id, base, current, source, facts, candidates);
       compareClients(project.id, base, current, source, facts, candidates);
       compareCustomizations(project.id, source, facts, candidates);
-      const requiresTypeReachability = candidates
-        .slice(candidateStart)
-        .some((candidate) =>
-          candidate.evidenceFactIds.some(
-            (id) =>
-              typeof facts[id]?.factKind === "string" &&
-              ["model", "enum", "union"].includes(facts[id].factKind),
-          ),
-        );
-      if (requiresTypeReachability) {
-        graphs.push(
-          buildReferenceGraph(project.id, "baseline", base, source, facts),
-          buildReferenceGraph(project.id, "target", current, source, facts),
-        );
-      }
       analyzedProjects += 1;
     } catch (error) {
       blockers.push({
@@ -1367,15 +1417,12 @@ export function analyzeDownstreamBreaking(options: {
   const normalizedCandidates = [...uniqueCandidates.values()].sort((left, right) =>
     left.id.localeCompare(right.id),
   );
-  const rootCauses = buildRootCauses(normalizedCandidates, facts, graphs);
-
   const result: DownstreamAnalysis = {
     schemaVersion: 1,
     status: analyzedProjects ? "ready" : "blocked",
     facts: Object.fromEntries(
       Object.entries(facts).sort(([left], [right]) => left.localeCompare(right)),
     ),
-    rootCauses,
     candidates: normalizedCandidates,
     blockers,
   };
