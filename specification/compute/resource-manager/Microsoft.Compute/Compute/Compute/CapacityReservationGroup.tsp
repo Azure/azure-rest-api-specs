@@ -53,10 +53,7 @@ interface CapacityReservationGroups {
   update is ComputeCustomPatchAsync<
     CapacityReservationGroup,
     CapacityReservationGroupUpdate,
-    LroHeaders = ArmAsyncOperationHeader<FinalResult = CapacityReservationGroup> &
-      Azure.Core.Foundations.RetryAfterHeader,
-    Response = ArmResponse<CapacityReservationGroup> &
-      ArmAsyncOperationHeader<FinalResult = CapacityReservationGroup> &
+    LroHeaders = ArmLroLocationHeader<FinalResult = CapacityReservationGroup> &
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
