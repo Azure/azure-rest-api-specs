@@ -4,16 +4,11 @@
   "parameters": {
     "api-version": "2027-02-02-preview",
     "subscriptionId": "00000000-0000-0000-0000-000000000000",
-    "resourceGroupName": "rg-fleet",
-    "fleetName": "production-fleet",
-    "updateRunName": "run-1",
-    "If-Match": "\"EtagValue\"",
+    "resourceGroupName": "rg1",
+    "fleetName": "fleet1",
+    "updateRunName": "run1",
     "body": {
       "targets": [
-        {
-          "type": "Group",
-          "name": "canary"
-        },
         {
           "type": "Member",
           "name": "member-one"
@@ -24,15 +19,60 @@
   "responses": {
     "200": {
       "body": {
-        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-fleet/providers/Microsoft.ContainerService/fleets/production-fleet/updateRuns/run-1",
-        "name": "run-1",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ContainerService/fleets/fleet1/updateRuns/run1",
+        "name": "run1",
         "type": "Microsoft.ContainerService/fleets/updateRuns",
+        "systemData": {
+          "createdBy": "@contoso.com",
+          "createdByType": "User",
+          "createdAt": "2023-03-01T01:09:08.395Z",
+          "lastModifiedBy": "@contoso.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2023-03-01T01:10:08.395Z"
+        },
         "properties": {
           "provisioningState": "Succeeded",
+          "strategy": {
+            "stages": [
+              {
+                "name": "stage1",
+                "maxConcurrency": "10",
+                "maxAllowedFailures": "2",
+                "groups": [
+                  {
+                    "name": "group-a",
+                    "maxConcurrency": "2",
+                    "maxAllowedFailures": "1",
+                    "memberSelector": {
+                      "byLabel": "tier=frontend"
+                    }
+                  },
+                  {
+                    "name": "group-b",
+                    "maxConcurrency": "2",
+                    "maxAllowedFailures": "1",
+                    "memberSelector": {
+                      "byLabel": "tier=frontend"
+                    }
+                  }
+                ],
+                "afterStageWaitInSeconds": 3600
+              },
+              {
+                "name": "stage2",
+                "maxConcurrency": "50%",
+                "maxAllowedFailures": "25%",
+                "memberSelector": {
+                  "byLabel": "env=production"
+                },
+                "afterStageWaitInSeconds": 600
+              }
+            ]
+          },
           "managedClusterUpdate": {
             "upgrade": {
               "type": "Full",
-              "kubernetesVersion": "1.35.0"
+              "kubernetesVersion": "1.26.1"
             },
             "nodeImageSelection": {
               "type": "Latest"
@@ -40,71 +80,86 @@
           },
           "status": {
             "status": {
-              "startTime": "2027-02-02T01:00:00Z",
+              "startTime": "2023-03-01T01:10:08.395Z",
               "state": "Running"
             },
-            "failureCount": 1,
             "stages": [
               {
-                "name": "production",
                 "status": {
-                  "startTime": "2027-02-02T01:00:00Z",
+                  "startTime": "2023-03-01T01:10:08.395Z",
                   "state": "Running"
                 },
-                "failureCount": 1,
+                "name": "stage1",
+                "failureCount": 0,
                 "maxAllowedFailures": 2,
+                "maxConcurrency": 10,
                 "groups": [
                   {
-                    "name": "canary",
                     "status": {
-                      "startTime": "2027-02-02T01:00:00Z",
-                      "state": "Running"
+                      "state": "NotStarted"
                     },
+                    "name": "group-a",
                     "failureCount": 0,
                     "maxAllowedFailures": 1,
+                    "maxConcurrency": 2,
                     "members": [
                       {
-                        "name": "member-one",
                         "status": {
                           "state": "NotStarted"
-                        }
-                      },
-                      {
-                        "name": "member-two",
-                        "status": {
-                          "state": "Running"
-                        }
+                        },
+                        "name": "member-one",
+                        "clusterResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myClusters/providers/Microsoft.ContainerService/managedClusters/myCluster-1"
                       }
                     ]
                   },
                   {
-                    "name": "completed-group",
                     "status": {
-                      "startTime": "2027-02-02T01:00:00Z",
-                      "completedTime": "2027-02-02T01:05:00Z",
-                      "state": "PartiallyCompleted"
+                      "startTime": "2023-03-01T01:10:08.395Z",
+                      "state": "Running"
                     },
-                    "failureCount": 1,
+                    "name": "group-b",
+                    "failureCount": 0,
                     "maxAllowedFailures": 1,
+                    "maxConcurrency": 2,
                     "members": [
                       {
-                        "name": "member-three",
                         "status": {
-                          "state": "Failed",
-                          "error": {
-                            "code": "UpgradeFailed",
-                            "message": "The member cluster upgrade failed."
-                          }
-                        }
+                          "state": "Running"
+                        },
+                        "name": "member-two",
+                        "clusterResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myClusters/providers/Microsoft.ContainerService/managedClusters/myCluster-2"
                       }
                     ]
                   }
-                ]
+                ],
+                "afterStageWaitStatus": {
+                  "status": {
+                    "state": "Skipped"
+                  },
+                  "waitDurationInSeconds": 3600
+                }
+              },
+              {
+                "status": {
+                  "state": "NotStarted"
+                },
+                "name": "stage2",
+                "failureCount": 0,
+                "maxAllowedFailures": 1,
+                "maxConcurrency": 50,
+                "groups": [],
+                "afterStageWaitStatus": {
+                  "status": {
+                    "state": "NotStarted"
+                  },
+                  "waitDurationInSeconds": 600
+                }
               }
-            ]
+            ],
+            "failureCount": 0
           }
         },
-        "eTag": "\"UpdatedEtagValue\""
+        "eTag": "\"EtagValue\""
       }
     }
   }
