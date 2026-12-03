@@ -1,0 +1,25 @@
+{
+  "parameters": {
+    "api-version": "2026-12-01",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "location": "eastus",
+    "body": {
+      "name": "discoveryacct",
+      "kind": "FileStorage",
+      "sku": {
+        "name": "Premium_LRS"
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "primaryEndpoints": {
+          "file": "https://discoveryacct-0123456789abcdef.file.core.windows.net/"
+        }
+      }
+    }
+  },
+  "operationId": "StorageAccounts_ListEndpoints",
+  "title": "Preview primary file endpoints with an illustrative scope-bound label"
+}
