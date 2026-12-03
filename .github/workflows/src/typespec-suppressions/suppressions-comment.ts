@@ -1,6 +1,17 @@
+import { createHash } from "node:crypto";
+import { Unzip, UnzipInflate, UnzipPassThrough } from "fflate";
+import * as z from "zod";
+import { readResponseBytesWithLimit } from "@azure-tools/github-core/artifacts";
 import type { Core, GitHub, WorkflowRuns } from "@azure-tools/github-core/github";
+import { CheckStatus, PER_PAGE_MAX } from "../../../shared/src/github.ts";
+import { byDate, invert } from "../../../shared/src/sort.ts";
+import { TYPESPEC_SUPPRESSIONS_APPROVED_LABEL } from "../label.ts";
+import { findLatestWorkflowRun, matchesWorkflowName } from "../set-status.ts";
+import type { RunArtifactMetadata } from "../summarize-checks/breaking-change-labels.ts";
+
 /*
-  Rendering for the dedicated "TypeSpec Suppressions Review" pull request comment.
+  Rendering and bounded report loading for the dedicated "TypeSpec Suppressions
+  Review" pull request comment.
 
   This module owns everything related to surfacing TypeSpec suppressions in a
   standalone sticky PR comment: downloading the analyzer report artifact produced
@@ -8,68 +19,76 @@ import type { Core, GitHub, WorkflowRuns } from "@azure-tools/github-core/github
   the comment can also be refreshed on label events) and rendering it into an HTML
   block suitable for its own comment.
 
-  It is consumed by post-results.js, which resolves PR context, reads the current
-  labels for approval state, and posts/updates the comment. summarize-checks.js no
+  It is consumed by post-results.ts, which resolves PR context, reads the current
+  labels for approval state, and posts/updates the comment. summarize-checks.ts no
   longer embeds this content; it surfaces the check via CHECK_METADATA and the
   required "TypeSpec Suppressions" commit status instead.
 */
 
-import { execFile } from "../../../shared/src/exec.ts";
-import { PER_PAGE_MAX } from "../../../shared/src/github.ts";
-import { byDate, invert } from "../../../shared/src/sort.ts";
-import { TYPESPEC_SUPPRESSIONS_APPROVED_LABEL } from "../label.ts";
-
-import { createHash } from "node:crypto";
-import fs from "node:fs/promises";
-import os from "node:os";
-import path from "node:path";
-
 export type WorkflowRunInfo = WorkflowRuns[0];
 
-export type TypeSpecRuleMetadata = {
-  packageName?: string;
-  localRuleName?: string;
-  description?: string;
-  documentationUrl?: string;
-  guidelineCodes?: string[];
-};
+const SuppressionRuleMetadataSchema = z
+  .object({
+    packageName: z.string().optional(),
+    localRuleName: z.string().optional(),
+    description: z.string().optional(),
+    documentationUrl: z.string().optional(),
+    guidelineCodes: z.array(z.string()).optional(),
+  })
+  .passthrough();
 
-export type TypeSpecSourceLocation = {
-  line: number;
-  column: number;
-};
+const SuppressionRecordSchema = z
+  .object({
+    specPath: z.string(),
+    sourceKind: z.enum(["inline", "tspconfig"]),
+    ruleName: z.string(),
+    justification: z.string(),
+    sourceFile: z.string(),
+    anchorPath: z.string(),
+    location: z.object({ line: z.number(), column: z.number() }).passthrough(),
+    rawText: z.string(),
+    ruleMetadata: SuppressionRuleMetadataSchema.optional(),
+  })
+  .passthrough();
 
-export type TypeSpecSuppressionRecord = {
-  specPath: string;
-  sourceKind: "inline" | "tspconfig";
-  ruleName: string;
-  justification: string;
-  sourceFile: string;
-  anchorPath: string;
-  location: TypeSpecSourceLocation;
-  rawText: string;
-  ruleMetadata?: TypeSpecRuleMetadata;
-};
+const SuppressionChangeSchema = z
+  .object({
+    before: SuppressionRecordSchema,
+    after: SuppressionRecordSchema,
+  })
+  .passthrough();
 
-export type TypeSpecSuppressionChange = {
-  before: TypeSpecSuppressionRecord;
-  after: TypeSpecSuppressionRecord;
-};
+const CheckedSuppressionsSchema = z
+  .object({
+    checkRules: z.array(z.string()).default([]),
+    requiresApproval: z.boolean(),
+    newSuppressions: z.array(SuppressionRecordSchema).optional(),
+    removedSuppressions: z.array(SuppressionRecordSchema).optional(),
+    changedSuppressions: z.array(SuppressionChangeSchema).optional(),
+  })
+  .passthrough();
 
-export type TypeSpecCheckedSuppressions = {
-  checkRules: string[];
-  requiresApproval: boolean;
-  newSuppressions?: TypeSpecSuppressionRecord[];
-  removedSuppressions?: TypeSpecSuppressionRecord[];
-  changedSuppressions?: TypeSpecSuppressionChange[];
-};
+export const TypeSpecSuppressionsReportSchema = z
+  .object({
+    requiresApproval: z.boolean().optional(),
+    newSuppressions: z.array(SuppressionRecordSchema).optional(),
+    changedSuppressions: z.array(SuppressionChangeSchema).optional(),
+    checkedSuppressions: CheckedSuppressionsSchema.optional(),
+  })
+  .passthrough()
+  .refine(
+    (data) =>
+      typeof data.checkedSuppressions?.requiresApproval === "boolean" ||
+      typeof data.requiresApproval === "boolean",
+    "TypeSpec suppressions report must include a boolean requiresApproval decision",
+  );
 
-export type TypeSpecSuppressionsReport = {
-  requiresApproval?: boolean;
-  newSuppressions?: TypeSpecSuppressionRecord[];
-  changedSuppressions?: TypeSpecSuppressionChange[];
-  checkedSuppressions?: TypeSpecCheckedSuppressions;
-};
+export type TypeSpecRuleMetadata = z.infer<typeof SuppressionRuleMetadataSchema>;
+export type TypeSpecSourceLocation = { line: number; column: number };
+export type TypeSpecSuppressionRecord = z.infer<typeof SuppressionRecordSchema>;
+export type TypeSpecSuppressionChange = z.infer<typeof SuppressionChangeSchema>;
+export type TypeSpecCheckedSuppressions = z.infer<typeof CheckedSuppressionsSchema>;
+export type TypeSpecSuppressionsReport = z.infer<typeof TypeSpecSuppressionsReportSchema>;
 
 export type TypeSpecSuppressionsCommentResult = {
   body: string | undefined;
@@ -81,59 +100,192 @@ export type TypeSpecSuppressionsCommentResult = {
 
 export const TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME = "TypeSpec Suppressions - Analyze Code";
 export const TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME = "typespec-suppressions-report";
+export const TYPESPEC_SUPPRESSIONS_REPORT_FILE_NAME = "typespec-suppressions-report.json";
 export const TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER = "TypeSpecSuppressionsReview";
 export const TYPESPEC_SUPPRESSIONS_SECTION_TITLE = "TypeSpec suppressions requiring review";
+export const MAX_SUPPRESSIONS_REPORT_ARCHIVE_BYTES = 4 * 1024 * 1024;
+export const MAX_SUPPRESSIONS_REPORT_JSON_BYTES = 8 * 1024 * 1024;
+const ZIP_CHUNK_BYTES = 16 * 1024;
 // GitHub caps comment bodies at ~65k characters, so only render a handful of suppressions
 // inline per table (new and changed) and link to the analysis log for the full list.
 const MAX_SUPPRESSIONS_SHOWN = 5;
 
+function pickLatestArtifact(
+  artifacts: ReadonlyArray<RunArtifactMetadata>,
+  name: string,
+): RunArtifactMetadata | undefined {
+  return artifacts
+    .filter((item) => item.name === name && !item.expired)
+    .sort((left, right) => {
+      const dateDiff =
+        new Date(right.updated_at || "1970").getTime() -
+        new Date(left.updated_at || "1970").getTime();
+      return dateDiff !== 0 ? dateDiff : (right.id ?? 0) - (left.id ?? 0);
+    })[0];
+}
+
+function extractBoundedReportFromZip(
+  zipBytes: Uint8Array,
+  maxArchiveBytes: number,
+  maxUncompressedBytes: number,
+): string {
+  if (zipBytes.byteLength > maxArchiveBytes) {
+    throw new Error(
+      `Artifact ZIP archive (${zipBytes.byteLength} bytes) exceeds maximum size of ${maxArchiveBytes} bytes`,
+    );
+  }
+
+  let found = false;
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  let streamError: Error | undefined;
+
+  const unzip = new Unzip();
+  unzip.register(UnzipPassThrough);
+  unzip.register(UnzipInflate);
+  unzip.onfile = (file) => {
+    if (streamError || file.name !== TYPESPEC_SUPPRESSIONS_REPORT_FILE_NAME) {
+      return;
+    }
+    if (found) {
+      streamError = new Error(`Duplicate ZIP entry '${file.name}'`);
+      return;
+    }
+    if (file.originalSize !== undefined && file.originalSize > maxUncompressedBytes) {
+      streamError = new Error(
+        `ZIP entry '${file.name}' exceeds maximum size of ${maxUncompressedBytes} bytes`,
+      );
+      return;
+    }
+    found = true;
+    file.ondata = (err, chunk) => {
+      if (streamError) {
+        return;
+      }
+      if (err) {
+        streamError = new Error(`Failed to decompress '${file.name}'`, { cause: err });
+        return;
+      }
+      totalBytes += chunk.byteLength;
+      if (totalBytes > maxUncompressedBytes) {
+        streamError = new Error(
+          `Decompressed '${file.name}' exceeds maximum size of ${maxUncompressedBytes} bytes`,
+        );
+        return;
+      }
+      chunks.push(chunk);
+    };
+    file.start();
+  };
+
+  for (let offset = 0; offset < zipBytes.byteLength; offset += ZIP_CHUNK_BYTES) {
+    const end = Math.min(offset + ZIP_CHUNK_BYTES, zipBytes.byteLength);
+    unzip.push(zipBytes.subarray(offset, end), end === zipBytes.byteLength);
+    if (streamError) {
+      throw streamError;
+    }
+  }
+  if (streamError) {
+    throw streamError;
+  }
+  if (!found) {
+    throw new Error(`Expected '${TYPESPEC_SUPPRESSIONS_REPORT_FILE_NAME}' in artifact archive`);
+  }
+
+  const combined = new Uint8Array(totalBytes);
+  let writeOffset = 0;
+  for (const chunk of chunks) {
+    combined.set(chunk, writeOffset);
+    writeOffset += chunk.byteLength;
+  }
+  return new TextDecoder("utf-8", { fatal: true }).decode(combined);
+}
+
 /**
- * Downloads a text artifact for a given workflow run.
+ * Downloads and parses the bounded TypeSpec suppressions report artifact for a workflow run.
+ * Prefers the raw `typespec-suppressions-report.json` (`archive: false`) artifact and falls
+ * back to the legacy ZIP artifact for in-flight PRs uploaded prior to the migration.
+ * Returns `undefined` when no non-expired report artifact exists on the run.
  */
-export async function downloadArtifactText(
+export async function downloadSuppressionsReport(
   github: GitHub,
   core: Core,
   owner: string,
   repo: string,
   runId: number,
-  artifactName: string,
-): Promise<string> {
-  const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
-    owner,
-    repo,
-    run_id: runId,
-    name: artifactName,
-    per_page: PER_PAGE_MAX,
-  });
+  listRunArtifacts?: (runId: number) => Promise<ReadonlyArray<RunArtifactMetadata>>,
+): Promise<TypeSpecSuppressionsReport | undefined> {
+  const artifacts = listRunArtifacts
+    ? await listRunArtifacts(runId)
+    : ((await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
+        owner,
+        repo,
+        run_id: runId,
+        per_page: PER_PAGE_MAX,
+      })) as RunArtifactMetadata[]);
 
-  const artifact = artifacts.sort(invert(byDate((item) => item.updated_at || "1970")))[0];
-  if (!artifact) {
-    throw new Error(`Unable to find ${artifactName} artifact for run ID: ${runId}.`);
+  const rawArtifact = pickLatestArtifact(artifacts, TYPESPEC_SUPPRESSIONS_REPORT_FILE_NAME);
+  // Legacy ZIP fallback for in-flight PRs uploaded before archive: false; remove after migration.
+  const artifact =
+    rawArtifact ?? pickLatestArtifact(artifacts, TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME);
+
+  if (!artifact?.id) {
+    return undefined;
+  }
+
+  const isRawJson = Boolean(rawArtifact);
+  const maxDownloadBytes = isRawJson
+    ? MAX_SUPPRESSIONS_REPORT_JSON_BYTES
+    : MAX_SUPPRESSIONS_REPORT_ARCHIVE_BYTES;
+
+  if (typeof artifact.size_in_bytes === "number" && artifact.size_in_bytes > maxDownloadBytes) {
+    throw new Error(
+      `Artifact '${artifact.name}' (${artifact.size_in_bytes} bytes) exceeds maximum size of ${maxDownloadBytes} bytes`,
+    );
   }
 
   const download = await github.rest.actions.downloadArtifact({
     owner,
     repo,
     artifact_id: artifact.id,
+    // The REST API uses "zip" for both raw (archive: false) and archived artifacts.
     archive_format: "zip",
+    request: { parseSuccessResponseBody: false },
   });
 
-  core.info(`Successfully downloaded ${artifactName} artifact ID: ${artifact.id}`);
-
-  const tmpZip = path.join(
-    process.env.RUNNER_TEMP || os.tmpdir(),
-    `${artifactName.replace(/[^A-Za-z0-9_.-]/g, "-")}-${runId}.zip`,
-  );
-  const arrayBuffer = download.data as ArrayBuffer;
-  const zipBuffer = Buffer.from(new Uint8Array(arrayBuffer));
-  await fs.writeFile(tmpZip, zipBuffer);
-
-  try {
-    const { stdout } = await execFile("unzip", ["-p", tmpZip]);
-    return stdout;
-  } finally {
-    await fs.unlink(tmpZip);
+  let payloadBytes: Uint8Array;
+  if (download.data instanceof Uint8Array) {
+    if (download.data.byteLength > maxDownloadBytes) {
+      throw new Error(
+        `Artifact '${artifact.name}' (${download.data.byteLength} bytes) exceeds maximum size of ${maxDownloadBytes} bytes`,
+      );
+    }
+    payloadBytes = download.data;
+  } else if (download.data instanceof ArrayBuffer) {
+    if (download.data.byteLength > maxDownloadBytes) {
+      throw new Error(
+        `Artifact '${artifact.name}' (${download.data.byteLength} bytes) exceeds maximum size of ${maxDownloadBytes} bytes`,
+      );
+    }
+    payloadBytes = new Uint8Array(download.data);
+  } else if (download.data instanceof ReadableStream) {
+    payloadBytes = await readResponseBytesWithLimit(new Response(download.data), maxDownloadBytes);
+  } else {
+    throw new Error(`Unexpected download payload for artifact ID: ${artifact.id}`);
   }
+
+  core.info(
+    `Downloaded ${artifact.name} artifact ID: ${artifact.id} (${payloadBytes.byteLength} bytes)`,
+  );
+
+  const rawJson = isRawJson
+    ? new TextDecoder("utf-8", { fatal: true }).decode(payloadBytes)
+    : extractBoundedReportFromZip(
+        payloadBytes,
+        MAX_SUPPRESSIONS_REPORT_ARCHIVE_BYTES,
+        MAX_SUPPRESSIONS_REPORT_JSON_BYTES,
+      );
+  return TypeSpecSuppressionsReportSchema.parse(JSON.parse(rawJson));
 }
 
 export async function getLatestTypeSpecSuppressionsWorkflowRun(
@@ -151,15 +303,7 @@ export async function getLatestTypeSpecSuppressionsWorkflowRun(
     per_page: PER_PAGE_MAX,
   });
 
-  const targetRuns = workflowRuns
-    .filter(
-      (workflowRun) =>
-        workflowRun.name === TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME ||
-        workflowRun.name === `[TEST-IGNORE] ${TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME}`,
-    )
-    .sort(invert(byDate((workflowRun) => workflowRun.updated_at)));
-
-  const run = targetRuns[0];
+  const run = findLatestWorkflowRun(workflowRuns, TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME);
   if (run) {
     core.info(`Using TypeSpec suppressions workflow run ${run.id}.`);
   }
@@ -244,10 +388,21 @@ export function getSuppressionApprovalFingerprint(report: TypeSpecSuppressionsRe
   });
 }
 
+function getSafeHttpUrl(url: string | undefined): string | undefined {
+  if (!url || !URL.canParse(url)) {
+    return undefined;
+  }
+  const parsed = new URL(url);
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+    return undefined;
+  }
+  return parsed.href;
+}
+
 function renderRuleLabel(suppression: TypeSpecSuppressionRecord): string {
   const label = `<code>${escapeHtml(suppression.ruleName)}</code>`;
-  const documentationUrl = suppression.ruleMetadata?.documentationUrl;
-  return documentationUrl ? `<a href="${documentationUrl}">${label}</a>` : label;
+  const documentationUrl = getSafeHttpUrl(suppression.ruleMetadata?.documentationUrl);
+  return documentationUrl ? `<a href="${escapeHtml(documentationUrl)}">${label}</a>` : label;
 }
 
 function renderSourceLink(
@@ -431,26 +586,25 @@ export async function buildSuppressionsComment(
   labelNames: string[] = [],
 ): Promise<TypeSpecSuppressionsCommentResult | undefined> {
   const run = await getLatestTypeSpecSuppressionsWorkflowRun(github, core, owner, repo, head_sha);
-  if (!run || run.status !== "completed") {
+  if (!run || run.status !== CheckStatus.COMPLETED) {
     return undefined;
   }
 
-  let reportContent;
+  let report: TypeSpecSuppressionsReport | undefined;
   try {
-    reportContent = await downloadArtifactText(
-      github,
-      core,
-      owner,
-      repo,
-      run.id,
-      TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME,
+    report = await downloadSuppressionsReport(github, core, owner, repo, run.id);
+  } catch (error) {
+    core.warning(
+      `Unable to load TypeSpec suppression report for workflow run ${run.id}: ${
+        error instanceof Error ? error.message : String(error)
+      }`,
     );
-  } catch {
     return undefined;
   }
 
-  const parsedReport: unknown = JSON.parse(reportContent);
-  const report = parsedReport as TypeSpecSuppressionsReport;
+  if (!report) {
+    return undefined;
+  }
 
   const runUrl = run.html_url ?? `https://github.com/${owner}/${repo}/actions/runs/${run.id}`;
 
@@ -488,13 +642,12 @@ export async function shouldInvalidateSuppressionApproval(
     .filter(
       (run) =>
         run.id !== currentRun.id &&
-        run.status === "completed" &&
+        run.status === CheckStatus.COMPLETED &&
         run.head_branch === currentRun.head_branch &&
         (!currentRun.head_repository?.id ||
           !run.head_repository?.id ||
           run.head_repository.id === currentRun.head_repository.id) &&
-        (run.name === TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME ||
-          run.name === `[TEST-IGNORE] ${TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME}`) &&
+        matchesWorkflowName(run.name, TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME) &&
         (!run.pull_requests?.length ||
           run.pull_requests.some((pullRequest) => pullRequest.number === pullNumber)),
     )
@@ -502,15 +655,16 @@ export async function shouldInvalidateSuppressionApproval(
 
   for (const previousRun of previousRuns) {
     try {
-      const reportContent = await downloadArtifactText(
+      const previousReport = await downloadSuppressionsReport(
         github,
         core,
         owner,
         repo,
         previousRun.id,
-        TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME,
       );
-      const previousReport = JSON.parse(reportContent) as TypeSpecSuppressionsReport;
+      if (!previousReport) {
+        continue;
+      }
       const changed =
         getSuppressionApprovalFingerprint(previousReport) !==
         getSuppressionApprovalFingerprint(currentReport);
