@@ -409,7 +409,7 @@ describe("ARM review label handoff", () => {
   });
 
   describe("shared status sync + summary integration", () => {
-    it("uses pre-resolved env target and shares one pulls.get, listWorkflowRunsForRepo, and listComments", async () => {
+    it("uses pre-resolved env target, refreshes PR after status sync, and shares listWorkflowRunsForRepo and listComments", async () => {
       const prevIssue = process.env.RESOLVED_ISSUE_NUMBER;
       const prevSha = process.env.RESOLVED_HEAD_SHA;
       process.env.RESOLVED_ISSUE_NUMBER = "123";
@@ -466,8 +466,9 @@ describe("ARM review label handoff", () => {
 
         await summarizeChecks({ github, core, context });
 
-        // Single shared PR, workflow-run, and comments reads across status sync and summary.
-        expect(github.rest.pulls.get).toHaveBeenCalledTimes(1);
+        // Live PR is read once after the lock and refreshed once after status sync; workflow-run
+        // and comments reads remain shared across status sync and summary.
+        expect(github.rest.pulls.get).toHaveBeenCalledTimes(2);
         expect(github.rest.issues.listLabelsOnIssue).not.toHaveBeenCalled();
         expect(github.rest.actions.listWorkflowRunsForRepo).toHaveBeenCalledTimes(1);
         expect(github.rest.issues.listComments).toHaveBeenCalledTimes(1);
@@ -483,7 +484,7 @@ describe("ARM review label handoff", () => {
       }
     });
 
-    it("gates all outputs, statuses, and comments when PR closes or head SHA advances while queued", async () => {
+    it("exits without outputs or writes when PR is closed while queued", async () => {
       const github = createMockGithub();
       const core = createMockCore();
       const context = {
@@ -504,23 +505,226 @@ describe("ARM review label handoff", () => {
         },
       } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
 
-      // Case 1: PR closed while waiting in concurrency queue.
       github.rest.pulls.get.mockResolvedValueOnce({
         data: { state: "closed", head: { sha: fullGitSha }, labels: [] },
       });
       await summarizeChecks({ github, core, context });
       expect(core.setOutput).not.toHaveBeenCalledWith("issue_number", expect.anything());
+      expect(core.setOutput).not.toHaveBeenCalledWith("head_sha", expect.anything());
       expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
       expect(github.rest.issues.createComment).not.toHaveBeenCalled();
+    });
 
-      // Case 2: PR pushed to a newer head SHA while waiting in concurrency queue.
-      github.rest.pulls.get.mockResolvedValueOnce({
-        data: { state: "open", head: { sha: "0".repeat(40) }, labels: [] },
+    it("reconciles the live head SHA without stale event targeting when a delayed older-SHA event arrives on an open PR", async () => {
+      const liveHeadSha = "1".repeat(40);
+      const github = createMockGithub();
+      const core = createMockCore();
+      const context = {
+        eventName: "workflow_run",
+        runId: 999,
+        repo: { owner: "Azure", repo: "azure-rest-api-specs" },
+        payload: {
+          action: "completed",
+          workflow_run: {
+            id: 701,
+            name: "Swagger Avocado - Analyze Code",
+            event: "pull_request",
+            head_sha: fullGitSha,
+            conclusion: "success",
+            pull_requests: [{ number: 123 }],
+            repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+          },
+        },
+      } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
+
+      github.rest.pulls.get.mockResolvedValue({
+        data: {
+          state: "open",
+          head: { sha: liveHeadSha },
+          base: { ref: "main", repo: { private: false } },
+          draft: false,
+          labels: [],
+        },
       });
+      github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+        data: {
+          workflow_runs: [
+            {
+              id: 705,
+              name: "Swagger Avocado - Analyze Code",
+              event: "pull_request",
+              status: "completed",
+              conclusion: "success",
+              updated_at: "2026-01-02T00:00:00Z",
+              html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/705",
+            },
+          ],
+        },
+      });
+      github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
+        data: {
+          statuses: [
+            {
+              context: "Swagger Avocado",
+              state: "success",
+              description: null,
+              target_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/705",
+            },
+            {
+              context: "Swagger LintDiff",
+              state: "pending",
+              description: null,
+              target_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/999",
+            },
+          ],
+          total_count: 2,
+        },
+      });
+      github.rest.issues.createComment.mockResolvedValue({ data: { id: 10 } });
+
       await summarizeChecks({ github, core, context });
-      expect(core.setOutput).not.toHaveBeenCalledWith("issue_number", expect.anything());
-      expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
-      expect(github.rest.issues.createComment).not.toHaveBeenCalled();
+
+      // Outputs, workflow lookup, commit statuses, and Next Steps all target the live head SHA.
+      expect(core.setOutput).toHaveBeenCalledWith("issue_number", 123);
+      expect(core.setOutput).toHaveBeenCalledWith("head_sha", liveHeadSha);
+      expect(github.rest.actions.listWorkflowRunsForRepo).toHaveBeenCalledWith(
+        expect.objectContaining({ head_sha: liveHeadSha }),
+      );
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalled();
+      for (const [call] of github.rest.repos.createCommitStatus.mock.calls as [{ sha: string }][]) {
+        expect(call.sha).toBe(liveHeadSha);
+      }
+      // Stale Avocado event targeting was cleared, so unchanged ARM statuses do not re-trigger signoff.
+      expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "false");
+      expect(github.rest.issues.createComment).toHaveBeenCalledTimes(1);
+    });
+
+    it("still publishes Next Steps before rejecting when listWorkflowRunsForRepo fails", async () => {
+      const github = createMockGithub();
+      const core = createMockCore();
+      github.rest.pulls.get.mockResolvedValue({
+        data: {
+          state: "open",
+          head: { sha: fullGitSha },
+          base: { ref: "main", repo: { private: false } },
+          draft: false,
+          labels: [],
+        },
+      });
+      github.rest.actions.listWorkflowRunsForRepo.mockRejectedValue(
+        new Error("workflow runs API error"),
+      );
+      github.rest.issues.createComment.mockResolvedValue({ data: { id: 10 } });
+
+      const context = {
+        eventName: "workflow_run",
+        runId: 999,
+        repo: { owner: "Azure", repo: "azure-rest-api-specs" },
+        payload: {
+          action: "completed",
+          workflow_run: {
+            id: 801,
+            name: "Swagger Avocado - Analyze Code",
+            event: "pull_request",
+            head_sha: fullGitSha,
+            conclusion: "success",
+            pull_requests: [{ number: 123 }],
+            repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+          },
+        },
+      } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
+
+      await expect(summarizeChecks({ github, core, context })).rejects.toThrow(
+        "workflow runs API error",
+      );
+
+      expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "false");
+      expect(github.rest.issues.createComment).toHaveBeenCalledTimes(1);
+    });
+
+    it("skips summary mutations when the PR advances head SHA or closes during status sync", async () => {
+      const newerHeadSha = "2".repeat(40);
+      const context = {
+        eventName: "workflow_run",
+        runId: 999,
+        repo: { owner: "Azure", repo: "azure-rest-api-specs" },
+        payload: {
+          action: "completed",
+          workflow_run: {
+            id: 801,
+            name: "Swagger Avocado - Analyze Code",
+            event: "pull_request",
+            head_sha: fullGitSha,
+            conclusion: "success",
+            pull_requests: [{ number: 123 }],
+            repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+          },
+        },
+      } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
+
+      // Case 1: PR pushed to a newer head SHA while status sync ran.
+      {
+        const github = createMockGithub();
+        const core = createMockCore();
+        github.rest.pulls.get
+          .mockResolvedValueOnce({
+            data: {
+              state: "open",
+              head: { sha: fullGitSha },
+              base: { ref: "main", repo: { private: false } },
+              draft: false,
+              labels: [],
+            },
+          })
+          .mockResolvedValueOnce({
+            data: {
+              state: "open",
+              head: { sha: newerHeadSha },
+              base: { ref: "main", repo: { private: false } },
+              draft: false,
+              labels: [],
+            },
+          });
+
+        await summarizeChecks({ github, core, context });
+
+        expect(github.rest.pulls.get).toHaveBeenCalledTimes(2);
+        expect(github.rest.issues.createComment).not.toHaveBeenCalled();
+        expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+        expect(core.setOutput).toHaveBeenCalledWith("arm_review_ready", false);
+      }
+
+      // Case 2: PR closed while status sync ran.
+      {
+        const github = createMockGithub();
+        const core = createMockCore();
+        github.rest.pulls.get
+          .mockResolvedValueOnce({
+            data: {
+              state: "open",
+              head: { sha: fullGitSha },
+              base: { ref: "main", repo: { private: false } },
+              draft: false,
+              labels: [],
+            },
+          })
+          .mockResolvedValueOnce({
+            data: {
+              state: "closed",
+              head: { sha: fullGitSha },
+              base: { ref: "main", repo: { private: false } },
+              draft: false,
+              labels: [],
+            },
+          });
+
+        await summarizeChecks({ github, core, context });
+
+        expect(github.rest.pulls.get).toHaveBeenCalledTimes(2);
+        expect(github.rest.issues.createComment).not.toHaveBeenCalled();
+        expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+        expect(core.setOutput).toHaveBeenCalledWith("arm_review_ready", false);
+      }
     });
 
     it("keeps publishing statuses, ARM signoff signal, and Next Steps when a sibling status write fails", async () => {

@@ -349,8 +349,11 @@ export default async function summarizeChecks({
     return;
   }
 
-  // Fetch the live PR snapshot once after acquiring the concurrency lock and gate all mutations
-  // and handoff outputs on the PR still being open and on the expected head SHA.
+  // Fetch the live PR snapshot after acquiring the concurrency lock and gate closed PRs.
+  // If an open PR advanced to a newer head SHA (e.g. a delayed older-SHA event replaced a
+  // current-head pending job under `cancel-in-progress: false`), reconcile the live head SHA
+  // from fresh authoritative data instead of exiting early, while clearing event-specific
+  // retry targeting so stale events do not trigger spurious ARM signoff rechecks.
   const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: issue_number });
   if (pr.state !== undefined && pr.state !== "open") {
     core.info(`Skipping Summarize Checks for closed PR #${issue_number} (${pr.state}).`);
@@ -358,13 +361,21 @@ export default async function summarizeChecks({
     core.setOutput("arm_review_ready", false);
     return;
   }
-  if (!isFullGitSha(head_sha) || pr.head.sha !== head_sha) {
-    core.info(
-      `Skipping Summarize Checks for stale commit ${head_sha}; PR head is now ${pr.head.sha}.`,
+
+  const isStaleEventSha = !isFullGitSha(head_sha) || pr.head.sha !== head_sha;
+  const effectiveHeadSha = isStaleEventSha ? pr.head.sha : head_sha;
+  if (!isFullGitSha(effectiveHeadSha)) {
+    core.warning(
+      `Skipping Summarize Checks for PR #${issue_number}: invalid live head SHA '${effectiveHeadSha}'.`,
     );
     core.setOutput("arm_signoff_recheck_needed", "false");
     core.setOutput("arm_review_ready", false);
     return;
+  }
+  if (isStaleEventSha) {
+    core.info(
+      `Event targeted commit ${head_sha}, but PR #${issue_number} head is now ${effectiveHeadSha}; reconciling live head instead.`,
+    );
   }
 
   // Publish PR identity as step outputs so the workflow can upload issue-number / head-sha
@@ -372,7 +383,7 @@ export default async function summarizeChecks({
   // resolve the PR from these via extractInputs, since labels applied below use the default
   // token and are invisible to `labeled` triggers.
   core.setOutput("issue_number", issue_number);
-  core.setOutput("head_sha", head_sha);
+  core.setOutput("head_sha", effectiveHeadSha);
 
   // Default target is this run itself
   const target_url = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
@@ -394,28 +405,40 @@ export default async function summarizeChecks({
   };
 
   const shouldReconcile = shouldSyncStatusesForEvent(context);
-  const workflowRuns: WorkflowRuns | undefined = shouldReconcile
-    ? await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
+  let workflowRuns: WorkflowRuns | undefined;
+  let statusSyncError: Error | undefined;
+
+  if (shouldReconcile) {
+    try {
+      workflowRuns = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
         owner,
         repo,
         event: "pull_request",
-        head_sha,
+        head_sha: effectiveHeadSha,
         per_page: PER_PAGE_MAX,
-      })
-    : undefined;
+      });
+    } catch (error) {
+      statusSyncError = error instanceof Error ? error : new Error(String(error));
+      core.error(
+        `Failed to list workflow runs for monitored check status sync: ${statusSyncError.message}`,
+      );
+      core.setOutput("arm_signoff_recheck_needed", "false");
+    }
+  } else {
+    core.setOutput("arm_signoff_recheck_needed", "false");
+  }
 
   const currentLabels = pr.labels.map((label) => (typeof label === "string" ? label : label.name));
-  let statusSyncError: Error | undefined;
 
   if (shouldReconcile && workflowRuns) {
-    const eventTargetedContexts = new Set(
-      selectChecksForEvent(context).map((check) => check.requiredStatusName),
-    );
+    const eventTargetedContexts = isStaleEventSha
+      ? new Set<string>()
+      : new Set(selectChecksForEvent(context).map((check) => check.requiredStatusName));
     try {
       await syncMonitoredStatusesImpl({
         owner,
         repo,
-        head_sha,
+        head_sha: effectiveHeadSha,
         issue_number,
         target_url,
         github,
@@ -431,26 +454,44 @@ export default async function summarizeChecks({
       statusSyncError = error instanceof Error ? error : new Error(String(error));
       core.error(`Monitored check status sync reported failures: ${statusSyncError.message}`);
     }
-  } else {
-    core.setOutput("arm_signoff_recheck_needed", "false");
   }
 
-  await summarizeChecksImpl(
-    github,
-    core,
-    owner,
-    repo,
-    issue_number,
-    head_sha,
-    context.eventName,
-    target_url,
-    {
-      pr,
-      labelNames: currentLabels,
-      commentsCache,
-      workflowRuns,
-    },
-  );
+  // Refresh the live PR after status sync so summary mutations never act on a PR that closed,
+  // advanced to a newer head SHA, or received external label updates while statuses were syncing.
+  const summaryPr = shouldReconcile
+    ? (await github.rest.pulls.get({ owner, repo, pull_number: issue_number })).data
+    : pr;
+  if (summaryPr.state !== undefined && summaryPr.state !== "open") {
+    core.info(
+      `Skipping summary mutations for closed PR #${issue_number} (${summaryPr.state}) after status sync.`,
+    );
+    core.setOutput("arm_review_ready", false);
+  } else if (summaryPr.head.sha !== effectiveHeadSha) {
+    core.info(
+      `Skipping summary mutations for ${effectiveHeadSha}; PR head advanced to ${summaryPr.head.sha} during status sync.`,
+    );
+    core.setOutput("arm_review_ready", false);
+  } else {
+    const summaryLabels = summaryPr.labels.map((label) =>
+      typeof label === "string" ? label : label.name,
+    );
+    await summarizeChecksImpl(
+      github,
+      core,
+      owner,
+      repo,
+      issue_number,
+      effectiveHeadSha,
+      context.eventName,
+      target_url,
+      {
+        pr: summaryPr,
+        labelNames: summaryLabels,
+        commentsCache,
+        workflowRuns,
+      },
+    );
+  }
 
   if (statusSyncError) {
     throw statusSyncError;
@@ -498,8 +539,14 @@ export async function summarizeChecksImpl(
 
   const pr =
     shared?.pr ?? (await github.rest.pulls.get({ owner, repo, pull_number: issue_number })).data;
+  if (pr.state !== undefined && pr.state !== "open") {
+    core.info(`Skipping summary for closed PR #${issue_number} (${pr.state}).`);
+    core.setOutput("arm_review_ready", false);
+    return;
+  }
   if (pr.head.sha !== head_sha) {
     core.info(`Skipping summary for ${head_sha}; PR head is now ${pr.head.sha}.`);
+    core.setOutput("arm_review_ready", false);
     return;
   }
   const commentsCache =

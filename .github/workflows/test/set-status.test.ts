@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { CheckConclusion, CheckStatus, CommitStatusState } from "../../shared/src/github.ts";
 import { fullGitSha } from "../../shared/test/examples.ts";
 import {
+  findLatestWorkflowRun,
+  matchesWorkflowName,
   MONITORED_STATUS_CHECKS,
   selectChecksForEvent,
   syncMonitoredStatusesImpl,
@@ -15,6 +17,44 @@ import {
 const AVOCADO_CHECK = MONITORED_STATUS_CHECKS.find(
   (c) => c.requiredStatusName === "Swagger Avocado",
 )!;
+
+describe("findLatestWorkflowRun", () => {
+  it("matches canonical and [TEST-IGNORE] names and returns the most recently updated run", () => {
+    expect(
+      matchesWorkflowName("Swagger Avocado - Analyze Code", "Swagger Avocado - Analyze Code"),
+    ).toBe(true);
+    expect(
+      matchesWorkflowName(
+        "[TEST-IGNORE] Swagger Avocado - Analyze Code",
+        "Swagger Avocado - Analyze Code",
+      ),
+    ).toBe(true);
+    expect(matchesWorkflowName("Other Workflow", "Swagger Avocado - Analyze Code")).toBe(false);
+    expect(matchesWorkflowName(null, "Swagger Avocado - Analyze Code")).toBe(false);
+
+    const latest = findLatestWorkflowRun(
+      [
+        {
+          id: 1,
+          name: "Swagger Avocado - Analyze Code",
+          updated_at: "2026-01-01T00:00:00Z",
+        },
+        {
+          id: 2,
+          name: "[TEST-IGNORE] Swagger Avocado - Analyze Code",
+          updated_at: "2026-01-02T00:00:00Z",
+        },
+        {
+          id: 3,
+          name: "Unrelated Workflow",
+          updated_at: "2026-01-03T00:00:00Z",
+        },
+      ],
+      "Swagger Avocado - Analyze Code",
+    );
+    expect(latest?.id).toBe(2);
+  });
+});
 
 describe("selectChecksForEvent", () => {
   it("selects all checks on PR open/synchronize/reopened", () => {

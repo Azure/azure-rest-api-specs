@@ -89,11 +89,27 @@ export const MONITORED_STATUS_CHECKS: readonly MonitoredStatusCheck[] = [
 export const ARM_SIGNOFF_STATUS_CONTEXTS = new Set(["Swagger Avocado", "Swagger LintDiff"]);
 const PR_FULL_SYNC_ACTIONS = new Set(["opened", "synchronize", "reopened"]);
 
-function matchesMonitoredWorkflow(
+/**
+ * Matches a workflow run name against its canonical name or `[TEST-IGNORE]` variant.
+ */
+export function matchesWorkflowName(
   workflowName: string | null | undefined,
   expected: string,
 ): boolean {
   return workflowName === expected || workflowName === `[TEST-IGNORE] ${expected}`;
+}
+
+/**
+ * Returns the most recently updated workflow run matching `expectedWorkflowName`
+ * (including its `[TEST-IGNORE]` variant), if any.
+ */
+export function findLatestWorkflowRun<T extends { name?: string | null; updated_at: string }>(
+  workflowRuns: readonly T[],
+  expectedWorkflowName: string,
+): T | undefined {
+  return workflowRuns
+    .filter((wf) => matchesWorkflowName(wf.name, expectedWorkflowName))
+    .sort(invert(byDate((r) => r.updated_at)))[0];
 }
 
 /**
@@ -136,7 +152,7 @@ export function selectChecksForEvent(
       return [];
     }
     return checks.filter((check) =>
-      matchesMonitoredWorkflow(workflowRun.name, check.monitoredWorkflowName),
+      matchesWorkflowName(workflowRun.name, check.monitoredWorkflowName),
     );
   }
 
@@ -216,9 +232,7 @@ async function resolveDesiredStatus({
   const { monitoredWorkflowName, overridingLabels } = check;
   let target_url = defaultTargetUrl;
 
-  const run = workflowRuns
-    .filter((wf) => matchesMonitoredWorkflow(wf.name, monitoredWorkflowName))
-    .sort(invert(byDate((r) => r.updated_at)))[0];
+  const run = findLatestWorkflowRun(workflowRuns, monitoredWorkflowName);
 
   const foundOverridingLabel = ignoreOverrides
     ? undefined
