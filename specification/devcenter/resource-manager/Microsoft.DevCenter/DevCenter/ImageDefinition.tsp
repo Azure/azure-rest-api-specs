@@ -137,7 +137,10 @@ interface ProjectCatalogImageDefinitionOps
 @armResourceOperations
 interface ProjectCatalogImageDefinitions {
   @doc("Gets an Image Definition from the catalog.")
-  getByProjectCatalog is ProjectCatalogImageDefinitionOps.Read<ImageDefinition>;
+  getByProjectCatalog is ProjectCatalogImageDefinitionOps.Read<
+    ImageDefinition,
+    OverrideResourceName = "CatalogsImageDefinitionsResourceGroup"
+  >;
 
   @doc("List Image Definitions in the catalog.")
   listByProjectCatalog is ProjectCatalogImageDefinitionOps.List<
