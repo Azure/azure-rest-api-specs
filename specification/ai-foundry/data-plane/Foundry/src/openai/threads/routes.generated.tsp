@@ -6,7 +6,11 @@
 
 import "../../common/models.tsp";
 import "@typespec/http";
+import "@azure-tools/openai-typespec/models/threads";
+import "@azure-tools/openai-typespec/models/runs";
+import "@azure-tools/openai-typespec/models/common";
 import "@typespec/openapi";
+import "@azure-tools/openai-typespec/models/messages";
 using TypeSpec.Http;
 using OpenAI;
 using TypeSpec.OpenAPI;
@@ -14,56 +18,48 @@ namespace Azure.AI.Projects;
 @route("openai/v1/threads")
 @tag("Threads")
 interface Threads {
-  /**
-   * Creates a thread from the supplied request.
-   */
+  /** Create a thread. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Create a thread")
   @tag("Assistants")
   @post
+  @summary("Create a thread")
   createThread is OpenAIOperation<
     {
-      /** The request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
       body: OpenAI.CreateThreadRequest;
     },
     OpenAI.ThreadObject
   >;
 
-  /**
-   * Creates a thread and run from the supplied request.
-   */
+  /** Create a thread and run it in one request. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
+  #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Create a thread and run")
   @tag("Assistants")
   @route("runs")
   @post
+  @summary("Create a thread and run")
   createThreadAndRun is OpenAIOperation<
     {
-      /** The request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
       body: OpenAI.CreateThreadAndRunRequest;
     },
     OpenAI.RunObject
   >;
 
-  /**
-   * Deletes a thread by its identifier.
-   */
+  /** Delete a thread. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Delete a thread")
   @tag("Assistants")
   @route("{thread_id}")
   @delete
+  @summary("Delete a thread")
   deleteThread is OpenAIOperation<
     {
       /** The ID of the thread to delete. */
@@ -74,17 +70,14 @@ interface Threads {
     OpenAI.DeleteThreadResponse
   >;
 
-  /**
-   * Retrieves a thread by its identifier.
-   */
+  /** Retrieves a thread. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Get a thread")
   @tag("Assistants")
   @route("{thread_id}")
   @get
+  @summary("Retrieve a thread")
   getThread is OpenAIOperation<
     {
       /** The ID of the thread to retrieve. */
@@ -95,17 +88,14 @@ interface Threads {
     OpenAI.ThreadObject
   >;
 
-  /**
-   * Updates a thread with the supplied changes.
-   */
+  /** Modifies a thread. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Update a thread")
   @tag("Assistants")
   @route("{thread_id}")
   @post
+  @summary("Modify a thread")
   modifyThread is OpenAIOperation<
     {
       /** The ID of the thread to modify. Only the `metadata` can be modified. */
@@ -113,34 +103,32 @@ interface Threads {
       @path
       thread_id: string;
 
-      /** The request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
       body: OpenAI.ModifyThreadRequest;
     },
     OpenAI.ThreadObject
   >;
 
-  /**
-   * Lists messages matching the request filters.
-   */
+  /** Returns a list of messages for a given thread. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("List messages")
   @tag("Assistants")
   @list
   @route("{thread_id}/messages")
   @get
+  @summary("List messages")
   listMessages is OpenAIOperation<
     {
-      /** The ID of the [thread](/docs/api-reference/threads) the messages belong to. */
+      /** The ID of the [thread](https://developers.openai.com/api/docs/assistants/migration) the messages belong to. */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
       @path
       thread_id: string;
 
       /** A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 20. */
       #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
+      #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "Auto-suppressed warnings non-applicable rules during import."
       @query(#{ explode: true })
       limit?: integer = 20;
 
@@ -151,7 +139,6 @@ interface Threads {
 
       /** A cursor for use in pagination. `after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of the list. */
       #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
-      #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
       @extension("x-ms-list-continuation-token", true)
       @continuationToken
       @query(#{ explode: true })
@@ -171,42 +158,36 @@ interface Threads {
     OpenAI.ListMessagesResponse
   >;
 
-  /**
-   * Creates a message from the supplied request.
-   */
+  /** Create a message. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Create a message")
   @tag("Assistants")
   @route("{thread_id}/messages")
   @post
+  @summary("Create a message")
   createMessage is OpenAIOperation<
     {
-      /** The ID of the [thread](/docs/api-reference/threads) to create a message for. */
+      /** The ID of the [thread](https://developers.openai.com/api/docs/assistants/migration) to create a message for. */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
       @path
       thread_id: string;
 
-      /** The request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
       body: OpenAI.CreateMessageRequest;
     },
     OpenAI.MessageObject
   >;
 
-  /**
-   * Deletes a message by its identifier.
-   */
+  /** Deletes a message. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Delete a message")
   @tag("Assistants")
   @route("{thread_id}/messages/{message_id}")
   @delete
+  @summary("Delete a message")
   deleteMessage is OpenAIOperation<
     {
       /** The ID of the thread to which this message belongs. */
@@ -222,20 +203,17 @@ interface Threads {
     OpenAI.DeleteMessageResponse
   >;
 
-  /**
-   * Retrieves a message by its identifier.
-   */
+  /** Retrieve a message. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Get a message")
   @tag("Assistants")
   @route("{thread_id}/messages/{message_id}")
   @get
+  @summary("Retrieve a message")
   getMessage is OpenAIOperation<
     {
-      /** The ID of the [thread](/docs/api-reference/threads) to which this message belongs. */
+      /** The ID of the [thread](https://developers.openai.com/api/docs/assistants/migration) to which this message belongs. */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
       @path
       thread_id: string;
@@ -248,17 +226,14 @@ interface Threads {
     OpenAI.MessageObject
   >;
 
-  /**
-   * Updates a message with the supplied changes.
-   */
+  /** Modifies a message. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Update a message")
   @tag("Assistants")
   @route("{thread_id}/messages/{message_id}")
   @post
+  @summary("Modify a message")
   modifyMessage is OpenAIOperation<
     {
       /** The ID of the thread to which this message belongs. */
@@ -271,25 +246,22 @@ interface Threads {
       @path
       message_id: string;
 
-      /** The request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
       body: OpenAI.ModifyMessageRequest;
     },
     OpenAI.MessageObject
   >;
 
-  /**
-   * Lists runs matching the request filters.
-   */
+  /** Returns a list of runs belonging to a thread. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("List runs")
   @tag("Assistants")
   @list
   @route("{thread_id}/runs")
   @get
+  @summary("List runs")
   listRuns is OpenAIOperation<
     {
       /** The ID of the thread the run belongs to. */
@@ -299,6 +271,7 @@ interface Threads {
 
       /** A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 20. */
       #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
+      #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "Auto-suppressed warnings non-applicable rules during import."
       @query(#{ explode: true })
       limit?: integer = 20;
 
@@ -309,7 +282,6 @@ interface Threads {
 
       /** A cursor for use in pagination. `after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of the list. */
       #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
-      #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
       @extension("x-ms-list-continuation-token", true)
       @continuationToken
       @query(#{ explode: true })
@@ -323,17 +295,15 @@ interface Threads {
     OpenAI.ListRunsResponse
   >;
 
-  /**
-   * Creates a run from the supplied request.
-   */
+  /** Create a run. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
+  #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Create a run")
   @tag("Assistants")
   @route("{thread_id}/runs")
   @post
+  @summary("Create a run")
   createRun is OpenAIOperation<
     {
       /** The ID of the thread to run. */
@@ -342,33 +312,30 @@ interface Threads {
       thread_id: string;
 
       /**A list of additional fields to include in the response. Currently the only supported value is `step_details.tool_calls[*].file_search.results[*].content` to fetch the file search result content.
-  See the [file search tool documentation](/docs/assistants/tools/file-search#customizing-file-search-settings) for more information.*/
+  See the [file search tool documentation](https://developers.openai.com/api/docs/guides/tools-file-search#retrieval-customization) for more information.*/
       #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
       @query(#{ explode: true })
       `include[]`?: "step_details.tool_calls[*].file_search.results[*].content"[];
 
-      /** The request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
       body: OpenAI.CreateRunRequest;
     },
     OpenAI.RunObject
   >;
 
-  /**
-   * Retrieves a run by its identifier.
-   */
+  /** Retrieves a run. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Get a run")
   @tag("Assistants")
   @route("{thread_id}/runs/{run_id}")
   @get
+  @summary("Retrieve a run")
   getRun is OpenAIOperation<
     {
-      /** The ID of the [thread](/docs/api-reference/threads) that was run. */
+      /** The ID of the [thread](https://developers.openai.com/api/docs/assistants/migration) that was run. */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
       @path
       thread_id: string;
@@ -381,20 +348,17 @@ interface Threads {
     OpenAI.RunObject
   >;
 
-  /**
-   * Updates a run with the supplied changes.
-   */
+  /** Modifies a run. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Update a run")
   @tag("Assistants")
   @route("{thread_id}/runs/{run_id}")
   @post
+  @summary("Modify a run")
   modifyRun is OpenAIOperation<
     {
-      /** The ID of the [thread](/docs/api-reference/threads) that was run. */
+      /** The ID of the [thread](https://developers.openai.com/api/docs/assistants/migration) that was run. */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
       @path
       thread_id: string;
@@ -404,24 +368,21 @@ interface Threads {
       @path
       run_id: string;
 
-      /** The request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
       body: OpenAI.ModifyRunRequest;
     },
     OpenAI.RunObject
   >;
 
-  /**
-   * Cancels a run by its identifier.
-   */
+  /** Cancels a run that is `in_progress`. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Cancel a run")
   @tag("Assistants")
   @route("{thread_id}/runs/{run_id}/cancel")
   @post
+  @summary("Cancel a run")
   cancelRun is OpenAIOperation<
     {
       /** The ID of the thread to which this run belongs. */
@@ -437,18 +398,15 @@ interface Threads {
     OpenAI.RunObject
   >;
 
-  /**
-   * Lists run steps matching the request filters.
-   */
+  /** Returns a list of run steps belonging to a run. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("List run steps")
   @tag("Assistants")
   @list
   @route("{thread_id}/runs/{run_id}/steps")
   @get
+  @summary("List run steps")
   listRunSteps is OpenAIOperation<
     {
       /** The ID of the thread the run and run steps belong to. */
@@ -463,6 +421,7 @@ interface Threads {
 
       /** A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 20. */
       #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
+      #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "Auto-suppressed warnings non-applicable rules during import."
       @query(#{ explode: true })
       limit?: integer = 20;
 
@@ -473,7 +432,6 @@ interface Threads {
 
       /** A cursor for use in pagination. `after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of the list. */
       #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
-      #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
       @extension("x-ms-list-continuation-token", true)
       @continuationToken
       @query(#{ explode: true })
@@ -485,7 +443,7 @@ interface Threads {
       before?: string;
 
       /**A list of additional fields to include in the response. Currently the only supported value is `step_details.tool_calls[*].file_search.results[*].content` to fetch the file search result content.
-  See the [file search tool documentation](/docs/assistants/tools/file-search#customizing-file-search-settings) for more information.*/
+  See the [file search tool documentation](https://developers.openai.com/api/docs/guides/tools-file-search#retrieval-customization) for more information.*/
       #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
       @query(#{ explode: true })
@@ -494,17 +452,14 @@ interface Threads {
     OpenAI.ListRunStepsResponse
   >;
 
-  /**
-   * Retrieves a run step by its identifier.
-   */
+  /** Retrieves a run step. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Get a run step")
   @tag("Assistants")
   @route("{thread_id}/runs/{run_id}/steps/{step_id}")
   @get
+  @summary("Retrieve a run step")
   getRunStep is OpenAIOperation<
     {
       /** The ID of the thread to which the run and run step belongs. */
@@ -523,7 +478,7 @@ interface Threads {
       step_id: string;
 
       /**A list of additional fields to include in the response. Currently the only supported value is `step_details.tool_calls[*].file_search.results[*].content` to fetch the file search result content.
-  See the [file search tool documentation](/docs/assistants/tools/file-search#customizing-file-search-settings) for more information.*/
+  See the [file search tool documentation](https://developers.openai.com/api/docs/guides/tools-file-search#retrieval-customization) for more information.*/
       #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
       @query(#{ explode: true })
@@ -532,20 +487,18 @@ interface Threads {
     OpenAI.RunStepObject
   >;
 
-  /**
-   * Creates a tool ouputs to run from the supplied request.
-   */
+  /** When a run has the `status: "requires_action"` and `required_action.type` is `submit_tool_outputs`, this endpoint can be used to submit the outputs from the tool calls once they're all completed. All outputs must be submitted in a single request. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
+  #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Create a tool ouputs to run")
   @tag("Assistants")
   @route("{thread_id}/runs/{run_id}/submit_tool_outputs")
   @post
+  @summary("Submit tool outputs for a run")
   submitToolOuputsToRun is OpenAIOperation<
     {
-      /** The ID of the [thread](/docs/api-reference/threads) to which this run belongs. */
+      /** The ID of the [thread](https://developers.openai.com/api/docs/assistants/migration) to which this run belongs. */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
       @path
       thread_id: string;
@@ -555,7 +508,7 @@ interface Threads {
       @path
       run_id: string;
 
-      /** The request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
       body: OpenAI.SubmitToolOutputsRunRequest;
     },
