@@ -473,15 +473,15 @@ union ResetTargetType {
 @doc("The target within the update run to reset.")
 @added(Versions.v2027_02_02_preview)
 model ResetTarget {
-  @doc("The target type. Only Run, Stage, Group, and Member are supported.")
+  @doc("The target type.")
   type: ResetTargetType;
 
-  @doc("The reset target's name.")
+  @doc("The reset target's name. Required for Stage, Group, and Member targets.")
   @minLength(1)
-  name: string;
+  name?: string;
 }
 
-@doc("The properties of a reset operation containing multiple reset requests.")
+@doc("The properties of a reset operation.")
 @added(Versions.v2027_02_02_preview)
 model ResetProperties {
   @doc("The targets to reset.")
