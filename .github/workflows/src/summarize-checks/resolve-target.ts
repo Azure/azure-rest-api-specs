@@ -11,13 +11,12 @@ export type ResolvedSummarizeTarget = {
 };
 
 /**
- * Resolves and validates the target PR number and head SHA in a lightweight, read-only,
- * zero-dependency pre-job so `run-summarize-checks` can lock concurrency by PR number rather
- * than raw `workflow_run.head_sha` (which is `main` for default-branch workflows like Update Labels).
+ * Resolves the target PR number and head SHA in a lightweight, read-only, zero-dependency
+ * pre-job so `run-summarize-checks` can lock concurrency by PR number rather than raw
+ * `workflow_run.head_sha` (which is `main` for default-branch workflows like Update Labels).
  *
- * Skips closed PRs and stale head SHAs (`head_sha !== pr.head.sha`) before entering the
- * `summarize-checks-pr-<N>` concurrency group so delayed older-SHA runs cannot evict
- * current-head reconciliations.
+ * Correlation-only: authoritative open-state and head-SHA freshness checks run inside
+ * `run-summarize-checks` after acquiring the per-PR concurrency lock.
  */
 export async function resolveSummarizeChecksTarget({
   github,
@@ -46,28 +45,6 @@ export async function resolveSummarizeChecksTarget({
   if (!head_sha || !isFullGitSha(head_sha)) {
     core.warning(
       `Missing or invalid head_sha ('${head_sha}') for PR #${issue_number}; skipping Summarize Checks.`,
-    );
-    core.setOutput("issue_number", "");
-    core.setOutput("head_sha", "");
-    return undefined;
-  }
-
-  const { data: pr } = await github.rest.pulls.get({
-    owner,
-    repo,
-    pull_number: issue_number,
-  });
-
-  if (pr.state !== undefined && pr.state !== "open") {
-    core.info(`Skipping Summarize Checks for closed PR #${issue_number} (${pr.state}).`);
-    core.setOutput("issue_number", "");
-    core.setOutput("head_sha", "");
-    return undefined;
-  }
-
-  if (pr.head.sha !== head_sha) {
-    core.info(
-      `Skipping Summarize Checks for stale commit ${head_sha}; PR #${issue_number} head is now ${pr.head.sha}.`,
     );
     core.setOutput("issue_number", "");
     core.setOutput("head_sha", "");

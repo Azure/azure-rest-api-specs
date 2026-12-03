@@ -11,12 +11,10 @@ import {
   getLatestCommitStatuses,
   type LatestCommitStatus,
 } from "../../packages/github-core/src/commit-statuses.ts";
-import { extractInputs } from "../../packages/github-core/src/context.ts";
 import type {
   Context,
   Core,
   GitHub,
-  GitHubScriptArgs,
   WebhookEvent,
   WorkflowRuns,
 } from "../../packages/github-core/src/github.ts";
@@ -162,59 +160,6 @@ export function selectChecksForEvent(
   return [];
 }
 
-/* v8 ignore start */
-
-/**
- * Standalone entry point for updating monitored check statuses with zero npm runtime dependencies.
- * Summarize Checks invokes `syncMonitoredStatusesImpl` directly so PR labels, workflow runs, and
- * artifact inventories are shared with PR feedback reconciliation and summary generation.
- */
-export async function syncMonitoredStatuses({
-  github,
-  context,
-  core,
-}: GitHubScriptArgs): Promise<void> {
-  if (!shouldSyncStatusesForEvent(context)) {
-    core.info(
-      `No monitored check statuses apply to event '${context.eventName}:${context.payload.action ?? ""}'.`,
-    );
-    core.setOutput("arm_signoff_recheck_needed", "false");
-    return;
-  }
-
-  const { owner, repo, head_sha, issue_number } = await extractInputs(github, context, core);
-  if (!issue_number || !head_sha) {
-    core.warning(
-      `No PR correlation found for event '${context.eventName}:${context.payload.action ?? ""}' ` +
-        `(issue_number=${issue_number ?? "missing"}, head_sha=${head_sha || "missing"}); ` +
-        `skipping monitored check status sync.`,
-    );
-    core.setOutput("arm_signoff_recheck_needed", "false");
-    return;
-  }
-
-  const target_url =
-    `https://github.com/${context.repo.owner}/${context.repo.repo}` +
-    `/actions/runs/${context.runId}`;
-
-  const eventTargetedContexts = new Set(
-    selectChecksForEvent(context).map((check) => check.requiredStatusName),
-  );
-
-  await syncMonitoredStatusesImpl({
-    owner,
-    repo,
-    head_sha,
-    issue_number,
-    target_url,
-    github,
-    core,
-    checks: MONITORED_STATUS_CHECKS,
-    eventTargetedContexts,
-  });
-}
-/* v8 ignore stop */
-
 type DesiredCommitStatus = {
   state:
     | typeof CommitStatusState.SUCCESS
@@ -297,7 +242,12 @@ async function resolveDesiredStatus({
     target_url = run.html_url;
 
     if (run.conclusion === CheckConclusion.FAILURE) {
-      if (isSameFailedRunTarget(existing, run.html_url, expectedState, expectedDescription)) {
+      // Reruns keep the same run html_url but get new job IDs, so only reuse an already-recorded
+      // failed job link on attempt 1.
+      if (
+        (run.run_attempt ?? 1) <= 1 &&
+        isSameFailedRunTarget(existing, run.html_url, expectedState, expectedDescription)
+      ) {
         target_url = existing?.target_url ?? run.html_url;
       } else {
         const hasJobSummary = listRunArtifacts
@@ -406,7 +356,7 @@ export async function syncMonitoredStatusesImpl({
   prLabels?: readonly string[];
   workflowRuns?: WorkflowRuns;
   listRunArtifacts?: (runId: number) => Promise<ReadonlyArray<{ name: string }>>;
-}): Promise<{ changedContexts: string[]; armSignoffRecheckNeeded: boolean }> {
+}): Promise<void> {
   if (!isFullGitSha(head_sha)) {
     throw new Error(`head_sha is not a valid full git SHA: '${head_sha}'`);
   }
@@ -419,7 +369,7 @@ export async function syncMonitoredStatusesImpl({
 
   if (checks.length === 0) {
     core.setOutput("arm_signoff_recheck_needed", "false");
-    return { changedContexts: [], armSignoffRecheckNeeded: false };
+    return;
   }
 
   const [prLabels, workflowRuns, latestStatuses] = await Promise.all([
@@ -448,7 +398,6 @@ export async function syncMonitoredStatusesImpl({
   core.info(`Labels: ${inspect(prLabels)}`);
 
   const existingByContext = new Map(latestStatuses.map((status) => [status.context, status]));
-  const changedContexts: string[] = [];
   let armSignoffRecheckEmitted = false;
   const failures: string[] = [];
 
@@ -487,7 +436,6 @@ export async function syncMonitoredStatusesImpl({
           target_url: desired.target_url,
         });
         statusChanged = true;
-        changedContexts.push(check.requiredStatusName);
       }
 
       // Publish immediately so a later check error in the same loop cannot suppress ARM recheck.
@@ -516,6 +464,4 @@ export async function syncMonitoredStatusesImpl({
   if (failures.length > 0) {
     throw new Error(`Failed to sync ${failures.length} check status(es): ${failures.join("; ")}`);
   }
-
-  return { changedContexts, armSignoffRecheckNeeded: armSignoffRecheckEmitted };
 }

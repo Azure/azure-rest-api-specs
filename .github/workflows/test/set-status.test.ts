@@ -4,7 +4,6 @@ import { fullGitSha } from "../../shared/test/examples.ts";
 import {
   MONITORED_STATUS_CHECKS,
   selectChecksForEvent,
-  shouldSyncStatusesForEvent,
   syncMonitoredStatusesImpl,
 } from "../src/set-status.ts";
 import {
@@ -356,7 +355,7 @@ describe("syncMonitoredStatusesImpl", () => {
     expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "false");
   });
 
-  it("avoids ARM signoff loops on unchanged non-targeted runs, supports targeted retries, and suppresses stale heads", async () => {
+  it("avoids ARM signoff loops on unchanged non-targeted runs and preserves targeted retries", async () => {
     github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
       data: [
         {
@@ -384,7 +383,7 @@ describe("syncMonitoredStatusesImpl", () => {
     });
 
     // Unchanged status on workflow_dispatch (empty eventTargetedContexts) -> no ARM loop.
-    const noLoop = await syncMonitoredStatusesImpl({
+    await syncMonitoredStatusesImpl({
       owner: "test-owner",
       repo: "test-repo",
       head_sha: fullGitSha,
@@ -395,11 +394,10 @@ describe("syncMonitoredStatusesImpl", () => {
       checks: [AVOCADO_CHECK],
       eventTargetedContexts: new Set(),
     });
-    expect(noLoop).toEqual({ changedContexts: [], armSignoffRecheckNeeded: false });
     expect(core.setOutput).toHaveBeenLastCalledWith("arm_signoff_recheck_needed", "false");
 
     // Unchanged status on an Avocado-targeted retry -> still emits recheck.
-    const retry = await syncMonitoredStatusesImpl({
+    await syncMonitoredStatusesImpl({
       owner: "test-owner",
       repo: "test-repo",
       head_sha: fullGitSha,
@@ -410,27 +408,10 @@ describe("syncMonitoredStatusesImpl", () => {
       checks: [AVOCADO_CHECK],
       eventTargetedContexts: new Set(["Swagger Avocado"]),
     });
-    expect(retry).toEqual({ changedContexts: [], armSignoffRecheckNeeded: true });
     expect(core.setOutput).toHaveBeenLastCalledWith("arm_signoff_recheck_needed", "true");
-
-    // Stale head (armSignoffEligible: false) -> never emits recheck even when targeted.
-    const stale = await syncMonitoredStatusesImpl({
-      owner: "test-owner",
-      repo: "test-repo",
-      head_sha: fullGitSha,
-      issue_number: 123,
-      target_url: "https://test.com/run",
-      github,
-      core,
-      checks: [AVOCADO_CHECK],
-      eventTargetedContexts: new Set(["Swagger Avocado"]),
-      armSignoffEligible: false,
-    });
-    expect(stale).toEqual({ changedContexts: [], armSignoffRecheckNeeded: false });
-    expect(core.setOutput).toHaveBeenLastCalledWith("arm_signoff_recheck_needed", "false");
   });
 
-  it("fails closed on unverified overrides and skips extra API calls for already-recorded failed runs", async () => {
+  it("fails closed on unverified overrides and re-resolves failed job links on rerun attempt 2", async () => {
     github.rest.issues.listLabelsOnIssue.mockResolvedValue({
       data: [{ name: "typespec-suppressions-approved" }],
     });
@@ -438,6 +419,7 @@ describe("syncMonitoredStatusesImpl", () => {
       data: [
         {
           id: 777,
+          run_attempt: 1,
           name: "TypeSpec Suppressions - Analyze Code",
           status: CheckStatus.COMPLETED,
           conclusion: CheckConclusion.FAILURE,
@@ -446,16 +428,26 @@ describe("syncMonitoredStatusesImpl", () => {
         },
         {
           id: 888,
+          run_attempt: 2,
           name: "Swagger ModelValidation - Analyze Code",
           status: CheckStatus.COMPLETED,
           conclusion: CheckConclusion.FAILURE,
-          updated_at: "2026-01-01",
+          updated_at: "2026-01-02",
           html_url: "https://test.com/actions/runs/888",
         },
       ],
     });
-    github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
-      data: [{ name: "job-summary" }],
+    github.rest.actions.listWorkflowRunArtifacts.mockImplementation(
+      ({ run_id }: { run_id: number }) =>
+        Promise.resolve({ data: run_id === 777 ? [{ name: "job-summary" }] : [] }),
+    );
+    github.rest.actions.listJobsForWorkflowRun.mockResolvedValue({
+      data: [
+        {
+          conclusion: CheckConclusion.FAILURE,
+          html_url: "https://test.com/actions/runs/888/job/1002",
+        },
+      ],
     });
     github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
       data: {
@@ -471,7 +463,7 @@ describe("syncMonitoredStatusesImpl", () => {
       },
     });
 
-    const result = await syncMonitoredStatusesImpl({
+    await syncMonitoredStatusesImpl({
       owner: "test-owner",
       repo: "test-repo",
       head_sha: fullGitSha,
@@ -485,9 +477,7 @@ describe("syncMonitoredStatusesImpl", () => {
       unverifiedOverrideContexts: new Set(["TypeSpec Suppressions"]),
     });
 
-    // Only TypeSpec Suppressions queried artifacts (ModelValidation reused its existing failed job URL).
-    expect(github.rest.actions.listWorkflowRunArtifacts).toHaveBeenCalledTimes(1);
-    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith({
+    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith({
       owner: "test-owner",
       repo: "test-repo",
       sha: fullGitSha,
@@ -495,72 +485,14 @@ describe("syncMonitoredStatusesImpl", () => {
       context: "TypeSpec Suppressions",
       target_url: "https://test.com/actions/runs/777",
     });
-    expect(result).toEqual({
-      changedContexts: ["TypeSpec Suppressions"],
-      armSignoffRecheckNeeded: false,
-    });
-  });
-
-  it("reuses pre-fetched PR labels, workflow runs, and cached artifacts without extra API calls", async () => {
-    const listRunArtifacts = () => Promise.resolve([{ name: "job-summary" }]);
-
-    await syncMonitoredStatusesImpl({
-      owner: "test-owner",
-      repo: "test-repo",
-      head_sha: fullGitSha,
-      issue_number: 123,
-      target_url: "https://test.com/current-run",
-      github,
-      core,
-      checks: [AVOCADO_CHECK],
-      prLabels: [],
-      workflowRuns: [
-        {
-          id: 555,
-          name: "Swagger Avocado - Analyze Code",
-          status: CheckStatus.COMPLETED,
-          conclusion: CheckConclusion.FAILURE,
-          updated_at: "2026-01-01",
-          html_url: "https://test.com/actions/runs/555",
-        },
-      ] as unknown as Parameters<typeof syncMonitoredStatusesImpl>[0]["workflowRuns"],
-      listRunArtifacts,
-    });
-
-    expect(github.rest.issues.listLabelsOnIssue).not.toHaveBeenCalled();
-    expect(github.rest.actions.listWorkflowRunsForRepo).not.toHaveBeenCalled();
-    expect(github.rest.actions.listWorkflowRunArtifacts).not.toHaveBeenCalled();
-    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith({
+    // Attempt 2 on run 888 must not keep attempt 1's stale job/999 URL.
+    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith({
       owner: "test-owner",
       repo: "test-repo",
       sha: fullGitSha,
       state: CommitStatusState.FAILURE,
-      context: "Swagger Avocado",
-      target_url: "https://test.com/actions/runs/555",
+      context: "Swagger ModelValidation",
+      target_url: "https://test.com/actions/runs/888/job/1002?pr=123",
     });
-  });
-
-  it("syncs statuses on open PR, non-skipped workflow_run, and workflow_dispatch backfill events", () => {
-    expect(
-      shouldSyncStatusesForEvent(
-        Object.assign(createMockContext(), { eventName: "workflow_dispatch", payload: {} }),
-      ),
-    ).toBe(true);
-    expect(
-      shouldSyncStatusesForEvent(
-        Object.assign(createMockContext(), {
-          eventName: "workflow_run",
-          payload: { workflow_run: { conclusion: CheckConclusion.SUCCESS } },
-        }),
-      ),
-    ).toBe(true);
-    expect(
-      shouldSyncStatusesForEvent(
-        Object.assign(createMockContext(), {
-          eventName: "pull_request_target",
-          payload: { pull_request: { state: "closed" } },
-        }),
-      ),
-    ).toBe(false);
   });
 });

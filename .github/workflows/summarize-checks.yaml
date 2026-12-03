@@ -108,8 +108,8 @@ jobs:
       issues: write
       pull-requests: write
     outputs:
-      issue_number: ${{ steps.summarize-checks.outputs.issue_number || needs.resolve-pr.outputs.issue_number }}
-      head_sha: ${{ steps.summarize-checks.outputs.head_sha || needs.resolve-pr.outputs.head_sha }}
+      issue_number: ${{ steps.summarize-checks.outputs.issue_number }}
+      head_sha: ${{ steps.summarize-checks.outputs.head_sha }}
       arm_review_ready: ${{ steps.summarize-checks.outputs.arm_review_ready }}
       arm_signoff_recheck_needed: ${{ steps.summarize-checks.outputs.arm_signoff_recheck_needed }}
     if: needs.resolve-pr.outputs.issue_number != ''

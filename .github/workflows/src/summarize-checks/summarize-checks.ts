@@ -62,17 +62,17 @@ import { statusBadge, type CommentStatus } from "./comment-status.ts";
 import { buildSdkBreakingChangesSummary, hasSdkBreakingChanges } from "./sdk-breaking-changes.ts";
 import { extractInputs } from "@azure-tools/github-core/context";
 import { TYPESPEC_SUPPRESSIONS_APPROVED_LABEL } from "../label.ts";
-import { createWorkflowRunArtifactsCache } from "../pr-feedback/archive.ts";
 import {
-  reconcilePrFeedback,
-  shouldReconcilePrFeedbackForEvent,
-} from "../pr-feedback/reconcile.ts";
+  reconcileBreakingChangeLabels,
+  type RunArtifactMetadata,
+} from "./breaking-change-labels.ts";
 import {
   MONITORED_STATUS_CHECKS,
   selectChecksForEvent,
   shouldSyncStatusesForEvent,
   syncMonitoredStatusesImpl,
 } from "../set-status.ts";
+import { reconcileTypeSpecSuppressions } from "../typespec-suppressions/suppressions-comment.ts";
 import {
   ImpactAssessmentSchema,
   brChRevApproval,
@@ -354,67 +354,97 @@ export default async function summarizeChecks({
     return;
   }
 
+  // Fetch the live PR snapshot once after acquiring the concurrency lock and gate all mutations
+  // and handoff outputs on the PR still being open and on the expected head SHA.
+  const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: issue_number });
+  if (pr.state !== undefined && pr.state !== "open") {
+    core.info(`Skipping Summarize Checks for closed PR #${issue_number} (${pr.state}).`);
+    core.setOutput("arm_signoff_recheck_needed", "false");
+    core.setOutput("arm_review_ready", false);
+    return;
+  }
+  if (!isFullGitSha(head_sha) || pr.head.sha !== head_sha) {
+    core.info(
+      `Skipping Summarize Checks for stale commit ${head_sha}; PR head is now ${pr.head.sha}.`,
+    );
+    core.setOutput("arm_signoff_recheck_needed", "false");
+    core.setOutput("arm_review_ready", false);
+    return;
+  }
+
   // Publish PR identity as step outputs so the workflow can upload issue-number / head-sha
   // handoff artifacts. Downstream workflow_run consumers (e.g. data-plane review assignment)
   // resolve the PR from these via extractInputs, since labels applied below use the default
   // token and are invisible to `labeled` triggers.
   core.setOutput("issue_number", issue_number);
-  if (head_sha) {
-    core.setOutput("head_sha", head_sha);
-  }
+  core.setOutput("head_sha", head_sha);
 
   // Default target is this run itself
   const target_url = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
 
-  // Fetch the live PR snapshot once and share it across feedback reconciliation,
-  // monitored check status sync, and Next Steps to Merge evaluation.
-  const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: issue_number });
   const commentsCache = createIssueCommentsCache(github, owner, repo, issue_number);
-  const artifactsCache = createWorkflowRunArtifactsCache(github, owner, repo);
+  const artifactsByRunId = new Map<number, Promise<ReadonlyArray<RunArtifactMetadata>>>();
+  const listRunArtifacts = (runId: number): Promise<ReadonlyArray<RunArtifactMetadata>> => {
+    let pending = artifactsByRunId.get(runId);
+    if (!pending) {
+      pending = github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
+        owner,
+        repo,
+        run_id: runId,
+        per_page: PER_PAGE_MAX,
+      }) as Promise<ReadonlyArray<RunArtifactMetadata>>;
+      artifactsByRunId.set(runId, pending);
+    }
+    return pending;
+  };
 
-  const hasValidHeadSha = isFullGitSha(head_sha);
-  const runFeedback = hasValidHeadSha && shouldReconcilePrFeedbackForEvent(context);
-  const runStatusSync = hasValidHeadSha && shouldSyncStatusesForEvent(context);
-
-  const workflowRuns: WorkflowRuns | undefined =
-    runFeedback || runStatusSync
-      ? await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
-          owner,
-          repo,
-          event: "pull_request",
-          head_sha,
-          per_page: PER_PAGE_MAX,
-        })
-      : undefined;
+  const shouldReconcile = shouldSyncStatusesForEvent(context);
+  const workflowRuns: WorkflowRuns | undefined = shouldReconcile
+    ? await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
+        owner,
+        repo,
+        event: "pull_request",
+        head_sha,
+        per_page: PER_PAGE_MAX,
+      })
+    : undefined;
 
   let currentLabels = pr.labels.map((label) => (typeof label === "string" ? label : label.name));
-  let unverifiedOverrideContexts: ReadonlySet<string> | undefined;
+  const unverifiedOverrideContexts = new Set<string>();
+  const deferredErrors: Error[] = [];
 
-  if (runFeedback && workflowRuns) {
-    const feedbackResult = await reconcilePrFeedback({
+  if (shouldReconcile && workflowRuns) {
+    const breakingChangeResult = await reconcileBreakingChangeLabels({
       github,
       core,
       owner,
       repo,
       issueNumber: issue_number,
-      headSha: head_sha,
-      pr,
       workflowRuns,
+      currentLabels,
+      listRunArtifacts,
+    });
+    currentLabels = breakingChangeResult.labels;
+    deferredErrors.push(...breakingChangeResult.errors);
+
+    const suppressionsResult = await reconcileTypeSpecSuppressions({
+      github,
+      core,
+      owner,
+      repo,
+      issueNumber: issue_number,
+      workflowRuns,
+      currentLabels,
       commentsCache,
-      artifactsCache,
+      listRunArtifacts,
       context,
     });
-    currentLabels = feedbackResult.updatedLabels;
-    if (feedbackResult.unverifiedOverrideContexts.size > 0) {
-      unverifiedOverrideContexts = feedbackResult.unverifiedOverrideContexts;
-      core.warning(
-        `Failing closed on unverified override labels for: ${[...unverifiedOverrideContexts].join(", ")}`,
-      );
+    currentLabels = suppressionsResult.labels;
+    deferredErrors.push(...suppressionsResult.errors);
+    if (suppressionsResult.unverifiedOverride) {
+      unverifiedOverrideContexts.add("TypeSpec Suppressions");
     }
-  }
 
-  let statusSyncError: Error | undefined;
-  if (runStatusSync && workflowRuns) {
     const eventTargetedContexts = new Set(
       selectChecksForEvent(context).map((check) => check.requiredStatusName),
     );
@@ -429,15 +459,16 @@ export default async function summarizeChecks({
         core,
         checks: MONITORED_STATUS_CHECKS,
         eventTargetedContexts,
-        armSignoffEligible: pr.head.sha === head_sha,
+        armSignoffEligible: true,
         unverifiedOverrideContexts,
         prLabels: currentLabels,
         workflowRuns,
-        listRunArtifacts: (runId) => artifactsCache.get(runId),
+        listRunArtifacts,
       });
     } catch (error) {
-      statusSyncError = error instanceof Error ? error : new Error(String(error));
+      const statusSyncError = error instanceof Error ? error : new Error(String(error));
       core.error(`Monitored check status sync reported failures: ${statusSyncError.message}`);
+      deferredErrors.push(statusSyncError);
     }
   } else {
     core.setOutput("arm_signoff_recheck_needed", "false");
@@ -460,8 +491,13 @@ export default async function summarizeChecks({
     },
   );
 
-  if (statusSyncError !== undefined) {
-    throw statusSyncError;
+  if (deferredErrors.length === 1) {
+    throw deferredErrors[0];
+  }
+  if (deferredErrors.length > 1) {
+    throw new Error(
+      `Summarize Checks encountered ${deferredErrors.length} errors: ${deferredErrors.map((e) => e.message).join("; ")}`,
+    );
   }
 }
 
@@ -642,7 +678,7 @@ export async function summarizeChecksImpl(
     commentBody,
     NEXT_STEPS_COMMENT_ID,
     undefined,
-    commentsCache,
+    { commentsCache },
   );
 
   // finally, update the "Automated merging requirements met" commit status

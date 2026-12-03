@@ -14,7 +14,7 @@ import {
 } from "./policy.ts";
 import { createApproversConfig } from "./approvers.ts";
 import { buildUnauthorizedApplyComment } from "../label-policy-comments.ts";
-import { removeLabelIfPresent } from "./labels.ts";
+import { removeLabelIfPresent } from "@azure-tools/github-core/label";
 
 export type ValidateContext = {
   github: GitHub;
