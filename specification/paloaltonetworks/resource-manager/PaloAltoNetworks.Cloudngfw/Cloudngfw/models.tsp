@@ -2761,27 +2761,9 @@ model AiGatewayLogStorageAccount {
 }
 
 /**
- * Terminal outcome of the partner's AI Gateway log configuration.
- */
-@added(Versions.v2026_11_27_preview)
-union AiGatewayLogSettingsStatus {
-  string,
-
-  /**
-   * The partner applied the log settings successfully.
-   */
-  Success: "Success",
-
-  /**
-   * The partner failed to apply the log settings.
-   */
-  Failed: "Failed",
-}
-
-/**
  * AI Gateway log settings for an AIRSM firewall.
  */
-#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "Sync proxy resource: PUT waits for the partner to finish applying the log settings; read-only status reports the terminal partner outcome, not Azure resource provisioning."
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "Synchronous proxy resource: operation outcomes are returned directly; the resource has no ongoing provisioning lifecycle."
 @added(Versions.v2026_11_27_preview)
 model AiGatewayLogSettingsProperties {
   /**
@@ -2793,22 +2775,4 @@ model AiGatewayLogSettingsProperties {
    * Storage account destination for the logs.
    */
   storageAccount: AiGatewayLogStorageAccount;
-
-  /**
-   * Terminal partner configuration status.
-   */
-  @visibility(Lifecycle.Read)
-  status?: AiGatewayLogSettingsStatus;
-
-  /**
-   * Detailed reason for the current status, typically populated when status is Failed.
-   */
-  @visibility(Lifecycle.Read)
-  statusReason?: string;
-
-  /**
-   * Human-readable message describing the partner configuration status.
-   */
-  @visibility(Lifecycle.Read)
-  message?: string;
 }
