@@ -63,6 +63,11 @@ using Azure.ClientGenerator.Core;
 
 // C# configuration
 @@clientName(
+  ZonePlacementPolicy,
+  "PostgreSqlFlexibleServerZonePlacementPolicy",
+  "csharp"
+);
+@@clientName(
   MajorVersionUpgrade,
   "PostgreSqlFlexibleServerMajorVersionUpgrade",
   "csharp"

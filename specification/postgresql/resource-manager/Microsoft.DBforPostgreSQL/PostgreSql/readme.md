@@ -77,6 +77,27 @@ suppressions:
     from: openapi.json
     where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforPostgreSQL/flexibleServers/{serverName}/dbAgents/Default"].put
     reason: The implemented database agent PUT operation is long-running and returns HTTP 202 for both initial configuration and subsequent state changes.
+  - code: OAPI027
+    from: openapi.json
+    where:
+      - $.definitions.ServerProperties.properties.zonePlacementPolicy
+      - $.definitions.ServerPropertiesForPatch.properties.zonePlacementPolicy
+    reason: >-
+      Manual ARM review rule OAPI027 is not a registered automated Swagger
+      linter rule. ARM review exception requested for operation-specific, non-secret,
+      request-only consent; this entry records the review rationale and does
+      not establish approval. zonePlacementPolicy applies only to the current
+      PUT or PATCH compute scaling request for a standalone server or cluster.
+      NoPreference allows the service to consider another availability zone
+      in the same region, subject to backend restrictions, supported target
+      SKUs, and capacity; it does not force a zone change. Omission grants no
+      consent. The value is not persisted and is omitted from resource
+      responses. Persisting it as a read/write setting would incorrectly carry
+      consent into later operations. A separate scaling API would require
+      existing customers, the Portal, the CLI, and other client tools to
+      migrate solely to supply consent. Like createMode: Update, this value
+      belongs to the operation rather than the server's persisted state.
+      Existing endpoints and asynchronous-operation handling are unchanged.
 ```
 
 ### Tag: package-flexibleserver-2026-10-01

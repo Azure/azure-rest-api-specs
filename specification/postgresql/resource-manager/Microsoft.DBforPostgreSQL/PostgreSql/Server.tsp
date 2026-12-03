@@ -563,6 +563,15 @@ model UserIdentity {
   clientId?: string;
 }
 
+/** Request-scoped consent for availability zone placement during eligible compute scaling. */
+@added(Versions.v2027_01_01)
+union ZonePlacementPolicy {
+  string,
+
+  /** Allows the service to consider another availability zone in the same region without requiring a zone change. */
+  NoPreference: "NoPreference",
+}
+
 /**
  * Properties of a server.
  */
@@ -664,6 +673,11 @@ model ServerProperties {
    */
   @visibility(Lifecycle.Read, Lifecycle.Create)
   availabilityZone?: string = "";
+
+  /** Consent to consider another availability zone in the same region for eligible compute scaling of a standalone server or cluster, subject to backend restrictions and capacity. NoPreference permits, but does not force, a zone change. Omission means no consent. Applies only to the current request, is not persisted, and is omitted from resource responses. The target SKU must be supported for the resource and environment. */
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Create, Lifecycle.Update)
+  zonePlacementPolicy?: ZonePlacementPolicy;
 
   /**
    * Role of the server in a replication set.
@@ -1081,6 +1095,11 @@ model ServerPropertiesForPatch {
    * Availability zone of a server.
    */
   availabilityZone?: string = "";
+
+  /** Consent to consider another availability zone in the same region for eligible compute scaling of a standalone server or cluster, subject to backend restrictions and capacity. NoPreference permits, but does not force, a zone change. Omission means no consent. Applies only to the current request, is not persisted, and is omitted from resource responses. The target SKU must be supported for the resource and environment. */
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Update)
+  zonePlacementPolicy?: ZonePlacementPolicy;
 
   /**
    * Update mode of an existing server.
