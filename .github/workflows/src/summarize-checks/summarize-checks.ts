@@ -20,6 +20,7 @@ import type {
 
   While handling the incoming trigger, it will:
 
+  - Reconcile breaking-change review labels from completed breaking-change analyzers
   - Sync monitored bypassable check commit statuses
   - Apply or remove labels from the PR based on the status of the checks and other labels
   - Create or update a comment that summarizes the user's "next steps to merge" on the PR.
@@ -60,6 +61,10 @@ import { statusBadge, type CommentStatus } from "./comment-status.ts";
 import { buildSdkBreakingChangesSummary, hasSdkBreakingChanges } from "./sdk-breaking-changes.ts";
 import { extractInputs } from "@azure-tools/github-core/context";
 import { TYPESPEC_SUPPRESSIONS_APPROVED_LABEL } from "../label.ts";
+import {
+  reconcileBreakingChangeLabels,
+  type RunArtifactMetadata,
+} from "./breaking-change-labels.ts";
 import {
   MONITORED_STATUS_CHECKS,
   selectChecksForEvent,
@@ -308,8 +313,6 @@ const EXCLUDED_CHECK_NAMES: string[] = [];
 // #region core
 
 type PullRequestSnapshot = RestEndpointMethodTypes["pulls"]["get"]["response"]["data"];
-type RunArtifact =
-  RestEndpointMethodTypes["actions"]["listWorkflowRunArtifacts"]["response"]["data"]["artifacts"][number];
 
 export type SummarizeChecksSharedState = {
   pr?: PullRequestSnapshot;
@@ -389,8 +392,8 @@ export default async function summarizeChecks({
   const target_url = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
 
   const commentsCache = createIssueCommentsCache(github, owner, repo, issue_number);
-  const artifactsByRunId = new Map<number, Promise<ReadonlyArray<RunArtifact>>>();
-  const listRunArtifacts = (runId: number): Promise<ReadonlyArray<RunArtifact>> => {
+  const artifactsByRunId = new Map<number, Promise<ReadonlyArray<RunArtifactMetadata>>>();
+  const listRunArtifacts = (runId: number): Promise<ReadonlyArray<RunArtifactMetadata>> => {
     let pending = artifactsByRunId.get(runId);
     if (!pending) {
       pending = github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
@@ -398,7 +401,7 @@ export default async function summarizeChecks({
         repo,
         run_id: runId,
         per_page: PER_PAGE_MAX,
-      });
+      }) as Promise<ReadonlyArray<RunArtifactMetadata>>;
       artifactsByRunId.set(runId, pending);
     }
     return pending;
@@ -406,7 +409,7 @@ export default async function summarizeChecks({
 
   const shouldReconcile = shouldSyncStatusesForEvent(context);
   let workflowRuns: WorkflowRuns | undefined;
-  let statusSyncError: Error | undefined;
+  const deferredErrors: Error[] = [];
 
   if (shouldReconcile) {
     try {
@@ -418,19 +421,33 @@ export default async function summarizeChecks({
         per_page: PER_PAGE_MAX,
       });
     } catch (error) {
-      statusSyncError = error instanceof Error ? error : new Error(String(error));
+      const listRunsError = error instanceof Error ? error : new Error(String(error));
       core.error(
-        `Failed to list workflow runs for monitored check status sync: ${statusSyncError.message}`,
+        `Failed to list workflow runs for monitored check status sync: ${listRunsError.message}`,
       );
+      deferredErrors.push(listRunsError);
       core.setOutput("arm_signoff_recheck_needed", "false");
     }
   } else {
     core.setOutput("arm_signoff_recheck_needed", "false");
   }
 
-  const currentLabels = pr.labels.map((label) => (typeof label === "string" ? label : label.name));
+  let currentLabels = pr.labels.map((label) => (typeof label === "string" ? label : label.name));
 
   if (shouldReconcile && workflowRuns) {
+    const breakingChangeResult = await reconcileBreakingChangeLabels({
+      github,
+      core,
+      owner,
+      repo,
+      issueNumber: issue_number,
+      workflowRuns,
+      currentLabels,
+      listRunArtifacts,
+    });
+    currentLabels = breakingChangeResult.labels;
+    deferredErrors.push(...breakingChangeResult.errors);
+
     const eventTargetedContexts = isStaleEventSha
       ? new Set<string>()
       : new Set(selectChecksForEvent(context).map((check) => check.requiredStatusName));
@@ -451,8 +468,9 @@ export default async function summarizeChecks({
         listRunArtifacts,
       });
     } catch (error) {
-      statusSyncError = error instanceof Error ? error : new Error(String(error));
+      const statusSyncError = error instanceof Error ? error : new Error(String(error));
       core.error(`Monitored check status sync reported failures: ${statusSyncError.message}`);
+      deferredErrors.push(statusSyncError);
     }
   }
 
@@ -493,8 +511,13 @@ export default async function summarizeChecks({
     );
   }
 
-  if (statusSyncError) {
-    throw statusSyncError;
+  if (deferredErrors.length === 1) {
+    throw deferredErrors[0];
+  }
+  if (deferredErrors.length > 1) {
+    throw new Error(
+      `Summarize Checks encountered ${deferredErrors.length} errors: ${deferredErrors.map((e) => e.message).join("; ")}`,
+    );
   }
 }
 

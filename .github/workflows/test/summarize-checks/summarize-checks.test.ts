@@ -409,7 +409,7 @@ describe("ARM review label handoff", () => {
   });
 
   describe("shared status sync + summary integration", () => {
-    it("uses pre-resolved env target, refreshes PR after status sync, and shares listWorkflowRunsForRepo and listComments", async () => {
+    it("uses pre-resolved env target, refreshes PR after status sync, shares listWorkflowRunsForRepo and listComments, and reconciles breaking-change labels", async () => {
       const prevIssue = process.env.RESOLVED_ISSUE_NUMBER;
       const prevSha = process.env.RESOLVED_HEAD_SHA;
       process.env.RESOLVED_ISSUE_NUMBER = "123";
@@ -443,9 +443,52 @@ describe("ARM review label handoff", () => {
                 updated_at: "2026-01-01T00:00:00Z",
                 html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/701",
               },
+              {
+                id: 702,
+                run_attempt: 1,
+                name: "Swagger BreakingChange - Analyze Code",
+                event: "pull_request",
+                status: "completed",
+                conclusion: "failure",
+                updated_at: "2026-01-01T00:00:00Z",
+                html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/702",
+              },
+              {
+                id: 703,
+                run_attempt: 1,
+                name: "Breaking Change(Cross-Version) - Analyze Code",
+                event: "pull_request",
+                status: "completed",
+                conclusion: "success",
+                updated_at: "2026-01-01T00:00:00Z",
+                html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/703",
+              },
             ],
           },
         });
+        github.rest.actions.listWorkflowRunArtifacts.mockImplementation(
+          ({ run_id }: { run_id: number }) => {
+            if (run_id === 702) {
+              return Promise.resolve({
+                data: {
+                  artifacts: [
+                    { name: "BreakingChangeReviewRequired=true" },
+                    { name: "VersioningReviewRequired=false" },
+                    { name: "job-summary" },
+                  ],
+                },
+              });
+            }
+            return Promise.resolve({
+              data: {
+                artifacts: [
+                  { name: "BreakingChangeReviewRequired=false" },
+                  { name: "VersioningReviewRequired=false" },
+                ],
+              },
+            });
+          },
+        );
 
         const context = {
           eventName: "workflow_run",
@@ -467,11 +510,18 @@ describe("ARM review label handoff", () => {
         await summarizeChecks({ github, core, context });
 
         // Live PR is read once after the lock and refreshed once after status sync; workflow-run
-        // and comments reads remain shared across status sync and summary.
+        // and comments reads remain shared across label reconciliation, status sync, and summary.
         expect(github.rest.pulls.get).toHaveBeenCalledTimes(2);
         expect(github.rest.issues.listLabelsOnIssue).not.toHaveBeenCalled();
         expect(github.rest.actions.listWorkflowRunsForRepo).toHaveBeenCalledTimes(1);
         expect(github.rest.issues.listComments).toHaveBeenCalledTimes(1);
+        expect(github.rest.issues.addLabels).toHaveBeenCalledWith({
+          owner: "Azure",
+          repo: "azure-rest-api-specs",
+          issue_number: 123,
+          labels: ["BreakingChangeReviewRequired"],
+        });
+        expect(github.rest.actions.downloadArtifact).not.toHaveBeenCalled();
         expect(core.setOutput).toHaveBeenCalledWith("issue_number", 123);
         expect(core.setOutput).toHaveBeenCalledWith("head_sha", fullGitSha);
         expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "true");
@@ -727,7 +777,7 @@ describe("ARM review label handoff", () => {
       }
     });
 
-    it("keeps publishing statuses, ARM signoff signal, and Next Steps when a sibling status write fails", async () => {
+    it("keeps publishing statuses, ARM signoff signal, and Next Steps when breaking-change label or sibling status writes fail", async () => {
       const github = createMockGithub();
       const core = createMockCore();
       github.rest.pulls.get.mockResolvedValue({
@@ -746,16 +796,32 @@ describe("ARM review label handoff", () => {
           workflow_runs: [
             {
               id: 801,
-              name: "Swagger Avocado - Analyze Code",
+              name: "Swagger BreakingChange - Analyze Code",
+              event: "pull_request",
+              status: "completed",
+              conclusion: "failure",
+              updated_at: "2026-01-01T00:00:00Z",
+              html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/801",
+            },
+            {
+              id: 802,
+              name: "Breaking Change(Cross-Version) - Analyze Code",
               event: "pull_request",
               status: "completed",
               conclusion: "success",
               updated_at: "2026-01-01T00:00:00Z",
-              html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/801",
+              html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/802",
             },
           ],
         },
       });
+      github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
+        data: {
+          artifacts: [{ name: "BreakingChangeReviewRequired=true" }, { name: "job-summary" }],
+        },
+      });
+      // Both breaking-change label write AND a sibling monitored status write fail.
+      github.rest.issues.addLabels.mockRejectedValue(new Error("label API error"));
       github.rest.repos.createCommitStatus.mockImplementation(
         ({ context }: { context: string }) => {
           if (context === "Swagger ModelValidation") {
@@ -783,11 +849,9 @@ describe("ARM review label handoff", () => {
         },
       } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
 
-      await expect(summarizeChecks({ github, core, context })).rejects.toThrow(
-        "transient status API error",
-      );
+      await expect(summarizeChecks({ github, core, context })).rejects.toThrow("label API error");
 
-      // Sibling status write failure did not block Avocado status, ARM signoff signal, or Next Steps.
+      // Label write failure did not block Avocado status, ARM signoff signal, or Next Steps.
       expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "true");
       expect(github.rest.issues.createComment).toHaveBeenCalledTimes(1);
     });
