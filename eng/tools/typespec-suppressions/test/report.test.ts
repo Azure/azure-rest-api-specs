@@ -17,6 +17,22 @@ function makeRecord(overrides: Partial<SuppressionRecord> = {}): SuppressionReco
 }
 
 describe("renderMarkdownSummary", () => {
+  it("surfaces unused additions even when the approval subset is empty", () => {
+    const markdown = renderMarkdownSummary({
+      baseRevision: "base",
+      headRevision: "head",
+      specPaths: [],
+      newSuppressions: [],
+      changedSuppressions: [],
+      unusedSuppressions: [makeRecord()],
+    });
+
+    expect(markdown).toContain("## New unused suppressions (1)");
+    expect(markdown).toContain("main.tsp#L42");
+    expect(markdown).not.toContain("No new or changed");
+    expect(markdown).not.toContain("requiring approval");
+  });
+
   it("renders the empty result when there are no new or changed suppressions", () => {
     const markdown = renderMarkdownSummary({
       baseRevision: "base",
