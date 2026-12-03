@@ -42,7 +42,7 @@ alias AttestationSubscriptionOps = Azure.ResourceManager.Legacy.ExtensionOperati
     @key
     attestationName: string;
   },
-  ResourceName = "PolicyAttestation"
+  ResourceName = "PolicyAttestationSubscription"
 >;
 
 alias AttestationResourceGroupOps = Azure.ResourceManager.Legacy.LegacyOperations<
@@ -59,7 +59,7 @@ alias AttestationResourceGroupOps = Azure.ResourceManager.Legacy.LegacyOperation
     @key
     attestationName: string;
   },
-  ResourceName = "PolicyAttestation"
+  ResourceName = "PolicyAttestationResourceGroup"
 >;
 
 alias AttestationAtResourceOps = Azure.ResourceManager.Legacy.LegacyOperations<
