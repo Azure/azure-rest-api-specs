@@ -28,6 +28,11 @@ export type MonitoredStatusCheck = {
   overridingLabels: readonly string[];
 };
 
+export type StatusWorkflowRun = Pick<
+  WorkflowRuns[number],
+  "id" | "name" | "status" | "conclusion" | "updated_at" | "html_url" | "run_attempt"
+>;
+
 const BREAKING_CHANGE_OVERRIDING_LABELS = [
   "BreakingChange-Approved-Benign",
   "BreakingChange-Approved-BugFix",
@@ -170,6 +175,11 @@ export async function syncMonitoredStatuses({
     `https://github.com/${context.repo.owner}/${context.repo.repo}` +
     `/actions/runs/${context.runId}`;
 
+  const triggeringWorkflowRun =
+    context.eventName === "workflow_run" && context.payload.action === "completed"
+      ? (context.payload as WebhookEvent<"workflow-run", "completed">).workflow_run
+      : undefined;
+
   await syncMonitoredStatusesImpl({
     owner,
     repo,
@@ -179,9 +189,47 @@ export async function syncMonitoredStatuses({
     github,
     core,
     checks,
+    triggeringRun:
+      triggeringWorkflowRun?.event === "pull_request" && triggeringWorkflowRun.head_sha === head_sha
+        ? triggeringWorkflowRun
+        : undefined,
   });
 }
 /* v8 ignore stop */
+
+function mergeTriggeringRun(
+  workflowRuns: readonly StatusWorkflowRun[],
+  triggeringRun: StatusWorkflowRun | undefined,
+  core: Core,
+): StatusWorkflowRun[] {
+  const merged = [...workflowRuns];
+  if (!triggeringRun) {
+    return merged;
+  }
+
+  // The list API can omit the triggering run or return it before completion.
+  // Keep any listed version that represents a newer attempt of the same run.
+  const index = merged.findIndex((run) => run.id === triggeringRun.id);
+  if (index === -1) {
+    core.info(
+      `Using triggering workflow run ${triggeringRun.id} (attempt ${triggeringRun.run_attempt ?? "unknown"}) because it was omitted from the runs list.`,
+    );
+    merged.push(triggeringRun);
+  } else if (
+    triggeringRun.run_attempt !== undefined &&
+    merged[index].run_attempt !== undefined &&
+    (triggeringRun.run_attempt > merged[index].run_attempt ||
+      (triggeringRun.run_attempt === merged[index].run_attempt &&
+        merged[index].status !== CheckStatus.COMPLETED))
+  ) {
+    core.info(
+      `Using triggering workflow run ${triggeringRun.id} (attempt ${triggeringRun.run_attempt}) because the listed run was stale.`,
+    );
+    merged[index] = triggeringRun;
+  }
+
+  return merged;
+}
 
 type DesiredCommitStatus = {
   state:
@@ -211,7 +259,7 @@ async function resolveDesiredStatus({
   github: GitHub;
   core: Core;
   prLabels: readonly string[];
-  workflowRuns: WorkflowRuns;
+  workflowRuns: readonly StatusWorkflowRun[];
   check: MonitoredStatusCheck;
 }): Promise<DesiredCommitStatus> {
   const { monitoredWorkflowName, overridingLabels } = check;
@@ -313,6 +361,7 @@ export async function syncMonitoredStatusesImpl({
   github,
   core,
   checks,
+  triggeringRun,
 }: {
   owner: string;
   repo: string;
@@ -322,6 +371,7 @@ export async function syncMonitoredStatusesImpl({
   github: GitHub;
   core: Core;
   checks: readonly MonitoredStatusCheck[];
+  triggeringRun?: StatusWorkflowRun;
 }): Promise<void> {
   if (!isFullGitSha(head_sha)) {
     throw new Error(`head_sha is not a valid full git SHA: '${head_sha}'`);
@@ -338,7 +388,7 @@ export async function syncMonitoredStatusesImpl({
     return;
   }
 
-  const [labels, workflowRuns, latestStatuses] = await Promise.all([
+  const [labels, listedWorkflowRuns, latestStatuses] = await Promise.all([
     github.paginate(github.rest.issues.listLabelsOnIssue, {
       owner,
       repo,
@@ -354,6 +404,8 @@ export async function syncMonitoredStatusesImpl({
     }),
     getLatestCommitStatuses(github, owner, repo, head_sha),
   ]);
+
+  const workflowRuns = mergeTriggeringRun(listedWorkflowRuns, triggeringRun, core);
 
   const prLabels = labels.map((label) => label.name);
   core.info(`Labels: ${inspect(prLabels)}`);
