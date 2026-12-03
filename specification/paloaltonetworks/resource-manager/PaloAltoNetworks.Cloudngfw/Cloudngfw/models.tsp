@@ -2798,7 +2798,7 @@ model AiGatewayLogSettingsProperties {
    * Terminal partner configuration status.
    */
   @visibility(Lifecycle.Read)
-  status: AiGatewayLogSettingsStatus;
+  status?: AiGatewayLogSettingsStatus;
 
   /**
    * Detailed reason for the current status, typically populated when status is Failed.
