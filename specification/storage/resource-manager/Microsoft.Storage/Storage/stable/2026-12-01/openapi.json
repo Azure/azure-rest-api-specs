@@ -386,7 +386,7 @@
         "tags": [
           "StorageAccounts"
         ],
-        "description": "Previews the default regional TenantBound endpoints for a storage account using the subscription and location in the request path and the tenant resolved from the authenticated context.\n\nThis operation creates no account, persisted scope binding, transaction, name reservation, or DNS record. It is not a name-availability check or full account-creation validation. The returned endpoints are a projection, not a reservation or a guarantee that subsequent account creation will succeed.\n\nTenantBound feature enablement and subscription feature registration requirements apply. Discovery of SubscriptionBound and ResourceGroupBound endpoints is not supported. Service and website endpoint eligibility follows the storage account GET rules for the requested kind and SKU.\n\nInvalid request values, unsupported request properties or account configurations, unavailable features, and unavailable tenant scope are reported using the standard Storage error response.",
+        "description": "Previews the default regional TenantBound endpoints for a storage account using the subscription and location in the request path and the tenant resolved from the authenticated context.\n\nThis operation creates no account, persisted scope binding, transaction, name reservation, or DNS record. It is not a name-availability check or full account-creation validation. The returned endpoints are a projection, not a reservation or a guarantee that subsequent account creation will succeed.\n\nTenantBound feature enablement and subscription feature registration requirements apply. Only TenantBound endpoint discovery is supported. Service and website endpoint eligibility follows the storage account GET rules for the requested kind and SKU.\n\nInvalid request values, unsupported request properties or account configurations, unavailable features, and unavailable tenant scope are reported using the standard Storage error response.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
@@ -1399,14 +1399,8 @@
           "StorageAccountCreateDnsEndpointTypeToAzureDnsZone": {
             "$ref": "./examples/StorageAccountCreateDnsEndpointTypeToAzureDnsZone.json"
           },
-          "StorageAccountCreateDnsEndpointTypeToResourceGroupBound": {
-            "$ref": "./examples/StorageAccountCreateDnsEndpointTypeToResourceGroupBound.json"
-          },
           "StorageAccountCreateDnsEndpointTypeToStandard": {
             "$ref": "./examples/StorageAccountCreateDnsEndpointTypeToStandard.json"
-          },
-          "StorageAccountCreateDnsEndpointTypeToSubscriptionBound": {
-            "$ref": "./examples/StorageAccountCreateDnsEndpointTypeToSubscriptionBound.json"
           },
           "StorageAccountCreateDnsEndpointTypeToTenantBound": {
             "$ref": "./examples/StorageAccountCreateDnsEndpointTypeToTenantBound.json"
@@ -12502,9 +12496,7 @@
       "enum": [
         "Standard",
         "AzureDnsZone",
-        "TenantBound",
-        "SubscriptionBound",
-        "ResourceGroupBound"
+        "TenantBound"
       ],
       "x-ms-enum": {
         "name": "DnsEndpointType",
@@ -12522,16 +12514,6 @@
             "name": "TenantBound",
             "value": "TenantBound",
             "description": "Endpoints bound to the storage account's tenant."
-          },
-          {
-            "name": "SubscriptionBound",
-            "value": "SubscriptionBound",
-            "description": "Endpoints bound to the storage account's subscription."
-          },
-          {
-            "name": "ResourceGroupBound",
-            "value": "ResourceGroupBound",
-            "description": "Endpoints bound to the storage account's resource group."
           }
         ]
       }

@@ -95,7 +95,7 @@ interface StorageAccounts {
    *
    * This operation creates no account, persisted scope binding, transaction, name reservation, or DNS record. It is not a name-availability check or full account-creation validation. The returned endpoints are a projection, not a reservation or a guarantee that subsequent account creation will succeed.
    *
-   * TenantBound feature enablement and subscription feature registration requirements apply. Discovery of SubscriptionBound and ResourceGroupBound endpoints is not supported. Service and website endpoint eligibility follows the storage account GET rules for the requested kind and SKU.
+   * TenantBound feature enablement and subscription feature registration requirements apply. Only TenantBound endpoint discovery is supported. Service and website endpoint eligibility follows the storage account GET rules for the requested kind and SKU.
    *
    * Invalid request values, unsupported request properties or account configurations, unavailable features, and unavailable tenant scope are reported using the standard Storage error response.
    */

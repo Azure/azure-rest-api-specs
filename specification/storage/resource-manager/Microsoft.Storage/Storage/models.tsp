@@ -562,14 +562,6 @@ union DnsEndpointType {
   /** Endpoints bound to the storage account's tenant. */
   @added(Versions.v2026_12_01)
   TenantBound: "TenantBound",
-
-  /** Endpoints bound to the storage account's subscription. */
-  @added(Versions.v2026_12_01)
-  SubscriptionBound: "SubscriptionBound",
-
-  /** Endpoints bound to the storage account's resource group. */
-  @added(Versions.v2026_12_01)
-  ResourceGroupBound: "ResourceGroupBound",
 }
 
 /**
