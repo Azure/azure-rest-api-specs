@@ -24,6 +24,10 @@ namespace Azure.AI.ProjectsInternal {
     model_router_controls_v1_preview: "ModelRouterControls=V1Preview",
     finetuning_sessions_v1_preview: "FineTuningSessions=V1Preview",
 
+    /** Agent and toolbox version cleanup preview. */
+    @removed(Versions.v1)
+    version_cleanup_v1_preview: "VersionCleanup=V1Preview",
+
     /** Session compute primitives preview (compute, exec, logs, ports and egress policy on hosted agent sessions). */
     @removed(Versions.v1)
     session_compute_v1_preview: "SessionCompute=V1Preview",
@@ -188,6 +192,24 @@ namespace Azure.AI.Projects {
       ...WithRequiredFoundryPreviewHeader<AreaPreviewLabel>;
       ...Params;
     },
+    Response,
+    ErrorResponse
+  >;
+
+  /**
+   * A synchronous action applied to an explicitly selected subset of a resource collection.
+   */
+  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Foundry collection actions use the existing project operation infrastructure because version models are not Azure.Core resource models."
+  op FoundryDataPlaneRequiredPreviewCollectionAction<
+    AreaPreviewLabel extends
+      | FoundryFeaturesOptInKeys
+      | AgentDefinitionOptInKeys,
+    Params extends Reflection.Model,
+    Response = void,
+    ErrorResponse = ApiErrorResponse
+  > is FoundryDataPlaneRequiredPreviewOperation<
+    AreaPreviewLabel,
+    Params,
     Response,
     ErrorResponse
   >;

@@ -4,6 +4,7 @@ import "./models.tsp";
 
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
+using TypeSpec.Versioning;
 using Azure.ClientGenerator.Core;
 
 namespace Azure.AI.Projects;
@@ -123,5 +124,32 @@ interface Toolboxes {
   deleteToolboxVersion is FoundryDataPlaneOperation<
     DeleteToolboxVersionRequest,
     void
+  >;
+
+  /**
+   * Deletes an explicit set of toolbox versions. The operation rejects the latest and default versions before deletion.
+   * If a later per-version cleanup fails, earlier versions in the request may already be deleted.
+   */
+  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Uses the shared Foundry collection-action template for version models that are not Azure.Core resource models."
+  @removed(Versions.v1)
+  @summary("Delete toolbox versions")
+  @operationId("deleteToolboxVersions")
+  @post
+  @route("/toolboxes/{name}/versions:delete")
+  @extension(
+    "x-ms-foundry-meta",
+    #{
+      required_previews: #[FoundryFeaturesOptInKeys.version_cleanup_v1_preview],
+    }
+  )
+  deleteToolboxVersions is FoundryDataPlaneRequiredPreviewCollectionAction<
+    FoundryFeaturesOptInKeys.version_cleanup_v1_preview,
+    {
+      /** The name of the toolbox whose versions should be deleted. */
+      @path name: string;
+
+      /** The versions to delete. */
+      @body body: DeleteVersionsRequest;
+    }
   >;
 }

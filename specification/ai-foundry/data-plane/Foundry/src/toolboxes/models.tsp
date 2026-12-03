@@ -470,6 +470,16 @@ model ToolboxVersionObject {
 
   @doc("Policy configuration for the toolbox version.")
   policies?: ToolboxPolicies;
+
+  /** Whether the version is protected from version cleanup in the current resource state. */
+  @removed(Versions.v1)
+  @visibility(Lifecycle.Read)
+  is_protected?: boolean;
+
+  /** The current reasons that the version is protected from version cleanup. */
+  @removed(Versions.v1)
+  @visibility(Lifecycle.Read)
+  protection_reasons?: VersionProtectionReason[];
 }
 
 alias CreateToolboxVersionRequest = {
