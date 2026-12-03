@@ -13,31 +13,31 @@ options:
     arm-types-dir: "{project-root}/../../../../common-types/resource-management"
     use-read-only-status-schema: true
   "@azure-typespec/http-client-csharp-mgmt":
-    namespace: "Azure.ResourceManager.Windows365"
+    namespace: "Azure.ResourceManager.Windows365.ServiceConnector"
     emitter-output-dir: "{output-dir}/{service-dir}/{namespace}"
   "@azure-tools/typespec-python":
-    emitter-output-dir: "{output-dir}/{service-dir}/azure-mgmt-windows365"
-    package-name: "azure-mgmt-windows365"
-    namespace: "azure.mgmt.windows365"
+    emitter-output-dir: "{output-dir}/{service-dir}/azure-mgmt-windows365serviceconnector"
+    package-name: "azure-mgmt-windows365serviceconnector"
+    namespace: "azure.mgmt.windows365serviceconnector"
     generate-sample: true
     generate-test: true
     flavor: "azure"
   "@azure-tools/typespec-java":
-    emitter-output-dir: "{output-dir}/{service-dir}/azure-resourcemanager-windows365"
-    namespace: "com.azure.resourcemanager.windows365"
-    service-name: "Windows 365"
+    emitter-output-dir: "{output-dir}/{service-dir}/azure-resourcemanager-windows365-serviceconnector"
+    namespace: "com.azure.resourcemanager.windows365.serviceconnector"
+    service-name: "Windows 365 Service Connector"
     flavor: azure
   "@azure-tools/typespec-ts":
-    emitter-output-dir: "{output-dir}/{service-dir}/arm-windows365"
+    emitter-output-dir: "{output-dir}/{service-dir}/arm-windows365serviceconnector"
     experimental-extensible-enums: true
     is-modular-library: true
     flavor: "azure"
     package-details:
-      name: "@azure/arm-windows365"
+      name: "@azure/arm-windows365serviceconnector"
   "@azure-tools/typespec-go":
     service-dir: "sdk/resourcemanager/windows365"
-    emitter-output-dir: "{output-dir}/{service-dir}/armwindows365"
-    module: "github.com/Azure/azure-sdk-for-go/{service-dir}/armwindows365"
+    emitter-output-dir: "{output-dir}/{service-dir}/armwindows365serviceconnector"
+    module: "github.com/Azure/azure-sdk-for-go/{service-dir}/armwindows365serviceconnector"
     fix-const-stuttering: true
     flavor: "azure"
     generate-examples: true
