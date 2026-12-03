@@ -89,7 +89,6 @@ enum Versions {
    * The 2026-11-27-preview API version.
    */
   @Azure.Core.previewVersion
-  @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v6)
   v2026_11_27_preview: "2026-11-27-preview",
 }
 
