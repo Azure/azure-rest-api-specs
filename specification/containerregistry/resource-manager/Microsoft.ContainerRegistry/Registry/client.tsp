@@ -17,7 +17,7 @@ using Microsoft.ContainerRegistry;
   "java,python"
 );
 
-// @@clientName(IPRule, "IpRule", "java");
+@@clientName(IPRule, "IpRule", "java");
 @@clientName(IPRule.value, "ipAddressOrRange", "java");
 @@clientName(Source.instanceID, "instanceId", "java");
 
