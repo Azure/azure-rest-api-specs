@@ -3,7 +3,7 @@ import { strToU8, zipSync } from "fflate";
 import { marked, type Tokens } from "marked";
 import { describe, expect, it } from "vitest";
 import { execFile } from "../../../shared/src/exec.ts";
-import type { GitHub } from "../../src/github.ts";
+import type { GitHub } from "@azure-tools/github-core/github";
 import {
   createNextStepsComment,
   getCheckInfo,
@@ -14,7 +14,7 @@ import {
   updateLabels,
 } from "../../src/summarize-checks/summarize-checks.ts";
 import summarizeChecks from "../../src/summarize-checks/summarize-checks.ts";
-import { createMockCore, createMockGithub } from "../mocks.ts";
+import { createMockCore, createMockGithub } from "@azure-tools/github-core/test/mocks";
 import { fullGitSha } from "../../../shared/test/examples.ts";
 import { ImpactAssessmentSchema } from "../../src/summarize-checks/labelling.ts";
 
@@ -22,6 +22,72 @@ export type CheckRunData = import("../../src/summarize-checks/summarize-checks.t
 
 const mockCore = createMockCore();
 const WORKFLOW_URL = "http://github.com/a/fake/workflowrun/url";
+
+describe("private fork pull requests", () => {
+  async function summarizeSource(isPrivate: boolean, isFork: boolean) {
+    const github = createMockGithub();
+    const core = createMockCore();
+    const repo = isPrivate ? "azure-rest-api-specs-pr" : "azure-rest-api-specs";
+    github.rest.pulls.get.mockResolvedValue({
+      data: {
+        head: { sha: fullGitSha, repo: { id: isFork ? 2 : 1 } },
+        base: {
+          ref: "RPSaaSMaster",
+          repo: { id: 1, private: isPrivate, full_name: `Azure/${repo}` },
+        },
+        draft: false,
+        labels: [],
+      },
+    });
+
+    await summarizeChecksImpl(
+      github,
+      core,
+      "Azure",
+      repo,
+      123,
+      fullGitSha,
+      "pull_request_target",
+      WORKFLOW_URL,
+    );
+    return { github, core };
+  }
+
+  it("explains how to replace a private fork PR even when impact assessment never runs", async () => {
+    const { github, core } = await summarizeSource(true, true);
+
+    const [{ body: comment }] = github.rest.issues.createComment.mock.calls[0] as [
+      { body: string },
+    ];
+    expect(comment).toContain("| PR source |");
+    expect(comment).toContain("| PR impact assessment |");
+    expect(comment).toContain("Open a replacement PR from a branch in this private repository");
+    expect(comment).toContain("https://aka.ms/azsdk/access");
+    expect(comment).toContain("do not move them to the public repository");
+    expect(comment).not.toContain("Still evaluating");
+    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+      expect.objectContaining({
+        sha: fullGitSha,
+        state: "failure",
+      }),
+    );
+    expect(core.setOutput).toHaveBeenCalledWith("arm_review_ready", false);
+  });
+
+  it.each([
+    { source: "a public fork", isPrivate: false, isFork: true },
+    { source: "a branch in the private repository", isPrivate: true, isFork: false },
+  ])("preserves normal evaluation for $source", async ({ isPrivate, isFork }) => {
+    const { github } = await summarizeSource(isPrivate, isFork);
+
+    const [{ body }] = github.rest.issues.createComment.mock.calls[0] as [{ body: string }];
+    expect(body).toContain("Still evaluating");
+    expect(body).not.toContain("| PR source |");
+    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+      expect.objectContaining({ state: "pending" }),
+    );
+  });
+});
 
 describe("ARM review label handoff", () => {
   describe("Summarize Checks integration", () => {
@@ -34,7 +100,7 @@ describe("ARM review label handoff", () => {
       github.rest.pulls.get.mockResolvedValue({
         data: {
           head: { sha: fullGitSha },
-          base: { ref: "main" },
+          base: { ref: "main", repo: { private: false } },
           draft: false,
           labels: existingLabels.map((name) => ({ name })),
         },
@@ -110,6 +176,52 @@ describe("ARM review label handoff", () => {
       );
     });
 
+    it.each([false, true])(
+      "applies data-plane intake from the artifact without redundant API calls: %s",
+      async (hasApiDefinitionChanges) => {
+        const { github, run } = createSummary(["TypeSpec", "data-plane"]);
+        github.rest.actions.downloadArtifact.mockImplementation(() =>
+          Promise.resolve({
+            data: new Response(
+              JSON.stringify({
+                schemaVersion: 2,
+                services: [
+                  {
+                    path: "specification/example",
+                    plane: "data-plane",
+                    changes: ["api"],
+                    hasApiDefinitionChanges,
+                    typeSpec: true,
+                    newApiVersions: [],
+                    suppressionsChanged: false,
+                    resourceProvider: {
+                      newNamespaces: [],
+                      usesRpaas: false,
+                      hasAddedDefinitions: false,
+                      registered: false,
+                    },
+                  },
+                ],
+              }),
+            ).body,
+          }),
+        );
+
+        await run();
+
+        if (hasApiDefinitionChanges) {
+          expect(github.rest.issues.addLabels).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({ labels: ["data-plane-review-requested"] }),
+          );
+        } else {
+          expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+        }
+        expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+        expect(github.rest.pulls.get).toHaveBeenCalledTimes(1);
+        expect(github.rest.issues.listLabelsOnIssue).not.toHaveBeenCalled();
+      },
+    );
+
     it("allows the dispatch job to recover an already-present queue label", async () => {
       const { core, run } = createSummary(["ARMReview", "WaitForARMFeedback"]);
 
@@ -145,7 +257,7 @@ describe("ARM review label handoff", () => {
       github.rest.pulls.get.mockResolvedValue({
         data: {
           head: { sha: fullGitSha },
-          base: { ref: "feature/example" },
+          base: { ref: "feature/example", repo: { private: false } },
           draft: true,
           labels: [{ name: "ARMReview" }],
         },
@@ -195,7 +307,12 @@ describe("ARM review label handoff", () => {
       const core = createMockCore();
       github.rest.issues.listLabelsOnIssue.mockResolvedValue({ data: [] });
       github.rest.pulls.get.mockResolvedValue({
-        data: { head: { sha: fullGitSha }, base: { ref: "main" }, draft: false, labels: [] },
+        data: {
+          head: { sha: fullGitSha },
+          base: { ref: "main", repo: { private: false } },
+          draft: false,
+          labels: [],
+        },
       });
       github.rest.checks.listForRef.mockResolvedValue({ data: { check_runs: [] } });
       github.rest.issues.createComment.mockResolvedValue({ data: { id: 1 } });
@@ -297,6 +414,7 @@ describe("Summarize Checks Integration Tests", () => {
           head_sha,
           pr.base.ref,
           [],
+          issue_number,
         );
 
         let adjustedStartLabels = expectedLabels.filter((x) => ignorableLabels.includes(x));
@@ -336,6 +454,131 @@ describe("Summarize Checks Integration Tests", () => {
 });
 
 describe("Summarize Checks Unit Tests", () => {
+  it("removes the readiness warning after a successful access recheck", async () => {
+    const github = createMockGithub();
+    const core = createMockCore();
+    github.rest.checks.listForRef.mockResolvedValue({
+      data: {
+        check_runs: [
+          {
+            name: "Contributor readiness",
+            external_id: "contributor-readiness:1",
+            status: "completed",
+            conclusion: "neutral",
+            completed_at: "2026-11-09T00:00:00Z",
+            html_url: "https://github.com/owner/repo/runs/old",
+          },
+          {
+            name: "Contributor readiness",
+            external_id: "contributor-readiness:1",
+            status: "completed",
+            conclusion: "success",
+            completed_at: "2026-11-10T00:00:00Z",
+            html_url: "https://github.com/owner/repo/runs/current",
+          },
+        ],
+      },
+    });
+
+    const [required, fyi] = await getCheckRunTuple(
+      github,
+      core,
+      "owner",
+      "repo",
+      fullGitSha,
+      "main",
+      [],
+      1,
+    );
+    const [comment, result] = createNextStepsComment(
+      core,
+      "repo",
+      [],
+      "main",
+      required,
+      fyi,
+      true,
+      WORKFLOW_URL,
+    );
+    const completed = comment.split("<summary>Completed checks (1)</summary>")[1];
+
+    expect(comment.split("<details>")[0]).not.toContain("Contributor readiness");
+    expect(completed).toContain("https://github.com/owner/repo/runs/current");
+    expect(comment).not.toContain("https://github.com/owner/repo/runs/old");
+    expect(result.result).toBe("SUCCESS");
+    expect(github.rest.checks.listForRef).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    { description: "has findings", hasReport: true },
+    { description: "has no report", hasReport: false },
+  ])("isolates readiness for a shared-head PR that $description", async ({ hasReport }) => {
+    const github = createMockGithub();
+    const core = createMockCore();
+    const ownReport = {
+      name: "Contributor readiness",
+      external_id: "contributor-readiness:1",
+      status: "completed",
+      conclusion: "neutral",
+      completed_at: "2026-11-09T00:00:00Z",
+      html_url: "https://github.com/owner/repo/runs/own-report",
+    };
+    const otherReport = {
+      ...ownReport,
+      external_id: "contributor-readiness:2",
+      conclusion: "success",
+      completed_at: "2026-11-10T00:00:00Z",
+      html_url: "https://github.com/owner/repo/runs/other-report",
+    };
+    github.rest.checks.listForRef
+      .mockResolvedValueOnce({ data: { check_runs: [otherReport] } })
+      .mockResolvedValueOnce({
+        data: { check_runs: hasReport ? [ownReport, otherReport] : [otherReport] },
+      });
+    github.rest.repos.listCommitStatusesForRef.mockResolvedValue({
+      data: [
+        {
+          context: "Contributor readiness",
+          state: "success",
+          updated_at: "2026-11-11T00:00:00Z",
+          target_url: "https://github.com/owner/repo/runs/unscoped-report",
+        },
+      ],
+    });
+
+    const [required, fyi] = await getCheckRunTuple(
+      github,
+      core,
+      "owner",
+      "repo",
+      fullGitSha,
+      "main",
+      [],
+      1,
+    );
+    const [comment] = createNextStepsComment(
+      core,
+      "repo",
+      [],
+      "main",
+      required,
+      fyi,
+      true,
+      WORKFLOW_URL,
+    );
+
+    if (hasReport) {
+      expect(comment.split("<details>")[0]).toContain(ownReport.html_url);
+    } else {
+      expect(comment).not.toContain("Contributor readiness");
+    }
+    expect(comment).not.toContain(otherReport.html_url);
+    expect(comment).not.toContain("https://github.com/owner/repo/runs/unscoped-report");
+    expect(github.rest.checks.listForRef).toHaveBeenLastCalledWith(
+      expect.objectContaining({ check_name: "Contributor readiness", filter: "all" }),
+    );
+  });
+
   it("preserves the latest provider URLs and keeps legacy pending statuses ambiguous", async () => {
     const github = createMockGithub();
     const core = createMockCore();
@@ -386,6 +629,7 @@ describe("Summarize Checks Unit Tests", () => {
       fullGitSha,
       "main",
       [],
+      1,
     );
 
     expect(checks.map(({ name, status, url }) => ({ name, status, url }))).toEqual([
@@ -464,7 +708,13 @@ describe("Summarize Checks Unit Tests", () => {
       expect(token).toBeDefined();
       return token?.rows.map((row) =>
         row.map((cell, index) =>
-          index === 1 ? cell.text.replace(/<\/?picture>|<img\b[^>]*>/g, "").trim() : cell.text,
+          index === 1
+            ? cell.tokens
+                .filter((token): token is Tokens.Text => token.type === "text")
+                .map((token) => token.text)
+                .join("")
+                .trim()
+            : cell.text,
         ),
       );
     }
@@ -639,6 +889,27 @@ describe("Summarize Checks Unit Tests", () => {
       expect(result.result).toBe("FAILURE");
     });
 
+    it.each([false, true])(
+      "gates existing-version intake on protected signoff, not legacy approval: %s",
+      (signedOff) => {
+        const [comment, status] = summarize({
+          labels: [
+            "data-plane",
+            "PublishToCustomers",
+            "data-plane-review-requested",
+            "APIStewardshipBoard-SignedOff",
+            ...(signedOff ? ["data-plane-review-signoff"] : []),
+          ],
+        });
+        expect(status.result).toBe(signedOff ? "SUCCESS" : "FAILURE");
+        if (!signedOff) {
+          expect(comment).toContain("Data-plane API review");
+          expect(comment).toContain("existing data-plane versions");
+          expect(comment).toContain("data-plane-review-signoff");
+        }
+      },
+    );
+
     it("shows all blocking approvals and failures in the main table regardless of priority", () => {
       const [comment, status] = summarize({
         labels: [
@@ -776,6 +1047,46 @@ describe("Summarize Checks Unit Tests", () => {
         expect(comment.split("<details>")[0]).not.toContain("license/cla");
         expect(comment).not.toContain("Other outstanding requirements");
         expect(status.result).toBe("SUCCESS");
+      },
+    );
+
+    it.each([
+      { description: "otherwise met", required: [], result: "SUCCESS" },
+      {
+        description: "pending",
+        required: [run("TypeSpec Validation", "in_progress", null)],
+        result: "pending",
+      },
+      {
+        description: "blocked",
+        required: [run("TypeSpec Validation", "completed", "failure")],
+        result: "FAILURE",
+      },
+    ])(
+      "shows readiness findings as a visible warning when merge requirements are $description",
+      ({ required, result }) => {
+        const [comment, status] = summarize({
+          required,
+          fyi: [
+            run(
+              "Contributor readiness",
+              "completed",
+              "neutral",
+              "https://github.com/owner/repo/runs/readiness",
+            ),
+          ],
+        });
+        const visible = comment.split("<details>")[0];
+
+        expect(rows(visible)).toContainEqual([
+          expect.stringContaining("Contributor readiness"),
+          "Warning",
+          expect.stringContaining("`/azsdk check-access`"),
+        ]);
+        const html = marked.parse(visible);
+        expect(html).toContain('href="https://github.com/owner/repo/runs/readiness"');
+        expect(html).toContain('href="https://aka.ms/azsdk/access"');
+        expect(status.result).toBe(result);
       },
     );
 

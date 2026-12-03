@@ -5,7 +5,7 @@ import type {
   GitHub,
   GitHubScriptArgs,
   WebhookEvent,
-} from "../github.ts";
+} from "@azure-tools/github-core/github";
 /*
   This file is a github script. It will be called directly from a github-script action. This code is a simplified
   amalgamation of logic that previously resided in the `PR Summary` check and various events within the `pipelinebot`.
@@ -41,10 +41,15 @@ import {
 import { intersect } from "../../../shared/src/set.ts";
 import { byDate, invert } from "../../../shared/src/sort.ts";
 import { parseSignoffDispatchInputs } from "../arm-auto-signoff/arm-signoff-dispatch.ts";
-import { commentOrUpdate } from "../comment.ts";
+import { commentOrUpdate } from "@azure-tools/github-core/comment";
+import {
+  CONTRIBUTOR_ONBOARDING_URL,
+  CONTRIBUTOR_READINESS_CHECK_NAME,
+  CONTRIBUTOR_READINESS_COMMAND,
+} from "../contributor-readiness.ts";
 import { statusBadge, type CommentStatus } from "./comment-status.ts";
 import { buildSdkBreakingChangesSummary, hasSdkBreakingChanges } from "./sdk-breaking-changes.ts";
-import { extractInputs } from "../context.ts";
+import { extractInputs } from "@azure-tools/github-core/context";
 import { TYPESPEC_SUPPRESSIONS_APPROVED_LABEL } from "../label.ts";
 import {
   ImpactAssessmentSchema,
@@ -119,6 +124,7 @@ export type CheckRun = CheckRuns[0];
 
 // Placing these configuration items here until we decide another way to pull them in.
 const FYI_CHECK_NAMES = [
+  CONTRIBUTOR_READINESS_CHECK_NAME,
   "Swagger LintDiff",
   "SDK Validation Status",
   "Swagger BreakingChange",
@@ -374,6 +380,9 @@ export async function summarizeChecksImpl(
     core.info(`Skipping summary for ${head_sha}; PR head is now ${pr.head.sha}.`);
     return;
   }
+  const privateFork = Boolean(
+    pr.base.repo.private && pr.head.repo && pr.head.repo.id !== pr.base.repo.id,
+  );
   const reviewContext: ReviewContext = {
     isDraft: pr.draft ?? false,
     targetBranch: pr.base.ref,
@@ -389,6 +398,7 @@ export async function summarizeChecksImpl(
     head_sha,
     targetBranch,
     EXCLUDED_CHECK_NAMES,
+    issue_number,
   );
 
   outputRunDetails(core, requiredCheckRuns, fyiCheckRuns);
@@ -398,7 +408,7 @@ export async function summarizeChecksImpl(
   } else {
     core.info(
       `No impact assessment found for ${owner}/${repo}#${issue_number}. ` +
-        `No labels will be added or removed in this run, and only "pending" status check will be set.`,
+        `No labels will be added or removed in this run.`,
     );
   }
 
@@ -480,6 +490,7 @@ export async function summarizeChecksImpl(
     impactAssessment !== undefined,
     target_url,
     sdkBreakingChangesSummary,
+    privateFork,
   );
 
   automatedChecksMet.target_url = target_url;
@@ -516,7 +527,8 @@ export async function summarizeChecksImpl(
 
   core.setOutput(
     "arm_review_ready",
-    impactAssessment !== undefined &&
+    !privateFork &&
+      impactAssessment !== undefined &&
       !reviewContext.isDraft &&
       labelNames.includes("ARMReview") &&
       labelNames.includes("WaitForARMFeedback"),
@@ -648,6 +660,7 @@ export function getRequiredChecksFromBranchRuleOutput(
  * @param repo - The repository name.
  * @param head_sha - The commit SHA to check.
  * @param targetBranch - The current target branch of the pull request.
+ * @param issue_number - The PR whose contributor-readiness result should be summarized.
  */
 export async function getCheckRunTuple(
   github: GitHub,
@@ -657,6 +670,7 @@ export async function getCheckRunTuple(
   head_sha: string,
   targetBranch: string,
   excludedCheckNames: string[],
+  issue_number: number,
 ): Promise<
   [CheckRunData[], CheckRunData[], import("./labelling.ts").ImpactAssessment | undefined]
 > {
@@ -669,12 +683,33 @@ export async function getCheckRunTuple(
 
   let impactAssessment: import("./labelling.ts").ImpactAssessment | undefined = undefined;
 
-  const allCheckRuns = await github.paginate(github.rest.checks.listForRef, {
+  let allCheckRuns: CheckRun[] = await github.paginate(github.rest.checks.listForRef, {
     owner: owner,
     repo: repo,
     ref: head_sha,
     per_page: PER_PAGE_MAX,
   });
+  const readinessExternalId = `contributor-readiness:${issue_number}`;
+  if (
+    allCheckRuns.some(
+      (check) =>
+        check.name === CONTRIBUTOR_READINESS_CHECK_NAME &&
+        check.external_id !== readinessExternalId,
+    )
+  ) {
+    const readinessHistory = await github.paginate(github.rest.checks.listForRef, {
+      owner,
+      repo,
+      ref: head_sha,
+      check_name: CONTRIBUTOR_READINESS_CHECK_NAME,
+      filter: "all",
+      per_page: PER_PAGE_MAX,
+    });
+    allCheckRuns = [
+      ...allCheckRuns.filter((check) => check.name !== CONTRIBUTOR_READINESS_CHECK_NAME),
+      ...readinessHistory,
+    ];
+  }
 
   const allCommitStatuses = await github.paginate(github.rest.repos.listCommitStatusesForRef, {
     owner: owner,
@@ -693,6 +728,11 @@ export async function getCheckRunTuple(
   > = [];
 
   allCheckRuns.forEach((checkRun) => {
+    if (
+      checkRun.name === CONTRIBUTOR_READINESS_CHECK_NAME &&
+      checkRun.external_id !== readinessExternalId
+    )
+      return;
     const url = checkRun.details_url || checkRun.html_url;
     allChecks.push({
       name: checkRun.name,
@@ -707,6 +747,7 @@ export async function getCheckRunTuple(
   });
 
   allCommitStatuses.forEach((status) => {
+    if (status.context === CONTRIBUTOR_READINESS_CHECK_NAME) return;
     // Map commit status state to check run conclusion
     let conclusion = null;
     let checkStatus = "completed";
@@ -910,6 +951,7 @@ export function createNextStepsComment(
   assessmentCompleted: boolean,
   target_url: string,
   sdkBreakingChangesSummary: string = "",
+  privateFork: boolean = false,
 ): [string, CheckRunResult] {
   const failingRequiredChecks = requiredRuns.filter((run) => checkRunIsSuccessful(run) === false);
 
@@ -917,7 +959,13 @@ export function createNextStepsComment(
     (run) => run.status.toLowerCase() !== "completed",
   );
 
-  const failingFyiChecks = fyiRuns.filter((run) => checkRunIsSuccessful(run) === false);
+  const failingFyiChecks = fyiRuns.filter(
+    (run) =>
+      checkRunIsSuccessful(run) === false ||
+      (run.name === CONTRIBUTOR_READINESS_CHECK_NAME &&
+        run.status.toLowerCase() === "completed" &&
+        run.conclusion?.toLowerCase() === "neutral"),
+  );
   const completedChecks = [...requiredRuns, ...fyiRuns].filter(
     (run) =>
       run.status.toLowerCase() === "completed" && run.conclusion?.toLowerCase() === "success",
@@ -934,6 +982,7 @@ export function createNextStepsComment(
     assessmentCompleted,
     target_url,
     sdkBreakingChangesSummary,
+    privateFork,
   );
 
   return [commentBody, automatedChecksMet];
@@ -953,11 +1002,12 @@ function buildNextStepsToMergeCommentBody(
   assessmentCompleted: boolean,
   target_url: string,
   sdkBreakingChangesSummary: string,
+  privateFork: boolean,
 ): [string, CheckRunResult] {
   const violatedReqLabelsRules = getViolatedRequiredLabelsRules(core, labels, targetBranch);
 
-  // we are "blocked" if we have any violated labelling rules OR if we have any failing required checks
-  const anyBlockerPresent = failingRequiredChecks.length > 0 || violatedReqLabelsRules.length > 0;
+  const anyBlockerPresent =
+    privateFork || failingRequiredChecks.length > 0 || violatedReqLabelsRules.length > 0;
   const anyFyiPresent = failingFyiChecks.length > 0;
   // we consider requirements met if there are:
   // - no blockers (which includes violated labelling rules in its definition) (anyBlockerPresent)
@@ -980,6 +1030,7 @@ function buildNextStepsToMergeCommentBody(
     completedChecks,
     target_url,
     sdkBreakingChangesSummary,
+    privateFork,
   );
 
   return [renderMarkdownDoc(section("Next Steps to Merge", commentBody), 2), automatedChecksMet];
@@ -1044,6 +1095,7 @@ function getCommentBody(
   completedChecks: CheckRunData[],
   target_url: string,
   sdkBreakingChangesSummary: string,
+  privateFork: boolean,
 ): [MarkdownDoc, CheckRunResult] {
   let status: "pending" | keyof typeof CheckConclusion = "pending";
   let summaryData = "The requirements for merging this PR are still being evaluated. Please wait.";
@@ -1057,7 +1109,8 @@ function getCommentBody(
 
   if (anyBlockerPresent || anyFyiPresent) {
     if (anyBlockerPresent) {
-      const count = failingRequiredChecks.length + violatedRequiredLabelsRules.length;
+      const count =
+        failingRequiredChecks.length + violatedRequiredLabelsRules.length + Number(privateFork);
       headline = `${statusBadge("failed", "**Blocked**")} — ${count} ${count === 1 ? "requirement needs" : "requirements need"} attention.`;
       summaryData =
         "❌ This PR cannot be merged because some requirements are not met. See the details.";
@@ -1092,24 +1145,44 @@ function getCommentBody(
     ...buildFailingCheckSummaries(failingRequiredChecks, "required"),
     ...pendingRequirements,
   ];
-  const nonBlockingChecks = buildFailingCheckSummaries(failingFyiChecks, "FYI");
+  if (privateFork) {
+    blockingRequirements.unshift({
+      name: "PR source",
+      status: "failed",
+      nextStep: `Open a replacement PR from a branch in this private repository, not a fork. If needed, ${link("set up or renew access", CONTRIBUTOR_ONBOARDING_URL)}.`,
+      guidance:
+        "Organization policy prevents required validation workflows, including TypeSpec Validation, from running on private fork PRs. Link the replacement PR and close the original. Keep private specifications in the private repository; do not move them to the public repository.",
+    });
+  }
+  const readinessWarnings: RequirementSummary[] = failingFyiChecks
+    .filter((check) => check.name === CONTRIBUTOR_READINESS_CHECK_NAME)
+    .map((check) => ({
+      name: formatCheckName(check),
+      status: "warning",
+      nextStep: `Open the access report, ${link("set up / renew access", CONTRIBUTOR_ONBOARDING_URL)}, then comment ${inlineCode(CONTRIBUTOR_READINESS_COMMAND)}.`,
+    }));
+  const nonBlockingChecks = buildFailingCheckSummaries(
+    failingFyiChecks.filter((check) => check.name !== CONTRIBUTOR_READINESS_CHECK_NAME),
+    "FYI",
+  );
   const guidance = [...blockingRequirements, ...nonBlockingChecks]
     .filter((requirement) => requirement.guidance)
     .map((requirement) => section(requirement.name, requirement.guidance));
 
   const body: MarkdownDoc = [
     headline,
-    buildRequirementsTable(
-      blockingRequirements.length > 0
+    buildRequirementsTable([
+      ...(blockingRequirements.length > 0
         ? blockingRequirements
         : [
             {
               name: "Automated requirements",
-              status: "passed",
+              status: "passed" as const,
               nextStep: "Follow the merge process linked below.",
             },
-          ],
-    ),
+          ]),
+      ...readinessWarnings,
+    ]),
     nonBlockingChecks.length > 0
       ? details(`Warnings (${nonBlockingChecks.length})`, buildRequirementsTable(nonBlockingChecks))
       : undefined,
