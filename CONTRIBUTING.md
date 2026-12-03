@@ -64,10 +64,16 @@ See the [README.md](./README.md) for a description of the directory structure to
 Repository label definitions are maintained through pull requests. See
 [repository labels](./eng/README.md#repository-labels) for validation and synchronization guidance.
 
+This repository does not accept pull requests from forks; automation closes them. Microsoft
+employees should push to a branch in this repository instead. If you need write access,
+[set up or renew access](https://aka.ms/azsdk/access). We cannot accept third-party contributions;
+external contributors can [file an issue](https://github.com/Azure/azure-rest-api-specs/issues/new/choose)
+and link their fork for reference.
+
 For the public `Azure/azure-rest-api-specs` repository, follow these steps:
 
-1. Fork the repository and create a new branch for your changes.
-2. Push the changes to the branch in your fork until the branch is ready to be integrated.
+1. Create a new branch in this repository for your changes.
+2. Push the changes to the branch until the branch is ready to be integrated.
 3. Rebase your branch if needed to incorporate any changes to **main** and submit a pull request to the **main** branch using either the "control plane" or "data plane" PR template -- the main PR template lets you select which one.
 4. Resolve any issues flagged by the [Pull Request checks](#pull-request-checks).
 
