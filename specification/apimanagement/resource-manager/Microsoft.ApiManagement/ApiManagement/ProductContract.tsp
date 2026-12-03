@@ -68,7 +68,8 @@ alias ProductApiOps = Azure.ResourceManager.Legacy.RoutedOperations<
   ProductApiParameters,
   ResourceRoute = #{
     route: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis",
-  }
+  },
+  RoutedResourceName = "ApiManagementProductApi"
 >;
 
 alias ProductGroupParentParameters = {
@@ -113,7 +114,8 @@ alias ProductGroupOps = Azure.ResourceManager.Legacy.RoutedOperations<
   ProductGroupParameters,
   ResourceRoute = #{
     route: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups",
-  }
+  },
+  RoutedResourceName = "ApiManagementProductGroup"
 >;
 
 @armResourceOperations
@@ -295,13 +297,8 @@ interface ProductContracts {
   /**
    * Lists a collection of the APIs associated with a product.
    */
-  @get
-  @action("apis")
-  @list
-  listByProduct is ProductContractOps.ActionSync<
+  listByProduct is ProductApiOps.List<
     ProductContract,
-    void,
-    ArmResponse<ApiCollection>,
     Parameters = {
       /**
        * |     Field     |     Usage     |     Supported operators     |     Supported functions     |</br>|-------------|-------------|-------------|-------------|</br>| name | filter | ge, le, eq, ne, gt, lt | substringof, contains, startswith, endswith |</br>| displayName | filter | ge, le, eq, ne, gt, lt | substringof, contains, startswith, endswith |</br>| description | filter | ge, le, eq, ne, gt, lt | substringof, contains, startswith, endswith |</br>| serviceUrl | filter | ge, le, eq, ne, gt, lt | substringof, contains, startswith, endswith |</br>| path | filter | ge, le, eq, ne, gt, lt | substringof, contains, startswith, endswith |</br>
@@ -322,17 +319,15 @@ interface ProductContracts {
       @minValue(0)
       @query("$skip")
       $skip?: int32;
-    }
+    },
+    Response = ArmResponse<ApiCollection>
   >;
 
   /**
    * Checks that API entity specified by identifier is associated with the Product entity.
    */
-  @head
-  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis/{apiId}")
-  checkEntityExists is ProductApiOps.ActionSync<
+  checkEntityExists is ProductApiOps.CheckExistence<
     ProductContract,
-    void,
     Response = NoContentResponse
   >;
 
@@ -340,50 +335,27 @@ interface ProductContracts {
    * Adds an API to the specified product.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-  @put
-  productApiCreateOrUpdate is ProductContractOps.CreateOrUpdateSync<
+  productApiCreateOrUpdate is ProductApiOps.CreateOrUpdateSync<
     ProductContract,
     Request = void,
     Response =
       | ArmResponse<ApiContract>
-      | ArmResourceCreatedSyncResponse<ApiContract>,
-    Parameters = {
-      /**
-       * API revision identifier. Must be unique in the current API Management service instance. Non-current revision has ;rev=n as a suffix where n is the revision number.
-       */
-      @maxLength(256)
-      @minLength(1)
-      @pattern("^[^*#&+:<>?]+$")
-      @path
-      @segment("apis")
-      apiId: string;
-    }
+      | ArmResourceCreatedSyncResponse<ApiContract>
   >;
 
   /**
    * Deletes the specified API from the specified product.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-  @delete
-  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis/{apiId}")
-  productApiDelete is ProductApiOps.ActionSync<
+  productApiDelete is ProductApiOps.DeleteSync<
     ProductContract,
-    void,
     Response = OkResponse | NoContentResponse
   >;
 
   /**
    * Lists the collection of developer groups associated with the specified product.
    */
-  @get
-  @action("groups")
-  @list
-  productGroupListByProduct is ProductContractOps.ActionSync<
+  productGroupListByProduct is ProductGroupOps.List<
     ProductContract,
-    void,
-    ArmResponse<GroupCollection>,
     Parameters = {
       /**
        * |     Field     |     Usage     |     Supported operators     |     Supported functions     |</br>|-------------|-------------|-------------|-------------|</br>| name | filter | ge, le, eq, ne, gt, lt |     |</br>| displayName | filter | eq, ne |     |</br>| description | filter | eq, ne |     |</br>
@@ -404,17 +376,15 @@ interface ProductContracts {
       @minValue(0)
       @query("$skip")
       $skip?: int32;
-    }
+    },
+    Response = ArmResponse<GroupCollection>
   >;
 
   /**
    * Checks that Group entity specified by identifier is associated with the Product entity.
    */
-  @head
-  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups/{groupId}")
-  productGroupCheckEntityExists is ProductGroupOps.ActionSync<
+  productGroupCheckEntityExists is ProductGroupOps.CheckExistence<
     ProductContract,
-    void,
     Response = NoContentResponse
   >;
 
@@ -422,36 +392,19 @@ interface ProductContracts {
    * Adds the association between the specified developer group with the specified product.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-  @put
-  productGroupCreateOrUpdate is ProductContractOps.CreateOrUpdateSync<
+  productGroupCreateOrUpdate is ProductGroupOps.CreateOrUpdateSync<
     ProductContract,
     Request = void,
     Response =
       | ArmResponse<GroupContract>
-      | ArmResourceCreatedSyncResponse<GroupContract>,
-    Parameters = {
-      /**
-       * Group identifier. Must be unique in the current API Management service instance.
-       */
-      @maxLength(256)
-      @minLength(1)
-      @path
-      @segment("groups")
-      groupId: string;
-    }
+      | ArmResourceCreatedSyncResponse<GroupContract>
   >;
 
   /**
    * Deletes the association between the specified group and product.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-  @delete
-  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups/{groupId}")
-  productGroupDelete is ProductGroupOps.ActionSync<
+  productGroupDelete is ProductGroupOps.DeleteSync<
     ProductContract,
-    void,
     Response = OkResponse | NoContentResponse
   >;
 
