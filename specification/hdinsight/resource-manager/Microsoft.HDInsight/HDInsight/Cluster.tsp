@@ -172,6 +172,7 @@ interface Clusters {
   /**
    * The the async operation status.
    */
+  @armResourceRead(Cluster, "ClusterAzureAsyncOperation")
   getAzureAsyncOperationStatus is ArmResourceRead<
     Cluster,
     Response = ArmResponse<AsyncOperationResult>,
