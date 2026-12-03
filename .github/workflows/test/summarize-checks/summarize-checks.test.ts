@@ -727,7 +727,7 @@ describe("ARM review label handoff", () => {
       }
     });
 
-    it("keeps publishing statuses, ARM signoff signal, and Next Steps when a sibling status write fails", async () => {
+    it("keeps publishing statuses, ARM signoff signal, and Next Steps when breaking-change label or sibling status writes fail", async () => {
       const github = createMockGithub();
       const core = createMockCore();
       github.rest.pulls.get.mockResolvedValue({
@@ -753,9 +753,34 @@ describe("ARM review label handoff", () => {
               updated_at: "2026-01-01T00:00:00Z",
               html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/801",
             },
+            {
+              id: 802,
+              name: "Swagger BreakingChange - Analyze Code",
+              event: "pull_request",
+              status: "completed",
+              conclusion: "failure",
+              updated_at: "2026-01-01T00:00:00Z",
+              html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/802",
+            },
+            {
+              id: 803,
+              name: "Breaking Change(Cross-Version) - Analyze Code",
+              event: "pull_request",
+              status: "completed",
+              conclusion: "success",
+              updated_at: "2026-01-01T00:00:00Z",
+              html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/803",
+            },
           ],
         },
       });
+      github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
+        data: {
+          artifacts: [{ name: "BreakingChangeReviewRequired=true" }, { name: "job-summary" }],
+        },
+      });
+      // Both breaking-change label write AND a sibling monitored status write fail.
+      github.rest.issues.addLabels.mockRejectedValue(new Error("label API error"));
       github.rest.repos.createCommitStatus.mockImplementation(
         ({ context }: { context: string }) => {
           if (context === "Swagger ModelValidation") {
@@ -784,10 +809,24 @@ describe("ARM review label handoff", () => {
       } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
 
       await expect(summarizeChecks({ github, core, context })).rejects.toThrow(
-        "transient status API error",
+        /label API error.*transient status API error/,
       );
 
-      // Sibling status write failure did not block Avocado status, ARM signoff signal, or Next Steps.
+      // Label and sibling status write failures did not block Avocado status, ARM signoff signal,
+      // or Next Steps.
+      expect(github.rest.actions.listWorkflowRunsForRepo).toHaveBeenCalledTimes(1);
+      expect(github.rest.issues.addLabels).toHaveBeenCalledWith({
+        owner: "Azure",
+        repo: "azure-rest-api-specs",
+        issue_number: 123,
+        labels: ["BreakingChangeReviewRequired"],
+      });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({
+          context: "Swagger Avocado",
+          state: "success",
+        }),
+      );
       expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", true);
       expect(github.rest.issues.createComment).toHaveBeenCalledTimes(1);
     });
