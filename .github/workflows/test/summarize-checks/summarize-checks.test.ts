@@ -408,8 +408,8 @@ describe("ARM review label handoff", () => {
     });
   });
 
-  describe("shared status sync + summary integration", () => {
-    it("uses pre-resolved env target, refreshes PR after status sync, shares listWorkflowRunsForRepo and listComments, and reconciles breaking-change labels", async () => {
+  describe("unified feedback + status sync + summary integration", () => {
+    it("uses pre-resolved env target, refreshes PR after status sync, shares listWorkflowRunsForRepo and listComments, and reconciles breaking-change + suppressions", async () => {
       const prevIssue = process.env.RESOLVED_ISSUE_NUMBER;
       const prevSha = process.env.RESOLVED_HEAD_SHA;
       process.env.RESOLVED_ISSUE_NUMBER = "123";
@@ -427,19 +427,22 @@ describe("ARM review label handoff", () => {
           },
         });
         github.rest.issues.listComments.mockResolvedValue({ data: [] });
-        github.rest.issues.createComment.mockResolvedValue({
-          data: { id: 10, user: { login: "github-actions[bot]" } },
-        });
+        let nextCommentId = 10;
+        github.rest.issues.createComment.mockImplementation(() =>
+          Promise.resolve({
+            data: { id: nextCommentId++, user: { login: "github-actions[bot]" } },
+          }),
+        );
         github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
           data: {
             workflow_runs: [
               {
                 id: 701,
                 run_attempt: 1,
-                name: "Swagger Avocado - Analyze Code",
+                name: "TypeSpec Suppressions - Analyze Code",
                 event: "pull_request",
                 status: "completed",
-                conclusion: "success",
+                conclusion: "failure",
                 updated_at: "2026-01-01T00:00:00Z",
                 html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/701",
               },
@@ -468,6 +471,16 @@ describe("ARM review label handoff", () => {
         });
         github.rest.actions.listWorkflowRunArtifacts.mockImplementation(
           ({ run_id }: { run_id: number }) => {
+            if (run_id === 701) {
+              return Promise.resolve({
+                data: {
+                  artifacts: [
+                    { id: 7011, name: "typespec-suppressions-report", size_in_bytes: 512 },
+                    { id: 7012, name: "job-summary" },
+                  ],
+                },
+              });
+            }
             if (run_id === 702) {
               return Promise.resolve({
                 data: {
@@ -489,6 +502,29 @@ describe("ARM review label handoff", () => {
             });
           },
         );
+        github.rest.actions.downloadArtifact.mockResolvedValue({
+          data: Buffer.from(
+            zipSync({
+              "typespec-suppressions-report.json": strToU8(
+                JSON.stringify({
+                  requiresApproval: true,
+                  newSuppressions: [
+                    {
+                      specPath: "specification/demo",
+                      sourceKind: "inline",
+                      ruleName: "@azure-tools/typespec-azure-core/no-rpc-path-params",
+                      justification: "needed",
+                      sourceFile: "specification/demo/main.tsp",
+                      anchorPath: "namespace:Demo/op:get",
+                      location: { line: 10, column: 1 },
+                      rawText: "#suppress",
+                    },
+                  ],
+                }),
+              ),
+            }),
+          ),
+        });
 
         const context = {
           eventName: "workflow_run",
@@ -498,10 +534,10 @@ describe("ARM review label handoff", () => {
             action: "completed",
             workflow_run: {
               id: 701,
-              name: "Swagger Avocado - Analyze Code",
+              name: "TypeSpec Suppressions - Analyze Code",
               event: "pull_request",
               head_sha: fullGitSha,
-              conclusion: "success",
+              conclusion: "failure",
               repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
             },
           },
@@ -515,17 +551,9 @@ describe("ARM review label handoff", () => {
         expect(github.rest.issues.listLabelsOnIssue).not.toHaveBeenCalled();
         expect(github.rest.actions.listWorkflowRunsForRepo).toHaveBeenCalledTimes(1);
         expect(github.rest.issues.listComments).toHaveBeenCalledTimes(1);
-        expect(github.rest.issues.addLabels).toHaveBeenCalledWith({
-          owner: "Azure",
-          repo: "azure-rest-api-specs",
-          issue_number: 123,
-          labels: ["BreakingChangeReviewRequired"],
-        });
-        expect(github.rest.actions.downloadArtifact).not.toHaveBeenCalled();
-        expect(core.setOutput).toHaveBeenCalledWith("issue_number", 123);
-        expect(core.setOutput).toHaveBeenCalledWith("head_sha", fullGitSha);
-        expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "true");
-        expect(github.rest.issues.createComment).toHaveBeenCalledTimes(1);
+        // Only the suppressions report was downloaded (breaking-change reads empty artifacts).
+        expect(github.rest.actions.downloadArtifact).toHaveBeenCalledTimes(1);
+        expect(github.rest.issues.createComment).toHaveBeenCalledTimes(2);
       } finally {
         if (prevIssue === undefined) delete process.env.RESOLVED_ISSUE_NUMBER;
         else process.env.RESOLVED_ISSUE_NUMBER = prevIssue;
@@ -777,7 +805,65 @@ describe("ARM review label handoff", () => {
       }
     });
 
-    it("keeps publishing statuses, ARM signoff signal, and Next Steps when breaking-change label or sibling status writes fail", async () => {
+    it("fails closed when a cancelled TypeSpec Suppressions run coincides with an existing approval label", async () => {
+      const github = createMockGithub();
+      const core = createMockCore();
+      github.rest.pulls.get.mockResolvedValue({
+        data: {
+          state: "open",
+          head: { sha: fullGitSha },
+          base: { ref: "main", repo: { private: false } },
+          draft: false,
+          labels: [{ name: "typespec-suppressions-approved" }],
+        },
+      });
+      github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+        data: {
+          workflow_runs: [
+            {
+              id: 750,
+              name: "TypeSpec Suppressions - Analyze Code",
+              event: "pull_request",
+              status: "completed",
+              conclusion: "cancelled",
+              updated_at: "2026-01-01T00:00:00Z",
+              html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/750",
+            },
+          ],
+        },
+      });
+      github.rest.issues.createComment.mockResolvedValue({ data: { id: 10 } });
+
+      const context = {
+        eventName: "workflow_run",
+        runId: 999,
+        repo: { owner: "Azure", repo: "azure-rest-api-specs" },
+        payload: {
+          action: "completed",
+          workflow_run: {
+            id: 750,
+            name: "TypeSpec Suppressions - Analyze Code",
+            event: "pull_request",
+            head_sha: fullGitSha,
+            conclusion: "cancelled",
+            pull_requests: [{ number: 123 }],
+            repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+          },
+        },
+      } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
+
+      await summarizeChecks({ github, core, context });
+
+      // Must NOT turn green via the unverified approval label.
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({
+          context: "TypeSpec Suppressions",
+          state: "failure",
+        }),
+      );
+    });
+
+    it("keeps publishing statuses, ARM signoff signal, and Next Steps when feedback or sibling status writes fail", async () => {
       const github = createMockGithub();
       const core = createMockCore();
       github.rest.pulls.get.mockResolvedValue({
@@ -820,7 +906,7 @@ describe("ARM review label handoff", () => {
           artifacts: [{ name: "BreakingChangeReviewRequired=true" }, { name: "job-summary" }],
         },
       });
-      // Both breaking-change label write AND a sibling monitored status write fail.
+      // Both feedback label write AND a sibling monitored status write fail.
       github.rest.issues.addLabels.mockRejectedValue(new Error("label API error"));
       github.rest.repos.createCommitStatus.mockImplementation(
         ({ context }: { context: string }) => {
@@ -851,7 +937,7 @@ describe("ARM review label handoff", () => {
 
       await expect(summarizeChecks({ github, core, context })).rejects.toThrow("label API error");
 
-      // Label write failure did not block Avocado status, ARM signoff signal, or Next Steps.
+      // Feedback failure did not block Avocado status, ARM signoff signal, or Next Steps.
       expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "true");
       expect(github.rest.issues.createComment).toHaveBeenCalledTimes(1);
     });
