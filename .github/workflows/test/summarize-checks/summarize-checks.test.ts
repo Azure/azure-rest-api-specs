@@ -340,6 +340,253 @@ describe("ARM review label handoff", () => {
       ).rejects.toThrow("positive PR number and full head SHA");
       expect(github.rest.pulls.get).not.toHaveBeenCalled();
     });
+
+    it("syncs monitored statuses on workflow_dispatch backfill without creating an ARM signoff loop", async () => {
+      const github = createMockGithub();
+      const core = createMockCore();
+      github.rest.pulls.get.mockResolvedValue({
+        data: {
+          state: "open",
+          head: { sha: fullGitSha },
+          base: { ref: "main", repo: { private: false } },
+          draft: false,
+          labels: [],
+        },
+      });
+      github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+        data: {
+          workflow_runs: [
+            {
+              id: 501,
+              name: "Swagger Avocado - Analyze Code",
+              path: ".github/workflows/avocado-code.yaml",
+              event: "pull_request",
+              status: "completed",
+              conclusion: "success",
+              updated_at: "2026-01-01T00:00:00Z",
+              html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/501",
+            },
+          ],
+        },
+      });
+      github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
+        data: {
+          statuses: [
+            {
+              context: "Swagger Avocado",
+              state: "success",
+              description: null,
+              target_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/501",
+            },
+            {
+              context: "Swagger LintDiff",
+              state: "pending",
+              description: null,
+              target_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/1",
+            },
+          ],
+          total_count: 2,
+        },
+      });
+      github.rest.issues.createComment.mockResolvedValue({ data: { id: 1 } });
+
+      await summarizeChecks({
+        github,
+        core,
+        context: dispatchContext({ pr_number: "123", head_sha: fullGitSha }),
+      });
+
+      // Avocado and LintDiff were already up-to-date, so no ARM signoff loop is dispatched.
+      expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "false");
+      // Missing monitored statuses (e.g. Swagger ModelValidation) are still backfilled.
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({
+          context: "Swagger ModelValidation",
+          state: "pending",
+        }),
+      );
+    });
+  });
+
+  describe("shared status sync + summary integration", () => {
+    it("uses pre-resolved env target and shares one pulls.get, listWorkflowRunsForRepo, and listComments", async () => {
+      const prevIssue = process.env.RESOLVED_ISSUE_NUMBER;
+      const prevSha = process.env.RESOLVED_HEAD_SHA;
+      process.env.RESOLVED_ISSUE_NUMBER = "123";
+      process.env.RESOLVED_HEAD_SHA = fullGitSha;
+      try {
+        const github = createMockGithub();
+        const core = createMockCore();
+        github.rest.pulls.get.mockResolvedValue({
+          data: {
+            state: "open",
+            head: { sha: fullGitSha },
+            base: { ref: "main", repo: { private: false } },
+            draft: false,
+            labels: [],
+          },
+        });
+        github.rest.issues.listComments.mockResolvedValue({ data: [] });
+        github.rest.issues.createComment.mockResolvedValue({
+          data: { id: 10, user: { login: "github-actions[bot]" } },
+        });
+        github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+          data: {
+            workflow_runs: [
+              {
+                id: 701,
+                run_attempt: 1,
+                name: "Swagger Avocado - Analyze Code",
+                event: "pull_request",
+                status: "completed",
+                conclusion: "success",
+                updated_at: "2026-01-01T00:00:00Z",
+                html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/701",
+              },
+            ],
+          },
+        });
+
+        const context = {
+          eventName: "workflow_run",
+          runId: 999,
+          repo: { owner: "Azure", repo: "azure-rest-api-specs" },
+          payload: {
+            action: "completed",
+            workflow_run: {
+              id: 701,
+              name: "Swagger Avocado - Analyze Code",
+              event: "pull_request",
+              head_sha: fullGitSha,
+              conclusion: "success",
+              repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+            },
+          },
+        } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
+
+        await summarizeChecks({ github, core, context });
+
+        // Single shared PR, workflow-run, and comments reads across status sync and summary.
+        expect(github.rest.pulls.get).toHaveBeenCalledTimes(1);
+        expect(github.rest.issues.listLabelsOnIssue).not.toHaveBeenCalled();
+        expect(github.rest.actions.listWorkflowRunsForRepo).toHaveBeenCalledTimes(1);
+        expect(github.rest.issues.listComments).toHaveBeenCalledTimes(1);
+        expect(core.setOutput).toHaveBeenCalledWith("issue_number", 123);
+        expect(core.setOutput).toHaveBeenCalledWith("head_sha", fullGitSha);
+        expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "true");
+        expect(github.rest.issues.createComment).toHaveBeenCalledTimes(1);
+      } finally {
+        if (prevIssue === undefined) delete process.env.RESOLVED_ISSUE_NUMBER;
+        else process.env.RESOLVED_ISSUE_NUMBER = prevIssue;
+        if (prevSha === undefined) delete process.env.RESOLVED_HEAD_SHA;
+        else process.env.RESOLVED_HEAD_SHA = prevSha;
+      }
+    });
+
+    it("gates all outputs, statuses, and comments when PR closes or head SHA advances while queued", async () => {
+      const github = createMockGithub();
+      const core = createMockCore();
+      const context = {
+        eventName: "workflow_run",
+        runId: 999,
+        repo: { owner: "Azure", repo: "azure-rest-api-specs" },
+        payload: {
+          action: "completed",
+          workflow_run: {
+            id: 701,
+            name: "Swagger Avocado - Analyze Code",
+            event: "pull_request",
+            head_sha: fullGitSha,
+            conclusion: "success",
+            pull_requests: [{ number: 123 }],
+            repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+          },
+        },
+      } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
+
+      // Case 1: PR closed while waiting in concurrency queue.
+      github.rest.pulls.get.mockResolvedValueOnce({
+        data: { state: "closed", head: { sha: fullGitSha }, labels: [] },
+      });
+      await summarizeChecks({ github, core, context });
+      expect(core.setOutput).not.toHaveBeenCalledWith("issue_number", expect.anything());
+      expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
+      expect(github.rest.issues.createComment).not.toHaveBeenCalled();
+
+      // Case 2: PR pushed to a newer head SHA while waiting in concurrency queue.
+      github.rest.pulls.get.mockResolvedValueOnce({
+        data: { state: "open", head: { sha: "0".repeat(40) }, labels: [] },
+      });
+      await summarizeChecks({ github, core, context });
+      expect(core.setOutput).not.toHaveBeenCalledWith("issue_number", expect.anything());
+      expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
+      expect(github.rest.issues.createComment).not.toHaveBeenCalled();
+    });
+
+    it("keeps publishing statuses, ARM signoff signal, and Next Steps when a sibling status write fails", async () => {
+      const github = createMockGithub();
+      const core = createMockCore();
+      github.rest.pulls.get.mockResolvedValue({
+        data: {
+          state: "open",
+          head: { sha: fullGitSha },
+          base: { ref: "main", repo: { private: false } },
+          draft: false,
+          labels: [],
+        },
+      });
+      github.rest.issues.listComments.mockResolvedValue({ data: [] });
+      github.rest.issues.createComment.mockResolvedValue({ data: { id: 10 } });
+      github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+        data: {
+          workflow_runs: [
+            {
+              id: 801,
+              name: "Swagger Avocado - Analyze Code",
+              event: "pull_request",
+              status: "completed",
+              conclusion: "success",
+              updated_at: "2026-01-01T00:00:00Z",
+              html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/801",
+            },
+          ],
+        },
+      });
+      github.rest.repos.createCommitStatus.mockImplementation(
+        ({ context }: { context: string }) => {
+          if (context === "Swagger ModelValidation") {
+            return Promise.reject(new Error("transient status API error"));
+          }
+          return Promise.resolve({});
+        },
+      );
+
+      const context = {
+        eventName: "workflow_run",
+        runId: 999,
+        repo: { owner: "Azure", repo: "azure-rest-api-specs" },
+        payload: {
+          action: "completed",
+          workflow_run: {
+            id: 801,
+            name: "Swagger Avocado - Analyze Code",
+            event: "pull_request",
+            head_sha: fullGitSha,
+            conclusion: "success",
+            pull_requests: [{ number: 123 }],
+            repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+          },
+        },
+      } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
+
+      await expect(summarizeChecks({ github, core, context })).rejects.toThrow(
+        "transient status API error",
+      );
+
+      // Sibling status write failure did not block Avocado status, ARM signoff signal, or Next Steps.
+      expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "true");
+      expect(github.rest.issues.createComment).toHaveBeenCalledTimes(1);
+    });
   });
 });
 

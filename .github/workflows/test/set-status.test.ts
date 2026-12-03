@@ -354,4 +354,145 @@ describe("syncMonitoredStatusesImpl", () => {
 
     expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "false");
   });
+
+  it("avoids ARM signoff loops on unchanged non-targeted runs and preserves targeted retries", async () => {
+    github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+      data: [
+        {
+          id: 10,
+          name: "Swagger Avocado - Analyze Code",
+          status: CheckStatus.COMPLETED,
+          conclusion: CheckConclusion.SUCCESS,
+          updated_at: "2026-01-01",
+          html_url: "https://test.com/avocado-run",
+        },
+      ],
+    });
+    github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
+      data: {
+        statuses: [
+          {
+            context: "Swagger Avocado",
+            state: CommitStatusState.SUCCESS,
+            description: null,
+            target_url: "https://test.com/avocado-run",
+          },
+        ],
+        total_count: 1,
+      },
+    });
+
+    // Unchanged status on workflow_dispatch (empty eventTargetedContexts) -> no ARM loop.
+    await syncMonitoredStatusesImpl({
+      owner: "test-owner",
+      repo: "test-repo",
+      head_sha: fullGitSha,
+      issue_number: 123,
+      target_url: "https://test.com/run",
+      github,
+      core,
+      checks: [AVOCADO_CHECK],
+      eventTargetedContexts: new Set(),
+    });
+    expect(core.setOutput).toHaveBeenLastCalledWith("arm_signoff_recheck_needed", "false");
+
+    // Unchanged status on an Avocado-targeted retry -> still emits recheck.
+    await syncMonitoredStatusesImpl({
+      owner: "test-owner",
+      repo: "test-repo",
+      head_sha: fullGitSha,
+      issue_number: 123,
+      target_url: "https://test.com/run",
+      github,
+      core,
+      checks: [AVOCADO_CHECK],
+      eventTargetedContexts: new Set(["Swagger Avocado"]),
+    });
+    expect(core.setOutput).toHaveBeenLastCalledWith("arm_signoff_recheck_needed", "true");
+  });
+
+  it("fails closed on unverified overrides and re-resolves failed job links on rerun attempt 2", async () => {
+    github.rest.issues.listLabelsOnIssue.mockResolvedValue({
+      data: [{ name: "typespec-suppressions-approved" }],
+    });
+    github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+      data: [
+        {
+          id: 777,
+          run_attempt: 1,
+          name: "TypeSpec Suppressions - Analyze Code",
+          status: CheckStatus.COMPLETED,
+          conclusion: CheckConclusion.FAILURE,
+          updated_at: "2026-01-01",
+          html_url: "https://test.com/actions/runs/777",
+        },
+        {
+          id: 888,
+          run_attempt: 2,
+          name: "Swagger ModelValidation - Analyze Code",
+          status: CheckStatus.COMPLETED,
+          conclusion: CheckConclusion.FAILURE,
+          updated_at: "2026-01-02",
+          html_url: "https://test.com/actions/runs/888",
+        },
+      ],
+    });
+    github.rest.actions.listWorkflowRunArtifacts.mockImplementation(
+      ({ run_id }: { run_id: number }) =>
+        Promise.resolve({ data: run_id === 777 ? [{ name: "job-summary" }] : [] }),
+    );
+    github.rest.actions.listJobsForWorkflowRun.mockResolvedValue({
+      data: [
+        {
+          conclusion: CheckConclusion.FAILURE,
+          html_url: "https://test.com/actions/runs/888/job/1002",
+        },
+      ],
+    });
+    github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
+      data: {
+        statuses: [
+          {
+            context: "Swagger ModelValidation",
+            state: CommitStatusState.FAILURE,
+            description: null,
+            target_url: "https://test.com/actions/runs/888/job/999?pr=123",
+          },
+        ],
+        total_count: 1,
+      },
+    });
+
+    await syncMonitoredStatusesImpl({
+      owner: "test-owner",
+      repo: "test-repo",
+      head_sha: fullGitSha,
+      issue_number: 123,
+      target_url: "https://test.com/current-run",
+      github,
+      core,
+      checks: MONITORED_STATUS_CHECKS.filter((c) =>
+        ["TypeSpec Suppressions", "Swagger ModelValidation"].includes(c.requiredStatusName),
+      ),
+      unverifiedOverrideContexts: new Set(["TypeSpec Suppressions"]),
+    });
+
+    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith({
+      owner: "test-owner",
+      repo: "test-repo",
+      sha: fullGitSha,
+      state: CommitStatusState.FAILURE,
+      context: "TypeSpec Suppressions",
+      target_url: "https://test.com/actions/runs/777",
+    });
+    // Attempt 2 on run 888 must not keep attempt 1's stale job/999 URL.
+    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith({
+      owner: "test-owner",
+      repo: "test-repo",
+      sha: fullGitSha,
+      state: CommitStatusState.FAILURE,
+      context: "Swagger ModelValidation",
+      target_url: "https://test.com/actions/runs/888/job/1002?pr=123",
+    });
+  });
 });

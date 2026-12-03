@@ -59,6 +59,38 @@ permissions:
   contents: read # for actions/checkout
 
 jobs:
+  resolve-pr:
+    name: "Resolve PR Target"
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request_target' && github.event.pull_request.state == 'open') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'skipped')
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      issues: read
+      pull-requests: read
+    outputs:
+      issue_number: ${{ steps.resolve.outputs.issue_number }}
+      head_sha: ${{ steps.resolve.outputs.head_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+
+      - id: resolve
+        name: Resolve PR number and head SHA
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { resolveSummarizeChecksTarget } =
+              await import('${{ github.workspace }}/.github/workflows/src/summarize-checks/resolve-target.ts');
+            await resolveSummarizeChecksTarget({ github, context, core });
+
   post-typespec-suppressions-comment:
     name: Post TypeSpec Suppressions Comment
     # Runs before run-summarize-checks on TypeSpec Suppressions updates so stale
@@ -97,7 +129,14 @@ jobs:
             await postSuppressionsResults({ github, context, core });
 
   run-summarize-checks:
-    needs: post-typespec-suppressions-comment
+    needs: [resolve-pr, post-typespec-suppressions-comment]
+    # Serialize per resolved PR number so default-branch workflow_run triggers (whose raw
+    # workflow_run.head_sha is `main`) never collide across unrelated PRs, and concurrent events
+    # on the same PR cannot race on sticky comments, labels, or commit statuses. Each surviving
+    # run reconciles all monitored statuses and Next Steps for the head SHA.
+    concurrency:
+      group: summarize-checks-pr-${{ needs.resolve-pr.outputs.issue_number }}
+      cancel-in-progress: false
     permissions:
       actions: read
       contents: read
@@ -106,15 +145,13 @@ jobs:
       issues: write
       pull-requests: write
     outputs:
-      issue_number: ${{ steps.summarize-checks.outputs.issue_number || steps.sync-statuses.outputs.issue_number }}
-      head_sha: ${{ steps.summarize-checks.outputs.head_sha || steps.sync-statuses.outputs.head_sha }}
+      issue_number: ${{ steps.summarize-checks.outputs.issue_number }}
+      head_sha: ${{ steps.summarize-checks.outputs.head_sha }}
       arm_review_ready: ${{ steps.summarize-checks.outputs.arm_review_ready }}
-      arm_signoff_recheck_needed: ${{ steps.sync-statuses.outputs.arm_signoff_recheck_needed }}
+      arm_signoff_recheck_needed: ${{ steps.summarize-checks.outputs.arm_signoff_recheck_needed }}
     if: >-
       !cancelled() &&
-      (github.event_name == 'workflow_dispatch' ||
-       (github.event_name == 'pull_request_target' && github.event.pull_request.state == 'open') ||
-       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'skipped'))
+      needs.resolve-pr.outputs.issue_number != ''
     name: "Summarize Checks"
     runs-on: ubuntu-slim
     timeout-minutes: 10
@@ -135,19 +172,6 @@ jobs:
           sparse-checkout: |
             .github
 
-      # Update bypassable check statuses before installing npm dependencies so PR check badges
-      # refresh immediately and summarize-checks sees the updated statuses in the same run.
-      # Allow later summary steps to run after a partial sync failure, then fail the job at the end.
-      - id: sync-statuses
-        name: Sync Check Statuses
-        continue-on-error: true
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        with:
-          script: |
-            const { syncMonitoredStatuses } =
-              await import('${{ github.workspace }}/.github/workflows/src/set-status.ts');
-            await syncMonitoredStatuses({ github, context, core });
-
       - name: Install dependencies for github-script actions
         uses: ./.github/actions/install-deps-github-script
 
@@ -163,6 +187,9 @@ jobs:
       - id: summarize-checks
         name: Summarize Checks
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          RESOLVED_ISSUE_NUMBER: ${{ needs.resolve-pr.outputs.issue_number }}
+          RESOLVED_HEAD_SHA: ${{ needs.resolve-pr.outputs.head_sha }}
         with:
           script: |
             const { default: summarizeChecks } =
@@ -195,12 +222,6 @@ jobs:
         with:
           name: head-sha
           value: ${{ steps.summarize-checks.outputs.head_sha }}
-
-      - name: Report check status sync failure
-        if: ${{ steps.sync-statuses.outcome == 'failure' }}
-        run: |
-          echo "::error::One or more monitored check status updates failed in Sync Check Statuses."
-          exit 1
 
   dispatch-arm-review:
     needs: run-summarize-checks
@@ -238,8 +259,8 @@ jobs:
 
   dispatch-arm-signoff:
     needs: run-summarize-checks
-    # Run whenever Sync Check Statuses flagged an ARM signoff recheck, even if a later step in
-    # run-summarize-checks failed after statuses were already published.
+    # Run whenever status sync flagged an ARM signoff recheck, even if a later check status or
+    # summary step in run-summarize-checks failed after ARM statuses were already published.
     if: >-
       !cancelled() &&
       needs.run-summarize-checks.outputs.arm_signoff_recheck_needed == 'true' &&
