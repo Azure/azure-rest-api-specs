@@ -35,7 +35,7 @@ using Azure.ClientGenerator.Core;
 
 @@clientName(
   Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthObjectiveAnalysis.timestamp,
-  "ObjectiveResolvedOn",
+  "ConfigurationAsOf",
   "csharp"
 );
 
