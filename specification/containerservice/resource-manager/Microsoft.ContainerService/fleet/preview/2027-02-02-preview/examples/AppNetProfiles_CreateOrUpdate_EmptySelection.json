@@ -1,0 +1,50 @@
+{
+  "title": "Create an empty profile or clear the desired selector without changing applied membership.",
+  "operationId": "AppNetProfiles_CreateOrUpdate",
+  "parameters": {
+    "api-version": "2027-02-02-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000001",
+    "resourceGroupName": "fleet-rg",
+    "fleetName": "demo",
+    "appNetProfileName": "prod-appnet",
+    "resource": {
+      "properties": {}
+    }
+  },
+  "responses": {
+    "201": {
+      "headers": {
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.ContainerService/locations/eastus/operations/00000000-0000-0000-0000-000000000002?api-version=2027-02-02-preview",
+        "Retry-After": "10"
+      },
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/fleet-rg/providers/Microsoft.ContainerService/fleets/demo/appNetProfiles/prod-appnet",
+        "name": "prod-appnet",
+        "type": "Microsoft.ContainerService/fleets/appNetProfiles",
+        "eTag": "\"profile-etag\"",
+        "properties": {
+          "provisioningState": "Creating",
+          "status": {
+            "lastOperationId": "00000000-0000-0000-0000-000000000002",
+            "appNetResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/fleet-appnet-prod-managed-rg/providers/Microsoft.AppLink/appLinks/prod-appnet"
+          }
+        }
+      }
+    },
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/fleet-rg/providers/Microsoft.ContainerService/fleets/demo/appNetProfiles/prod-appnet",
+        "name": "prod-appnet",
+        "type": "Microsoft.ContainerService/fleets/appNetProfiles",
+        "eTag": "\"profile-etag\"",
+        "properties": {
+          "provisioningState": "Succeeded",
+          "status": {
+            "lastOperationId": "00000000-0000-0000-0000-000000000002",
+            "appNetResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/fleet-appnet-prod-managed-rg/providers/Microsoft.AppLink/appLinks/prod-appnet"
+          }
+        }
+      }
+    }
+  }
+}
