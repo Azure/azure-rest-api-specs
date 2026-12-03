@@ -18,17 +18,6 @@ ownership requirement for all unpublish operations. Service-supported
 application-identity cleanup flows are not described by that delegated-title
 ownership constraint.
 
-The operation accepts optional query parameter `unpublishUserObjectId`, exposed
-as `unpublish_user_object_id` in Python SDKs. Omitting it, or sending an empty or
-whitespace-only value, remains supported. In app-token flows, a nonblank value
-must be a valid GUID other than the empty or system GUID; otherwise the service
-returns `400 Bad Request`. Delegated-user flows ignore this parameter.
-
-The value is used only for service-side validation and is not forwarded to
-Microsoft 365. It does not select or impersonate a user, change credentials, or
-bypass Foundry or Microsoft 365 authorization. It is separate from publishing's
-`publishUserObjectId` metadata.
-
 ## Contributing
 
 ### Adding preview features

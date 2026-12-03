@@ -8269,7 +8269,7 @@
       "post": {
         "operationId": "Microsoft365Publishing_unpublishAgentFromMicrosoft365",
         "summary": "Unpublish an agent from Microsoft 365",
-        "description": "Unpublishes a Foundry agent from Microsoft 365 / Microsoft Teams.\n\nTenant-scoped agent unpublishing is not supported.\nThe caller must be authorized to unpublish the agent in its Foundry project.\nAuthorization to the Foundry agent and authorization to remove the Microsoft 365 title are separate checks.\nIn legacy delegated-user cleanup flows, if the published title is owned by a delegated publisher, the caller must\nalso be authorized to remove that title. This is a conditional legacy ownership requirement, not a universal\nrequirement for all unpublish operations.\n\nThe optional `unpublishUserObjectId` query parameter is used only for service-side validation, not forwarded\nto Microsoft 365. In app-token flows, a nonblank value must be a valid GUID other than the empty or system\nGUID; otherwise the service returns 400. Delegated-user flows ignore it. Omitting it remains supported.",
+        "description": "Unpublishes a Foundry agent from Microsoft 365 / Microsoft Teams.\n\nTenant-scoped agent unpublishing is not supported.\nThe caller must be authorized to unpublish the agent in its Foundry project.\nAuthorization to the Foundry agent and authorization to remove the Microsoft 365 title are separate checks.\nIn legacy delegated-user cleanup flows, if the published title is owned by a delegated publisher, the caller must\nalso be authorized to remove that title. This is a conditional legacy ownership requirement, not a universal\nrequirement for all unpublish operations.",
         "parameters": [
           {
             "name": "agent_name",
@@ -8279,16 +8279,6 @@
             "schema": {
               "type": "string"
             }
-          },
-          {
-            "name": "unpublishUserObjectId",
-            "in": "query",
-            "required": false,
-            "description": "Optional Microsoft Entra user object ID used only for service-side validation in app-token flows.\nIgnored in delegated-user flows. Does not change the authenticated identity or grant permissions.",
-            "schema": {
-              "type": "string"
-            },
-            "explode": false
           },
           {
             "name": "api-version",
