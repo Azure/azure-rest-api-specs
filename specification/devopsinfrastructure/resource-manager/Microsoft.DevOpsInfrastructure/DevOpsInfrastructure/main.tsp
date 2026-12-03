@@ -41,6 +41,7 @@ enum Versions {
   v2026_07_03_preview: "2026-07-03-preview",
 
   /** 2026-11-12-preview version */
+  @Azure.Core.previewVersion
   @armCommonTypesVersion(CommonTypes.Versions.v6)
   v2026_11_12_preview: "2026-11-12-preview",
 }
@@ -579,7 +580,11 @@ interface Pools {
 
   @doc("Purges the specified agents from the pool. Each resource ID must identify an agent in this pool. Their virtual machines are deleted and replaced according to the pool's scaling settings.")
   @added(Microsoft.DevOpsInfrastructure.Versions.v2026_11_12_preview)
-  purge is ArmResourceActionSync<Pool, DeleteResourcesDetails, OkResponse>;
+  purge is ArmResourceActionSync<
+    Pool,
+    DeleteResourcesDetails,
+    NoContentResponse
+  >;
 }
 
 @parentResource(Pool)
