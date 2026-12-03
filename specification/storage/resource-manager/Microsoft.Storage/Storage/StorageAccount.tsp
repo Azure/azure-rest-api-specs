@@ -8,6 +8,7 @@ using TypeSpec.Rest;
 using Azure.ResourceManager;
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
+using TypeSpec.Versioning;
 
 namespace Microsoft.Storage;
 /**
@@ -88,6 +89,26 @@ interface StorageAccounts {
     Parameters = {},
     Error = ErrorResponse
   >;
+
+  /**
+   * Previews the default regional TenantBound endpoints for a storage account using the subscription and location in the request path and the tenant resolved from the authenticated context.
+   *
+   * This operation creates no account, persisted scope binding, transaction, name reservation, or DNS record. It is not a name-availability check or full account-creation validation. The returned endpoints are a projection, not a reservation or a guarantee that subsequent account creation will succeed.
+   *
+   * TenantBound feature enablement and subscription feature registration requirements apply. Discovery of SubscriptionBound and ResourceGroupBound endpoints is not supported. Service and website endpoint eligibility follows the storage account GET rules for the requested kind and SKU.
+   *
+   * Invalid request values, unsupported request properties or account configurations, unavailable features, and unavailable tenant scope are reported using the standard Storage error response.
+   */
+  @added(Versions.v2026_12_01)
+  @autoRoute
+  listEndpoints is ArmProviderActionSync<
+    Request = StorageAccountListEndpointsContent,
+    Response = StorageAccountListEndpointsResult,
+    Scope = SubscriptionActionScope,
+    Parameters = LocationParameter,
+    Error = ErrorResponse
+  >;
+
   /**
    * Returns the properties for the specified storage account including but not limited to name, SKU name, location, and account status. The ListKeys operation should be used to retrieve storage keys.
    */

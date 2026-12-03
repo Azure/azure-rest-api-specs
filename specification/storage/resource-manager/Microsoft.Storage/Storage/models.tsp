@@ -4045,6 +4045,45 @@ model StorageAccountProperties {
 }
 
 /**
+ * Parameters for previewing a storage account's default regional TenantBound endpoints. Only name, kind, and sku are accepted; unsupported properties are rejected. The kind and SKU have no defaults, and their combination must be supported by the service.
+ */
+@added(Versions.v2026_12_01)
+model StorageAccountListEndpointsContent {
+  /**
+   * The storage account name to use in the projected endpoint URLs. The service validates the name without checking or reserving its availability.
+   */
+  name: string;
+
+  /**
+   * The kind of storage account for which to preview endpoints.
+   */
+  kind: Kind;
+
+  /**
+   * The storage account SKU, including its required name.
+   */
+  sku: Sku;
+}
+
+/**
+ * The projected default regional TenantBound endpoints, with the same service eligibility and omission of unavailable endpoints as storage account GET. Specialized routing and IP endpoint variants are not projected by this operation. The scope-bound label is included only in endpoint URLs.
+ */
+@added(Versions.v2026_12_01)
+model StorageAccountListEndpointsResult {
+  /**
+   * The primary service endpoints. Website endpoints are included only when supported for the account kind and enabled by the service.
+   */
+  @visibility(Lifecycle.Read)
+  primaryEndpoints: Endpoints;
+
+  /**
+   * The read-access secondary service endpoints, when applicable to the requested kind and SKU. This property is omitted when secondary endpoints are not applicable.
+   */
+  @visibility(Lifecycle.Read)
+  secondaryEndpoints?: Endpoints;
+}
+
+/**
  * The URIs that are used to perform a retrieval of a public blob, queue, table, web or dfs object.
  */
 model Endpoints {

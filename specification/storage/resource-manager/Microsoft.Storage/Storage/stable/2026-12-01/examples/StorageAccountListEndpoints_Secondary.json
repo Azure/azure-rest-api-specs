@@ -1,0 +1,37 @@
+{
+  "parameters": {
+    "api-version": "2026-12-01",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "location": "eastus",
+    "body": {
+      "name": "discoveryacct",
+      "kind": "StorageV2",
+      "sku": {
+        "name": "Standard_RAGRS"
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "primaryEndpoints": {
+          "blob": "https://discoveryacct-0123456789abcdef.blob.core.windows.net/",
+          "queue": "https://discoveryacct-0123456789abcdef.queue.core.windows.net/",
+          "table": "https://discoveryacct-0123456789abcdef.table.core.windows.net/",
+          "file": "https://discoveryacct-0123456789abcdef.file.core.windows.net/",
+          "web": "https://discoveryacct-0123456789abcdef.web.core.windows.net/",
+          "dfs": "https://discoveryacct-0123456789abcdef.dfs.core.windows.net/"
+        },
+        "secondaryEndpoints": {
+          "blob": "https://discoveryacct-0123456789abcdef-sec.blob.core.windows.net/",
+          "queue": "https://discoveryacct-0123456789abcdef-sec.queue.core.windows.net/",
+          "table": "https://discoveryacct-0123456789abcdef-sec.table.core.windows.net/",
+          "web": "https://discoveryacct-0123456789abcdef-sec.web.core.windows.net/",
+          "dfs": "https://discoveryacct-0123456789abcdef-sec.dfs.core.windows.net/"
+        }
+      }
+    }
+  },
+  "operationId": "StorageAccounts_ListEndpoints",
+  "title": "Preview primary and secondary endpoints with website endpoints enabled and illustrative scope-bound labels"
+}

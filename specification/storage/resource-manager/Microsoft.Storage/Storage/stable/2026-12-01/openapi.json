@@ -380,6 +380,57 @@
         }
       }
     },
+    "/subscriptions/{subscriptionId}/providers/Microsoft.Storage/locations/{location}/listEndpoints": {
+      "post": {
+        "operationId": "StorageAccounts_ListEndpoints",
+        "tags": [
+          "StorageAccounts"
+        ],
+        "description": "Previews the default regional TenantBound endpoints for a storage account using the subscription and location in the request path and the tenant resolved from the authenticated context.\n\nThis operation creates no account, persisted scope binding, transaction, name reservation, or DNS record. It is not a name-availability check or full account-creation validation. The returned endpoints are a projection, not a reservation or a guarantee that subsequent account creation will succeed.\n\nTenantBound feature enablement and subscription feature registration requirements apply. Discovery of SubscriptionBound and ResourceGroupBound endpoints is not supported. Service and website endpoint eligibility follows the storage account GET rules for the requested kind and SKU.\n\nInvalid request values, unsupported request properties or account configurations, unavailable features, and unavailable tenant scope are reported using the standard Storage error response.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/LocationParameter"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "The request body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/StorageAccountListEndpointsContent"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "schema": {
+              "$ref": "#/definitions/StorageAccountListEndpointsResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Preview primary and secondary endpoints with website endpoints enabled and illustrative scope-bound labels": {
+            "$ref": "./examples/StorageAccountListEndpoints_Secondary.json"
+          },
+          "Preview primary file endpoints with an illustrative scope-bound label": {
+            "$ref": "./examples/StorageAccountListEndpoints_Primary.json"
+          }
+        }
+      }
+    },
     "/subscriptions/{subscriptionId}/providers/Microsoft.Storage/locations/{location}/usages": {
       "get": {
         "operationId": "Usages_ListByLocation",
@@ -17374,6 +17425,48 @@
           "readOnly": true
         }
       }
+    },
+    "StorageAccountListEndpointsContent": {
+      "type": "object",
+      "description": "Parameters for previewing a storage account's default regional TenantBound endpoints. Only name, kind, and sku are accepted; unsupported properties are rejected. The kind and SKU have no defaults, and their combination must be supported by the service.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The storage account name to use in the projected endpoint URLs. The service validates the name without checking or reserving its availability."
+        },
+        "kind": {
+          "$ref": "#/definitions/Kind",
+          "description": "The kind of storage account for which to preview endpoints."
+        },
+        "sku": {
+          "$ref": "#/definitions/Sku",
+          "description": "The storage account SKU, including its required name."
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "sku"
+      ]
+    },
+    "StorageAccountListEndpointsResult": {
+      "type": "object",
+      "description": "The projected default regional TenantBound endpoints, with the same service eligibility and omission of unavailable endpoints as storage account GET. Specialized routing and IP endpoint variants are not projected by this operation. The scope-bound label is included only in endpoint URLs.",
+      "properties": {
+        "primaryEndpoints": {
+          "$ref": "#/definitions/Endpoints",
+          "description": "The primary service endpoints. Website endpoints are included only when supported for the account kind and enabled by the service.",
+          "readOnly": true
+        },
+        "secondaryEndpoints": {
+          "$ref": "#/definitions/Endpoints",
+          "description": "The read-access secondary service endpoints, when applicable to the requested kind and SKU. This property is omitted when secondary endpoints are not applicable.",
+          "readOnly": true
+        }
+      },
+      "required": [
+        "primaryEndpoints"
+      ]
     },
     "StorageAccountListKeysResult": {
       "type": "object",
