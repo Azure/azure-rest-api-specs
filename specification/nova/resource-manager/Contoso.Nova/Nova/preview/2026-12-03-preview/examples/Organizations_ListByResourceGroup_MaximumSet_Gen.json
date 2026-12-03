@@ -1,0 +1,81 @@
+{
+  "title": "Organizations_ListByResourceGroup_MaximumSet",
+  "operationId": "Organizations_ListByResourceGroup",
+  "parameters": {
+    "api-version": "2026-12-03-preview",
+    "subscriptionId": "3f2504e0-4f89-11d3-9a0c-0305e82c3301",
+    "resourceGroupName": "rg-contoso-nova"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "value": [
+          {
+            "properties": {
+              "marketplace": {
+                "subscriptionId": "d6a1c8e2-7b3f-4c59-9e14-2f8b6a0c3d71",
+                "subscriptionStatus": "Subscribed",
+                "saasResourceId": "/subscriptions/3f2504e0-4f89-11d3-9a0c-0305e82c3301/resourceGroups/rg-contoso-nova/providers/Microsoft.SaaS/resources/contosoNovaSaaS",
+                "offerDetails": {
+                  "publisherId": "contoso",
+                  "offerId": "contoso-nova",
+                  "planId": "nova-standard",
+                  "planName": "Contoso Nova Standard",
+                  "termUnit": "P1M",
+                  "termId": "gmz7xq9ge3py"
+                }
+              },
+              "user": {
+                "firstName": "John",
+                "lastName": "Doe",
+                "emailAddress": "john.doe@contoso.com",
+                "upn": "john.doe@contoso.com",
+                "phoneNumber": "+1-425-555-1234"
+              },
+              "provisioningState": "Succeeded",
+              "partnerProperties": {
+                "description": "Contoso Nova organization for production workloads"
+              },
+              "singleSignOnProperties": {
+                "type": "Saml",
+                "state": "Enable",
+                "enterpriseAppId": "8c4f2a1e-3b5d-4e7f-9a2c-6d1e0b3f5a87",
+                "url": "https://nova.contoso.com/sso/saml",
+                "aadDomains": [
+                  "contoso.com"
+                ]
+              }
+            },
+            "identity": {
+              "principalId": "2b7e4c1d-9f3a-4e8b-a5d6-1c0f7e2b3a94",
+              "tenantId": "72f988bf-86f1-41af-91ab-2d7cd011db47",
+              "type": "UserAssigned",
+              "userAssignedIdentities": {
+                "key8531": {
+                  "principalId": "5e9c7a3b-2d4f-4a1e-8b6c-0f3d2e1a9b47",
+                  "clientId": "a4d3e2f1-6b5c-4d7e-8f9a-0b1c2d3e4f56"
+                }
+              }
+            },
+            "tags": {
+              "key5733": "production"
+            },
+            "location": "eastus",
+            "id": "/subscriptions/3f2504e0-4f89-11d3-9a0c-0305e82c3301/resourceGroups/rg-contoso-nova/providers/Contoso.Nova/organizations/contosoNovaOrg",
+            "name": "contosoNovaOrg",
+            "type": "Contoso.Nova/organizations",
+            "systemData": {
+              "createdBy": "john.doe@contoso.com",
+              "createdByType": "User",
+              "createdAt": "2026-12-03T18:33:30.698Z",
+              "lastModifiedBy": "john.doe@contoso.com",
+              "lastModifiedByType": "User",
+              "lastModifiedAt": "2026-12-03T18:33:30.699Z"
+            }
+          }
+        ],
+        "nextLink": "https://management.azure.com/subscriptions/3f2504e0-4f89-11d3-9a0c-0305e82c3301/resourceGroups/rg-contoso-nova/providers/Contoso.Nova/organizations?api-version=2026-12-03-preview&$skipToken=page2"
+      }
+    }
+  }
+}
