@@ -175,6 +175,15 @@ input-file:
   - stable/2027-03-07/blob.json
 ```
 
+### Tag: package-2027-05
+
+These settings apply only when `--tag=package-2027-05` is specified on the command line.
+
+```yaml $(tag) == 'package-2027-05'
+input-file:
+  - stable/2027-05-07/blob.json
+```
+
 ### Tag: package-2025-11-tsp
 
 These settings apply only when `--tag=package-2025-11-tsp` is specified on the command line.
