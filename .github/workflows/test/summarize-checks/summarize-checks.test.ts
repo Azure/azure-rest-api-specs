@@ -475,7 +475,7 @@ describe("ARM review label handoff", () => {
               return Promise.resolve({
                 data: {
                   artifacts: [
-                    { id: 7011, name: "typespec-suppressions-report", size_in_bytes: 512 },
+                    { id: 7011, name: "typespec-suppressions-report.json", size_in_bytes: 512 },
                     { id: 7012, name: "job-summary" },
                   ],
                 },
@@ -504,24 +504,20 @@ describe("ARM review label handoff", () => {
         );
         github.rest.actions.downloadArtifact.mockResolvedValue({
           data: Buffer.from(
-            zipSync({
-              "typespec-suppressions-report.json": strToU8(
-                JSON.stringify({
-                  requiresApproval: true,
-                  newSuppressions: [
-                    {
-                      specPath: "specification/demo",
-                      sourceKind: "inline",
-                      ruleName: "@azure-tools/typespec-azure-core/no-rpc-path-params",
-                      justification: "needed",
-                      sourceFile: "specification/demo/main.tsp",
-                      anchorPath: "namespace:Demo/op:get",
-                      location: { line: 10, column: 1 },
-                      rawText: "#suppress",
-                    },
-                  ],
-                }),
-              ),
+            JSON.stringify({
+              requiresApproval: true,
+              newSuppressions: [
+                {
+                  specPath: "specification/demo",
+                  sourceKind: "inline",
+                  ruleName: "@azure-tools/typespec-azure-core/no-rpc-path-params",
+                  justification: "needed",
+                  sourceFile: "specification/demo/main.tsp",
+                  anchorPath: "namespace:Demo/op:get",
+                  location: { line: 10, column: 1 },
+                  rawText: "#suppress",
+                },
+              ],
             }),
           ),
         });

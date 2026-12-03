@@ -15,12 +15,12 @@ import type {
   WorkflowRuns,
 } from "@azure-tools/github-core/github";
 import { removeLabelIfPresent } from "@azure-tools/github-core/label";
-import { CheckConclusion, CheckStatus, PER_PAGE_MAX } from "../../../shared/src/github.ts";
-import { byDate, invert } from "../../../shared/src/sort.ts";
+import { CheckConclusion, CheckStatus } from "../../../shared/src/github.ts";
 import {
   TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
   TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
 } from "../label.ts";
+import { findLatestWorkflowRun, matchesWorkflowName } from "../set-status.ts";
 import type { RunArtifactMetadata } from "../summarize-checks/breaking-change-labels.ts";
 
 /*
@@ -31,8 +31,6 @@ import type { RunArtifactMetadata } from "../summarize-checks/breaking-change-la
   labels, and commit statuses share one PR snapshot, comments cache, and
   workflow-run inventory.
 */
-
-export type WorkflowRunInfo = WorkflowRuns[0];
 
 const SuppressionRuleMetadataSchema = z
   .object({
@@ -155,11 +153,18 @@ export function parseSuppressionsStateMetadata(
   };
 }
 
-function matchesSuppressionsWorkflow(workflowName: string | null | undefined): boolean {
-  return (
-    workflowName === TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME ||
-    workflowName === `[TEST-IGNORE] ${TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME}`
-  );
+function pickLatestArtifact(
+  artifacts: ReadonlyArray<RunArtifactMetadata>,
+  name: string,
+): RunArtifactMetadata | undefined {
+  return artifacts
+    .filter((item) => item.name === name && !item.expired)
+    .sort((left, right) => {
+      const dateDiff =
+        new Date(right.updated_at || "1970").getTime() -
+        new Date(left.updated_at || "1970").getTime();
+      return dateDiff !== 0 ? dateDiff : (right.id ?? 0) - (left.id ?? 0);
+    })[0];
 }
 
 function extractBoundedReportFromZip(
@@ -241,6 +246,8 @@ function extractBoundedReportFromZip(
 
 /**
  * Downloads and parses the bounded TypeSpec suppressions report artifact for a workflow run.
+ * Prefers the raw `typespec-suppressions-report.json` (`archive: false`) artifact and falls
+ * back to the legacy ZIP artifact for in-flight PRs uploaded prior to the migration.
  * Returns `undefined` when no non-expired report artifact exists on the run.
  */
 async function downloadSuppressionsReport(
@@ -249,36 +256,26 @@ async function downloadSuppressionsReport(
   owner: string,
   repo: string,
   runId: number,
-  listRunArtifacts?: (runId: number) => Promise<ReadonlyArray<RunArtifactMetadata>>,
+  listRunArtifacts: (runId: number) => Promise<ReadonlyArray<RunArtifactMetadata>>,
 ): Promise<TypeSpecSuppressionsReport | undefined> {
-  const artifacts = listRunArtifacts
-    ? await listRunArtifacts(runId)
-    : ((await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
-        owner,
-        repo,
-        run_id: runId,
-        name: TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME,
-        per_page: PER_PAGE_MAX,
-      })) as RunArtifactMetadata[]);
-
-  const artifact = artifacts
-    .filter((item) => item.name === TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME && !item.expired)
-    .sort((left, right) => {
-      const dateDiff =
-        new Date(right.updated_at || "1970").getTime() -
-        new Date(left.updated_at || "1970").getTime();
-      return dateDiff !== 0 ? dateDiff : (right.id ?? 0) - (left.id ?? 0);
-    })[0];
+  const artifacts = await listRunArtifacts(runId);
+  const rawArtifact = pickLatestArtifact(artifacts, TYPESPEC_SUPPRESSIONS_REPORT_FILE_NAME);
+  // Legacy ZIP fallback for in-flight PRs uploaded before archive: false; remove after migration.
+  const artifact =
+    rawArtifact ?? pickLatestArtifact(artifacts, TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME);
 
   if (!artifact?.id) {
     return undefined;
   }
-  if (
-    typeof artifact.size_in_bytes === "number" &&
-    artifact.size_in_bytes > MAX_SUPPRESSIONS_REPORT_ARCHIVE_BYTES
-  ) {
+
+  const isRawJson = Boolean(rawArtifact);
+  const maxDownloadBytes = isRawJson
+    ? MAX_SUPPRESSIONS_REPORT_JSON_BYTES
+    : MAX_SUPPRESSIONS_REPORT_ARCHIVE_BYTES;
+
+  if (typeof artifact.size_in_bytes === "number" && artifact.size_in_bytes > maxDownloadBytes) {
     throw new Error(
-      `Artifact '${TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME}' (${artifact.size_in_bytes} bytes) exceeds maximum size of ${MAX_SUPPRESSIONS_REPORT_ARCHIVE_BYTES} bytes`,
+      `Artifact '${artifact.name}' (${artifact.size_in_bytes} bytes) exceeds maximum size of ${maxDownloadBytes} bytes`,
     );
   }
 
@@ -286,33 +283,43 @@ async function downloadSuppressionsReport(
     owner,
     repo,
     artifact_id: artifact.id,
+    // The REST API uses "zip" for both raw (archive: false) and archived artifacts.
     archive_format: "zip",
     request: { parseSuccessResponseBody: false },
   });
 
-  let zipBytes: Uint8Array;
+  let payloadBytes: Uint8Array;
   if (download.data instanceof Uint8Array) {
-    zipBytes = download.data;
+    if (download.data.byteLength > maxDownloadBytes) {
+      throw new Error(
+        `Artifact '${artifact.name}' (${download.data.byteLength} bytes) exceeds maximum size of ${maxDownloadBytes} bytes`,
+      );
+    }
+    payloadBytes = download.data;
   } else if (download.data instanceof ArrayBuffer) {
-    zipBytes = new Uint8Array(download.data);
+    if (download.data.byteLength > maxDownloadBytes) {
+      throw new Error(
+        `Artifact '${artifact.name}' (${download.data.byteLength} bytes) exceeds maximum size of ${maxDownloadBytes} bytes`,
+      );
+    }
+    payloadBytes = new Uint8Array(download.data);
   } else if (download.data instanceof ReadableStream) {
-    zipBytes = await readResponseBytesWithLimit(
-      new Response(download.data),
-      MAX_SUPPRESSIONS_REPORT_ARCHIVE_BYTES,
-    );
+    payloadBytes = await readResponseBytesWithLimit(new Response(download.data), maxDownloadBytes);
   } else {
     throw new Error(`Unexpected download payload for artifact ID: ${artifact.id}`);
   }
 
   core.info(
-    `Downloaded ${TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME} artifact ID: ${artifact.id} (${zipBytes.byteLength} bytes)`,
+    `Downloaded ${artifact.name} artifact ID: ${artifact.id} (${payloadBytes.byteLength} bytes)`,
   );
 
-  const rawJson = extractBoundedReportFromZip(
-    zipBytes,
-    MAX_SUPPRESSIONS_REPORT_ARCHIVE_BYTES,
-    MAX_SUPPRESSIONS_REPORT_JSON_BYTES,
-  );
+  const rawJson = isRawJson
+    ? new TextDecoder("utf-8", { fatal: true }).decode(payloadBytes)
+    : extractBoundedReportFromZip(
+        payloadBytes,
+        MAX_SUPPRESSIONS_REPORT_ARCHIVE_BYTES,
+        MAX_SUPPRESSIONS_REPORT_JSON_BYTES,
+      );
   return TypeSpecSuppressionsReportSchema.parse(JSON.parse(rawJson));
 }
 
@@ -565,80 +572,15 @@ export function renderSuppressionsCommentBody(
   return sectionLines.join("\n");
 }
 
-export async function shouldInvalidateSuppressionApproval(
-  github: GitHub,
-  core: Core,
-  owner: string,
-  repo: string,
-  pullNumber: number,
-  currentRun: WorkflowRunInfo,
-  currentReport: TypeSpecSuppressionsReport,
-): Promise<boolean> {
-  const workflowRuns = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
-    owner,
-    repo,
-    event: "pull_request",
-    branch: currentRun.head_branch ?? undefined,
-    per_page: PER_PAGE_MAX,
-  });
-
-  const previousRuns = workflowRuns
-    .filter(
-      (run) =>
-        run.id !== currentRun.id &&
-        run.status === CheckStatus.COMPLETED &&
-        run.head_branch === currentRun.head_branch &&
-        (!currentRun.head_repository?.id ||
-          !run.head_repository?.id ||
-          run.head_repository.id === currentRun.head_repository.id) &&
-        matchesSuppressionsWorkflow(run.name) &&
-        (!run.pull_requests?.length ||
-          run.pull_requests.some((pullRequest) => pullRequest.number === pullNumber)),
-    )
-    .sort(invert(byDate((run) => run.updated_at)));
-
-  for (const previousRun of previousRuns) {
-    try {
-      const previousReport = await downloadSuppressionsReport(
-        github,
-        core,
-        owner,
-        repo,
-        previousRun.id,
-      );
-      if (!previousReport) {
-        continue;
-      }
-      const changed =
-        getSuppressionApprovalFingerprint(previousReport) !==
-        getSuppressionApprovalFingerprint(currentReport);
-      core.info(
-        `TypeSpec suppression approval content ${changed ? "changed" : "did not change"} between workflow runs ${previousRun.id} and ${currentRun.id}.`,
-      );
-      return changed;
-    } catch (error) {
-      core.warning(
-        `Unable to compare TypeSpec suppression report from workflow run ${previousRun.id}: ${
-          error instanceof Error ? error.message : String(error)
-        }`,
-      );
-    }
-  }
-
-  core.info(
-    `No previous TypeSpec suppression report was available for ${owner}/${repo}#${pullNumber}; invalidating approval.`,
-  );
-  return true;
-}
-
 /**
  * Reconciles the TypeSpec suppressions sticky comment, `typespec-suppressions-review-required`
  * label, and trusted digest-based stale-approval invalidation for `head_sha`.
  *
- * Uses the same latest-run selection as `set-status.ts`, tracks `run_attempt` in bot-owned
- * comment metadata so reruns are re-verified, skips artifact downloads on clean PRs and
- * steady-state runs, preserves pre-migration approvals on unrelated triggers, and isolates
- * label/comment write failures while failing closed on unverified or invalidated overrides.
+ * Uses the shared workflow-run selector from `set-status.ts`, tracks `run_attempt` and approval
+ * digest in bot-owned comment metadata so reruns are re-verified, skips artifact downloads on
+ * clean PRs and steady-state runs, and isolates label/comment write failures while failing closed
+ * on unverified or invalidated overrides (returning before advancing comment state if stale
+ * approval removal fails).
  */
 export async function reconcileTypeSpecSuppressions({
   github,
@@ -669,15 +611,14 @@ export async function reconcileTypeSpecSuppressions({
   const hasReviewRequiredLabel = labels.includes(TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL);
   const isSuppressionsWorkflowTrigger =
     context?.eventName === "workflow_run" &&
-    matchesSuppressionsWorkflow(
+    matchesWorkflowName(
       (context.payload as WebhookEvent<"workflow-run">).workflow_run?.name,
+      TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME,
     );
 
   // Pick the latest run overall (matching set-status.ts) so an older completed run cannot
   // masquerade as the current head's analysis while a rerun is in progress or cancelled.
-  const latestRun = workflowRuns
-    .filter((run) => matchesSuppressionsWorkflow(run.name))
-    .sort(invert(byDate((run) => run.updated_at || "1970")))[0];
+  const latestRun = findLatestWorkflowRun(workflowRuns, TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME);
 
   if (
     !latestRun ||
@@ -769,33 +710,24 @@ export async function reconcileTypeSpecSuppressions({
 
   let invalidateApproval = false;
   if (hasApprovedLabel) {
-    if (priorState?.runId === latestRun.id && priorState.attempt === currentAttempt) {
-      invalidateApproval = false;
-    } else if (priorState?.digest) {
-      invalidateApproval = priorState.digest !== digest;
+    const sameRunAttempt =
+      priorState?.runId === latestRun.id && priorState.attempt === currentAttempt;
+    const sameDigest = priorState?.digest === digest;
+    if (!sameRunAttempt && !sameDigest) {
+      invalidateApproval = true;
       core.info(
-        `TypeSpec suppression approval digest ${invalidateApproval ? "changed" : "did not change"} from previous bot state for run ${latestRun.id} attempt ${currentAttempt}.`,
+        priorState?.digest
+          ? `TypeSpec suppression approval digest changed from previous bot state for run ${latestRun.id} attempt ${currentAttempt}.`
+          : `No prior bot approval digest recorded for ${owner}/${repo}#${issueNumber}; invalidating approval for run ${latestRun.id} attempt ${currentAttempt}.`,
       );
-    } else if (isSuppressionsWorkflowTrigger) {
-      // Pre-migration comments have no state metadata; only run the historical run-to-run
-      // comparison on TypeSpec Suppressions' own workflow_run so unrelated events never revoke
-      // existing approvals at cutover.
-      invalidateApproval = await shouldInvalidateSuppressionApproval(
-        github,
-        core,
-        owner,
-        repo,
-        issueNumber,
-        latestRun,
-        report,
+    } else if (!sameRunAttempt) {
+      core.info(
+        `TypeSpec suppression approval digest did not change from previous bot state for run ${latestRun.id} attempt ${currentAttempt}.`,
       );
     }
   }
 
-  let unverifiedOverride = false;
   if (invalidateApproval) {
-    // Always fail closed on a known-stale approval even if removing the label fails.
-    unverifiedOverride = true;
     try {
       core.info(
         `Removing ${TYPESPEC_SUPPRESSIONS_APPROVED_LABEL} label because the approval-relevant analysis changed on ${owner}/${repo}#${issueNumber}.`,
@@ -811,11 +743,13 @@ export async function reconcileTypeSpecSuppressions({
       if (idx !== -1) {
         labels.splice(idx, 1);
       }
-      unverifiedOverride = false;
     } catch (error) {
       const err = error instanceof Error ? error : new Error(String(error));
       core.error(`Failed to remove stale ${TYPESPEC_SUPPRESSIONS_APPROVED_LABEL}: ${err.message}`);
       errors.push(err);
+      // Return before mutating review-required or advancing comment state so the comment retains
+      // its previous (runId, attempt, digest) and the next reconciliation retries removal.
+      return { labels, unverifiedOverride: true, errors };
     }
   }
 
@@ -905,5 +839,5 @@ export async function reconcileTypeSpecSuppressions({
     errors.push(err);
   }
 
-  return { labels, unverifiedOverride, errors };
+  return { labels, unverifiedOverride: false, errors };
 }

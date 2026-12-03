@@ -27,7 +27,19 @@ import {
 
 const mockCore = createMockCore();
 
-function mockReportDownload(report: unknown): { data: Buffer } {
+function mockRawReportDownload(report: unknown): { data: ReadableStream<Uint8Array> } {
+  const bytes = new TextEncoder().encode(JSON.stringify(report));
+  return {
+    data: new ReadableStream({
+      start(controller) {
+        controller.enqueue(bytes);
+        controller.close();
+      },
+    }),
+  };
+}
+
+function mockLegacyZipReportDownload(report: unknown): { data: Buffer } {
   return {
     data: Buffer.from(
       zipSync({
@@ -255,11 +267,66 @@ describe("reconcileTypeSpecSuppressions", () => {
       commentsCache: createIssueCommentsCache(github, "test-owner", "test-repo", 42),
       listRunArtifacts: () =>
         Promise.resolve([
-          { id: 1, name: TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME, size_in_bytes: 512 },
+          { id: 1, name: TYPESPEC_SUPPRESSIONS_REPORT_FILE_NAME, size_in_bytes: 512 },
         ]),
       ...overrides,
     });
   }
+
+  it("loads raw JSON artifacts directly and falls back to legacy ZIP artifacts", async () => {
+    const report = makeSuppressionReport("needs review");
+
+    // 1. Prefers raw typespec-suppressions-report.json when both raw and legacy ZIP exist.
+    const githubRaw = createMockGithub();
+    githubRaw.rest.issues.listComments.mockResolvedValue({ data: [] });
+    githubRaw.rest.actions.downloadArtifact.mockResolvedValue(mockRawReportDownload(report));
+
+    const rawResult = await runReconcile(githubRaw, {
+      listRunArtifacts: () =>
+        Promise.resolve([
+          { id: 10, name: TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME, size_in_bytes: 512 },
+          { id: 11, name: TYPESPEC_SUPPRESSIONS_REPORT_FILE_NAME, size_in_bytes: 512 },
+        ]),
+    });
+
+    expect(rawResult).toEqual({
+      labels: [TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL],
+      unverifiedOverride: false,
+      errors: [],
+    });
+    expect(githubRaw.rest.actions.downloadArtifact).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        artifact_id: 11,
+        request: { parseSuccessResponseBody: false },
+      }),
+    );
+    expect(githubRaw.rest.issues.createComment).toHaveBeenCalledTimes(1);
+
+    // 2. Falls back to legacy ZIP artifact when raw JSON artifact is absent.
+    const githubZip = createMockGithub();
+    githubZip.rest.issues.listComments.mockResolvedValue({ data: [] });
+    githubZip.rest.actions.downloadArtifact.mockResolvedValue(mockLegacyZipReportDownload(report));
+
+    const zipResult = await runReconcile(githubZip, {
+      listRunArtifacts: () =>
+        Promise.resolve([
+          { id: 20, name: TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME, size_in_bytes: 512 },
+        ]),
+    });
+
+    expect(zipResult).toEqual({
+      labels: [TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL],
+      unverifiedOverride: false,
+      errors: [],
+    });
+    expect(githubZip.rest.actions.downloadArtifact).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        artifact_id: 20,
+        request: { parseSuccessResponseBody: false },
+      }),
+    );
+    expect(githubZip.rest.issues.createComment).toHaveBeenCalledTimes(1);
+  });
 
   it("skips artifact listing and download on clean PRs with no prior comment or labels", async () => {
     const github = createMockGithub();
@@ -280,9 +347,9 @@ describe("reconcileTypeSpecSuppressions", () => {
     expect(github.rest.issues.createComment).not.toHaveBeenCalled();
   });
 
-  it("preserves existing pre-migration approval on unrelated events and backfills state metadata", async () => {
+  it("invalidates legacy approved comment without state metadata on any trigger without listing historical runs", async () => {
     const github = createMockGithub();
-    const report = makeSuppressionReport("approved before migration");
+    const report = makeSuppressionReport("legacy suppression");
     github.rest.issues.listComments.mockResolvedValue({
       data: [
         {
@@ -292,7 +359,7 @@ describe("reconcileTypeSpecSuppressions", () => {
         },
       ],
     });
-    github.rest.actions.downloadArtifact.mockResolvedValue(mockReportDownload(report));
+    github.rest.actions.downloadArtifact.mockResolvedValue(mockRawReportDownload(report));
 
     const lintDiffContext = Object.assign(createMockContext(), {
       eventName: "workflow_run",
@@ -310,37 +377,46 @@ describe("reconcileTypeSpecSuppressions", () => {
       context: lintDiffContext,
     });
 
-    expect(result.unverifiedOverride).toBe(false);
-    expect(result.labels).toContain(TYPESPEC_SUPPRESSIONS_APPROVED_LABEL);
-    expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+    expect(result).toEqual({
+      labels: [TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL],
+      unverifiedOverride: false,
+      errors: [],
+    });
+    expect(github.rest.issues.removeLabel).toHaveBeenCalledExactlyOnceWith({
+      owner: "test-owner",
+      repo: "test-repo",
+      issue_number: 42,
+      name: TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+    });
     expect(github.rest.actions.listWorkflowRunsForRepo).not.toHaveBeenCalled();
     const updatedBody = (github.rest.issues.updateComment.mock.calls[0][0] as { body: string })
       .body;
-    expect(updatedBody).toContain("✅ Approved");
+    expect(updatedBody).toContain("❌ Approval required");
     expect(updatedBody).toContain(
-      `run=300;attempt=1;digest=${getSuppressionApprovalDigest(report)};approved=true;resolved=false`,
+      `run=300;attempt=1;digest=${getSuppressionApprovalDigest(report)};approved=false;resolved=false`,
     );
   });
 
-  it("invalidates approval on digest change, preserves unchanged digest on a new run, and skips downloads in steady state", async () => {
+  it("preserves approval on same run and unchanged digest, invalidates on digest change, and skips downloads in steady state", async () => {
     const oldReport = makeSuppressionReport("old reason");
     const newReport = makeSuppressionReport("changed reason");
     const oldDigest = getSuppressionApprovalDigest(oldReport);
 
-    // 1. Digest changed on newer run 301 (triggered by unrelated workflow) -> invalidates approval.
-    const github1 = createMockGithub();
-    github1.rest.issues.listComments.mockResolvedValue({
+    // 1. Pending bot comment (approved=false) -> reviewer applies approved label on same (300, 1)
+    //    -> preserves approval and updates comment state to approved=true.
+    const githubApprove = createMockGithub();
+    githubApprove.rest.issues.listComments.mockResolvedValue({
       data: [
         {
           id: 50,
           user: { login: "github-actions[bot]", type: "Bot" },
           body: [
-            "Old comment",
+            "Pending comment",
             formatSuppressionsStateMetadata({
               runId: 300,
               attempt: 1,
               digest: oldDigest,
-              approved: true,
+              approved: false,
               resolved: false,
             }),
             `<!-- ${TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER} -->`,
@@ -348,24 +424,25 @@ describe("reconcileTypeSpecSuppressions", () => {
         },
       ],
     });
-    github1.rest.actions.downloadArtifact.mockResolvedValue(mockReportDownload(newReport));
+    githubApprove.rest.actions.downloadArtifact.mockResolvedValue(mockRawReportDownload(oldReport));
 
-    const changed = await runReconcile(github1, {
-      workflowRuns: [makeSuppressionsRun({ id: 301 })],
+    const approved = await runReconcile(githubApprove, {
+      workflowRuns: [makeSuppressionsRun({ id: 300, run_attempt: 1 })],
       currentLabels: [
         TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
         TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
       ],
     });
-
-    expect(changed.unverifiedOverride).toBe(false);
-    expect(changed.labels).toEqual([TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL]);
-    expect(github1.rest.issues.removeLabel).toHaveBeenCalledExactlyOnceWith({
-      owner: "test-owner",
-      repo: "test-repo",
-      issue_number: 42,
-      name: TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
-    });
+    expect(approved.unverifiedOverride).toBe(false);
+    expect(approved.labels).toContain(TYPESPEC_SUPPRESSIONS_APPROVED_LABEL);
+    expect(githubApprove.rest.issues.removeLabel).not.toHaveBeenCalled();
+    const approvedBody = (
+      githubApprove.rest.issues.updateComment.mock.calls[0][0] as { body: string }
+    ).body;
+    expect(approvedBody).toContain("✅ Approved");
+    expect(approvedBody).toContain(
+      `run=300;attempt=1;digest=${oldDigest};approved=true;resolved=false`,
+    );
 
     // 2. Newer run 302 with UNCHANGED digest -> preserves approval.
     const github2 = createMockGithub();
@@ -388,7 +465,7 @@ describe("reconcileTypeSpecSuppressions", () => {
         },
       ],
     });
-    github2.rest.actions.downloadArtifact.mockResolvedValue(mockReportDownload(oldReport));
+    github2.rest.actions.downloadArtifact.mockResolvedValue(mockRawReportDownload(oldReport));
 
     const unchanged = await runReconcile(github2, {
       workflowRuns: [makeSuppressionsRun({ id: 302 })],
@@ -402,9 +479,49 @@ describe("reconcileTypeSpecSuppressions", () => {
     expect(unchanged.labels).toContain(TYPESPEC_SUPPRESSIONS_APPROVED_LABEL);
     expect(github2.rest.issues.removeLabel).not.toHaveBeenCalled();
 
-    // 3. Steady-state same run 300 attempt 1 -> skips artifact download completely.
+    // 3. Digest changed on newer run 303 -> invalidates approval.
     const github3 = createMockGithub();
     github3.rest.issues.listComments.mockResolvedValue({
+      data: [
+        {
+          id: 50,
+          user: { login: "github-actions[bot]", type: "Bot" },
+          body: [
+            "Approved comment",
+            formatSuppressionsStateMetadata({
+              runId: 302,
+              attempt: 1,
+              digest: oldDigest,
+              approved: true,
+              resolved: false,
+            }),
+            `<!-- ${TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER} -->`,
+          ].join("\n"),
+        },
+      ],
+    });
+    github3.rest.actions.downloadArtifact.mockResolvedValue(mockRawReportDownload(newReport));
+
+    const changed = await runReconcile(github3, {
+      workflowRuns: [makeSuppressionsRun({ id: 303 })],
+      currentLabels: [
+        TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+        TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
+      ],
+    });
+
+    expect(changed.unverifiedOverride).toBe(false);
+    expect(changed.labels).toEqual([TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL]);
+    expect(github3.rest.issues.removeLabel).toHaveBeenCalledExactlyOnceWith({
+      owner: "test-owner",
+      repo: "test-repo",
+      issue_number: 42,
+      name: TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+    });
+
+    // 4. Steady-state same run 300 attempt 1 -> skips artifact download completely.
+    const github4 = createMockGithub();
+    github4.rest.issues.listComments.mockResolvedValue({
       data: [
         {
           id: 50,
@@ -423,7 +540,7 @@ describe("reconcileTypeSpecSuppressions", () => {
         },
       ],
     });
-    const steady = await runReconcile(github3, {
+    const steady = await runReconcile(github4, {
       workflowRuns: [makeSuppressionsRun({ id: 300, run_attempt: 1 })],
       currentLabels: [
         TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
@@ -431,7 +548,7 @@ describe("reconcileTypeSpecSuppressions", () => {
       ],
     });
     expect(steady.unverifiedOverride).toBe(false);
-    expect(github3.rest.actions.downloadArtifact).not.toHaveBeenCalled();
+    expect(github4.rest.actions.downloadArtifact).not.toHaveBeenCalled();
   });
 
   it("re-verifies rerun attempt 2 even when run ID matches attempt 1", async () => {
@@ -457,7 +574,7 @@ describe("reconcileTypeSpecSuppressions", () => {
         },
       ],
     });
-    github.rest.actions.downloadArtifact.mockResolvedValue(mockReportDownload(attempt2Report));
+    github.rest.actions.downloadArtifact.mockResolvedValue(mockRawReportDownload(attempt2Report));
 
     const result = await runReconcile(github, {
       workflowRuns: [makeSuppressionsRun({ id: 300, run_attempt: 2 })],
@@ -486,7 +603,7 @@ describe("reconcileTypeSpecSuppressions", () => {
       ],
     });
     github.rest.actions.downloadArtifact.mockResolvedValue(
-      mockReportDownload(makeSuppressionReport("", false)),
+      mockRawReportDownload(makeSuppressionReport("", false)),
     );
 
     const result = await runReconcile(github, {
@@ -508,7 +625,7 @@ describe("reconcileTypeSpecSuppressions", () => {
     expect(github.rest.issues.createComment).not.toHaveBeenCalled();
   });
 
-  it("fails closed on cancelled runs, malformed reports, and failed stale-approval removal", async () => {
+  it("fails closed on cancelled runs and malformed reports", async () => {
     // 1. Cancelled run with approved label -> unverifiedOverride: true.
     const githubCancelled = createMockGithub();
     const cancelled = await runReconcile(githubCancelled, {
@@ -520,48 +637,88 @@ describe("reconcileTypeSpecSuppressions", () => {
     // 2. Malformed JSON report missing requiresApproval -> fails closed + reports error.
     const githubMalformed = createMockGithub();
     githubMalformed.rest.issues.listComments.mockResolvedValue({ data: [] });
-    githubMalformed.rest.actions.downloadArtifact.mockResolvedValue(mockReportDownload({}));
+    githubMalformed.rest.actions.downloadArtifact.mockResolvedValue(mockRawReportDownload({}));
     const malformed = await runReconcile(githubMalformed, {
       currentLabels: [TYPESPEC_SUPPRESSIONS_APPROVED_LABEL],
     });
     expect(malformed.unverifiedOverride).toBe(true);
     expect(malformed.errors).toHaveLength(1);
+  });
 
-    // 3. Stale approval removal fails -> stays fail-closed (unverifiedOverride: true) and reports error.
-    const githubRemoveFail = createMockGithub();
+  it("does not advance comment state when stale-approval removal fails and retries removal on the next reconciliation", async () => {
     const oldDigest = getSuppressionApprovalDigest(makeSuppressionReport("old"));
-    githubRemoveFail.rest.issues.listComments.mockResolvedValue({
-      data: [
-        {
-          id: 50,
-          user: { login: "github-actions[bot]", type: "Bot" },
-          body: [
-            "Old comment",
-            formatSuppressionsStateMetadata({
-              runId: 299,
-              attempt: 1,
-              digest: oldDigest,
-              approved: true,
-              resolved: false,
-            }),
-            `<!-- ${TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER} -->`,
-          ].join("\n"),
-        },
-      ],
-    });
-    githubRemoveFail.rest.actions.downloadArtifact.mockResolvedValue(
-      mockReportDownload(makeSuppressionReport("changed")),
-    );
-    githubRemoveFail.rest.issues.removeLabel.mockRejectedValue(new Error("GitHub 500"));
+    const changedReport = makeSuppressionReport("changed");
+    const changedDigest = getSuppressionApprovalDigest(changedReport);
 
-    const removeFail = await runReconcile(githubRemoveFail, {
+    let storedCommentBody = [
+      "Old comment",
+      formatSuppressionsStateMetadata({
+        runId: 299,
+        attempt: 1,
+        digest: oldDigest,
+        approved: true,
+        resolved: false,
+      }),
+      `<!-- ${TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER} -->`,
+    ].join("\n");
+
+    const github = createMockGithub();
+    github.rest.issues.listComments.mockImplementation(() =>
+      Promise.resolve({
+        data: [
+          {
+            id: 50,
+            user: { login: "github-actions[bot]", type: "Bot" },
+            body: storedCommentBody,
+          },
+        ],
+      }),
+    );
+    github.rest.issues.updateComment.mockImplementation(({ body }: { body: string }) => {
+      storedCommentBody = body;
+      return Promise.resolve({ data: { id: 50, body } });
+    });
+    github.rest.actions.downloadArtifact.mockImplementation(() =>
+      Promise.resolve(mockRawReportDownload(changedReport)),
+    );
+
+    // First reconciliation: removeLabel fails -> fails closed and leaves prior comment untouched.
+    github.rest.issues.removeLabel.mockRejectedValueOnce(new Error("GitHub 500"));
+    const first = await runReconcile(github, {
       workflowRuns: [makeSuppressionsRun({ id: 300 })],
       currentLabels: [
         TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
         TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
       ],
     });
-    expect(removeFail.unverifiedOverride).toBe(true);
-    expect(removeFail.errors.map((e) => e.message)).toEqual(["GitHub 500"]);
+
+    expect(first.unverifiedOverride).toBe(true);
+    expect(first.labels).toEqual([
+      TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+      TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
+    ]);
+    expect(first.errors.map((e) => e.message)).toEqual(["GitHub 500"]);
+    expect(github.rest.issues.updateComment).not.toHaveBeenCalled();
+    expect(github.rest.issues.createComment).not.toHaveBeenCalled();
+    expect(storedCommentBody).toContain(`run=299;attempt=1;digest=${oldDigest};approved=true`);
+
+    // Second reconciliation: retries removeLabel, succeeds, updates comment to pending, clears unverifiedOverride.
+    github.rest.issues.removeLabel.mockResolvedValueOnce({ data: [] });
+    const second = await runReconcile(github, {
+      workflowRuns: [makeSuppressionsRun({ id: 300 })],
+      currentLabels: first.labels,
+    });
+
+    expect(second).toEqual({
+      labels: [TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL],
+      unverifiedOverride: false,
+      errors: [],
+    });
+    expect(github.rest.issues.removeLabel).toHaveBeenCalledTimes(2);
+    expect(github.rest.issues.updateComment).toHaveBeenCalledTimes(1);
+    expect(storedCommentBody).toContain("❌ Approval required");
+    expect(storedCommentBody).toContain(
+      `run=300;attempt=1;digest=${changedDigest};approved=false;resolved=false`,
+    );
   });
 });
