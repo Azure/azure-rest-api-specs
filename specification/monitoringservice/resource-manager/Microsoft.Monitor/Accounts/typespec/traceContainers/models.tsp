@@ -49,6 +49,7 @@ namespace Microsoft.Monitor {
     /**
      * The number of days for which the traces are retained. Value must be between 4 and 730 days.
      */
+    @removed(Versions.v2026_12_03_preview)
     @minValue(4)
     @maxValue(730)
     traceRetentionInDays: int32;
