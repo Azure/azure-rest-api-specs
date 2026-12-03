@@ -1,6 +1,6 @@
 parameters:
   "service-dir":
-    default: "sdk/saas"
+    default: "sdk/marketplace"
 emit:
   - "@azure-tools/typespec-autorest"
 options:
@@ -14,7 +14,6 @@ options:
     arm-types-dir: "{project-root}/../../../../common-types/resource-management"
   "@azure-tools/typespec-java":
     flavor: azure
-    service-dir: "sdk/marketplace"
     emitter-output-dir: "{output-dir}/{service-dir}/azure-resourcemanager-marketplace-saas"
     namespace: "com.azure.resourcemanager.marketplace.saas"
     service-name: "SaaS"
@@ -25,9 +24,9 @@ options:
     package-details:
       name: "@azure/arm-marketplacesaas"
   "@azure-tools/typespec-go":
-    service-dir: "sdk/resourcemanager/marketplacesaas"
-    emitter-output-dir: "{output-dir}/{service-dir}/arm-marketplacesaas"
-    module: "github.com/Azure/azure-sdk-for-go/{service-dir}/arm-marketplacesaas"
+    service-dir: "sdk/resourcemanager/marketplace"
+    emitter-output-dir: "{output-dir}/{service-dir}/armmarketplacesaas"
+    module: "github.com/Azure/azure-sdk-for-go/{service-dir}/armmarketplacesaas"
     flavor: azure
     generate-samples: true
     generate-fakes: true
