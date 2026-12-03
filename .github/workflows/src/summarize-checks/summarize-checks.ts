@@ -20,6 +20,7 @@ import type {
 
   While handling the incoming trigger, it will:
 
+  - Reconcile breaking-change review labels from completed breaking-change analyzers
   - Sync monitored bypassable check commit statuses
   - Apply or remove labels from the PR based on the status of the checks and other labels
   - Create or update a comment that summarizes the user's "next steps to merge" on the PR.
@@ -61,6 +62,7 @@ import { statusBadge, type CommentStatus } from "./comment-status.ts";
 import { buildSdkBreakingChangesSummary, hasSdkBreakingChanges } from "./sdk-breaking-changes.ts";
 import { extractInputs } from "@azure-tools/github-core/context";
 import { TYPESPEC_SUPPRESSIONS_APPROVED_LABEL } from "../label.ts";
+import { reconcileBreakingChangeLabels } from "./breaking-change-labels.ts";
 import {
   MONITORED_STATUS_CHECKS,
   selectChecksForEvent,
@@ -438,11 +440,22 @@ export default async function summarizeChecks({
       deferredErrors.push(listError);
     }
 
-    const currentLabels = pr.labels.map((label) =>
-      typeof label === "string" ? label : label.name,
-    );
+    let currentLabels = pr.labels.map((label) => (typeof label === "string" ? label : label.name));
 
     if (workflowRuns) {
+      const breakingChangeResult = await reconcileBreakingChangeLabels({
+        github,
+        core,
+        owner,
+        repo,
+        issueNumber: issue_number,
+        workflowRuns,
+        currentLabels,
+        listRunArtifacts,
+      });
+      currentLabels = breakingChangeResult.labels;
+      deferredErrors.push(...breakingChangeResult.errors);
+
       const eventTargetedContexts = isStaleEventSha
         ? new Set<string>()
         : new Set(selectChecksForEvent(context).map((check) => check.requiredStatusName));
