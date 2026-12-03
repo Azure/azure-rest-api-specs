@@ -5,20 +5,18 @@ description: "Data-Plane API Review: focused semantic review of TypeSpec data-pl
 # would fall back to a unique run_id and never cancel). A `labeled` event for any
 # other label resolves to run_id so it cannot cancel an active review.
 concurrency:
-  group: "gh-aw-${{ github.workflow }}-${{ (github.event_name == 'pull_request_target' && github.event.action == 'labeled' && github.event.label.name != 'data-plane-review-requested') && github.run_id || github.event.pull_request.number || inputs.item_number || github.run_id }}"
+  group: "gh-aw-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name != 'data-plane-review-requested') && github.run_id || github.event.pull_request.number || inputs.item_number || github.run_id }}"
   cancel-in-progress: true
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, labeled, ready_for_review]
-    forks: ["*"]
   workflow_dispatch:
     inputs:
       item_number:
         description: PR number to review
         required: true
         type: string
-  # Only write-access users may trigger the workflow (forks are enabled above),
-  # so a fork PR is reviewed only after a maintainer applies the trigger label.
+  # Only write-access users may trigger the workflow.
   roles: [admin, maintainer, write]
   # summarize-checks applies the trigger label as github-actions[bot], which has
   # no repo role; this grant lets that trusted transition start the reviewer.
@@ -31,13 +29,13 @@ on:
 # It re-runs while the label is present; drafts are skipped.
 if: >
   github.event_name == 'workflow_dispatch' ||
-  (github.event_name == 'pull_request_target' &&
+  (github.event_name == 'pull_request' &&
    (github.event.action == 'opened' ||
     github.event.action == 'synchronize' ||
     github.event.action == 'ready_for_review') &&
    github.event.pull_request.draft == false &&
    contains(github.event.pull_request.labels.*.name, 'data-plane-review-requested')) ||
-  (github.event_name == 'pull_request_target' &&
+  (github.event_name == 'pull_request' &&
    github.event.action == 'labeled' &&
    github.event.pull_request.draft == false &&
    github.event.label.name == 'data-plane-review-requested')

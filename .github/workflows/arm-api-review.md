@@ -15,19 +15,18 @@ timeout-minutes: 30
 # output and a stale Pending/Error status. A finished older review is harmless
 # because its result is bound to its own head SHA.
 concurrency:
-  group: "gh-aw-${{ github.workflow }}-${{ ((github.event_name == 'issue_comment' && (github.event.comment.body != '/arm-review' || github.event.issue.pull_request == null)) || (github.event_name == 'pull_request_target' && !((github.event.action == 'labeled' && github.event.label.name == 'WaitForARMFeedback') || (github.event.action == 'unlabeled' && github.event.label.name == 'ARMChangesRequested')))) && github.run_id || github.event.issue.number || github.event.pull_request.number || github.event.inputs.pr_number || github.run_id }}"
+  group: "gh-aw-${{ github.workflow }}-${{ ((github.event_name == 'issue_comment' && (github.event.comment.body != '/arm-review' || github.event.issue.pull_request == null)) || (github.event_name == 'pull_request' && !((github.event.action == 'labeled' && github.event.label.name == 'WaitForARMFeedback') || (github.event.action == 'unlabeled' && github.event.label.name == 'ARMChangesRequested')))) && github.run_id || github.event.issue.number || github.event.pull_request.number || github.event.inputs.pr_number || github.run_id }}"
   cancel-in-progress: false
 on:
-  # Fork PRs ARE supported (`forks: ["*"]`), matching every other PR workflow in
-  # this repo (see data-plane-api-review.md). This is safe because the agent
-  # never checks out untrusted PR head code (`checkout: false` below) and reads
-  # spec files only through the read-only GitHub MCP toolset; its only write
-  # channel is gh-aw `safe-outputs`. The `roles` gate below restricts manual
+  # Only same-repository PRs are reviewed (gh-aw's `pull_request` default; fork
+  # PRs are not supported). The agent never checks out PR head code
+  # (`checkout: false` below) and reads spec files only through the read-only
+  # GitHub MCP toolset; its only write channel is gh-aw `safe-outputs`. The
+  # `roles` gate below restricts manual
   # triggers to write-access users; trusted repository automation can dispatch
   # a review after adding WaitForARMFeedback.
-  pull_request_target:
+  pull_request:
     types: [labeled, unlabeled]
-    forks: ["*"]
   issue_comment:
     types: [created]
   workflow_dispatch:
@@ -167,11 +166,9 @@ on:
               `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/` +
               `${context.runId}/attempts/${runAttempt}`,
           });
-  # Only users with write access (or above) may trigger the workflow. With
-  # `forks: ["*"]` enabled above, this `roles` gate is the primary guard that
-  # keeps externally-authored fork PRs from auto-triggering a review and blocks
-  # `/arm-review` abuse. A fork contributor without write access cannot start
-  # the workflow; a maintainer must apply the `WaitForARMFeedback` label or run
+  # Only users with write access (or above) may trigger the workflow. This
+  # `roles` gate blocks `/arm-review` abuse: a user without write access cannot
+  # start the workflow; a maintainer must apply the `WaitForARMFeedback` label or run
   # `/arm-review`. This replaces the former hand-rolled collaborator check.
   roles: [admin, maintainer, write]
   # Summarize Checks dispatches each newly ready head with GITHUB_TOKEN after readiness reconciliation.
@@ -182,7 +179,8 @@ on:
   # Comment-triggered runs attach to the default branch and are not reliably
   # visible in the PR Checks tab. Keep one updateable PR comment linked to the
   # run so authors can see queued, running, and completed states.
-  status-comment: true
+  status-comment:
+    pull-requests: false
 jobs:
   pre-activation:
     outputs:
@@ -237,7 +235,7 @@ jobs:
 # done by the agent in natural language (see "Trigger Validation" below).
 if: >
   github.event_name == 'workflow_dispatch' ||
-  (github.event_name == 'pull_request_target' &&
+  (github.event_name == 'pull_request' &&
    github.event.pull_request.draft == false &&
    ((github.event.action == 'labeled' &&
      github.event.label.name == 'WaitForARMFeedback') ||
@@ -256,11 +254,8 @@ permissions:
   copilot-requests: write
   pull-requests: read
 # The agent reads PR files through the GitHub MCP toolsets, never from disk, so
-# no checkout is needed, and pull_request_target must NOT check out untrusted
-# fork head code (the classic "pwn request" vector). gh-aw still sparse-checks-
-# out `.github`, where this agent's own instruction/skill imports live, so they
-# remain readable. This is the primary guardrail that makes `forks: ["*"]` above
-# safe.
+# no checkout is needed. gh-aw still sparse-checks-out `.github`, where this
+# agent's own instruction/skill imports live, so they remain readable.
 checkout: false
 # Pin the engine to Copilot explicitly (also the repo default) so the compiled
 # workflow uses GitHub Actions token-based inference.
@@ -305,7 +300,7 @@ tools:
     toolsets: [context, repos, pull_requests]
     # Raise the GitHub MCP guard from `unapproved` to `approved` so the agent's
     # GitHub tool calls only run against content of approved integrity. This is a
-    # defense-in-depth layer against externally-authored / unapproved fork PRs,
+    # defense-in-depth layer against externally-authored / unapproved content,
     # on top of the write-role trigger gate.
     min-integrity: approved
 imports:
@@ -556,11 +551,11 @@ The authoritative target PR is
 `#${{ needs.pre_activation.outputs.target_pr_number }}`, resolved by the
 pre-activation step from the event-specific source below:
 
-| Event                 | PR number source                   |
-| --------------------- | ---------------------------------- |
-| `pull_request_target` | `github.event.pull_request.number` |
-| `issue_comment`       | `github.event.issue.number`        |
-| `workflow_dispatch`   | `github.event.inputs.pr_number`    |
+| Event               | PR number source                   |
+| ------------------- | ---------------------------------- |
+| `pull_request`      | `github.event.pull_request.number` |
+| `issue_comment`     | `github.event.issue.number`        |
+| `workflow_dispatch` | `github.event.inputs.pr_number`    |
 
 The workflow trigger (`if:` condition) and gh-aw's built-in role check have
 already guaranteed, before this agent starts, that:
@@ -581,10 +576,10 @@ already guaranteed, before this agent starts, that:
   expected head SHA, live queue label, request marker, and pending reservation before
   starting. Explicit requests can re-review the same SHA. PR opens, pushes, and
   ready-for-review events do not directly trigger this workflow.
-- Fork PRs **are** supported (`forks: ["*"]`). They are reviewed safely because
-  the agent never checks out untrusted PR head code (`checkout: false`), reads
-  spec files only through the read-only GitHub MCP toolset
-  (`min-integrity: approved`), and writes only through gh-aw `safe-outputs`. The
+- Fork PRs are **not** supported; only same-repository PRs trigger reviews. The
+  agent never checks out PR head code (`checkout: false`), reads spec files only
+  through the read-only GitHub MCP toolset (`min-integrity: approved`), and
+  writes only through gh-aw `safe-outputs`. The
   `roles` gate requires either a write-access user (via the
   `WaitForARMFeedback` label, removal of `ARMChangesRequested`, or `/arm-review`) or the allowlisted repository
   automation's dispatch after the queue label is added.

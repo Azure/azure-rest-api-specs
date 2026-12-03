@@ -1,8 +1,7 @@
 ---
 on:
-  pull_request_target:
+  pull_request:
     types: [labeled]
-    forks: ["*"]
   workflow_dispatch:
     inputs:
       item_number:
@@ -14,7 +13,7 @@ on:
   steps:
     - name: Remove trigger label
       id: remove_label
-      if: github.event_name == 'pull_request_target' && github.event.label.name == 'hero-scenarios-needed'
+      if: github.event_name == 'pull_request' && github.event.label.name == 'hero-scenarios-needed'
       uses: actions/github-script@v9
       with:
         script: |
@@ -34,7 +33,7 @@ permissions:
   copilot-requests: write
   pull-requests: read
 # The agent reads PR files through the GitHub MCP toolsets, never from disk,
-# so no checkout is needed — and pull_request_target must not check out fork code.
+# so no checkout is needed.
 checkout: false
 tools:
   github:
