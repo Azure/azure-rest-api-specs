@@ -919,6 +919,11 @@
                 "x-ms-client-name": "IsImmutableStorageWithVersioningEnabled",
                 "description": "Indicates whether version level worm is enabled on a container.",
                 "type": "boolean"
+              },
+              "x-ms-blob-level-immutable-storage-enabled": {
+                "x-ms-client-name": "IsBlobLevelImmutableStorageEnabled",
+                "description": "Indicates whether blob level immutable storage is enabled on a container. Only returned for hierarchical namespace enabled accounts.",
+                "type": "boolean"
               }
             }
           },
@@ -11812,6 +11817,11 @@
           "x-ms-client-name": "IsImmutableStorageWithVersioningEnabled",
           "type": "boolean",
           "description": "Indicates if version level worm is enabled on this container."
+        },
+        "BlobLevelImmutableStorageEnabled": {
+          "x-ms-client-name": "IsBlobLevelImmutableStorageEnabled",
+          "type": "boolean",
+          "description": "Indicates whether blob level immutable storage is enabled on this container. Only returned for hierarchical namespace enabled accounts."
         }
       }
     },
