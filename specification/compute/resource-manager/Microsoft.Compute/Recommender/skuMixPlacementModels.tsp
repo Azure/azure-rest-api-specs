@@ -15,6 +15,7 @@ namespace Microsoft.Compute;
 
 /** Allocation strategy for determining the optimal SKU split. */
 @added(Versions.v2026_05_05_preview)
+@removed(Versions.v2026_12_05)
 union SkuMixPlacementAllocationStrategy {
   string,
 
@@ -30,6 +31,7 @@ union SkuMixPlacementAllocationStrategy {
 
 /** The unit type for the capacity value. */
 @added(Versions.v2026_05_05_preview)
+@removed(Versions.v2026_12_05)
 union SkuMixPlacementCapacityType {
   string,
 
@@ -42,6 +44,7 @@ union SkuMixPlacementCapacityType {
 
 /** Priority levels for VM allocation. */
 @added(Versions.v2026_05_05_preview)
+@removed(Versions.v2026_12_05)
 union SkuMixPlacementPriority {
   string,
 
@@ -54,6 +57,7 @@ union SkuMixPlacementPriority {
 
 /** The OS type of the VMs. */
 @added(Versions.v2026_05_05_preview)
+@removed(Versions.v2026_12_05)
 union SkuMixPlacementOSType {
   string,
 
@@ -66,6 +70,7 @@ union SkuMixPlacementOSType {
 
 /** Strategy for distributing capacity across availability zones. */
 @added(Versions.v2026_05_05_preview)
+@removed(Versions.v2026_12_05)
 union SkuMixPlacementZonalDistributionStrategy {
   string,
 
@@ -81,6 +86,7 @@ union SkuMixPlacementZonalDistributionStrategy {
 
 /** Reason for partial fulfillment of the requested capacity. */
 @added(Versions.v2026_05_05_preview)
+@removed(Versions.v2026_12_05)
 union SkuMixPlacementPartialFulfillmentReason {
   string,
 
@@ -96,6 +102,7 @@ union SkuMixPlacementPartialFulfillmentReason {
 
 /** Reason the capacity limit for a (VM size, zone) is below the requested capacity. */
 @added(Versions.v2026_09_05_preview)
+@removed(Versions.v2026_12_05)
 union SkuMixPlacementCapacityLimitReason {
   string,
 
@@ -116,6 +123,7 @@ union SkuMixPlacementCapacityLimitReason {
 
 /** Sku Mix Placement API request. */
 @added(Versions.v2026_05_05_preview)
+@removed(Versions.v2026_12_05)
 model SkuMixPlacementRequest {
   /** Optional logical zones to consider (e.g. ["1","2","3"]). Omitted or empty implies regional deployment. */
   zones?: string[];
@@ -129,6 +137,7 @@ model SkuMixPlacementRequest {
 
 /** Capacity-related properties for the placement request. */
 @added(Versions.v2026_05_05_preview)
+@removed(Versions.v2026_12_05)
 model SkuMixPlacementCapacityProfile {
   /** The capacity to run the workload. For VMs: [1..10,000]. For vCPUs: [1..100,000]. */
   capacity: int32;
@@ -155,6 +164,7 @@ model SkuMixPlacementCapacityProfile {
 
 /** Spot priority configuration. */
 @added(Versions.v2026_05_05_preview)
+@removed(Versions.v2026_12_05)
 model SkuMixPlacementSpotPriorityProfile {
   /** Maximum price per VM the customer is willing to pay. Default: -1 (no price restriction). */
   maxPricePerVm?: float64;
@@ -162,6 +172,7 @@ model SkuMixPlacementSpotPriorityProfile {
 
 /** Zone allocation policy for the placement request. */
 @added(Versions.v2026_05_05_preview)
+@removed(Versions.v2026_12_05)
 model SkuMixPlacementZoneAllocationPolicy {
   /** Distribution strategy for allocating capacity across zones. */
   distributionStrategy?: SkuMixPlacementZonalDistributionStrategy;
@@ -173,6 +184,7 @@ model SkuMixPlacementZoneAllocationPolicy {
 
 /** Per-zone allocation preference. */
 @added(Versions.v2026_05_05_preview)
+@removed(Versions.v2026_12_05)
 model SkuMixPlacementZonePreference {
   /** Logical zone (e.g. "1", "2", "3"). */
   zone: string;
@@ -186,6 +198,7 @@ model SkuMixPlacementZonePreference {
 
 /** Describes which VM sizes to consider. */
 @added(Versions.v2026_05_05_preview)
+@removed(Versions.v2026_12_05)
 model SkuMixPlacementInstanceDescription {
   /** The list of VM sizes to consider for placement. */
   @identifiers(#["name"])
@@ -194,6 +207,7 @@ model SkuMixPlacementInstanceDescription {
 
 /** A VM size with optional rank for prioritization. */
 @added(Versions.v2026_05_05_preview)
+@removed(Versions.v2026_12_05)
 model SkuMixPlacementVMSize {
   /** SKU name (e.g. Standard_D2s_v3). */
   name: string;
@@ -206,6 +220,7 @@ model SkuMixPlacementVMSize {
 
 /** Sku Mix Placement API response. */
 @added(Versions.v2026_05_05_preview)
+@removed(Versions.v2026_12_05)
 model SkuMixPlacementResponse {
   /**
    * Unique identifier for this placement response, including responses that contain no placement choices.
@@ -236,6 +251,7 @@ model SkuMixPlacementResponse {
 
 /** A single deployment choice recommendation. */
 @added(Versions.v2026_05_05_preview)
+@removed(Versions.v2026_12_05)
 model SkuMixPlacementDeploymentChoice {
   /**
    * Unique identifier for this deployment choice.
@@ -255,6 +271,7 @@ model SkuMixPlacementDeploymentChoice {
 
 /** A single VM size allocation within a deployment choice. */
 @added(Versions.v2026_05_05_preview)
+@removed(Versions.v2026_12_05)
 model SkuMixPlacementItem {
   /** VM size name (e.g. Standard_D2s_v3). */
   name: string;
@@ -278,6 +295,7 @@ model SkuMixPlacementItem {
  * recommended placement.
  */
 @added(Versions.v2026_09_05_preview)
+@removed(Versions.v2026_12_05)
 model SkuMixPlacementCapacityLimit {
   /** VM size name (e.g. Standard_D2s_v3). */
   name: string;
@@ -305,6 +323,7 @@ model SkuMixPlacementCapacityLimit {
 /** Contains properties of the SkuMixPlacement resource. */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "This resource does not involve long-running operations and does not require provisioningState."
 @added(Versions.v2026_05_05_preview)
+@removed(Versions.v2026_12_05)
 model SkuMixPlacementProperties {
   /** Describes what resource types are supported by the mix placement scoring service. */
   supportedResourceTypes?: string[];

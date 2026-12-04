@@ -31,7 +31,7 @@ title: ComputeRecommenderResourceProviderClient
 ``` yaml
 description: The Compute Recommender Resource Provider Client
 openapi-type: arm
-tag: package-2026-10-05-preview
+tag: package-2026-12-05
 
 suppressions:
   - code: OperationsAPIImplementation
@@ -61,6 +61,15 @@ suppressions:
     reason: The computePlacementScore API uses a custom path structure matching the existing Recommender pattern.
     from: RecommenderRP.json
     where: $.paths["/subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/placementScores/regular"]
+```
+
+### Tag: package-2026-12-05
+
+These settings apply only when `--tag=package-2026-12-05` is specified on the command line
+
+``` yaml $(tag) == 'package-2026-12-05'
+input-file:
+- stable/2026-12-05/RecommenderRP.json
 ```
 
 ### Tag: package-2026-10-05-preview

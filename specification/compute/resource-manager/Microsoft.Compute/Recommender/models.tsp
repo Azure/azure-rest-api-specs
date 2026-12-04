@@ -47,6 +47,12 @@ model SpotPlacementScoresInput {
    * Defines if the scope is zonal or regional.
    */
   availabilityZones?: boolean;
+
+  /**
+   * The virtual machine priority to generate placement scores for: `Spot` scores Classic Spot capacity and `SpotPlus` scores Spot Plus capacity. The value is matched case-insensitively and leading or trailing whitespace is not trimmed. An explicit value is honored whether or not Spot Plus placement scores are enabled for the subscription. If omitted or null, `SpotPlus` is used when Spot Plus placement scores are enabled for the subscription; otherwise `Spot` is used. Any other value, including an empty or whitespace-only string or a non-string value, is rejected with HTTP status 400 and error code `ParameterValueInvalid`; the error message lists the allowed values.
+   */
+  @added(Versions.v2026_12_05)
+  priority?: SpotPlacementPriority;
 }
 
 /**
@@ -89,6 +95,26 @@ model SpotPlacementScoresResponse {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/missing-x-ms-identifiers" "PlacementScore is a non-resource data model used for telemetry and scoring; items are not uniquely addressable and do not require x-ms-identifiers."
   placementScores?: PlacementScore[];
+
+  /**
+   * The virtual machine priority the placement scores were generated for, either `Spot` or `SpotPlus`. Always returned, including when the request omitted `priority`.
+   */
+  @added(Versions.v2026_12_05)
+  priority?: SpotPlacementPriority;
+}
+
+/**
+ * The virtual machine priority to generate Spot placement scores for. Values match the virtual machine `priority` values in Microsoft.Compute.
+ */
+@added(Versions.v2026_12_05)
+union SpotPlacementPriority {
+  string,
+
+  /** Score Classic Spot capacity. */
+  Spot: "Spot",
+
+  /** Score Spot Plus capacity. */
+  SpotPlus: "SpotPlus",
 }
 
 /**
@@ -102,6 +128,10 @@ model ComputePlacementScoresInput is SpotPlacementScoresInput;
  */
 @added(Versions.v2026_10_05_preview)
 model ComputePlacementScoresResponse is SpotPlacementScoresResponse;
+
+// The compute models copy the Spot models, but `priority` applies only to Spot placement scores.
+@@removed(ComputePlacementScoresInput.priority, Versions.v2026_12_05);
+@@removed(ComputePlacementScoresResponse.priority, Versions.v2026_12_05);
 
 /**
  * Placement score value indicating the likelihood of successfully allocating the requested VM(s).
