@@ -51,6 +51,9 @@
       "name": "EvaluationSuiteGenerationJobs"
     },
     {
+      "name": "Model Router"
+    },
+    {
       "name": "Responses Root",
       "description": "Responses"
     },
@@ -22834,6 +22837,226 @@
         "x-ms-foundry-meta": {
           "required_previews": [
             "MemoryStores=V1Preview"
+          ]
+        }
+      }
+    },
+    "/model_router:list_models": {
+      "get": {
+        "operationId": "listModelRouterModels",
+        "summary": "List Model Router models",
+        "description": "Lists the canonical model IDs that Rank supports for the project, with the model version Rank uses.",
+        "parameters": [
+          {
+            "name": "Foundry-Features",
+            "in": "header",
+            "required": true,
+            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Rank=V1Preview"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "A limit on the number of objects to be returned. Limit can range between 1 and 100, and the\ndefault is 20.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            },
+            "explode": false
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "description": "Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`\nfor descending order.",
+            "schema": {
+              "$ref": "#/components/schemas/PageOrder"
+            },
+            "explode": false
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "description": "A cursor for use in pagination. `after` is an object ID that defines your place in the list.\nFor instance, if you make a list request and receive 100 objects, ending with obj_foo, your\nsubsequent call can include after=obj_foo in order to fetch the next page of the list.",
+            "schema": {
+              "type": "string"
+            },
+            "explode": false
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "required": false,
+            "description": "A cursor for use in pagination. `before` is an object ID that defines your place in the list.\nFor instance, if you make a list request and receive 100 objects, ending with obj_foo, your\nsubsequent call can include before=obj_foo in order to fetch the previous page of the list.",
+            "schema": {
+              "type": "string"
+            },
+            "explode": false
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "description": "The API version to use for this operation.",
+            "schema": {
+              "type": "string"
+            },
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "has_more"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ModelRouterSupportedModel"
+                      },
+                      "description": "The requested list of items."
+                    },
+                    "first_id": {
+                      "type": "string",
+                      "description": "The first ID represented in this list."
+                    },
+                    "last_id": {
+                      "type": "string",
+                      "description": "The last ID represented in this list."
+                    },
+                    "has_more": {
+                      "type": "boolean",
+                      "description": "A value indicating whether there are additional values available not captured in this list."
+                    }
+                  },
+                  "description": "The response data for a requested list of items."
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Model Router"
+        ],
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Rank=V1Preview"
+          ]
+        }
+      }
+    },
+    "/model_router:rank": {
+      "post": {
+        "operationId": "rankModelRouterModels",
+        "summary": "Rank models",
+        "description": "Ranks the offered models for one provider-native inference request and returns an ordered\nlist of eligible candidates. Rank does not run inference.",
+        "parameters": [
+          {
+            "name": "Foundry-Features",
+            "in": "header",
+            "required": true,
+            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Rank=V1Preview"
+              ]
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "description": "The API version to use for this operation.",
+            "schema": {
+              "type": "string"
+            },
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelRouterRankResult"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Model Router"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelRouterRankRequest"
+              }
+            }
+          }
+        },
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Rank=V1Preview"
           ]
         }
       }
@@ -55252,6 +55475,30 @@
           ]
         }
       },
+      "ListModelRouterModelsParameters": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "format": "int32",
+            "description": "A limit on the number of objects to be returned. Limit can range between 1 and 100, and the\ndefault is 20.",
+            "default": 20
+          },
+          "order": {
+            "$ref": "#/components/schemas/PageOrder",
+            "description": "Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`\nfor descending order."
+          },
+          "after": {
+            "type": "string",
+            "description": "A cursor for use in pagination. `after` is an object ID that defines your place in the list.\nFor instance, if you make a list request and receive 100 objects, ending with obj_foo, your\nsubsequent call can include after=obj_foo in order to fetch the next page of the list."
+          },
+          "before": {
+            "type": "string",
+            "description": "A cursor for use in pagination. `before` is an object ID that defines your place in the list.\nFor instance, if you make a list request and receive 100 objects, ending with obj_foo, your\nsubsequent call can include before=obj_foo in order to fetch the previous page of the list."
+          }
+        },
+        "description": "Parameters for listing the models that Rank supports."
+      },
       "LoraConfig": {
         "type": "object",
         "properties": {
@@ -56963,6 +57210,84 @@
           ]
         }
       },
+      "ModelRouterRankRequest": {
+        "type": "object",
+        "required": [
+          "payload_format",
+          "routing_config",
+          "payload"
+        ],
+        "properties": {
+          "payload_format": {
+            "$ref": "#/components/schemas/RankPayloadFormat",
+            "description": "The provider-native format of `payload`."
+          },
+          "routing_config": {
+            "$ref": "#/components/schemas/RankRoutingConfiguration",
+            "description": "Routing settings for this request."
+          },
+          "payload": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "The unchanged provider-native inference request body. Rank does not drop or rewrite parameters."
+          }
+        },
+        "description": "A request to rank offered models for one provider-native inference request.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Rank=V1Preview"
+          ]
+        }
+      },
+      "ModelRouterRankResult": {
+        "type": "object",
+        "required": [
+          "id",
+          "created_at",
+          "mode",
+          "candidates",
+          "exclusions"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The service-generated request ID. It matches the `x-ms-request-id` response header."
+          },
+          "created_at": {
+            "$ref": "#/components/schemas/FoundryTimestamp",
+            "description": "The Unix timestamp (seconds) when the response was created."
+          },
+          "mode": {
+            "$ref": "#/components/schemas/ModelRouterMode",
+            "description": "The effective routing mode."
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RankCandidate"
+            },
+            "minItems": 1,
+            "description": "Eligible models from the offered pool, ordered best first. Contains between one and `max_candidate` entries."
+          },
+          "exclusions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RankExclusion"
+            },
+            "description": "Offered models that are not eligible. Models omitted only because of `max_candidate` are not listed."
+          },
+          "session_affinity": {
+            "$ref": "#/components/schemas/RankSessionAffinityDetails",
+            "description": "Effective session affinity. Returned only when session affinity was requested."
+          }
+        },
+        "description": "The result of a Rank request.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Rank=V1Preview"
+          ]
+        }
+      },
       "ModelRouterResponseHeaderValue": {
         "anyOf": [
           {
@@ -56977,6 +57302,29 @@
         "x-ms-foundry-meta": {
           "conditional_previews": [
             "ModelRouterControls=V1Preview"
+          ]
+        }
+      },
+      "ModelRouterSupportedModel": {
+        "type": "object",
+        "required": [
+          "model",
+          "version"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "The canonical model ID to use in `routing_config.models`."
+          },
+          "version": {
+            "type": "string",
+            "description": "The model version that Rank uses."
+          }
+        },
+        "description": "A model that Rank supports.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Rank=V1Preview"
           ]
         }
       },
@@ -110448,6 +110796,233 @@
           }
         },
         "description": "An SSE event-type to text-field selector for streaming invocation output."
+      },
+      "RankCandidate": {
+        "type": "object",
+        "required": [
+          "rank",
+          "model"
+        ],
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "description": "The one-based position of this candidate."
+          },
+          "model": {
+            "type": "string",
+            "description": "The canonical model ID."
+          },
+          "version": {
+            "type": "string",
+            "description": "The model version, when available."
+          }
+        },
+        "description": "A ranked, eligible model.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Rank=V1Preview"
+          ]
+        }
+      },
+      "RankExclusion": {
+        "type": "object",
+        "required": [
+          "model",
+          "reason_code"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "The excluded canonical model ID."
+          },
+          "reason_code": {
+            "$ref": "#/components/schemas/RankExclusionReasonCode",
+            "description": "Why the model was excluded. Treat unknown values as exclusions."
+          }
+        },
+        "description": "An offered model that is not eligible for the request.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Rank=V1Preview"
+          ]
+        }
+      },
+      "RankExclusionReasonCode": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "unsupported_model",
+              "incompatible_request"
+            ]
+          }
+        ],
+        "description": "Reason codes for an offered model that Rank excluded.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Rank=V1Preview"
+          ]
+        }
+      },
+      "RankPayloadFormat": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "chat_completions",
+              "responses",
+              "messages"
+            ]
+          }
+        ],
+        "description": "The provider-native request format of a Rank payload.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Rank=V1Preview"
+          ]
+        }
+      },
+      "RankPreviousOutcome": {
+        "type": "object",
+        "required": [
+          "served_model"
+        ],
+        "properties": {
+          "served_model": {
+            "type": "string",
+            "description": "The canonical ID of the model that served the previous turn."
+          },
+          "started_at": {
+            "$ref": "#/components/schemas/FoundryTimestamp",
+            "description": "The Unix timestamp (seconds) when inference for the previous turn started."
+          },
+          "usage": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "The final provider-native `usage` object from the previous inference response, copied unchanged.\nThe previous inference must use the same protocol as `payload_format`. Omit it when unavailable,\nincluding when a stream is interrupted."
+          }
+        },
+        "description": "Inline feedback about the model that served the previous successful turn, including a fallback.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Rank=V1Preview"
+          ]
+        }
+      },
+      "RankRoutingConfiguration": {
+        "type": "object",
+        "required": [
+          "models"
+        ],
+        "properties": {
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "description": "The canonical model IDs that Rank may return. Deployment names and aliases are not accepted."
+          },
+          "mode": {
+            "$ref": "#/components/schemas/ModelRouterMode",
+            "description": "The routing objective. If omitted, `balanced` is used."
+          },
+          "max_candidate": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 3,
+            "description": "The maximum number of ranked candidates to return.",
+            "default": 1
+          },
+          "require_parameters": {
+            "type": "boolean",
+            "description": "When true, excludes models without confirmed support for the tools, structured output, or\ninput modalities that the request requires. Set to false to allow models whose support is not confirmed.",
+            "default": true
+          },
+          "session_affinity": {
+            "$ref": "#/components/schemas/RankSessionAffinityConfiguration",
+            "description": "Session affinity settings."
+          }
+        },
+        "description": "Routing settings for a Rank request.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Rank=V1Preview"
+          ]
+        }
+      },
+      "RankSessionAffinityConfiguration": {
+        "type": "object",
+        "required": [
+          "strategy"
+        ],
+        "properties": {
+          "strategy": {
+            "$ref": "#/components/schemas/RankSessionAffinityStrategy",
+            "description": "The session affinity strategy for this request."
+          },
+          "previous_outcome": {
+            "$ref": "#/components/schemas/RankPreviousOutcome",
+            "description": "Inline feedback about the previous turn. Supported only with the `adaptive` strategy."
+          }
+        },
+        "description": "Session affinity settings for a Rank request.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Rank=V1Preview"
+          ]
+        }
+      },
+      "RankSessionAffinityDetails": {
+        "type": "object",
+        "required": [
+          "strategy"
+        ],
+        "properties": {
+          "strategy": {
+            "$ref": "#/components/schemas/SessionAffinityStrategy",
+            "description": "The effective session affinity strategy."
+          },
+          "decision": {
+            "$ref": "#/components/schemas/SessionAffinityDecision",
+            "description": "The affinity outcome for the first candidate. This is not a receipt for `previous_outcome` feedback."
+          }
+        },
+        "description": "Effective session affinity for a Rank response.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Rank=V1Preview"
+          ]
+        }
+      },
+      "RankSessionAffinityStrategy": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "adaptive",
+              "none"
+            ]
+          }
+        ],
+        "description": "Session affinity strategies supported by a Rank request.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Rank=V1Preview"
+          ]
+        }
       },
       "ReadAccessPolicy": {
         "type": "object",
