@@ -819,8 +819,14 @@ namespace JavaScriptToolCompatibility {
 namespace Azure.AI.Projects.Beta {
   interface ModelRouter {}
 }
-@@clientLocation(Azure.AI.Projects.ModelRouter.rank, Azure.AI.Projects.Beta.ModelRouter);
-@@clientLocation(Azure.AI.Projects.ModelRouter.listModels, Azure.AI.Projects.Beta.ModelRouter);
+@@clientLocation(
+  Azure.AI.Projects.ModelRouter.rank,
+  Azure.AI.Projects.Beta.ModelRouter
+);
+@@clientLocation(
+  Azure.AI.Projects.ModelRouter.listModels,
+  Azure.AI.Projects.Beta.ModelRouter
+);
 
 // --------------------------------------------------------------------------------
 // Beta Evaluators sub‐client
