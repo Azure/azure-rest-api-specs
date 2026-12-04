@@ -66,6 +66,7 @@ it("shows the same help for --help and -h without a project or Git repository", 
     "--github-summary",
     "--check",
     "--fix",
+    "--check-unused-suppressions",
     "default: HEAD^",
     "default: HEAD)",
     "--all and --changed cannot be combined",
@@ -106,6 +107,65 @@ it("requires an explicit project folder instead of resolving a missing argument 
     stdout: "",
     stderr: "A project folder is required. Use --help for usage.\n",
   });
+});
+
+it("fails on project-local unused SDK suppressions through the CLI and batch workers", async () => {
+  const project = "specification/service/data-plane/Project";
+  await addProject(project);
+  await initGit();
+  await writeFile(join(root, "package.json"), '{"private":true}');
+  const config = `parameters:
+  service-dir:
+    default: sdk/example
+linter:
+  extends:
+    - "@azure-tools/typespec-azure-rulesets/data-plane"
+`;
+  await writeFile(join(root, project, "tspconfig.yaml"), config);
+  await writeFile(
+    join(root, project, "suppressions.yaml"),
+    `- tool: TypeSpecValidation
+  paths: ["."]
+  rules: [FolderStructure]
+  reason: Fixture has no TypeSpec entrypoint
+- tool: TypeSpecValidation
+  paths: [tspconfig.yaml]
+  rules: [SdkTspConfigValidation]
+  sub-rules:
+    - parameters.service-dir.default
+    - options.@azure-tools/typespec-java.emitter-output-dir
+    - options.@azure-tools/typespec-python.emitter-output-dir
+    - options.@azure-tools/typespec-ts.package-details.name
+  reason: Previously invalid service directory
+`,
+  );
+  const normal = await run(project, "--check");
+  expect(normal.stderr).toBe("");
+  await expect(run(project, "--check", "--check-unused-suppressions")).rejects.toMatchObject({
+    code: 1,
+    stderr: expect.stringContaining(
+      "suppressions.yaml:5:3 - error tsv/unused-suppression:",
+    ) as unknown,
+  });
+  await expect(run("--all", "--check-unused-suppressions")).rejects.toMatchObject({
+    code: 1,
+    stderr: expect.stringContaining(
+      ` > pnpm tsv ${project} '{"checkingAllSpecs":true}' --check --check-unused-suppressions`,
+    ) as unknown,
+  });
+  await commit("initial");
+  await writeFile(join(root, project, "changed.txt"), "select project");
+  await commit("change");
+  await expect(run("--changed", "--check-unused-suppressions")).rejects.toMatchObject({
+    code: 1,
+    stderr: expect.stringContaining(
+      ` > pnpm tsv ${project} '{"checkingAllSpecs":false,"baseCommitish":"HEAD^","headCommitish":"HEAD"}' --check --check-unused-suppressions`,
+    ) as unknown,
+  });
+  const dryRun = await run("--all", "--dry-run", "--check-unused-suppressions");
+  expect(dryRun.stderr).toBe("");
+  expect(dryRun.stdout).toContain("Dry run: would validate");
+  expect(await readFile(join(root, project, "tspconfig.yaml"), "utf8")).toBe(config);
 });
 
 it("accepts backslash-separated relative project paths on every platform", async () => {
@@ -285,7 +345,7 @@ it("uses an explicit root, exits nonzero on failure, and still runs later projec
     stderr: expect.stringContaining(d`
       TypeSpec Validation failed for some folder to fix run and address any errors:
        > pnpm install
-       > pnpm tsv custom/a
+       > pnpm tsv custom/a '{"checkingAllSpecs":true}' --check
       For more detailed docs see https://aka.ms/azsdk/specs/typespec-validation
     `) as unknown,
   });
@@ -305,14 +365,14 @@ it("emits a failure annotation inside its project group and a final reproduction
     code: 1,
     stdout: expect.stringContaining(
       "::error::TypeSpec Validation failed for project custom/a run the following command locally to validate.%0A" +
-        " > pnpm install%0A > pnpm tsv custom/a%0A" +
+        " > pnpm install%0A > pnpm tsv custom/a '{\"checkingAllSpecs\":true}' --check%0A" +
         "For more detailed docs see https://aka.ms/azsdk/specs/typespec-validation\n" +
         "::endgroup::",
     ) as unknown,
     stderr: expect.stringContaining(d`
       TypeSpec Validation failed for some folder to fix run and address any errors:
        > pnpm install
-       > pnpm tsv custom/a
+       > pnpm tsv custom/a '{"checkingAllSpecs":true}' --check
       For more detailed docs see https://aka.ms/azsdk/specs/typespec-validation
     `) as unknown,
   });
@@ -680,7 +740,7 @@ it("returns a failure exit code and still validates later impacted projects", as
     stderr: expect.stringContaining(d`
       TypeSpec Validation failed for some folder to fix run and address any errors:
        > pnpm install
-       > pnpm tsv specification/service/a
+       > pnpm tsv specification/service/a '{"checkingAllSpecs":false,"baseCommitish":"HEAD^","headCommitish":"HEAD"}' --check
       For more detailed docs see https://aka.ms/azsdk/specs/typespec-validation
     `) as unknown,
   });
