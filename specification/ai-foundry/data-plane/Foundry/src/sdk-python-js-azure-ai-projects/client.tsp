@@ -923,7 +923,7 @@ namespace JavaScriptToolCompatibility {
 @@alternateType(ScheduleRun.triggerTime, utcDateTime, "python");
 
 // --------------------------------------------------------------------------------
-// Beta Skills sub-client
+// Skills sub-client
 // --------------------------------------------------------------------------------
 
 @@clientName(Skills.createSkillVersion, "create");

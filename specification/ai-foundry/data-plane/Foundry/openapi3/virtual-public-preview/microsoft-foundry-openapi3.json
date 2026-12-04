@@ -37498,18 +37498,6 @@
             "explode": false
           },
           {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "Skills=V1Preview"
-              ]
-            }
-          },
-          {
             "name": "api-version",
             "in": "query",
             "required": true,
@@ -37580,12 +37568,7 @@
         },
         "tags": [
           "Skills"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "Skills=V1Preview"
-          ]
-        }
+        ]
       }
     },
     "/skills/{name}": {
@@ -37601,18 +37584,6 @@
             "description": "The unique name of the skill.",
             "schema": {
               "$ref": "#/components/schemas/SkillName"
-            }
-          },
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "Skills=V1Preview"
-              ]
             }
           },
           {
@@ -37660,12 +37631,7 @@
         },
         "tags": [
           "Skills"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "Skills=V1Preview"
-          ]
-        }
+        ]
       },
       "post": {
         "operationId": "updateSkill",
@@ -37679,18 +37645,6 @@
             "description": "The name of the skill to update.",
             "schema": {
               "$ref": "#/components/schemas/SkillName"
-            }
-          },
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "Skills=V1Preview"
-              ]
             }
           },
           {
@@ -37757,11 +37711,6 @@
               }
             }
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "Skills=V1Preview"
-          ]
         }
       },
       "delete": {
@@ -37776,18 +37725,6 @@
             "description": "The unique name of the skill.",
             "schema": {
               "$ref": "#/components/schemas/SkillName"
-            }
-          },
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "Skills=V1Preview"
-              ]
             }
           },
           {
@@ -37835,12 +37772,7 @@
         },
         "tags": [
           "Skills"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "Skills=V1Preview"
-          ]
-        }
+        ]
       }
     },
     "/skills/{name}/content": {
@@ -37856,18 +37788,6 @@
             "description": "The name of the skill.",
             "schema": {
               "$ref": "#/components/schemas/SkillName"
-            }
-          },
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "Skills=V1Preview"
-              ]
             }
           },
           {
@@ -37915,12 +37835,7 @@
         },
         "tags": [
           "Skills"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "Skills=V1Preview"
-          ]
-        }
+        ]
       }
     },
     "/skills/{name}/versions": {
@@ -37934,18 +37849,6 @@
             "description": "The name of the skill. If the skill does not exist, it will be created.",
             "schema": {
               "$ref": "#/components/schemas/SkillName"
-            }
-          },
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "Skills=V1Preview"
-              ]
             }
           },
           {
@@ -37995,11 +37898,6 @@
         },
         "x-ms-description-override": "Creates a new version of a skill. If the skill does not exist, it will be created.",
         "x-ms-summary-override": "Create a new version of a skill",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "Skills=V1Preview"
-          ]
-        },
         "tags": [
           "Skills"
         ],
@@ -38095,18 +37993,6 @@
             "explode": false
           },
           {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "Skills=V1Preview"
-              ]
-            }
-          },
-          {
             "name": "api-version",
             "in": "query",
             "required": true,
@@ -38177,12 +38063,7 @@
         },
         "tags": [
           "Skills"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "Skills=V1Preview"
-          ]
-        }
+        ]
       }
     },
     "/skills/{name}/versions/{version}": {
@@ -38207,18 +38088,6 @@
             "description": "The version identifier to retrieve.",
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "Skills=V1Preview"
-              ]
             }
           },
           {
@@ -38266,12 +38135,7 @@
         },
         "tags": [
           "Skills"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "Skills=V1Preview"
-          ]
-        }
+        ]
       },
       "delete": {
         "operationId": "deleteSkillVersion",
@@ -38294,18 +38158,6 @@
             "description": "The version identifier to delete.",
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "Skills=V1Preview"
-              ]
             }
           },
           {
@@ -38353,12 +38205,7 @@
         },
         "tags": [
           "Skills"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "Skills=V1Preview"
-          ]
-        }
+        ]
       }
     },
     "/skills/{name}/versions/{version}/content": {
@@ -38383,18 +38230,6 @@
             "description": "The version to download content for.",
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "Skills=V1Preview"
-              ]
             }
           },
           {
@@ -38442,12 +38277,7 @@
         },
         "tags": [
           "Skills"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "Skills=V1Preview"
-          ]
-        }
+        ]
       }
     },
     "/tasks": {
@@ -49911,12 +49741,7 @@
             "description": "Whether the skill was successfully deleted."
           }
         },
-        "description": "A deleted skill.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "Skills=V1Preview"
-          ]
-        }
+        "description": "A deleted skill."
       },
       "DeleteSkillVersionResponse": {
         "type": "object",
@@ -49944,12 +49769,7 @@
             "description": "The version that was deleted."
           }
         },
-        "description": "A deleted skill version.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "Skills=V1Preview"
-          ]
-        }
+        "description": "A deleted skill version."
       },
       "Deployment": {
         "type": "object",
@@ -116129,12 +115949,7 @@
             "description": "The latest version for the skill."
           }
         },
-        "description": "A skill resource.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "Skills=V1Preview"
-          ]
-        }
+        "description": "A skill resource."
       },
       "SkillInlineContent": {
         "type": "object",
@@ -116176,12 +115991,7 @@
             "description": "List of pre-approved tools the skill may use. Experimental."
           }
         },
-        "description": "Inline content for defining a simple skill without uploading files. Follows the agentskills.io SKILL.md specification.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "Skills=V1Preview"
-          ]
-        }
+        "description": "Inline content for defining a simple skill without uploading files. Follows the agentskills.io SKILL.md specification."
       },
       "SkillName": {
         "type": "string",
@@ -116357,12 +116167,7 @@
             "description": "The Unix timestamp (seconds) when the skill version was created."
           }
         },
-        "description": "A specific version of a skill.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "Skills=V1Preview"
-          ]
-        }
+        "description": "A specific version of a skill."
       },
       "Sku": {
         "type": "object",
