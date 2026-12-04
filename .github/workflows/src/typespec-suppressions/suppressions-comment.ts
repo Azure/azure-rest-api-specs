@@ -153,16 +153,36 @@ export function parseSuppressionsStateMetadata(
   };
 }
 
+function parseTimestampMs(timestamp: string | null | undefined): number | undefined {
+  if (!timestamp) {
+    return undefined;
+  }
+  const parsed = Date.parse(timestamp);
+  return Number.isNaN(parsed) ? undefined : parsed;
+}
+
 function pickLatestArtifact(
   artifacts: ReadonlyArray<RunArtifactMetadata>,
   name: string,
+  minCreatedAtMs?: number,
 ): RunArtifactMetadata | undefined {
   return artifacts
-    .filter((item) => item.name === name && !item.expired)
+    .filter((item) => {
+      if (item.name !== name || item.expired) {
+        return false;
+      }
+      if (minCreatedAtMs !== undefined) {
+        const createdAtMs = parseTimestampMs(item.created_at);
+        if (createdAtMs === undefined || createdAtMs < minCreatedAtMs) {
+          return false;
+        }
+      }
+      return true;
+    })
     .sort((left, right) => {
       const dateDiff =
-        new Date(right.updated_at || "1970").getTime() -
-        new Date(left.updated_at || "1970").getTime();
+        (parseTimestampMs(right.updated_at ?? right.created_at) ?? 0) -
+        (parseTimestampMs(left.updated_at ?? left.created_at) ?? 0);
       return dateDiff !== 0 ? dateDiff : (right.id ?? 0) - (left.id ?? 0);
     })[0];
 }
@@ -257,6 +277,7 @@ export async function downloadSuppressionsReport(
   repo: string,
   runId: number,
   listRunArtifacts?: (runId: number) => Promise<ReadonlyArray<RunArtifactMetadata>>,
+  options?: { minCreatedAtMs?: number },
 ): Promise<TypeSpecSuppressionsReport | undefined> {
   const artifacts = listRunArtifacts
     ? await listRunArtifacts(runId)
@@ -267,10 +288,19 @@ export async function downloadSuppressionsReport(
         per_page: PER_PAGE_MAX,
       })) as RunArtifactMetadata[]);
 
-  const rawArtifact = pickLatestArtifact(artifacts, TYPESPEC_SUPPRESSIONS_REPORT_FILE_NAME);
+  const rawArtifact = pickLatestArtifact(
+    artifacts,
+    TYPESPEC_SUPPRESSIONS_REPORT_FILE_NAME,
+    options?.minCreatedAtMs,
+  );
   // Legacy ZIP fallback for in-flight PRs uploaded before archive: false; remove after migration.
   const artifact =
-    rawArtifact ?? pickLatestArtifact(artifacts, TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME);
+    rawArtifact ??
+    pickLatestArtifact(
+      artifacts,
+      TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME,
+      options?.minCreatedAtMs,
+    );
 
   if (!artifact?.id) {
     return undefined;
@@ -698,6 +728,19 @@ export async function reconcileTypeSpecSuppressions({
     return { labels, unverifiedOverride: false, errors };
   }
 
+  // Reruns retain artifacts uploaded by previous attempts of the same run ID, so bind report
+  // selection on attempt > 1 to artifacts created at or after this attempt's run_started_at.
+  let minArtifactCreatedAtMs: number | undefined;
+  if (currentAttempt > 1) {
+    minArtifactCreatedAtMs = parseTimestampMs(latestRun.run_started_at);
+    if (minArtifactCreatedAtMs === undefined) {
+      core.warning(
+        `TypeSpec suppressions rerun ${latestRun.id} attempt ${currentAttempt} is missing a valid run_started_at timestamp; failing closed on override approval.`,
+      );
+      return { labels, unverifiedOverride: true, errors };
+    }
+  }
+
   let report: TypeSpecSuppressionsReport | undefined;
   try {
     report = await downloadSuppressionsReport(
@@ -707,6 +750,7 @@ export async function reconcileTypeSpecSuppressions({
       repo,
       latestRun.id,
       listRunArtifacts,
+      minArtifactCreatedAtMs !== undefined ? { minCreatedAtMs: minArtifactCreatedAtMs } : undefined,
     );
   } catch (error) {
     const err = error instanceof Error ? error : new Error(String(error));
@@ -719,7 +763,7 @@ export async function reconcileTypeSpecSuppressions({
 
   if (!report) {
     core.warning(
-      `TypeSpec suppressions report artifact unavailable for run ${latestRun.id}; failing closed on override approval.`,
+      `TypeSpec suppressions report artifact unavailable for run ${latestRun.id} attempt ${currentAttempt}; failing closed on override approval.`,
     );
     return { labels, unverifiedOverride: true, errors };
   }

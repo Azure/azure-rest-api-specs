@@ -82,6 +82,7 @@ function makeSuppressionsRun(
     run_attempt: number;
     status: string;
     conclusion: string | null;
+    run_started_at: string | undefined;
     updated_at: string;
     html_url: string;
     head_branch: string;
@@ -93,6 +94,7 @@ function makeSuppressionsRun(
     name: TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME,
     status: CheckStatus.COMPLETED,
     conclusion: CheckConclusion.FAILURE,
+    run_started_at: "2026-01-01T00:00:00Z",
     updated_at: "2026-01-01T00:00:00Z",
     html_url: "https://github.com/test-owner/test-repo/actions/runs/300",
     head_branch: "feature",
@@ -815,7 +817,7 @@ describe("reconcileTypeSpecSuppressions", () => {
     expect(github4.rest.actions.downloadArtifact).not.toHaveBeenCalled();
   });
 
-  it("re-verifies rerun attempt 2 even when run ID matches attempt 1", async () => {
+  it("re-verifies rerun attempt 2 using only the current attempt's report artifact", async () => {
     const github = createMockGithub();
     const attempt1Report = makeSuppressionReport("attempt 1 reason");
     const attempt2Report = makeSuppressionReport("attempt 2 changed reason");
@@ -841,18 +843,139 @@ describe("reconcileTypeSpecSuppressions", () => {
     github.rest.actions.downloadArtifact.mockResolvedValue(mockRawReportDownload(attempt2Report));
 
     const result = await runReconcile(github, {
-      workflowRuns: [makeSuppressionsRun({ id: 300, run_attempt: 2 })],
+      workflowRuns: [
+        makeSuppressionsRun({
+          id: 300,
+          run_attempt: 2,
+          run_started_at: "2026-01-01T01:00:00Z",
+        }),
+      ],
+      currentLabels: [
+        TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+        TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
+      ],
+      listRunArtifacts: () =>
+        Promise.resolve([
+          {
+            id: 1,
+            name: TYPESPEC_SUPPRESSIONS_REPORT_FILE_NAME,
+            size_in_bytes: 512,
+            created_at: "2026-01-01T00:02:00Z",
+            updated_at: "2026-01-01T00:02:00Z",
+          },
+          {
+            id: 2,
+            name: TYPESPEC_SUPPRESSIONS_REPORT_FILE_NAME,
+            size_in_bytes: 512,
+            created_at: "2026-01-01T01:02:00Z",
+            updated_at: "2026-01-01T01:02:00Z",
+          },
+        ]),
+    });
+
+    expect(github.rest.actions.downloadArtifact).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ artifact_id: 2 }),
+    );
+    expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
+      expect.objectContaining({ name: TYPESPEC_SUPPRESSIONS_APPROVED_LABEL }),
+    );
+    expect(result.labels).toEqual([TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL]);
+  });
+
+  it("fails closed on rerun attempt 2 when only attempt 1's report artifact is available or run_started_at is missing", async () => {
+    const attempt1Report = makeSuppressionReport("attempt 1 reason");
+    const attempt1Digest = getSuppressionApprovalDigest(attempt1Report);
+    const priorCommentBody = [
+      "Attempt 1 approved",
+      formatSuppressionsStateMetadata({
+        runId: 300,
+        attempt: 1,
+        digest: attempt1Digest,
+        approved: true,
+        resolved: false,
+      }),
+      `<!-- ${TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER} -->`,
+    ].join("\n");
+
+    // 1. Attempt 2 failed before uploading a report; only attempt 1's artifact exists.
+    const github = createMockGithub();
+    github.rest.issues.listComments.mockResolvedValue({
+      data: [
+        {
+          id: 50,
+          user: { login: "github-actions[bot]", type: "Bot" },
+          body: priorCommentBody,
+        },
+      ],
+    });
+    github.rest.actions.downloadArtifact.mockResolvedValue(mockRawReportDownload(attempt1Report));
+
+    const staleOnly = await runReconcile(github, {
+      workflowRuns: [
+        makeSuppressionsRun({
+          id: 300,
+          run_attempt: 2,
+          run_started_at: "2026-01-01T01:00:00Z",
+        }),
+      ],
+      currentLabels: [
+        TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+        TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
+      ],
+      listRunArtifacts: () =>
+        Promise.resolve([
+          {
+            id: 1,
+            name: TYPESPEC_SUPPRESSIONS_REPORT_FILE_NAME,
+            size_in_bytes: 512,
+            created_at: "2026-01-01T00:02:00Z",
+            updated_at: "2026-01-01T00:02:00Z",
+          },
+        ]),
+    });
+
+    expect(staleOnly).toEqual({
+      labels: [TYPESPEC_SUPPRESSIONS_APPROVED_LABEL, TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL],
+      unverifiedOverride: true,
+      errors: [],
+    });
+    expect(github.rest.actions.downloadArtifact).not.toHaveBeenCalled();
+    expect(github.rest.issues.updateComment).not.toHaveBeenCalled();
+    expect(github.rest.issues.createComment).not.toHaveBeenCalled();
+
+    // 2. Attempt 2 missing run_started_at -> fails closed without downloading or advancing state.
+    const githubMissingStart = createMockGithub();
+    githubMissingStart.rest.issues.listComments.mockResolvedValue({
+      data: [
+        {
+          id: 50,
+          user: { login: "github-actions[bot]", type: "Bot" },
+          body: priorCommentBody,
+        },
+      ],
+    });
+
+    const missingStart = await runReconcile(githubMissingStart, {
+      workflowRuns: [
+        makeSuppressionsRun({
+          id: 300,
+          run_attempt: 2,
+          run_started_at: undefined,
+        }),
+      ],
       currentLabels: [
         TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
         TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
       ],
     });
 
-    expect(github.rest.actions.downloadArtifact).toHaveBeenCalledTimes(1);
-    expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
-      expect.objectContaining({ name: TYPESPEC_SUPPRESSIONS_APPROVED_LABEL }),
-    );
-    expect(result.labels).toEqual([TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL]);
+    expect(missingStart).toEqual({
+      labels: [TYPESPEC_SUPPRESSIONS_APPROVED_LABEL, TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL],
+      unverifiedOverride: true,
+      errors: [],
+    });
+    expect(githubMissingStart.rest.actions.downloadArtifact).not.toHaveBeenCalled();
+    expect(githubMissingStart.rest.issues.updateComment).not.toHaveBeenCalled();
   });
 
   it("resolves an existing comment and removes review-required when suppressions are cleared", async () => {

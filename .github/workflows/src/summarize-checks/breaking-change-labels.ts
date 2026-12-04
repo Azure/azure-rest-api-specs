@@ -12,6 +12,7 @@ export type RunArtifactMetadata = {
   id?: number;
   name: string;
   size_in_bytes?: number;
+  created_at?: string | null;
   updated_at?: string | null;
   expired?: boolean;
 };
