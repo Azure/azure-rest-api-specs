@@ -1,0 +1,16 @@
+- tool: TypeSpecRequirement
+  path: ./preview/2024-10-01-preview/*.json
+  reason: Brownfield service not ready to migrate
+- tool: TypeSpecRequirement
+  path: ./stable/2025-03-01/*.json
+  reason: Brownfield service not ready to migrate
+- tool: TypeSpecValidation
+  reason: >
+    The namespace "azure.mgmt.resource.resources" is required for the existing
+    resources package and intentionally differs from the value derived from
+    emitter-output-dir, matching the sibling resources project's configuration.
+  rules: [SdkTspConfigValidation]
+  sub-rules:
+    - options.@azure-tools/typespec-python.namespace
+  paths:
+    - tspconfig.yaml
