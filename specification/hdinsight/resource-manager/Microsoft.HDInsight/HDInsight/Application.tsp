@@ -81,6 +81,7 @@ interface Applications {
   /**
    * Gets the async operation status.
    */
+  @armResourceRead(Application, "ApplicationAzureAsyncOperation")
   getAzureAsyncOperationStatus is ArmResourceRead<
     Application,
     Response = ArmResponse<AsyncOperationResult>,

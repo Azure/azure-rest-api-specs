@@ -99,6 +99,7 @@ interface Configurations {
   /**
    * Gets all configuration information for an HDI cluster.
    */
+  @armResourceList(Cluster, "ClusterConfiguration")
   @action("configurations")
   list is ArmResourceActionSync<
     Cluster,
@@ -113,6 +114,7 @@ interface Configurations {
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #deprecated "This API is deprecated, please use UpdateGatewaySettings in cluster endpoint instead."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-model-request-body" "Back compat: Existing update retains its request-body shape; preserve wire compatibility."
+  @armResourceCreateOrUpdate(Cluster, "ClusterConfiguration")
   @post
   update is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<
     Cluster,
@@ -133,6 +135,7 @@ interface Configurations {
   /**
    * The configuration object for the specified cluster. This API is not recommended and might be removed in the future. Please consider using List configurations API instead.
    */
+  @armResourceRead(Cluster, "ClusterConfiguration")
   get is ArmResourceRead<
     Cluster,
     Response = ArmResponse<ClusterConfiguration>,
@@ -156,38 +159,62 @@ interface Extensions {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @autoRoute
+  @armResourceCreateOrUpdate(Cluster, "ClusterMonitoring")
   @put
-  @action("extensions/clustermonitoring")
-  enableMonitoring is ArmResourceActionAsyncBase<
-    Cluster,
-    ClusterMonitoringRequest,
-    OkResponse | ArmAcceptedLroResponse,
-    Azure.ResourceManager.Foundations.DefaultBaseParameters<Cluster>,
-    Error = ErrorResponse
-  >;
+  enableMonitoring(
+    ...ResourceInstanceParameters<Cluster>,
+
+    /**
+     * The constant value for the cluster monitoring extension name.
+     */
+    @path
+    @segment("extensions")
+    @key
+    extensionName: "clustermonitoring",
+
+    /**
+     * The Operations Management Suite (OMS) workspace parameters.
+     */
+    @body
+    body: ClusterMonitoringRequest,
+  ): OkResponse | ArmAcceptedLroResponse | ErrorResponse;
 
   /**
    * Gets the status of Operations Management Suite (OMS) on the HDInsight cluster.
    */
-  @get
-  @action("extensions/clustermonitoring")
-  getMonitoringStatus is ArmResourceActionSync<
+  @armResourceRead(Cluster, "ClusterMonitoring")
+  getMonitoringStatus is ArmResourceRead<
     Cluster,
-    void,
-    ArmResponse<ClusterMonitoringResponse>,
+    Response = ArmResponse<ClusterMonitoringResponse>,
+    Parameters = {
+      /**
+       * The constant value for the cluster monitoring extension name.
+       */
+      @path
+      @segment("extensions")
+      @key
+      extensionName: "clustermonitoring";
+    },
     Error = ErrorResponse
   >;
 
   /**
    * Disables the Operations Management Suite (OMS) on the HDInsight cluster.
    */
-  @delete
-  @action("extensions/clustermonitoring")
-  disableMonitoring is ArmResourceActionAsyncBase<
+  @armResourceDelete(Cluster, "ClusterMonitoring")
+  disableMonitoring is ArmResourceDeleteWithoutOkAsync<
     Cluster,
-    void,
-    OkResponse | NoContentResponse | ArmAcceptedLroResponse,
-    Azure.ResourceManager.Foundations.DefaultBaseParameters<Cluster>,
+    Response = OkResponse | NoContentResponse | ArmAcceptedLroResponse,
+    Parameters = {
+      /**
+       * The constant value for the cluster monitoring extension name.
+       */
+      @path
+      @segment("extensions")
+      @key
+      extensionName: "clustermonitoring";
+    },
     Error = ErrorResponse
   >;
 
@@ -196,38 +223,62 @@ interface Extensions {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @autoRoute
+  @armResourceCreateOrUpdate(Cluster, "ClusterAzureMonitor")
   @put
-  @action("extensions/azureMonitor")
-  enableAzureMonitor is ArmResourceActionAsyncBase<
-    Cluster,
-    AzureMonitorRequest,
-    OkResponse | ArmAcceptedLroResponse,
-    Azure.ResourceManager.Foundations.DefaultBaseParameters<Cluster>,
-    Error = ErrorResponse
-  >;
+  enableAzureMonitor(
+    ...ResourceInstanceParameters<Cluster>,
+
+    /**
+     * The constant value for the Azure Monitor extension name.
+     */
+    @path
+    @segment("extensions")
+    @key
+    extensionName: "azureMonitor",
+
+    /**
+     * The Log Analytics workspace parameters.
+     */
+    @body
+    body: AzureMonitorRequest,
+  ): OkResponse | ArmAcceptedLroResponse | ErrorResponse;
 
   /**
    * Gets the status of Azure Monitor on the HDInsight cluster.
    */
-  @get
-  @action("extensions/azureMonitor")
-  getAzureMonitorStatus is ArmResourceActionSync<
+  @armResourceRead(Cluster, "ClusterAzureMonitor")
+  getAzureMonitorStatus is ArmResourceRead<
     Cluster,
-    void,
-    ArmResponse<AzureMonitorResponse>,
+    Response = ArmResponse<AzureMonitorResponse>,
+    Parameters = {
+      /**
+       * The constant value for the Azure Monitor extension name.
+       */
+      @path
+      @segment("extensions")
+      @key
+      extensionName: "azureMonitor";
+    },
     Error = ErrorResponse
   >;
 
   /**
    * Disables the Azure Monitor on the HDInsight cluster.
    */
-  @delete
-  @action("extensions/azureMonitor")
-  disableAzureMonitor is ArmResourceActionAsyncBase<
+  @armResourceDelete(Cluster, "ClusterAzureMonitor")
+  disableAzureMonitor is ArmResourceDeleteWithoutOkAsync<
     Cluster,
-    void,
-    OkResponse | NoContentResponse | ArmAcceptedLroResponse,
-    Azure.ResourceManager.Foundations.DefaultBaseParameters<Cluster>,
+    Response = OkResponse | NoContentResponse | ArmAcceptedLroResponse,
+    Parameters = {
+      /**
+       * The constant value for the Azure Monitor extension name.
+       */
+      @path
+      @segment("extensions")
+      @key
+      extensionName: "azureMonitor";
+    },
     Error = ErrorResponse
   >;
 
@@ -236,38 +287,62 @@ interface Extensions {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @autoRoute
+  @armResourceCreateOrUpdate(Cluster, "ClusterAzureMonitorAgent")
   @put
-  @action("extensions/azureMonitorAgent")
-  enableAzureMonitorAgent is ArmResourceActionAsyncBase<
-    Cluster,
-    AzureMonitorRequest,
-    OkResponse | ArmAcceptedLroResponse,
-    Azure.ResourceManager.Foundations.DefaultBaseParameters<Cluster>,
-    Error = ErrorResponse
-  >;
+  enableAzureMonitorAgent(
+    ...ResourceInstanceParameters<Cluster>,
+
+    /**
+     * The constant value for the Azure Monitor Agent extension name.
+     */
+    @path
+    @segment("extensions")
+    @key
+    extensionName: "azureMonitorAgent",
+
+    /**
+     * The Log Analytics workspace parameters.
+     */
+    @body
+    body: AzureMonitorRequest,
+  ): OkResponse | ArmAcceptedLroResponse | ErrorResponse;
 
   /**
    * Gets the status of Azure Monitor Agent on the HDInsight cluster.
    */
-  @get
-  @action("extensions/azureMonitorAgent")
-  getAzureMonitorAgentStatus is ArmResourceActionSync<
+  @armResourceRead(Cluster, "ClusterAzureMonitorAgent")
+  getAzureMonitorAgentStatus is ArmResourceRead<
     Cluster,
-    void,
-    ArmResponse<AzureMonitorResponse>,
+    Response = ArmResponse<AzureMonitorResponse>,
+    Parameters = {
+      /**
+       * The constant value for the Azure Monitor Agent extension name.
+       */
+      @path
+      @segment("extensions")
+      @key
+      extensionName: "azureMonitorAgent";
+    },
     Error = ErrorResponse
   >;
 
   /**
    * Disables the Azure Monitor Agent on the HDInsight cluster.
    */
-  @delete
-  @action("extensions/azureMonitorAgent")
-  disableAzureMonitorAgent is ArmResourceActionAsyncBase<
+  @armResourceDelete(Cluster, "ClusterAzureMonitorAgent")
+  disableAzureMonitorAgent is ArmResourceDeleteWithoutOkAsync<
     Cluster,
-    void,
-    OkResponse | NoContentResponse | ArmAcceptedLroResponse,
-    Azure.ResourceManager.Foundations.DefaultBaseParameters<Cluster>,
+    Response = OkResponse | NoContentResponse | ArmAcceptedLroResponse,
+    Parameters = {
+      /**
+       * The constant value for the Azure Monitor Agent extension name.
+       */
+      @path
+      @segment("extensions")
+      @key
+      extensionName: "azureMonitorAgent";
+    },
     Error = ErrorResponse
   >;
 
@@ -276,6 +351,7 @@ interface Extensions {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @armResourceCreateOrUpdate(Cluster, "ClusterExtension")
   create is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<
     Cluster,
     Request = Extension,
@@ -295,6 +371,7 @@ interface Extensions {
   /**
    * Gets the extension properties for the specified HDInsight cluster extension.
    */
+  @armResourceRead(Cluster, "ClusterExtension")
   get is ArmResourceRead<
     Cluster,
     Response = ArmResponse<ClusterMonitoringResponse>,
@@ -314,6 +391,7 @@ interface Extensions {
    * Deletes the specified extension for HDInsight cluster.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @armResourceDelete(Cluster, "ClusterExtension")
   delete is ArmResourceDeleteWithoutOkAsync<
     Cluster,
     Response =
@@ -335,6 +413,7 @@ interface Extensions {
   /**
    * Gets the async operation status.
    */
+  @armResourceRead(Cluster, "ClusterExtensionAzureAsyncOperation")
   getAzureAsyncOperationStatus is ArmResourceRead<
     Cluster,
     Response = ArmResponse<AsyncOperationResult>,
@@ -416,6 +495,7 @@ interface ScriptActions {
    * Gets the script execution detail for the given script execution ID.
    */
   @tag("ScriptExecutionHistory")
+  @armResourceRead(Cluster, "ClusterScriptExecutionHistory")
   getExecutionDetail is ArmResourceRead<
     Cluster,
     Response = ArmResponse<RuntimeScriptActionDetail>,
@@ -439,6 +519,7 @@ interface ScriptExecutionHistory {
    */
   @list
   @get
+  @armResourceList(Cluster, "ClusterScriptExecutionHistory")
   @action("scriptExecutionHistory")
   @tag("ScriptExecutionHistory")
   listByCluster is ArmResourceActionSync<
@@ -452,6 +533,7 @@ interface ScriptExecutionHistory {
    * Promotes the specified ad-hoc script execution to a persisted script.
    */
   @tag("Promote")
+  @armResourceAction(Cluster, "ClusterScriptExecutionHistory")
   promote is ArmResourceActionSync<
     Cluster,
     void,
