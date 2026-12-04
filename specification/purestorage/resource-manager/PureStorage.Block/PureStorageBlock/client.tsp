@@ -375,6 +375,49 @@ using PureStorage.Block;
   "SshPlatformConsoleAuthenticationResult",
   "csharp"
 );
+@@clientName(VolumeGroup, "PureStorageVolumeGroup", "csharp");
+@@clientName(
+  VolumeGroupProperties,
+  "PureStorageVolumeGroupProperties",
+  "csharp"
+);
+@@clientName(VolumeGroupStatus, "PureStorageVolumeGroupStatus", "csharp");
+@@clientName(
+  VolumeGroupSourceType,
+  "PureStorageVolumeGroupSourceType",
+  "csharp"
+);
+@@clientName(VolumeSourceType, "PureStorageVolumeSourceType", "csharp");
+@@clientName(VolumeSnapshotSource, "PureStorageVolumeSnapshotSource", "csharp");
+@@clientName(
+  RecoverableVolumeGroup,
+  "PureStorageRecoverableVolumeGroup",
+  "csharp"
+);
+@@clientName(
+  RecoverableVolumeGroupProperties,
+  "PureStorageRecoverableVolumeGroupProperties",
+  "csharp"
+);
+@@clientName(VolumeGroupSnapshot, "PureStorageVolumeGroupSnapshot", "csharp");
+@@clientName(
+  VolumeGroupSnapshotProperties,
+  "PureStorageVolumeGroupSnapshotProperties",
+  "csharp"
+);
+@@clientName(
+  VolumeGroupSnapshotPostListResult,
+  "PureStorageVolumeGroupSnapshotPostListResult",
+  "csharp"
+);
+@@clientName(
+  DestroyedStateProperties,
+  "PureStorageDestroyedStateProperties",
+  "csharp"
+);
+@@clientName(ActivateSaaSRequest.saasGuid, "SaaSId", "csharp");
+@@clientName(SaaSResourceDetailsResponse.saasId, "SaaSId", "csharp");
+@@clientName(VolumeGroupSnapshotListRequest.top, "MaxCount", "csharp");
 @@clientName(Versions.v1_preview, "V20241001Preview", "javascript");
 @@clientName(Versions.v2_preview, "V20241101Preview", "javascript");
 @@clientName(Versions.v1_stable, "V20241101", "javascript");
