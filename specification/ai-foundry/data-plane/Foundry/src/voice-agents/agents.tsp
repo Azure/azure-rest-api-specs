@@ -209,7 +209,7 @@ model VoiceAgentDefinition extends VoiceAgentBaseDefinition {
 
 @doc("""
   The Live voice agent definition. Its configuration (model, instructions, audio, and delegation) drives a
-  managed speech-to-speech experience using a Foundry GPT Live deployment. Establish Live voice sessions through
+  managed speech-to-speech experience using a GPT Live model. Establish Live voice sessions through
   `GET /agents/{agent_name}/endpoint/protocols/voice/live/sessions`. Every create or update produces a new immutable version.
   """)
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
@@ -217,21 +217,53 @@ model VoiceAgentLiveDefinition extends VoiceAgentBaseDefinition {
   @doc("Selects the Live protocol.")
   sub_protocol: VoiceAgentSubProtocol.live;
 
-  @doc("Uses a Foundry model deployment.")
-  model_type: VoiceModelType.self_deployed;
+  @doc("""
+    How the GPT Live model is served. `managed` uses a GPT Live model that the voice service hosts. `self_deployed`
+    uses the project's own GPT Live deployment.
+    """)
+  model_type: VoiceModelType;
 
-  @doc("The GPT Live deployment name.")
+  @doc("The managed GPT Live model name for `managed`, or the GPT Live deployment name for `self_deployed`.")
   @minLength(1)
   `model`: string;
 
   @doc("Template-only startup greeting, rendered with session structured inputs. Foundry-only; not sent in native Live settings.")
   greeting?: VoiceAgentTemplateGreetingConfig;
 
-  @doc("Startup audio formats and output voice.")
-  audio?: OpenAI.LiveInitialSessionAudioParam;
+  @doc("Startup audio formats and output voice, plus input noise reduction and echo cancellation. With `transport=webrtc`, SDP negotiates the media format and `format` is not used.")
+  audio?: VoiceAgentLiveAudioConfig;
 
-  @doc("Delegation settings. Omit for client mode. responses.model is a backend deployment name in the Live resource, not a model catalog ID.")
+  @doc("""
+    Delegation settings. Omit for client mode. For `self_deployed`, responses.model is a backend deployment name in the
+    Live resource, not a model catalog ID. For `managed`, responses.model is one of the managed model's Responses
+    delegation models.
+    """)
   delegation?: VoiceAgentLiveDelegation;
+
+  @doc("Optional avatar configuration.")
+  avatar?: VoiceAgentAvatarConfig;
+}
+
+@doc("Live audio settings: the native startup audio format and voice, plus input processing that the voice service applies.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentLiveAudioConfig {
+  ...OpenAI.LiveInitialSessionAudioParam;
+
+  @doc("Input noise reduction and echo cancellation.")
+  input?: VoiceAgentLiveAudioInputConfig;
+}
+
+@doc("Input processing for a Live voice agent, with the realtime voice-agent field types.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentLiveAudioInputConfig {
+  @doc("Input noise reduction. Live supports `azure_deep_noise_suppression`. Set to null to disable.")
+  noise_reduction?: VoiceAgentNoiseReduction | null;
+
+  @doc("""
+    Server-side echo cancellation. Set to null to disable. A `transport=webrtc` call carries one audio channel, so it
+    uses the server reference even when `reference_source` is `client`.
+    """)
+  echo_cancellation?: VoiceAgentEchoCancellation | null;
 }
 
 // Generate the concrete models for SDK-specific subtype dispatch.

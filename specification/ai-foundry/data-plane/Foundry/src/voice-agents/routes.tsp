@@ -83,7 +83,7 @@ interface VoiceAgentWebSocket {
        * then carries only SDP signaling (`rtc.call.sdp.create` / `rtc.call.sdp.created`) while media and JSON event
        * messages are exchanged peer-to-peer over the WebRTC data channel.
        */
-      @query transport?: VoiceAgentTransport;
+      @query transport?: VoiceAgentTransport = VoiceAgentTransport.websocket;
 
       /**
        * Whether to persist the conversation created by this WebSocket session. If omitted, the service honors the
@@ -123,7 +123,10 @@ model VoiceAgentLiveWebSocketUpgradeResult {
 @tag("Voice Agent Live WebSocket")
 interface VoiceAgentLiveWebSocket {
   /**
-   * Opens a Live session. Foundry sends session.start; clients wait for session.started.
+   * Opens a Live session from the agent definition; clients wait for session.started.
+   * With transport=webrtc, clients first send rtc.call.sdp.create and receive rtc.call.sdp.created.
+   * With an avatar, session.avatar.configured comes first (after rtc.call.sdp.created); clients answer with
+   * session.avatar.connect before any other event, and session.started follows once the avatar is connected.
    * Do not negotiate the realtime WebSocket subprotocol on this route.
    * session.update changes backend settings, not the Foundry delegation target.
    * Foundry translates validated [thinking]/[commentary] sections into session.thinking.append/
@@ -154,6 +157,13 @@ interface VoiceAgentLiveWebSocket {
 
       /** Overrides Foundry conversation and audio persistence for this session. */
       @query store?: boolean;
+
+      /**
+       * Selects how audio is exchanged. With `webrtc`, audio is WebRTC media and this WebSocket carries the SDP
+       * exchange and all other Live events: send one `rtc.call.sdp.create` with an audio-only offer as the first
+       * message, without a data channel. A failed negotiation sends an `error` with code `webrtc_negotiation_failed`.
+       */
+      @query transport?: VoiceAgentTransport = VoiceAgentTransport.websocket;
     },
     VoiceAgentLiveWebSocketUpgradeResult
   >;
