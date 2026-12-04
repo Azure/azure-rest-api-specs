@@ -8,7 +8,7 @@ using TypeSpec.OpenAPI;
 namespace Azure.AI.Projects;
 
 const KnowledgeRequiredPreviews = #{
-  required_previews: #[FoundryFeaturesOptInKeys.knowledge_v1_preview],
+  required_previews: #[FoundryFeaturesOptInKeys.knowledge_v2_preview],
 };
 
 /** A project model deployment and its actual backing model name. */
@@ -253,13 +253,13 @@ model AzureBlobKnowledgeSourceParameters {
   /** The Blob container to ingest. */
   container_name: string;
 
-  /** An optional path prefix within the container. */
+  /** An optional path prefix within the container. On update, omit to retain the saved prefix or set to null to clear it. */
   folder_path?: string | null;
 
   /** Whether the source uses ADLS Gen2 semantics. */
   is_adls_gen2?: boolean;
 
-  /** Source-specific ingestion settings. */
+  /** Source-specific ingestion settings. On update, omit to retain saved settings or set to null to clear user-provided settings while preserving service-managed configuration. */
   ingestion_parameters?: KnowledgeSourceIngestionParameters | null;
 }
 
@@ -340,7 +340,7 @@ model KnowledgeSourceUpdate {
   /** The source kind, when supplied. Must match the saved kind. */
   kind?: KnowledgeSourceKind;
 
-  /** The source description. */
+  /** The source description. Omit to retain the saved description or set to null to clear it. */
   description?: string | null;
 
   /** File embedding deployment, when supplied. Must match the saved value. */
