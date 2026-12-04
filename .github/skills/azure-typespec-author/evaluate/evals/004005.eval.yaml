@@ -79,17 +79,17 @@ stimuli:
       - &tsp-code-added-1
         type: file-contains
         config:
-          file: employee.tsp
+          path: employee.tsp
           value: '@discriminator("fooType")'
       - &tsp-code-added-2
         type: file-contains
         config:
-          file: employee.tsp
+          path: employee.tsp
           value: 'fooType: FooType.A;'
       - &tsp-code-added-3
         type: file-contains
         config:
-          file: employee.tsp
+          path: employee.tsp
           value: 'fooType: FooType.B;'
       - &a3
         type: run-command

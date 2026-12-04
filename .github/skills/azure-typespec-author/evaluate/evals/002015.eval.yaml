@@ -71,12 +71,12 @@ stimuli:
       - &tsp-code-added
         type: file-contains
         config:
-          file: employee.tsp
+          path: employee.tsp
           contains: 'properties?: EmployeeUpdateProperties;'
       - &tsp-code-removed
         type: file-contains
         config:
-          file: employee.tsp
+          path: employee.tsp
           contains: 'properties?: EmployeePropertiesUpdate;'
           negate: true
       - &a3

@@ -68,13 +68,13 @@ stimuli:
       - &tsp-code-added
         type: file-contains
         config:
-          file: employee.tsp
-          contains: 'priorityValue8021ActionCluster?: string;'
+          path: employee.tsp
+          value: 'priorityValue8021ActionCluster?: string;'
       - &tsp-code-removed
         type: file-contains
         config:
-          file: employee.tsp
-          contains: 'priorityValue8021Action_Cluster?: string;'
+          path: employee.tsp
+          value: 'priorityValue8021Action_Cluster?: string;'
           negate: true
       - &a3
         type: run-command
