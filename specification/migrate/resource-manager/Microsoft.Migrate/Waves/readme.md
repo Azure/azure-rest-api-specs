@@ -34,6 +34,11 @@ These settings apply only when `--tag=package-preview-2026-09` is specified on t
 ```yaml $(tag) == 'package-preview-2026-09'
 input-file:
   - preview/2026-09-01-preview/waves.json
+suppressions:
+  - code: AvoidAdditionalProperties
+    from: waves.json
+    where: $.definitions.OperationError.properties.messageParameters
+    reason: Error messages contain placeholders whose keys vary by error code. This dictionary supplies the parameter values used to replace those placeholders.
 ```
 
 ### Tag: package-preview-2026-08
