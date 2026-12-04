@@ -369,6 +369,16 @@ suppressions:
     where:
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/managedComputeDeployments/{deploymentName}"].delete
   - code: AvoidAdditionalProperties
+    reason: capabilities is a read-only string map of model capability flags resolved from the asset store system metadata. Keys are dynamic capability names not predefined by the service, backed by a Dictionary of string. Same pattern as the existing AccountModel.capabilities and DeploymentProperties.capabilities.
+    from: cognitiveservices.json
+    where:
+      - $.definitions.ManagedComputeDeploymentProperties.properties.capabilities
+  - code: RequiredPropertiesMissingInResourceModel
+    reason: ManagedComputeUsageListResult is a usage/quota list envelope, not an ARM resource. Same pattern as existing UsageListResult. Individual ManagedComputeUsage items already include id, name, and type properties.
+    from: cognitiveservices.json
+    where:
+      - $.definitions.ManagedComputeUsageListResult
+  - code: AvoidAdditionalProperties
     reason: Connection metadata uses caller-defined string keys, and CustomKeys.keys accepts caller-defined credential/header names with string secret values. Fixed property names would not represent these inputs. Custom keys remain write-side credentials and are excluded from ordinary November responses; explicit exception review is requested.
     from: cognitiveservices.json
     where:
