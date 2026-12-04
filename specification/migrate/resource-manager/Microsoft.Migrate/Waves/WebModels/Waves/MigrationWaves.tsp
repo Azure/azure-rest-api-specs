@@ -53,6 +53,16 @@ model WaveProperties is AzureResourceProperties {
   @doc("The current stage of the wave.")
   @visibility(Lifecycle.Read)
   stage?: string;
+
+  @doc("Execution mode for the migration process.")
+  @added(ApiVersions.v2026_09_01_preview)
+  @visibility(Lifecycle.Read)
+  executionMode?: ExecutionMode;
+
+  @doc("Normalized migration status of the wave.")
+  @added(ApiVersions.v2026_09_01_preview)
+  @visibility(Lifecycle.Read)
+  migrationStatus?: MigrationStatus;
 }
 
 @doc("ARG query and other details to create workloads within a wave.")

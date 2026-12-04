@@ -4186,6 +4186,11 @@
           "type": "string",
           "description": "Name of the artifact."
         },
+        "artifactId": {
+          "type": "string",
+          "format": "arm-id",
+          "description": "Fully qualified Azure resource ID of the artifact to download."
+        },
         "path": {
           "type": "string",
           "description": "Downloaded directory or file path."
@@ -4369,6 +4374,30 @@
         "failedWaves",
         "skippedWaves"
       ]
+    },
+    "ExecutionMode": {
+      "type": "string",
+      "description": "Execution mode for the migration process.",
+      "enum": [
+        "TaskBased",
+        "RunbookBased"
+      ],
+      "x-ms-enum": {
+        "name": "ExecutionMode",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "TaskBased",
+            "value": "TaskBased",
+            "description": "Executes migration tasks in a predefined sequence."
+          },
+          {
+            "name": "RunbookBased",
+            "value": "RunbookBased",
+            "description": "Executes migration using runbooks."
+          }
+        ]
+      }
     },
     "ExportWorkloadConfigurationResponse": {
       "type": "object",
@@ -4817,6 +4846,16 @@
         "migrationPath": {
           "type": "string",
           "description": "Migration path"
+        },
+        "executionMode": {
+          "$ref": "#/definitions/ExecutionMode",
+          "description": "Service-managed execution mode of the migration entity group.",
+          "readOnly": true
+        },
+        "migrationStatus": {
+          "$ref": "#/definitions/MigrationStatus",
+          "description": "Normalized migration status of the migration entity group.",
+          "readOnly": true
         }
       },
       "required": [
@@ -4870,6 +4909,31 @@
         "toolReportedMigrationStatus": {
           "type": "string",
           "description": "Migration status reported by the migration tool."
+        },
+        "migrationStatus": {
+          "$ref": "#/definitions/MigrationStatus",
+          "description": "Normalized migration status of the migration entity."
+        },
+        "currentStepName": {
+          "type": "string",
+          "description": "Name of the current execution step."
+        },
+        "currentStepNumber": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Number of the current execution step."
+        },
+        "totalStepCount": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Total number of execution steps."
+        },
+        "errors": {
+          "type": "array",
+          "description": "Errors reported during execution.",
+          "items": {
+            "$ref": "#/definitions/OperationError"
+          }
         }
       }
     },
@@ -4985,6 +5049,35 @@
         "toolReportedMigrationStatus": {
           "type": "string",
           "description": "Migration status reported by the migration tool."
+        },
+        "executionMode": {
+          "$ref": "#/definitions/ExecutionMode",
+          "description": "Execution mode for the migration process."
+        },
+        "migrationStatus": {
+          "$ref": "#/definitions/MigrationStatus",
+          "description": "Normalized migration status of the migration entity."
+        },
+        "currentStepName": {
+          "type": "string",
+          "description": "Name of the current execution step."
+        },
+        "currentStepNumber": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Number of the current execution step."
+        },
+        "totalStepCount": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Total number of execution steps."
+        },
+        "errors": {
+          "type": "array",
+          "description": "Errors reported during execution.",
+          "items": {
+            "$ref": "#/definitions/OperationError"
+          }
         }
       },
       "required": [
@@ -5022,6 +5115,118 @@
           }
         ]
       }
+    },
+    "MigrationStatus": {
+      "type": "string",
+      "description": "Normalized migration status of a wave, migration entity, or migration entity group.",
+      "enum": [
+        "NeedsConfiguration",
+        "NotStarted",
+        "InProgress",
+        "NeedsAction",
+        "Failed",
+        "Completed",
+        "NotApplicable"
+      ],
+      "x-ms-enum": {
+        "name": "MigrationStatus",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "NeedsConfiguration",
+            "value": "NeedsConfiguration",
+            "description": "Configuration is required before execution can start."
+          },
+          {
+            "name": "NotStarted",
+            "value": "NotStarted",
+            "description": "The resource is ready but execution has not started."
+          },
+          {
+            "name": "InProgress",
+            "value": "InProgress",
+            "description": "Execution is progressing without requiring user action."
+          },
+          {
+            "name": "NeedsAction",
+            "value": "NeedsAction",
+            "description": "Execution requires user action."
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "Execution has failed."
+          },
+          {
+            "name": "Completed",
+            "value": "Completed",
+            "description": "Execution is complete."
+          },
+          {
+            "name": "NotApplicable",
+            "value": "NotApplicable",
+            "description": "Migration is not applicable to the resource."
+          }
+        ]
+      }
+    },
+    "OperationError": {
+      "type": "object",
+      "description": "Error reported while processing a resource.",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Error identifier."
+        },
+        "code": {
+          "type": "string",
+          "description": "Error code."
+        },
+        "severity": {
+          "type": "string",
+          "description": "Error severity."
+        },
+        "summaryMessage": {
+          "type": "string",
+          "description": "Summary of the error."
+        },
+        "message": {
+          "type": "string",
+          "description": "Detailed error message."
+        },
+        "category": {
+          "type": "string",
+          "description": "Resource operation that produced the error."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "UTC timestamp when the error occurred."
+        },
+        "possibleCauses": {
+          "type": "string",
+          "description": "Possible causes of the error."
+        },
+        "recommendedActions": {
+          "type": "string",
+          "description": "Recommended actions to resolve the error."
+        },
+        "messageParameters": {
+          "type": "object",
+          "description": "Parameters used to format the error message.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "severity",
+        "message",
+        "timestamp"
+      ]
     },
     "PlanSource": {
       "type": "string",
@@ -6712,6 +6917,16 @@
         "stage": {
           "type": "string",
           "description": "The current stage of the wave.",
+          "readOnly": true
+        },
+        "executionMode": {
+          "$ref": "#/definitions/ExecutionMode",
+          "description": "Execution mode for the migration process.",
+          "readOnly": true
+        },
+        "migrationStatus": {
+          "$ref": "#/definitions/MigrationStatus",
+          "description": "Normalized migration status of the wave.",
           "readOnly": true
         }
       },
