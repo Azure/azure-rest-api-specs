@@ -78,6 +78,7 @@ interface WorkflowEnvelopes {
   /**
    * Get workflow information by its ID for web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @summary("Get workflow information by its ID for web site, or a deployment slot.")
   getInstanceWorkflowSlot is WorkflowEnvelopeOps.Read<
     WorkflowEnvelope,
@@ -129,6 +130,7 @@ interface WorkflowEnvelopeOperationGroup {
   /**
    * Get workflow information by its ID for web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @summary("Get workflow information by its ID for web site, or a deployment slot.")
   getWorkflow is WorkflowEnvelopeOperationGroupOps.Read<
     WorkflowEnvelope,

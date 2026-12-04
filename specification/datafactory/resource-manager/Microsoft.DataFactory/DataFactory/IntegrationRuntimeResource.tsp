@@ -64,6 +64,7 @@ interface IntegrationRuntimeResources {
   /**
    * Gets an integration runtime.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published integration runtime GET returns HTTP 304 for an unchanged resource in an If-None-Match request."
   @tag("integrationRuntimes")
   get is ArmResourceRead<
     IntegrationRuntimeResource,

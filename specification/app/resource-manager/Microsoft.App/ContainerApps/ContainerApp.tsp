@@ -67,6 +67,7 @@ interface ContainerApps {
   /**
    * Get the properties of a Container App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published container app GET includes an HTTP 404 response."
   @summary("Get the properties of a Container App.")
   get is ArmResourceRead<
     ContainerApp,
@@ -148,6 +149,7 @@ interface ContainerApps {
   /**
    * Get auth token for a container app
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published container app auth token POST includes an HTTP 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("getAuthtoken")
   @summary("Get auth token for a container app")

@@ -68,6 +68,7 @@ interface Factories {
   /**
    * Gets a factory.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published factory GET returns HTTP 304 for an unchanged resource in an If-None-Match request."
   @tag("factories")
   get is ArmResourceRead<
     Factory,

@@ -113,6 +113,7 @@ interface AppServicePlans {
   /**
    * Description for Get an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @summary("Get an App Service plan.")
   get is ArmResourceRead<
     AppServicePlan,

@@ -70,6 +70,7 @@ interface Deployments {
   /**
    * Checks whether the deployment exists.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This HEAD operation retains its existing 404 response."
   @tag("Deployments")
   checkExistenceAtScope is Extension.CheckExistence<
     Extension.ScopeParameter,
@@ -143,6 +144,7 @@ interface Deployments {
   /**
    * Validates whether the specified template is syntactically correct and will be accepted by Azure Resource Manager..
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This POST operation retains its existing 400 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "For backward compatibility"
   @tag("Deployments")
   @action("validate")
@@ -249,6 +251,7 @@ interface DeploymentsExtendedTenant {
   /**
    * Checks whether the deployment exists.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This HEAD operation retains its existing 404 response."
   @tag("Deployments")
   checkExistenceAtTenantScope is Extension.CheckExistence<
     Extension.Tenant,
@@ -298,6 +301,7 @@ interface DeploymentsExtendedTenant {
   /**
    * Validates whether the specified template is syntactically correct and will be accepted by Azure Resource Manager..
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This POST operation retains its existing 400 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "For backward compatibility"
   @tag("Deployments")
   @action("validate")
@@ -447,6 +451,7 @@ interface DeploymentExtendedManagementGroup {
   /**
    * Checks whether the deployment exists.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This HEAD operation retains its existing 404 response."
   @tag("Deployments")
   checkExistenceAtManagementGroupScope is Extension.CheckExistence<
     Extension.ManagementGroup<"groupId">,
@@ -520,6 +525,7 @@ interface DeploymentExtendedManagementGroup {
   /**
    * Validates whether the specified template is syntactically correct and will be accepted by Azure Resource Manager..
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This POST operation retains its existing 400 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "For backward compatibility"
   @tag("Deployments")
   @action("validate")
@@ -639,6 +645,7 @@ interface DeploymentExtendedSubscriptionGroup {
   /**
    * Checks whether the deployment exists.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This HEAD operation retains its existing 404 response."
   @tag("Deployments")
   checkExistenceAtSubscriptionScope is Extension.CheckExistence<
     Extension.Subscription,
@@ -712,6 +719,7 @@ interface DeploymentExtendedSubscriptionGroup {
   /**
    * Validates whether the specified template is syntactically correct and will be accepted by Azure Resource Manager..
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This POST operation retains its existing 400 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "For backward compatibility"
   @tag("Deployments")
   @action("validate")
@@ -835,6 +843,7 @@ interface DeploymentExtendedOperationGroup {
   /**
    * Checks whether the deployment exists.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This HEAD operation retains its existing 404 response."
   @tag("Deployments")
   checkExistence is DeploymentExtendedResourceGroupOps.CheckExistence<DeploymentExtended>;
 
@@ -893,6 +902,7 @@ interface DeploymentExtendedOperationGroup {
   /**
    * Validates whether the specified template is syntactically correct and will be accepted by Azure Resource Manager..
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This POST operation retains its existing 400 response."
   @tag("Deployments")
   validate is DeploymentExtendedResourceGroupOps.ActionAsync<
     DeploymentExtended,

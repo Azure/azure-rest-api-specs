@@ -719,6 +719,7 @@ interface DimensionsOperationGroup {
   /**
    * Lists the dimensions by the defined scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published dimensions GET returns HTTP 204 when no information is available for the scope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("Dimensions_List")
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/costmanagement/")

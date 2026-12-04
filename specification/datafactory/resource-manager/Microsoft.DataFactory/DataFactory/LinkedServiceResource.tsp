@@ -34,6 +34,7 @@ interface LinkedServiceResources {
   /**
    * Gets a linked service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published linked service GET returns HTTP 304 for an unchanged resource in an If-None-Match request."
   @tag("linkedServices")
   get is ArmResourceRead<
     LinkedServiceResource,

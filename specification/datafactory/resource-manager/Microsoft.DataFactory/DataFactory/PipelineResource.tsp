@@ -32,6 +32,7 @@ interface PipelineResources {
   /**
    * Gets a pipeline.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published pipeline GET returns HTTP 304 for an unchanged resource in an If-None-Match request."
   @tag("pipelines")
   get is ArmResourceRead<
     PipelineResource,

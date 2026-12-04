@@ -136,6 +136,7 @@ interface ProvisioningServiceDescriptions {
   /**
    * Deletes the Provisioning Service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published provisioning service DELETE contract includes HTTP 404 after deletion completes."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     ProvisioningServiceDescription,

@@ -49,6 +49,7 @@ interface ManagedHsms {
   /**
    * Gets the specified managed HSM Pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published managed HSM GET returns HTTP 204 when the resource does not exist."
   get is ArmResourceRead<
     ManagedHsm,
     Response = ArmResponse<ManagedHsm> | ArmNoContentResponse,

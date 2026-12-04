@@ -227,6 +227,7 @@ interface ProtectedItemOperationResults {
   /**
    * Fetches the result of any operation on the backup item.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 204 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   get is ProtectedItemOperationResultOps.Read<
     ProtectedItemResource,

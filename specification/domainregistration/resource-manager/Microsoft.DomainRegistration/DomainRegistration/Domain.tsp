@@ -124,6 +124,7 @@ interface Domains {
   /**
    * Transfer out domain to another registrar
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published domain transfer-out PUT returns HTTP 400 when the domain does not exist in Azure."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @put
   @summary("Transfer out domain to another registrar")

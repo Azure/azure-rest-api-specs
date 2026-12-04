@@ -48,6 +48,7 @@ interface JitRequestDefinitions {
   /**
    * Gets the JIT request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   get is ArmResourceRead<
     JitRequestDefinition,
     Response = ArmResponse<JitRequestDefinition> | NotFoundResponse

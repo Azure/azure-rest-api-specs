@@ -68,6 +68,7 @@ interface TriggeredWebJobs {
   /**
    * Description for Gets a triggered web job by its ID for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @summary("Gets a triggered web job by its ID for an app, or a deployment slot.")
   getTriggeredWebJobSlot is TriggeredWebJobOps.Read<
     TriggeredWebJob,
@@ -97,6 +98,7 @@ interface TriggeredWebJobs {
   /**
    * Description for Run a triggered web job for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This POST operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Run a triggered web job for an app, or a deployment slot.")
   @action("run")
@@ -141,6 +143,7 @@ interface TriggeredWebJobOperationGroup {
   /**
    * Description for Gets a triggered web job by its ID for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @summary("Gets a triggered web job by its ID for an app, or a deployment slot.")
   getTriggeredWebJob is TriggeredWebJobOperationGroupOps.Read<
     TriggeredWebJob,
@@ -170,6 +173,7 @@ interface TriggeredWebJobOperationGroup {
   /**
    * Description for Run a triggered web job for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This POST operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Run a triggered web job for an app, or a deployment slot.")
   @action("run")

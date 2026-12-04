@@ -92,6 +92,7 @@ interface Resources {
   /**
    * Checks by ID whether a resource exists. This API currently works only for a limited set of Resource providers. In the event that a Resource provider does not implement this API, ARM will respond with a 405. The alternative then is to use the GET API to check for the existence of the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This HEAD operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   checkExistenceById is genericOps.CheckExistence<GenericResource>;
 
@@ -181,6 +182,7 @@ alias specificResourcesOps = Azure.ResourceManager.Legacy.LegacyOperations<
 @armResourceOperations(#{ omitTags: true })
 interface SpecificResources {
   /** Checks whether a resource exists. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This HEAD operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   @tag("Resources")
   checkExistence is specificResourcesOps.CheckExistence<GenericResource>;

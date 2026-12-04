@@ -18,6 +18,7 @@ interface DatabaseAccountsOperationGroup {
   /**
    * Checks that the Azure Cosmos DB account name already exists. A valid account name may contain only lowercase letters, numbers, and the '-' character, and must be between 3 and 50 characters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published account-name HEAD check returns HTTP 404 when the name is available and valid."
   @route("/providers/Microsoft.DocumentDB/databaseAccountNames/{accountName}")
   @head
   checkNameExists(

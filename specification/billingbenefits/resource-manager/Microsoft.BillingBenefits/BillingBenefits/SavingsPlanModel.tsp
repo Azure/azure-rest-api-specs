@@ -52,6 +52,7 @@ interface SavingsPlanModels {
   /**
    * Update savings plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published savings plan PATCH includes an HTTP 404 response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     SavingsPlanModel,

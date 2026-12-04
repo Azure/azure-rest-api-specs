@@ -107,6 +107,7 @@ interface Sites {
   /**
    * Description for Gets the details of a web, mobile, or API app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @summary("Gets the details of a web, mobile, or API app.")
   get is SiteOps.Read<
     Site,
@@ -152,6 +153,7 @@ interface Sites {
   /**
    * Description for Deletes a web, mobile, or API app, or one of the deployment slots.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This DELETE operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a web, mobile, or API app, or one of the deployment slots.")
   delete is SiteOps.DeleteSync<
@@ -603,6 +605,7 @@ interface Sites {
   /**
    * Description for Delete a host level secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This DELETE operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete a host level secret.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/host/default/{keyType}/{keyName}")
@@ -1570,6 +1573,7 @@ interface WebApps {
   /**
    * Description for Gets the details of a web, mobile, or API app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @summary("Gets the details of a web, mobile, or API app.")
   getSlot is WebAppOps.Read<
     Site,
@@ -1616,6 +1620,7 @@ interface WebApps {
   /**
    * Description for Deletes a web, mobile, or API app, or one of the deployment slots.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This DELETE operation retains its existing 404 response."
   @summary("Deletes a web, mobile, or API app, or one of the deployment slots.")
   deleteSlot is WebAppOps.DeleteSync<
     Site,
@@ -2061,6 +2066,7 @@ interface WebApps {
   /**
    * Description for Delete a host level secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This DELETE operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete a host level secret.")
   @delete

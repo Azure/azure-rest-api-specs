@@ -56,6 +56,7 @@ interface ApplicationDefinitions {
   /**
    * Gets the managed application definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @sharedRoute
   get is ApplicationDefinitionOps.Read<
     ApplicationDefinition,
@@ -92,6 +93,7 @@ interface ApplicationDefinitionOpsById {
   /**
    * Gets the managed application definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @sharedRoute
   getById is ApplicationDefinitionOps.Read<
     ApplicationDefinition,

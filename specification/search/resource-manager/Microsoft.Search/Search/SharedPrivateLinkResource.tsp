@@ -75,6 +75,7 @@ interface SharedPrivateLinkResources {
    * Returns 202 (Accepted) for asynchronous deletion, 204 (No Content) if the service exists but the shared private link is not found, or 404 (Not Found) if the service is not found.
    * NOTE: The behavior of returning 404 is inconsistent with ARM guidelines. Clients should expect a 204 response in future versions and avoid new dependencies on the 404 response.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This DELETE operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "Pre-existing API contract: retains async operation headers."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Pre-existing API contract: retains externalDocs."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "Pre-existing API contract: retains 202/204/404 response."

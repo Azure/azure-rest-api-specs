@@ -202,6 +202,7 @@ interface Clusters {
   /**
    * Executes script actions on the specified HDInsight cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published execute script actions POST includes an HTTP 404 error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   executeScriptActions is ArmResourceActionAsyncBase<
     Cluster,
