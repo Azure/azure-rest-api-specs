@@ -85,7 +85,7 @@ model RankRoutingConfiguration {
   models: string[];
 
   /** The routing objective. If omitted, `balanced` is used. */
-  mode?: ModelRouterMode;
+  mode?: ModelRouterMode = ModelRouterMode.balanced;
 
   /** The maximum number of ranked candidates to return. */
   @minValue(1)
