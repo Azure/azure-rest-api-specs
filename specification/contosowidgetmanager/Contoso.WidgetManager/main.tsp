@@ -22,6 +22,10 @@ enum Versions {
 
   @doc("The 2022-12-01 version.")
   v2022_12_01: "2022-12-01",
+
+  @doc("The 2027-01-01-preview version.")
+  @Azure.Core.previewVersion
+  v2027_01_01_Preview: "2027-01-01-preview",
 }
 
 @doc("A widget.")
@@ -59,6 +63,11 @@ interface Widgets {
     WidgetSuite,
     {
       parameters: StandardListQueryParameters;
-    }
+    } & Azure.Core.Traits.QueryParametersTrait<{
+      @doc("Filters the returned widgets to those from the given manufacturer.")
+      @added(Versions.v2027_01_01_Preview)
+      @query
+      manufacturerId?: string;
+    }>
   >;
 }
