@@ -172,7 +172,7 @@ catalogs:
       version: 9.1.1
     '@apidevtools/json-schema-ref-parser':
       specifier: ^16.0.2
-      version: 16.0.8
+      version: 16.1.1
     '@autorest/openapi-to-typespec':
       specifier: 0.11.14
       version: 0.11.14
@@ -185,9 +185,6 @@ catalogs:
     '@azure-tools/spec-gen-sdk':
       specifier: ~0.9.11
       version: 0.9.11
-    '@azure-tools/typespec-apiview':
-      specifier: 0.7.2
-      version: 0.7.2
     '@azure-tools/typespec-autorest':
       specifier: 0.74.0
       version: 0.74.0
@@ -229,7 +226,7 @@ catalogs:
       version: 0.9.4
     '@github/copilot':
       specifier: ^1.0.68
-      version: 1.0.114
+      version: 1.0.116
     '@github/copilot-sdk':
       specifier: 1.0.0-beta.5
       version: 1.0.0-beta.5
@@ -250,7 +247,7 @@ catalogs:
       version: 7.0.8
     '@octokit/endpoint':
       specifier: ^11.0.0
-      version: 11.0.5
+      version: 11.0.6
     '@octokit/openapi-webhooks-types':
       specifier: ^12.1.0
       version: 12.2.0
@@ -328,7 +325,7 @@ catalogs:
       version: 5.1.0
     '@vitest/utils':
       specifier: ^5.0.0
-      version: 5.1.1
+      version: 5.1.2
     adm-zip:
       specifier: ^0.6.1
       version: 0.6.1
@@ -358,7 +355,7 @@ catalogs:
       version: 1.0.6
     marked:
       specifier: ^18.0.0
-      version: 18.2.1
+      version: 18.3.0
     memfs:
       specifier: ^4.17.0
       version: 4.80.1
@@ -420,7 +417,7 @@ overrides:
   '@typespec/asset-emitter': 0.79.3
   get-uri: ^6.0.5
   get-uri@6>basic-ftp: 6.2.4
-  glob@13>minimatch: 11.0.9
+  glob@13: 14.0.6
   js-yaml@^4.0.0: ^4.3.0
   lodash: ^4.18.1
   minimatch@^3.0.0: ^3.1.5
@@ -461,9 +458,6 @@ importers:
       '@azure-tools/suppressions':
         specifier: workspace:*
         version: link:eng/tools/suppressions
-      '@azure-tools/typespec-apiview':
-        specifier: 'catalog:'
-        version: 0.7.2(@typespec/compiler@1.18.0(@types/node@26.6.6))(@typespec/versioning@0.88.0(@typespec/compiler@1.18.0(@types/node@26.6.6)))
       '@azure-tools/typespec-autorest':
         specifier: 'catalog:'
         version: 0.74.0(9c5fe3858fcd19ff95cee5a16c2e0cf3)
@@ -589,7 +583,7 @@ importers:
     dependencies:
       '@apidevtools/json-schema-ref-parser':
         specifier: 'catalog:'
-        version: 16.0.8(@types/json-schema@7.0.15)
+        version: 16.1.1(@types/json-schema@7.0.15)
       '@azure-tools/github-core':
         specifier: workspace:*
         version: link:packages/github-core
@@ -610,7 +604,7 @@ importers:
         version: 0.8.3
       marked:
         specifier: 'catalog:'
-        version: 18.2.1
+        version: 18.3.0
       minimatch:
         specifier: 'catalog:'
         version: 11.0.9
@@ -641,7 +635,7 @@ importers:
         version: 7.0.8
       '@octokit/endpoint':
         specifier: 'catalog:'
-        version: 11.0.5
+        version: 11.0.6
       '@octokit/openapi-webhooks-types':
         specifier: 'catalog:'
         version: 12.2.0
@@ -674,7 +668,7 @@ importers:
         version: 7.8.0
       '@vitest/utils':
         specifier: 'catalog:'
-        version: 5.1.1
+        version: 5.1.2
       semver:
         specifier: 'catalog:'
         version: 7.8.6
@@ -695,7 +689,7 @@ importers:
         version: 7.0.8
       '@octokit/endpoint':
         specifier: 'catalog:'
-        version: 11.0.5
+        version: 11.0.6
       '@octokit/openapi-webhooks-types':
         specifier: 'catalog:'
         version: 12.2.0
@@ -741,7 +735,7 @@ importers:
         version: 9.1.1
       '@octokit/endpoint':
         specifier: 'catalog:'
-        version: 11.0.5
+        version: 11.0.6
       '@octokit/openapi-webhooks-types':
         specifier: 'catalog:'
         version: 12.2.0
@@ -759,13 +753,13 @@ importers:
         version: 26.6.6
       marked:
         specifier: 'catalog:'
-        version: 18.2.1
+        version: 18.3.0
 
   .github/shared:
     dependencies:
       '@apidevtools/json-schema-ref-parser':
         specifier: 'catalog:'
-        version: 16.0.8(@types/json-schema@7.0.15)
+        version: 16.1.1(@types/json-schema@7.0.15)
       cross-spawn:
         specifier: 'catalog:'
         version: 7.0.6
@@ -774,7 +768,7 @@ importers:
         version: 4.4.3
       marked:
         specifier: 'catalog:'
-        version: 18.2.1
+        version: 18.3.0
       pathe:
         specifier: 'catalog:'
         version: 2.0.3
@@ -820,7 +814,7 @@ importers:
     dependencies:
       '@github/copilot':
         specifier: 'catalog:'
-        version: 1.0.114
+        version: 1.0.116
       '@github/copilot-sdk':
         specifier: 'catalog:'
         version: 1.0.0-beta.5
@@ -893,7 +887,7 @@ importers:
     dependencies:
       '@apidevtools/json-schema-ref-parser':
         specifier: 'catalog:'
-        version: 16.0.8(@types/json-schema@7.0.15)
+        version: 16.1.1(@types/json-schema@7.0.15)
       '@azure-tools/specs-shared':
         specifier: workspace:*
         version: link:../../../.github/shared
@@ -917,7 +911,7 @@ importers:
         version: 5.4.4
       marked:
         specifier: 'catalog:'
-        version: 18.2.1
+        version: 18.3.0
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -1065,7 +1059,7 @@ importers:
         version: 22.0.1
       marked:
         specifier: 'catalog:'
-        version: 18.2.1
+        version: 18.3.0
       simple-git:
         specifier: 'catalog:'
         version: 4.1.0
@@ -1265,8 +1259,8 @@ packages:
     resolution: {integrity: sha512-Oc96zvmxx1fqoSEdUmfmvvb59/KDOnUoJ7s2t7bISyAn0XEz57LCCw8k2Y4Pf3mwKaZLMciESALORLgfe2frCw==}
     engines: {node: '>= 16'}
 
-  '@apidevtools/json-schema-ref-parser@16.0.8':
-    resolution: {integrity: sha512-I/VwYjPV/OTQegEhO+ITP2cFUChohqMJ6pNSXx2Q2dLCbGGa5WWT1ATCFhjseapSCcfcFxk04Bg07dgwSs+Pxw==}
+  '@apidevtools/json-schema-ref-parser@16.1.1':
+    resolution: {integrity: sha512-RY1qaEozeVToivXj1lBq6X5pdmPz7sRxxXL7QloUPeOUYALWSM18hf/sI6JqzVXGsCLrZPkGGK19oHKP6UPQJw==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
       '@types/json-schema': ^7.0.15
@@ -1337,13 +1331,6 @@ packages:
   '@azure-tools/tasks@3.0.255':
     resolution: {integrity: sha512-GjALNLz7kWMEdRVbaN5g0cJHNAr3XVTbP0611Mv2UzMgGL6FOhNZJK+oPHJKLDR8EEDZNnkwPlyi7B+INXUSQA==}
     engines: {node: '>=10.12.0'}
-
-  '@azure-tools/typespec-apiview@0.7.2':
-    resolution: {integrity: sha512-4nF24c4agRkLdb9ldMU+zfY37MEvBNB2wm42j6AJAagk89/SLqU0YCNrDBH9IBPLb6UnXCEodIou3TBl6Fu7VA==}
-    engines: {node: '>=16.0.0'}
-    peerDependencies:
-      '@typespec/compiler': ^1.0.0
-      '@typespec/versioning': '>=0.67 <1.0'
 
   '@azure-tools/typespec-autorest@0.74.0':
     resolution: {integrity: sha512-KrWwnITMChp2lriZOR8QpvkE3zdphU3p6NKO/41iVokIMc9+DGxnDgB5Eitp0x4QGxVV4qH9lZTS8epjeVntsQ==}
@@ -1540,41 +1527,41 @@ packages:
   '@ewoudenberg/difflib@0.1.0':
     resolution: {integrity: sha512-OU5P5mJyD3OoWYMWY+yIgwvgNS9cFAU10f+DDuvtogcWQOoJIsQ4Hy2McSfUfhKjq8L0FuWVb4Rt7kgA+XK86A==}
 
-  '@github/copilot-darwin-arm64@1.0.114':
-    resolution: {integrity: sha512-Mw47DTwMNDG0bb4t1rVu7S+ekdThIGGitpG28/wGpACZ0lFhYnpNEoSJ7hHBM3oix4b/w6+ZcmxE9J9MngsR9Q==}
+  '@github/copilot-darwin-arm64@1.0.116':
+    resolution: {integrity: sha512-SxbmggEMNjKcFvnFX99bjYybM44Xzx9Dy/d5nCxfRjpOHoBQwkWCHxV52KY9SAmIwQdLBWmMwJn2Q3FsBZW3Vw==}
     cpu: [arm64]
     os: [darwin]
     hasBin: true
 
-  '@github/copilot-darwin-x64@1.0.114':
-    resolution: {integrity: sha512-yEvWQ5XY10b8KbateMDggbHwj/Ocd5VjkmJX4xDB1YwlMFVin9812X8YsWTaG09RmOKTMU9dwAjWHHSUDUEK6Q==}
+  '@github/copilot-darwin-x64@1.0.116':
+    resolution: {integrity: sha512-L/dGVLaE2ln5mfkAlY7c+VicB9WsNrEkHSGTK8LQ2cpCrujbfBkHW1kQP4pYu034y0f9PAuiOZHgBTVqkS8r1w==}
     cpu: [x64]
     os: [darwin]
     hasBin: true
 
-  '@github/copilot-linux-arm64@1.0.114':
-    resolution: {integrity: sha512-4wq2alA+PX/hAcZMQepuLklrn2wmOIvNgPvX2x0QtOWonXrfixxK/x5AiNihyBEEq+YqUjo29g0fHwTdNptHwQ==}
+  '@github/copilot-linux-arm64@1.0.116':
+    resolution: {integrity: sha512-Ngi0nEvNu5p8bJknNyDZN5lt7ECbKmjiRaCx+K0mTnZWkPiv6hVwH0cz9ar9jiyjAqSNQXvs8cs1u/PS2qUZ4w==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
     hasBin: true
 
-  '@github/copilot-linux-x64@1.0.114':
-    resolution: {integrity: sha512-gHnINm9ffFqz+G19cQUqRe3lsTAQO3Tbdj7r7Bx1ktZvC5X6iXd/nfo1DRTj9magb52aGRiuwB3yvD1lkW68xQ==}
+  '@github/copilot-linux-x64@1.0.116':
+    resolution: {integrity: sha512-h5dg8l+18ntoh/D67b2S44GzaSt6hzhUd0mTire05hTmXBqS8QtsjMewgBL01BTdSHXiGzNhUkST9KsR9wMDEg==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
     hasBin: true
 
-  '@github/copilot-linuxmusl-arm64@1.0.114':
-    resolution: {integrity: sha512-otbswdyPNjNqfQLu5Fc3zFinnTv+g72EzPtjJ45ajlyovQPg453AifPrqP5qqt/IFhD2A19hud5TsS+QiJUR3w==}
+  '@github/copilot-linuxmusl-arm64@1.0.116':
+    resolution: {integrity: sha512-RXHiUouzIuURM9S5/CxhteZybd7UW3NdI9P8/GI8kuu6wxikTiwbutOkcV+HNe6T4uiNVeGZTv1zeHIg9gmn1w==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
     hasBin: true
 
-  '@github/copilot-linuxmusl-x64@1.0.114':
-    resolution: {integrity: sha512-NVz7ppj8NirYh6JRRqLJDmaJ2f8oxti4/bCPI0gJQed/TeVNS2Dbea9Qt29h+nln+gSlorvWWQBYfipZ6zMgPQ==}
+  '@github/copilot-linuxmusl-x64@1.0.116':
+    resolution: {integrity: sha512-IM7xPaWC28m5o73amGkacX5B8hNqpy4Ey1ODo06opx11HsBuXC5y7IVGBHg2QJEhH0De068i1kNqgbnQvokFSg==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
@@ -1585,20 +1572,20 @@ packages:
     engines: {node: '>=20.0.0'}
     deprecated: 'Deprecated: migrate to @microsoft/copilot-sdk. Migration docs: https://github.com/microsoft/copilot-sdk/blob/main/docs/v2-breaking-changes.md'
 
-  '@github/copilot-win32-arm64@1.0.114':
-    resolution: {integrity: sha512-xPFBZYeGUDcaP0Ve48vhIk9dZLWmmpdztY6fgc3+vNAJ7njdFZkUvejjAmNUCFLRhC06PPMAKbPCJY0/7Xq+2Q==}
+  '@github/copilot-win32-arm64@1.0.116':
+    resolution: {integrity: sha512-OWfmiQ4R9MRV42/5Pqqc5of4+3YxiBv+2bm6br2T5zkW2t6aT1NkZjxVHKy2hJMOhMVCWpWtOJR7f96bts2ptw==}
     cpu: [arm64]
     os: [win32]
     hasBin: true
 
-  '@github/copilot-win32-x64@1.0.114':
-    resolution: {integrity: sha512-yAVpmoYDd9wy9C+zTpx+J1378J3a/aTKXm5jRvHhe8OVsYSt3fG7BiRfHT5T4NwLBkJnrlJaLNe0LOsVPdqwRA==}
+  '@github/copilot-win32-x64@1.0.116':
+    resolution: {integrity: sha512-Vg4nvur+UIP+vGGuxLB5E/Us4JE8BsgvYWWM1wPXEeIfq7KhjChERqHlc379PgvTpC4HlWehqfcC+/R6kCkBRQ==}
     cpu: [x64]
     os: [win32]
     hasBin: true
 
-  '@github/copilot@1.0.114':
-    resolution: {integrity: sha512-qhiUzWGAu3v9jRMU62YFpoI/x9/sQJbylUU2rNrKpTgJSw+jRX7eee0RKf/ZC/FfOPtuACpXWNBQrf08WhVEEw==}
+  '@github/copilot@1.0.116':
+    resolution: {integrity: sha512-p49NeoOAosQItZ5bnGHYT3UCcJG0wDUkSMz/3+dXtK/Mu3GsFhzDdHVF9D8wg4Wu1YQT20IZd9ryo5U8quCrew==}
     hasBin: true
 
   '@inquirer/ansi@2.1.0':
@@ -1883,8 +1870,8 @@ packages:
     resolution: {integrity: sha512-L7y8eYc+AwxGr2PWI4WFt1VG4TiJ66c26BD16mXpYIlXxG0SMigM1+m4aTSlYyBr5BlQsGAlz8uDCoZN4SEMcg==}
     engines: {node: '>= 20'}
 
-  '@octokit/endpoint@11.0.5':
-    resolution: {integrity: sha512-iXa654H3yFafF/ieHkukfbgWo2rmXD2ceD0ZOtrPhw1bc3FDch1d9N/TNs0FQ1/cIbwb7kspUX8jzIs8nzb9DQ==}
+  '@octokit/endpoint@11.0.6':
+    resolution: {integrity: sha512-H52ocs+dXsxmLtMPqabXz0p+mNWfe5RacpUHq8sB6mJLiMPU6PF/7O0Bl/U8a8WrV1NzWNYpXwZW0zo0BeoT2A==}
     engines: {node: '>= 20'}
 
   '@octokit/graphql@9.0.5':
@@ -2880,14 +2867,14 @@ packages:
       vite:
         optional: true
 
-  '@vitest/pretty-format@5.1.1':
-    resolution: {integrity: sha512-25VrNCa2fxNyRv7VTtYBjJnC7hQkAzDLuSWJb8kHJATfCPe+5YPferPPDrSO7pcxik4+cBo4IXS2H7rf4OOXgg==}
+  '@vitest/pretty-format@5.1.2':
+    resolution: {integrity: sha512-aaeiHM63x1qrqbna6ojDhSc4IVZ7oTLPlpeqkkt2YwHTMo/uM6FhcCJiCeW75yFgn9i6yrUcIdZSRFv0YjqxTg==}
 
   '@vitest/spy@5.1.0':
     resolution: {integrity: sha512-2DPO5OMHWKrBngC+fCmTQqemNF0gidRhp3lxbBmRhW+M1XJrfgPpqNqWVevXtn2f2ufD5ZaR1B6B641aAlcX5A==}
 
-  '@vitest/utils@5.1.1':
-    resolution: {integrity: sha512-CtwJP89ozg9RLHb70HM9jwzHnzZDaLTCovwr313CSRM6IkwNuIcORlZluW0zVNkmjJWBxPRLpvjnX6XhztjS2w==}
+  '@vitest/utils@5.1.2':
+    resolution: {integrity: sha512-SledZ6XVTrtJlEs3ecDbuFWddjmc4QFCs1biOOaLjZGn6EHRwZuTJxgRN8KjHEb6a79XRIEdH9BtbFFXVelQKQ==}
 
   '@vue/reactivity@3.5.45':
     resolution: {integrity: sha512-WqkyubNWpI4OYBOipSrjIssMdJO8K1i9Zts/Wm8Er10/0msOEwCyWWWvZnAI7WW3kQsTong6DJp8Cbb+vd4cPA==}
@@ -3454,8 +3441,8 @@ packages:
     peerDependencies:
       tslib: '2'
 
-  glob@13.0.7:
-    resolution: {integrity: sha512-wfsFgXQ8A3SEI9XGf7Nl3Y9l7ffSrGh7SUCT7vU/2CzYPep9kjxAn1S40F9OPKxAMGCVl7HtNlJhrCJUeUq83g==}
+  glob@14.0.6:
+    resolution: {integrity: sha512-OwXjVP2svY5EyLY75Vek96C8qK43gqrt4xsZ+qSILdnaEiJPXkd62mcfUSNx/TQErQRdu5uM5kF67sfONragKw==}
     engines: {node: 18 || 20 || >=22}
 
   globalthis@1.0.4:
@@ -3824,8 +3811,8 @@ packages:
     engines: {node: '>= 18'}
     hasBin: true
 
-  marked@18.2.1:
-    resolution: {integrity: sha512-ii4bxCTCqqwpT86XZWgJNs+ZnAIZksmLGYMViWA7PDIXYIeNo1x6cDdX3JOip9NM/cI6p8z57FxliACboTruMA==}
+  marked@18.3.0:
+    resolution: {integrity: sha512-ed8zmPXlBb3UfGXN5iHMQyMhFpdqLgoV5umUXx/Q1R+FW3q8VpqpyoKUwlENL9appo2UMvNLURDVaT3AMOryGA==}
     engines: {node: '>= 20'}
     hasBin: true
 
@@ -4036,8 +4023,8 @@ packages:
   path-loader@1.0.12:
     resolution: {integrity: sha512-n7oDG8B+k/p818uweWrOixY9/Dsr89o2TkCm6tOTex3fpdo2+BFDgR+KpB37mGKBRsBAlR8CIJMFN0OEy/7hIQ==}
 
-  path-scurry@2.0.2:
-    resolution: {integrity: sha512-3O/iVVsJAPsOnpwWIeD+d6z/7PmqApyQePUtCndjatj/9I5LylHvt5qluFaBT3I5h3r1ejfR056c+FCv+NnNXg==}
+  path-scurry@3.0.0:
+    resolution: {integrity: sha512-1pTbQqH1wIwMi/eleQ5leFTTCkzFsPcgXNjwOA8YGGW/W4/kHT3dssE7Z6NH+zuqNLOzOB0uaD61yl7cAcVhgg==}
     engines: {node: 18 || 20 || >=22}
 
   path-to-regexp@6.3.0:
@@ -4742,7 +4729,7 @@ snapshots:
       '@alloy-js/core': 0.25.0
       '@alloy-js/msbuild': 0.25.0
       change-case: 5.4.4
-      marked: 18.2.1
+      marked: 18.3.0
       pathe: 2.0.3
     transitivePeerDependencies:
       - bufferutil
@@ -4752,7 +4739,7 @@ snapshots:
     dependencies:
       '@alloy-js/core': 0.25.0
       change-case: 5.4.4
-      marked: 18.2.1
+      marked: 18.3.0
       pathe: 2.0.3
     transitivePeerDependencies:
       - bufferutil
@@ -4781,7 +4768,7 @@ snapshots:
       '@types/json-schema': 7.0.15
       js-yaml: 4.3.2
 
-  '@apidevtools/json-schema-ref-parser@16.0.8(@types/json-schema@7.0.15)':
+  '@apidevtools/json-schema-ref-parser@16.1.1(@types/json-schema@7.0.15)':
     dependencies:
       '@types/json-schema': 7.0.15
       js-yaml: 5.5.0
@@ -4885,11 +4872,6 @@ snapshots:
       yargs: 17.7.3
 
   '@azure-tools/tasks@3.0.255': {}
-
-  '@azure-tools/typespec-apiview@0.7.2(@typespec/compiler@1.18.0(@types/node@26.6.6))(@typespec/versioning@0.88.0(@typespec/compiler@1.18.0(@types/node@26.6.6)))':
-    dependencies:
-      '@typespec/compiler': 1.18.0(@types/node@26.6.6)
-      '@typespec/versioning': 0.88.0(@typespec/compiler@1.18.0(@types/node@26.6.6))
 
   '@azure-tools/typespec-autorest@0.74.0(9c5fe3858fcd19ff95cee5a16c2e0cf3)':
     dependencies:
@@ -5022,7 +5004,7 @@ snapshots:
       '@ts-common/json-parser': 1.1.0
       '@ts-common/string-map': 1.1.1(tslib@2.9.1)
       commonmark: 0.31.2
-      glob: 13.0.7
+      glob: 14.0.6
       js-yaml: 5.5.0
       jsonpath-plus: 10.4.0
       minimatch: 11.0.9
@@ -5162,48 +5144,48 @@ snapshots:
     dependencies:
       heap: 0.2.7
 
-  '@github/copilot-darwin-arm64@1.0.114':
+  '@github/copilot-darwin-arm64@1.0.116':
     optional: true
 
-  '@github/copilot-darwin-x64@1.0.114':
+  '@github/copilot-darwin-x64@1.0.116':
     optional: true
 
-  '@github/copilot-linux-arm64@1.0.114':
+  '@github/copilot-linux-arm64@1.0.116':
     optional: true
 
-  '@github/copilot-linux-x64@1.0.114':
+  '@github/copilot-linux-x64@1.0.116':
     optional: true
 
-  '@github/copilot-linuxmusl-arm64@1.0.114':
+  '@github/copilot-linuxmusl-arm64@1.0.116':
     optional: true
 
-  '@github/copilot-linuxmusl-x64@1.0.114':
+  '@github/copilot-linuxmusl-x64@1.0.116':
     optional: true
 
   '@github/copilot-sdk@1.0.0-beta.5':
     dependencies:
-      '@github/copilot': 1.0.114
+      '@github/copilot': 1.0.116
       vscode-jsonrpc: 8.2.1
       zod: 4.6.7
 
-  '@github/copilot-win32-arm64@1.0.114':
+  '@github/copilot-win32-arm64@1.0.116':
     optional: true
 
-  '@github/copilot-win32-x64@1.0.114':
+  '@github/copilot-win32-x64@1.0.116':
     optional: true
 
-  '@github/copilot@1.0.114':
+  '@github/copilot@1.0.116':
     dependencies:
       detect-libc: 2.1.2
     optionalDependencies:
-      '@github/copilot-darwin-arm64': 1.0.114
-      '@github/copilot-darwin-x64': 1.0.114
-      '@github/copilot-linux-arm64': 1.0.114
-      '@github/copilot-linux-x64': 1.0.114
-      '@github/copilot-linuxmusl-arm64': 1.0.114
-      '@github/copilot-linuxmusl-x64': 1.0.114
-      '@github/copilot-win32-arm64': 1.0.114
-      '@github/copilot-win32-x64': 1.0.114
+      '@github/copilot-darwin-arm64': 1.0.116
+      '@github/copilot-darwin-x64': 1.0.116
+      '@github/copilot-linux-arm64': 1.0.116
+      '@github/copilot-linux-x64': 1.0.116
+      '@github/copilot-linuxmusl-arm64': 1.0.116
+      '@github/copilot-linuxmusl-x64': 1.0.116
+      '@github/copilot-win32-arm64': 1.0.116
+      '@github/copilot-win32-x64': 1.0.116
 
   '@inquirer/ansi@2.1.0': {}
 
@@ -5518,7 +5500,7 @@ snapshots:
       before-after-hook: 4.0.0
       universal-user-agent: 7.0.3
 
-  '@octokit/endpoint@11.0.5':
+  '@octokit/endpoint@11.0.6':
     dependencies:
       '@octokit/types': 18.0.0
       universal-user-agent: 7.0.3
@@ -5567,7 +5549,7 @@ snapshots:
 
   '@octokit/request@10.0.16':
     dependencies:
-      '@octokit/endpoint': 11.0.5
+      '@octokit/endpoint': 11.0.6
       '@octokit/request-error': 7.1.2
       '@octokit/types': 18.0.0
       content-type: 3.1.1
@@ -6426,15 +6408,15 @@ snapshots:
     optionalDependencies:
       vite: 8.3.8(@types/node@26.6.6)(yaml@2.9.1)
 
-  '@vitest/pretty-format@5.1.1':
+  '@vitest/pretty-format@5.1.2':
     dependencies:
       tinyrainbow: 3.2.0
 
   '@vitest/spy@5.1.0': {}
 
-  '@vitest/utils@5.1.1':
+  '@vitest/utils@5.1.2':
     dependencies:
-      '@vitest/pretty-format': 5.1.1
+      '@vitest/pretty-format': 5.1.2
       convert-source-map: 2.0.0
       tinyrainbow: 3.2.0
 
@@ -7052,11 +7034,11 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  glob@13.0.7:
+  glob@14.0.6:
     dependencies:
       minimatch: 11.0.9
       minipass: 7.1.3
-      path-scurry: 2.0.2
+      path-scurry: 3.0.0
 
   globalthis@1.0.4:
     dependencies:
@@ -7402,7 +7384,7 @@ snapshots:
 
   marked@15.0.12: {}
 
-  marked@18.2.1: {}
+  marked@18.3.0: {}
 
   math-intrinsics@1.1.0: {}
 
@@ -7506,7 +7488,7 @@ snapshots:
       deepdash: 5.3.9
       difflib: 0.2.4
       fast-json-stable-stringify: 2.1.0
-      glob: 13.0.7
+      glob: 14.0.6
       inversify: 7.11.0(reflect-metadata@0.2.2)
       js-yaml: 4.3.2
       json-pointer: 0.6.2
@@ -7641,7 +7623,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  path-scurry@2.0.2:
+  path-scurry@3.0.0:
     dependencies:
       lru-cache: 11.5.3
       minipass: 7.1.3
