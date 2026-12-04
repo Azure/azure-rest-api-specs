@@ -9,43 +9,88 @@
     "body": {
       "type": "taskset",
       "description": "Initial refund cases.",
-      "tags": {
-        "source": "hand-written"
-      },
       "tasks": [
         {
+          "type": "single_turn",
           "id": "refund-window-01",
           "inputs": {
-            "type": "prompt",
-            "instruction": "Can I return headphones I bought 3 weeks ago?"
+            "messages": [
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Can I return headphones I bought 3 weeks ago?"
+                  }
+                ]
+              }
+            ]
           },
           "expected": {
-            "days_left": 9
+            "messages": [
+              {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You have 9 days left."
+                  }
+                ]
+              }
+            ]
           }
         }
       ]
     }
   },
   "responses": {
-    "201": {
+    "202": {
       "headers": {
-        "Operation-Location": "/datasets/refund-cases/versions/1",
-        "Location": "/datasets/refund-cases/versions/1"
+        "Operation-Location": "https://contoso.services.ai.azure.com/api/projects/claims-project/datasets/refund-cases/versions/1?api-version=2025-11-15-preview",
+        "Location": "https://contoso.services.ai.azure.com/api/projects/claims-project/datasets/refund-cases/versions/1?api-version=2025-11-15-preview",
+        "Retry-After": 2
       },
       "body": {
         "name": "refund-cases",
         "version": "1",
         "type": "taskset",
         "description": "Initial refund cases.",
-        "tags": {
-          "source": "hand-written"
-        },
-        "validation_status": "succeeded",
-        "base_version": null,
-        "task_count": 1,
-        "content_digest": "3f2a9c8e5b1d4f7a6c0e2b9d8f1a3c5e7b9d0f2a4c6e8b1d3f5a7c9e0b2d4f6a",
-        "created_at": 1792865100,
-        "finished_at": 1792865100
+        "status": "creating",
+        "task_count": null,
+        "tasks": [
+          {
+            "type": "single_turn",
+            "id": "refund-window-01",
+            "inputs": {
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Can I return headphones I bought 3 weeks ago?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "expected": {
+              "messages": [
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "You have 9 days left."
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "created_at": 1792865100000,
+        "updated_at": 1792865100000
       }
     }
   }

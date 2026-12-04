@@ -7,7 +7,22 @@ using TypeSpec.OpenAPI;
 
 namespace Azure.AI.Projects;
 
-/** The grader types supported by the evaluation MVP. */
+/** Where a grader's definition comes from. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+union EvaluationGraderSource {
+  string,
+
+  /** The definition is embedded in this entry. */
+  inline: "inline",
+
+  /** A saved customer grader version. */
+  custom: "custom",
+
+  /** A service-provided grader. Later: returns `400 unsupported_feature`. */
+  builtin: "builtin",
+}
+
+/** The inline grader methods. Later methods, such as `prompt`, return `400 unsupported_feature`. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
 union EvaluationGraderType {
   string,
@@ -26,33 +41,93 @@ union EvaluationGraderType {
 
   /** Ask a judge model to decide each rubric criterion. */
   rubric: "rubric",
-
-  /** Run a supported grader from the Foundry evaluator catalog. Job graders only. */
-  catalog_grader: "catalog_grader",
 }
 
-/**
- * The model that judges a rubric or LLM-based grader. Each kind of judge is its own optional
- * field and the service requires exactly one; `model` is the only kind today, so it must be set.
- */
+/** The kinds of judge. Recognized future kinds, such as `agent`, return `400 unsupported_feature`. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+union JudgeType {
+  string,
+
+  /** A model deployment in the evaluation's project. */
+  `model`: "model",
+}
+
+/** The evidence format a judge receives. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+union JudgeModality {
+  string,
+
+  /** Text evidence. */
+  text: "text",
+
+  /** Audio evidence. Declarable, but selecting it for grading returns `400 unsupported_feature`. */
+  audio: "audio",
+}
+
+/** A typed judge configuration. Graders use the first entry of a `judges` list. */
+@discriminator("type")
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
 model Judge {
   /**
-   * A model deployment name in the Job's project. The `{connection}/{deployment}` form is
-   * rejected with `unsupported_feature`.
+   * A stable ID of 1-64 ASCII letters, digits, underscores or hyphens, unique within the list.
+   * When omitted, the service generates one and responses return it.
    */
-  `model`?: string;
+  @minLength(1)
+  @maxLength(64)
+  @pattern("^[A-Za-z0-9_-]+$")
+  id?: string;
+
+  /** The judge kind. */
+  type: JudgeType;
+}
+
+/** Optional model parameters forwarded to the Foundry Responses API. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model ModelJudgeParameters {
+  /** Forwarded as `temperature`. */
+  @minValue(0)
+  @maxValue(2)
+  temperature?: float64;
+
+  /** Forwarded as `max_output_tokens`. */
+  @minValue(1)
+  max_tokens?: int32;
+
+  /** Forwarded as `reasoning.effort`; nonblank. */
+  @minLength(1)
+  @maxLength(32)
+  reasoning_effort?: string;
+}
+
+/** A model deployment that judges, resolved and authorized at each Run creation. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model ModelJudge extends Judge {
+  /** Indicates a model deployment. */
+  type: JudgeType.`model`;
+
+  /**
+   * A model deployment name in the evaluation's project. The `{connection}/{deployment}` form
+   * returns `400 unsupported_feature`.
+   */
+  @minLength(1)
+  `model`: string;
+
+  /** The evidence format; responses return the effective value, `text` when omitted. */
+  modality?: JudgeModality;
+
+  /** Optional model parameters. */
+  parameters?: ModelJudgeParameters;
 }
 
 /** A string compared as written, bypassing the guard against unbraced evidence paths. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
 model GraderLiteral {
-  /** The literal string, such as `outputs.text`. */
+  /** The literal string, such as `outputs.messages[0].content[0].text`. */
   literal: string;
 }
 
 /**
- * A JSON scalar literal, a `{{inputs|expected|metadata|outputs.path}}` template, or an explicit literal
+ * A JSON scalar literal, a `{{inputs|expected|outputs.path}}` template, or an explicit literal
  * string. A value that is exactly one placeholder keeps the evidence's JSON type.
  */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
@@ -77,29 +152,32 @@ union GraderNumberValue {
   string,
 }
 
-/** Shared properties of every grader. */
+/**
+ * A grader whose definition is embedded in the entry. `type` selects the method and its typed
+ * `configuration`; unknown or flat method fields return `400 invalid_request`.
+ */
 @discriminator("type")
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
 model EvaluationGrader {
   /**
-   * The grader name, unique within the Job list and within each Task list. A Job grader and a
-   * Task grader may share a name; results are keyed by `defined_in` and `name`.
+   * The grader name, unique within its list across sources. An evaluation grader and a Task
+   * grader may share a name; results are keyed by `provenance.configured_on` and `name`.
    */
   @minLength(1)
   @maxLength(64)
   @pattern("^[A-Za-z0-9_-]+$")
   name: string;
 
-  /** The grader type. */
+  /** Indicates an inline definition. */
+  source: EvaluationGraderSource.inline;
+
+  /** The grading method. */
   type: EvaluationGraderType;
 }
 
-/** Passes when both values have the same JSON type and value; numbers compare numerically. */
+/** Configuration of an `exact_match` grader. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model ExactMatchGrader extends EvaluationGrader {
-  /** The exact-match grader type. */
-  type: EvaluationGraderType.exact_match;
-
+model ExactMatchConfiguration {
   /** The value to check, usually an `outputs` template. */
   actual: GraderScalarValue;
 
@@ -107,12 +185,19 @@ model ExactMatchGrader extends EvaluationGrader {
   expected: GraderScalarValue;
 }
 
-/** Passes when `text` contains `substring`, ordinal and case-sensitive. */
+/** Passes when both values have the same JSON type and value; numbers compare numerically. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model SubstringMatchGrader extends EvaluationGrader {
-  /** The substring-match grader type. */
-  type: EvaluationGraderType.substring_match;
+model ExactMatchGrader extends EvaluationGrader {
+  /** The exact-match method. */
+  type: EvaluationGraderType.exact_match;
 
+  /** The values to compare. */
+  configuration: ExactMatchConfiguration;
+}
+
+/** Configuration of a `substring_match` grader. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model SubstringMatchConfiguration {
   /** The text to search. */
   text: GraderStringValue;
 
@@ -120,12 +205,19 @@ model SubstringMatchGrader extends EvaluationGrader {
   substring: GraderStringValue;
 }
 
-/** Passes when `pattern` matches anywhere in `text`. */
+/** Passes when `text` contains `substring`, ordinal and case-sensitive. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model RegexCheckGrader extends EvaluationGrader {
-  /** The regular-expression grader type. */
-  type: EvaluationGraderType.regex;
+model SubstringMatchGrader extends EvaluationGrader {
+  /** The substring-match method. */
+  type: EvaluationGraderType.substring_match;
 
+  /** The text and substring. */
+  configuration: SubstringMatchConfiguration;
+}
+
+/** Configuration of a `regex` grader. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model RegexConfiguration {
   /** The text to search. */
   text: GraderStringValue;
 
@@ -133,26 +225,44 @@ model RegexCheckGrader extends EvaluationGrader {
   pattern: GraderStringValue;
 }
 
-/** Passes when `min <= actual <= max`; an absent bound is open and at least one is required. */
+/** Passes when `pattern` matches anywhere in `text`. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model NumericRangeGrader extends EvaluationGrader {
-  /** The numeric-range grader type. */
-  type: EvaluationGraderType.numeric_range;
+model RegexCheckGrader extends EvaluationGrader {
+  /** The regular-expression method. */
+  type: EvaluationGraderType.regex;
 
+  /** The text and pattern. */
+  configuration: RegexConfiguration;
+}
+
+/** Configuration of a `numeric_range` grader; at least one bound is required. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model NumericRangeConfiguration {
   /** The number to check. */
   actual: GraderNumberValue;
 
-  /** Inclusive lower bound. */
+  /** Inclusive lower bound; absent is open. */
   min?: GraderNumberValue;
 
-  /** Inclusive upper bound. */
+  /** Inclusive upper bound; absent is open. */
   max?: GraderNumberValue;
+}
+
+/** Passes when `min <= actual <= max`. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model NumericRangeGrader extends EvaluationGrader {
+  /** The numeric-range method. */
+  type: EvaluationGraderType.numeric_range;
+
+  /** The value and bounds. */
+  configuration: NumericRangeConfiguration;
 }
 
 /** One rubric criterion decided by the judge. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
 model RubricCriterion {
-  /** The criterion identifier, reported as the sub-metric name. */
+  /** The criterion ID, unique within the rubric; results report it in `result.criteria[].id`. */
+  @minLength(1)
   id: string;
 
   /** The behavior required to pass this criterion. */
@@ -160,61 +270,63 @@ model RubricCriterion {
   description: string;
 }
 
-/** How a rubric judge rates each criterion. */
+/**
+ * Configuration of a `rubric` grader. A `scale`, criterion `weight` or `pass_threshold` is not
+ * supported.
+ */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-union RubricScale {
-  string,
-
-  /** The judge answers true or false for each criterion. */
-  boolean: "boolean",
+model RubricConfiguration {
+  /** The criteria, all decided in one judge call. */
+  @minItems(1)
+  @maxItems(20)
+  criteria: RubricCriterion[];
 }
 
 /** Passes when the judge passes every criterion; `score` is 1 when it passes and 0 when it fails. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
 model RubricGrader extends EvaluationGrader {
-  /** The rubric grader type. */
+  /** The rubric method. */
   type: EvaluationGraderType.rubric;
 
-  /** The criteria decided by the judge. */
+  /** The criteria. */
+  configuration: RubricConfiguration;
+
+  /** This grader's judges; the first is used. When omitted, the evaluation's first judge is used. */
   @minItems(1)
-  @maxItems(20)
-  criteria: RubricCriterion[];
-
-  /** The rating scale. */
-  scale?: RubricScale = RubricScale.boolean;
-
-  /** Overrides the Job's default judge for this grader. */
-  judge?: Judge;
+  @maxItems(32)
+  judges?: Judge[];
 }
 
 /**
- * A grader from the Foundry evaluator catalog, resolved and pinned at Run creation. Its binding to
- * Task evidence is fixed by the pinned `grader_version`; there is no per-Job `data_mapping`.
+ * A saved customer grader version, resolved and pinned at Run creation. `type`, `configuration`
+ * and `judges` come from the saved version and return `400 invalid_request` here.
  */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model CatalogGrader extends EvaluationGrader {
-  /** The catalog grader type. */
-  type: EvaluationGraderType.catalog_grader;
+model CustomGraderReference {
+  /** The saved grader name; also labels the results. */
+  name: string;
 
-  /** The catalog name, such as `builtin.output_quality`. */
-  grader_name: string;
+  /** Indicates a saved customer grader. */
+  source: EvaluationGraderSource.custom;
 
-  /** The catalog version; when omitted, the latest supported version is pinned at Run creation. */
-  grader_version?: string;
-
-  /** Overrides the Job's default judge for this grader. */
-  judge?: Judge;
-
-  /** The minimum 0-1 `score` that passes; defaults to the catalog adapter's threshold. */
-  @minValue(0)
-  @maxValue(1)
-  pass_threshold?: float64;
-
-  /** Settings that this catalog grader declares. */
-  settings?: Record<unknown>;
+  /** The saved version; when omitted, the latest version is resolved at Run creation. */
+  version?: string;
 }
 
-/** An inline grader, allowed in a Dataset Task or a Job version. */
+/** A service-provided grader. Later: returns `400 unsupported_feature`. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model BuiltinGraderReference {
+  /** The built-in grader name; also labels the results. */
+  name: string;
+
+  /** Indicates a service-provided grader. */
+  source: EvaluationGraderSource.builtin;
+
+  /** The version; when omitted, the latest version is resolved at Run creation. */
+  version?: string;
+}
+
+/** An inline grader, allowed in a Task or an evaluation definition. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
 union TaskGrader {
   ExactMatchGrader,
@@ -224,23 +336,24 @@ union TaskGrader {
   RubricGrader,
 }
 
-/** A grader allowed in a Job version: an inline grader or a catalog grader. */
+/** A grader allowed in an evaluation definition: an inline grader or a saved grader reference. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
 union JobGrader {
   TaskGrader,
-  CatalogGrader,
+  CustomGraderReference,
+  BuiltinGraderReference,
 }
 
-/** How the TaskRun result is decided from its grader results. */
+/** How grader results combine for each TaskRun. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
 union EvaluationScoringType {
   string,
 
-  /** `passed` only when no grader returned `failed` or `error` and not every grader returned `skipped`. */
+  /** `passed` only when no grader returned `failed` or `error` and not every grader was skipped. */
   all_pass: "all_pass",
 }
 
-/** The rule that combines grader results into a TaskRun result. */
+/** The rule that combines grader results for a TaskRun. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
 model EvaluationScoring {
   /** The scoring rule. */

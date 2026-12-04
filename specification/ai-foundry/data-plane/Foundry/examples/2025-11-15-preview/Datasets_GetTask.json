@@ -11,26 +11,46 @@
   "responses": {
     "200": {
       "body": {
+        "type": "single_turn",
         "id": "refund-window-01",
-        "description": "Purchase inside the 30-day window.",
         "inputs": {
-          "type": "prompt",
-          "instruction": "Can I return headphones I bought 3 weeks ago?"
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "How many days remain in a 30-day return window after 21 days? Reply with the number only."
+                }
+              ]
+            }
+          ]
         },
         "expected": {
-          "days_left": 9
-        },
-        "metadata": {
-          "scenario": "refund"
+          "messages": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "9"
+                }
+              ]
+            }
+          ]
         },
         "graders": [
           {
             "name": "days-left",
+            "source": "inline",
             "type": "exact_match",
-            "actual": "{{outputs.data.days_left}}",
-            "expected": "{{expected.days_left}}"
+            "configuration": {
+              "actual": "{{outputs.messages[0].content[0].text}}",
+              "expected": "{{expected.messages[0].content[0].text}}"
+            }
           }
-        ]
+        ],
+        "description": "Purchase inside the 30-day window."
       }
     }
   }

@@ -5,87 +5,277 @@
     "api-version": "2025-11-15-preview",
     "Foundry-Features": "Evaluations=V1Preview",
     "run_id": "claims-baseline-9f72954d-61d7-4f62-9ceb-bff5239e9fe2",
-    "limit": 20
+    "max_page_size": 2
   },
   "responses": {
     "200": {
       "body": {
-        "data": [
+        "value": [
           {
             "id": "task-run-0000000000",
-            "evaluation_run_id": "claims-baseline-9f72954d-61d7-4f62-9ceb-bff5239e9fe2",
-            "task_id": "claim-17",
+            "type": "single_turn",
             "repetition": 1,
             "status": "succeeded",
-            "result": "passed",
             "provenance": {
-              "type": "dataset",
-              "source_record_id": "claim-17",
-              "record_ordinal": 0,
-              "content_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "evaluation_run": {
+                "id": "claims-baseline-9f72954d-61d7-4f62-9ceb-bff5239e9fe2"
+              },
+              "task": {
+                "id": "claim-17"
+              },
+              "target": {
+                "type": "foundry_agent",
+                "name": "claims-agent",
+                "version": "2"
+              },
               "dataset": {
                 "name": "claims",
-                "version": "3",
-                "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                "version": "3"
+              },
+              "evaluation_job": {
+                "name": "claims-agent-regression",
+                "version": "1"
               }
             },
-            "target": {
-              "type": "foundry_agent",
-              "name": "claims-agent",
-              "version": "2"
-            },
+            "created_at": 1792738800000,
+            "updated_at": 1792738807000,
             "inputs": {
-              "type": "prompt",
-              "instruction": "Review claim 17."
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Review claim 17."
+                    }
+                  ]
+                }
+              ]
             },
             "expected": {
-              "decision": "approved"
+              "messages": [
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Approved."
+                    }
+                  ]
+                }
+              ]
             },
-            "outputs": {
-              "data": {
-                "decision": "approved"
-              }
-            },
-            "grader_results": [
-              {
-                "name": "answer-matches",
-                "defined_in": "job",
-                "result": "passed",
-                "score": 1,
-                "explanation": "Outputs match."
-              }
-            ],
-            "phase_results": [
-              {
-                "phase": "invoke",
-                "status": "succeeded",
-                "started_at": 1792738805,
-                "finished_at": 1792738806,
-                "failure": null
+            "result": {
+              "outputs": {
+                "messages": [
+                  {
+                    "role": "assistant",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Approved."
+                      }
+                    ]
+                  }
+                ]
               },
-              {
-                "phase": "grade",
-                "status": "succeeded",
-                "started_at": 1792738806,
-                "finished_at": 1792738807,
-                "failure": null
-              }
-            ],
-            "usage": {
-              "known": true,
-              "input_tokens": 100,
-              "output_tokens": 20,
-              "cost": "0.003",
-              "currency": "USD"
+              "trajectory": {
+                "format": "openai_responses",
+                "version": "v1",
+                "size_bytes": 373,
+                "url": "https://contosoevals.blob.core.windows.net/evaluations-blob/harness-evaluations/v1/runs/run_01/resource/0000000000/result/trajectory/5f1c0e.json?skoid=00000000-0000-0000-0000-000000000000&sp=r&spr=https&se=2026-10-20T07%3A35%3A00Z&sr=b&sig=redacted",
+                "expires_at": 1792739700000
+              },
+              "grader_results": [
+                {
+                  "name": "answer-matches",
+                  "provenance": {
+                    "configured_on": "evaluation_job"
+                  },
+                  "status": "completed",
+                  "result": {
+                    "verdict": "passed",
+                    "score": 1,
+                    "explanation": "Outputs match."
+                  },
+                  "execution_details": {
+                    "usage_metrics": {
+                      "overall": {
+                        "tokens": {
+                          "input": 0,
+                          "output": 0,
+                          "cached_input": 0,
+                          "reasoning": 0
+                        },
+                        "cost": {
+                          "total_amount": 0.0,
+                          "currency": null
+                        },
+                        "latency_ms": {
+                          "average": 1
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "name": "refund-tone",
+                  "provenance": {
+                    "configured_on": "evaluation_job",
+                    "grader": {
+                      "name": "refund-tone",
+                      "version": "2"
+                    }
+                  },
+                  "status": "completed",
+                  "result": {
+                    "verdict": "failed",
+                    "score": 0,
+                    "explanation": "The reply does not explain the decision.",
+                    "criteria": [
+                      {
+                        "id": "explains-decision",
+                        "verdict": "failed",
+                        "score": 0,
+                        "explanation": "The reply states only the decision."
+                      }
+                    ]
+                  },
+                  "execution_details": {
+                    "usage_metrics": {
+                      "overall": {
+                        "tokens": {
+                          "input": 512,
+                          "output": 64,
+                          "cached_input": null,
+                          "reasoning": null
+                        },
+                        "cost": null,
+                        "latency_ms": {
+                          "average": 1840
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
             },
-            "latency_ms": 2000,
-            "started_at": 1792738805,
-            "finished_at": 1792738807
+            "execution_details": {
+              "mode": "cloud",
+              "grader_run_counts": {
+                "total": 2,
+                "in_progress": 0,
+                "succeeded": 2,
+                "failed": 0,
+                "cancelled": 0,
+                "skipped": 0
+              },
+              "usage_metrics": {
+                "overall": {
+                  "tokens": {
+                    "input": 1612,
+                    "output": 148,
+                    "cached_input": null,
+                    "reasoning": null
+                  },
+                  "cost": {
+                    "total_amount": 0.003,
+                    "currency": "USD"
+                  },
+                  "latency_ms": {
+                    "average": 947
+                  }
+                },
+                "task_execution": {
+                  "tokens": {
+                    "input": 1100,
+                    "output": 84,
+                    "cached_input": null,
+                    "reasoning": null
+                  },
+                  "cost": {
+                    "total_amount": 0.003,
+                    "currency": "USD"
+                  },
+                  "latency_ms": {
+                    "average": 1000
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "task-run-0000000001",
+            "type": "single_turn",
+            "repetition": 1,
+            "status": "failed",
+            "provenance": {
+              "evaluation_run": {
+                "id": "claims-baseline-9f72954d-61d7-4f62-9ceb-bff5239e9fe2"
+              },
+              "task": {
+                "id": "claim-18"
+              },
+              "target": {
+                "type": "foundry_agent",
+                "name": "claims-agent",
+                "version": "2"
+              },
+              "dataset": {
+                "name": "claims",
+                "version": "3"
+              },
+              "evaluation_job": {
+                "name": "claims-agent-regression",
+                "version": "1"
+              }
+            },
+            "created_at": 1792738800000,
+            "updated_at": 1792738815000,
+            "inputs": {
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Review claim 18."
+                    }
+                  ]
+                }
+              ]
+            },
+            "result": {
+              "trajectory": null,
+              "grader_results": [
+                {
+                  "name": "answer-matches",
+                  "provenance": {
+                    "configured_on": "evaluation_job"
+                  },
+                  "status": "skipped",
+                  "result": null,
+                  "execution_details": {
+                    "usage_metrics": null
+                  }
+                }
+              ]
+            },
+            "execution_details": {
+              "mode": "cloud",
+              "grader_run_counts": {
+                "total": 1,
+                "in_progress": 0,
+                "succeeded": 0,
+                "failed": 0,
+                "cancelled": 0,
+                "skipped": 1
+              },
+              "usage_metrics": null
+            }
           }
         ],
-        "first_id": "task-run-0000000000",
-        "last_id": "task-run-0000000000",
-        "has_more": false
+        "nextLink": "https://contoso.services.ai.azure.com/api/projects/claims-project/evaluation_runs/claims-baseline-9f72954d-61d7-4f62-9ceb-bff5239e9fe2/task_runs?api-version=2025-11-15-preview&max_page_size=2&continuation_token=eyJvIjoyfQ"
       }
     }
   }

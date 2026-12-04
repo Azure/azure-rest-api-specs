@@ -3,27 +3,25 @@
   "operationId": "Datasets_getVersion",
   "parameters": {
     "api-version": "2025-11-15-preview",
-    "Foundry-Features": "Evaluations=V1Preview",
     "name": "refund-cases",
-    "version": "5"
+    "version": "6"
   },
   "responses": {
     "200": {
       "body": {
         "name": "refund-cases",
-        "version": "5",
+        "version": "6",
         "type": "taskset",
-        "validation_status": "failed",
-        "base_version": null,
+        "status": "failed",
+        "pending_upload_id": "2e14cd2c7c594037810669035d1c90e5",
         "task_count": null,
-        "content_digest": null,
-        "error": {
+        "status_reason": {
           "code": "invalid_tasks",
           "message": "2 Tasks are invalid.",
           "details": [
             {
               "code": "invalid_request",
-              "param": "lines[11].graders[0].actual",
+              "param": "lines[11].graders[0].configuration.actual",
               "message": "Task \"refund-window-12\": \"outputs.data.days_left\" looks like a path. Did you mean \"{{outputs.data.days_left}}\"?"
             },
             {
@@ -33,8 +31,8 @@
             }
           ]
         },
-        "created_at": 1792865400,
-        "finished_at": 1792865490
+        "created_at": 1792865400000,
+        "updated_at": 1792865490000
       }
     }
   }

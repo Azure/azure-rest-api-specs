@@ -11,10 +11,12 @@ using TypeSpec.Versioning;
 namespace Azure.AI.Projects;
 
 alias ListDatasetVersionsParameters = {
-  /** The page size, 1-100; defaults to 20. */
+  /** The maximum page size, 1-100; defaults to 20. */
   @removed(Versions.v1)
+  @minValue(1)
+  @maxValue(100)
   @query
-  limit?: int32 = 20;
+  max_page_size?: int32 = 20;
 
   /** The opaque token carried in the previous page's `nextLink`; follow `nextLink` as is. */
   @removed(Versions.v1)
@@ -25,9 +27,9 @@ alias ListDatasetVersionsParameters = {
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "We are using service specific operation templates"
 @doc("""
   Dataset operations. For a `taskset`, native `PATCH` and `credentials` return
-  `400 operation_not_supported_for_type`, deletes take no `If-Match` and return `409 dataset_in_use`
-  while a Job version still needs the Dataset or version, and a version read accepts `latest` for
-  the newest succeeded version.
+  `400 operation_not_supported_for_type`; deletes take no `If-Match` and succeed even while Jobs
+  reference the Dataset or version; and a version read accepts `latest` for the newest eligible
+  `created` version.
   """)
 @tag("Datasets")
 interface Datasets
@@ -40,11 +42,12 @@ interface Datasets
   /**
    * Creates a `taskset` version with the next service-assigned version; the first version creates
    * the Dataset. Invalid inline Tasks or a broken edit rule return `400 invalid_tasks` and create no
-   * version. Inline creates are normally validated within the request and return `succeeded`;
-   * otherwise, and for uploads, the version is returned `queued` with `Retry-After`. Poll the
-   * returned URL until `validation_status` is terminal. A name that holds another Dataset type returns
-   * `409 dataset_type_conflict`; a `base_version` that has not succeeded returns
-   * `409 dataset_version_not_ready`; an inline body over 8 MiB returns `413 content_too_large`.
+   * version. Otherwise the version is returned `creating` with `Retry-After` once its validation is
+   * scheduled; poll the returned URL until `status` is `created` or `failed`. An equivalent
+   * `Operation-Id` retry returns the original version. A name that holds another Dataset type
+   * returns `409 dataset_type_conflict`; a Dataset being deleted returns `409 conflict`; a
+   * `base_version` that is not `created` returns `409 dataset_version_not_ready`; an inline body over
+   * 8 MiB or an upload over 1 GiB returns `413 content_too_large`.
    */
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "Clients poll the version URL in Operation-Location."
   @summary("Create a Dataset version")
@@ -63,20 +66,25 @@ interface Datasets
       /** The version to create. */
       @body body: NewDatasetVersion;
     },
-    CreatedResponse &
+    AcceptedResponse &
       DatasetVersion & {
-        /** URL of the version to poll for validation status. */
+        /** URL of the version to poll for its status. */
         @header("Operation-Location") operationLocation: string;
 
         /** URL of the created version. */
         @header("Location") location: string;
 
-        /** Recommended delay before polling, in seconds; set only while the version is `queued` or `in_progress`. */
+        /** Recommended delay before polling, in seconds; set only while the version is `creating`. */
         @header("Retry-After") retry_after?: int32;
       }
   >;
 
-  /** Returns a write URL for a `taskset` JSONL upload; no version is created. */
+  /**
+   * Allocates the next version in `pending_upload` status and returns a write URL for a `taskset`
+   * JSONL file; the first call creates the Dataset. Each call creates a fresh upload and version. A
+   * different Dataset type returns `409 dataset_type_conflict`; a Dataset being deleted returns
+   * `409 conflict`.
+   */
   @summary("Start a taskset upload")
   @post
   @route("/datasets/{name}/versions:start_pending_upload")
@@ -92,11 +100,10 @@ interface Datasets
   >;
 
   /**
-   * Lists a succeeded `taskset` version's Tasks in version order, in canonical JSON; `after` holds a
-   * Task `id`, and an `after` ID not in the version returns `400 invalid_cursor`. Another
-   * validation status returns `409 dataset_version_not_ready`; a missing Dataset or version, or
-   * `latest` with no succeeded version, returns `404 resource_not_found`, and an unavailable Dataset
-   * service returns `503 dependency_unavailable`.
+   * Lists a `created` `taskset` version's Tasks in version order, in canonical JSON. A
+   * continuation that does not resolve within this version returns `400 invalid_cursor`. Another
+   * status returns `409 dataset_version_not_ready`; a missing Dataset or version, or `latest` with no
+   * eligible version, returns `404 resource_not_found`; an unavailable Dataset service returns `503`.
    */
   @summary("List Tasks")
   @get
@@ -110,16 +117,15 @@ interface Datasets
       /** Dataset name. */
       @path name: string;
 
-      /** Dataset version, or `latest` for the newest succeeded version. */
+      /** Dataset version, or `latest` for the newest eligible `created` version. */
       @path version: string;
 
-      ...PageLimitQueryParameter;
-      ...PageAfterQueryParameter;
+      ...EvaluationPageQueryParameters;
     },
-    AgentsPagedResult<Task>
+    Azure.Core.Page<Task>
   >;
 
-  /** Retrieves one Task of a succeeded `taskset` version. */
+  /** Retrieves one Task of a `created` `taskset` version. */
   @summary("Get a Task")
   @get
   @route("/datasets/{name}/versions/{version}/tasks/{task_id}")
@@ -131,7 +137,7 @@ interface Datasets
       /** Dataset name. */
       @path name: string;
 
-      /** Dataset version, or `latest` for the newest succeeded version. */
+      /** Dataset version, or `latest` for the newest eligible `created` version. */
       @path version: string;
 
       /** Task ID. */

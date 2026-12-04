@@ -9,15 +9,15 @@ using TypeSpec.Versioning;
 
 namespace Azure.AI.Projects;
 
-/** Adds the resource ETag used by conditional deletes. */
+/** Adds the resource ETag used by conditional updates and deletes. */
 alias WithEvaluationETag<T extends TypeSpec.Reflection.Model> = T & {
   /** The current resource version, for use with `If-Match`. */
   @header("ETag") etag: string;
 };
 
-/** Accepted asynchronous Job deletion. */
-alias EvaluationJobDeleteAcceptedResponse = AcceptedResponse & {
-  /** URL to poll until the Job returns `404`. */
+/** Location and polling delay returned with an asynchronous delete. */
+alias EvaluationDeleteAcceptedHeaders = {
+  /** URL that returns `404` once removal completes. */
   @header("Location") location: string;
 
   /** Recommended number of seconds to wait before polling. */
@@ -30,8 +30,11 @@ alias EvaluationJobDeleteAcceptedResponse = AcceptedResponse & {
 @removed(Versions.v1)
 interface EvaluationJobs {
   /**
-   * Publishes a new immutable version and creates the Job on first publication. Publishing to a
-   * Job that is being deleted returns `409`; a body over 8 MiB returns `413 content_too_large`.
+   * Publishes a new immutable version with the next service-assigned number and creates the Job on
+   * first publication. An equivalent `Operation-Id` retry returns the original version with `202`.
+   * Publishing to a Job that is being deleted returns `409`; a referenced Dataset or saved grader
+   * being deleted returns `409 publication_cancelled`; a body over 8 MiB returns
+   * `413 content_too_large`.
    */
   @summary("Create an EvaluationJob version")
   @post
@@ -49,13 +52,17 @@ interface EvaluationJobs {
 
       ...CreateEvaluationJobVersionRequest;
     },
-    WithEvaluationETag<EvaluationJobVersion>
+    AcceptedResponse &
+      WithEvaluationETag<EvaluationJobVersion> & {
+        /** URL of the created version. */
+        @header("Location") location: string;
+      }
   >;
 
   /**
-   * Lists Jobs, each with its latest version, newest first by the Job's `created_at` unless
-   * `order=asc`; Jobs being deleted are omitted. A cursor Job that was deleted between pages
-   * returns `400 invalid_cursor`.
+   * Lists Jobs, each as a compact item for its newest version, newest first by the Job's creation
+   * time unless `order=asc`. Empty and deleting Jobs are listed with `version: null`. A
+   * continuation whose Job was deleted between pages returns `400 invalid_cursor`.
    */
   @summary("List EvaluationJobs")
   @get
@@ -64,11 +71,17 @@ interface EvaluationJobs {
   @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
   list is FoundryDataPlanePreviewOperation<
     FoundryFeaturesOptInKeys.evaluations_v1_preview,
-    CommonPageQueryParameters,
-    AgentsPagedResult<EvaluationJob>
+    {
+      ...EvaluationPageQueryParameters;
+      ...PageOrderQueryParameter;
+    },
+    Page<EvaluationJobSummary>
   >;
 
-  /** Retrieves a Job with its latest version; a Job being deleted has `state: deleting` and `Retry-After`. */
+  /**
+   * Retrieves a Job as its newest version plus its schedule. A Job being deleted has
+   * `status: deleting` and `Retry-After`.
+   */
   @summary("Get an EvaluationJob")
   @get
   @route("/evaluation_jobs/{name}")
@@ -83,11 +96,35 @@ interface EvaluationJobs {
   >;
 
   /**
-   * Starts deleting the Job and all its versions; its Runs are unaffected. The Job reads as
-   * `deleting` until removal, then returns `404`. A repeated delete of a deleting Job returns `202`
-   * whatever its `If-Match`. A missing `If-Match` returns `428`; a stale one `412`.
+   * Replaces or removes the Job's interval schedule; versions are unchanged. A missing `If-Match`
+   * returns `428` and a stale one `412`. A deleting Job, or enabling a Job without a version,
+   * returns `409`; a host without recurrence returns `501`. A failed first schedule send returns
+   * `503`; retry the identical request with the original `If-Match`.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "Asynchronous deletion returns 202 with Location and no body."
+  @summary("Update an EvaluationJob schedule")
+  @patch(#{ implicitOptionality: false })
+  @route("/evaluation_jobs/{name}")
+  @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+  update is FoundryDataPlanePreviewOperation<
+    FoundryFeaturesOptInKeys.evaluations_v1_preview,
+    {
+      /** The Job name. */
+      @path name: string;
+
+      /** The Job's current ETag. */
+      @header("If-Match") if_match: string;
+
+      /** The schedule to set. */
+      @body body: EvaluationJobScheduleUpdate;
+    },
+    WithEvaluationETag<EvaluationJob>
+  >;
+
+  /**
+   * Deletes the Job and all its versions; its Runs are unaffected. Returns `202` with the Job in
+   * `deleting` status; the Job then returns `404`. A repeated delete of a deleting Job returns
+   * `202` whatever its `If-Match`. A missing `If-Match` returns `428`; a stale one `412`.
+   */
   @summary("Delete an EvaluationJob")
   @delete
   @route("/evaluation_jobs/{name}")
@@ -101,10 +138,10 @@ interface EvaluationJobs {
       /** The Job's current ETag. */
       @header("If-Match") if_match: string;
     },
-    EvaluationJobDeleteAcceptedResponse
+    AcceptedResponse & EvaluationJob & EvaluationDeleteAcceptedHeaders
   >;
 
-  /** Lists a Job's versions, newest first. */
+  /** Lists a Job's versions as compact items, newest first. */
   @summary("List EvaluationJob versions")
   @get
   @list
@@ -116,12 +153,12 @@ interface EvaluationJobs {
       /** The Job name. */
       @path name: string;
 
-      ...CommonPageQueryParameters;
+      ...EvaluationPageQueryParameters;
     },
-    AgentsPagedResult<EvaluationJobVersion>
+    Page<EvaluationJobSummary>
   >;
 
-  /** Retrieves one version; `latest` resolves to the concrete version. */
+  /** Retrieves one version with the Job's schedule; `latest` resolves to the concrete version. */
   @summary("Get an EvaluationJob version")
   @get
   @route("/evaluation_jobs/{name}/versions/{version}")
@@ -139,9 +176,10 @@ interface EvaluationJobs {
   >;
 
   /**
-   * Deletes one version; `latest` moves to the newest remaining version. A missing `If-Match`
-   * returns `428`; a stale one `412`.
+   * Deletes one version; `latest` moves to the newest remaining version. Accepts the ETag from a
+   * version read or from publication. A missing `If-Match` returns `428`; a stale one `412`.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-response-body" "Version deletion completes within the request and returns 202 with Location and no body."
   @summary("Delete an EvaluationJob version")
   @delete
   @route("/evaluation_jobs/{name}/versions/{version}")
@@ -158,6 +196,6 @@ interface EvaluationJobs {
       /** The version's current ETag. */
       @header("If-Match") if_match: string;
     },
-    NoContentResponse
+    AcceptedResponse & EvaluationDeleteAcceptedHeaders
   >;
 }

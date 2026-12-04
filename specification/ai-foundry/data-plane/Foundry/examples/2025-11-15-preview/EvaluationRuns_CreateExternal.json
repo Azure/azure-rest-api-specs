@@ -1,0 +1,251 @@
+{
+  "title": "Upload the results of a local evaluation",
+  "operationId": "EvaluationRuns_create",
+  "parameters": {
+    "api-version": "2025-11-15-preview",
+    "Foundry-Features": "Evaluations=V1Preview",
+    "Operation-Id": "harbor-terminal-tasks-2026-12-01",
+    "request": {
+      "name": "terminal-tasks-local",
+      "execution_details": {
+        "mode": "local",
+        "client": {
+          "name": "harbor",
+          "version": "0.3.1"
+        }
+      },
+      "target": {
+        "type": "external",
+        "description": "terminus-2 harness on the local dev build",
+        "models": [
+          "gpt-4.1",
+          "o4-mini"
+        ]
+      },
+      "graders": [
+        {
+          "type": "external",
+          "name": "tests-pass",
+          "kind": "code"
+        },
+        {
+          "type": "external",
+          "name": "code-quality",
+          "kind": "llm_judge",
+          "scale": {
+            "min": 1,
+            "max": 5
+          },
+          "direction": "higher_is_better",
+          "threshold": 3
+        }
+      ],
+      "dataset": {
+        "source": "reference",
+        "name": "terminal-tasks",
+        "version": "4"
+      },
+      "task_runs": [
+        {
+          "task_id": "fix-git-merge",
+          "status": "succeeded",
+          "inputs": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "Resolve the merge conflict in the repository."
+              }
+            ]
+          },
+          "execution_details": {
+            "local_run_id": "fix-git-merge__aB3dE9f",
+            "model": "o4-mini",
+            "usage_metrics": {
+              "task_execution": {
+                "tokens": {
+                  "input": 1200,
+                  "output": 300,
+                  "cached_input": 800,
+                  "reasoning": 120
+                },
+                "latency_ms": {
+                  "average": 41250
+                }
+              }
+            }
+          },
+          "result": {
+            "outputs": {
+              "messages": [
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Merged both branches and kept the new config loader."
+                    }
+                  ]
+                }
+              ]
+            },
+            "trajectory": {
+              "format": "atif",
+              "version": "1.4",
+              "content": {
+                "steps": [
+                  {
+                    "step_id": 1,
+                    "source": "user",
+                    "message": "Resolve the merge conflict in the repository."
+                  },
+                  {
+                    "step_id": 2,
+                    "source": "agent",
+                    "message": "Merged both branches and kept the new config loader."
+                  }
+                ]
+              }
+            },
+            "grader_results": [
+              {
+                "name": "tests-pass",
+                "result": {
+                  "value": true,
+                  "passed": true
+                }
+              },
+              {
+                "name": "code-quality",
+                "judge_model": "gpt-4.1-mini",
+                "execution_details": {
+                  "usage_metrics": {
+                    "overall": {
+                      "tokens": {
+                        "input": 2100,
+                        "output": 180
+                      }
+                    }
+                  }
+                },
+                "result": {
+                  "value": 4,
+                  "passed": true,
+                  "label": "Good",
+                  "explanation": "Correct and readable; one unused import.",
+                  "metrics": [
+                    {
+                      "name": "correctness",
+                      "value": 5,
+                      "passed": true
+                    },
+                    {
+                      "name": "readability",
+                      "value": 3,
+                      "passed": true,
+                      "explanation": "One unused import."
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "started_at": 1793600100000,
+          "finished_at": 1793600141250
+        }
+      ]
+    }
+  },
+  "responses": {
+    "202": {
+      "headers": {
+        "ETag": "\"run-1\"",
+        "Location": "https://contoso.services.ai.azure.com/api/projects/claims-project/evaluation_runs/harbor-terminal-tasks-lo-2c1e7f0a-4b6d-4e8f-9a1b-3c5d7e9f1a2b?api-version=2025-11-15-preview"
+      },
+      "body": {
+        "id": "harbor-terminal-tasks-lo-2c1e7f0a-4b6d-4e8f-9a1b-3c5d7e9f1a2b",
+        "name": "terminal-tasks-local",
+        "status": "succeeded",
+        "target": {
+          "type": "external",
+          "description": "terminus-2 harness on the local dev build",
+          "models": [
+            "gpt-4.1",
+            "o4-mini"
+          ]
+        },
+        "graders": [
+          {
+            "type": "external",
+            "name": "tests-pass",
+            "kind": "code"
+          },
+          {
+            "type": "external",
+            "name": "code-quality",
+            "kind": "llm_judge",
+            "scale": {
+              "min": 1,
+              "max": 5
+            },
+            "direction": "higher_is_better",
+            "threshold": 3
+          }
+        ],
+        "dataset": {
+          "source": "reference",
+          "name": "terminal-tasks",
+          "version": "4"
+        },
+        "provenance": {
+          "created_by": {
+            "type": "user"
+          },
+          "dataset": {
+            "source": "reference",
+            "name": "terminal-tasks",
+            "version": "4"
+          }
+        },
+        "execution_details": {
+          "mode": "local",
+          "client": {
+            "name": "harbor",
+            "version": "0.3.1"
+          },
+          "task_run_counts": {
+            "total": 1,
+            "in_progress": 0,
+            "succeeded": 1,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0
+          },
+          "grader_run_counts": {
+            "total": 2,
+            "in_progress": 0,
+            "succeeded": 2,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0
+          },
+          "usage_metrics": {
+            "overall": {
+              "tokens": {
+                "input": 3300,
+                "output": 480,
+                "cached_input": 800,
+                "reasoning": 120
+              },
+              "cost": null,
+              "latency_ms": {
+                "average": 41250
+              }
+            }
+          }
+        },
+        "created_at": 1793600200000,
+        "updated_at": 1793600200000
+      }
+    }
+  }
+}

@@ -4,45 +4,27 @@
   "parameters": {
     "api-version": "2025-11-15-preview",
     "Foundry-Features": "Evaluations=V1Preview",
-    "limit": 20
+    "max_page_size": 1
   },
   "responses": {
     "200": {
       "body": {
-        "data": [
+        "value": [
           {
             "name": "claims-agent-regression",
-            "versions": {
-              "latest": {
-                "name": "claims-agent-regression",
-                "version": "3",
-                "description": "Claims decision regression evaluation.",
-                "metadata": {
-                  "team": "claims"
-                },
-                "created_at": 1792778400,
-                "dataset": {
-                  "name": "claims"
-                },
-                "target": {
-                  "type": "foundry_agent",
-                  "name": "claims-agent"
-                },
-                "graders": [
-                  {
-                    "name": "answer-matches",
-                    "type": "exact_match",
-                    "actual": "{{outputs.data.decision}}",
-                    "expected": "{{expected.decision}}"
-                  }
-                ]
-              }
+            "version": "1",
+            "status": "updated",
+            "description": "Claims decision regression evaluation.",
+            "created_at": 1792778400000,
+            "updated_at": 1792778500000,
+            "schedule": {
+              "type": "interval",
+              "frequency_minutes": 1440,
+              "enabled": true
             }
           }
         ],
-        "first_id": "claims-agent-regression",
-        "last_id": "claims-agent-regression",
-        "has_more": false
+        "nextLink": "https://contoso.services.ai.azure.com/api/projects/claims-project/evaluation_jobs?api-version=2025-11-15-preview&max_page_size=1&continuation_token=eyJuIjoiY2xhaW1zIn0"
       }
     }
   }

@@ -5,22 +5,40 @@
     "api-version": "2025-11-15-preview",
     "Foundry-Features": "Evaluations=V1Preview",
     "name": "claims-agent-regression",
-    "Operation-Id": "claims-job-v1",
+    "Operation-Id": "claims-agent-regression-v1",
     "body": {
       "description": "Claims decision regression evaluation.",
-      "metadata": {
-        "team": "claims"
-      },
-      "inline_dataset": {
+      "dataset": {
+        "source": "inline",
         "tasks": [
           {
+            "type": "single_turn",
             "id": "claim-123",
             "inputs": {
-              "type": "prompt",
-              "instruction": "Review claim 123."
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Review claim 123."
+                    }
+                  ]
+                }
+              ]
             },
             "expected": {
-              "decision": "approved"
+              "messages": [
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "approved"
+                    }
+                  ]
+                }
+              ]
             }
           }
         ]
@@ -29,39 +47,81 @@
         "type": "foundry_agent",
         "name": "claims-agent"
       },
+      "judges": [
+        {
+          "type": "model",
+          "model": "gpt-4.1",
+          "parameters": {
+            "temperature": 0
+          }
+        }
+      ],
       "graders": [
         {
           "name": "answer-matches",
+          "source": "inline",
           "type": "exact_match",
-          "actual": "{{outputs.data.decision}}",
-          "expected": "{{expected.decision}}"
+          "configuration": {
+            "actual": "{{outputs.messages[0].content[0].text}}",
+            "expected": "{{expected.messages[0].content[0].text}}"
+          }
+        },
+        {
+          "name": "refund-tone",
+          "source": "custom",
+          "version": "2"
         }
-      ]
+      ],
+      "task_run_configuration": {
+        "repetitions_per_task": 3,
+        "max_parallel_task_runs": 10
+      }
     }
   },
   "responses": {
-    "200": {
+    "202": {
       "headers": {
-        "ETag": "\"version-1\""
+        "ETag": "\"job-version-1\"",
+        "Location": "https://contoso.services.ai.azure.com/api/projects/claims-project/evaluation_jobs/claims-agent-regression/versions/1?api-version=2025-11-15-preview"
       },
       "body": {
         "name": "claims-agent-regression",
         "version": "1",
+        "status": "created",
         "description": "Claims decision regression evaluation.",
-        "metadata": {
-          "team": "claims"
-        },
-        "created_at": 1792778400,
-        "inline_dataset": {
+        "created_at": 1792778400000,
+        "updated_at": 1792778400000,
+        "dataset": {
+          "source": "inline",
           "tasks": [
             {
+              "type": "single_turn",
               "id": "claim-123",
               "inputs": {
-                "type": "prompt",
-                "instruction": "Review claim 123."
+                "messages": [
+                  {
+                    "role": "user",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Review claim 123."
+                      }
+                    ]
+                  }
+                ]
               },
               "expected": {
-                "decision": "approved"
+                "messages": [
+                  {
+                    "role": "assistant",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "approved"
+                      }
+                    ]
+                  }
+                ]
               }
             }
           ]
@@ -70,14 +130,37 @@
           "type": "foundry_agent",
           "name": "claims-agent"
         },
+        "judges": [
+          {
+            "id": "model-gpt-4-1-text-9b1c",
+            "type": "model",
+            "model": "gpt-4.1",
+            "modality": "text",
+            "parameters": {
+              "temperature": 0
+            }
+          }
+        ],
         "graders": [
           {
             "name": "answer-matches",
+            "source": "inline",
             "type": "exact_match",
-            "actual": "{{outputs.data.decision}}",
-            "expected": "{{expected.decision}}"
+            "configuration": {
+              "actual": "{{outputs.messages[0].content[0].text}}",
+              "expected": "{{expected.messages[0].content[0].text}}"
+            }
+          },
+          {
+            "name": "refund-tone",
+            "source": "custom",
+            "version": "2"
           }
-        ]
+        ],
+        "task_run_configuration": {
+          "repetitions_per_task": 3,
+          "max_parallel_task_runs": 10
+        }
       }
     }
   }

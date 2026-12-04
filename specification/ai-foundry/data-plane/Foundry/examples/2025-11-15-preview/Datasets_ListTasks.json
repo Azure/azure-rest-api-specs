@@ -5,27 +5,45 @@
     "api-version": "2025-11-15-preview",
     "Foundry-Features": "Evaluations=V1Preview",
     "name": "refund-cases",
-    "version": "1",
-    "limit": 1
+    "version": "2",
+    "max_page_size": 1
   },
   "responses": {
     "200": {
       "body": {
-        "data": [
+        "value": [
           {
+            "type": "single_turn",
             "id": "refund-window-01",
             "inputs": {
-              "type": "prompt",
-              "instruction": "Can I return headphones I bought 3 weeks ago?"
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Can I return headphones I bought 3 weeks ago?"
+                    }
+                  ]
+                }
+              ]
             },
             "expected": {
-              "days_left": 9
+              "messages": [
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "You have 9 days left."
+                    }
+                  ]
+                }
+              ]
             }
           }
         ],
-        "first_id": "refund-window-01",
-        "last_id": "refund-window-01",
-        "has_more": true
+        "nextLink": "https://contoso.services.ai.azure.com/api/projects/claims-project/datasets/refund-cases/versions/2/tasks?api-version=2025-11-15-preview&max_page_size=1&continuation_token=eyJ0Ijoxfh"
       }
     }
   }

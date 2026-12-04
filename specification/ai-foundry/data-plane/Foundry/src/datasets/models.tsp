@@ -79,28 +79,34 @@ model FolderDatasetVersion extends DatasetVersion {
   dataUri: string;
 }
 
-/** Validation state of a `taskset` Dataset version. */
+/** Status of a `taskset` Dataset version. Clients treat an unknown value as non-terminal. */
+@removed(Versions.v1)
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-union TasksetValidationStatus {
+union TasksetVersionStatus {
   string,
 
-  /** Waiting for validation. */
-  queued: "queued",
+  /** Allocated by `start_pending_upload`; waiting for the file and the create that claims it. */
+  pending_upload: "pending_upload",
 
-  /** Validation is running. */
-  in_progress: "in_progress",
+  /** Validation is waiting or running. */
+  creating: "creating",
 
   /** Every Task is valid; the version is usable and immutable. */
-  succeeded: "succeeded",
+  created: "created",
 
   /** Validation failed; the version is never usable. */
   failed: "failed",
+
+  /** A delete is removing the version; it is never usable again. */
+  deleting: "deleting",
 }
 
 /**
  * A version of evaluation Tasks. Versions are service-assigned and immutable: native `PATCH` and
- * `credentials` return `400 operation_not_supported_for_type`. Use it from a Job or Run only after
- * `validation_status` is `succeeded`; otherwise they return `409 dataset_version_not_ready`.
+ * `credentials` return `400 operation_not_supported_for_type`. Jobs, Runs and Task reads use it only
+ * after `status` is `created`; otherwise they return `409 dataset_version_not_ready`. Create and
+ * single-version reads echo the original create fields; lists omit `status_reason` and the echoed
+ * fields.
  */
 @removed(Versions.v1)
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
@@ -113,42 +119,47 @@ model TasksetDatasetVersion extends DatasetVersion {
   @visibility(Lifecycle.Read)
   description?: string;
 
-  /** The version tags, immutable with the version. */
+  /** The version status. */
   @visibility(Lifecycle.Read)
-  tags?: Record<string>;
-
-  /** The validation state. */
-  @visibility(Lifecycle.Read)
-  validation_status: TasksetValidationStatus;
+  status: TasksetVersionStatus;
 
   /**
-   * Set when validation fails, with code `invalid_tasks` or `validation_timeout`. `details` holds the
-   * first 100 problems in Task order, each with a `param` such as `lines[11].graders[0].actual`; it
-   * is empty for `validation_timeout`. A rejected inline create returns the same object as its `400`
-   * body, with a `param` such as `tasks[3].id` or `delete_task_ids[0]`.
+   * Set when `status` is `failed`, with code `invalid_tasks` or `validation_timeout`. `details` holds
+   * the first 100 problems in Task order, each with a `param` such as
+   * `lines[11].graders[0].configuration.actual`; it is empty for `validation_timeout`. A rejected
+   * inline create returns the same object as its `400` body, with a `param` such as `tasks[3].id`
+   * or `delete_task_ids[0]`.
    */
   @visibility(Lifecycle.Read)
-  error?: ApiError;
+  status_reason?: ApiError;
 
   /** The version this one edits, or null. */
   @visibility(Lifecycle.Read)
-  base_version: string | null;
+  base_version?: string | null;
 
-  /** The number of Tasks, set when validation succeeds. */
+  /** The number of Tasks, or null until validation succeeds. */
   @visibility(Lifecycle.Read)
   task_count: int32 | null;
 
-  /** Lowercase hex SHA-256 over the canonical (RFC 8785) Tasks in order, set when validation succeeds. */
+  /** The original inline Tasks as sent, not the merged Task list. */
   @visibility(Lifecycle.Read)
-  content_digest: string | null;
+  tasks?: Task[];
+
+  /** The original upload ID as sent; never the uploaded bytes or URL. */
+  @visibility(Lifecycle.Read)
+  pending_upload_id?: string;
+
+  /** The original base Task IDs to remove, as sent. */
+  @visibility(Lifecycle.Read)
+  delete_task_ids?: string[];
 
   /** The time when the version was created. */
   @visibility(Lifecycle.Read)
-  created_at: FoundryTimestamp;
+  created_at: EvaluationTimestamp;
 
-  /** The time when validation finished, or null. */
+  /** The time when the version last changed, including every status change. */
   @visibility(Lifecycle.Read)
-  finished_at: FoundryTimestamp | null;
+  updated_at: EvaluationTimestamp;
 }
 
 /** Request body that creates a Dataset version with a service-assigned version. */
@@ -162,11 +173,13 @@ model NewDatasetVersion {
 
 /**
  * Creates a `taskset` version. Without `base_version`, supply exactly one of `tasks` or
- * `pending_upload_id`. With `base_version`, supply at most one of them, plus optional
- * `delete_task_ids`, and change at least one Task: a Task whose `id` matches a base Task replaces
- * it in place, new Tasks follow in order, and deleted IDs are removed. Invalid inline Tasks or a
- * broken edit rule return `400 invalid_tasks` without creating a version; invalid uploaded Tasks
- * fail the version with `invalid_tasks`.
+ * `pending_upload_id`; uploads are always full replacements. With `base_version` of an
+ * inline-created version, supply `tasks`, `delete_task_ids` or both: a Task whose `id` matches a base
+ * Task replaces it in place, new Tasks follow in order, and deleted IDs are removed. With
+ * `base_version` of an upload-created version, `tasks` replaces every base Task. `base_version`
+ * with `pending_upload_id` returns `400 invalid_request`. Invalid inline Tasks or a broken edit rule
+ * return `400 invalid_tasks` without creating a version; invalid uploaded Tasks fail the version
+ * with `invalid_tasks`. Resource-label `tags` and `metadata` are rejected.
  */
 @removed(Versions.v1)
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
@@ -178,37 +191,43 @@ model NewTasksetDatasetVersion extends NewDatasetVersion {
   @maxLength(1024)
   description?: string;
 
-  /** Tags for this version: at most 32 keys of up to 64 characters, values up to 256 characters. */
-  tags?: Record<string>;
-
   /** Inline Tasks. */
   @minItems(1)
   @maxItems(1000)
   tasks?: Task[];
 
-  /** A finished upload from `start_pending_upload` holding UTF-8 JSONL Tasks, one per line; used by one version only. */
+  /**
+   * A finished upload from `start_pending_upload` holding UTF-8 JSONL Tasks, one per line, at most
+   * 1 GiB; claims that upload's allocated version.
+   */
   pending_upload_id?: string;
 
-  /** A concrete succeeded version to edit; `latest` is rejected. */
+  /** A concrete created version to edit; `latest` is rejected. */
   base_version?: string;
 
-  /** Base Task IDs to remove. */
+  /** Base Task IDs to remove; inline-created bases only. */
   @maxItems(1000)
   delete_task_ids?: string[];
 }
 
-/** A write URL for a `taskset` upload; no version exists until a version create claims it. */
+/**
+ * A write URL for a `taskset` JSONL upload and the `pending_upload` version it allocated. The
+ * upload and URL expire 15 minutes after start.
+ */
 @removed(Versions.v1)
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
 model TasksetPendingUpload {
   /** The upload ID to pass as `pending_upload_id`. */
   pending_upload_id: string;
 
-  /** A write-only HTTPS URL for one block blob. */
+  /** The allocated version, in `pending_upload` status. */
+  version: string;
+
+  /** A create-and-write-only HTTPS URL for one block blob; treat it as a bearer credential. */
   upload_url: url;
 
   /** The time when the upload expires. */
-  expires_at: FoundryTimestamp;
+  expires_at: EvaluationTimestamp;
 }
 
 @doc("The type of pending upload.")

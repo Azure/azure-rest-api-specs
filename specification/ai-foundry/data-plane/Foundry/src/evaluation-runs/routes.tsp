@@ -10,13 +10,17 @@ using TypeSpec.Versioning;
 
 namespace Azure.AI.Projects;
 
-/** Plain filters for listing EvaluationRuns; combined filters must all match. */
+/** Filter and order parameters for listing EvaluationRuns. */
 alias EvaluationRunListFilters = {
-  /** Returns only Runs in this status. */
-  @query status?: EvaluationRunStatus;
+  /**
+   * Clauses joined with `and`: `status eq '<status>'`, `evaluation_job eq '<name>'` and
+   * `execution_details.mode eq 'cloud'` or `'local'`. The Job filter excludes direct Runs and Runs
+   * of a deleted same-name Job.
+   */
+  @query filter?: string;
 
-  /** Returns only Runs of the current Job with this name. */
-  @query evaluation_job?: string;
+  /** `created_at desc,id desc`, the default and only supported ordering. */
+  @query order_by?: string;
 };
 
 /** Operations for EvaluationRuns and their TaskRuns. */
@@ -25,35 +29,36 @@ alias EvaluationRunListFilters = {
 @removed(Versions.v1)
 interface EvaluationRuns {
   /**
-   * Accepts a Run in `queued` status once scheduling is confirmed. An equivalent `Operation-Id`
-   * retry returns the original Run with `202`; the same key with different content returns
-   * `409 idempotency_conflict`. Oversized content returns `413 content_too_large`.
+   * Accepts a Run once scheduling is confirmed and returns it `queued` with `Retry-After`; an
+   * external upload returns its terminal Run. An equivalent `Operation-Id` retry returns the
+   * original Run with `202`; the same key with different content returns
+   * `409 idempotency_conflict`. Oversized content returns `413 content_too_large`. A failed
+   * Foundry agent or model lookup returns `503` with `Retry-After`.
    */
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "Clients poll the Location URL."
   @summary("Create an EvaluationRun")
   @post
   @route("/evaluation_runs")
-  @pollingOperation(EvaluationRuns.get)
   @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
   create is FoundryDataPlanePreviewOperation<
     FoundryFeaturesOptInKeys.evaluations_v1_preview,
     {
       ...WithOperationId;
 
-      /** A direct definition or a saved Job reference. */
+      /** A direct definition, a saved Job reference or an external upload. */
       @body request: EvaluationRunCreateRequest;
     },
     AcceptedResponse &
       WithEvaluationETag<EvaluationRun> & {
-        /** URL to poll for the Run status. */
-        @header("Operation-Location") operationLocation: string;
-
         /** URL of the created Run. */
         @header("Location") location: string;
+
+        /** Recommended delay before polling, in seconds; set while the Run is not terminal. */
+        @header("Retry-After") retry_after?: int32;
       }
   >;
 
-  /** Retrieves a Run and its current status. */
+  /** Retrieves a Run with its resolved configuration and current status. */
   @summary("Get an EvaluationRun")
   @get
   @route("/evaluation_runs/{run_id}")
@@ -67,7 +72,10 @@ interface EvaluationRuns {
     WithEvaluationETag<JobStatusResponse<EvaluationRun>>
   >;
 
-  /** Lists Runs in the project, newest first by default, including Runs of deleted Jobs. */
+  /**
+   * Lists Runs in the project, newest first, including Runs of deleted Jobs. Items omit
+   * `status_reason` and `task_run_configuration`.
+   */
   @summary("List EvaluationRuns")
   @get
   @list
@@ -76,15 +84,16 @@ interface EvaluationRuns {
   list is FoundryDataPlanePreviewOperation<
     FoundryFeaturesOptInKeys.evaluations_v1_preview,
     {
-      ...CommonPageQueryParameters;
+      ...EvaluationPageQueryParameters;
       ...EvaluationRunListFilters;
     },
-    AgentsPagedResult<EvaluationRun>
+    Page<EvaluationRun>
   >;
 
   /**
    * Requests cancellation of a queued or in-progress Run and returns its current `cancelling` or
-   * `cancelled` view; repeating it is `200`. Another terminal Run returns `409 run_already_terminal`.
+   * `cancelled` view; repeating it is `200`. Another terminal Run, including an external Run,
+   * returns `409 run_already_terminal`.
    */
   @summary("Cancel an EvaluationRun")
   @post
@@ -119,21 +128,10 @@ interface EvaluationRuns {
     NoContentResponse
   >;
 
-  /** Retrieves the configuration, judges and dependencies the Run retained at creation. */
-  @summary("Get an EvaluationRun's resolved configuration")
-  @get
-  @route("/evaluation_runs/{run_id}/resolved_configuration")
-  @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-  getResolvedConfiguration is FoundryDataPlanePreviewOperation<
-    FoundryFeaturesOptInKeys.evaluations_v1_preview,
-    {
-      /** The Run ID. */
-      @path run_id: string;
-    },
-    ResolvedRunConfiguration
-  >;
-
-  /** Lists a Run's TaskRuns in selection order. */
+  /**
+   * Lists a Run's TaskRuns in selection order; empty before selection completes. Items omit
+   * `status_reason` and each grader result's `status_reason`.
+   */
   @summary("List TaskRuns")
   @get
   @list
@@ -145,14 +143,15 @@ interface EvaluationRuns {
       /** The parent Run ID. */
       @path run_id: string;
 
-      ...PageLimitQueryParameter;
-      ...PageAfterQueryParameter;
-      ...PageBeforeQueryParameter;
+      ...EvaluationPageQueryParameters;
     },
-    AgentsPagedResult<TaskRun>
+    Page<TaskRun>
   >;
 
-  /** Retrieves one TaskRun. */
+  /**
+   * Retrieves one TaskRun. A TaskRun whose source Task no longer exists returns
+   * `404 task_not_found` until it is sealed.
+   */
   @summary("Get a TaskRun")
   @get
   @route("/evaluation_runs/{run_id}/task_runs/{task_run_id}")

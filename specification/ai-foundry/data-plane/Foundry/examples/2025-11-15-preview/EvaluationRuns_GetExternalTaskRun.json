@@ -1,0 +1,166 @@
+{
+  "title": "Get an uploaded TaskRun of an external Run",
+  "operationId": "EvaluationRuns_getTaskRun",
+  "parameters": {
+    "api-version": "2025-11-15-preview",
+    "Foundry-Features": "Evaluations=V1Preview",
+    "run_id": "harbor-terminal-tasks-lo-2c1e7f0a-4b6d-4e8f-9a1b-3c5d7e9f1a2b",
+    "task_run_id": "task-run-0000000000"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "task-run-0000000000",
+        "type": "single_turn",
+        "repetition": 1,
+        "status": "succeeded",
+        "provenance": {
+          "evaluation_run": {
+            "id": "harbor-terminal-tasks-lo-2c1e7f0a-4b6d-4e8f-9a1b-3c5d7e9f1a2b"
+          },
+          "task": {
+            "id": "fix-git-merge"
+          },
+          "target": {
+            "type": "external",
+            "description": "terminus-2 harness on the local dev build",
+            "models": [
+              "gpt-4.1",
+              "o4-mini"
+            ]
+          },
+          "dataset": {
+            "name": "terminal-tasks",
+            "version": "4"
+          }
+        },
+        "created_at": 1793600200000,
+        "updated_at": 1793600200000,
+        "inputs": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Resolve the merge conflict in the repository."
+            }
+          ]
+        },
+        "result": {
+          "outputs": {
+            "messages": [
+              {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Merged both branches and kept the new config loader."
+                  }
+                ]
+              }
+            ]
+          },
+          "trajectory": {
+            "format": "atif",
+            "version": "1.4",
+            "size_bytes": 286,
+            "url": "https://contosoevals.blob.core.windows.net/evaluations-blob/harness-evaluations/v1/runs/run_02/resource/0000000000/result/trajectory/9a0b7d.json?skoid=00000000-0000-0000-0000-000000000000&sp=r&spr=https&se=2026-10-31T13%3A15%3A00Z&sr=b&sig=redacted",
+            "expires_at": 1793601100000
+          },
+          "grader_results": [
+            {
+              "name": "tests-pass",
+              "status": "completed",
+              "result": {
+                "verdict": "passed",
+                "score": null,
+                "value": true
+              },
+              "execution_details": {
+                "usage_metrics": null
+              }
+            },
+            {
+              "name": "code-quality",
+              "status": "completed",
+              "result": {
+                "verdict": "passed",
+                "score": 0.75,
+                "value": 4,
+                "label": "Good",
+                "explanation": "Correct and readable; one unused import.",
+                "metrics": [
+                  {
+                    "name": "correctness",
+                    "verdict": "passed",
+                    "score": null,
+                    "value": 5
+                  },
+                  {
+                    "name": "readability",
+                    "verdict": "passed",
+                    "score": null,
+                    "value": 3,
+                    "explanation": "One unused import."
+                  }
+                ]
+              },
+              "judge_model": "gpt-4.1-mini",
+              "execution_details": {
+                "usage_metrics": {
+                  "overall": {
+                    "tokens": {
+                      "input": 2100,
+                      "output": 180,
+                      "cached_input": null,
+                      "reasoning": null
+                    },
+                    "cost": null,
+                    "latency_ms": null
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "execution_details": {
+          "mode": "local",
+          "local_run_id": "fix-git-merge__aB3dE9f",
+          "model": "o4-mini",
+          "grader_run_counts": {
+            "total": 2,
+            "in_progress": 0,
+            "succeeded": 2,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0
+          },
+          "usage_metrics": {
+            "overall": {
+              "tokens": {
+                "input": 3300,
+                "output": 480,
+                "cached_input": 800,
+                "reasoning": 120
+              },
+              "cost": null,
+              "latency_ms": {
+                "average": 41250
+              }
+            },
+            "task_execution": {
+              "tokens": {
+                "input": 1200,
+                "output": 300,
+                "cached_input": 800,
+                "reasoning": 120
+              },
+              "cost": null,
+              "latency_ms": {
+                "average": 41250
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

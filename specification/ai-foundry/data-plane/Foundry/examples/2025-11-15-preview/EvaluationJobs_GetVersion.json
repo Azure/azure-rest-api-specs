@@ -1,0 +1,100 @@
+{
+  "title": "Get an EvaluationJob version",
+  "operationId": "EvaluationJobs_getVersion",
+  "parameters": {
+    "api-version": "2025-11-15-preview",
+    "Foundry-Features": "Evaluations=V1Preview",
+    "name": "claims-agent-regression",
+    "version": "latest"
+  },
+  "responses": {
+    "200": {
+      "headers": {
+        "ETag": "\"job-3-version-1\""
+      },
+      "body": {
+        "name": "claims-agent-regression",
+        "version": "1",
+        "status": "created",
+        "description": "Claims decision regression evaluation.",
+        "created_at": 1792778400000,
+        "updated_at": 1792778500000,
+        "dataset": {
+          "source": "inline",
+          "tasks": [
+            {
+              "type": "single_turn",
+              "id": "claim-123",
+              "inputs": {
+                "messages": [
+                  {
+                    "role": "user",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Review claim 123."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "expected": {
+                "messages": [
+                  {
+                    "role": "assistant",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "approved"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "target": {
+          "type": "foundry_agent",
+          "name": "claims-agent"
+        },
+        "judges": [
+          {
+            "id": "model-gpt-4-1-text-9b1c",
+            "type": "model",
+            "model": "gpt-4.1",
+            "modality": "text",
+            "parameters": {
+              "temperature": 0
+            }
+          }
+        ],
+        "graders": [
+          {
+            "name": "answer-matches",
+            "source": "inline",
+            "type": "exact_match",
+            "configuration": {
+              "actual": "{{outputs.messages[0].content[0].text}}",
+              "expected": "{{expected.messages[0].content[0].text}}"
+            }
+          },
+          {
+            "name": "refund-tone",
+            "source": "custom",
+            "version": "2"
+          }
+        ],
+        "task_run_configuration": {
+          "repetitions_per_task": 3,
+          "max_parallel_task_runs": 10
+        },
+        "schedule": {
+          "type": "interval",
+          "frequency_minutes": 1440,
+          "enabled": true
+        }
+      }
+    }
+  }
+}

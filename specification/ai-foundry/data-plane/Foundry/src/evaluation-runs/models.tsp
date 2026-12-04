@@ -3,6 +3,7 @@ import "@typespec/openapi";
 import "../common/models.tsp";
 import "../common/servicepatterns.tsp";
 import "../evaluation-jobs/models.tsp";
+import "./external-upload.tsp";
 
 using Azure.Core;
 using TypeSpec.OpenAPI;
@@ -28,17 +29,21 @@ model EvaluationRunFromJob {
   evaluation_job: ResourceVersionReference;
 }
 
-/** Exactly one of a direct definition or a saved Job reference; mixed forms return `400`. */
+/**
+ * Exactly one of a direct definition, a saved Job reference or an external upload; mixed forms
+ * return `400 invalid_request`, and `schedule` is rejected.
+ */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
 union EvaluationRunCreateRequest {
   EvaluationRunFromDefinition,
   EvaluationRunFromJob,
+  EvaluationRunFromUpload,
 }
 
 /**
  * Execution status of an EvaluationRun: Foundry job statuses plus `cancelling` and
- * `partially_failed`. Clients treat an unknown value as non-terminal. Quality is reported in
- * `run_summary`, not here.
+ * `partially_failed`. Clients treat an unknown value as non-terminal. Quality verdicts are on each
+ * TaskRun's grader results, not here.
  */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
 union EvaluationRunStatus {
@@ -70,213 +75,199 @@ union EvaluationRunStatus {
   cancelled: "cancelled",
 }
 
-/** The exact Job version a Run resolved. */
+/** Who executed a Run or TaskRun. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model ResolvedEvaluationJobVersion {
-  /** The Job name. */
+union EvaluationExecutionMode {
+  string,
+
+  /** The service executed and graded it. */
+  cloud: "cloud",
+
+  /** A client uploaded results it produced; the service did not run or grade them. */
+  local: "local",
+}
+
+/**
+ * Execution counts by status. `cancelled` means interrupted work; `skipped` means work that was
+ * intentionally not performed. `total` includes queued work and can exceed the sum of the others.
+ */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model EvaluationExecutionCounts {
+  /** All selected items, including queued ones. */
+  total: int64;
+
+  /** Items executing. */
+  in_progress: int64;
+
+  /** Items whose execution completed, whatever their quality verdict. */
+  succeeded: int64;
+
+  /** Items whose execution failed. */
+  failed: int64;
+
+  /** Items that were cancelled. */
+  cancelled: int64;
+
+  /** Items that were skipped. */
+  skipped: int64;
+}
+
+/** Token counts; each is null when not measured. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model EvaluationTokenUsage {
+  /** Input tokens. */
+  input: int64 | null;
+
+  /** Output tokens. */
+  output: int64 | null;
+
+  /** The cached part of `input`. */
+  cached_input: int64 | null;
+
+  /** The reasoning part of `output`. */
+  reasoning: int64 | null;
+}
+
+/** Cost of the measured calls. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model EvaluationCostUsage {
+  /** The total cost, or null when not measured. */
+  total_amount: float64 | null;
+
+  /** The ISO 4217 currency of `total_amount`, or null when not known. */
+  currency: string | null;
+}
+
+/** Operation latency. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model EvaluationLatencyUsage {
+  /** The mean latency in milliseconds over the measured operations, or null. */
+  average: float64 | null;
+}
+
+/**
+ * Measured usage. Values aggregate available measurements and can be partial. A group whose
+ * members are all null is null; null means not measured, never zero.
+ */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model EvaluationUsageMetrics {
+  /** Token counts, or null when none were measured. */
+  tokens: EvaluationTokenUsage | null;
+
+  /** Cost, or null when none was measured. */
+  cost: EvaluationCostUsage | null;
+
+  /** Latency, or null when none was measured. */
+  latency_ms: EvaluationLatencyUsage | null;
+}
+
+/** Usage of a Run or grader. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model EvaluationOverallUsage {
+  /** All measured usage of this scope, or null when nothing was measured. */
+  overall: EvaluationUsageMetrics | null;
+}
+
+/** Usage of a TaskRun. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model TaskRunUsage {
+  /** The Task execution and every grader, or null when nothing was measured. */
+  overall: EvaluationUsageMetrics | null;
+
+  /** The Task execution only, or null when it was not measured. */
+  task_execution: EvaluationUsageMetrics | null;
+}
+
+/** Execution mode, progress and usage of a Run. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model EvaluationRunExecutionDetails {
+  /** `cloud` for service execution or `local` for uploaded results. */
+  mode: EvaluationExecutionMode;
+
+  /** The uploading client; external Runs only. */
+  client?: ExternalClient;
+
+  /** TaskRun counts, or null before TaskRun selection completes. */
+  task_run_counts: EvaluationExecutionCounts | null;
+
+  /** Grader execution counts across TaskRuns, or null before TaskRun selection completes. */
+  grader_run_counts: EvaluationExecutionCounts | null;
+
+  /** Usage of every TaskRun; null when nothing was measured. */
+  usage_metrics: EvaluationOverallUsage | null;
+}
+
+/** What created a Run. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+union EvaluationRunCreatorType {
+  string,
+
+  /** A caller created the Run. */
+  user: "user",
+
+  /** A Job schedule created the Run. */
+  schedule: "schedule",
+}
+
+/** What created a Run; principal identifiers are not returned. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model EvaluationRunCreatedBy {
+  /** The creator kind. */
+  type: EvaluationRunCreatorType;
+
+  /** The Job name, for a scheduled Run. */
+  job_id?: string;
+}
+
+/** A concrete resource version. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model ResolvedResourceVersion {
+  /** The resource name. */
   name: string;
 
   /** The concrete version. */
   version: string;
-
-  /** Lowercase SHA-256 of the version content. */
-  digest: string;
 }
 
-/** TaskRun counts by execution status. */
+/** A Foundry agent target pinned to a concrete version. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model TaskRunStatusCounts {
-  /** TaskRuns waiting to start. */
-  queued: int64;
+model ResolvedFoundryAgentTarget {
+  /** Indicates a Foundry agent. */
+  type: EvaluationTargetDefinitionType.foundry_agent;
 
-  /** TaskRuns executing. */
-  in_progress: int64;
-
-  /** TaskRuns whose execution succeeded. */
-  succeeded: int64;
-
-  /** TaskRuns whose execution failed. */
-  failed: int64;
-
-  /** TaskRuns that were cancelled. */
-  cancelled: int64;
-
-  /** TaskRuns that were skipped. */
-  skipped: int64;
-}
-
-/** How consistent the reported TaskRun progress is. */
-@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-union ProgressConsistency {
-  string,
-
-  /** Counts are not available yet. */
-  unavailable: "unavailable",
-
-  /** Live counts read over an interval; not an atomic snapshot and not monotonic. */
-  shard_window: "shard_window",
-
-  /** Final counts of a terminal Run. */
-  frozen: "frozen",
-}
-
-/** When and how the TaskRun progress was observed. */
-@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model ProgressObservation {
-  /** The consistency of the counts. */
-  consistency: ProgressConsistency;
-
-  /** When the observation started. */
-  started_at: FoundryTimestamp | null;
-
-  /** When the observation finished. */
-  finished_at: FoundryTimestamp | null;
-}
-
-/** Execution progress of a Run's TaskRuns. */
-@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model TaskRunProgress {
-  /** The number of selected TaskRuns, or null before selection completes. */
-  selected_task_run_count: int64 | null;
-
-  /** TaskRun counts by execution status, or null before selection completes. */
-  task_run_counts: TaskRunStatusCounts | null;
-
-  /** How the counts were observed. */
-  progress_observation: ProgressObservation;
-}
-
-/** Terminal TaskRuns or grader results by quality result; `total` is the sum of the other four. */
-@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model EvaluationResultCounts {
-  /** The sum of `passed`, `failed`, `error` and `skipped`. */
-  total: int64;
-
-  /** Results that passed. */
-  passed: int64;
-
-  /** Results that failed a quality check. */
-  failed: int64;
-
-  /** Results that could not be decided. */
-  error: int64;
-
-  /** Results that did not apply. */
-  skipped: int64;
-}
-
-/** Token and cost usage; unknown values are null, never zero. */
-@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model EvaluationUsage {
-  /** Whether every contributing call reported its usage. */
-  known: boolean;
-
-  /** Input tokens, or null when unknown. */
-  input_tokens: int64 | null;
-
-  /** Output tokens, or null when unknown. */
-  output_tokens: int64 | null;
-
-  /** Cost as a finite invariant decimal string, or null when unknown. */
-  cost: string | null;
-
-  /** ISO 4217 currency code of `cost`, or null when unknown. */
-  currency: string | null;
-}
-
-/** TaskRun latency aggregates. */
-@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model EvaluationLatency {
-  /** TaskRuns with a measured latency. */
-  count: int64;
-
-  /** Sum of measured latencies in milliseconds. */
-  total_ms: int64;
-
-  /** Minimum latency in milliseconds, or null when `count` is 0. */
-  min_ms: int64 | null;
-
-  /** Maximum latency in milliseconds, or null when `count` is 0. */
-  max_ms: int64 | null;
-}
-
-/** Results of one Job grader across the Run's TaskRuns. */
-@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model GraderSummary {
-  /** The Job grader name. */
+  /** The agent name. */
   name: string;
 
-  /** This grader's results; TaskRuns that failed before grading are left out. */
-  result_counts: EvaluationResultCounts;
-
-  /** `passed / (passed + failed)`, or null when nothing was graded. */
-  pass_rate: float64 | null;
-
-  /** Mean 0-1 `score` of this grader's results that have one, or null when none do. */
-  score: float64 | null;
+  /** The concrete agent version. */
+  version: string;
 }
 
-/** Quality results of a Run. Run `status` reports execution only. */
+/** A saved grader reference resolved to a concrete version at Run creation. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model RunSummary {
-  /** Terminal TaskRuns by quality result; each repetition counts separately. */
-  result_counts: EvaluationResultCounts;
+model ResolvedSavedGrader {
+  /** The saved grader name. */
+  name: string;
 
-  /** `passed / (passed + failed)`, or null when nothing was graded. Excludes `error` and `skipped`. */
-  pass_rate: float64 | null;
+  /** Indicates a saved customer grader. */
+  source: EvaluationGraderSource.custom;
 
-  /** One entry per resolved Job grader, in definition order. Task graders have no Run-level summary. */
-  grader_summaries: GraderSummary[];
+  /** The saved version's grading method. */
+  type?: string;
 
-  /** Usage for agent invocations and judge calls. */
-  usage: EvaluationUsage;
-
-  /** TaskRun latency aggregates. */
-  latency: EvaluationLatency;
-}
-
-/**
- * A durable execution of an evaluation definition. `error` is set only when `status` is `failed`
- * or `partially_failed`; its `param` names the related request field when known and never holds a
- * resource ID.
- */
-@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model EvaluationRun is JobLike<never, never, EvaluationRunStatus> {
-  /** Optional non-unique display label. */
-  name: string | null;
-
-  /** The requested Job reference as written, or null for direct execution. */
-  evaluation_job: ResourceVersionReference | null;
-
-  /** The concrete Job version resolved at creation, or null for direct execution. */
-  resolved_evaluation_job_version: ResolvedEvaluationJobVersion | null;
-
-  /** Relative API path of this Run's resolved configuration. */
-  resolved_run_configuration_ref: string;
-
-  /** Execution progress of the Run's TaskRuns. */
-  task_run_progress: TaskRunProgress;
-
-  /** Quality results, or null until aggregates are available. */
-  run_summary: RunSummary | null;
-
-  /** The time when the Run was created. */
-  created_at: FoundryTimestamp;
-
-  /** The time when the Run was last changed. */
-  updated_at: FoundryTimestamp;
-
-  /** The time when execution started, or null before it starts. */
-  started_at: FoundryTimestamp | null;
-
-  /** The time when the Run became terminal; null while `status` is not terminal. */
-  finished_at: FoundryTimestamp | null;
+  /** The concrete version. */
+  version: string;
 }
 
 /** A judge deployment and the model it resolved to at Run creation. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
 model ResolvedJudge {
-  /** The requested judge deployment. */
+  /** The judge kind. */
+  type: JudgeType;
+
+  /** The effective modality. */
+  modality: JudgeModality;
+
+  /** The requested deployment. */
   `model`: string;
 
   /** The model name behind the deployment. */
@@ -286,60 +277,103 @@ model ResolvedJudge {
   model_version: string;
 }
 
-/** The kinds of resolved Run dependency. */
+/**
+ * Dependencies whose concrete identity was determined at Run creation. Credentials, signed URLs,
+ * digests and stored snapshots are never returned.
+ */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-union ResolvedDependencyKind {
-  string,
+model EvaluationRunProvenance {
+  /** What created the Run. */
+  created_by?: EvaluationRunCreatedBy;
 
-  /** The Dataset. */
-  dataset: "dataset",
+  /** The selected Job version, for a Run of a saved Job. */
+  evaluation_job?: ResolvedResourceVersion;
 
-  /** The target agent. */
-  agent: "agent",
+  /** The pinned Dataset version; omitted for inline Tasks. */
+  dataset?: PinnedDatasetReference;
+
+  /** The target with its concrete agent version; service Runs only. */
+  target?: ResolvedFoundryAgentTarget;
+
+  /** Saved grader references with concrete versions, in authored order. */
+  graders?: ResolvedSavedGrader[];
+
+  /** Resolved metadata of each distinct judge deployment selected by graders. */
+  judges?: ResolvedJudge[];
 }
 
-/** A concrete dependency pinned at Run creation. */
+/** A target as a Run returns it. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model ResolvedDependency {
-  /** The dependency kind. */
-  kind: ResolvedDependencyKind;
-
-  /** The dependency name. */
-  name: string;
-
-  /** The concrete version. */
-  version: string;
-
-  /** Lowercase SHA-256 of the dependency content. */
-  digest: string;
-
-  /** The resolved definition, or null when none is retained. */
-  dependency_definition: Record<unknown> | null;
+union EvaluationRunTarget {
+  EvaluationTargetDefinition,
+  ExternalEvaluationTarget,
 }
 
-/** The configuration a Run retained at creation, without credentials or storage locations. */
+/** A grader as a Run returns it. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model ResolvedRunConfiguration {
-  /** The parent Run ID. */
-  evaluation_run_id: string;
+union EvaluationRunGrader {
+  JobGrader,
+  ExternalGrader,
+}
 
-  /** The concrete Job version, or null for direct execution. */
-  resolved_evaluation_job_version: ResolvedEvaluationJobVersion | null;
+/**
+ * A durable execution of an evaluation definition, or the uploaded results of an external one.
+ * Create and get return the authored definition fields as written, with judge IDs and the
+ * effective `task_run_configuration.max_parallel_task_runs` filled in; list items omit
+ * `task_run_configuration`. `provenance` reports what was resolved at creation.
+ */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model EvaluationRun {
+  /** The generated Run ID. */
+  @visibility(Lifecycle.Read)
+  id: string;
 
-  /** Lowercase SHA-256 of the canonical retained configuration. */
-  resolved_run_configuration_digest: string;
+  /** Optional non-unique display label. */
+  name?: string | null;
+
+  /** The execution status. */
+  @lroStatus
+  status: EvaluationRunStatus;
 
   /**
-   * The effective definition with defaults applied and references resolved. `graders` lists each
-   * Job grader as it ran: canonical, with `grader_version` pinned and `pass_threshold` filled in.
+   * Why the Run is `failed`, `partially_failed` or `cancelled`; list items omit it. A Run's own
+   * failure is reported first. Otherwise TaskRun failures report `task_runs_failed`, and a
+   * cancellation without a failure reports `cancelled`. An external Run's reason is the uploader's.
    */
-  resolved_run_configuration: EvaluationDefinition;
+  status_reason?: ApiError;
 
-  /** One entry per distinct judge used by Job or Task graders. */
-  resolved_judges: ResolvedJudge[];
+  /** The requested Job reference as written, for a Run of a saved Job. */
+  evaluation_job?: ResourceVersionReference;
 
-  /** The Dataset and target pinned for this Run. */
-  resolved_dependencies: ResolvedDependency[];
+  /** The authored Tasks source. */
+  dataset?: EvaluationDatasetSource;
+
+  /** The authored target. */
+  target?: EvaluationRunTarget;
+
+  /** The declared judges, with effective IDs and modalities. */
+  judges?: Judge[];
+
+  /** The authored graders. */
+  graders?: EvaluationRunGrader[];
+
+  /** The authored scoring rule. */
+  scoring?: EvaluationScoring;
+
+  /** Repetition settings and the effective concurrency limit. */
+  task_run_configuration?: EvaluationTaskRunConfiguration;
+
+  /** Dependencies resolved at creation. */
+  provenance: EvaluationRunProvenance;
+
+  /** Execution mode, progress and usage. */
+  execution_details: EvaluationRunExecutionDetails;
+
+  /** The time when the Run was created. */
+  created_at: EvaluationTimestamp;
+
+  /** The time when the Run last changed. */
+  updated_at: EvaluationTimestamp;
 }
 
 /** Execution status of one TaskRun. */
@@ -366,289 +400,377 @@ union TaskRunStatus {
   skipped: "skipped",
 }
 
-/** Quality result of a TaskRun, decided from its grader results by the scoring rule. */
+/** A resource identified by ID. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-union TaskRunResult {
+model EvaluationResourceIdentity {
+  /** The ID. */
+  id: string;
+}
+
+/** A target as a TaskRun reports it. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+union TaskRunTarget {
+  ResolvedFoundryAgentTarget,
+  ExternalEvaluationTarget,
+}
+
+/** The parent Run, original Task, concrete target and optional Dataset and Job pins. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model TaskRunProvenance {
+  /** The parent Run. */
+  evaluation_run: EvaluationResourceIdentity;
+
+  /** The original Task. */
+  task: EvaluationResourceIdentity;
+
+  /** The concrete target, or the Run's external target. */
+  target: TaskRunTarget;
+
+  /** The Dataset version the Task came from. */
+  dataset?: ResolvedResourceVersion;
+
+  /** The Job version, when execution selected a saved Job. */
+  evaluation_job?: ResolvedResourceVersion;
+}
+
+/** An answer message from the agent. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model TaskRunOutputMessage {
+  /** Always `assistant`. */
+  role: "assistant";
+
+  /** A non-whitespace string or 1-100 text blocks, preserving provider block boundaries. */
+  content: TaskMessageContent;
+}
+
+/** What the agent returned, as graders read it through `{{outputs.*}}`. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model TaskRunOutputs {
+  /** The answer messages; service-produced outputs always include them. */
+  @minItems(1)
+  @maxItems(100)
+  messages?: TaskRunOutputMessage[];
+
+  /** Structured data, when supplied as evidence. */
+  data?: unknown;
+}
+
+/**
+ * A read-only link to the TaskRun's trajectory envelope `{format, version, content}`, signed for
+ * this read and never stored.
+ */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model TrajectoryLink {
+  /** The envelope's format, such as `openai_responses`. */
+  @minLength(1)
+  @maxLength(128)
+  format: string;
+
+  /** The envelope's version, such as `v1`. */
+  @minLength(1)
+  @maxLength(128)
+  version: string;
+
+  /** The stored envelope's length in bytes. */
+  size_bytes: int64;
+
+  /** HTTPS URL that downloads exactly the stored envelope. */
+  url: url;
+
+  /** When the URL stops working, 15 minutes after the read. */
+  expires_at: EvaluationTimestamp;
+}
+
+/** Why an uploaded trajectory was not kept. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+union TrajectoryErrorCode {
   string,
 
-  /** Every applicable grader passed. */
-  passed: "passed",
+  /** The trajectory exceeded 1 MiB. */
+  file_too_large: "file_too_large",
+}
 
-  /** A grader failed. */
-  failed: "failed",
+/** An uploaded trajectory that was sent but not kept. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model TrajectoryError {
+  /** The reason. */
+  code: TrajectoryErrorCode;
 
-  /** Execution failed, an outcome is unknown, or a grader returned `error`. */
+  /** A description of the reason. */
+  message: string;
+
+  /** The trajectory's size in the upload encoding. */
+  size_bytes: int64;
+}
+
+/** Execution status of one grader. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+union GraderRunStatus {
+  string,
+
+  /** Waiting to run. */
+  queued: "queued",
+
+  /** Running. */
+  in_progress: "in_progress",
+
+  /** Grading finished; `result` holds the outcome. */
+  completed: "completed",
+
+  /** The grader could not decide; never a quality failure. */
   error: "error",
 
-  /** Execution was cancelled or skipped, or every grader returned `skipped`. */
+  /** The grader was stopped. */
+  cancelled: "cancelled",
+
+  /** The grader did not run or did not apply. */
   skipped: "skipped",
 }
 
-/** Where a grader was defined. */
+/** A quality verdict. Later values are additive. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-union GraderDefinedIn {
-  string,
-
-  /** The evaluation definition's graders, including a direct Run's. */
-  job: "job",
-
-  /** The Task's own graders. */
-  task: "task",
-}
-
-/** The outcome of one grader. */
-@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-union GraderOutcome {
+union GraderVerdict {
   string,
 
   /** The check passed. */
   passed: "passed",
 
-  /** The check failed, including a missing or wrong-type `outputs` value. */
+  /** The check failed. */
   failed: "failed",
-
-  /** The grader could not decide; never a quality failure. */
-  error: "error",
-
-  /** The grader does not apply to this TaskRun. */
-  skipped: "skipped",
 }
 
-/** One sub-metric of a grader, such as a rubric criterion, on the grader's native scale. */
+/** Where a grader was declared. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+union GraderConfiguredOn {
+  string,
+
+  /** A saved Job's graders. */
+  evaluation_job: "evaluation_job",
+
+  /** A direct Run's graders. */
+  evaluation_run: "evaluation_run",
+
+  /** The Task's own graders. */
+  task: "task",
+}
+
+/** Where a service grader was declared, and the saved grader version it ran. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model GraderProvenance {
+  /** The declaration scope; results are keyed by `configured_on` and `name`. */
+  configured_on: GraderConfiguredOn;
+
+  /** The saved grader and concrete version; omitted for inline graders. */
+  grader?: ResolvedResourceVersion;
+}
+
+/** A native grader value: a finite number, a boolean or a string of at most 256 characters. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+union GraderNativeValue {
+  float64,
+  boolean,
+  string,
+}
+
+/** One native sub-metric of a grader. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
 model GraderMetric {
   /** The sub-metric name. */
   name: string;
 
-  /** The sub-metric value, not normalized. */
-  value: unknown;
+  /** The sub-metric verdict; null only for external results. */
+  verdict: GraderVerdict | null;
 
-  /** Why this sub-metric got `value`; distinct from the grader-level `explanation`. */
+  /** 0-1, higher is better; always null for external results. */
+  @minValue(0)
+  @maxValue(1)
+  score: float64 | null;
+
+  /** Upload only: the native value as sent. */
+  value?: GraderNativeValue | null;
+
+  /** Upload only: the native label. */
+  label?: string;
+
+  /** Upload only: the threshold applied. */
+  threshold?: float64;
+
+  /** Why this sub-metric got its verdict. */
   explanation?: string;
 }
 
-/** Why a grader returned `error`. */
+/** One rubric criterion's decision. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model GraderError {
-  /** A stable code, such as `MissingEvaluationEvidence` or `JudgeUnavailable`. */
-  code: string;
+model RubricCriterionResult {
+  /** The criterion ID. */
+  @minLength(1)
+  id: string;
 
-  /** The reason the grader could not decide. */
-  message: string;
+  /** The criterion verdict. */
+  verdict: GraderVerdict;
+
+  /** 1 for passed, 0 for failed. */
+  @minValue(0)
+  @maxValue(1)
+  score: int32;
+
+  /** The judge's evidence-citing explanation; nonblank. */
+  explanation: string;
+}
+
+/** The quality outcome of a completed grader. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model GraderOutput {
+  /** The verdict; null only for external results without a supplied verdict. */
+  verdict: GraderVerdict | null;
+
+  /** 0-1, higher is better; null only for external results without a declared scale. */
+  @minValue(0)
+  @maxValue(1)
+  score: float64 | null;
+
+  /** Upload only: the native value as sent. */
+  value?: GraderNativeValue | null;
+
+  /** Upload only: the native label. */
+  label?: string;
+
+  /** Upload only: the threshold applied. */
+  threshold?: float64;
+
+  /** The grader's reasoning, such as the judge's explanation. */
+  explanation?: string;
+
+  /** Native sub-metrics. */
+  metrics?: GraderMetric[];
+
+  /** Rubric criterion decisions, in criterion order. */
+  criteria?: RubricCriterionResult[];
+}
+
+/** Execution details of one grader. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model GraderResultExecutionDetails {
+  /** This grader's own measurements; null when nothing was measured. */
+  usage_metrics: EvaluationOverallUsage | null;
 }
 
 /**
- * The result of one grader on a TaskRun. Field presence depends on `result`:
- * - `passed` or `failed`: `score` is always set; `explanation` and `metrics` are optional; `error` is absent.
- * - `error`: `error` is required; `score`, `explanation` and `metrics` are absent.
- * - `skipped`: `explanation` is required; `score`, `metrics`, `error` and `usage` are absent.
- * `usage` is present when a judge was called.
+ * The result of one grader on a TaskRun. `result` is set exactly when `status` is `completed`.
+ * `status_reason` explains `error`, `cancelled` and `skipped` with a fixed safe message, such as
+ * `MissingEvaluationEvidence`, `ExpectedValuesAbsent`, `UpstreamExecutionFailed` or a call outcome
+ * code listed on TaskRun; an external result's reason is the uploader's.
  */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
 model GraderResult {
   /** The grader name as submitted. */
   name: string;
 
-  /** Where the grader was defined; results are keyed by `defined_in` and `name`. */
-  defined_in: GraderDefinedIn;
+  /** Where the grader was declared; omitted for external results. */
+  provenance?: GraderProvenance;
 
-  /** The grader outcome. */
-  result: GraderOutcome;
+  /** The grader's execution status. */
+  status: GraderRunStatus;
 
-  /** The primary metric normalized to 0-1, higher is better; boolean graders score 1 or 0. */
-  @minValue(0)
-  @maxValue(1)
-  score?: float64;
+  /** Why the grader is `error`, `cancelled` or `skipped`; TaskRun list items omit it. */
+  status_reason?: ApiError;
 
-  /** Why the grader reached `result`; required for `skipped`. */
-  explanation?: string;
+  /** The quality outcome, or null unless `status` is `completed`. */
+  result: GraderOutput | null;
 
-  /** Sub-metrics, such as rubric criteria. */
-  metrics?: GraderMetric[];
+  /** Upload only: the supplied judge model. */
+  judge_model?: string;
 
-  /** Why the grader could not decide; set only for `error`. */
-  error?: GraderError;
-
-  /** This grader's judge calls, including retries; a breakdown of the TaskRun `usage`. */
-  usage?: EvaluationUsage;
+  /** This grader's usage. */
+  execution_details: GraderResultExecutionDetails;
 }
 
-/** The source kind a TaskRun came from. */
+/** Produced evidence and individual grader results; there is no TaskRun-wide quality verdict. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-union SourceProvenanceType {
-  string,
+model TaskRunResult {
+  /** What the agent returned; absent when the invocation outcome is unknown. */
+  outputs?: TaskRunOutputs;
 
-  /** A published Dataset version. */
-  dataset: "dataset",
+  /** A signed link to the stored trajectory, on get and list, or null when none was kept. */
+  trajectory: TrajectoryLink | null;
 
-  /** Tasks embedded in the evaluation definition. */
-  inline_dataset: "inline_dataset",
+  /** Set when an uploaded trajectory was sent but not kept. */
+  trajectory_error?: TrajectoryError;
+
+  /** One result per configured grader, evaluation graders first, each in definition order. */
+  grader_results: GraderResult[];
 }
 
-/** A concrete source version and its digest. */
+/** Execution mode, progress and usage of a TaskRun. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model ResolvedSourceVersion {
-  /** The source name. */
-  name: string;
+model TaskRunExecutionDetails {
+  /** `cloud` for service execution or `local` for an uploaded result. */
+  mode: EvaluationExecutionMode;
 
-  /** The concrete version. */
-  version: string;
+  /** Upload only: the uploader's local result ID. */
+  local_run_id?: string;
 
-  /** Lowercase SHA-256 of the source content. */
-  digest: string;
-}
+  /** Upload only: the model that produced this result. */
+  `model`?: string;
 
-/** The selected source record of a TaskRun. */
-@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model SourceProvenance {
-  /** The source kind. */
-  type: SourceProvenanceType;
+  /** Grader execution counts, or null. */
+  grader_run_counts: EvaluationExecutionCounts | null;
 
-  /** The source record ID. */
-  source_record_id: string;
-
-  /** Zero-based ordinal of the record in the source. */
-  record_ordinal: int64;
-
-  /** Lowercase SHA-256 of the record content. */
-  content_digest: string;
-
-  /** The Dataset version, for Dataset sources. */
-  dataset?: ResolvedSourceVersion;
-
-  /** The Job version, when execution selected a saved Job. */
-  evaluation_job_version?: ResolvedSourceVersion;
-}
-
-/** What the agent returned, as graders read it through `{{outputs.*}}`. Trajectory and artifacts are Later. */
-@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model TaskRunOutputs {
-  /** The agent's final answer. */
-  text?: string;
-
-  /** The parsed result when the agent declares a JSON response schema. */
-  data?: unknown;
-}
-
-/** TaskRun execution phases. */
-@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-union TaskRunPhase {
-  string,
-  acquire: "acquire",
-  invoke: "invoke",
-  collect: "collect",
-  grade: "grade",
-  publish: "publish",
-  complete: "complete",
-}
-
-/** Status of one TaskRun phase. */
-@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-union TaskRunPhaseStatus {
-  string,
-  succeeded: "succeeded",
-  failed: "failed",
-  cancelled: "cancelled",
-  skipped: "skipped",
-
-  /** The phase may or may not have taken effect. */
-  outcome_unknown: "outcome_unknown",
-}
-
-/** A phase failure. */
-@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model ExecutionFailure {
-  /** The failure code. */
-  code: string;
-
-  /** The failure description. */
-  message: string;
-
-  /** Whether the phase may be retried. */
-  retryable: boolean;
-}
-
-/** The outcome of one TaskRun phase. */
-@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model PhaseResult {
-  /** The phase. */
-  phase: TaskRunPhase;
-
-  /** The phase status. */
-  status: TaskRunPhaseStatus;
-
-  /** When the phase started. */
-  started_at: FoundryTimestamp | null;
-
-  /** When the phase finished. */
-  finished_at: FoundryTimestamp | null;
-
-  /** The phase failure, or null. */
-  failure: ExecutionFailure | null;
+  /** Usage; null when nothing was measured. */
+  usage_metrics: TaskRunUsage | null;
 }
 
 /**
- * One attempt of one Task within an EvaluationRun. `error` is set only when `status` is
- * `failed`: the last failed or unknown phase, with `param` naming that phase (never a resource ID); other execution
- * failures follow in `details`, at most 10. Grader errors stay in `grader_results[].error`.
+ * One attempt of one Task within an EvaluationRun. A failed TaskRun, or a grader stopped by the
+ * same failure, reports model, agent and simulator call outcomes with a fixed message:
+ * `execution_outcome_unknown`, `execution_deadline_exceeded`, `provider_timeout`,
+ * `provider_unavailable`, `provider_rate_limited`, `provider_authentication_failed`,
+ * `provider_authorization_denied`, `provider_request_rejected`, `provider_reference_not_found`,
+ * `provider_conflict`, `provider_response_too_large`, `invalid_agent_output` or `simulator_failed`.
  */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
 model TaskRun {
   /** The TaskRun ID, scoped to its parent Run. */
   id: string;
 
-  /** The execution status. */
-  status: TaskRunStatus;
+  /** The original Task type, such as `single_turn`, or null when unavailable. */
+  @maxLength(128)
+  type: string | null;
 
-  /** The execution failure, set only when `status` is `failed`. */
-  error?: ApiError;
-
-  /** The parent Run ID. */
-  evaluation_run_id: string;
-
-  /** The Task ID. */
-  task_id: string;
-
-  /** The one-based repetition number of this Task. */
+  /** The one-based repetition number. */
   @minValue(1)
   repetition: int32;
 
-  /** The quality result, set exactly when `status` is terminal; otherwise null. */
-  result: TaskRunResult | null;
+  /** The execution status. */
+  status: TaskRunStatus;
 
-  /** The selected source record. */
-  provenance: SourceProvenance;
+  /**
+   * Why the TaskRun is `failed`, `cancelled` or `skipped`; list items omit it. Without a recorded
+   * failure, a cancelled TaskRun reports `cancelled` and a skipped one `skipped`.
+   */
+  status_reason?: ApiError;
 
-  /** The resolved target invoked by this TaskRun. */
-  target: EvaluationTargetDefinition;
+  /** The parent Run, original Task, target and source pins. */
+  provenance: TaskRunProvenance;
 
-  /** The Task's inputs as sent to the agent; graders read them through `{{inputs.*}}`. */
-  inputs: PromptTaskInput;
+  /** The time when the TaskRun record was created. */
+  created_at: EvaluationTimestamp;
 
-  /** The Task's reference values; graders read them through `{{expected.*}}`. */
+  /** The time when the TaskRun last changed. */
+  updated_at: EvaluationTimestamp;
+
+  /**
+   * The Task's inputs, read by graders through `{{inputs.*}}`; null when the source Task no
+   * longer exists.
+   */
+  inputs: TaskInputs | null;
+
+  /** The Task's reference values, read by graders through `{{expected.*}}`. */
   expected?: Record<unknown>;
 
-  /** The Task's context; graders read it through `{{metadata.*}}`. */
-  metadata?: Record<unknown>;
+  /** Produced evidence and grader results. */
+  result: TaskRunResult;
 
-  /** What the agent returned, present once the agent answered; graders read it through `{{outputs.*}}`. */
-  outputs?: TaskRunOutputs;
-
-  /** One result per grader with a retained terminal result, Job graders first, each in definition order. */
-  grader_results: GraderResult[];
-
-  /** Execution phase outcomes. */
-  phase_results: PhaseResult[];
-
-  /** Usage for the agent invocation and every judge call. */
-  usage: EvaluationUsage;
-
-  /** TaskRun latency in milliseconds, or null. */
-  latency_ms: int64 | null;
-
-  /** The time when execution started, or null before it starts. */
-  started_at: FoundryTimestamp | null;
-
-  /** The time when the TaskRun became terminal; null while `status` is not terminal. */
-  finished_at: FoundryTimestamp | null;
+  /** Execution mode, progress and usage. */
+  execution_details: TaskRunExecutionDetails;
 }

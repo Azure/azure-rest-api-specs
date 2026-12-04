@@ -8,6 +8,7 @@
     "request": {
       "name": "Claims direct evaluation",
       "dataset": {
+        "source": "reference",
         "name": "claims"
       },
       "target": {
@@ -15,48 +16,135 @@
         "name": "claims-agent",
         "version": "2"
       },
+      "judges": [
+        {
+          "type": "model",
+          "model": "gpt-4.1",
+          "parameters": {
+            "temperature": 0
+          }
+        }
+      ],
       "graders": [
         {
           "name": "answer-matches",
+          "source": "inline",
           "type": "exact_match",
-          "actual": "{{outputs.data.decision}}",
-          "expected": "{{expected.decision}}"
+          "configuration": {
+            "actual": "{{outputs.messages[0].content[0].text}}",
+            "expected": "{{expected.messages[0].content[0].text}}"
+          }
+        },
+        {
+          "name": "refund-policy",
+          "source": "inline",
+          "type": "rubric",
+          "configuration": {
+            "criteria": [
+              {
+                "id": "window",
+                "description": "States the 30-day refund window."
+              }
+            ]
+          }
         }
       ],
-      "repetitions": {
-        "count": 3
-      },
-      "max_parallel_task_runs": 1
+      "task_run_configuration": {
+        "repetitions_per_task": 3
+      }
     }
   },
   "responses": {
     "202": {
       "headers": {
-        "Operation-Location": "/evaluation_runs/claims-direct-evaluation-41c65708-2b33-4ebc-a25e-bb737b7719aa?api-version=2025-11-15-preview",
-        "Location": "/evaluation_runs/claims-direct-evaluation-41c65708-2b33-4ebc-a25e-bb737b7719aa?api-version=2025-11-15-preview",
-        "ETag": "\"run-1\""
+        "ETag": "\"run-1\"",
+        "Location": "https://contoso.services.ai.azure.com/api/projects/claims-project/evaluation_runs/claims-direct-evaluation-41c65708-2b33-4ebc-a25e-bb737b7719aa?api-version=2025-11-15-preview",
+        "Retry-After": 2
       },
       "body": {
         "id": "claims-direct-evaluation-41c65708-2b33-4ebc-a25e-bb737b7719aa",
         "name": "Claims direct evaluation",
-        "evaluation_job": null,
-        "resolved_evaluation_job_version": null,
-        "resolved_run_configuration_ref": "/evaluation_runs/claims-direct-evaluation-41c65708-2b33-4ebc-a25e-bb737b7719aa/resolved_configuration?api-version=2025-11-15-preview",
-        "status": "queued",
-        "task_run_progress": {
-          "selected_task_run_count": null,
-          "task_run_counts": null,
-          "progress_observation": {
-            "consistency": "unavailable",
-            "started_at": null,
-            "finished_at": null
-          }
+        "dataset": {
+          "source": "reference",
+          "name": "claims"
         },
-        "run_summary": null,
-        "created_at": 1792738800,
-        "updated_at": 1792738800,
-        "started_at": null,
-        "finished_at": null
+        "target": {
+          "type": "foundry_agent",
+          "name": "claims-agent",
+          "version": "2"
+        },
+        "judges": [
+          {
+            "id": "model-gpt-4-1-text-9b1c",
+            "type": "model",
+            "model": "gpt-4.1",
+            "modality": "text",
+            "parameters": {
+              "temperature": 0
+            }
+          }
+        ],
+        "graders": [
+          {
+            "name": "answer-matches",
+            "source": "inline",
+            "type": "exact_match",
+            "configuration": {
+              "actual": "{{outputs.messages[0].content[0].text}}",
+              "expected": "{{expected.messages[0].content[0].text}}"
+            }
+          },
+          {
+            "name": "refund-policy",
+            "source": "inline",
+            "type": "rubric",
+            "configuration": {
+              "criteria": [
+                {
+                  "id": "window",
+                  "description": "States the 30-day refund window."
+                }
+              ]
+            }
+          }
+        ],
+        "task_run_configuration": {
+          "repetitions_per_task": 3,
+          "max_parallel_task_runs": 8
+        },
+        "status": "queued",
+        "provenance": {
+          "created_by": {
+            "type": "user"
+          },
+          "dataset": {
+            "source": "reference",
+            "name": "claims",
+            "version": "3"
+          },
+          "target": {
+            "type": "foundry_agent",
+            "name": "claims-agent",
+            "version": "2"
+          },
+          "judges": [
+            {
+              "type": "model",
+              "modality": "text",
+              "model": "gpt-4.1",
+              "model_name": "gpt-4.1",
+              "model_version": "2025-04-14"
+            }
+          ]
+        },
+        "execution_details": {
+          "mode": "cloud",
+          "task_run_counts": null,
+          "grader_run_counts": null,
+          "usage_metrics": null
+        },
+        "created_at": 1792738800000,
+        "updated_at": 1792738800000
       }
     }
   }

@@ -20,14 +20,57 @@ model ResourceVersionReference {
   version?: string;
 }
 
-/** A native Dataset name, as written, and an optional version; an omitted version resolves to the latest succeeded version at Run creation. */
+/** How an evaluation definition supplies its Tasks. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model DatasetVersionReference {
+union EvaluationDatasetSourceType {
+  string,
+
+  /** A native `taskset` Dataset version. */
+  reference: "reference",
+
+  /** Tasks embedded in the definition. */
+  inline: "inline",
+}
+
+/** The Tasks an evaluation runs. Exactly one source is required. */
+@discriminator("source")
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model EvaluationDatasetSource {
+  /** The source kind. */
+  source: EvaluationDatasetSourceType;
+}
+
+/**
+ * A native `taskset` Dataset, by name as written and optional version. An omitted version selects
+ * the newest eligible `created` version at Run creation; the Run reports the concrete version in
+ * `provenance.dataset`. A version that has not been created returns `409 dataset_version_not_ready`.
+ */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model DatasetReferenceSource extends EvaluationDatasetSource {
+  /** Indicates a Dataset reference. */
+  source: EvaluationDatasetSourceType.reference;
+
   /** The native Dataset name. */
   name: string;
 
-  /** The exact version; when omitted, each Run resolves and pins the latest succeeded version. */
+  /** The exact version; when omitted, each Run resolves and pins the latest created version. */
   version?: string;
+}
+
+/**
+ * Tasks embedded in the definition instead of a published Dataset, validated like a Dataset
+ * version; invalid Tasks return `400 invalid_tasks`. A retained definition over 8 MiB returns
+ * `413 content_too_large`.
+ */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model InlineDatasetSource extends EvaluationDatasetSource {
+  /** Indicates embedded Tasks. */
+  source: EvaluationDatasetSourceType.inline;
+
+  /** The Tasks to run; IDs are unique within the list. */
+  @minItems(1)
+  @maxItems(1000)
+  tasks: Task[];
 }
 
 /** The kinds of system under test. */
@@ -47,7 +90,11 @@ model EvaluationTargetDefinition {
   type: EvaluationTargetDefinitionType;
 }
 
-/** An existing Foundry agent, matching Foundry's agent reference. */
+/**
+ * An existing Foundry agent, matching Foundry's agent reference. It must be an active prompt agent
+ * or a hosted agent serving the Responses or invocations protocol; other kinds return
+ * `400 unsupported_agent`.
+ */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
 model FoundryAgentEvaluationTarget extends EvaluationTargetDefinition {
   /** Indicates a Foundry agent. */
@@ -61,112 +108,174 @@ model FoundryAgentEvaluationTarget extends EvaluationTargetDefinition {
   version?: string;
 }
 
-/**
- * Agent-invocation Tasks embedded in the definition instead of a published Dataset, validated like
- * a Dataset version; invalid Tasks return `400`.
- */
+/** Repetition and concurrency settings for a Run's TaskRuns. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model InlineDataset {
-  /** The Tasks to run; IDs are unique within the list. */
-  @minItems(1)
-  @maxItems(1000)
-  tasks: Task[];
-}
-
-/** The number of TaskRuns created for every Task. */
-@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model EvaluationRepetitions {
-  /** TaskRuns created for every Task. */
+model EvaluationTaskRunConfiguration {
+  /**
+   * TaskRuns created for every Task. A Run over 100,000 TaskRuns returns
+   * `400 too_many_task_runs`.
+   */
   @minValue(1)
   @maxValue(10)
-  count: int32 = 1;
+  repetitions_per_task?: int32 = 1;
+
+  /**
+   * The maximum number of concurrently admitted TaskRuns across the Run, including invocation and
+   * grading. Run responses return the effective value.
+   */
+  @minValue(1)
+  @maxValue(64)
+  max_parallel_task_runs?: int32 = 8;
 }
 
 /**
  * What an evaluation runs. It is the Job-version create body and is flattened into the direct
- * Run-create body. Exactly one of `dataset` or `inline_dataset` is required. A field the schema does
- * not define returns `400 invalid_request`; a recognized value that is not yet supported, such as a
- * Later grader feature, returns `400 unsupported_feature`. A Run over 100,000 TaskRuns returns
- * `400 too_many_task_runs`.
+ * Run-create body. A field the schema does not define returns `400 invalid_request`; a recognized
+ * value that is not yet supported, such as a Later grader, returns `400 unsupported_feature`.
  */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
 model EvaluationDefinition {
-  /** A native `taskset` Dataset whose version has `validation_status: succeeded`. */
-  dataset?: DatasetVersionReference;
+  /** The Tasks to run: a `taskset` Dataset reference or inline Tasks. */
+  dataset: EvaluationDatasetSource;
 
-  /** Tasks embedded in this definition. */
-  inline_dataset?: InlineDataset;
+  /** The system invoked for each Task; required for `reference` and `inline` sources. */
+  target?: EvaluationTargetDefinition;
 
-  /** The system invoked for each Task. */
-  target: EvaluationTargetDefinition;
-
-  /** The default judge for graders that need one. */
-  judge?: Judge;
+  /**
+   * Judges for graders that need one; the first entry is the default. Responses return each entry
+   * with its effective `id` and `modality`.
+   */
+  @minItems(1)
+  @maxItems(32)
+  judges?: Judge[];
 
   /** Graders run for every Task, before the Task's own graders. */
   @maxItems(32)
   graders?: JobGrader[];
 
-  /** How grader results combine into each TaskRun result. */
+  /** How grader results combine for each TaskRun. */
   scoring?: EvaluationScoring;
 
-  /** The number of TaskRuns created for every Task. */
-  repetitions?: EvaluationRepetitions;
-
-  /** The maximum number of concurrently admitted TaskRuns, including invocation and grading. */
-  @minValue(1)
-  max_parallel_task_runs?: int32 = 1;
+  /** Repetition and concurrency settings. */
+  task_run_configuration?: EvaluationTaskRunConfiguration;
 }
 
 /** Request body that publishes an EvaluationJob version. */
 alias CreateEvaluationJobVersionRequest = {
   ...EvaluationDefinition;
 
-  /** A human-readable description of this version. */
+  /** A description of this version, immutable with it; at most 1,024 characters. */
+  @maxLength(1024)
   description?: string;
-
-  /** User-defined string labels for this version. */
-  metadata?: Record<string>;
 };
 
-/** An immutable published version of an EvaluationJob. */
+/** Provisioning status of an EvaluationJob or Job version. Clients treat an unknown value as non-terminal. */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model EvaluationJobVersion {
+union EvaluationJobStatus {
+  string,
+
+  /** The resource was created. */
+  created: "created",
+
+  /** The Job's schedule was updated. */
+  updated: "updated",
+
+  /** Asynchronous deletion is in progress; publication returns `409`. */
+  deleting: "deleting",
+}
+
+/** The kinds of Job schedule. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+union EvaluationJobScheduleType {
+  string,
+
+  /** A fixed interval in whole minutes; `cron` is not supported. */
+  interval: "interval",
+}
+
+/** An interval schedule that creates a Run of the Job's latest version on each firing. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model EvaluationJobSchedule {
+  /** The schedule type. */
+  type: EvaluationJobScheduleType;
+
+  /** Minutes between firings. */
+  @minValue(5)
+  @maxValue(43200)
+  frequency_minutes: int32;
+
+  /** Minutes before the first firing; when omitted, `frequency_minutes`. */
+  @minValue(0)
+  @maxValue(43200)
+  initial_delay_minutes?: int32 | null;
+
+  /** Whether firings run; `false` pauses the schedule. */
+  enabled?: boolean = true;
+}
+
+/** Shared fields of a Job and Job-version read. */
+alias EvaluationJobResourceFields = {
   /** The Job name. */
   name: string;
 
   /** The service-assigned decimal version, such as `"1"`. */
   version: string;
 
-  /** A human-readable description of this version. */
+  /** The provisioning status. */
+  status: EvaluationJobStatus;
+
+  /** The version description, when set. */
   description?: string;
 
-  /** User-defined string labels for this version. */
-  metadata?: Record<string>;
+  /** The time when the version was published. */
+  created_at: EvaluationTimestamp;
 
-  /** The time when this version was published. */
-  created_at: FoundryTimestamp;
+  /** The later of the version's publication time and the Job's last change. */
+  updated_at: EvaluationTimestamp;
 
+  /** The Job's current schedule when set, or null when it was removed. */
+  schedule?: EvaluationJobSchedule | null;
+};
+
+/** An immutable published version of an EvaluationJob. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model EvaluationJobVersion {
+  ...EvaluationJobResourceFields;
   ...EvaluationDefinition;
 }
 
-/** The versions embedded in an EvaluationJob. */
+/**
+ * A compact Job or Job-version list item; read a version for its definition. An empty or deleting
+ * Job has `version: null`.
+ */
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-model EvaluationJobVersions {
-  /** The newest remaining version. */
-  latest: EvaluationJobVersion;
+model EvaluationJobSummary {
+  /** The Job name. */
+  name: string;
+
+  /** The version, or null for a Job without versions. */
+  version: string | null;
+
+  /** The provisioning status. */
+  status: EvaluationJobStatus;
+
+  /** The version description, when set. */
+  description?: string;
+
+  /** The selected version's creation time, or the Job's when it has no version. */
+  created_at: EvaluationTimestamp;
+
+  /** The time of the last change. */
+  updated_at: EvaluationTimestamp;
+
+  /** The Job's current schedule when set, or null when it was removed. */
+  schedule?: EvaluationJobSchedule | null;
 }
 
-/** Lifecycle state of an EvaluationJob. */
-@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
-union EvaluationJobState {
-  string,
-
-  /** Asynchronous deletion is in progress; publication returns `409`. */
-  deleting: "deleting",
-}
-
-/** A saved, versioned evaluation configuration identified by its name. */
+/**
+ * A saved, versioned evaluation configuration identified by its name. A read returns the newest
+ * version's detailed shape; a Job without versions has `version: null` and no definition fields.
+ */
 @resource("evaluation_jobs")
 @extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
 model EvaluationJob {
@@ -175,10 +284,30 @@ model EvaluationJob {
   @visibility(Lifecycle.Read)
   name: string;
 
-  /** The Job's latest version. */
-  versions: EvaluationJobVersions;
+  /** The newest version, or null for a Job without versions. */
+  version: string | null;
 
-  /** Set to `deleting` while asynchronous deletion is in progress; omitted while the Job is active. */
-  @visibility(Lifecycle.Read)
-  state?: EvaluationJobState;
+  /** `created`, `updated` after a schedule change, or `deleting`. */
+  status: EvaluationJobStatus;
+
+  /** The version description, when set. */
+  description?: string;
+
+  /** The selected version's creation time, or the Job's when it has no version. */
+  created_at: EvaluationTimestamp;
+
+  /** The time of the last change. */
+  updated_at: EvaluationTimestamp;
+
+  /** The Job's current schedule when set, or null when it was removed. */
+  schedule?: EvaluationJobSchedule | null;
+
+  ...OptionalProperties<EvaluationDefinition>;
+}
+
+/** Request body that replaces or removes a Job's schedule. */
+@extension("x-ms-foundry-meta", EvaluationServiceV2RequiredPreviews)
+model EvaluationJobScheduleUpdate {
+  /** The complete schedule, or null to remove it. */
+  schedule: EvaluationJobSchedule | null;
 }

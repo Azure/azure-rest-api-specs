@@ -1,0 +1,19 @@
+{
+  "title": "Delete an EvaluationJob version",
+  "operationId": "EvaluationJobs_deleteVersion",
+  "parameters": {
+    "api-version": "2025-11-15-preview",
+    "Foundry-Features": "Evaluations=V1Preview",
+    "name": "claims-agent-regression",
+    "version": "1",
+    "If-Match": "\"job-3-version-1\""
+  },
+  "responses": {
+    "202": {
+      "headers": {
+        "Location": "https://contoso.services.ai.azure.com/api/projects/claims-project/evaluation_jobs/claims-agent-regression/versions/1?api-version=2025-11-15-preview",
+        "Retry-After": 1
+      }
+    }
+  }
+}

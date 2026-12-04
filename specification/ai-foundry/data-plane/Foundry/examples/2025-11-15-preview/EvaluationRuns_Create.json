@@ -15,37 +15,34 @@
   "responses": {
     "202": {
       "headers": {
-        "Operation-Location": "/evaluation_runs/claims-baseline-9f72954d-61d7-4f62-9ceb-bff5239e9fe2?api-version=2025-11-15-preview",
-        "Location": "/evaluation_runs/claims-baseline-9f72954d-61d7-4f62-9ceb-bff5239e9fe2?api-version=2025-11-15-preview",
-        "ETag": "\"run-1\""
+        "ETag": "\"run-1\"",
+        "Location": "https://contoso.services.ai.azure.com/api/projects/claims-project/evaluation_runs/claims-baseline-9f72954d-61d7-4f62-9ceb-bff5239e9fe2?api-version=2025-11-15-preview",
+        "Retry-After": 2
       },
       "body": {
         "id": "claims-baseline-9f72954d-61d7-4f62-9ceb-bff5239e9fe2",
         "name": "Claims baseline",
+        "status": "queued",
         "evaluation_job": {
           "name": "claims-agent-regression"
         },
-        "resolved_evaluation_job_version": {
-          "name": "claims-agent-regression",
-          "version": "1",
-          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        },
-        "resolved_run_configuration_ref": "/evaluation_runs/claims-baseline-9f72954d-61d7-4f62-9ceb-bff5239e9fe2/resolved_configuration?api-version=2025-11-15-preview",
-        "status": "queued",
-        "task_run_progress": {
-          "selected_task_run_count": null,
-          "task_run_counts": null,
-          "progress_observation": {
-            "consistency": "unavailable",
-            "started_at": null,
-            "finished_at": null
+        "provenance": {
+          "created_by": {
+            "type": "user"
+          },
+          "evaluation_job": {
+            "name": "claims-agent-regression",
+            "version": "1"
           }
         },
-        "run_summary": null,
-        "created_at": 1792738800,
-        "updated_at": 1792738800,
-        "started_at": null,
-        "finished_at": null
+        "execution_details": {
+          "mode": "cloud",
+          "task_run_counts": null,
+          "grader_run_counts": null,
+          "usage_metrics": null
+        },
+        "created_at": 1792738800000,
+        "updated_at": 1792738800000
       }
     }
   }

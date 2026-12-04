@@ -1,0 +1,30 @@
+{
+  "title": "List EvaluationJob versions",
+  "operationId": "EvaluationJobs_listVersions",
+  "parameters": {
+    "api-version": "2025-11-15-preview",
+    "Foundry-Features": "Evaluations=V1Preview",
+    "name": "claims-agent-regression"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "value": [
+          {
+            "name": "claims-agent-regression",
+            "version": "1",
+            "status": "created",
+            "description": "Claims decision regression evaluation.",
+            "created_at": 1792778400000,
+            "updated_at": 1792778500000,
+            "schedule": {
+              "type": "interval",
+              "frequency_minutes": 1440,
+              "enabled": true
+            }
+          }
+        ]
+      }
+    }
+  }
+}

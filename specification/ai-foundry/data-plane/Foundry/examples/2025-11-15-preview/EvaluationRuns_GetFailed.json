@@ -1,5 +1,5 @@
 {
-  "title": "Get an EvaluationRun that failed before selection",
+  "title": "Get an EvaluationRun that failed before TaskRun selection",
   "operationId": "EvaluationRuns_get",
   "parameters": {
     "api-version": "2025-11-15-preview",
@@ -14,35 +14,44 @@
       "body": {
         "id": "claims-baseline-9f72954d-61d7-4f62-9ceb-bff5239e9fe2",
         "name": "Claims baseline",
+        "status": "failed",
         "evaluation_job": {
           "name": "claims-agent-regression"
         },
-        "resolved_evaluation_job_version": {
-          "name": "claims-agent-regression",
-          "version": "1",
-          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        },
-        "resolved_run_configuration_ref": "/evaluation_runs/claims-baseline-9f72954d-61d7-4f62-9ceb-bff5239e9fe2/resolved_configuration?api-version=2025-11-15-preview",
-        "status": "failed",
-        "task_run_progress": {
-          "selected_task_run_count": null,
-          "task_run_counts": null,
-          "progress_observation": {
-            "consistency": "frozen",
-            "started_at": 1792738815,
-            "finished_at": 1792738815
+        "provenance": {
+          "created_by": {
+            "type": "user"
+          },
+          "evaluation_job": {
+            "name": "claims-agent-regression",
+            "version": "1"
+          },
+          "dataset": {
+            "source": "reference",
+            "name": "claims",
+            "version": "3"
+          },
+          "target": {
+            "type": "foundry_agent",
+            "name": "claims-agent",
+            "version": "2"
           }
         },
-        "run_summary": null,
-        "error": {
-          "code": "source_read_failed",
-          "message": "Source preparation failed before selection was complete.",
-          "param": "dataset"
+        "execution_details": {
+          "mode": "cloud",
+          "task_run_counts": null,
+          "grader_run_counts": null,
+          "usage_metrics": null
         },
-        "created_at": 1792738800,
-        "updated_at": 1792738815,
-        "started_at": null,
-        "finished_at": 1792738815
+        "created_at": 1792738800000,
+        "updated_at": 1792738809000,
+        "status_reason": {
+          "code": "InternalError",
+          "message": "Internal server error."
+        },
+        "task_run_configuration": {
+          "max_parallel_task_runs": 8
+        }
       }
     }
   }
