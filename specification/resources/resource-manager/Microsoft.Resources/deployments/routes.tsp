@@ -33,6 +33,7 @@ interface DeploymentOperationsOperationGroup {
   /**
    * Gets a deployments operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment operations use the resourcegroups path segment."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "For backward compatibility"
@@ -64,6 +65,7 @@ interface DeploymentOperationsOperationGroup {
   /**
    * Gets all deployments operations for a deployment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment operations use the resourcegroups path segment."
   @tag("DeploymentOperations")
   @route("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/deployments/{deploymentName}/operations")
   @get

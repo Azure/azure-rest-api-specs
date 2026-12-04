@@ -35,12 +35,14 @@ interface ResourceGroups {
   /**
    * Gets a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   @tag("ResourceGroups")
   get is ArmResourceRead<ResourceGroup, Provider = {}, Error = CloudError>;
 
   /**
    * Checks whether a resource group exists.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   @tag("ResourceGroups")
   checkExistence is ArmResourceCheckExistence<
     ResourceGroup,
@@ -51,6 +53,7 @@ interface ResourceGroups {
   /**
    * Creates or updates a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   @tag("ResourceGroups")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     ResourceGroup,
@@ -61,6 +64,7 @@ interface ResourceGroups {
   /**
    * Resource groups can be updated through a simple PATCH operation to a group address. The format of the request is the same as that for creating a resource group. If a field is unspecified, the current value is retained.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   @patch(#{ implicitOptionality: false })
   @summary("Updates a resource group.")
   @tag("ResourceGroups")
@@ -74,6 +78,7 @@ interface ResourceGroups {
   /**
    * When you delete a resource group, all of its resources are also deleted. Deleting a resource group deletes all of its template deployments and currently stored operations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   @summary("Deletes a resource group.")
   @tag("ResourceGroups")
@@ -94,6 +99,7 @@ interface ResourceGroups {
   /**
    * Gets all the resource groups for a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   @segment("resourcegroups")
   @tag("ResourceGroups")
   list is ArmResourceListByParent<
@@ -118,6 +124,7 @@ interface ResourceGroups {
   /**
    * Get all the resources for a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   @tag("ResourceGroups")
   @list
   @get
@@ -152,6 +159,7 @@ interface ResourceGroups {
   /**
    * The resources to be moved must be in the same source resource group in the source subscription being used. The target resource group may be in a different subscription. When moving resources, both the source group and the target group are locked for the duration of the operation. Write and delete operations are blocked on the groups until the move completes.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "For backward compatibility"
   @summary("Moves resources from one resource group to another resource group.")
@@ -172,6 +180,7 @@ interface ResourceGroups {
   /**
    * This operation checks whether the specified resources can be moved to the target. The resources to be moved must be in the same source resource group in the source subscription being used. The target resource group may be in a different subscription. If validation succeeds, it returns HTTP response code 204 (no content). If validation fails, it returns HTTP response code 409 (Conflict) with an error message. Retrieve the URL in the Location header value to check the result of the long-running operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "For backward compatibility"
   @summary("Validates whether resources can be moved from one resource group to another resource group.")
@@ -192,6 +201,7 @@ interface ResourceGroups {
   /**
    * Captures the specified resource group as a template.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   @tag("ResourceGroups")
   exportTemplate is ArmResourceActionAsync<
     ResourceGroup,
