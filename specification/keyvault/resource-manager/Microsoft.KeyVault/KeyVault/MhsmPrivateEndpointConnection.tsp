@@ -57,6 +57,7 @@ interface MhsmPrivateEndpointConnections {
   /**
    * Gets the specified private endpoint connection associated with the managed HSM Pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ManagedHsmError for its error response."
   get is ArmResourceRead<
     MhsmPrivateEndpointConnection,
     Error = ManagedHsmError
@@ -65,6 +66,7 @@ interface MhsmPrivateEndpointConnections {
   /**
    * Updates the specified private endpoint connection associated with the managed hsm pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   put is ArmResourceCreateOrReplaceSync<
     MhsmPrivateEndpointConnection,
@@ -82,6 +84,7 @@ interface MhsmPrivateEndpointConnections {
   /**
    * Deletes the specified private endpoint connection associated with the managed hsm pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -97,6 +100,7 @@ interface MhsmPrivateEndpointConnections {
   /**
    * The List operation gets information about the private endpoint connections associated with the managed HSM Pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ManagedHsmError for its error response."
   listByResource is ArmResourceListByParent<
     MhsmPrivateEndpointConnection,
     Response = ArmResponse<MHSMPrivateEndpointConnectionsListResult>,

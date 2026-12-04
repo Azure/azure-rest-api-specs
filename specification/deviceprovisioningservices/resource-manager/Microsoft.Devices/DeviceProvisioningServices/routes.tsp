@@ -18,6 +18,7 @@ interface IotDpsResourceOperationGroup {
   /**
    * Check if a provisioning service name is available. This will validate if the name is syntactically valid and if the name is usable
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Check if a provisioning service name is available.")
   @autoRoute
   checkProvisioningServiceNameAvailability is ArmProviderActionSync<

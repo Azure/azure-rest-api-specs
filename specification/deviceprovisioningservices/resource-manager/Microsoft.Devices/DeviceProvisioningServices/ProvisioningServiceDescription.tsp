@@ -98,6 +98,7 @@ interface ProvisioningServiceDescriptionOperations {
   /**
    * Gets the status of a long running operation, such as create, update or delete a provisioning service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   getOperationResult is ProvisioningServiceDescriptionOperationOps.Read<
     ProvisioningServiceDescription,
     Parameters = GetOperationResultParameters,
@@ -110,11 +111,13 @@ interface ProvisioningServiceDescriptions {
   /**
    * Get the metadata of the provisioning service without SAS keys.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   get is ArmResourceRead<ProvisioningServiceDescription, Error = ErrorDetails>;
 
   /**
    * Create or update the metadata of the provisioning service. The usual pattern to modify a property is to retrieve the provisioning service metadata and security metadata, and then combine them with the modified values in a new body to update the provisioning service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     ProvisioningServiceDescription,
     LroHeaders = ArmLroLocationHeader<FinalResult = ProvisioningServiceDescription> &
@@ -136,6 +139,7 @@ interface ProvisioningServiceDescriptions {
   /**
    * Deletes the Provisioning Service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     ProvisioningServiceDescription,
@@ -150,6 +154,7 @@ interface ProvisioningServiceDescriptions {
   /**
    * Get a list of all provisioning services in the given resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   listByResourceGroup is ArmResourceListByParent<
     ProvisioningServiceDescription,
     Error = ErrorDetails
@@ -158,6 +163,7 @@ interface ProvisioningServiceDescriptions {
   /**
    * List all the provisioning services for a given subscription id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   listBySubscription is ArmListBySubscription<
     ProvisioningServiceDescription,
     Error = ErrorDetails
@@ -166,6 +172,7 @@ interface ProvisioningServiceDescriptions {
   /**
    * Gets the list of valid SKUs and tiers for a provisioning service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @get
   @action("skus")
@@ -181,6 +188,7 @@ interface ProvisioningServiceDescriptions {
   /**
    * List the primary and secondary keys for a provisioning service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @action("listkeys")
   @list
   listKeys is ArmResourceActionSync<
@@ -193,6 +201,7 @@ interface ProvisioningServiceDescriptions {
   /**
    * List primary and secondary keys for a specific key name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @action("listkeys")
   listKeysForKeyName is ArmResourceActionSync<
     ProvisioningServiceDescription,

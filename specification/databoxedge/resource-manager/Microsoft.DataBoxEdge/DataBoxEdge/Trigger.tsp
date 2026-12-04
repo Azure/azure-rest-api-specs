@@ -33,11 +33,13 @@ interface Triggers {
   /**
    * Get a specific trigger by name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<Trigger, Error = CloudError>;
 
   /**
    * Creates or updates a trigger.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     Trigger,
@@ -51,6 +53,7 @@ interface Triggers {
   /**
    * Deletes the trigger on the gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     Trigger,
@@ -64,6 +67,7 @@ interface Triggers {
   /**
    * Lists all the triggers configured in the device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByDataBoxEdgeDevice is ArmResourceListByParent<
     Trigger,
     Parameters = {

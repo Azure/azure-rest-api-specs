@@ -34,6 +34,7 @@ interface Images {
   /**
    * Gets an image.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ComputeResourceRead<
     Image,
     Parameters = {
@@ -48,6 +49,7 @@ interface Images {
   /**
    * Create or update an image.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ComputeResourceCreateOrReplaceAsync<
     Image,
     LroHeaders = ArmLroLocationHeader<FinalResult = Image> &
@@ -57,6 +59,7 @@ interface Images {
   /**
    * Update an image.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ComputeCustomPatchAsync<
     Image,
@@ -73,6 +76,7 @@ interface Images {
   /**
    * Deletes an Image.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "deprecated" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "For backward compatibility"
@@ -81,6 +85,7 @@ interface Images {
   /**
    * Gets the list of images under a resource group. Use nextLink property in the response to get the next page of Images. Do this till nextLink is null to fetch all the Images.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ComputeResourceListByParent<
     Image,
     Response = ImageListResult
@@ -89,6 +94,7 @@ interface Images {
   /**
    * Gets the list of Images in the subscription. Use nextLink property in the response to get the next page of Images. Do this till nextLink is null to fetch all the Images.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ComputeListBySubscription<Image, Response = ImageListResult>;
 }
 

@@ -30,11 +30,13 @@ interface DeletedVaults {
   /**
    * Gets the deleted Azure key vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getDeleted is ArmResourceRead<DeletedVault, Error = CloudError>;
 
   /**
    * Permanently deletes the specified vault. aka Purges the deleted Azure key vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("purge")
   purgeDeleted is ArmResourceActionAsyncBase<
     DeletedVault,

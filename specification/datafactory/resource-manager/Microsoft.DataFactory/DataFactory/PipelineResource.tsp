@@ -32,6 +32,7 @@ interface PipelineResources {
   /**
    * Gets a pipeline.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("pipelines")
   get is ArmResourceRead<
     PipelineResource,
@@ -50,6 +51,7 @@ interface PipelineResources {
   /**
    * Creates or updates a pipeline.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-model-request-body" "Back compat: Existing createOrUpdate retains its request-body shape; preserve wire compatibility."
   @tag("pipelines")
@@ -70,12 +72,14 @@ interface PipelineResources {
   /**
    * Deletes a pipeline.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("pipelines")
   delete is ArmResourceDeleteSync<PipelineResource, Error = CloudError>;
 
   /**
    * Lists pipelines.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("pipelines")
   listByFactory is ArmResourceListByParent<
     PipelineResource,
@@ -86,6 +90,7 @@ interface PipelineResources {
   /**
    * Creates a run of a pipeline.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-model-request-body" "Back compat: Existing createRun retains its request-body shape; preserve wire compatibility."
   @tag("pipelines")
   createRun is ArmResourceActionSync<

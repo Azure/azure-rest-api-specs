@@ -74,6 +74,7 @@ interface SqlStoredProcedureGetResultsOperationGroup {
   /**
    * Lists the SQL storedProcedure under an existing Azure Cosmos DB database account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listSqlStoredProcedures is ArmResourceListByParent<
     SqlStoredProcedureGetResults,
     Response = ArmResponse<SqlStoredProcedureListResult>,

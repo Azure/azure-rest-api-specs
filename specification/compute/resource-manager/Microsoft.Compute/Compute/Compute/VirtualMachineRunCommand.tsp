@@ -59,6 +59,7 @@ interface VirtualMachineRunCommands {
   /**
    * The operation to get the run command.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getByVirtualMachine is VirtualMachineRunCommandOps.Read<
     VirtualMachineRunCommand,
     Parameters = {
@@ -73,6 +74,7 @@ interface VirtualMachineRunCommands {
   /**
    * The operation to create or update the run command.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is VirtualMachineRunCommandOps.CreateOrUpdateAsync<
     VirtualMachineRunCommand,
     LroHeaders = ArmLroLocationHeader<FinalResult = VirtualMachineRunCommand> &
@@ -82,6 +84,7 @@ interface VirtualMachineRunCommands {
   /**
    * The operation to update the run command.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is VirtualMachineRunCommandOps.CustomPatchAsync<
     VirtualMachineRunCommand,
@@ -94,6 +97,7 @@ interface VirtualMachineRunCommands {
   /**
    * The operation to delete the run command.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is VirtualMachineRunCommandOps.DeleteWithoutOkAsync<
     VirtualMachineRunCommand,
     Response =
@@ -105,6 +109,7 @@ interface VirtualMachineRunCommands {
   /**
    * The operation to get all run commands of a Virtual Machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   listByVirtualMachine is VirtualMachineRunCommandOps.List<
     VirtualMachineRunCommand,
@@ -158,6 +163,7 @@ interface VirtualMachineScaleSetVMRunCommands {
   /**
    * The operation to get the VMSS VM run command.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMRunCommands_Get")
   get is VirtualMachineScaleSetVMRunCommandOps.Read<
@@ -174,6 +180,7 @@ interface VirtualMachineScaleSetVMRunCommands {
   /**
    * The operation to create or update the VMSS VM run command.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMRunCommands_CreateOrUpdate")
   createOrUpdate is VirtualMachineScaleSetVMRunCommandOps.CreateOrUpdateAsync<
@@ -185,6 +192,7 @@ interface VirtualMachineScaleSetVMRunCommands {
   /**
    * The operation to update the VMSS VM run command.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@typespec/http/patch-implicit-optional" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMRunCommands_Update")
@@ -199,6 +207,7 @@ interface VirtualMachineScaleSetVMRunCommands {
   /**
    * The operation to delete the VMSS VM run command.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes"
   @operationId("VirtualMachineScaleSetVMRunCommands_Delete")
@@ -213,6 +222,7 @@ interface VirtualMachineScaleSetVMRunCommands {
   /**
    * The operation to get all run commands of an instance in Virtual Machine Scaleset.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMRunCommands_List")
   @list

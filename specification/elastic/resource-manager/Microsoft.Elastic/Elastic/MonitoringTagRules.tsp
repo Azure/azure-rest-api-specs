@@ -29,6 +29,7 @@ interface TagRules {
   /**
    * Get detailed information about a tag rule set for a given Elastic monitor resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   get is ArmResourceRead<
     MonitoringTagRules,
     Error = ResourceProviderDefaultErrorResponse
@@ -37,6 +38,7 @@ interface TagRules {
   /**
    * Create or update a tag rule set for a given Elastic monitor resource, enabling fine-grained control over observability based on resource tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<
     MonitoringTagRules,
@@ -48,6 +50,7 @@ interface TagRules {
   /**
    * Delete a tag rule set for a given Elastic monitor resource, removing fine-grained control over observability based on resource tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     MonitoringTagRules,
@@ -61,6 +64,7 @@ interface TagRules {
   /**
    * List all tag rules for a given Elastic monitor resource, helping you manage fine-grained control over observability based on resource tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   list is ArmResourceListByParent<
     MonitoringTagRules,
     Response = ArmResponse<MonitoringTagRulesListResponse>,

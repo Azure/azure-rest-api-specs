@@ -45,6 +45,7 @@ interface InterconnectBlocks {
   /**
    * Retrieves information about an Interconnect Block.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ComputeResourceRead<
     InterconnectBlock,
     Parameters = {
@@ -59,6 +60,7 @@ interface InterconnectBlocks {
   /**
    * Creates or updates an Interconnect Block. When updating an Interconnect Block, only tags and sku.capacity may be modified.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ComputeResourceCreateOrReplaceAsync<
     InterconnectBlock,
     LroHeaders = ArmLroLocationHeader<FinalResult = InterconnectBlock> &
@@ -68,6 +70,7 @@ interface InterconnectBlocks {
   /**
    * Updates an Interconnect Block. When updating an Interconnect Block, only tags and sku.capacity may be modified.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ComputeCustomPatchAsync<
     InterconnectBlock,
@@ -79,6 +82,7 @@ interface InterconnectBlocks {
   /**
    * Deletes an Interconnect Block. The operation is only allowed when there are no virtual machines or VMSS VM instances associated with the Interconnect Block.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "Consistent with established Compute RP delete response patterns for SDK and behavioral consistency."
   delete is ComputeResourceDeleteAsync<
     InterconnectBlock,
@@ -88,6 +92,7 @@ interface InterconnectBlocks {
   /**
    * Lists all of the Interconnect Blocks in the specified resource group. Use the nextLink property in the response to get the next page of Interconnect Blocks.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ComputeResourceListByParent<
     InterconnectBlock,
     Response = InterconnectBlockListResult
@@ -96,6 +101,7 @@ interface InterconnectBlocks {
   /**
    * Lists all of the Interconnect Blocks in the subscription. Use the nextLink property in the response to get the next page of Interconnect Blocks.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listBySubscription is ComputeListBySubscription<
     InterconnectBlock,
     Response = InterconnectBlockListResult

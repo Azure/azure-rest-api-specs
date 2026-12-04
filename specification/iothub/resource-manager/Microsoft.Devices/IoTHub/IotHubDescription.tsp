@@ -62,6 +62,7 @@ interface IotHubDescriptions {
   /**
    * Get the non-security related metadata of an IoT hub.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Get the non-security related metadata of an IoT hub")
   @tag("GET")
   get is ArmResourceRead<IotHubDescription, Error = ErrorDetails>;
@@ -69,6 +70,7 @@ interface IotHubDescriptions {
   /**
    * Create or update the metadata of an Iot hub. The usual pattern to modify a property is to retrieve the IoT hub metadata and security metadata, and then combine them with the modified values in a new body to update the IoT hub.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "Final-state-via location is retained to match the published LRO behavior of this create-or-update operation."
   @summary("Create or update the metadata of an IoT hub.")
   @tag("PUT")
@@ -91,6 +93,7 @@ interface IotHubDescriptions {
   /**
    * Update an existing IoT Hub tags. to update other fields use the CreateOrUpdate method
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "Final-state-via location is retained to match the published LRO behavior of this tags update operation."
   @summary("Update an existing IoT Hubs tags.")
   @tag("PATCH")
@@ -108,6 +111,7 @@ interface IotHubDescriptions {
   /**
    * Delete an IoT hub.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "The published API returns the deleted resource in the body of the synchronous (200) delete response; retained to preserve backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "Delete response codes match the published API contract and are retained for backward compatibility."
   @summary("Delete an IoT hub")
@@ -127,6 +131,7 @@ interface IotHubDescriptions {
   /**
    * Get all the IoT hubs in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Get all the IoT hubs in a resource group")
   @tag("GET")
   listByResourceGroup is ArmResourceListByParent<
@@ -137,6 +142,7 @@ interface IotHubDescriptions {
   /**
    * Get all the IoT hubs in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Get all the IoT hubs in a subscription")
   @tag("GET")
   listBySubscription is ArmListBySubscription<
@@ -147,6 +153,7 @@ interface IotHubDescriptions {
   /**
    * Get the list of valid SKUs for an IoT hub.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Get the list of valid SKUs for an IoT hub")
   @tag("GET")
   @list
@@ -162,6 +169,7 @@ interface IotHubDescriptions {
   /**
    * Get a list of all the jobs in an IoT hub. For more information, see: https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-identity-registry.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Get a list of all the jobs in an IoT hub. For more information, see: https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-identity-registry")
   @tag("GET")
   @list
@@ -177,6 +185,7 @@ interface IotHubDescriptions {
   /**
    * Get the details of a job from an IoT hub. For more information, see: https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-identity-registry.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Get the details of a job from an IoT hub. For more information, see: https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-identity-registry")
   @tag("GET")
   @get
@@ -197,6 +206,7 @@ interface IotHubDescriptions {
   /**
    * Get the quota metrics for an IoT hub.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Get the quota metrics for an IoT hub")
   @tag("GET")
   @list
@@ -212,6 +222,7 @@ interface IotHubDescriptions {
   /**
    * Get the health for routing endpoints.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Get the health for routing endpoints")
   @tag("GET")
   @list
@@ -227,6 +238,7 @@ interface IotHubDescriptions {
   /**
    * Test all routes configured in this Iot Hub
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Test all routes")
   @tag("POST")
   @action("routing/routes/$testall")
@@ -240,6 +252,7 @@ interface IotHubDescriptions {
   /**
    * Test the new route for this Iot Hub
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Test the new route")
   @tag("POST")
   @action("routing/routes/$testnew")
@@ -253,6 +266,7 @@ interface IotHubDescriptions {
   /**
    * Get the security metadata for an IoT hub. For more information, see: https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Get the security metadata for an IoT hub. For more information, see: https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security")
   @tag("POST")
   @list
@@ -267,6 +281,7 @@ interface IotHubDescriptions {
   /**
    * Get a shared access policy by name from an IoT hub. For more information, see: https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Get a shared access policy by name from an IoT hub. For more information, see: https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security")
   @tag("POST")
   @action("listkeys")
@@ -288,6 +303,7 @@ interface IotHubDescriptions {
   /**
    * Exports all the device identities in the IoT hub identity registry to an Azure Storage blob container. For more information, see: https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-identity-registry#import-and-export-device-identities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Exports all the device identities in the IoT hub identity registry to an Azure Storage blob container. For more information, see: https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-identity-registry#import-and-export-device-identities")
   @tag("POST")
   exportDevices is ArmResourceActionSync<
@@ -300,6 +316,7 @@ interface IotHubDescriptions {
   /**
    * Import, update, or delete device identities in the IoT hub identity registry from a blob. For more information, see: https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-identity-registry#import-and-export-device-identities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Import, update, or delete device identities in the IoT hub identity registry from a blob. For more information, see: https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-identity-registry#import-and-export-device-identities")
   @tag("POST")
   importDevices is ArmResourceActionSync<
@@ -312,6 +329,7 @@ interface IotHubDescriptions {
   /**
    * Manually initiate a failover for the IoT Hub to its secondary region. To learn more, see https://aka.ms/manualfailover
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Manually initiate a failover for the IoT Hub to its secondary region")
   @tag("POST")
   @action("failover")
@@ -329,6 +347,7 @@ interface IotHubDescriptionOperationGroup {
   /**
    * Get the statistics from an IoT hub.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "This is a non-standard ARM action (IotHubStats) on the IoT hub resource, retained to match the published API routing."

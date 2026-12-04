@@ -34,11 +34,13 @@ interface Addons {
   /**
    * Gets a specific addon by name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is AddonsOps.Read<Addon, OverrideErrorType = CloudError>;
 
   /**
    * Create or update a addon.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is AddonsOps.CreateOrUpdateAsync<
     Addon,
@@ -52,6 +54,7 @@ interface Addons {
   /**
    * Deletes the addon on the device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is AddonsOps.DeleteWithoutOkAsync<
     Addon,
@@ -65,6 +68,7 @@ interface Addons {
   /**
    * Lists all the addons configured in the role.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByRole is AddonsOps.List<
     Addon,
     Response = ArmResponse<AddonList>,

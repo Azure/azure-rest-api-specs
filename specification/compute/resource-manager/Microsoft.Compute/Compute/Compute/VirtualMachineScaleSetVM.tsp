@@ -105,6 +105,7 @@ interface VirtualMachineScaleSetVMS {
   /**
    * Gets a virtual machine from a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMs_Get")
   get is ComputeResourceRead<
@@ -121,6 +122,7 @@ interface VirtualMachineScaleSetVMS {
   /**
    * Updates a virtual machine of a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "For backward compatibility"
@@ -151,6 +153,7 @@ interface VirtualMachineScaleSetVMS {
   /**
    * Deletes a virtual machine from a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "deprecated" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
@@ -170,6 +173,7 @@ interface VirtualMachineScaleSetVMS {
   /**
    * Gets a list of all virtual machines in a VM scale sets.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMs_List")
   @list
@@ -200,6 +204,7 @@ interface VirtualMachineScaleSetVMS {
   /**
    * Approve upgrade on deferred rolling upgrade for OS disk on a VM scale set instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMs_ApproveRollingUpgrade")
   approveRollingUpgrade is ComputeResourceActionNoResponseContentAsync<
@@ -211,6 +216,7 @@ interface VirtualMachineScaleSetVMS {
   /**
    * Deallocates a specific virtual machine in a VM scale set. Shuts down the virtual machine and releases the compute resources it uses. You are not billed for the compute resources of this virtual machine once it is deallocated.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMs_Deallocate")
   deallocate is ComputeResourceActionAsync<
@@ -223,6 +229,7 @@ interface VirtualMachineScaleSetVMS {
   /**
    * Gets the status of a virtual machine from a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @get
@@ -237,6 +244,7 @@ interface VirtualMachineScaleSetVMS {
   /**
    * Reimages (upgrade the operating system) a specific virtual machine in a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMs_Reimage")
   reimage is ComputeResourceActionAsync<
@@ -251,6 +259,7 @@ interface VirtualMachineScaleSetVMS {
   /**
    * Allows you to re-image all the disks ( including data disks ) in the a VM scale set instance. This operation is only supported for managed disks.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @action("reimageall")
   @operationId("VirtualMachineScaleSetVMs_ReimageAll")
@@ -264,6 +273,7 @@ interface VirtualMachineScaleSetVMS {
   /**
    * The operation to simulate the eviction of spot virtual machine in a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMs_SimulateEviction")
   simulateEviction is ComputeResourceActionSync<
@@ -275,6 +285,7 @@ interface VirtualMachineScaleSetVMS {
   /**
    * Attach and detach data disks to/from a virtual machine in a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMs_AttachDetachDataDisks")
   attachDetachDataDisks is ComputeResourceActionAsync<
@@ -286,6 +297,7 @@ interface VirtualMachineScaleSetVMS {
   /**
    * Performs maintenance on a virtual machine in a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMs_PerformMaintenance")
   performMaintenance is ComputeResourceActionAsync<
@@ -298,6 +310,7 @@ interface VirtualMachineScaleSetVMS {
   /**
    * Power off (stop) a virtual machine in a VM scale set. Note that resources are still attached and you are getting charged for the resources. Instead, use deallocate to release resources and avoid charges.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMs_PowerOff")
   powerOff is ComputeResourceActionAsync<
@@ -318,6 +331,7 @@ interface VirtualMachineScaleSetVMS {
   /**
    * Shuts down the virtual machine in the virtual machine scale set, moves it to a new node, and powers it back on.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMs_Redeploy")
   redeploy is ComputeResourceActionAsync<
@@ -330,6 +344,7 @@ interface VirtualMachineScaleSetVMS {
   /**
    * Restarts a virtual machine in a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMs_Restart")
   restart is ComputeResourceActionAsync<
@@ -342,6 +357,7 @@ interface VirtualMachineScaleSetVMS {
   /**
    * The operation to retrieve SAS URIs of boot diagnostic logs for a virtual machine in a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMs_RetrieveBootDiagnosticsData")
   retrieveBootDiagnosticsData is ComputeResourceActionSync<
@@ -361,6 +377,7 @@ interface VirtualMachineScaleSetVMS {
   /**
    * Starts a virtual machine in a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMs_Start")
   start is ComputeResourceActionAsync<
@@ -373,6 +390,7 @@ interface VirtualMachineScaleSetVMS {
   /**
    * Run command on a virtual machine in a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMs_RunCommand")
   runCommand is ComputeResourceActionAsync<

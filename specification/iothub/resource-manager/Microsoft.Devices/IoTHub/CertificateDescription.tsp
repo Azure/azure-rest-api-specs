@@ -37,6 +37,7 @@ interface CertificateDescriptions {
   /**
    * Returns the certificate.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Get the certificate.")
   @tag("Certificates")
   get is ArmResourceRead<CertificateDescription, Error = ErrorDetails>;
@@ -44,6 +45,7 @@ interface CertificateDescriptions {
   /**
    * Adds new or replaces existing certificate.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Upload the certificate to the IoT hub.")
   @tag("Certificates")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
@@ -62,6 +64,7 @@ interface CertificateDescriptions {
   /**
    * Deletes an existing X509 certificate or does nothing if it does not exist.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Delete an X509 certificate.")
   @tag("Certificates")
   delete is ArmResourceDeleteSync<
@@ -80,6 +83,7 @@ interface CertificateDescriptions {
   /**
    * Returns the list of certificates.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Get the certificate list.")
   @tag("Certificates")
   listByIotHub is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
@@ -91,6 +95,7 @@ interface CertificateDescriptions {
   /**
    * Generates verification code for proof of possession flow. The verification code will be used to generate a leaf certificate.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Generate verification code for proof of possession flow.")
   @tag("Certificates")
   generateVerificationCode is ArmResourceActionSync<
@@ -111,6 +116,7 @@ interface CertificateDescriptions {
   /**
    * Verifies the certificate's private key possession by providing the leaf cert issued by the verifying pre uploaded certificate.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Verify certificate's private key possession.")
   @tag("Certificates")
   verify is ArmResourceActionSync<

@@ -89,6 +89,7 @@ interface Jobs {
   /**
    * Gets the details of a specified job on a Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Gets the details of a specified job on a Data Box Edge/Data Box Gateway device.")
   get is JobOps.Read<Job, OverrideErrorType = CloudError>;
 }
@@ -120,6 +121,7 @@ interface OperationsStatus {
   /**
    * Gets the details of a specified job on a Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Gets the details of a specified job on a Data Box Edge/Data Box Gateway device.")
   get is OperationsStatusOps.Read<Job, OverrideErrorType = CloudError>;
 }

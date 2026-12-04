@@ -34,11 +34,13 @@ interface ForwardingRules {
   /**
    * Gets properties of a forwarding rule in a DNS forwarding ruleset.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<ForwardingRule, Error = CloudError>;
 
   /**
    * Creates or updates a forwarding rule in a DNS forwarding ruleset.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     ForwardingRule,
     Parameters = {
@@ -60,6 +62,7 @@ interface ForwardingRules {
   /**
    * Updates a forwarding rule in a DNS forwarding ruleset.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     ForwardingRule,
@@ -77,6 +80,7 @@ interface ForwardingRules {
   /**
    * Deletes a forwarding rule in a DNS forwarding ruleset. WARNING: This operation cannot be undone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<
     ForwardingRule,
     Parameters = {
@@ -92,6 +96,7 @@ interface ForwardingRules {
   /**
    * Lists forwarding rules in a DNS forwarding ruleset.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     ForwardingRule,
     Parameters = {

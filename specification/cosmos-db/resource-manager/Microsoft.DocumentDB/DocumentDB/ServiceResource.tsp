@@ -30,6 +30,7 @@ interface ServiceResources {
   /**
    * Gets the status of service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("DataTransfer")
   @tag("SqlDedicatedGateway")
   @tag("GraphAPICompute")
@@ -39,6 +40,7 @@ interface ServiceResources {
   /**
    * Creates a service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("DataTransfer")
   @tag("SqlDedicatedGateway")
@@ -57,6 +59,7 @@ interface ServiceResources {
   /**
    * Deletes service with the given serviceName.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("DataTransfer")
   @tag("SqlDedicatedGateway")
@@ -74,6 +77,7 @@ interface ServiceResources {
   /**
    * Gets the status of service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     ServiceResource,
     Response = ArmResponse<ServiceResourceListResult>,

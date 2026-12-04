@@ -18,6 +18,7 @@ interface ResourceSkusOperationGroup {
   /**
    * The skus action returns the list of SKUs that DMS (classic) supports.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Get supported SKUs")
   @tag("Standard operation")
@@ -38,6 +39,7 @@ interface ServicesOperationGroup {
   /**
    * This method checks whether a proposed top-level resource name is valid and available.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Check name validity and availability")
   @tag("Standard operation")
@@ -57,6 +59,7 @@ interface UsagesOperationGroup {
   /**
    * This method returns region-specific quotas and resource usage information for the Azure Database Migration Service (classic).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Get resource quotas and usage information")
   @tag("Standard operation")

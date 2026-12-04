@@ -32,6 +32,7 @@ interface GroupIdInformations {
   /**
    * Get the specified private link resource for the given group id (sub-resource)
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("PrivateLinkResources")
   @summary("Get the specified private link resource")
   get is ArmResourceRead<GroupIdInformation, Error = ErrorResponse>;
@@ -39,6 +40,7 @@ interface GroupIdInformations {
   /**
    * List private link resources for a given workspace
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("PrivateLinkResources")
   @summary("List private link resources")
   list is ArmResourceListByParent<

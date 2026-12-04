@@ -30,6 +30,7 @@ interface SqlRoleAssignmentGetResultsOperationGroup {
   /**
    * Retrieves the properties of an existing Azure Cosmos DB SQL Role Assignment with the given Id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getSqlRoleAssignment is ArmResourceRead<
     SqlRoleAssignmentGetResults,
     Error = CloudError
@@ -38,6 +39,7 @@ interface SqlRoleAssignmentGetResultsOperationGroup {
   /**
    * Creates or updates an Azure Cosmos DB SQL Role Assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createUpdateSqlRoleAssignment is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     SqlRoleAssignmentGetResults,
@@ -52,6 +54,7 @@ interface SqlRoleAssignmentGetResultsOperationGroup {
   /**
    * Deletes an existing Azure Cosmos DB SQL Role Assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   deleteSqlRoleAssignment is ArmResourceDeleteWithoutOkAsync<
     SqlRoleAssignmentGetResults,
@@ -65,6 +68,7 @@ interface SqlRoleAssignmentGetResultsOperationGroup {
   /**
    * Retrieves the list of all Azure Cosmos DB SQL Role Assignments.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listSqlRoleAssignments is ArmResourceListByParent<
     SqlRoleAssignmentGetResults,
     Response = ArmResponse<SqlRoleAssignmentListResult>,

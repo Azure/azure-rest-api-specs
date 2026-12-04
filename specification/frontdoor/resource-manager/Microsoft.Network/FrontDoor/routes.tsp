@@ -18,6 +18,7 @@ interface ManagedRuleSetsOperationGroup {
   /**
    * Lists all available managed rule sets.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @list
   @get
@@ -35,6 +36,7 @@ interface FrontDoorNameAvailabilityOperationGroup {
   /**
    * Check the availability of a Front Door resource name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @action("checkFrontDoorNameAvailability")
   @tag("CheckFrontDoorNameAvailability")
@@ -50,6 +52,7 @@ interface FrontDoorNameAvailabilityWithSubscriptionOperationGroup {
   /**
    * Check the availability of a Front Door subdomain.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @action("checkFrontDoorNameAvailability")
   @tag("CheckFrontDoorNameAvailabilityWithSubscription")

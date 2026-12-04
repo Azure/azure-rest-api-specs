@@ -29,6 +29,7 @@ interface RestorePointCollections {
   /**
    * The operation to get the restore point collection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ComputeResourceRead<
     RestorePointCollection,
     Parameters = {
@@ -43,11 +44,13 @@ interface RestorePointCollections {
   /**
    * The operation to create or update the restore point collection. Please refer to https://aka.ms/RestorePoints for more details. When updating a restore point collection, only tags may be modified.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ComputeResourceCreateOrReplaceSync<RestorePointCollection>;
 
   /**
    * The operation to update the restore point collection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ComputeCustomPatchSync<
     RestorePointCollection,
@@ -57,6 +60,7 @@ interface RestorePointCollections {
   /**
    * The operation to delete the restore point collection. This operation will also delete all the contained restore points.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "deprecated" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "For backward compatibility"
@@ -65,6 +69,7 @@ interface RestorePointCollections {
   /**
    * Gets the list of restore point collections in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ComputeResourceListByParent<
     RestorePointCollection,
     Response = RestorePointCollectionListResult
@@ -73,6 +78,7 @@ interface RestorePointCollections {
   /**
    * Gets the list of restore point collections in the subscription. Use nextLink property in the response to get the next page of restore point collections. Do this till nextLink is not null to fetch all the restore point collections.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listAll is ComputeListBySubscription<
     RestorePointCollection,
     Response = RestorePointCollectionListResult

@@ -39,12 +39,14 @@ namespace ComputeGallery {
 
   @armResourceOperations
   interface GalleryScriptVersions {
+    #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
     @added(Versions.v2025_03_03)
     get is ComputeResourceRead<GalleryScriptVersion>;
 
     /**
      * Create or update a gallery Script Version.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
     #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "For backward compatibility"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "For backward compatibility"
     @useFinalStateVia("azure-async-operation")
@@ -64,6 +66,7 @@ namespace ComputeGallery {
     /**
      * Update a gallery Script Version.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
     @useFinalStateVia("azure-async-operation")
     @added(Versions.v2025_03_03)
     @patch(#{ implicitOptionality: false })
@@ -83,6 +86,7 @@ namespace ComputeGallery {
     /**
      * Delete a gallery Script Version.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
     #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
     @useFinalStateVia("azure-async-operation")
     @added(Versions.v2025_03_03)
@@ -98,6 +102,7 @@ namespace ComputeGallery {
     /**
      * List gallery Script Versions in a gallery Script Definition.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
     #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-duplicate-property" "For backward compatibility"
     @added(Versions.v2025_03_03)
     listByGalleryScript is ComputeResourceListByParent<
