@@ -44,10 +44,21 @@ on:
         description: "Queued semantic-status URL from the automatic per-head review dispatcher"
         required: false
         type: string
+      quota_recovery_attempt:
+        description: "Reserved automatic quota recovery counter; leave empty for normal requests"
+        required: false
+        type: string
   permissions:
+    contents: read
     pull-requests: read
     statuses: write
   steps:
+    - uses: actions/checkout@v7
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+        sparse-checkout: |
+          .github
     - name: Resolve target pull request
       id: resolve_target_pr
       uses: actions/github-script@v9
@@ -55,6 +66,7 @@ on:
         TARGET_PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || github.event.inputs.pr_number }}
         EXPECTED_HEAD_SHA: ${{ github.event.inputs.head_sha }}
         RESERVATION_URL: ${{ github.event.inputs.reservation_url }}
+        QUOTA_RECOVERY_ATTEMPT: ${{ github.event.inputs.quota_recovery_attempt }}
       with:
         script: |
           const value = process.env.TARGET_PR_NUMBER ?? "";
@@ -71,10 +83,39 @@ on:
             throw new Error(`Pull request number is outside the safe integer range: ${value}`);
           }
 
-          const { data: pull } = await github.rest.pulls.get({
-            ...context.repo,
-            pull_number: pullNumber,
-          });
+          const recoveryAttempt = process.env.QUOTA_RECOVERY_ATTEMPT || "0";
+          if (!/^[01]$/.test(recoveryAttempt)) {
+            throw new Error("Invalid automatic quota recovery attempt");
+          }
+          let pull;
+          try {
+            ({ data: pull } = await github.rest.pulls.get({
+              ...context.repo,
+              pull_number: pullNumber,
+            }));
+          } catch (error) {
+            if (
+              context.eventName === "workflow_dispatch" &&
+              context.actor === "github-actions[bot]" &&
+              recoveryAttempt === "0" &&
+              process.env.EXPECTED_HEAD_SHA
+            ) {
+              const { createArmQuotaRecoveryRecord } = await import(
+                `${process.env.GITHUB_WORKSPACE}/.github/workflows/src/arm-auto-signoff/arm-review-quota-recovery.ts`
+              );
+              const record = createArmQuotaRecoveryRecord(error, {
+                repository: `${context.repo.owner}/${context.repo.repo}`,
+                pullNumber,
+                headSha: process.env.EXPECTED_HEAD_SHA,
+                reservationUrl: process.env.RESERVATION_URL ?? "",
+                sourceRunId: context.runId,
+                sourceRunAttempt: Number(process.env.GITHUB_RUN_ATTEMPT),
+                recoveryAttempt: 0,
+              });
+              if (record) core.setOutput("quota_recovery", JSON.stringify(record));
+            }
+            throw error;
+          }
           if (!/^[0-9a-f]{40}$/i.test(pull.head.sha)) {
             throw new Error(`Invalid pull request head SHA: ${JSON.stringify(pull.head.sha)}`);
           }
@@ -130,6 +171,27 @@ on:
           core.setOutput("target_pr_number", String(pull.number));
           core.setOutput("target_head_sha", pull.head.sha);
           core.setOutput("run_attempt", runAttempt);
+    - name: Preserve confirmed startup quota evidence
+      if: failure() && steps.resolve_target_pr.outputs.quota_recovery != ''
+      uses: actions/github-script@v9.0.0
+      env:
+        ARM_QUOTA_RECOVERY_RECORD: ${{ steps.resolve_target_pr.outputs.quota_recovery }}
+      with:
+        script: |
+          const { writeFile } = await import("node:fs/promises");
+          await writeFile(
+            `${process.env.RUNNER_TEMP}/arm-review-quota-recovery.json`,
+            process.env.ARM_QUOTA_RECOVERY_RECORD,
+          );
+    - name: Upload confirmed startup quota evidence
+      if: failure() && steps.resolve_target_pr.outputs.quota_recovery != ''
+      uses: actions/upload-artifact@v7
+      with:
+        name: arm-review-quota-recovery
+        path: ${{ runner.temp }}/arm-review-quota-recovery.json
+        if-no-files-found: error
+        retention-days: 1
+        overwrite: true
     - name: Prepare ARM semantic review correlation artifact
       if: steps.check_membership.outputs.is_team_member == 'true'
       shell: bash

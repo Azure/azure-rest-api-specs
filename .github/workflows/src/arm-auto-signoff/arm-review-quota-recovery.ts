@@ -1,0 +1,286 @@
+import { getLatestCommitStatuses } from "../../../packages/github-core/src/commit-statuses.ts";
+import type { GitHubScriptArgs } from "../../../packages/github-core/src/github.ts";
+import {
+  ARM_SEMANTIC_REVIEW_STATUS,
+  getLatestSemanticReviewStatus,
+} from "./arm-semantic-review.ts";
+
+export const ARM_QUOTA_RECOVERY_ARTIFACT = "arm-review-quota-recovery";
+const REVIEW_WORKFLOW = "arm-api-review.lock.yml";
+
+export type ArmQuotaRecoveryRecord = {
+  version: 1;
+  stage: "resolve-target";
+  repository: string;
+  pullNumber: number;
+  headSha: string;
+  reservationUrl: string;
+  sourceRunId: number;
+  sourceRunAttempt: number;
+  recoveryAttempt: 0;
+  observedAt: number;
+  resetAt: number;
+};
+
+type RecoveryIdentity = Omit<
+  ArmQuotaRecoveryRecord,
+  "version" | "stage" | "observedAt" | "resetAt"
+>;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isPositiveInteger(value: unknown): value is number {
+  return typeof value === "number" && Number.isSafeInteger(value) && value > 0;
+}
+
+export function parseArmQuotaRecoveryRecord(value: unknown): ArmQuotaRecoveryRecord {
+  if (
+    !isRecord(value) ||
+    value.version !== 1 ||
+    value.stage !== "resolve-target" ||
+    typeof value.repository !== "string" ||
+    !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(value.repository) ||
+    !isPositiveInteger(value.pullNumber) ||
+    typeof value.headSha !== "string" ||
+    !/^[0-9a-f]{40}$/i.test(value.headSha) ||
+    typeof value.reservationUrl !== "string" ||
+    !isPositiveInteger(value.sourceRunId) ||
+    !isPositiveInteger(value.sourceRunAttempt) ||
+    value.recoveryAttempt !== 0 ||
+    !isPositiveInteger(value.observedAt) ||
+    !isPositiveInteger(value.resetAt) ||
+    value.resetAt <= value.observedAt ||
+    value.resetAt - value.observedAt > 90 * 60_000
+  ) {
+    throw new Error("Invalid ARM quota recovery record");
+  }
+  const reservation = new URL(value.reservationUrl);
+  const expectedPrefix = `/${value.repository}/actions/runs/`;
+  if (
+    reservation.origin !== "https://github.com" ||
+    reservation.username ||
+    reservation.password ||
+    reservation.search ||
+    reservation.hash ||
+    !reservation.pathname.startsWith(expectedPrefix) ||
+    !/^[1-9]\d*$/.test(reservation.pathname.slice(expectedPrefix.length))
+  ) {
+    throw new Error("Invalid ARM quota recovery reservation");
+  }
+  return value as ArmQuotaRecoveryRecord;
+}
+
+export function createArmQuotaRecoveryRecord(
+  error: unknown,
+  identity: RecoveryIdentity,
+  observedAt = Date.now(),
+): ArmQuotaRecoveryRecord | undefined {
+  if (!isRecord(error) || !isRecord(error.response)) return undefined;
+  const { status, headers } = error.response;
+  if ((status !== 403 && status !== 429) || !isRecord(headers)) return undefined;
+  const getHeader = (name: string) =>
+    Object.entries(headers).find(([key]) => key.toLowerCase() === name)?.[1];
+  if (getHeader("x-ratelimit-remaining") !== "0") return undefined;
+  const resource = getHeader("x-ratelimit-resource");
+  if (resource !== undefined && resource !== "core") return undefined;
+  const reset = getHeader("x-ratelimit-reset");
+  if (typeof reset !== "string" || !/^[1-9]\d*$/.test(reset)) return undefined;
+  try {
+    return parseArmQuotaRecoveryRecord({
+      ...identity,
+      version: 1,
+      stage: "resolve-target",
+      observedAt,
+      resetAt: Number(reset) * 1000,
+    });
+  } catch {
+    return undefined;
+  }
+}
+
+export function isArmQuotaRecoveryDue(record: ArmQuotaRecoveryRecord, now = Date.now()) {
+  return now >= record.resetAt + 60_000 && now <= record.observedAt + 6 * 60 * 60_000;
+}
+
+export async function findArmQuotaRecoveryRuns(
+  { github, context, core }: GitHubScriptArgs,
+  now = Date.now(),
+): Promise<number[]> {
+  const { data: quota } = await github.rest.rateLimit.get();
+  if (quota.resources.core.remaining < 100) {
+    core.info("ARM quota recovery deferred: fewer than 100 core requests remain");
+    return [];
+  }
+  const { data } = await github.rest.actions.listWorkflowRuns({
+    ...context.repo,
+    workflow_id: REVIEW_WORKFLOW,
+    event: "workflow_dispatch",
+    status: "failure",
+    created: `>=${new Date(now - 6 * 60 * 60_000).toISOString()}`,
+    per_page: 20,
+  });
+  const candidates: number[] = [];
+  for (const run of data.workflow_runs) {
+    if (
+      run.actor?.login !== "github-actions[bot]" ||
+      run.triggering_actor?.login !== "github-actions[bot]"
+    )
+      continue;
+    const { data: artifacts } = await github.rest.actions.listWorkflowRunArtifacts({
+      ...context.repo,
+      run_id: run.id,
+      per_page: 100,
+    });
+    const evidence = artifacts.artifacts.filter(
+      (artifact) => artifact.name === ARM_QUOTA_RECOVERY_ARTIFACT && !artifact.expired,
+    );
+    if (evidence.length === 1) candidates.push(run.id);
+    if (candidates.length === 5) break;
+  }
+  return candidates;
+}
+
+export async function recoverArmQuotaReview(
+  { github, context, core }: GitHubScriptArgs,
+  value: unknown,
+  sourceRunId: number,
+  dryRun: boolean,
+  now = Date.now(),
+): Promise<boolean> {
+  const record = parseArmQuotaRecoveryRecord(value);
+  const { owner, repo } = context.repo;
+  const repository = `${owner}/${repo}`;
+  if (
+    record.repository !== repository ||
+    record.sourceRunId !== sourceRunId ||
+    !isArmQuotaRecoveryDue(record, now)
+  ) {
+    core.info("ARM quota evidence is not current or does not match this recovery source");
+    return false;
+  }
+  const { data: source } = await github.rest.actions.getWorkflowRun({
+    owner,
+    repo,
+    run_id: sourceRunId,
+  });
+  if (
+    source.path !== `.github/workflows/${REVIEW_WORKFLOW}` ||
+    source.event !== "workflow_dispatch" ||
+    source.status !== "completed" ||
+    source.conclusion !== "failure" ||
+    source.run_attempt !== record.sourceRunAttempt ||
+    source.actor?.login !== "github-actions[bot]" ||
+    source.triggering_actor?.login !== "github-actions[bot]" ||
+    source.repository.full_name !== repository ||
+    source.head_repository?.full_name !== repository
+  ) {
+    core.info("ARM quota recovery source is not a trusted failed automatic startup");
+    return false;
+  }
+  const finish = async (recovered: boolean) => {
+    if (!dryRun) {
+      const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+        owner,
+        repo,
+        run_id: sourceRunId,
+        per_page: 100,
+      });
+      const artifacts = data.artifacts.filter(
+        (artifact) => artifact.name === ARM_QUOTA_RECOVERY_ARTIFACT,
+      );
+      if (artifacts.length > 1) throw new Error("Conflicting ARM quota recovery artifacts");
+      if (artifacts.length === 1) {
+        core.info(`Retiring handled ARM quota recovery evidence: ${JSON.stringify(record)}`);
+        await github.rest.actions.deleteArtifact({ owner, repo, artifact_id: artifacts[0].id });
+      }
+    }
+    return recovered;
+  };
+  const getPull = () => github.rest.pulls.get({ owner, repo, pull_number: record.pullNumber });
+  const isReady = (pull: Awaited<ReturnType<typeof getPull>>["data"]) => {
+    const labels = pull.labels.map((label) => label.name);
+    return (
+      pull.state === "open" &&
+      !pull.draft &&
+      pull.head.sha === record.headSha &&
+      source.head_branch === pull.base.repo.default_branch &&
+      ["ARMReview", "WaitForARMFeedback", "ARMInitialReviewRequested"].every((label) =>
+        labels.includes(label),
+      ) &&
+      ![
+        "NotReadyForARMReview",
+        "ARMChangesRequested",
+        "ARMManualSignoffRequired",
+        "ARMSignedOff",
+        "skip-arm-review",
+      ].some((label) => labels.includes(label))
+    );
+  };
+  const ownsReservation = async () => {
+    const status = getLatestSemanticReviewStatus(
+      await getLatestCommitStatuses(github, owner, repo, record.headSha),
+    );
+    return status?.state === "pending" && status.target_url === record.reservationUrl;
+  };
+  const { data: pull } = await getPull();
+  if (!isReady(pull) || !(await ownsReservation())) return finish(false);
+  if (dryRun) {
+    core.info(`ARM quota recovery dry run: PR #${record.pullNumber} is eligible`);
+    return false;
+  }
+  const { data: current } = await getPull();
+  if (!isReady(current) || !(await ownsReservation())) return finish(false);
+  const sourceUrl = `${context.serverUrl}/${repository}/actions/runs/${context.runId}`;
+  await github.rest.repos.createCommitStatus({
+    owner,
+    repo,
+    sha: record.headSha,
+    context: ARM_SEMANTIC_REVIEW_STATUS,
+    state: "pending",
+    description: "ARM API semantic review is queued after quota reset",
+    target_url: sourceUrl,
+  });
+  try {
+    await github.rest.actions.createWorkflowDispatch({
+      owner,
+      repo,
+      workflow_id: REVIEW_WORKFLOW,
+      ref: current.base.repo.default_branch,
+      inputs: {
+        pr_number: String(record.pullNumber),
+        head_sha: record.headSha,
+        reservation_url: sourceUrl,
+        quota_recovery_attempt: "1",
+      },
+    });
+  } catch (error) {
+    try {
+      const latest = getLatestSemanticReviewStatus(
+        await getLatestCommitStatuses(github, owner, repo, record.headSha),
+      );
+      if (latest?.state === "pending" && latest.target_url === sourceUrl) {
+        await github.rest.repos.createCommitStatus({
+          owner,
+          repo,
+          sha: record.headSha,
+          context: ARM_SEMANTIC_REVIEW_STATUS,
+          state: "error",
+          target_url: sourceUrl,
+          description:
+            "Review incomplete: quota recovery dispatch failed; inspect run before retry",
+        });
+      }
+    } catch (cleanupError) {
+      throw new AggregateError(
+        [error, cleanupError],
+        "ARM quota recovery dispatch and cleanup both failed",
+        { cause: cleanupError },
+      );
+    }
+    throw error;
+  }
+  core.info(`Dispatched one quota recovery for PR #${record.pullNumber} at ${record.headSha}`);
+  return finish(true);
+}
