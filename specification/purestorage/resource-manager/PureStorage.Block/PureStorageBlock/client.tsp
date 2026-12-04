@@ -306,6 +306,26 @@ using PureStorage.Block;
   "csharp"
 );
 @@clientName(VolumeSnapshotInfo, "PureStorageVolumeSnapshot", "csharp");
+@@clientName(
+  VolumeGroupProperties.performanceParameters,
+  "performanceSettings",
+  "csharp"
+);
+@@clientName(
+  VolumeGroupProperties.protectionParameters,
+  "protectionSettings",
+  "csharp"
+);
+@@clientName(
+  RecoverableVolumeGroupProperties.performanceParameters,
+  "performanceSettings",
+  "csharp"
+);
+@@clientName(
+  RecoverableVolumeGroupProperties.protectionParameters,
+  "protectionSettings",
+  "csharp"
+);
 @@clientName(PlatformConsoleSettings.enabled, "isEnabled", "csharp");
 @@clientName(PlatformConsoleSettings.gui, "isGui", "csharp");
 @@clientName(PlatformConsoleSettings.api, "isApi", "csharp");
