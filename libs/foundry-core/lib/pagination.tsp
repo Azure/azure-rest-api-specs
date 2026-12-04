@@ -46,17 +46,19 @@ alias PageLimitQueryParameter = {
 };
 
 /** Sort order for paginated list results. */
-#suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "Foundry cursor ordering is intentionally restricted to asc and desc."
-#suppress "@azure-tools/typespec-azure-core/documentation-required" "Preserves the existing PageOrder schema and enum descriptions."
+#suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "PageOrder represents the two sort directions (ascending or descending); this value set is inherently immutable."
 union PageOrder {
+  /** Return items in ascending order according to the operation's ordering criteria. */
   "asc",
+
+  /** Return items in descending order according to the operation's ordering criteria. */
   "desc",
 }
 
 alias PageOrderQueryParameter<TOrder extends string = PageOrder> = {
   /**
-   * Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`
-   * for descending order.
+   * Sort direction according to the operation's ordering criteria: `asc` for ascending order
+   * and `desc` for descending order.
    */
   @query order?: TOrder;
 };
