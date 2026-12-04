@@ -2611,6 +2611,17 @@
             "description": "Resource 'CapacityReservationGroup' create operation succeeded",
             "schema": {
               "$ref": "#/definitions/CapacityReservationGroup"
+            },
+            "headers": {
+              "Azure-AsyncOperation": {
+                "type": "string",
+                "description": "A link to the status monitor"
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
             }
           },
           "default": {
@@ -2624,7 +2635,12 @@
           "Create or update a capacity reservation group.": {
             "$ref": "./examples/capacityReservationExamples/CapacityReservationGroup_CreateOrUpdate.json"
           }
-        }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "azure-async-operation",
+          "final-state-schema": "#/definitions/CapacityReservationGroup"
+        },
+        "x-ms-long-running-operation": true
       },
       "patch": {
         "operationId": "CapacityReservationGroups_Update",
@@ -2666,6 +2682,20 @@
               "$ref": "#/definitions/CapacityReservationGroup"
             }
           },
+          "202": {
+            "description": "Resource update request accepted.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The Location header contains the URL where the status of the long running operation can be checked."
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
+            }
+          },
           "default": {
             "description": "An unexpected error response.",
             "schema": {
@@ -2680,7 +2710,12 @@
           "CapacityReservationGroup_Update_MinimumSet_Gen": {
             "$ref": "./examples/capacityReservationExamples/CapacityReservationGroup_Update_MinimumSet_Gen.json"
           }
-        }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "location",
+          "final-state-schema": "#/definitions/CapacityReservationGroup"
+        },
+        "x-ms-long-running-operation": true
       },
       "delete": {
         "operationId": "CapacityReservationGroups_Delete",
@@ -12983,6 +13018,11 @@
         "sharingProfile": {
           "$ref": "#/definitions/ResourceSharingProfile",
           "description": "Specifies the settings to enable sharing across subscriptions for the capacity reservation group resource. The capacity reservation group resource can be shared only across subscriptions belonging to the same Microsoft Entra ID tenant. Sharing across tenants is not supported. Block capacity reservation does not support sharing across subscriptions. **Note:** Minimum api-version: 2023-09-01. Please refer to https://aka.ms/computereservationsharing for more details."
+        },
+        "provisioningState": {
+          "type": "string",
+          "description": "The provisioning state, which only appears in the response.",
+          "readOnly": true
         }
       }
     },

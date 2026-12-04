@@ -9220,7 +9220,6 @@ model CapacityReservationGroupListResult
 /**
  * capacity reservation group Properties.
  */
-#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "For backward compatibility"
 model CapacityReservationGroupProperties {
   /**
    * A list of all capacity reservation resource ids that belong to capacity reservation group.
@@ -9250,6 +9249,13 @@ model CapacityReservationGroupProperties {
    */
   @added(Versions.v2025_04_01)
   reservationType?: ReservationType;
+
+  /**
+   * The provisioning state, which only appears in the response.
+   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "For backward compatibility"
+  @visibility(Lifecycle.Read)
+  provisioningState?: string;
 }
 
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "For backward compatibility"
