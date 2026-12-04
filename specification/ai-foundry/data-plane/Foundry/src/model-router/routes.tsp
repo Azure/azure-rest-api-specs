@@ -21,10 +21,7 @@ interface ModelRouter {
   @extension("x-ms-foundry-meta", ModelRouterRankRequiredPreviews)
   rank is FoundryDataPlaneRequiredPreviewOperation<
     FoundryFeaturesOptInKeys.rank_v1_preview,
-    {
-      @bodyRoot
-      body: ModelRouterRankRequest;
-    },
+    ModelRouterRankRequest,
     ModelRouterRankResult
   >;
 

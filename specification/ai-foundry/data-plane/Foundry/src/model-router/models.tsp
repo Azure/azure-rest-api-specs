@@ -27,9 +27,10 @@ union RankPayloadFormat {
 }
 
 /** Session affinity strategies supported by a Rank request. */
-#suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "The service rejects unknown Rank session affinity strategies with a 400 response."
 @extension("x-ms-foundry-meta", ModelRouterRankRequiredPreviews)
 union RankSessionAffinityStrategy {
+  string,
+
   /** Chooses between the previously served model and a newly ranked model by balancing expected quality and cache benefit. */
   adaptive: "adaptive",
 
@@ -103,6 +104,7 @@ model RankRoutingConfiguration {
 
 /** A request to rank offered models for one provider-native inference request. */
 @extension("x-ms-foundry-meta", ModelRouterRankRequiredPreviews)
+@Azure.ClientGenerator.Core.clientName("ModelRouterRankContent", "csharp")
 model ModelRouterRankRequest {
   /** The provider-native format of `payload`. */
   payload_format: RankPayloadFormat;

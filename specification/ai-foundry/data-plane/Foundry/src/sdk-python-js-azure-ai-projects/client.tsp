@@ -812,6 +812,17 @@ namespace JavaScriptToolCompatibility {
 @@clientName(DispatchRoutineResponse, "DispatchRoutineResult", "python");
 
 // --------------------------------------------------------------------------------
+// Beta Model Router sub-client
+// --------------------------------------------------------------------------------
+
+// Relocated here, not in sdk-common/ops-relocation-projects.tsp, because only this client imports the Model Router routes.
+namespace Azure.AI.Projects.Beta {
+  interface ModelRouter {}
+}
+@@clientLocation(Azure.AI.Projects.ModelRouter.rank, Azure.AI.Projects.Beta.ModelRouter);
+@@clientLocation(Azure.AI.Projects.ModelRouter.listModels, Azure.AI.Projects.Beta.ModelRouter);
+
+// --------------------------------------------------------------------------------
 // Beta Evaluators sub‐client
 // --------------------------------------------------------------------------------
 

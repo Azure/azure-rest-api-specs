@@ -9,10 +9,6 @@ using Azure.ClientGenerator.Core;
 
 namespace Azure.AI.Projects.Beta;
 
-interface ModelRouter {}
-@@clientLocation(Azure.AI.Projects.ModelRouter.rank, ModelRouter);
-@@clientLocation(Azure.AI.Projects.ModelRouter.listModels, ModelRouter);
-
 interface Models {}
 @@clientLocation(Azure.AI.Projects.Models.listVersions, Models);
 @@clientLocation(Azure.AI.Projects.Models.listLatest, Models);
