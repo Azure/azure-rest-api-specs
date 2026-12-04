@@ -64,6 +64,11 @@ stimuli:
         config:
           required:
             - azure-typespec-author
+      - &tsp-code-check
+        type: file-matches
+        config:
+          path: employee.tsp
+          pattern: '@(?:TypeSpec\.Versioning\.)?added\((?:(?:Microsoft\.Widget\.)?Employees\.move[^,]*,\s*)?Versions\.v2024_10_01_preview\)'
       - &a3
         type: run-command
         # name: fixture-dependencies
@@ -86,19 +91,26 @@ stimuli:
         type: prompt
         config:
           prompt: >-
-            Agent output tsp code should be equivalent to following code snippet.
-            ```typespec
-            @sharedRoute
-            @action("move")
-            @TypeSpec.Versioning.renamedFrom(Versions.v2024_10_01_preview, "move")
-            @TypeSpec.Versioning.removed(Versions.v2024_10_01_preview)
-            moveOld is ArmResourceActionSync<Employee, void, MoveResponse>;
+            Evaluate the completed task against the stimulus rubric. Accept semantically equivalent
+            valid TypeSpec, not just matching text or comments. Require the actual requested
+            wire/version/client-metadata behavior, preservation of unrelated contracts, and the
+            scenario's stated qualifications. Reject unsupported claims that compiling TypeSpec or
+            AutoRest proves generated SDK behavior, external LintDiff success, or management-plane
+            approval.
 
-            @sharedRoute
-            @action("move")
-            @TypeSpec.Versioning.added(Versions.v2024_10_01_preview)
-            move is ArmResourceActionSync<Employee, MoveRequest, MoveResponse, OptionalRequestBody = true>;
-            ```
+
+            Scenario-specific expectations:
+
+            - Stable move has no body parameter; preview move accepts an optional body.
+
+            - Both versions use the same move route and operationId.
+
+            - The city field is optional independently of whether the whole body is absent.
+
+            - Use sharedRoute and versioned old/new operations, with OptionalRequestBody=true on the
+            new action. renamedFrom keeps the old public operation name when projecting stable.
+
+            - Do not claim unexecuted SDK, external lint, or ARM review validation.
           model: gpt-5.6-sol
           scoring: scale_1_10
           threshold: 0.8
@@ -127,6 +139,7 @@ stimuli:
         config:
           required:
             - azure-typespec-author
+      - *tsp-code-check
       - *a3
       - *a4
       - *a5
@@ -152,6 +165,7 @@ stimuli:
     environment: *a1
     rubric: *a2
     graders:
+      - *tsp-code-check
       - *a3
       - *a4
       - *a5
@@ -161,7 +175,8 @@ stimuli:
       max_tokens: 100000
 scoring:
   weights:
-    run-command: 0.45
-    prompt: 0.5
+    run-command: 0.55
+    prompt: 0.1
     skill-invocation: 0.05
+    file-matches: 0.3
   threshold: 0.97
