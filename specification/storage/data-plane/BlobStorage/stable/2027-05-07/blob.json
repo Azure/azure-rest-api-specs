@@ -731,6 +731,12 @@
           },
           {
             "$ref": "#/parameters/DenyEncryptionScopeOverride"
+          },
+          {
+            "$ref": "#/parameters/BlobAccessPointConfigurationName"
+          },
+          {
+            "$ref": "#/parameters/BlobAccessPointConfigurationUniqueId"
           }
         ],
         "responses": {
@@ -919,6 +925,21 @@
                 "x-ms-client-name": "IsImmutableStorageWithVersioningEnabled",
                 "description": "Indicates whether version level worm is enabled on a container.",
                 "type": "boolean"
+              },
+              "x-ms-is-blob-access-point-container": {
+                "x-ms-client-name": "IsBlobAccessPointContainer",
+                "description": "Indicates whether this is a Blob Access Point container. Omitted for ordinary containers.",
+                "type": "boolean"
+              },
+              "x-ms-blob-access-point-configuration-name": {
+                "x-ms-client-name": "BlobAccessPointConfigurationName",
+                "description": "The name of the Blob Access Point configuration bound to the container. Omitted for ordinary containers.",
+                "type": "string"
+              },
+              "x-ms-blob-access-point-configuration-unique-id": {
+                "x-ms-client-name": "BlobAccessPointConfigurationUniqueId",
+                "description": "The unique ID of the Blob Access Point configuration bound to the container. Omitted for ordinary containers.",
+                "type": "string"
               }
             }
           },
@@ -11812,6 +11833,18 @@
           "x-ms-client-name": "IsImmutableStorageWithVersioningEnabled",
           "type": "boolean",
           "description": "Indicates if version level worm is enabled on this container."
+        },
+        "IsBlobAccessPointContainer": {
+          "type": "boolean",
+          "description": "Indicates whether this is a Blob Access Point container. Omitted for ordinary containers."
+        },
+        "BlobAccessPointConfigurationName": {
+          "type": "string",
+          "description": "The name of the Blob Access Point configuration bound to the container. Omitted for ordinary containers."
+        },
+        "BlobAccessPointConfigurationUniqueId": {
+          "type": "string",
+          "description": "The unique ID of the Blob Access Point configuration bound to the container. Omitted for ordinary containers."
         }
       }
     },
@@ -12120,7 +12153,10 @@
         "AuthorizationPermissionMismatch",
         "AuthorizationServiceMismatch",
         "AuthorizationResourceTypeMismatch",
-        "BlobAccessTierNotSupportedForAccountType"
+        "BlobAccessTierNotSupportedForAccountType",
+        "BlobAccessPointConfigurationNameNotFound",
+        "BlobAccessPointConfigurationUniqueIdMismatch",
+        "OperationNotSupportedForBlobAccessPoint"
       ],
       "x-ms-enum": {
         "name": "StorageErrorCode",
@@ -12786,6 +12822,24 @@
       "maxLength": 1024,
       "x-ms-parameter-location": "method",
       "description": "The blob name."
+    },
+    "BlobAccessPointConfigurationName": {
+      "name": "x-ms-blob-access-point-configuration-name",
+      "x-ms-client-name": "BlobAccessPointConfigurationName",
+      "type": "string",
+      "in": "header",
+      "required": false,
+      "x-ms-parameter-location": "method",
+      "description": "Optional. The name of the Blob Access Point configuration to bind to the container at creation. If the unique ID is omitted, the service resolves and stores it. The binding cannot be changed after creation."
+    },
+    "BlobAccessPointConfigurationUniqueId": {
+      "name": "x-ms-blob-access-point-configuration-unique-id",
+      "x-ms-client-name": "BlobAccessPointConfigurationUniqueId",
+      "type": "string",
+      "in": "header",
+      "required": false,
+      "x-ms-parameter-location": "method",
+      "description": "Optional. The unique ID of the Blob Access Point configuration to bind to the container at creation. When supplied with the configuration name, the service validates that both identify the same configuration."
     },
     "BlobCacheControl": {
       "name": "x-ms-blob-cache-control",
