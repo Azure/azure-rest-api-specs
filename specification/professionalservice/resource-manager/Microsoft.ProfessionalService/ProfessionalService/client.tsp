@@ -5,6 +5,13 @@ using Azure.ClientGenerator.Core;
 using Azure.Core;
 using Microsoft.ProfessionalService;
 
+@@clientName(
+  Microsoft.ProfessionalService,
+  "MarketPlaceProfessionalServiceMgmtClient",
+  "python"
+);
+
+@@clientName(UnsubscribeOptions, "UnsubscribeConfig", "csharp");
 @@clientName(ProfessionalServiceResource, "ProfessionalService", "csharp");
 @@clientName(
   ProfessionalServiceResourceProperties.autoRenew,

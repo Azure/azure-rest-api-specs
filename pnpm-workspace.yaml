@@ -3,6 +3,7 @@ packages:
   - ".github/packages/*"
   - ".github/shared"
   - ".github/skills/azure-typespec-assessment"
+  - ".github/skills/azure-typespec-author/agentic-doc-refinement"
   - "eng/scripts"
   - "eng/typespec-rulesets"
   - "eng/tools"
@@ -27,7 +28,7 @@ overrides:
   "@typespec/asset-emitter": "0.79.3"
   "get-uri": "^6.0.5"
   "get-uri@6>basic-ftp": "6.2.4"
-  "glob@13>minimatch": "11.0.9"
+  "glob@13": "14.0.6"
   "js-yaml@^4.0.0": "^4.3.0"
   "lodash": "^4.18.1"
   "minimatch@^3.0.0": "^3.1.5"
@@ -39,10 +40,9 @@ catalog:
   "@actions/github": ^9.1.1
   "@apidevtools/json-schema-ref-parser": ^16.0.2
   "@autorest/openapi-to-typespec": 0.11.14
-  "@azure-tools/openai-typespec": 1.35.0
+  "@azure-tools/openai-typespec": 1.36.0
   "@azure-tools/openapi-tools-common": ^1.2.2
   "@azure-tools/spec-gen-sdk": ~0.9.11
-  "@azure-tools/typespec-apiview": 0.7.2
   "@azure-tools/typespec-autorest": 0.74.0
   "@azure-tools/typespec-azure-core": 0.74.0
   "@azure-tools/typespec-azure-examples": 0.3.0
@@ -56,6 +56,8 @@ catalog:
   "@azure/avocado": 0.12.1
   "@azure/oad": 0.12.4
   "@azure/openapi-markdown": 0.9.4
+  "@github/copilot": ^1.0.68
+  "@github/copilot-sdk": 1.0.0-beta.5
   "@js-temporal/polyfill": 0.5.1
   "@microsoft.azure/openapi-validator": 2.2.4
   "@microsoft.azure/openapi-validator-core": 1.0.7
@@ -88,6 +90,7 @@ catalog:
   "@typespec/xml": 0.88.0
   "@vitest/coverage-v8": ^5.0.0
   "@vitest/utils": ^5.0.0
+  adm-zip: ^0.6.1
   ajv: ^8.17.1
   autorest: ^3.8.0
   change-case: ^5.4.4
@@ -100,7 +103,7 @@ catalog:
   memfs: ^4.17.0
   minimatch: ^11.0.3
   oav: 4.0.4
-  oxfmt: ^0.79.0
+  oxfmt: ^0.80.0
   oxlint: ^1.82.0
   oxlint-tsgolint: ^7.0.2001
   package-directory: ^8.2.0
@@ -114,4 +117,4 @@ catalog:
   vitest: ^5.0.0
   yaml: ^2.4.2
   yargs: ^18.0.0
-  zod: ^4.3.5
+  zod: ^4.6.6
