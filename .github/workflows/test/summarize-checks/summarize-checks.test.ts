@@ -791,6 +791,326 @@ describe("ARM review label handoff", () => {
       expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", true);
       expect(github.rest.issues.createComment).toHaveBeenCalledTimes(1);
     });
+
+    it("invalidates stale typespec-suppressions-approved under the PR lock before publishing statuses", async () => {
+      const github = createMockGithub();
+      const core = createMockCore();
+      const prData = {
+        state: "open",
+        head: { sha: fullGitSha },
+        base: { ref: "main", repo: { private: false } },
+        draft: false,
+        labels: [{ name: "typespec-suppressions-approved" }],
+      };
+      github.rest.pulls.get.mockResolvedValue({ data: prData });
+      github.rest.issues.listComments.mockResolvedValue({ data: [] });
+      github.rest.issues.createComment.mockResolvedValue({ data: { id: 10 } });
+      github.rest.issues.listEvents.mockResolvedValue({
+        data: [
+          {
+            event: "labeled",
+            label: { name: "typespec-suppressions-approved" },
+            created_at: "2026-01-01T10:00:00Z",
+          },
+        ],
+      });
+      const currentReportZip = Buffer.from(
+        zipSync({
+          "typespec-suppressions-report.json": strToU8(
+            JSON.stringify({
+              checkedSuppressions: {
+                checkRules: ["rule-a"],
+                requiresApproval: true,
+                newSuppressions: [
+                  {
+                    specPath: "specification/demo",
+                    sourceKind: "inline",
+                    ruleName: "rule-a",
+                    justification: "new suppression",
+                    sourceFile: "specification/demo/main.tsp",
+                    anchorPath: "namespace:Demo",
+                    location: { line: 10, column: 1 },
+                    rawText: '#suppress "rule-a"',
+                  },
+                ],
+              },
+            }),
+          ),
+        }),
+      );
+      github.rest.actions.listWorkflowRunsForRepo.mockImplementation(
+        ({ head_sha }: { head_sha?: string }) =>
+          Promise.resolve({
+            data: {
+              workflow_runs: head_sha
+                ? [
+                    {
+                      id: 901,
+                      run_attempt: 1,
+                      name: "TypeSpec Suppressions - Analyze Code",
+                      event: "pull_request",
+                      head_branch: "feature/demo",
+                      status: "completed",
+                      conclusion: "failure",
+                      updated_at: "2026-01-01T10:05:00Z",
+                      html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/901",
+                    },
+                  ]
+                : [],
+            },
+          }),
+      );
+      github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
+        data: {
+          artifacts: [
+            { id: 1, name: "typespec-suppressions-report", updated_at: "2026-01-01T10:05:00Z" },
+            { id: 2, name: "job-summary", updated_at: "2026-01-01T10:05:00Z" },
+          ],
+        },
+      });
+      github.rest.actions.downloadArtifact.mockResolvedValue({ data: currentReportZip });
+
+      const context = {
+        eventName: "workflow_run",
+        runId: 999,
+        repo: { owner: "Azure", repo: "azure-rest-api-specs" },
+        payload: {
+          action: "completed",
+          workflow_run: {
+            id: 801,
+            name: "Swagger Avocado - Analyze Code",
+            event: "pull_request",
+            head_sha: fullGitSha,
+            conclusion: "success",
+            pull_requests: [{ number: 123 }],
+            repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+          },
+        },
+      } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
+
+      await summarizeChecks({ github, core, context });
+
+      expect(github.rest.issues.removeLabel).toHaveBeenCalledWith({
+        owner: "Azure",
+        repo: "azure-rest-api-specs",
+        issue_number: 123,
+        name: "typespec-suppressions-approved",
+      });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({
+          context: "TypeSpec Suppressions",
+          state: "failure",
+          target_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/901",
+        }),
+      );
+    });
+
+    it("honors typespec-suppressions-approved applied after the failed run and rejects labels already removed post-snapshot", async () => {
+      const context = {
+        eventName: "workflow_run",
+        runId: 999,
+        repo: { owner: "Azure", repo: "azure-rest-api-specs" },
+        payload: {
+          action: "completed",
+          workflow_run: {
+            id: 801,
+            name: "Swagger Avocado - Analyze Code",
+            event: "pull_request",
+            head_sha: fullGitSha,
+            conclusion: "success",
+            pull_requests: [{ number: 123 }],
+            repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+          },
+        },
+      } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
+
+      const setupRun = (events: Array<Record<string, unknown>>) => {
+        const github = createMockGithub();
+        const core = createMockCore();
+        github.rest.pulls.get.mockResolvedValue({
+          data: {
+            state: "open",
+            head: { sha: fullGitSha },
+            base: { ref: "main", repo: { private: false } },
+            draft: false,
+            labels: [{ name: "typespec-suppressions-approved" }],
+          },
+        });
+        github.rest.issues.listEvents.mockResolvedValue({ data: events });
+        github.rest.issues.createComment.mockResolvedValue({ data: { id: 10 } });
+        github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+          data: {
+            workflow_runs: [
+              {
+                id: 902,
+                run_attempt: 1,
+                name: "TypeSpec Suppressions - Analyze Code",
+                event: "pull_request",
+                status: "completed",
+                conclusion: "failure",
+                updated_at: "2026-01-01T10:05:00Z",
+                html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/902",
+              },
+            ],
+          },
+        });
+        github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
+          data: { artifacts: [{ id: 2, name: "job-summary" }] },
+        });
+        return { github, core };
+      };
+
+      // Case 1: label applied after the failed run completed -> honored without invalidation.
+      {
+        const { github, core } = setupRun([
+          {
+            event: "labeled",
+            label: { name: "typespec-suppressions-approved" },
+            created_at: "2026-01-01T10:10:00Z",
+          },
+        ]);
+        await summarizeChecks({ github, core, context });
+        expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+        expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+          expect.objectContaining({
+            context: "TypeSpec Suppressions",
+            state: "success",
+            description: "Found label 'typespec-suppressions-approved'",
+          }),
+        );
+      }
+
+      // Case 2: label was removed concurrently after the initial PR snapshot -> publishes failure.
+      {
+        const { github, core } = setupRun([
+          {
+            event: "labeled",
+            label: { name: "typespec-suppressions-approved" },
+            created_at: "2026-01-01T10:00:00Z",
+          },
+          {
+            event: "unlabeled",
+            label: { name: "typespec-suppressions-approved" },
+            created_at: "2026-01-01T10:06:00Z",
+          },
+        ]);
+        await summarizeChecks({ github, core, context });
+        expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+          expect.objectContaining({
+            context: "TypeSpec Suppressions",
+            state: "failure",
+          }),
+        );
+      }
+    });
+
+    it("fails closed on typespec-suppressions-approved when analysis is incomplete or verification fails", async () => {
+      const context = {
+        eventName: "workflow_run",
+        runId: 999,
+        repo: { owner: "Azure", repo: "azure-rest-api-specs" },
+        payload: {
+          action: "completed",
+          workflow_run: {
+            id: 801,
+            name: "Swagger Avocado - Analyze Code",
+            event: "pull_request",
+            head_sha: fullGitSha,
+            conclusion: "success",
+            pull_requests: [{ number: 123 }],
+            repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+          },
+        },
+      } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
+
+      // Case 1: analyzer run is still in progress -> publishes pending without removing label.
+      {
+        const github = createMockGithub();
+        const core = createMockCore();
+        github.rest.pulls.get.mockResolvedValue({
+          data: {
+            state: "open",
+            head: { sha: fullGitSha },
+            base: { ref: "main", repo: { private: false } },
+            draft: false,
+            labels: [{ name: "typespec-suppressions-approved" }],
+          },
+        });
+        github.rest.issues.createComment.mockResolvedValue({ data: { id: 10 } });
+        github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+          data: {
+            workflow_runs: [
+              {
+                id: 903,
+                name: "TypeSpec Suppressions - Analyze Code",
+                event: "pull_request",
+                status: "in_progress",
+                conclusion: null,
+                updated_at: "2026-01-01T10:05:00Z",
+                html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/903",
+              },
+            ],
+          },
+        });
+
+        await summarizeChecks({ github, core, context });
+
+        expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+        expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+          expect.objectContaining({
+            context: "TypeSpec Suppressions",
+            state: "pending",
+          }),
+        );
+      }
+
+      // Case 2: event lookup fails during verification -> fails closed (failure) and still writes Next Steps.
+      {
+        const github = createMockGithub();
+        const core = createMockCore();
+        github.rest.pulls.get.mockResolvedValue({
+          data: {
+            state: "open",
+            head: { sha: fullGitSha },
+            base: { ref: "main", repo: { private: false } },
+            draft: false,
+            labels: [{ name: "typespec-suppressions-approved" }],
+          },
+        });
+        github.rest.issues.createComment.mockResolvedValue({ data: { id: 10 } });
+        github.rest.issues.listEvents.mockRejectedValue(new Error("events API error"));
+        github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+          data: {
+            workflow_runs: [
+              {
+                id: 904,
+                name: "TypeSpec Suppressions - Analyze Code",
+                event: "pull_request",
+                status: "completed",
+                conclusion: "failure",
+                updated_at: "2026-01-01T10:05:00Z",
+                html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/904",
+              },
+            ],
+          },
+        });
+        github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
+          data: { artifacts: [{ id: 2, name: "job-summary" }] },
+        });
+
+        await expect(summarizeChecks({ github, core, context })).rejects.toThrow(
+          "events API error",
+        );
+
+        expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+          expect.objectContaining({
+            context: "TypeSpec Suppressions",
+            state: "failure",
+          }),
+        );
+        expect(github.rest.issues.createComment).toHaveBeenCalledTimes(1);
+      }
+    });
   });
 });
 

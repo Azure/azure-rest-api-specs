@@ -333,8 +333,9 @@ function isStatusUnchanged(
   ) {
     return false;
   }
-  // Avoid rewriting a pending fallback status solely because this run has a newer run ID.
-  if (!desired.hasAnalyzerRun && desired.state === CommitStatusState.PENDING) {
+  // Avoid rewriting a fallback status (pending or label-overridden without an analyzer run)
+  // solely because this run has a newer run ID.
+  if (!desired.hasAnalyzerRun) {
     return true;
   }
   return (existing.target_url ?? "") === desired.target_url;

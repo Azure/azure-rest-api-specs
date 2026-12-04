@@ -450,6 +450,81 @@ describe("syncMonitoredStatusesImpl", () => {
     expect(retryResult).toEqual({ armSignoffRecheckNeeded: true, errors: [] });
   });
 
+  it("preserves existing fallback URL for label-overridden checks without an analyzer run", async () => {
+    github.rest.issues.listLabelsOnIssue.mockResolvedValue({
+      data: [{ name: "Approved-Avocado" }],
+    });
+    github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({ data: [] });
+    github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
+      data: {
+        statuses: [
+          {
+            context: "Swagger Avocado",
+            state: CommitStatusState.SUCCESS,
+            description: "Found label 'Approved-Avocado'",
+            target_url: "https://test.com/previous-summarize-run",
+          },
+        ],
+        total_count: 1,
+      },
+    });
+
+    const result = await syncMonitoredStatusesImpl({
+      owner: "test-owner",
+      repo: "test-repo",
+      head_sha: fullGitSha,
+      issue_number: 123,
+      target_url: "https://test.com/new-summarize-run",
+      github,
+      core,
+      checks: [AVOCADO_CHECK],
+      eventTargetedContexts: new Set(),
+    });
+
+    expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
+    expect(result).toEqual({ armSignoffRecheckNeeded: false, errors: [] });
+
+    // Once an analyzer run appears, the status upgrades its target_url to the analyzer report.
+    github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+      data: [
+        {
+          id: 55,
+          name: "Swagger Avocado - Analyze Code",
+          status: CheckStatus.COMPLETED,
+          conclusion: CheckConclusion.FAILURE,
+          updated_at: "2026-01-01",
+          html_url: "https://test.com/avocado-run",
+        },
+      ],
+    });
+    github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
+      data: [{ name: "job-summary" }],
+    });
+
+    const upgradedResult = await syncMonitoredStatusesImpl({
+      owner: "test-owner",
+      repo: "test-repo",
+      head_sha: fullGitSha,
+      issue_number: 123,
+      target_url: "https://test.com/new-summarize-run",
+      github,
+      core,
+      checks: [AVOCADO_CHECK],
+      eventTargetedContexts: new Set(),
+    });
+
+    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith({
+      owner: "test-owner",
+      repo: "test-repo",
+      sha: fullGitSha,
+      state: CommitStatusState.SUCCESS,
+      context: "Swagger Avocado",
+      description: "Found label 'Approved-Avocado'",
+      target_url: "https://test.com/avocado-run",
+    });
+    expect(upgradedResult).toEqual({ armSignoffRecheckNeeded: true, errors: [] });
+  });
+
   it("fails closed on unverified overrides and re-resolves failed job links on rerun attempt 2", async () => {
     github.rest.issues.listLabelsOnIssue.mockResolvedValue({
       data: [{ name: "typespec-suppressions-approved" }],

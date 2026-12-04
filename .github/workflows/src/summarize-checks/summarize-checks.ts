@@ -30,7 +30,7 @@ import type {
 // #region imports/constants
 import { execFile } from "../../../shared/src/exec.ts";
 import { isFullGitSha } from "../../../shared/src/git.ts";
-import { CheckConclusion, PER_PAGE_MAX } from "../../../shared/src/github.ts";
+import { CheckConclusion, CheckStatus, PER_PAGE_MAX } from "../../../shared/src/github.ts";
 import {
   details,
   escapeMarkdown,
@@ -59,13 +59,22 @@ import {
 import { statusBadge, type CommentStatus } from "./comment-status.ts";
 import { buildSdkBreakingChangesSummary, hasSdkBreakingChanges } from "./sdk-breaking-changes.ts";
 import { extractInputs } from "@azure-tools/github-core/context";
+import { removeLabelIfPresent } from "@azure-tools/github-core/label";
 import { TYPESPEC_SUPPRESSIONS_APPROVED_LABEL } from "../label.ts";
 import {
+  findLatestWorkflowRun,
   MONITORED_STATUS_CHECKS,
   selectChecksForEvent,
   shouldSyncStatusesForEvent,
   syncMonitoredStatusesImpl,
 } from "../set-status.ts";
+import {
+  downloadArtifactText,
+  shouldInvalidateSuppressionApproval,
+  TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME,
+  TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME,
+  type TypeSpecSuppressionsReport,
+} from "../typespec-suppressions/suppressions-comment.ts";
 import {
   ImpactAssessmentSchema,
   brChRevApproval,
@@ -329,6 +338,158 @@ function setOutputs(
   }
 }
 
+const TYPESPEC_SUPPRESSIONS_STATUS_CONTEXT = "TypeSpec Suppressions";
+
+/**
+ * Verifies that `typespec-suppressions-approved` is still valid for the current head SHA under
+ * the PR concurrency lock before `syncMonitoredStatusesImpl` can honor it as an override.
+ *
+ * Prevents a race where another workflow's unlocked `post-typespec-suppressions-comment` job
+ * has not yet removed (or just removed) a stale approval label after this run snapshotted the PR.
+ * Fails closed (`unverifiedOverride: true`) whenever analysis is incomplete or verification fails.
+ */
+async function verifyTypeSpecSuppressionApproval({
+  github,
+  core,
+  owner,
+  repo,
+  issueNumber,
+  workflowRuns,
+  currentLabels,
+  listRunArtifacts,
+}: {
+  github: GitHub;
+  core: Core;
+  owner: string;
+  repo: string;
+  issueNumber: number;
+  workflowRuns: WorkflowRuns;
+  currentLabels: readonly string[];
+  listRunArtifacts: (runId: number) => Promise<ReadonlyArray<RunArtifact>>;
+}): Promise<{ labels: string[]; unverifiedOverride: boolean; errors: Error[] }> {
+  const labels = [...currentLabels];
+  const latestRun = findLatestWorkflowRun(workflowRuns, TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME);
+
+  if (
+    !latestRun ||
+    latestRun.status !== CheckStatus.COMPLETED ||
+    latestRun.conclusion === CheckConclusion.CANCELLED
+  ) {
+    core.info(
+      `No completed non-cancelled TypeSpec Suppressions run is available for ${owner}/${repo}#${issueNumber}; deferring override approval.`,
+    );
+    return { labels, unverifiedOverride: true, errors: [] };
+  }
+
+  if (latestRun.conclusion === CheckConclusion.SUCCESS) {
+    return { labels, unverifiedOverride: false, errors: [] };
+  }
+
+  try {
+    const events = await github.paginate(github.rest.issues.listEvents, {
+      owner,
+      repo,
+      issue_number: issueNumber,
+      per_page: PER_PAGE_MAX,
+    });
+
+    let lastLabelEvent: "labeled" | "unlabeled" | undefined;
+    let latestApprovedAt: number | undefined;
+    for (const event of events) {
+      if (!("label" in event) || event.label?.name !== TYPESPEC_SUPPRESSIONS_APPROVED_LABEL) {
+        continue;
+      }
+      if (event.event === "labeled") {
+        lastLabelEvent = "labeled";
+        const timestamp = Date.parse(event.created_at);
+        latestApprovedAt = Number.isNaN(timestamp) ? undefined : timestamp;
+      } else if (event.event === "unlabeled") {
+        lastLabelEvent = "unlabeled";
+        latestApprovedAt = undefined;
+      }
+    }
+
+    if (lastLabelEvent === "unlabeled") {
+      core.info(
+        `${TYPESPEC_SUPPRESSIONS_APPROVED_LABEL} was removed after the initial PR snapshot on ${owner}/${repo}#${issueNumber}; skipping stale override.`,
+      );
+      return {
+        labels: labels.filter((label) => label !== TYPESPEC_SUPPRESSIONS_APPROVED_LABEL),
+        unverifiedOverride: false,
+        errors: [],
+      };
+    }
+
+    const latestRunTimestamp = Date.parse(latestRun.updated_at);
+    if (
+      lastLabelEvent === "labeled" &&
+      latestApprovedAt !== undefined &&
+      !Number.isNaN(latestRunTimestamp) &&
+      latestApprovedAt > latestRunTimestamp
+    ) {
+      return { labels, unverifiedOverride: false, errors: [] };
+    }
+
+    const artifacts = await listRunArtifacts(latestRun.id);
+    if (
+      !artifacts.some((artifact) => artifact.name === TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME)
+    ) {
+      core.warning(
+        `TypeSpec suppressions report artifact unavailable for run ${latestRun.id}; failing closed on override approval.`,
+      );
+      return { labels, unverifiedOverride: true, errors: [] };
+    }
+
+    const reportContent = await downloadArtifactText(
+      github,
+      core,
+      owner,
+      repo,
+      latestRun.id,
+      TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME,
+    );
+    const report = JSON.parse(reportContent) as TypeSpecSuppressionsReport;
+    const invalidateApproval = await shouldInvalidateSuppressionApproval(
+      github,
+      core,
+      owner,
+      repo,
+      issueNumber,
+      latestRun,
+      report,
+    );
+
+    if (invalidateApproval) {
+      core.info(
+        `Removing stale ${TYPESPEC_SUPPRESSIONS_APPROVED_LABEL} label under the PR lock on ${owner}/${repo}#${issueNumber}.`,
+      );
+      await removeLabelIfPresent(
+        github,
+        owner,
+        repo,
+        issueNumber,
+        TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+      );
+      return {
+        labels: labels.filter((label) => label !== TYPESPEC_SUPPRESSIONS_APPROVED_LABEL),
+        unverifiedOverride: false,
+        errors: [],
+      };
+    }
+
+    core.info(
+      `Preserving ${TYPESPEC_SUPPRESSIONS_APPROVED_LABEL} because approval-relevant suppressions did not change on ${owner}/${repo}#${issueNumber}.`,
+    );
+    return { labels, unverifiedOverride: false, errors: [] };
+  } catch (error) {
+    const err = error instanceof Error ? error : new Error(String(error));
+    core.error(
+      `Failed to verify ${TYPESPEC_SUPPRESSIONS_APPROVED_LABEL} on ${owner}/${repo}#${issueNumber}: ${err.message}`,
+    );
+    return { labels, unverifiedOverride: true, errors: [err] };
+  }
+}
+
 export default async function summarizeChecks({
   github,
   context,
@@ -444,11 +605,28 @@ export default async function summarizeChecks({
       }
     }
 
-    const currentLabels = pr.labels.map((label) =>
-      typeof label === "string" ? label : label.name,
-    );
+    let currentLabels = pr.labels.map((label) => (typeof label === "string" ? label : label.name));
+    const unverifiedOverrideContexts = new Set<string>();
 
     if (shouldReconcile && workflowRuns) {
+      if (currentLabels.includes(TYPESPEC_SUPPRESSIONS_APPROVED_LABEL)) {
+        const verification = await verifyTypeSpecSuppressionApproval({
+          github,
+          core,
+          owner,
+          repo,
+          issueNumber: issue_number,
+          workflowRuns,
+          currentLabels,
+          listRunArtifacts,
+        });
+        currentLabels = verification.labels;
+        deferredErrors.push(...verification.errors);
+        if (verification.unverifiedOverride) {
+          unverifiedOverrideContexts.add(TYPESPEC_SUPPRESSIONS_STATUS_CONTEXT);
+        }
+      }
+
       const eventTargetedContexts = isStaleEventSha
         ? new Set<string>()
         : new Set(selectChecksForEvent(context).map((check) => check.requiredStatusName));
@@ -464,6 +642,7 @@ export default async function summarizeChecks({
           checks: MONITORED_STATUS_CHECKS,
           eventTargetedContexts,
           armSignoffEligible: true,
+          unverifiedOverrideContexts,
           prLabels: currentLabels,
           workflowRuns,
           listRunArtifacts,
