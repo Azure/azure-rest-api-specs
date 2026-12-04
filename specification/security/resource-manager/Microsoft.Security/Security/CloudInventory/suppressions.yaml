@@ -1,0 +1,8 @@
+- tool: TypeSpecValidation
+  paths:
+    - "."
+    - "tspconfig.yaml"
+  rules:
+    - "FolderStructure"
+    - "SdkTspConfigValidation"
+  reason: Microsoft.Security brownfield TypeSpec sub-projects coexist in sub-folders and emit OpenAPI Swagger only.
