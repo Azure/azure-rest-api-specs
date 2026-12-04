@@ -3943,9 +3943,9 @@
         "traceRetentionInDays": {
           "type": "integer",
           "format": "int32",
-          "description": "The number of days for which the traces are retained. Value must be between 4 and 730 days.",
-          "minimum": 4,
-          "maximum": 730
+          "description": "The number of days for which the traces are retained. The only supported value is 30; configurable trace retention is being retired.",
+          "minimum": 30,
+          "maximum": 30
         },
         "traceMetricsState": {
           "$ref": "#/definitions/TraceMetricsState",
