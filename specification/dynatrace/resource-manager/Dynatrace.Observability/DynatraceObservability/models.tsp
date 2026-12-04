@@ -22,6 +22,19 @@ namespace Dynatrace.Observability;
 scalar SecretIngestionKey extends string;
 
 /**
+ * Shorthand for setting length limit, used by the 2021-06-01-preview API version.
+ */
+@minLength(5)
+@maxLength(50)
+scalar MediumString extends string;
+
+/**
+ * A read-only string, used by the 2021-06-01-preview API version.
+ */
+@extension("readOnly", true)
+scalar ReadOnlyString extends string;
+
+/**
  * Indicates whether metrics are being sent.
  */
 union SendingMetricsStatus {
@@ -209,7 +222,9 @@ union MarketplaceSubscriptionStatus {
   Active: "Active",
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FixME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   Suspended: "Suspended",
+
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FixME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @added(Versions.v2024_04_24_preview)
   Unsubscribed: "Unsubscribed",
 }
 
@@ -259,7 +274,9 @@ union ManagedIdentityType {
   SystemAssigned: "SystemAssigned",
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FixME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   UserAssigned: "UserAssigned",
+
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FixME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @added(Versions.v2022_10_01_preview)
   SystemAndUserAssigned: "SystemAndUserAssigned",
 }
 
@@ -309,7 +326,9 @@ union MonitoringType {
   CLOUD_INFRASTRUCTURE: "CLOUD_INFRASTRUCTURE",
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FixME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   FULL_STACK: "FULL_STACK",
+
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FixME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @added(Versions.v2024_04_24_preview)
   DISCOVERY: "DISCOVERY",
 }
 
@@ -505,6 +524,7 @@ model MonitoringTagRulesProperties {
   /**
    * Set of rules for sending metrics for the Monitor resource.
    */
+  @added(Versions.v2022_10_01_preview)
   metricRules?: MetricRules;
 
   /**
@@ -754,6 +774,7 @@ model MonitorProperties {
   /**
    * Marketplace resource autorenew flag
    */
+  @added(Versions.v2023_09_20_preview)
   marketplaceSaasAutoRenew?: MarketplaceSaasAutoRenew;
 
   /**
@@ -818,6 +839,7 @@ model DynatraceEnvironmentProperties {
   /**
    * User id
    */
+  @typeChangedFrom(Versions.v2022_10_01_preview, ReadOnlyString)
   userId?: string;
 
   /**
@@ -833,6 +855,7 @@ model DynatraceEnvironmentProperties {
   /**
    * The details of a Dynatrace single sign-on.
    */
+  @added(Versions.v2022_10_01_preview)
   singleSignOnProperties?: DynatraceSingleSignOnProperties;
 }
 
@@ -891,16 +914,19 @@ model AccountInfo {
   /**
    * Account Id of the account this environment is linked to
    */
+  @typeChangedFrom(Versions.v2022_10_01_preview, ReadOnlyString)
   accountId?: string;
 
   /**
    * Region in which the account is created
    */
+  @typeChangedFrom(Versions.v2022_10_01_preview, ReadOnlyString)
   regionId?: string;
 
   /**
    * Name of the customer account / company
    */
+  @added(Versions.v2023_11_24_preview)
   companyName?: string;
 }
 
@@ -911,6 +937,7 @@ model EnvironmentInfo {
   /**
    * Id of the environment created
    */
+  @typeChangedFrom(Versions.v2022_10_01_preview, ReadOnlyString)
   environmentId?: string;
 
   /**
@@ -921,18 +948,21 @@ model EnvironmentInfo {
   /**
    * Ingestion endpoint used for sending logs
    */
+  @typeChangedFrom(Versions.v2022_10_01_preview, ReadOnlyString)
   logsIngestionEndpoint?: string;
 
   /**
    * Landing URL for Dynatrace environment
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @added(Versions.v2022_10_01_preview)
   landingURL?: string;
 
   /**
    * API URL for Dynatrace environment API endpoints
    */
   #suppress "@azure-tools/typespec-client-generator-core/csharp-no-url-suffix" "Name kept for backward compatibility"
+  @added(Versions.v2024_04_24)
   apiUrl?: string;
 }
 
@@ -975,11 +1005,13 @@ model UserInfo {
   /**
    * First Name of the user
    */
+  @typeChangedFrom(Versions.v2022_10_01_preview, MediumString)
   firstName?: string;
 
   /**
    * Last Name of the user
    */
+  @typeChangedFrom(Versions.v2022_10_01_preview, MediumString)
   lastName?: string;
 
   /**
@@ -1025,16 +1057,19 @@ model PlanData {
   /**
    * different usage type like PAYG/COMMITTED. this could be enum
    */
+  @typeChangedFrom(Versions.v2022_10_01_preview, MediumString)
   usageType?: string;
 
   /**
    * different billing cycles like MONTHLY/WEEKLY. this could be enum
    */
+  @typeChangedFrom(Versions.v2022_10_01_preview, MediumString)
   billingCycle?: string;
 
   /**
    * plan id as published by Dynatrace
    */
+  @typeChangedFrom(Versions.v2022_10_01_preview, MediumString)
   planDetails?: string;
 
   /**
@@ -1075,12 +1110,14 @@ model IdentityProperties {
   /**
    * The type of managed identity assigned to this resource.
    */
+  @madeRequired(Versions.v2022_10_01_preview)
   type: ManagedIdentityType;
 
   /**
    * The identities assigned to this resource by the user.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "FixME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @added(Versions.v2022_10_01_preview)
   userAssignedIdentities?: Record<UserAssignedIdentity>;
 }
 
@@ -1096,13 +1133,45 @@ model MonitorResourceUpdate {
   tags?: Record<string>;
 
   /**
+   * Status of the monitor.
+   */
+  @removed(Versions.v2022_10_01_preview)
+  monitoringStatus?: MonitoringStatus;
+
+  /**
+   * Marketplace subscription status.
+   */
+  @removed(Versions.v2022_10_01_preview)
+  marketplaceSubscriptionStatus?: MarketplaceSubscriptionStatus;
+
+  /**
+   * Properties of the Dynatrace environment.
+   */
+  @removed(Versions.v2022_10_01_preview)
+  dynatraceEnvironmentProperties?: DynatraceEnvironmentProperties;
+
+  /**
+   * User info.
+   */
+  @removed(Versions.v2022_10_01_preview)
+  userInfo?: UserInfo;
+
+  /**
+   * Billing plan information.
+   */
+  @removed(Versions.v2022_10_01_preview)
+  planData?: PlanData;
+
+  /**
    * The set of properties that can be updated in a PATCH request to a monitor resource.
    */
+  @added(Versions.v2023_08_14_preview)
   properties?: MonitorUpdateProperties;
 
   /**
    * The managed service identities assigned to this resource.
    */
+  @added(Versions.v2024_04_24_preview)
   identity?: Azure.ResourceManager.CommonTypes.ManagedServiceIdentity;
 }
 
@@ -1209,6 +1278,7 @@ model MarketplaceSaaSResourceDetailsResponse {
   /**
    * Name of the Marketplace SaaS Resource
    */
+  @added(Versions.v2023_09_20_preview)
   marketplaceSaaSResourceName?: string;
 }
 
@@ -1566,4 +1636,64 @@ model SaaSResourceDetailsResponse
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "SaaS is the standard abbreviation for Software as a Service"
   saaSGuid?: string;
+}
+
+/**
+ * Updatable properties of TagRule.
+ */
+@removed(Versions.v2022_10_01_preview)
+model TagRuleUpdate {
+  /**
+   * Set of rules for sending logs for the Monitor resource.
+   */
+  logRules?: LogRules;
+}
+
+/**
+ * Dynatrace account API Key
+ */
+@removed(Versions.v2022_10_01_preview)
+model AccountInfoSecure {
+  /**
+   * Account Id of the account this environment is linked to
+   */
+  @visibility(Lifecycle.Read)
+  accountId?: string;
+
+  /**
+   * API Key of the user account
+   */
+  @visibility(Lifecycle.Read)
+  @secret
+  apiKey?: string;
+
+  /**
+   * Region in which the account is created
+   */
+  @visibility(Lifecycle.Read)
+  regionId?: string;
+}
+
+/**
+ * The request is unauthorized. Returned by API versions before 2024-04-24-preview.
+ */
+@removed(Versions.v2024_04_24_preview)
+model UnauthorizedNoBody {
+  /**
+   * The status code.
+   */
+  @statusCode
+  _: 401;
+}
+
+/**
+ * The requested resource was not found. Returned by API versions before 2024-04-24-preview.
+ */
+@removed(Versions.v2024_04_24_preview)
+model NotFoundNoBody {
+  /**
+   * The status code.
+   */
+  @statusCode
+  _: 404;
 }

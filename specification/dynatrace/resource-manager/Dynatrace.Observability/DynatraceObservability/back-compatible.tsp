@@ -21,6 +21,7 @@ using Dynatrace.Observability;
   MonitorResources.listMonitoredResources::parameters.body,
   "request"
 );
+@@clientLocation(MonitorResources.getAccountCredentials, "Monitors");
 @@clientLocation(MonitorResources.getVMHostPayload, "Monitors");
 @@clientLocation(MonitorResources.manageAgentInstallation, "Monitors");
 @@clientName(

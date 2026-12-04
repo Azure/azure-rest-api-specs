@@ -38,8 +38,64 @@ namespace Dynatrace.Observability;
  */
 enum Versions {
   /**
+   * The 2021-06-01-preview API version.
+   */
+  v2021_06_01_preview: "2021-06-01-preview",
+
+  /**
+   * The 2022-10-01-preview API version.
+   */
+  v2022_10_01_preview: "2022-10-01-preview",
+
+  /**
+   * The 2023-03-01-preview API version.
+   */
+  v2023_03_01_preview: "2023-03-01-preview",
+
+  /**
+   * The 2023-04-20-preview API version.
+   */
+  v2023_04_20_preview: "2023-04-20-preview",
+
+  /**
+   * The 2023-08-14-preview API version.
+   */
+  v2023_08_14_preview: "2023-08-14-preview",
+
+  /**
+   * The 2023-08-22-preview API version.
+   */
+  v2023_08_22_preview: "2023-08-22-preview",
+
+  /**
+   * The 2023-09-12-preview API version.
+   */
+  v2023_09_12_preview: "2023-09-12-preview",
+
+  /**
+   * The 2023-09-20-preview API version.
+   */
+  v2023_09_20_preview: "2023-09-20-preview",
+
+  /**
+   * The 2023-11-11-preview API version.
+   */
+  v2023_11_11_preview: "2023-11-11-preview",
+
+  /**
+   * The 2023-11-24-preview API version.
+   */
+  v2023_11_24_preview: "2023-11-24-preview",
+
+  /**
+   * The 2024-04-24-preview API version.
+   */
+  v2024_04_24_preview: "2024-04-24-preview",
+
+  /**
    * The 2024-04-24 API version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/version-progression" "2024-04-24-preview and 2024-04-24 are both existing API versions already deployed by the service; they are published here to keep the public spec in sync with the service."
   v2024_04_24: "2024-04-24",
 
   /**

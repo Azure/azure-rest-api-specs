@@ -20,6 +20,7 @@ interface MonitorsOperationGroup {
   /**
    * Get the total number of connected resources for the given marketplace subscription Id
    */
+  @added(Versions.v2023_09_20_preview)
   @autoRoute
   getAllConnectedResourcesCount is ArmProviderActionSync<
     Request = MarketplaceSubscriptionIdRequest,
@@ -31,6 +32,7 @@ interface MonitorsOperationGroup {
    * Get Marketplace SaaS resource details
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FixME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @added(Versions.v2023_03_01_preview)
   @autoRoute
   getMarketplaceSaaSResourceDetails is ArmProviderActionSync<
     Request = MarketplaceSaaSResourceDetailsRequest,
@@ -58,6 +60,7 @@ interface SaaSOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FixME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2023_09_20_preview)
 interface CreationSupportedOperationGroup {
   /**
    * Informs if the current subscription is being already monitored for selected Dynatrace environment.
@@ -96,3 +99,12 @@ interface CreationSupportedOperationGroup {
     }
   >;
 }
+
+@@returnTypeChangedFrom(
+  MonitorsOperationGroup.getMarketplaceSaaSResourceDetails,
+  Versions.v2024_04_24_preview,
+
+    | ArmResponse<MarketplaceSaaSResourceDetailsResponse>
+    | NotFoundNoBody
+    | ErrorResponse
+);

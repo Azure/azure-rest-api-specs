@@ -5,49 +5,16 @@
   path: ./stable/2023-04-27/*.json
   reason: Brownfield service not ready to migrate
 - tool: TypeSpecRequirement
-  path: ./preview/2021-06-01-preview/*.json
-  reason: Brownfield service not ready to migrate
-- tool: TypeSpecRequirement
   path: ./preview/2021-09-01-preview/*.json
-  reason: Brownfield service not ready to migrate
-- tool: TypeSpecRequirement
-  path: ./preview/2022-10-01-preview/*.json
-  reason: Brownfield service not ready to migrate
-- tool: TypeSpecRequirement
-  path: ./preview/2023-03-01-preview/*.json
-  reason: Brownfield service not ready to migrate
-- tool: TypeSpecRequirement
-  path: ./preview/2023-04-20-preview/*.json
-  reason: Brownfield service not ready to migrate
-- tool: TypeSpecRequirement
-  path: ./preview/2023-08-14-preview/*.json
-  reason: Brownfield service not ready to migrate
-- tool: TypeSpecRequirement
-  path: ./preview/2023-08-22-preview/*.json
-  reason: Brownfield service not ready to migrate
-- tool: TypeSpecRequirement
-  path: ./preview/2023-09-12-preview/*.json
-  reason: Brownfield service not ready to migrate
-- tool: TypeSpecRequirement
-  path: ./preview/2023-09-20-preview/*.json
-  reason: Brownfield service not ready to migrate
-- tool: TypeSpecRequirement
-  path: ./preview/2023-11-11-preview/*.json
-  reason: Brownfield service not ready to migrate
-- tool: TypeSpecRequirement
-  path: ./preview/2023-11-24-preview/*.json
-  reason: Brownfield service not ready to migrate
-- tool: TypeSpecRequirement
-  path: ./preview/2024-04-24-preview/*.json
   reason: Brownfield service not ready to migrate
 - tool: SpecChangePolicies
   rules: [MultipleNewApiVersions]
   paths:
     - .
   reason: >
-    This PR publishes existing Dynatrace.Observability preview API versions
-    (2025-11-03-preview, 2026-01-07-preview, 2026-10-23-preview) that already
-    shipped from the private RPSaaSMaster branch. SDKs should be generated from
-    the latest version, 2026-10-23-preview, which is a superset of the earlier
-    previews; generating from 2025-11-03-preview first would omit SaaS linking,
-    ingestion properties, Smartscape and migration discovery.
+    This PR publishes existing Dynatrace.Observability API versions that already
+    shipped from the private RPSaaSMaster branch (historical previews converted to
+    TypeSpec, plus 2025-11-03-preview, 2026-01-07-preview and 2026-10-23-preview).
+    SDKs should be generated from the latest version, 2026-10-23-preview, which is
+    a superset of the earlier previews; generating from the oldest new version
+    would omit most of the current API surface.
