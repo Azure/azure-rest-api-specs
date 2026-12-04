@@ -59,6 +59,38 @@ permissions:
   contents: read # for actions/checkout
 
 jobs:
+  resolve-pr:
+    name: "Resolve PR Target"
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request_target' && github.event.pull_request.state == 'open') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'skipped')
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      issues: read
+      pull-requests: read
+    outputs:
+      issue_number: ${{ steps.resolve.outputs.issue_number }}
+      head_sha: ${{ steps.resolve.outputs.head_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+
+      - id: resolve
+        name: Resolve PR number and head SHA
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { resolveSummarizeChecksTarget } =
+              await import('${{ github.workspace }}/.github/workflows/src/summarize-checks/resolve-target.ts');
+            await resolveSummarizeChecksTarget({ github, context, core });
+
   post-typespec-suppressions-comment:
     name: Post TypeSpec Suppressions Comment
     # Runs before run-summarize-checks on TypeSpec Suppressions updates so stale
@@ -97,7 +129,10 @@ jobs:
             await postSuppressionsResults({ github, context, core });
 
   run-summarize-checks:
-    needs: post-typespec-suppressions-comment
+    needs: [resolve-pr, post-typespec-suppressions-comment]
+    concurrency:
+      group: summarize-checks-pr-${{ needs.resolve-pr.outputs.issue_number }}
+      cancel-in-progress: false
     permissions:
       actions: read
       contents: read
@@ -112,9 +147,7 @@ jobs:
       arm_signoff_recheck_needed: ${{ steps.sync-statuses.outputs.arm_signoff_recheck_needed }}
     if: >-
       !cancelled() &&
-      (github.event_name == 'workflow_dispatch' ||
-       (github.event_name == 'pull_request_target' && github.event.pull_request.state == 'open') ||
-       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'skipped'))
+      needs.resolve-pr.outputs.issue_number != ''
     name: "Summarize Checks"
     runs-on: ubuntu-slim
     timeout-minutes: 10
@@ -163,6 +196,9 @@ jobs:
       - id: summarize-checks
         name: Summarize Checks
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          RESOLVED_ISSUE_NUMBER: ${{ needs.resolve-pr.outputs.issue_number }}
+          RESOLVED_HEAD_SHA: ${{ needs.resolve-pr.outputs.head_sha }}
         with:
           script: |
             const { default: summarizeChecks } =
