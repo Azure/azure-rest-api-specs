@@ -123,7 +123,7 @@ async function readResponseTextWithLimit(response: Response, maxBytes?: number):
   return new TextDecoder().decode(await readResponseBytesWithLimit(response, maxBytes));
 }
 
-async function readResponseBytesWithLimit(
+export async function readResponseBytesWithLimit(
   response: Response,
   maxBytes?: number,
 ): Promise<Uint8Array> {
