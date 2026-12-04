@@ -288,7 +288,7 @@ describe("ARM API review workflow", () => {
     it("resolves a label-removal re-review without waiting for the queue label", async () => {
       const harness = createResolverHarness(resolverScript, {
         value: "44499",
-        eventName: "pull_request_target",
+        eventName: "pull_request",
         payload: { action: "unlabeled", label: { name: "ARMChangesRequested" } },
       });
       harness.get.mockResolvedValue({
@@ -503,7 +503,7 @@ describe("ARM API review workflow", () => {
     expect(source).toContain("github.event.comment.body == '/arm-review'");
     expect(source).not.toContain("contains(github.event.comment.body, '/arm-review')");
     expect(source).toContain('bots: ["github-actions[bot]"]');
-    expect(source).toContain("status-comment: true");
+    expect(source).toContain("status-comment:\n    pull-requests: false");
     expect(source).toContain(`run-name: "ARM API Review #${TARGET_EXPRESSION}`);
 
     expect(compiled).toContain('GH_AW_ALLOWED_BOTS: "github-actions[bot]"');
@@ -511,10 +511,11 @@ describe("ARM API review workflow", () => {
     expect(compiled).toContain("- name: Update reaction comment with completion status");
     expect(parse(compiled)).toMatchObject({
       on: {
+        pull_request: { types: ["labeled", "unlabeled"] },
         workflow_dispatch: { inputs: { head_sha: { required: false } } },
       },
     });
-    expect(compiled).not.toMatch(/^ {2}(push|pull_request|workflow_run):$/m);
+    expect(compiled).not.toMatch(/^ {2}(push|pull_request_target|workflow_run):$/m);
     for (const workflow of [source, compiled]) {
       expect(workflow).not.toContain("github.event.action == 'synchronize'");
       expect(workflow).not.toContain("github.event.action == 'opened'");
@@ -527,7 +528,7 @@ describe("ARM API review workflow", () => {
     const statusCommentEnd = compiled.indexOf("\n      - name:", statusCommentStart + 1);
     const statusCommentStep = compiled.slice(statusCommentStart, statusCommentEnd);
     expect(statusCommentStep).toContain("github.event_name == 'issue_comment'");
-    expect(statusCommentStep).not.toContain("pull_request_target");
+    expect(statusCommentStep).not.toContain("github.event_name == 'pull_request'");
     expect(statusCommentStep).not.toContain("workflow_dispatch");
   });
 
