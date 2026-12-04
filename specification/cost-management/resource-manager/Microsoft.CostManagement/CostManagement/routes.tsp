@@ -10,39 +10,11 @@ import "@typespec/openapi";
 
 using TypeSpec.Rest;
 using TypeSpec.Http;
-using Azure.ClientGenerator.Core;
 using Azure.ResourceManager;
 using TypeSpec.OpenAPI;
 using TypeSpec.Versioning;
 
 namespace Microsoft.CostManagement;
-
-const BenefitUtilizationGrainParameterXmsEnum = #{
-  name: "GrainParameter",
-  modelAsString: true,
-  values: #[
-    #{
-      name: "Hourly",
-      value: "Hourly",
-      description: "Hourly grain corresponds to value per hour.",
-    },
-    #{
-      name: "Daily",
-      value: "Daily",
-      description: "Daily grain corresponds to value per day.",
-    },
-    #{
-      name: "Monthly",
-      value: "Monthly",
-      description: "Monthly grain corresponds to value per month.",
-    },
-    #{
-      name: "FullTerm",
-      value: "FullTerm",
-      description: "FullTerm grain corresponds to value for the full term.",
-    }
-  ],
-};
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 interface CostAllocationRulesOperationGroup {
@@ -167,18 +139,8 @@ interface BenefitUtilizationSummariesOperationGroup {
     /**
      * Grain.
      */
-    @removed(Versions.v2026_08_01)
     @query("grainParameter")
     grainParameter?: GrainParameter,
-
-    /**
-     * Grain.
-     */
-    @added(Versions.v2026_08_01)
-    @extension("x-ms-enum", BenefitUtilizationGrainParameterXmsEnum)
-    @clientName("grainParameter")
-    @query("grainParameter")
-    benefitUtilizationGrainParameter?: BenefitUtilizationGrainParameter,
 
     /**
      * Supports filtering by properties/benefitId, properties/benefitOrderId and properties/usageDate.
@@ -229,18 +191,8 @@ interface BenefitUtilizationSummariesOperationGroup {
     /**
      * Grain.
      */
-    @removed(Versions.v2026_08_01)
     @query("grainParameter")
     grainParameter?: GrainParameter,
-
-    /**
-     * Grain.
-     */
-    @added(Versions.v2026_08_01)
-    @extension("x-ms-enum", BenefitUtilizationGrainParameterXmsEnum)
-    @clientName("grainParameter")
-    @query("grainParameter")
-    benefitUtilizationGrainParameter?: BenefitUtilizationGrainParameter,
 
     /**
      * Supports filtering by properties/benefitId, properties/benefitOrderId and properties/usageDate.

@@ -4782,7 +4782,8 @@
             "enum": [
               "Hourly",
               "Daily",
-              "Monthly"
+              "Monthly",
+              "FullTerm"
             ],
             "x-ms-enum": {
               "name": "GrainParameter",
@@ -4796,12 +4797,17 @@
                 {
                   "name": "Daily",
                   "value": "Daily",
-                  "description": "Hourly grain corresponds to value per day."
+                  "description": "Daily grain corresponds to value per day."
                 },
                 {
                   "name": "Monthly",
                   "value": "Monthly",
-                  "description": "Hourly grain corresponds to value per month."
+                  "description": "Monthly grain corresponds to value per month."
+                },
+                {
+                  "name": "FullTerm",
+                  "value": "FullTerm",
+                  "description": "FullTerm grain corresponds to value for the full term."
                 }
               ]
             }
@@ -4928,7 +4934,8 @@
             "enum": [
               "Hourly",
               "Daily",
-              "Monthly"
+              "Monthly",
+              "FullTerm"
             ],
             "x-ms-enum": {
               "name": "GrainParameter",
@@ -4942,12 +4949,17 @@
                 {
                   "name": "Daily",
                   "value": "Daily",
-                  "description": "Hourly grain corresponds to value per day."
+                  "description": "Daily grain corresponds to value per day."
                 },
                 {
                   "name": "Monthly",
                   "value": "Monthly",
-                  "description": "Hourly grain corresponds to value per month."
+                  "description": "Monthly grain corresponds to value per month."
+                },
+                {
+                  "name": "FullTerm",
+                  "value": "FullTerm",
+                  "description": "FullTerm grain corresponds to value for the full term."
                 }
               ]
             }
@@ -5837,42 +5849,6 @@
           "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/Resource"
         }
       ]
-    },
-    "BenefitUtilizationGrainParameter": {
-      "type": "string",
-      "description": "Grain supported for benefit utilization summaries at billing scopes.",
-      "enum": [
-        "Hourly",
-        "Daily",
-        "Monthly",
-        "FullTerm"
-      ],
-      "x-ms-enum": {
-        "name": "BenefitUtilizationGrainParameter",
-        "modelAsString": true,
-        "values": [
-          {
-            "name": "Hourly",
-            "value": "Hourly",
-            "description": "Hourly grain corresponds to value per hour."
-          },
-          {
-            "name": "Daily",
-            "value": "Daily",
-            "description": "Daily grain corresponds to value per day."
-          },
-          {
-            "name": "Monthly",
-            "value": "Monthly",
-            "description": "Monthly grain corresponds to value per month."
-          },
-          {
-            "name": "FullTerm",
-            "value": "FullTerm",
-            "description": "FullTerm grain corresponds to value for the full term."
-          }
-        ]
-      }
     },
     "BenefitUtilizationSummariesListResult": {
       "type": "object",
@@ -8709,12 +8685,12 @@
           {
             "name": "Daily",
             "value": "Daily",
-            "description": "Hourly grain corresponds to value per day."
+            "description": "Daily grain corresponds to value per day."
           },
           {
             "name": "Monthly",
             "value": "Monthly",
-            "description": "Hourly grain corresponds to value per month."
+            "description": "Monthly grain corresponds to value per month."
           },
           {
             "name": "FullTerm",
@@ -8729,7 +8705,8 @@
       "enum": [
         "Hourly",
         "Daily",
-        "Monthly"
+        "Monthly",
+        "FullTerm"
       ],
       "x-ms-enum": {
         "name": "GrainParameter",
@@ -8743,12 +8720,17 @@
           {
             "name": "Daily",
             "value": "Daily",
-            "description": "Hourly grain corresponds to value per day."
+            "description": "Daily grain corresponds to value per day."
           },
           {
             "name": "Monthly",
             "value": "Monthly",
-            "description": "Hourly grain corresponds to value per month."
+            "description": "Monthly grain corresponds to value per month."
+          },
+          {
+            "name": "FullTerm",
+            "value": "FullTerm",
+            "description": "FullTerm grain corresponds to value for the full term."
           }
         ]
       }

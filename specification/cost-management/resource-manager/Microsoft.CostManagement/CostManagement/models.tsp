@@ -130,12 +130,12 @@ union Grain {
   Hourly: "Hourly",
 
   /**
-   * Hourly grain corresponds to value per day.
+   * Daily grain corresponds to value per day.
    */
   Daily: "Daily",
 
   /**
-   * Hourly grain corresponds to value per month.
+   * Monthly grain corresponds to value per month.
    */
   Monthly: "Monthly",
 
@@ -224,29 +224,6 @@ union GrainParameter {
   Hourly: "Hourly",
 
   /**
-   * Hourly grain corresponds to value per day.
-   */
-  Daily: "Daily",
-
-  /**
-   * Hourly grain corresponds to value per month.
-   */
-  Monthly: "Monthly",
-}
-
-/**
- * Grain supported for benefit utilization summaries at billing scopes.
- */
-@added(Versions.v2026_08_01)
-union BenefitUtilizationGrainParameter {
-  string,
-
-  /**
-   * Hourly grain corresponds to value per hour.
-   */
-  Hourly: "Hourly",
-
-  /**
    * Daily grain corresponds to value per day.
    */
   Daily: "Daily",
@@ -259,6 +236,7 @@ union BenefitUtilizationGrainParameter {
   /**
    * FullTerm grain corresponds to value for the full term.
    */
+  @added(Versions.v2026_08_01)
   FullTerm: "FullTerm",
 }
 
