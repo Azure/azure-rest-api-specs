@@ -57,6 +57,7 @@ interface TelephonyCampaigns {
       @path
       campaign_name: TelephonyCampaignName;
 
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @doc("Retry key: matching submitted inputs and original If-Match replay the saved monitor before current-state checks. Conflicting reuse returns 409 operation_id_conflict; retained creation keys after deletion return 409 campaign_deleted.")
       @header("Operation-Id")
       operationId?: TelephonyCampaignOperationId;
@@ -159,6 +160,7 @@ interface TelephonyCampaigns {
       @header("If-Match")
       if_match: Azure.Core.eTag;
 
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @doc("Optional retry key, generated if omitted. Original If-Match/key replays 202 even after deletion/name reuse, never touching a replacement; conflicts return 409. Failed cancellation needs a fresh key/current token.")
       @header("Operation-Id")
       operationId?: TelephonyCampaignOperationId;
@@ -202,6 +204,7 @@ interface TelephonyCampaigns {
       @header("If-Match")
       if_match: Azure.Core.eTag;
 
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @doc("Optional retry key. Original If-Match/key replays 202 even after deletion/name reuse, never touching a new instance; conflicts return 409. Failed cleanup needs a fresh key/current token.")
       @header("Operation-Id")
       operationId?: TelephonyCampaignOperationId;

@@ -26,6 +26,7 @@ scalar VoiceAgentHandoffId extends string;
 @pattern("^(?:\\$entrypoint|[a-z][a-z0-9_-]{0,63})$")
 scalar VoiceAgentHandoffNodeReference extends string;
 
+#suppress "@azure-tools/typespec-foundry-core/extensible-output-union" "Back compat: Existing closed union; adding a string variant would change generated SDK types."
 @doc("Whether Voice Live automatically starts a response after a handoff target becomes active.")
 @extension("x-ms-foundry-meta", VoiceAgentHandoffRequiredPreview)
 union VoiceAgentHandoffTargetResponse {
@@ -33,6 +34,7 @@ union VoiceAgentHandoffTargetResponse {
   none: "none",
 }
 
+#suppress "@azure-tools/typespec-foundry-core/extensible-output-union" "Back compat: Existing closed union; adding a string variant would change generated SDK types."
 @doc("Reasoning effort applied by a compatible handoff-node model.")
 @extension("x-ms-foundry-meta", VoiceAgentHandoffRequiredPreview)
 union VoiceAgentHandoffReasoningEffort {
@@ -118,6 +120,7 @@ model InlineVoiceSubagent {
   @doc("Subagent-specific instructions. With default inheritance, non-empty instructions follow the original top-level instructions. Omission, null, or an empty string adds nothing after that base. With inheritance disabled, only this value applies.")
   instructions?: string | null;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Whether the subagent inherits the original top-level instructions before applying its own non-empty instructions. Defaults to true; set to false to opt out.")
   inherit_base_instructions?: boolean = true;
 

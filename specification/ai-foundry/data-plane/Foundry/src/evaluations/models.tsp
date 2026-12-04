@@ -12,9 +12,11 @@ model EvaluatorConfiguration {
   @doc("Identifier of the evaluator.")
   id: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Initialization parameters of the evaluator.")
   initParams?: Record<unknown>;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Data parameters of the evaluator.")
   dataMapping?: Record<string>;
 }
@@ -50,6 +52,7 @@ model Evaluation {
   @doc("Data for evaluation.")
   data: InputData;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Display Name for evaluation. It helps to find the evaluation easily in AI Foundry. It does not need to be unique.")
   displayName?: string;
 
@@ -79,9 +82,11 @@ model AgentEvaluationSamplingConfiguration {
   @doc("Name of the sampling strategy.")
   name: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Percentage of sampling per hour (0-100).")
   samplingPercent: float32;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Maximum request rate per hour (0 to 1000).")
   maxRequestRate: float32;
 }
@@ -89,6 +94,7 @@ model AgentEvaluationSamplingConfiguration {
 @doc("The redaction configuration will allow the user to control what is redacted.")
 @removed(Versions.v1)
 model AgentEvaluationRedactionConfiguration {
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Redact score properties. If not specified, the default is to redact in production.")
   redactScoreProperties?: boolean;
 }
@@ -97,21 +103,26 @@ model AgentEvaluationRedactionConfiguration {
 @doc("Evaluation request for agent run.")
 @removed(Versions.v1)
 model AgentEvaluationRequest {
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Identifier of the agent run.")
   runId: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Identifier of the agent thread. This field is mandatory currently, but it will be optional in the future.")
   threadId?: string;
 
   @doc("Evaluators to be used for the evaluation.")
   evaluators: Record<EvaluatorConfiguration>;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Sampling configuration for the evaluation.")
   samplingConfiguration?: AgentEvaluationSamplingConfiguration;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Redaction configuration for the evaluation.")
   redactionConfiguration?: AgentEvaluationRedactionConfiguration;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Pass the AppInsights connection string to the agent evaluation for the evaluation results and the errors logs.")
   appInsightsConnectionString: string;
 }
@@ -122,6 +133,7 @@ model AgentEvaluationResult {
   @doc("Evaluator's name. This is the name of the evaluator that was used to evaluate the agent's completion.")
   evaluator: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Identifier of the evaluator.")
   evaluatorId: string;
 
@@ -137,15 +149,18 @@ model AgentEvaluationResult {
   @doc("Version of the evaluator that was used to evaluate the agent's completion.")
   version?: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("The unique identifier of the thread.")
   threadId?: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("The unique identifier of the run.")
   runId: string;
 
   @doc("A string explaining why there was an error, if applicable.")
   error?: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Additional properties relevant to the evaluator. These will differ between evaluators.")
   additionalDetails?: Record<string>;
 }
@@ -218,6 +233,7 @@ model AssistantMessage extends Message {
 @doc("Allowed types of evaluation targets.")
 @removed(Versions.v1)
 union EvaluationTargetType {
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Evaluation target that uses a model for response generation.")
   modelResponseGeneration: "modelResponseGeneration",
 
@@ -238,12 +254,15 @@ model modelResponseGenerationTarget extends EvaluationTarget {
   @doc("The type of evaluation target. Always 'modelResponseGeneration'.")
   type: EvaluationTargetType.modelResponseGeneration;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("A list of messages comprising the conversation so far.")
   baseMessages: Message[];
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("The model deployment to be evaluated. Accepts either the deployment name alone or with the connection name as '{connectionName}/modelDeploymentName'.")
   modelDeploymentName: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Optional parameters passed to the model for evaluation.")
   modelParams: Record<unknown>;
 }

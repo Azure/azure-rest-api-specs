@@ -462,17 +462,20 @@ model TracesEvalRunDataSource extends EvalRunDataSource {
     Lookback window (in hours) applied when retrieving traces from Application Insights.
     For scheduled evaluations this is inferred from the recurrence interval.
   */
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   lookback_hours?: int32 = 168;
 
   /** Unix timestamp (in seconds) marking the end of the trace query window. Defaults to the current time. */
   end_time?: FoundryTimestamp;
 
   /** Sampling limit applied to traces retrieved for evaluation. */
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   max_traces?: int32 = 1000;
 
   /**
    * The delay to apply for ingestion when querying traces.
    */
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @encode(DurationKnownEncoding.seconds, int32)
   ingestion_delay_seconds?: duration = duration.fromISO("PT5M");
 }
@@ -650,6 +653,7 @@ model TargetCompletionItemGenerationParams extends ItemGenerationParams {
   type: ItemGenerationParamsType.targetCompletion;
 
   /** The maximum number of target completions to execute concurrently. The services defaults to 1 if a value is not specified by the caller, which invokes the target sequentially. */
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @minValue(1)
   max_concurrency?: int32 = 1;
 }

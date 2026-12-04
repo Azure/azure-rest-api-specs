@@ -39,6 +39,7 @@ interface Audio {
       @header("Transfer-Encoding")
       TransferEncoding?: string;
 
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @header
       contentType: "application/octet-stream";
 
@@ -62,6 +63,7 @@ interface Audio {
   @summary("Create a transcription")
   createTranscription is OpenAIOperation<
     {
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @header
       contentType: "multipart/form-data";
@@ -95,6 +97,7 @@ interface Audio {
   @summary("Create a translation")
   createTranslation is OpenAIOperation<
     {
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @header
       contentType: "multipart/form-data";

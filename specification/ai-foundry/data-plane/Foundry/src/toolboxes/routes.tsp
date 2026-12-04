@@ -79,6 +79,7 @@ interface Toolboxes {
       @path name: string;
 
       /** The content type of the MCP request body. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @header contentType: string;
 
       /** The MCP request body. */
@@ -88,6 +89,7 @@ interface Toolboxes {
     },
     {
       /** The content type of the MCP response body. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @header contentType: string;
 
       /** The MCP response body. */

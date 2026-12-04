@@ -99,6 +99,7 @@ model EvaluationDataGenerationJobOutputConfiguration {
   @doc("Tags to assign to the output dataset.")
   tags?: Record<string>;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Controls how dataset outputs are written. If omitted, defaults to `overwrite` and creates the next dataset version using only newly generated rows. `merge` combines newly generated rows with the latest existing dataset version and de-duplicates trace rows. For conversation jobs, a newly generated conversation snapshot replaces the existing snapshot of the same conversation wholesale. The replacement snapshot may omit earlier turns outside the selected time window. Existing conversations without a newly generated replacement remain unchanged. Merging replaces whole conversation snapshots rather than unioning individual turns, so it does not retain every previous turn from the replaced snapshot.")
   write_mode?: DataGenerationJobOutputWriteMode = DataGenerationJobOutputWriteMode.overwrite;
 }
@@ -109,6 +110,7 @@ model SupervisedFineTuningDataGenerationJobOutputConfiguration {
   @doc("Filename to assign to the generated fine-tuning file.")
   name: string;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Controls how file outputs are written. If omitted, defaults to `overwrite` and writes only the newly generated fine-tuning file content.")
   write_mode?: DataGenerationJobOutputWriteMode = DataGenerationJobOutputWriteMode.overwrite;
 
@@ -122,6 +124,7 @@ model ReinforcementFineTuningDataGenerationJobOutputConfiguration {
   @doc("Filename to assign to the generated fine-tuning file.")
   name: string;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Controls how file outputs are written. If omitted, defaults to `overwrite` and writes only the newly generated fine-tuning file content.")
   write_mode?: DataGenerationJobOutputWriteMode = DataGenerationJobOutputWriteMode.overwrite;
 
@@ -346,6 +349,7 @@ model SimpleQnADataGenerationJobConfiguration
 
 /** Trace redaction options shared by trace-based data generation configurations. */
 alias DataGenerationRedactionOptions = {
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Whether to redact private content from traces. When omitted or set to true, private content is redacted. Set to false to opt out of redaction.")
   redact_private_content?: boolean = true;
 };
@@ -394,6 +398,7 @@ model SimulationSeedDataGenerationJobConfiguration
   @doc("The data generation job type, which is SimulationSeed for this model.")
   type: DataGenerationJobType.simulation_seed;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
   @doc("Maximum number of samples to generate, up to service-defined limits.")
   @minValue(1)
   @maxValue(1000)

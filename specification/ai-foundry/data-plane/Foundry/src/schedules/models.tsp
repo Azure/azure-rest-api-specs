@@ -14,18 +14,23 @@ const SchedulesRequiredPreviews = #{
 union ScheduleProvisioningStatus {
   string,
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Represents the creation status of the schedule.")
   Creating: "Creating",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Represents the updating status of the schedule.")
   Updating: "Updating",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Represents the deleting status of the schedule.")
   Deleting: "Deleting",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Represents the succeeded status of the schedule.")
   Succeeded: "Succeeded",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Represents the failed status of the schedule.")
   Failed: "Failed",
 }
@@ -34,12 +39,15 @@ union ScheduleProvisioningStatus {
 union TriggerType {
   string,
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Cron based trigger.")
   Cron: "Cron",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Recurrence based trigger.")
   Recurrence: "Recurrence",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("One-time trigger.")
   OneTime: "OneTime",
 }
@@ -58,12 +66,16 @@ model CronTrigger extends Trigger {
   @doc("Five-field cron expression that defines the schedule frequency: minute hour day-of-month month day-of-week.")
   expression: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Time zone for the cron schedule. Defaults to `UTC`.")
   timeZone?: string = "UTC";
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Start time for the cron schedule in ISO 8601 format.")
   startTime?: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("End time for the cron schedule in ISO 8601 format.")
   endTime?: string;
 }
@@ -72,15 +84,19 @@ model CronTrigger extends Trigger {
 union RecurrenceType {
   string,
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Hourly recurrence pattern.")
   Hourly: "Hourly",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Daily recurrence pattern.")
   Daily: "Daily",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Weekly recurrence pattern.")
   Weekly: "Weekly",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Monthly recurrence pattern.")
   Monthly: "Monthly",
 }
@@ -89,24 +105,31 @@ union RecurrenceType {
 union DayOfWeek {
   string,
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Sunday.")
   Sunday: "Sunday",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Monday.")
   Monday: "Monday",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Tuesday.")
   Tuesday: "Tuesday",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Wednesday.")
   Wednesday: "Wednesday",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Thursday.")
   Thursday: "Thursday",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Friday.")
   Friday: "Friday",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Saturday.")
   Saturday: "Saturday",
 }
@@ -137,6 +160,7 @@ model WeeklyRecurrenceSchedule extends RecurrenceSchedule {
   @doc("Weekly recurrence type.")
   type: RecurrenceType.Weekly;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Days of the week for the recurrence schedule.")
   daysOfWeek: DayOfWeek[];
 }
@@ -146,6 +170,7 @@ model MonthlyRecurrenceSchedule extends RecurrenceSchedule {
   @doc("Monthly recurrence type.")
   type: RecurrenceType.Monthly;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Days of the month for the recurrence schedule.")
   daysOfMonth: int32[];
 }
@@ -155,12 +180,16 @@ model RecurrenceTrigger extends Trigger {
   @doc("Type of the trigger.")
   type: TriggerType.Recurrence;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Start time for the recurrence schedule in ISO 8601 format.")
   startTime?: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("End time for the recurrence schedule in ISO 8601 format.")
   endTime?: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Time zone for the recurrence schedule. Defaults to `UTC`.")
   timeZone?: string = "UTC";
 
@@ -175,9 +204,12 @@ model RecurrenceTrigger extends Trigger {
 model OneTimeTrigger extends Trigger {
   type: TriggerType.OneTime;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Date and time for the one-time trigger in ISO 8601 format.")
   triggerAt: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Time zone for the one-time trigger. Defaults to `UTC`.")
   timeZone?: string = "UTC";
 }
@@ -187,9 +219,11 @@ model OneTimeTrigger extends Trigger {
 union ScheduleTaskType {
   string,
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Evaluation task.")
   Evaluation: "Evaluation",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Insight task.")
   Insight: "Insight",
 }
@@ -210,9 +244,11 @@ model ScheduleTask {
 model EvaluationScheduleTask extends ScheduleTask {
   type: ScheduleTaskType.Evaluation;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Identifier of the evaluation group.")
   evalId: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("The evaluation run payload.")
   evalRun: Record<unknown>;
 }
@@ -235,6 +271,7 @@ model Schedule {
   @visibility(Lifecycle.Read)
   id: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Name of the schedule.")
   displayName?: string;
 
@@ -245,6 +282,7 @@ model Schedule {
   @doc("Enabled status of the schedule.")
   enabled: boolean;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Provisioning status of the schedule.")
   @visibility(Lifecycle.Read)
   provisioningStatus?: ScheduleProvisioningStatus;
@@ -261,6 +299,7 @@ model Schedule {
   @doc("Schedule's properties. Unlike tags, properties are add-only. Once added, a property cannot be removed.")
   properties?: Record<string>;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @visibility(Lifecycle.Read)
   @doc("System metadata for the resource.")
   systemData: Record<string>;
@@ -271,12 +310,14 @@ model Schedule {
 @resource("runs")
 @extension("x-ms-foundry-meta", SchedulesRequiredPreviews)
 model ScheduleRun {
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Identifier of the schedule run.")
   @key("runId")
   @visibility(Lifecycle.Read)
   @encodedName("application/json", "id")
   runId: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Identifier of the schedule.")
   scheduleId: string;
 
@@ -285,6 +326,7 @@ model ScheduleRun {
   @visibility(Lifecycle.Read)
   success: boolean;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Trigger time of the schedule run.")
   triggerTime?: string;
 

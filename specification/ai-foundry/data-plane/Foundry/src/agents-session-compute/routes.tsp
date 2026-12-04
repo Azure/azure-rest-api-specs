@@ -193,6 +193,7 @@ interface AgentSessionComputes {
   /**
    * Retrieves a summary of the egress policy in force for a session compute. Rule patterns are never returned.
    */
+  #suppress "@azure-tools/typespec-foundry-core/route-casing" "Back compat: Existing route; changing the path would break clients."
   @summary("Get the egress policy of a session compute")
   @get
   @route("/agents/{agent_name}/endpoint/sessions/{session_id}/computes/{compute_id}/egress-policy")

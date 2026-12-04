@@ -43,6 +43,7 @@ interface EvaluationSuites
       @path
       name: string;
 
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @doc("The evaluation suite version to create.")
       @bodyRoot
       evaluationSuiteVersion: EvaluationSuiteVersion;

@@ -26,6 +26,7 @@ namespace Azure.AI.Projects {
   @doc("A memory store that can store and retrieve user memories.")
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model MemoryStoreObject {
+    #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: Existing object property; removing it would break clients."
     @doc("The object type, which is always 'memory_store'.")
     object: MemoryStoreObjectType.memoryStore;
 
@@ -38,10 +39,12 @@ namespace Azure.AI.Projects {
     @doc("The Unix timestamp (seconds) when the memory store was last updated.")
     updated_at: FoundryTimestamp;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The name of the memory store.")
     @maxLength(256)
     name: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("A human-readable description of the memory store.")
     @maxLength(512)
     description?: string;
@@ -56,6 +59,7 @@ namespace Azure.AI.Projects {
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model DeleteMemoryStoreResponse {
+    #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: Existing object property; removing it would break clients."
     @doc("The object type. Always 'memory_store.deleted'.")
     object: MemoryStoreObjectType.memoryStoreDeleted;
 
@@ -115,9 +119,11 @@ namespace Azure.AI.Projects {
     @doc("Whether to enable chat summary extraction and storage. Defaults to `true`.")
     chat_summary_enabled: boolean = true;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @doc("Whether to enable procedural memory extraction and storage. The service defaults to `true` if a value is not specified by the caller.")
     procedural_memory_enabled?: boolean = true;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @doc("The default time-to-live for memories in seconds. A value of `0` indicates that memories do not expire. Defaults to `0`.")
     @encode(DurationKnownEncoding.seconds, int32)
     default_ttl_seconds?: duration = duration.fromISO("P0D");
@@ -298,6 +304,7 @@ namespace Azure.AI.Projects {
   @doc("Response for deleting memories from a scope.")
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model MemoryStoreDeleteScopeResponse {
+    #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: Existing object property; removing it would break clients."
     @doc("The object type. Always 'memory_store.scope.deleted'.")
     object: MemoryStoreObjectType.memoryStoreScopeDeleted;
 
@@ -315,6 +322,7 @@ namespace Azure.AI.Projects {
   @doc("Response for deleting a memory item from a memory store.")
   @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
   model DeleteMemoryResponse {
+    #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: Existing object property; removing it would break clients."
     @doc("The object type. Always 'memory_store.item.deleted'.")
     object: MemoryStoreObjectType.memoryDeleted;
 
@@ -326,10 +334,12 @@ namespace Azure.AI.Projects {
   }
 
   alias CreateMemoryStoreRequest = {
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The name of the memory store.")
     @maxLength(256)
     name: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("A human-readable description of the memory store.")
     @maxLength(512)
     description?: string;
@@ -347,6 +357,7 @@ namespace Azure.AI.Projects {
     @path
     name: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("A human-readable description of the memory store.")
     @maxLength(512)
     description?: string;
@@ -403,6 +414,7 @@ namespace Azure.AI.Projects {
     @doc("The unique ID of the previous update request, enabling incremental memory updates from where the last operation left off.")
     previous_update_id?: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @doc("""
       Timeout period before processing the memory update in seconds.
       If a new update request is received during this period, it will cancel the current request and reset the timeout.

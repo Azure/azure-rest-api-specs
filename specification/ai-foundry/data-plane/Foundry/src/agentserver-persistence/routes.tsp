@@ -89,6 +89,7 @@ namespace Azure.AI.Projects {
     ...AgentServerTaskIfMatchHeader;
 
     /** Force deletion of a non-terminal task and release any active lease. Defaults to false. */
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @query force?: boolean = false;
   };
 
@@ -123,12 +124,15 @@ namespace Azure.AI.Projects {
     @query after?: string;
 
     /** Maximum number of records to return. Default 20, maximum 100. */
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @query limit?: int32 = 20;
 
     /** Sort order. */
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @query order?: AgentServerTaskListOrder = AgentServerTaskListOrder.descent;
 
     /** When true, omit attachment values from returned task records. */
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @query omit_attachment_values?: boolean = false;
   };
 
@@ -191,6 +195,7 @@ namespace Azure.AI.Projects {
     >;
 
     /** Lists durable task records that match the supplied filters. */
+    #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "internal SDK storage protocol"
     @summary("List tasks")
     @operationId("listAgentServerTasks")

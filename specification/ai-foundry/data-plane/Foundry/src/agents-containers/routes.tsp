@@ -40,9 +40,11 @@ interface AgentContainers {
       @path agent_version: string;
 
       /** The minimum number of replicas. Defaults to 1. */
+      #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
       min_replicas?: int32 = 1;
 
       /** The maximum number of replicas. Defaults to 1. */
+      #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
       max_replicas?: int32 = 1;
     },
     AcceptedAgentContainerOperation
