@@ -2,6 +2,7 @@ import "../Enums/Enums.tsp";
 
 using TypeSpec.Http;
 using TypeSpec.Versioning;
+using Azure.Core;
 
 namespace Microsoft.Migrate;
 
@@ -62,6 +63,10 @@ model ArtifactDownloadUrlResponse {
 
   @doc("Name of the artifact.")
   artifactName: string;
+
+  @doc("Fully qualified Azure resource ID of the artifact to download.")
+  @added(ApiVersions.v2026_09_01_preview)
+  artifactId?: armResourceIdentifier;
 
   @doc("Downloaded directory or file path.")
   path: string;
