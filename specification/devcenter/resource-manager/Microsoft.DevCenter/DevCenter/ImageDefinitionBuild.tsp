@@ -150,7 +150,10 @@ interface ProjectCatalogImageDefinitionBuildOps
 @armResourceOperations
 interface ProjectCatalogImageDefinitionBuild {
   @doc("Gets a build for a specified image definition.")
-  get is ProjectCatalogImageDefinitionBuildOps.Read<ImageDefinitionBuild>;
+  get is ProjectCatalogImageDefinitionBuildOps.Read<
+    ImageDefinitionBuild,
+    OverrideResourceName = "ImageDefinitionsBuildsResourceGroup"
+  >;
 
   @doc("Lists builds for a specified image definition.")
   listByImageDefinition is ProjectCatalogImageDefinitionBuildOps.List<
