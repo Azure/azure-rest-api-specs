@@ -15,16 +15,16 @@ namespace Microsoft.ExtendedLocation;
 union ResourceIdentityType {
   string,
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * SystemAssigned
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SystemAssigned: "SystemAssigned",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * None
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   None: "None",
 }
 
@@ -34,10 +34,10 @@ union ResourceIdentityType {
 union HostType {
   string,
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Kubernetes
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Kubernetes: "Kubernetes",
 }
 
@@ -47,28 +47,28 @@ union HostType {
 union CreatedByType {
   string,
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * User
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   User: "User",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Application
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Application: "Application",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * ManagedIdentity
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ManagedIdentity: "ManagedIdentity",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Key
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Key: "Key",
 }
 

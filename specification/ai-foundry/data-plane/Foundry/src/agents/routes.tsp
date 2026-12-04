@@ -231,6 +231,7 @@ interface Agents {
   /**
    * Returns a paged collection of agent resources.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAgents response contract for backward compatibility."
   @summary("List agents")
   @route("/agents")
   @list
@@ -348,6 +349,7 @@ interface Agents {
   /**
    * Returns a paged collection of versions for the specified agent.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAgentVersions response contract for backward compatibility."
   @summary("List agent versions")
   @get
   @route("/agents/{agent_name}/versions")
@@ -594,6 +596,7 @@ interface Agents {
   /**
    * Returns a paged collection of sessions associated with the specified agent endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listSessions response contract for backward compatibility."
   @summary("List sessions for an agent")
   @get
   @route("/agents/{agent_name}/endpoint/sessions")

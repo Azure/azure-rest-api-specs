@@ -112,12 +112,12 @@ model JobState {
   /** last updated date and time */
   lastUpdatedDateTime: utcDateTime;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** status */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   status: State;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** errors */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   errors?: Array<Error>;
 
   /** next link */
@@ -126,8 +126,8 @@ model JobState {
 
 /** job errors */
 model JobErrors {
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** errors */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   errors: Array<Error>;
 }
 
@@ -172,8 +172,8 @@ model PreBuiltResult {
   /** Errors by document id. */
   errors: Array<DocumentError>;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** statistics */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   statistics?: RequestStatistics;
 
   /** This field indicates which model is used for scoring. */
@@ -952,12 +952,12 @@ model Conversation {
   /** Language of the conversation item in BCP-47 format. */
   language: string;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** modality */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   modality: InputModality;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** domain */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   domain?: ConversationDomain;
 }
 

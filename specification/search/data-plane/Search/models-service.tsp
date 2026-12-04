@@ -1709,12 +1709,12 @@ union VisualFeature {
   /** Visual features recognized as commercial brands. */
   Brands: "brands",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Categories. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Categories: "categories",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Description. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Description: "description",
 
   /** Visual features recognized as people faces. */
@@ -1723,8 +1723,8 @@ union VisualFeature {
   /** Visual features recognized as objects. */
   Objects: "objects",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Tags. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Tags: "tags",
 }
 

@@ -202,17 +202,17 @@ model RegisterMosaic {
    */
   intersects?: Geometry;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Query
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   #suppress "@azure-tools/typespec-azure-core/bad-record-type" "STAC query requires union types."
   query?: Record<unknown>;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Filter
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   #suppress "@azure-tools/typespec-azure-core/bad-record-type" "CQL2-JSON query requires union types."
   filter?: Record<unknown>;
 
@@ -275,10 +275,10 @@ model MosaicMetadata {
    */
   assets?: string[];
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Defaults
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   defaults?: Record<string>;
 }
 
@@ -327,10 +327,10 @@ model TilerStacSearchDefinition {
    */
   hash: string;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Search
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   #suppress "@azure-tools/typespec-azure-core/property-name-conflict" ""
   #suppress "@azure-tools/typespec-azure-core/bad-record-type" "CQL2-JSON query requires union types."
   search: Record<unknown>;
@@ -377,10 +377,10 @@ model ApplicationJsonResponse {
    */
   @statusCode statusCode: 200;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * body
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   #suppress "@azure-tools/typespec-azure-core/bad-record-type" "Third-party API using anonymous array type."
   @bodyRoot
   @summary("Response Assets For Point Api Mosaic  searchId   Lon   Lat  Assets Get")

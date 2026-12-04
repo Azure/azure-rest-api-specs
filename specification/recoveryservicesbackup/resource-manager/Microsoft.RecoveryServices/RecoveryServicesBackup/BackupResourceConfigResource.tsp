@@ -111,8 +111,8 @@ interface BackupResourceConfigOperationResultOps
         /** vaults */
         @path @segment("vaults") vaultName: string,
 
-        #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
         /** backupStorageConfigName */
+        #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
         @path
         @segment("backupstorageconfig")
         backupStorageConfigName: "vaultstorageconfig",
@@ -153,8 +153,8 @@ interface BackupResourceConfigOperationStatusOps
         /** vaults */
         @path @segment("vaults") vaultName: string,
 
-        #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
         /** backupStorageConfigName */
+        #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
         @path
         @segment("backupstorageconfig")
         backupStorageConfigName: "vaultstorageconfig",

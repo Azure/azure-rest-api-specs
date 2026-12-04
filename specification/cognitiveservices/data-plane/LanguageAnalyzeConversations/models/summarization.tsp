@@ -20,8 +20,8 @@ model AnalyzeCustomConversationSummarizationTask
   /** discriminator kind */
   kind: AnalyzeConversationLROTaskKind.CustomConversationalSummarizationTask;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** parameters */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   parameters?: CustomConversationSummarizationTaskParameters;
 }
 
@@ -31,8 +31,8 @@ model AnalyzeConversationSummarizationTask extends AnalyzeConversationLROTask {
   /** discriminator kind */
   kind: AnalyzeConversationLROTaskKind.ConversationalSummarizationTask;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** parameters */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   parameters?: ConversationSummarizationTaskParameters;
 }
 
@@ -103,8 +103,8 @@ model AnalyzeConversationSummarizationResult
   /** discriminator kind */
   kind: AnalyzeConversationResultsKind.ConversationalSummarizationResults;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** results */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   results: SummaryResult;
 }
 
@@ -152,12 +152,12 @@ model ConversationsSummaryResult {
 /** Summary Result Item */
 @added(Versions.v2023_04_01)
 model SummaryResultItem {
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** aspect */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   aspect: string;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** text */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   text: string;
 
   /** Context list of the summary. */

@@ -21,6 +21,7 @@ interface Responses {
    * Creates a model response. Provide text or image inputs to generate text or JSON outputs. Have the model call your own custom code or use built-in tools like web search or file search to use your own data as input for the model’s response.
    */
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Intentionally combining response schemas for documentation support."
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing createResponse contract, which combines the session header with each response body variant."
   @summary("Create a model response")
   @operationId("createResponse")
   @post
@@ -124,6 +125,7 @@ interface Responses {
   /**
    * Retrieves the input items associated with the specified response.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listInputItems response contract for backward compatibility."
   @summary("List input items for a response")
   @operationId("listInputItems")
   @get
@@ -148,6 +150,7 @@ interface Responses {
   /**
    * Returns a collection of all stored responses matching specified filter criteria.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listResponses response contract for backward compatibility."
   @summary("List responses")
   @get
   @operationId("listResponses")

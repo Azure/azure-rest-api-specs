@@ -23,6 +23,7 @@ interface AgentSessionComputes {
   /**
    * Lists the computes attached to a hosted agent session.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listSessionComputes response contract for backward compatibility."
   @summary("List computes attached to a session")
   @get
   @route("/agents/{agent_name}/endpoint/sessions/{session_id}/computes")
@@ -128,6 +129,7 @@ interface AgentSessionComputes {
   /**
    * Lists the ports exposed on a session compute. The platform control port is never included.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listSessionComputePorts response contract for backward compatibility."
   @summary("List exposed ports of a session compute")
   @get
   @route("/agents/{agent_name}/endpoint/sessions/{session_id}/computes/{compute_id}/ports")

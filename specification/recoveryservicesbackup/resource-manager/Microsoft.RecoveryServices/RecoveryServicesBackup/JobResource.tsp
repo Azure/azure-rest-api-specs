@@ -132,8 +132,8 @@ interface ExportJobsOperationResultsOps
         /** vaults */
         @path @segment("vaults") vaultName: string,
 
-        #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
         /** backupJobs */
+        #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
         @path backupJobs: "backupJobs",
       },
       KeysOf<ResourceNameParameter<

@@ -304,8 +304,8 @@ using Microsoft.Storage;
 #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "The enum is made closed for .NET SDK in order to recognize the corresponding resource a singleton"
 @clientName("ManagementPolicyName", "csharp")
 union CSharpManagementPolicyName {
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Default. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Default: "default",
 }
 
@@ -315,8 +315,8 @@ union CSharpManagementPolicyName {
 #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "The enum is made closed for .NET SDK in order to recognize the corresponding resource a singleton"
 @clientName("BlobInventoryPolicyName", "csharp")
 union CSharpBlobInventoryPolicyName {
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /** Default. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Default: "default",
 }
 

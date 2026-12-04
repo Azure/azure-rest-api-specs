@@ -246,6 +246,7 @@ interface AgentContainers {
   /**
    * Returns container operations recorded for the specified agent across its container lifecycle.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAgentContainerOperations response contract for backward compatibility."
   @summary("List agent container operations")
   @get
   @route("/agents/{agent_name}/operations")
@@ -272,6 +273,7 @@ interface AgentContainers {
   /**
    * Returns container operations for the default container of the specified agent version.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAgentVersionContainerOperations response contract for backward compatibility."
   @summary("List agent version container operations")
   @get
   @route("/agents/{agent_name}/versions/{agent_version}/containers/default/operations")

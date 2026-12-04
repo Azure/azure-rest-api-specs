@@ -340,10 +340,10 @@ model TilerInfoGeoJsonFeature {
    */
   geometry: Geometry;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Properties
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   properties: Record<TilerInfo>;
 
   /**
@@ -378,10 +378,10 @@ model TilerAssetGeoJson {
   @encodedName("application/json", "bbox")
   boundingBox: float32[];
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Assets
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   assets: Record<StacAsset>;
 }
 
@@ -391,10 +391,10 @@ model TilerAssetGeoJson {
  * Based on https://github.com/mapbox/tilejson-spec/tree/master/2.2.0
  */
 model TileJsonMetadata {
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * TileJson
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   #suppress "@azure-tools/typespec-azure-core/property-name-conflict" ""
   @encodedName("application/json", "tilejson")
   tileJson?: string = "2.2.0";
@@ -409,10 +409,10 @@ model TileJsonMetadata {
    */
   description?: string;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Version
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   version?: string = "1.0.0";
 
   /**
@@ -464,10 +464,10 @@ model TileJsonMetadata {
   @encodedName("application/json", "maxzoom")
   maxZoom?: int32 = 30;
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   /**
    * Bounds
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   bounds?: float32[] = #[-180, -90, 180, 90];
 
   /**
