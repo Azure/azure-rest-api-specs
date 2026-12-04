@@ -2679,7 +2679,8 @@ model StrataCloudManagerInstance {
 }
 
 /**
- * AI Gateway configuration for an AIRSM firewall.
+ * AI Gateway configuration for an AIRSM firewall. If the port is omitted
+ * from a create or replace request, the service uses its default.
  */
 @added(Versions.v2026_11_27_preview)
 model AiGatewayConfig {
@@ -2709,7 +2710,7 @@ model AiGatewayConfig {
    */
   @minValue(1)
   @maxValue(65534)
-  port: int32 = 8787;
+  port?: int32;
 }
 
 /**
@@ -2717,14 +2718,7 @@ model AiGatewayConfig {
  */
 @added(Versions.v2026_11_27_preview)
 model AiGatewayConfigUpdate {
-  ...OptionalProperties<OmitProperties<AiGatewayConfig, "port">>;
-
-  /**
-   * Port the AI Gateway listens on.
-   */
-  @minValue(1)
-  @maxValue(65534)
-  port?: int32;
+  ...OptionalProperties<AiGatewayConfig>;
 }
 
 /**

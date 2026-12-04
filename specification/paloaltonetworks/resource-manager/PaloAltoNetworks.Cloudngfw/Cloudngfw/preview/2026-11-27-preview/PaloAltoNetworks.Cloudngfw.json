@@ -6579,7 +6579,7 @@
     },
     "AiGatewayConfig": {
       "type": "object",
-      "description": "AI Gateway configuration for an AIRSM firewall.",
+      "description": "AI Gateway configuration for an AIRSM firewall. If the port is omitted\nfrom a create or replace request, the service uses its default.",
       "properties": {
         "name": {
           "type": "string",
@@ -6603,7 +6603,6 @@
           "type": "integer",
           "format": "int32",
           "description": "Port the AI Gateway listens on.",
-          "default": 8787,
           "minimum": 1,
           "maximum": 65534
         }
@@ -6611,8 +6610,7 @@
       "required": [
         "name",
         "fqdnPrefix",
-        "publicIp",
-        "port"
+        "publicIp"
       ]
     },
     "AiGatewayConfigUpdate": {
@@ -6671,16 +6669,6 @@
         "properties": {
           "$ref": "#/definitions/AiGatewayLogSettingsProperties",
           "description": "The resource-specific properties for this resource."
-        },
-        "etag": {
-          "type": "string",
-          "description": "Entity tag returned by the partner. Required on update; ignored on create.",
-          "x-ms-client-name": "eTag",
-          "x-ms-mutability": [
-            "read",
-            "update",
-            "create"
-          ]
         }
       },
       "required": [
