@@ -1678,6 +1678,7 @@ model AccountInfoSecure {
  * The request is unauthorized. Returned by API versions before 2024-04-24-preview.
  */
 @removed(Versions.v2024_04_24_preview)
+@error
 model UnauthorizedNoBody {
   /**
    * The status code.
@@ -1690,6 +1691,7 @@ model UnauthorizedNoBody {
  * The requested resource was not found. Returned by API versions before 2024-04-24-preview.
  */
 @removed(Versions.v2024_04_24_preview)
+@error
 model NotFoundNoBody {
   /**
    * The status code.
