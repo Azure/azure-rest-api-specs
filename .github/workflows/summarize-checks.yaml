@@ -130,9 +130,6 @@ jobs:
 
   run-summarize-checks:
     needs: [resolve-pr, post-typespec-suppressions-comment]
-    concurrency:
-      group: summarize-checks-pr-${{ needs.resolve-pr.outputs.issue_number }}
-      cancel-in-progress: false
     permissions:
       actions: read
       contents: read
