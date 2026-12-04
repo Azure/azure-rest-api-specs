@@ -25,7 +25,7 @@ namespace Azure.AI.ProjectsInternal {
     finetuning_sessions_v1_preview: "FineTuningSessions=V1Preview",
 
     /** Managed Knowledge authoring preview. */
-    knowledge_v1_preview: "Knowledge=V1Preview",
+    knowledge_v2_preview: "Knowledge=V2Preview",
 
     /** Session compute primitives preview (compute, exec, logs, ports and egress policy on hosted agent sessions). */
     @removed(Versions.v1)

@@ -17,7 +17,7 @@ interface KnowledgeBases {
   @route("/knowledge_bases")
   @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
   create is FoundryDataPlaneRequiredPreviewOperation<
-    FoundryFeaturesOptInKeys.knowledge_v1_preview,
+    FoundryFeaturesOptInKeys.knowledge_v2_preview,
     {
       /** The definition to create. */
       @body knowledge_base: KnowledgeBase;
@@ -38,7 +38,7 @@ interface KnowledgeBases {
   @route("/knowledge_bases/{name}")
   @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
   createOrUpdate is FoundryDataPlaneRequiredPreviewOperation<
-    FoundryFeaturesOptInKeys.knowledge_v1_preview,
+    FoundryFeaturesOptInKeys.knowledge_v2_preview,
     {
       /** The knowledge-base name. */
       @path name: string;
@@ -68,7 +68,7 @@ interface KnowledgeBases {
   @route("/knowledge_bases/{name}")
   @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
   get is FoundryDataPlaneRequiredPreviewOperation<
-    FoundryFeaturesOptInKeys.knowledge_v1_preview,
+    FoundryFeaturesOptInKeys.knowledge_v2_preview,
     {
       /** The knowledge-base name. */
       @path name: string;
@@ -88,7 +88,7 @@ interface KnowledgeBases {
   @route("/knowledge_bases")
   @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
   list is FoundryDataPlaneRequiredPreviewOperation<
-    FoundryFeaturesOptInKeys.knowledge_v1_preview,
+    FoundryFeaturesOptInKeys.knowledge_v2_preview,
     {
       ...KnowledgeListParameters;
     },
@@ -101,7 +101,7 @@ interface KnowledgeBases {
   @route("/knowledge_bases/{name}")
   @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
   delete is FoundryDataPlaneRequiredPreviewOperation<
-    FoundryFeaturesOptInKeys.knowledge_v1_preview,
+    FoundryFeaturesOptInKeys.knowledge_v2_preview,
     {
       /** The knowledge-base name. */
       @path name: string;
@@ -138,7 +138,7 @@ interface KnowledgeSources {
     }
   )
   create is FoundryDataPlaneRequiredPreviewOperation<
-    FoundryFeaturesOptInKeys.knowledge_v1_preview,
+    FoundryFeaturesOptInKeys.knowledge_v2_preview,
     {
       /** The kind-specific source definition. */
       // Explicit variants preserve derived create-only fields in OpenAPI.
@@ -155,7 +155,7 @@ interface KnowledgeSources {
   @route("/knowledge_sources/{name}")
   @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
   update is FoundryDataPlaneRequiredPreviewOperation<
-    FoundryFeaturesOptInKeys.knowledge_v1_preview,
+    FoundryFeaturesOptInKeys.knowledge_v2_preview,
     {
       /** The saved source name. */
       @path name: string;
@@ -172,7 +172,7 @@ interface KnowledgeSources {
   @route("/knowledge_sources/{name}")
   @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
   get is FoundryDataPlaneRequiredPreviewOperation<
-    FoundryFeaturesOptInKeys.knowledge_v1_preview,
+    FoundryFeaturesOptInKeys.knowledge_v2_preview,
     {
       /** The source name. */
       @path name: string;
@@ -187,7 +187,7 @@ interface KnowledgeSources {
   @route("/knowledge_sources")
   @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
   list is FoundryDataPlaneRequiredPreviewOperation<
-    FoundryFeaturesOptInKeys.knowledge_v1_preview,
+    FoundryFeaturesOptInKeys.knowledge_v2_preview,
     {
       ...KnowledgeListParameters;
     },
@@ -200,7 +200,7 @@ interface KnowledgeSources {
   @route("/knowledge_sources/{name}/status")
   @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
   getStatus is FoundryDataPlaneRequiredPreviewOperation<
-    FoundryFeaturesOptInKeys.knowledge_v1_preview,
+    FoundryFeaturesOptInKeys.knowledge_v2_preview,
     {
       /** The source name. */
       @path name: string;
@@ -217,7 +217,7 @@ interface KnowledgeSources {
   @route("/knowledge_sources/{name}")
   @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
   delete is FoundryDataPlaneRequiredPreviewOperation<
-    FoundryFeaturesOptInKeys.knowledge_v1_preview,
+    FoundryFeaturesOptInKeys.knowledge_v2_preview,
     {
       /** The source name. */
       @path name: string;
@@ -232,7 +232,7 @@ interface KnowledgeSources {
   @route("/knowledge_sources/{name}/files")
   @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
   uploadFile is FoundryDataPlaneRequiredPreviewOperation<
-    FoundryFeaturesOptInKeys.knowledge_v1_preview,
+    FoundryFeaturesOptInKeys.knowledge_v2_preview,
     {
       /** The File source name. */
       @path name: string;
@@ -256,7 +256,7 @@ interface KnowledgeSources {
   @route("/knowledge_sources/{name}/files")
   @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
   listFiles is FoundryDataPlaneRequiredPreviewOperation<
-    FoundryFeaturesOptInKeys.knowledge_v1_preview,
+    FoundryFeaturesOptInKeys.knowledge_v2_preview,
     {
       /** The File source name. */
       @path name: string;
@@ -275,7 +275,7 @@ interface KnowledgeSources {
   @route("/knowledge_sources/{name}/files/{file_id}")
   @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
   deleteFile is FoundryDataPlaneRequiredPreviewOperation<
-    FoundryFeaturesOptInKeys.knowledge_v1_preview,
+    FoundryFeaturesOptInKeys.knowledge_v2_preview,
     {
       /** The File source name. */
       @path name: string;
