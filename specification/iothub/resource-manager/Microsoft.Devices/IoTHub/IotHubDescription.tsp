@@ -324,6 +324,12 @@ interface IotHubDescriptions {
   >;
 }
 
+@@armResourceRead(
+  IotHubDescriptions.getJob,
+  IotHubDescription,
+  "IotHubDescriptionResourceGroup"
+);
+
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "This interface groups a non-standard sub-path action (IotHubStats) from the published API and is not a standard ARM resource operation set."
 interface IotHubDescriptionOperationGroup {
   /**
