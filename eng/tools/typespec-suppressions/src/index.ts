@@ -68,6 +68,7 @@ export async function main() {
     specPaths: report.specPaths,
     newSuppressions: reported.newSuppressions,
     changedSuppressions: reported.changedSuppressions,
+    unusedSuppressions: report.unusedSuppressions,
   });
 
   const jsonOutput = parsedArgs.values["json-output"];
@@ -88,6 +89,7 @@ export async function main() {
     emitSuppressionAnnotations({
       newSuppressions: reported.newSuppressions,
       changedSuppressions: reported.changedSuppressions,
+      unusedSuppressions: report.unusedSuppressions,
     });
   }
 
