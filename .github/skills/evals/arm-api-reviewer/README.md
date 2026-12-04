@@ -159,8 +159,15 @@ run `npm install && npm run build`.
 The `.vally.yaml` at `.github/skills/evals/arm-api-reviewer/` configures the eval
 file location and a named suite for running the full eval suite in a single
 command. (The file is named `.vally.yaml` because that is the filename the vally
-CLI looks for; do not rename it.) Execution config (`model`, `judge_model`,
-`runs`, `timeout`) is set in each individual eval YAML file.
+CLI looks for; do not rename it.) Individual eval YAML files set `runs` and
+`timeout`, but do not pin executor or judge models. The Azure DevOps pipeline
+reads `ArmEvalModel` for the agent under test and `EvalJudgeModel` for grading;
+these settings may use different model providers. Missing pipeline model values
+are rejected rather than replaced by a hardcoded fallback.
+
+For a direct local run, select the two roles explicitly with
+`--model <executor-model> --judge-model <judge-model>`. Changing pipeline model
+choices does not require editing the eval files.
 
 Each eval file declares the skill under test **once**, at the file root:
 
@@ -241,11 +248,11 @@ to complete. There are three levels, applied in priority order:
 | Eval file | `defaults.timeout` in each `eval-*.yaml` | quoted duration string | `timeout: "300s"`  |
 | Default   | hardcoded in Vally                       | duration               | `120s` (2 minutes) |
 
-> **Note:** Each eval file declares its own `defaults` block (`runs`,
-> `timeout`, `model`, `judge_model`). The suite definition in `.vally.yaml`
-> specifies only `description` and `evals`; Vally uses its default
-> `copilot-sdk` executor. To override values, use CLI flags or edit the
-> individual eval YAML files.
+> **Note:** Each eval file declares its own `defaults` block for `runs` and
+> `timeout`. Executor and judge models come from the runtime flags described
+> above, using `ArmEvalModel` and `EvalJudgeModel` in the pipeline. The suite
+> definition in `.vally.yaml` specifies only `description` and `evals`; Vally
+> uses its default `copilot-sdk` executor.
 
 ## Grader Types
 

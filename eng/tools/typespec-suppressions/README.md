@@ -129,7 +129,7 @@ If the identity matches between base and head but the justification differs, it'
 
 ### Inline Suppression Extraction
 
-The tool parses `.tsp` files using the TypeSpec compiler AST and walks the tree to find `#suppress` directives. It tracks the structural scope (namespace, model, property, operation, etc.) to build the `anchorPath`.
+The tool parses `.tsp` files and uses the TypeSpec compiler's `collectSuppressions` API to find `#suppress` directives and their enclosing structural scopes (namespace, model, property, operation, etc.). These scopes are used to build the `anchorPath`.
 
 ### Config Suppression Extraction
 
