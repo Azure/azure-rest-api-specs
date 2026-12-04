@@ -28,6 +28,7 @@ import { NpmPrefixRule } from "./rules/npm-prefix.ts";
 import { SdkTspConfigValidationRule } from "./rules/sdk-tspconfig-validation.ts";
 import { ServiceYamlRule } from "./rules/service-yaml.ts";
 import { fileExists, getSuppressions } from "./utils.ts";
+import { auditUnusedSuppression } from "./suppression-diagnostics.ts";
 
 // Context argument may add new properties or override checkingAllSpecs
 export let context: Record<string, unknown> = { checkingAllSpecs: false };
@@ -64,9 +65,43 @@ export async function runRules(
         (s) => s.rules?.includes(rule.name) && (!s.subRules || s.subRules.length === 0),
       );
       if (ruleSuppressions.length > 0) {
-        logger.debug(`  Suppressed: ${ruleSuppressions[0].reason}`);
-        result.suppressed.push(rule.name);
-        reportStatus(rule.name, "SUPPRESSED");
+        let unused = false;
+        if (options.checkUnusedSuppressions) {
+          let assessment: Promise<boolean> | undefined;
+          for (const entry of ruleSuppressions) {
+            const diagnostic = await auditUnusedSuppression(
+              entry,
+              rule.name,
+              folder,
+              folder,
+              (project) => {
+                assessment ??= rule
+                  .execute(project, logger, { ...options, fix: false })
+                  .then(
+                    (result) =>
+                      result.success &&
+                      result.skipped === undefined &&
+                      result.suppressed === undefined &&
+                      !result.diagnostics?.length,
+                  );
+                return assessment;
+              },
+            );
+            if (diagnostic) {
+              diagnostics.push(diagnostic);
+              unused ||= diagnostic.severity === "error";
+            }
+          }
+        }
+        if (unused) {
+          result.success = false;
+          result.failed.push(rule.name);
+          reportStatus(rule.name, "FAIL");
+        } else {
+          logger.debug(`  Suppressed: ${ruleSuppressions[0].reason}`);
+          result.suppressed.push(rule.name);
+          reportStatus(rule.name, "SUPPRESSED");
+        }
         continue;
       }
     }
@@ -169,6 +204,11 @@ export async function main({ fix: defaultFix }: RuleExecutionOptions = {}) {
     all: {
       type: "boolean",
       description: "Validate all projects under the discovery root.",
+    },
+    "check-unused-suppressions": {
+      type: "boolean",
+      description:
+        "Fail on unnecessary supported rule and SDK config sub-rule suppressions scoped to one project (experimental).",
     },
     changed: {
       type: "boolean",
@@ -315,6 +355,7 @@ export async function main({ fix: defaultFix }: RuleExecutionOptions = {}) {
       verbose: values.verbose,
       fix,
       concurrency,
+      checkUnusedSuppressions: values["check-unused-suppressions"],
     });
     if (!success) process.exitCode = 1;
     return;
@@ -336,6 +377,7 @@ export async function main({ fix: defaultFix }: RuleExecutionOptions = {}) {
       summaryFile,
       fix,
       concurrency,
+      checkUnusedSuppressions: values["check-unused-suppressions"],
     });
     if (!success) process.exitCode = 1;
     return;
@@ -364,7 +406,9 @@ export async function main({ fix: defaultFix }: RuleExecutionOptions = {}) {
   }
   logger.debug(`Running TypeSpecValidation on folder: ${absolutePath}`);
 
-  const suppressions: Suppression[] = await getSuppressions(absolutePath);
+  const suppressions: Suppression[] = await getSuppressions(absolutePath, {
+    includeSource: values["check-unused-suppressions"],
+  });
 
   // Suppressions for the whole tool must have no rules or sub-rules
   const toolSuppressions = suppressions.filter((s) => !s.rules?.length && !s.subRules?.length);
@@ -389,7 +433,10 @@ export async function main({ fix: defaultFix }: RuleExecutionOptions = {}) {
     new SdkTspConfigValidationRule(),
   ];
 
-  const result = await runRules(rules, absolutePath, suppressions, logger, { fix });
+  const result = await runRules(rules, absolutePath, suppressions, logger, {
+    fix,
+    ...(values["check-unused-suppressions"] ? { checkUnusedSuppressions: true } : {}),
+  });
 
   if (!result.success) {
     process.exitCode = 1;

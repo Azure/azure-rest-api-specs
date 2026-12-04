@@ -197,13 +197,13 @@ it.each(["false", "true"])(
     expect(console.error).toHaveBeenLastCalledWith(d`
       TypeSpec Validation failed for some folder to fix run and address any errors:
        > pnpm install
-       > pnpm tsv specification/service/Project
+       > pnpm tsv specification/service/Project '{"checkingAllSpecs":false,"baseCommitish":"HEAD^","headCommitish":"HEAD"}' --check
       For more detailed docs see https://aka.ms/azsdk/specs/typespec-validation
     `);
     if (githubActions === "true") {
       expect(console.log).toHaveBeenCalledWith(
         "::error::TypeSpec Validation failed for project specification/service/Project run the following command locally to validate.%0A" +
-          " > pnpm install%0A > pnpm tsv specification/service/Project%0A" +
+          ' > pnpm install%0A > pnpm tsv specification/service/Project \'{"checkingAllSpecs":false,"baseCommitish":"HEAD^","headCommitish":"HEAD"}\' --check%0A' +
           "For more detailed docs see https://aka.ms/azsdk/specs/typespec-validation",
       );
     } else {
