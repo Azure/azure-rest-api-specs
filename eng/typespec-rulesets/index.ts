@@ -14,6 +14,7 @@ export const $linter = defineLinter({
         "@azure-tools/typespec-azure-core/no-request-body": true,
         "@azure-tools/typespec-azure-core/list-operation-missing-200-response": true,
         "@azure-tools/typespec-azure-core/use-known-enum-default": true,
+        "@azure-tools/typespec-client-generator-core/no-repeated-client-name": true,
       },
     },
     "resource-manager": {
@@ -25,10 +26,14 @@ export const $linter = defineLinter({
         "@azure-tools/typespec-azure-resource-manager/no-resource-duplicates": true,
         "@azure-tools/typespec-azure-resource-manager/use-model-request-body": true,
         "@azure-tools/typespec-azure-resource-manager/no-query-in-post": true,
+        "@azure-tools/typespec-client-generator-core/no-repeated-client-name": true,
       },
     },
     "client-sdk": {
       extends: ["@azure-tools/typespec-azure-rulesets-original/client-sdk"],
+      enable: {
+        "@azure-tools/typespec-client-generator-core/no-repeated-client-name": true,
+      },
     },
   },
 });
