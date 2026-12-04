@@ -73,6 +73,10 @@ suppressions:
       - '$.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Dynatrace.Observability/monitors/{monitorName}/listMonitoredComputeResources"].post.operationId'
       - '$.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Dynatrace.Observability/monitors/{monitorName}/listMonitoredResources"].post.operationId'
     reason: Carried forward from 2026-01-07-preview. Existing operation IDs are unchanged; renaming them can break generated SDKs.
+  - code: RequiredPropertiesMissingInResourceModel
+    from: dynatrace.json
+    where: $.definitions.CreateResourceSupportedResponse
+    reason: CreateResourceSupportedResponse is the response body of the creationSupported operation, not an ARM resource, so it has no id, name or type. The same suppression is used for stable 2024-04-24.
 ```
 
 ### Tag: package-2026-01-07-preview
@@ -98,6 +102,10 @@ suppressions:
     - code: PatchBodyParametersSchema
       from: dynatrace.json
       reason: Empty object can still be passed, properties are not mandatory for the update schema.
+    - code: RequiredPropertiesMissingInResourceModel
+      from: dynatrace.json
+      where: $.definitions.CreateResourceSupportedResponse
+      reason: CreateResourceSupportedResponse is the response body of the creationSupported operation, not an ARM resource, so it has no id, name or type. The same suppression is used for stable 2024-04-24.
 ```
 
 ### Tag: package-2025-11-03-preview
@@ -123,6 +131,10 @@ suppressions:
     - code: PatchBodyParametersSchema
       from: dynatrace.json
       reason: Empty object can still be passed, properties are not mandatory for the update schema.
+    - code: RequiredPropertiesMissingInResourceModel
+      from: dynatrace.json
+      where: $.definitions.CreateResourceSupportedResponse
+      reason: CreateResourceSupportedResponse is the response body of the creationSupported operation, not an ARM resource, so it has no id, name or type. The same suppression is used for stable 2024-04-24.
 ```
 
 ### Tag: package-2024-04-24
@@ -182,6 +194,15 @@ suppressions:
     - code: PatchBodyParametersSchema
       from: dynatrace.json
       reason: Empty object can still be passed, properties are not mandatory for the update schema.
+    - code: LroLocationHeader
+      from: dynatrace.json
+      reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+    - code: RequiredPropertiesMissingInResourceModel
+      from: dynatrace.json
+      reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+    - code: XMSSecretInResponse
+      from: dynatrace.json
+      reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
 ```
 
 ### Tag: package-2023-11-24-preview
@@ -191,6 +212,43 @@ These settings apply only when `--tag=package-2023-11-24-preview` is specified o
 ```yaml $(tag) == 'package-2023-11-24-preview'
 input-file:
   - preview/2023-11-24-preview/dynatrace.json
+suppressions:
+  - code: BodyTopLevelProperties
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: DeleteResponseCodes
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: LroLocationHeader
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: NoErrorCodeResponses
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: OperationIdNounVerb
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: PatchIdentityProperty
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: PostResponseCodes
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: ProvisioningStateMustBeReadOnly
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: RequiredPropertiesMissingInResourceModel
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: ResourceNameRestriction
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: UnSupportedPatchProperties
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: XMSSecretInResponse
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
 ```
 
 ### Tag: package-2023-11-11-preview
@@ -200,6 +258,43 @@ These settings apply only when `--tag=package-2023-11-11-preview` is specified o
 ```yaml $(tag) == 'package-2023-11-11-preview'
 input-file:
   - preview/2023-11-11-preview/dynatrace.json
+suppressions:
+  - code: BodyTopLevelProperties
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: DeleteResponseCodes
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: LroLocationHeader
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: NoErrorCodeResponses
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: OperationIdNounVerb
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: PatchIdentityProperty
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: PostResponseCodes
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: ProvisioningStateMustBeReadOnly
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: RequiredPropertiesMissingInResourceModel
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: ResourceNameRestriction
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: UnSupportedPatchProperties
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: XMSSecretInResponse
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
 ```
 
 ### Tag: package-2023-09-20-preview
@@ -209,6 +304,43 @@ These settings apply only when `--tag=package-2023-09-20-preview` is specified o
 ```yaml $(tag) == 'package-2023-09-20-preview'
 input-file:
   - preview/2023-09-20-preview/dynatrace.json
+suppressions:
+  - code: BodyTopLevelProperties
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: DeleteResponseCodes
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: LroLocationHeader
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: NoErrorCodeResponses
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: OperationIdNounVerb
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: PatchIdentityProperty
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: PostResponseCodes
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: ProvisioningStateMustBeReadOnly
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: RequiredPropertiesMissingInResourceModel
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: ResourceNameRestriction
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: UnSupportedPatchProperties
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: XMSSecretInResponse
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
 ```
 
 ### Tag: package-2023-09-12-preview
@@ -218,6 +350,37 @@ These settings apply only when `--tag=package-2023-09-12-preview` is specified o
 ```yaml $(tag) == 'package-2023-09-12-preview'
 input-file:
   - preview/2023-09-12-preview/dynatrace.json
+suppressions:
+  - code: DeleteResponseCodes
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: LroExtension
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: LroLocationHeader
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: NoErrorCodeResponses
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: OperationIdNounVerb
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: PatchIdentityProperty
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: PostResponseCodes
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: ProvisioningStateMustBeReadOnly
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: ResourceNameRestriction
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: XMSSecretInResponse
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
 ```
 
 ### Tag: package-2023-08-22-preview
@@ -227,6 +390,34 @@ These settings apply only when `--tag=package-2023-08-22-preview` is specified o
 ```yaml $(tag) == 'package-2023-08-22-preview'
 input-file:
   - preview/2023-08-22-preview/dynatrace.json
+suppressions:
+  - code: DeleteResponseCodes
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: LroLocationHeader
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: NoErrorCodeResponses
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: OperationIdNounVerb
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: PatchIdentityProperty
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: PostResponseCodes
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: ProvisioningStateMustBeReadOnly
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: ResourceNameRestriction
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: XMSSecretInResponse
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
 ```
 
 ### Tag: package-2023-08-14-preview
@@ -236,6 +427,34 @@ These settings apply only when `--tag=package-2023-08-14-preview` is specified o
 ```yaml $(tag) == 'package-2023-08-14-preview'
 input-file:
   - preview/2023-08-14-preview/dynatrace.json
+suppressions:
+  - code: DeleteResponseCodes
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: LroLocationHeader
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: NoErrorCodeResponses
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: OperationIdNounVerb
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: PatchIdentityProperty
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: PostResponseCodes
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: ProvisioningStateMustBeReadOnly
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: ResourceNameRestriction
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: XMSSecretInResponse
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
 ```
 
 ### Tag: package-2023-04-27
@@ -263,6 +482,34 @@ These settings apply only when `--tag=package-2022-10-01-preview` is specified o
 ```yaml $(tag) == 'package-2022-10-01-preview'
 input-file:
   - preview/2022-10-01-preview/dynatrace.json
+suppressions:
+  - code: DeleteResponseCodes
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: LroLocationHeader
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: NoErrorCodeResponses
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: OperationIdNounVerb
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: PatchIdentityProperty
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: PostResponseCodes
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: ProvisioningStateMustBeReadOnly
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: ResourceNameRestriction
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: XMSSecretInResponse
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
 ```
 
 ### Tag: package-2023-03-01-preview
@@ -272,6 +519,34 @@ These settings apply only when `--tag=package-2023-03-01-preview` is specified o
 ```yaml $(tag) == 'package-2023-03-01-preview'
 input-file:
   - preview/2023-03-01-preview/dynatrace.json
+suppressions:
+  - code: DeleteResponseCodes
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: LroLocationHeader
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: NoErrorCodeResponses
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: OperationIdNounVerb
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: PatchIdentityProperty
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: PostResponseCodes
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: ProvisioningStateMustBeReadOnly
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: ResourceNameRestriction
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: XMSSecretInResponse
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
 ```
 
 ### Tag: package-2023-04-20-preview
@@ -281,6 +556,34 @@ These settings apply only when `--tag=package-2023-04-20-preview` is specified o
 ```yaml $(tag) == 'package-2023-04-20-preview'
 input-file:
   - preview/2023-04-20-preview/dynatrace.json
+suppressions:
+  - code: DeleteResponseCodes
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: LroLocationHeader
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: NoErrorCodeResponses
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: OperationIdNounVerb
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: PatchIdentityProperty
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: PostResponseCodes
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: ProvisioningStateMustBeReadOnly
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: ResourceNameRestriction
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: XMSSecretInResponse
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
 ```
 
 ### Tag: package-2021-09-01-preview
@@ -299,6 +602,28 @@ These settings apply only when `--tag=package-2021-06-01-preview` is specified o
 ```yaml $(tag) == 'package-2021-06-01-preview'
 input-file:
   - preview/2021-06-01-preview/dynatrace.json
+suppressions:
+  - code: ConsistentPatchProperties
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: DeleteResponseCodes
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: LroLocationHeader
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: OperationIdNounVerb
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: PatchIdentityProperty
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: ProvisioningStateMustBeReadOnly
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
+  - code: ResourceNameRestriction
+    from: dynatrace.json
+    reason: Historical preview API version that is already deployed and served by the RP; published unchanged from the private azure-rest-api-specs-pr repo to bring public in sync. Fixing it would change the shipped contract.
 ```
 
 ---

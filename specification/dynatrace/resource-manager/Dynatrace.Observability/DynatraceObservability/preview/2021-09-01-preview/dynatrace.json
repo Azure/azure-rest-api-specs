@@ -1368,10 +1368,7 @@
           "description": "The link to the next page of items"
         }
       },
-      "description": "The response of a MonitorResource list operation.",
-      "required": [
-        "value"
-      ]
+      "description": "The response of a MonitorResource list operation."
     },
     "TagRule": {
       "type": "object",
@@ -1431,10 +1428,7 @@
           "description": "The link to the next page of items"
         }
       },
-      "description": "The response of a TagRule list operation.",
-      "required": [
-        "value"
-      ]
+      "description": "The response of a TagRule list operation."
     },
     "DynatraceSingleSignOnResource": {
       "type": "object",
@@ -1480,10 +1474,7 @@
           "description": "The link to the next page of items"
         }
       },
-      "description": "The response of a DynatraceSingleSignOnResource list operation.",
-      "required": [
-        "value"
-      ]
+      "description": "The response of a DynatraceSingleSignOnResource list operation."
     },
     "SecureString": {
       "type": "string",
@@ -1754,11 +1745,11 @@
       "type": "object",
       "properties": {
         "firstName": {
-          "type": "string",
+          "$ref": "#/definitions/MediumString",
           "description": "First Name of the user"
         },
         "lastName": {
-          "type": "string",
+          "$ref": "#/definitions/MediumString",
           "description": "Last Name of the user"
         },
         "emailAddress": {
@@ -1781,15 +1772,15 @@
       "type": "object",
       "properties": {
         "usageType": {
-          "type": "string",
+          "$ref": "#/definitions/MediumString",
           "description": "different usage type like PAYG/COMMITTED. this could be enum"
         },
         "billingCycle": {
-          "type": "string",
+          "$ref": "#/definitions/MediumString",
           "description": "different billing cycles like MONTHLY/WEEKLY. this could be enum"
         },
         "planDetails": {
-          "type": "string",
+          "$ref": "#/definitions/MediumString",
           "description": "plan id as published by Dynatrace"
         },
         "effectiveDate": {
@@ -2123,6 +2114,11 @@
         "name": "SSOStatus",
         "modelAsString": true
       }
+    },
+    "MediumString": {
+      "type": "string",
+      "maxLength": 50,
+      "description": "Shorthand for setting length limit."
     },
     "email": {
       "type": "string",
