@@ -1,0 +1,32 @@
+name: Fork PR Policy
+
+# Only "opened": authors cannot reopen a PR closed by automation, so maintainers can reopen to
+# grant an exception without the workflow closing it again.
+on: # zizmor: ignore[dangerous-triggers] Fork PRs need write access to comment and close; only base/default-branch code runs.
+  pull_request_target:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  fork-pr-policy:
+    name: Fork PR Policy
+    if: github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-slim
+    permissions:
+      contents: read
+      # issues.createComment and pulls.update on pull requests
+      pull-requests: write
+    steps:
+      # Never check out or execute PR code.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: .github
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { enforceForkPrPolicy } =
+              await import('${{ github.workspace }}/.github/workflows/src/fork-pr-policy.ts');
+            await enforceForkPrPolicy({ github, context, core });

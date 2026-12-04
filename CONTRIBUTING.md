@@ -64,10 +64,16 @@ See the [README.md](./README.md) for a description of the directory structure to
 Repository label definitions are maintained through pull requests. See
 [repository labels](./eng/README.md#repository-labels) for validation and synchronization guidance.
 
+This repository does not accept pull requests from forks; automation closes them. Microsoft
+employees should push to a branch in this repository instead. If you need write access,
+[set up or renew access](https://aka.ms/azsdk/access). We cannot accept third-party contributions;
+external contributors can [file an issue](https://github.com/Azure/azure-rest-api-specs/issues/new/choose)
+and link their fork for reference.
+
 For the public `Azure/azure-rest-api-specs` repository, follow these steps:
 
-1. Fork the repository and create a new branch for your changes.
-2. Push the changes to the branch in your fork until the branch is ready to be integrated.
+1. Create a new branch in this repository for your changes.
+2. Push the changes to the branch until the branch is ready to be integrated.
 3. Rebase your branch if needed to incorporate any changes to **main** and submit a pull request to the **main** branch using either the "control plane" or "data plane" PR template -- the main PR template lets you select which one.
 4. Resolve any issues flagged by the [Pull Request checks](#pull-request-checks).
 
@@ -103,7 +109,7 @@ Every PR in this repo will go through a series of PR checks, including:
 
 Internal contributors need **Azure organization membership and repository write access** for the PR workflow to work correctly. Microsoft organization membership is not required by the contributor-readiness check. Without repository write access, a PR author cannot run Azure DevOps pipelines for the PR, and a reviewer cannot provide an approval that counts toward required reviews (GitHub's green approval check). The reviewer must set up or renew their own access. Other GitHub approval rules still apply.
 
-The contributor-readiness report separates access issues from their PR impact. It checks PR authors, commit authors/committers, and reviewers with an `APPROVED` review; comments and other review states do not add reviewer participants. When findings exist, a collapsed section shows contributors with verified public Azure membership and repository write access. The check does not inspect Azure DevOps roles, and private membership or unavailable lookups do not prove missing write access. This check is non-blocking; external fork contributions to the public repository remain allowed. Internal contributors can [set up or renew required access](https://aka.ms/azsdk/access), then comment `/azsdk check-access` on the PR to refresh the report.
+The contributor-readiness report separates access issues from their PR impact. It checks PR authors, commit authors/committers, and reviewers with an `APPROVED` review; comments and other review states do not add reviewer participants. When findings exist, a collapsed section shows contributors with verified public Azure membership and repository write access. The check does not inspect Azure DevOps roles, and private membership or unavailable lookups do not prove missing write access. This check is non-blocking and does not change the [pull request policy](#pull-requests). Internal contributors can [set up or renew required access](https://aka.ms/azsdk/access), then comment `/azsdk check-access` on the PR to refresh the report.
 
 When any of these PR checks fails it will post a comment to the PR with links to information on how to resolve the problem.
 There is also the [CI Fix Guide](https://aka.ms/ci-fix) that describes how to fix common PR check failures.
