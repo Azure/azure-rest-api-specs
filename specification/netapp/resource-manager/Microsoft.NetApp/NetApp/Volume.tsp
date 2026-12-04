@@ -2715,6 +2715,7 @@ interface Volumes {
       /**
        * An option to force delete the volume. Will cleanup resources connected to the particular volume
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Volumes.delete.forceDelete retains the forceDelete query parameter for DELETE operations; preserve wire compatibility."
       @query("forceDelete")
       forceDelete?: boolean;
     }
