@@ -4,6 +4,7 @@ import { fullGitSha } from "../../shared/test/examples.ts";
 import {
   MONITORED_STATUS_CHECKS,
   selectChecksForEvent,
+  syncMonitoredStatuses,
   syncMonitoredStatusesImpl,
 } from "../src/set-status.ts";
 import {
@@ -353,5 +354,131 @@ describe("syncMonitoredStatusesImpl", () => {
     });
 
     expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "false");
+  });
+});
+
+describe("syncMonitoredStatuses triggering-run fallback", () => {
+  function setup(conclusion: string = CheckConclusion.SUCCESS) {
+    const github = createMockGithub();
+    const core = createMockCore();
+    const context = Object.assign(createMockContext(), {
+      eventName: "workflow_run",
+      runId: 999,
+      payload: {
+        action: "completed",
+        workflow_run: {
+          id: 456,
+          name: "Swagger Avocado - Analyze Code",
+          event: "pull_request",
+          head_sha: fullGitSha,
+          repository: { owner: { login: "test-owner" }, name: "test-repo" },
+          pull_requests: [{ number: 123 }],
+          status: CheckStatus.COMPLETED,
+          conclusion,
+          run_attempt: 1,
+          updated_at: "2026-12-02T18:00:00Z",
+          html_url: "https://test.com/analyzer",
+        },
+      },
+    });
+    return { github, core, context };
+  }
+
+  it.each([
+    [CheckConclusion.SUCCESS, CommitStatusState.SUCCESS],
+    [CheckConclusion.FAILURE, CommitStatusState.FAILURE],
+  ])("uses the triggering run when the runs list omits a %s result", async (conclusion, state) => {
+    const args = setup(conclusion);
+
+    await syncMonitoredStatuses(args);
+
+    expect(args.github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith({
+      owner: "test-owner",
+      repo: "test-repo",
+      sha: fullGitSha,
+      context: "Swagger Avocado",
+      state,
+      target_url: "https://test.com/analyzer",
+    });
+  });
+
+  it("uses the completed triggering event when the list still shows the same attempt as in progress", async () => {
+    const args = setup();
+    args.github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+      data: [
+        {
+          id: 456,
+          name: "Swagger Avocado - Analyze Code",
+          status: CheckStatus.IN_PROGRESS,
+          conclusion: null,
+          run_attempt: 1,
+          updated_at: "2026-12-02T17:59:00Z",
+          html_url: "https://test.com/analyzer",
+        },
+      ],
+    });
+
+    await syncMonitoredStatuses(args);
+
+    expect(args.github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        context: "Swagger Avocado",
+        state: CommitStatusState.SUCCESS,
+        target_url: "https://test.com/analyzer",
+      }),
+    );
+  });
+
+  it("prefers a newer listed attempt over a stale completed triggering event", async () => {
+    const args = setup();
+    args.github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+      data: [
+        {
+          id: 456,
+          name: "Swagger Avocado - Analyze Code",
+          status: CheckStatus.IN_PROGRESS,
+          conclusion: null,
+          run_attempt: 2,
+          updated_at: "2026-12-02T18:01:00Z",
+          html_url: "https://test.com/analyzer",
+        },
+      ],
+    });
+
+    await syncMonitoredStatuses(args);
+
+    expect(args.github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        context: "Swagger Avocado",
+        state: CommitStatusState.PENDING,
+      }),
+    );
+  });
+
+  it("prefers a newer distinct listed run over the older triggering run", async () => {
+    const args = setup();
+    args.github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+      data: [
+        {
+          id: 457,
+          name: "Swagger Avocado - Analyze Code",
+          status: CheckStatus.IN_PROGRESS,
+          conclusion: null,
+          run_attempt: 1,
+          updated_at: "2026-12-02T18:01:00Z",
+          html_url: "https://test.com/newer",
+        },
+      ],
+    });
+
+    await syncMonitoredStatuses(args);
+
+    expect(args.github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        context: "Swagger Avocado",
+        state: CommitStatusState.PENDING,
+        target_url: "https://test.com/newer",
+      }),
+    );
   });
 });
