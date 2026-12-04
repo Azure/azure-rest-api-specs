@@ -67,16 +67,30 @@ union RecoveryPointPolicyType {
 @doc("The backup mechanism used to select recovery points.")
 union BackupType {
   @added(Versions.v2026_11_30_preview)
+  @removed(Versions.v2026_12_31_preview)
   @doc("Streaming backups, including full, differential, incremental, and other supported backup categories.")
   Streaming: "Streaming",
 
   @added(Versions.v2026_11_30_preview)
+  @removed(Versions.v2026_12_31_preview)
   @doc("Log backups that provide point-in-time recovery candidates.")
   Log: "Log",
+
+  @added(Versions.v2026_12_31_preview)
+  @doc("Full and differential backups.")
+  FullDifferential: "FullDifferential",
+
+  @added(Versions.v2026_12_31_preview)
+  @doc("Full and differential backups, plus log backups that provide point-in-time recovery candidates.")
+  FullDifferentialAndLog: "FullDifferentialAndLog",
 
   @added(Versions.v2026_11_30_preview)
   @doc("Snapshot backups.")
   Snapshot: "Snapshot",
+
+  @added(Versions.v2026_12_31_preview)
+  @doc("Snapshot backups, plus log backups that provide point-in-time recovery candidates.")
+  SnapshotAndLog: "SnapshotAndLog",
 
   string,
 }
@@ -164,7 +178,7 @@ model RecoveryPointPolicy {
 
   @added(Versions.v2026_11_30_preview)
   @minItems(1)
-  @doc("The explicit, non-empty list of unique backup mechanisms to consider. Random selection cannot include Log, even when other mechanisms are also selected.")
+  @doc("The explicit, non-empty list of unique backup mechanisms to consider. Random selection cannot include a backup type that contains log backups, even when other mechanisms are also selected.")
   backupType: BackupType[];
 
   @added(Versions.v2026_11_30_preview)
@@ -213,20 +227,24 @@ model VmRecoveryConfig extends WorkloadConfig {
   targetNamePrefix?: string;
 
   @added(Versions.v2026_11_30_preview)
+  @madeOptional(Versions.v2026_12_31_preview)
   @doc("The target resource group.")
-  resourceGroup: TargetResourceSpec;
+  resourceGroup?: TargetResourceSpec;
 
   @added(Versions.v2026_11_30_preview)
+  @madeOptional(Versions.v2026_12_31_preview)
   @doc("The target virtual network.")
-  virtualNetwork: TargetResourceSpec;
+  virtualNetwork?: TargetResourceSpec;
 
   @added(Versions.v2026_11_30_preview)
+  @madeOptional(Versions.v2026_12_31_preview)
   @doc("The target subnet.")
-  subnet: TargetResourceSpec;
+  subnet?: TargetResourceSpec;
 
   @added(Versions.v2026_11_30_preview)
+  @madeOptional(Versions.v2026_12_31_preview)
   @doc("The target storage account.")
-  storageAccount: TargetResourceSpec;
+  storageAccount?: TargetResourceSpec;
 
   @added(Versions.v2026_11_30_preview)
   @doc("The workload type represented by this configuration.")
@@ -292,6 +310,10 @@ model SqlDatabaseInAzureVmRecoveryConfig extends DatabaseRecoveryConfig {
   @added(Versions.v2026_11_30_preview)
   @doc("Indicates whether the database is left in the NORECOVERY state after restore.")
   isNonRecoverable?: boolean;
+
+  @added(Versions.v2026_12_31_preview)
+  @doc("The target physical directory path on the target virtual machine where the restored database data (.mdf), log (.ldf), and secondary data (.ndf) files are placed.")
+  targetPhysicalPath?: string;
 }
 
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "Inheritance intentionally emits shared database recovery fields through allOf; WorkloadConfig defines the workloadType discriminator."
