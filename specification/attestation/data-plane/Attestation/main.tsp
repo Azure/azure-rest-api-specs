@@ -48,4 +48,10 @@ enum Versions {
    * The 2025-06-01 API version.
    */
   v2025_06_01: "2025-06-01",
+
+  /**
+   * The 2027-01-01-preview API version.
+   */
+  @Azure.Core.previewVersion
+  v2027_01_01_preview: "2027-01-01-preview",
 }
