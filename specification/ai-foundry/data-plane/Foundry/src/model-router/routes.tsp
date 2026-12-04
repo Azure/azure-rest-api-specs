@@ -1,13 +1,16 @@
+import "@typespec/versioning";
 import "../common/models.tsp";
 import "../common/servicepatterns.tsp";
 import "./models.tsp";
 
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
+using TypeSpec.Versioning;
 
 namespace Azure.AI.Projects;
 
 @tag("Model Router")
+@removed(Versions.v1)
 interface ModelRouter {
   /**
    * Ranks the offered models for one provider-native inference request and returns an ordered

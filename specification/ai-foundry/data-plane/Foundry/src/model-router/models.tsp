@@ -1,9 +1,11 @@
+import "@typespec/versioning";
 import "../common/models.tsp";
 import "../common/servicepatterns.tsp";
 import "../openai/responses/models.tsp";
 
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
+using TypeSpec.Versioning;
 
 namespace Azure.AI.Projects;
 
@@ -13,6 +15,7 @@ const ModelRouterRankRequiredPreviews = #{
 
 /** The provider-native request format of a Rank payload. */
 @extension("x-ms-foundry-meta", ModelRouterRankRequiredPreviews)
+@removed(Versions.v1)
 union RankPayloadFormat {
   string,
 
@@ -28,6 +31,7 @@ union RankPayloadFormat {
 
 /** Session affinity strategies supported by a Rank request. */
 @extension("x-ms-foundry-meta", ModelRouterRankRequiredPreviews)
+@removed(Versions.v1)
 union RankSessionAffinityStrategy {
   string,
 
@@ -40,6 +44,7 @@ union RankSessionAffinityStrategy {
 
 /** Reason codes for an offered model that Rank excluded. */
 @extension("x-ms-foundry-meta", ModelRouterRankRequiredPreviews)
+@removed(Versions.v1)
 union RankExclusionReasonCode {
   string,
 
@@ -52,6 +57,7 @@ union RankExclusionReasonCode {
 
 /** Inline feedback about the model that served the previous successful turn, including a fallback. */
 @extension("x-ms-foundry-meta", ModelRouterRankRequiredPreviews)
+@removed(Versions.v1)
 model RankPreviousOutcome {
   /** The canonical ID of the model that served the previous turn. */
   served_model: string;
@@ -69,6 +75,7 @@ model RankPreviousOutcome {
 
 /** Session affinity settings for a Rank request. */
 @extension("x-ms-foundry-meta", ModelRouterRankRequiredPreviews)
+@removed(Versions.v1)
 model RankSessionAffinityConfiguration {
   /** The session affinity strategy for this request. */
   strategy: RankSessionAffinityStrategy;
@@ -79,6 +86,7 @@ model RankSessionAffinityConfiguration {
 
 /** Routing settings for a Rank request. */
 @extension("x-ms-foundry-meta", ModelRouterRankRequiredPreviews)
+@removed(Versions.v1)
 model RankRoutingConfiguration {
   /** The canonical model IDs that Rank may return. Deployment names and aliases are not accepted. */
   @minItems(1)
@@ -105,6 +113,7 @@ model RankRoutingConfiguration {
 /** A request to rank offered models for one provider-native inference request. */
 @extension("x-ms-foundry-meta", ModelRouterRankRequiredPreviews)
 @Azure.ClientGenerator.Core.clientName("ModelRouterRankContent", "csharp")
+@removed(Versions.v1)
 model ModelRouterRankRequest {
   /** The provider-native format of `payload`. */
   payload_format: RankPayloadFormat;
@@ -118,6 +127,7 @@ model ModelRouterRankRequest {
 
 /** A ranked, eligible model. */
 @extension("x-ms-foundry-meta", ModelRouterRankRequiredPreviews)
+@removed(Versions.v1)
 model RankCandidate {
   /** The one-based position of this candidate. */
   @minValue(1)
@@ -132,6 +142,7 @@ model RankCandidate {
 
 /** An offered model that is not eligible for the request. */
 @extension("x-ms-foundry-meta", ModelRouterRankRequiredPreviews)
+@removed(Versions.v1)
 model RankExclusion {
   /** The excluded canonical model ID. */
   `model`: string;
@@ -142,6 +153,7 @@ model RankExclusion {
 
 /** Effective session affinity for a Rank response. */
 @extension("x-ms-foundry-meta", ModelRouterRankRequiredPreviews)
+@removed(Versions.v1)
 model RankSessionAffinityDetails {
   /** The effective session affinity strategy. */
   strategy: SessionAffinityStrategy;
@@ -152,6 +164,7 @@ model RankSessionAffinityDetails {
 
 /** The result of a Rank request. */
 @extension("x-ms-foundry-meta", ModelRouterRankRequiredPreviews)
+@removed(Versions.v1)
 model ModelRouterRankResult {
   /** The service-generated request ID. It matches the `x-ms-request-id` response header. */
   id: string;
@@ -175,6 +188,7 @@ model ModelRouterRankResult {
 
 /** A model that Rank supports. */
 @extension("x-ms-foundry-meta", ModelRouterRankRequiredPreviews)
+@removed(Versions.v1)
 model ModelRouterSupportedModel {
   /** The canonical model ID to use in `routing_config.models`. */
   `model`: string;
@@ -184,6 +198,7 @@ model ModelRouterSupportedModel {
 }
 
 /** Parameters for listing the models that Rank supports. */
+@removed(Versions.v1)
 model ListModelRouterModelsParameters {
   ...CommonPageQueryParameters;
 }
