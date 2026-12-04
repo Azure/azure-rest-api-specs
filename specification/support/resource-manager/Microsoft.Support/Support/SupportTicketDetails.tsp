@@ -57,7 +57,8 @@ interface SupportTicketOps
         KeyName = "supportTicketName",
         SegmentName = "supportTickets",
         NamePattern = ""
-      >>
+      >>,
+      ResourceName = "SupportTicketsSubscription"
     > {}
 
 @armResourceOperations

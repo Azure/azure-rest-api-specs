@@ -59,7 +59,8 @@ interface FileOps
         KeyName = "fileName",
         SegmentName = "files",
         NamePattern = ""
-      >>
+      >>,
+      ResourceName = "FileWorkspacesFilesSubscription"
     > {}
 
 @armResourceOperations
