@@ -2450,3 +2450,125 @@ model JitNetworkAccessPolicyCreate {
   JitNetworkAccessPolicyCreate,
   "javascript"
 );
+
+// The OpenAPI reference has no TypeSpec fields; reuse the pricing model for C# batch payloads.
+@@alternateType(
+  BatchPricingsAPI.PricingPropertiesReference,
+  PricingsAPI.PricingProperties,
+  "csharp"
+);
+@@clientName(
+  PricingsAPI.PricingProperties,
+  "SecurityCenterPricingConfiguration",
+  "csharp"
+);
+@@clientName(
+  BatchPricingsAPI.PricingBatchProperties,
+  "PlanConfigurationsProperties",
+  "csharp"
+);
+@@clientName(
+  BatchPricingsAPI.PricingBatchProperties.plansConfigurations,
+  "PlanConfigurations",
+  "csharp"
+);
+
+@@alternateType(
+  PricingsAPI.PricingProperties.securityOperatorResourceId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  PricingsAPI.Extension.securityOperatorResourceId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@clientName(
+  PricingsAPI.OriginatedFrom,
+  "SecurityCenterPricingChangeOrigin",
+  "csharp"
+);
+
+@@clientName(
+  DefenderForStorageAPI.StartMalwareScanRequest,
+  "StartMalwareScanContent",
+  "csharp"
+);
+// The nested model name determines the promoted property's prefix during ARM flattening.
+@@clientName(
+  DefenderForStorageAPI.StartMalwareScanRequestProperties,
+  "FiltersProperties",
+  "csharp"
+);
+@@clientName(
+  DefenderForStorageAPI.ManagedByType,
+  "DefenderForStorageManagedByType",
+  "csharp"
+);
+@@clientName(
+  DefenderForStorageAPI.ManagedByType.MicrosoftDefenderXDR,
+  "MicrosoftDefenderXdr",
+  "csharp"
+);
+@@clientName(
+  DefenderForStorageAPI.MatchFilter,
+  "MalwareScanMatchFilter",
+  "csharp"
+);
+@@clientName(DefenderForStorageAPI.MatchType, "MalwareScanMatchType", "csharp");
+
+@@clientName(
+  SecurityConnectorsAPI.InstallationMethod,
+  "DefenderForContainersInstallationMethod",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.defenderForContainersAwsOffering.securityGatingEnabled,
+  "IsSecurityGatingEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.defenderForContainersAwsOffering.containerAntiMalwareEnabled,
+  "IsContainerAntiMalwareEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.defenderForContainersGcpOffering.securityGatingEnabled,
+  "IsSecurityGatingEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.defenderForContainersGcpOffering.containerAntiMalwareEnabled,
+  "IsContainerAntiMalwareEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.DefenderForContainersAwsOfferingMdcContainersImageAssessment.securityFindingsEnabled,
+  "IsSecurityFindingsEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.DefenderForContainersGcpOfferingMdcContainersImageAssessment.securityFindingsEnabled,
+  "IsSecurityFindingsEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.DefenderCspmAwsOfferingMdcContainersImageAssessment.securityFindingsEnabled,
+  "IsSecurityFindingsEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.DefenderCspmGcpOfferingMdcContainersImageAssessment.securityFindingsEnabled,
+  "IsSecurityFindingsEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.DefenderCspmAwsOfferingServerlessContainers.enabled,
+  "IsServerlessContainersEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.DefenderCspmAwsOfferingAgentlessServerlessPosture.enabled,
+  "IsEnabled",
+  "csharp"
+);
