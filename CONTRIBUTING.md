@@ -1,8 +1,13 @@
 # Contributing
 
+<!-- cspell:ignore Poli tocstop -->
+
 This file provides general guidance for developers that are creating or updating REST API definitions for Azure.
 
+For local prerequisites and installation, see [toolchain setup](./documentation/contributing/toolchain-setup.md).
+
 ## Table of Contents
+
 <!--
   You should regenerate the TOC using the `markdown-toc` node package after making changes to this file.
 
@@ -14,7 +19,7 @@ This file provides general guidance for developers that are creating or updating
 - [Reporting Problems](#reporting-problems)
 - [Avoid Breaking Changes](#avoid-breaking-changes)
 - [Design Guidelines](#design-guidelines)
-  * [Exceptions for Consistency within a Service](#exceptions-for-consistency-within-a-service)
+  - [Exceptions for Consistency within a Service](#exceptions-for-consistency-within-a-service)
 - [Coding Style](#coding-style)
 - [Directory Structure](#directory-structure)
 - [Pull Requests](#pull-requests)
@@ -48,11 +53,7 @@ Because the first rule is to avoid breaking changes and because we want APIs to 
 
 ## Coding Style
 
-REST APIs for Azure should be defined using the [OpenAPI v2](https://github.com/OAI/OpenAPI-Specification/blob/main/versions/2.0.md) or [Cadl](https://aka.ms/cadl/rpaas-start)format.
-
-The REST API should also adhere to the conventions documented in the [Azure API Style Guide](https://github.com/Azure/azure-api-style-guide/blob/main/openapi-style-guide.md).
-
-You can use the [Spectral linter](https://meta.stoplight.io/docs/spectral/674b27b261c3c-overview) with our [Spectral ruleset](https://github.com/Azure/azure-api-style-guide#how-to-use-the-spectral-ruleset) to check conformance with OpenAPI v2 and the Style Guide.
+All new services should use [TypeSpec](https://aka.ms/typespec/azure) to create their REST API definition. If you are working on an existing service, you should consider converting your existing REST API definition to TypeSpec. Services that use TypeSpec to describe their REST API should include both the TypeSpec source and generated OpenAPI in the specs repo.
 
 ## Directory Structure
 
@@ -60,21 +61,31 @@ See the [README.md](./README.md) for a description of the directory structure to
 
 ## Pull Requests
 
-If you want to contribute to the repository, follow these steps:
-  1. Fork the repository and create a new branch for your changes.
-  2. If you are introducing a new api-version, create a new directory for that api-version and copy all the files from the previous version into the new directory. Make this the very first commit in your branch and then make your changes in subsequent commits.
-  3. Use the [linting tools](#coding-style) to check your changes for compliance with the OpenAPI v2 standard, the Azure REST API Guidelines and that Azure API Style Guide.
-  4. Push the changes to the branch in your fork until the branch is ready to be integrated.
-  5. Rebase your branch if needed to incorporate any changes to **main** and submit a pull request to the **main** branch using either the "control plane" or "data plane" PR template -- the main PR template lets you select which one.
-  5. Resolve any issues flagged by the [Pull Request checks](#pull-request-checks).
-  6. Contact the ARM API Review board or Azure API Stewardship team to request PR review. 
+Repository label definitions are maintained through pull requests. See
+[repository labels](./eng/README.md#repository-labels) for validation and synchronization guidance.
 
-Microsoft employees can try out the experience at [OpenAPI Hub](https://aka.ms/openapihub) for [adding a new API version using OpenAPI Hub](https://dev.azure.com/azure-sdk/internal/_wiki/wikis/internal.wiki/208/OpenAPI-Hub-Adding-new-API-version).
+For the public `Azure/azure-rest-api-specs` repository, follow these steps:
+
+1. Fork the repository and create a new branch for your changes.
+2. Push the changes to the branch in your fork until the branch is ready to be integrated.
+3. Rebase your branch if needed to incorporate any changes to **main** and submit a pull request to the **main** branch using either the "control plane" or "data plane" PR template -- the main PR template lets you select which one.
+4. Resolve any issues flagged by the [Pull Request checks](#pull-request-checks).
+
+**Private repository (`Azure/azure-rest-api-specs-pr`):** Do not open pull requests from forks.
+Organization policy prevents required validation workflows, including TypeSpec Validation, from
+running on private fork pull requests. Push your changes to a branch in the private repository and
+open a pull request from that branch instead. For an existing fork pull request, open and link a
+replacement pull request from a same-repository branch, then close the original. If you need write
+access, [set up or renew access](https://aka.ms/azsdk/access). Keep private specifications in the
+private repository; do not move them to the public repository.
+
+**Note:** Microsoft employees can use tooling for adding a new API version available [here](https://eng.ms/docs/products/azure-developer-experience/design/api-specs/api-specs), specially if not working with TypeSpec.
 
 ## Pull Request Checks
 
 Every PR in this repo will go through a series of PR checks, including:
 
+- Format - checks formatting of repository tooling in `.github` and `eng/tools` using Oxfmt. Run `pnpm format` from the repository root to fix issues.
 - Breaking Changes - checks for incompatible changes in an existing api-version
 - Breaking Changes (Cross-Version) - checks for changes in a new api-version that are incompatible with prior versions
 - LintDiff - checks the new or changed portions of the API for compliance with the Azure REST API Guidelines and API Style Guide
@@ -86,15 +97,17 @@ Every PR in this repo will go through a series of PR checks, including:
 - PoliCheck -
 - CredScan -
 - SpellCheck -
-- PrettierCheck - 
+- PrettierCheck -
 - SDK Breaking Change -
+- Contributor readiness - reports required contributor access for PRs that change `specification/`.
+
+Internal contributors need **Azure organization membership and repository write access** for the PR workflow to work correctly. Microsoft organization membership is not required by the contributor-readiness check. Without repository write access, a PR author cannot run Azure DevOps pipelines for the PR, and a reviewer cannot provide an approval that counts toward required reviews (GitHub's green approval check). The reviewer must set up or renew their own access. Other GitHub approval rules still apply.
+
+The contributor-readiness report separates access issues from their PR impact. It checks PR authors, commit authors/committers, and reviewers with an `APPROVED` review; comments and other review states do not add reviewer participants. When findings exist, a collapsed section shows contributors with verified public Azure membership and repository write access. The check does not inspect Azure DevOps roles, and private membership or unavailable lookups do not prove missing write access. This check is non-blocking; external fork contributions to the public repository remain allowed. Internal contributors can [set up or renew required access](https://aka.ms/azsdk/access), then comment `/azsdk check-access` on the PR to refresh the report.
 
 When any of these PR checks fails it will post a comment to the PR with links to information on how to resolve the problem.
 There is also the [CI Fix Guide](https://aka.ms/ci-fix) that describes how to fix common PR check failures.
 
 ## Internal Contribution Guide
-For management plane, please refer to https://aka.ms/rpguidelines; 
 
-For data-plane, please refer to [Guide to design and creation of Data Plane REST API and Client Libraries](https://dev.azure.com/azure-sdk/internal/_wiki/wikis/internal.wiki/591/Guide-to-design-and-creation-of-Data-Plane-REST-API-and-Client-Libraries); 
-
-For contribution access to spec repos, please refer to [Public repo vs. Private repo: To get write access](https://dev.azure.com/azure-sdk/internal/_wiki/wikis/internal.wiki/202/Overall-Process-of-Management-Plane-SDK-Onboarding?anchor=2.-create/update-the-openapi-specifications%2C-and-launch-swagger-pr-review)
+[Create high-level Azure REST API design](https://eng.ms/docs/products/azure-developer-experience/design/api-design)

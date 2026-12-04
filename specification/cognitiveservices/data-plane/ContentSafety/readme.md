@@ -26,7 +26,7 @@ These are the global settings for the Content Safety.
 
 ```yaml
 openapi-type: data-plane
-tag: package-2023-04-30-preview
+tag: package-2026-10-15-preview
 ```
 
 ### Tag: package-2023-04-30-preview
@@ -38,7 +38,87 @@ input-file:
   - preview/2023-04-30-preview/contentsafety.json
 ```
 
----
+### Tag: package-2023-10-01
+
+These settings apply only when `--tag=package-2023-10-01` is specified on the command line.
+
+```yaml $(tag) == 'package-2023-10-01'
+input-file:
+  - stable/2023-10-01/contentsafety.json
+```
+
+### Tag: package-2023-10-15-preview
+
+These settings apply only when `--tag=package-2023-10-15-preview` is specified on the command line.
+
+```yaml $(tag) == 'package-2023-10-15-preview'
+input-file:
+  - preview/2023-10-15-preview/contentsafety.json
+```
+
+### Tag: package-2024-02-15-preview
+
+These settings apply only when `--tag=package-2024-02-15-preview` is specified on the command line.
+
+```yaml $(tag) == 'package-2024-02-15-preview'
+input-file:
+  - preview/2024-02-15-preview/contentsafety.json
+```
+
+### Tag: package-2024-09-01
+
+These settings apply only when `--tag=package-2024-09-01` is specified on the command line.
+
+```yaml $(tag) == 'package-2024-09-01'
+input-file:
+  - stable/2024-09-01/contentsafety.json
+```
+
+### Tag: package-2026-07-01-preview
+
+These settings apply only when `--tag=package-2026-07-01-preview` is specified on the command line.
+
+```yaml $(tag) == 'package-2026-07-01-preview'
+input-file:
+  - preview/2026-07-01-preview/contentsafety.json
+```
+
+### Tag: package-2026-09-01-preview
+
+These settings apply only when `--tag=package-2026-09-01-preview` is specified on the command line.
+
+```yaml $(tag) == 'package-2026-09-01-preview'
+input-file:
+  - preview/2026-09-01-preview/contentsafety.json
+```
+
+### Tag: package-2026-10-15-preview
+
+These settings apply only when `--tag=package-2026-10-15-preview` is specified.
+This version evolves Unified Moderate on its existing route to canonical Agent
+Hooks contexts and interceptor response envelopes. Validate the entire envelope
+before passing its `verdict` to an in-process interceptor. Content Safety puts
+the evaluation receipt at `extensions.aacs.receipt`, not inside the verdict
+or at the envelope root. The digest binds the request; it does not attest that
+the host applied the decision. Earlier versions retain their own wire contracts.
+
+The normative response schema and the canonical extension-size limit are in
+Agent Hooks 0.1, section 5.5:
+https://github.com/responsibleai/agent-hooks/blob/501eac2eb9cc675e73b7d9b93508e90d31c1c5fb/spec/AGENT-HOOKS-0.1.md#55-transport-response-envelope
+
+```yaml $(tag) == 'package-2026-10-15-preview'
+input-file:
+  - preview/2026-10-15-preview/contentsafety.json
+```
+
+# Suppressions
+
+```yaml
+suppressions:
+  - code: AvoidAnonymousTypes
+    from: contentsafety.json
+    reason: TypeSpec creates anonymous operation status monitors inline
+```
 
 # Code Generation
 
@@ -49,14 +129,15 @@ This is not used by Autorest itself.
 
 ```yaml $(swagger-to-sdk)
 swagger-to-sdk:
-  - repo: azure-sdk-for-python-track2
-  - repo: azure-sdk-for-net-track2
+  - repo: azure-sdk-for-python
+  - repo: azure-sdk-for-net
   - repo: azure-sdk-for-java
   - repo: azure-sdk-for-js
   - repo: azure-resource-manager-schemas
   - repo: azure-cli-extensions
   - repo: azure-powershell
 ```
+
 ## Az
 
 See configuration in [readme.az.md](./readme.az.md)

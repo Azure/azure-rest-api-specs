@@ -34,7 +34,592 @@ These are the global settings for the ContainerServices API.
 
 ``` yaml
 openapi-type: arm
-tag: package-2023-05
+tag: package-2026-09
+```
+
+### Tag: package-preview-2026-09
+
+These settings apply only when `--tag=package-preview-2026-09` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2026-09'
+input-file:
+  - preview/2026-09-02-preview/managedClusters.json
+```
+
+### Tag: package-2026-09
+
+These settings apply only when `--tag=package-2026-09` is specified on the command line.
+
+``` yaml $(tag) == 'package-2026-09'
+input-file:
+  - stable/2026-09-01/managedClusters.json
+```
+
+### Tag: package-preview-2026-08
+
+These settings apply only when `--tag=package-preview-2026-08` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2026-08'
+input-file:
+  - preview/2026-08-02-preview/managedClusters.json
+```
+
+### Tag: package-2026-08
+
+These settings apply only when `--tag=package-2026-08` is specified on the command line.
+
+``` yaml $(tag) == 'package-2026-08'
+input-file:
+  - stable/2026-08-01/managedClusters.json
+```
+
+### Tag: package-preview-2026-07
+
+These settings apply only when `--tag=package-preview-2026-07` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2026-07'
+input-file:
+  - preview/2026-07-02-preview/managedClusters.json
+```
+
+### Tag: package-2026-07
+
+These settings apply only when `--tag=package-2026-07` is specified on the command line.
+
+``` yaml $(tag) == 'package-2026-07'
+input-file:
+  - stable/2026-07-01/managedClusters.json
+```
+
+### Tag: package-preview-2026-06
+
+These settings apply only when `--tag=package-preview-2026-06` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2026-06'
+input-file:
+  - preview/2026-06-02-preview/managedClusters.json
+```
+
+### Tag: package-2026-06
+
+These settings apply only when `--tag=package-2026-06` is specified on the command line.
+
+``` yaml $(tag) == 'package-2026-06'
+input-file:
+  - stable/2026-06-01/managedClusters.json
+```
+
+### Tag: package-preview-2026-05
+
+These settings apply only when `--tag=package-preview-2026-05` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2026-05'
+input-file:
+  - preview/2026-05-02-preview/managedClusters.json
+```
+
+### Tag: package-2026-05
+
+These settings apply only when `--tag=package-2026-05` is specified on the command line.
+
+``` yaml $(tag) == 'package-2026-05'
+input-file:
+  - stable/2026-05-01/managedClusters.json
+```
+
+### Tag: package-preview-2026-04
+
+These settings apply only when `--tag=package-preview-2026-04` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2026-04'
+input-file:
+  - preview/2026-04-02-preview/managedClusters.json
+```
+
+### Tag: package-2026-04
+
+These settings apply only when `--tag=package-2026-04` is specified on the command line.
+
+``` yaml $(tag) == 'package-2026-04'
+input-file:
+  - stable/2026-04-01/managedClusters.json
+```
+
+### Tag: package-preview-2026-03
+
+These settings apply only when `--tag=package-preview-2026-03` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2026-03'
+input-file:
+  - preview/2026-03-02-preview/managedClusters.json
+```
+
+### Tag: package-2026-03
+
+These settings apply only when `--tag=package-2026-03` is specified on the command line.
+
+``` yaml $(tag) == 'package-2026-03'
+input-file:
+  - stable/2026-03-01/managedClusters.json
+```
+
+### Tag: package-2026-02
+
+These settings apply only when `--tag=package-2026-02` is specified on the command line.
+
+``` yaml $(tag) == 'package-2026-02'
+input-file:
+  - stable/2026-02-01/managedClusters.json
+```
+
+### Tag: package-preview-2026-02
+
+These settings apply only when `--tag=package-preview-2026-02` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2026-02'
+input-file:
+  - preview/2026-02-02-preview/managedClusters.json
+```
+
+### Tag: package-2026-01
+
+These settings apply only when `--tag=package-2026-01` is specified on the command line.
+
+``` yaml $(tag) == 'package-2026-01'
+input-file:
+  - stable/2026-01-01/managedClusters.json
+```
+
+### Tag: package-preview-2026-01
+
+These settings apply only when `--tag=package-preview-2026-01` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2026-01'
+input-file:
+  - preview/2026-01-02-preview/managedClusters.json
+```
+
+### Tag: package-2025-10
+
+These settings apply only when `--tag=package-2025-10` is specified on the command line.
+
+``` yaml $(tag) == 'package-2025-10'
+input-file:
+  - stable/2025-10-01/managedClusters.json
+```
+
+### Tag: package-preview-2025-10
+
+These settings apply only when `--tag=package-preview-2025-10` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2025-10'
+input-file:
+  - preview/2025-10-02-preview/managedClusters.json
+```
+
+### Tag: package-2025-09
+
+These settings apply only when `--tag=package-2025-09` is specified on the command line.
+
+``` yaml $(tag) == 'package-2025-09'
+input-file:
+  - stable/2025-09-01/managedClusters.json
+```
+
+### Tag: package-preview-2025-09
+
+These settings apply only when `--tag=package-preview-2025-09` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2025-09'
+input-file:
+  - preview/2025-09-02-preview/managedClusters.json
+```
+
+### Tag: package-2025-08
+
+These settings apply only when `--tag=package-2025-08` is specified on the command line.
+
+``` yaml $(tag) == 'package-2025-08'
+input-file:
+  - stable/2025-08-01/managedClusters.json
+```
+
+### Tag: package-preview-2025-08
+
+These settings apply only when `--tag=package-preview-2025-08` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2025-08'
+input-file:
+  - preview/2025-08-02-preview/managedClusters.json
+```
+
+### Tag: package-2025-07
+
+These settings apply only when `--tag=package-2025-07` is specified on the command line.
+
+``` yaml $(tag) == 'package-2025-07'
+input-file:
+  - stable/2025-07-01/managedClusters.json
+```
+
+### Tag: package-preview-2025-07
+
+These settings apply only when `--tag=package-preview-2025-07` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2025-07'
+input-file:
+  - preview/2025-07-02-preview/managedClusters.json
+```
+
+### Tag: package-preview-2025-06
+
+These settings apply only when `--tag=package-preview-2025-06` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2025-06'
+input-file:
+  - preview/2025-06-02-preview/managedClusters.json
+```
+
+### Tag: package-2025-05
+
+These settings apply only when `--tag=package-2025-05` is specified on the command line.
+
+``` yaml $(tag) == 'package-2025-05'
+input-file:
+  - stable/2025-05-01/managedClusters.json
+```
+
+### Tag: package-preview-2025-05
+
+These settings apply only when `--tag=package-preview-2025-05` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2025-05'
+input-file:
+  - preview/2025-05-02-preview/managedClusters.json
+```
+
+### Tag: package-2025-04
+
+These settings apply only when `--tag=package-2025-04` is specified on the command line.
+
+``` yaml $(tag) == 'package-2025-04'
+input-file:
+  - stable/2025-04-01/managedClusters.json
+```
+
+### Tag: package-preview-2025-04
+
+These settings apply only when `--tag=package-preview-2025-04` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2025-04'
+input-file:
+  - preview/2025-04-02-preview/managedClusters.json
+```
+
+### Tag: package-2025-03
+
+These settings apply only when `--tag=package-2025-03` is specified on the command line.
+
+``` yaml $(tag) == 'package-2025-03'
+input-file:
+  - stable/2025-03-01/managedClusters.json
+```
+
+### Tag: package-preview-2025-03
+
+These settings apply only when `--tag=package-preview-2025-03` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2025-03'
+input-file:
+  - preview/2025-03-02-preview/managedClusters.json
+```
+
+### Tag: package-2025-02
+
+These settings apply only when `--tag=package-2025-02` is specified on the command line.
+
+``` yaml $(tag) == 'package-2025-02'
+input-file:
+  - stable/2025-02-01/managedClusters.json
+```
+
+### Tag: package-preview-2025-02
+
+These settings apply only when `--tag=package-preview-2025-02` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2025-02'
+input-file:
+  - preview/2025-02-02-preview/managedClusters.json
+```
+
+### Tag: package-2025-01
+
+These settings apply only when `--tag=package-2025-01` is specified on the command line.
+
+``` yaml $(tag) == 'package-2025-01'
+input-file:
+  - stable/2025-01-01/managedClusters.json
+```
+
+### Tag: package-preview-2025-01
+
+These settings apply only when `--tag=package-preview-2025-01` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2025-01'
+input-file:
+  - preview/2025-01-02-preview/managedClusters.json
+```
+
+### Tag: package-2024-10
+
+These settings apply only when `--tag=package-2024-10` is specified on the command line.
+
+``` yaml $(tag) == 'package-2024-10'
+input-file:
+  - stable/2024-10-01/managedClusters.json
+```
+
+### Tag: package-preview-2024-10
+
+These settings apply only when `--tag=package-preview-2024-10` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2024-10'
+input-file:
+  - preview/2024-10-02-preview/managedClusters.json
+```
+
+### Tag: package-2024-09
+
+These settings apply only when `--tag=package-2024-09` is specified on the command line.
+
+``` yaml $(tag) == 'package-2024-09'
+input-file:
+  - stable/2024-09-01/managedClusters.json
+```
+
+### Tag: package-preview-2024-09
+
+These settings apply only when `--tag=package-preview-2024-09` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2024-09'
+input-file:
+  - preview/2024-09-02-preview/managedClusters.json
+```
+
+### Tag: package-2024-08
+
+These settings apply only when `--tag=package-2024-08` is specified on the command line.
+
+``` yaml $(tag) == 'package-2024-08'
+input-file:
+  - stable/2024-08-01/managedClusters.json
+```
+
+### Tag: package-2024-07
+
+These settings apply only when `--tag=package-2024-07` is specified on the command line.
+
+``` yaml $(tag) == 'package-2024-07'
+input-file:
+  - stable/2024-07-01/managedClusters.json
+```
+
+### Tag: package-preview-2024-07
+
+These settings apply only when `--tag=package-preview-2024-07` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2024-07'
+input-file:
+  - preview/2024-07-02-preview/managedClusters.json
+```
+
+### Tag: package-preview-2024-06
+
+These settings apply only when `--tag=package-preview-2024-06` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2024-06'
+input-file:
+  - preview/2024-06-02-preview/managedClusters.json
+```
+
+### Tag: package-2024-05
+
+These settings apply only when `--tag=package-2024-05` is specified on the command line.
+
+``` yaml $(tag) == 'package-2024-05'
+input-file:
+  - stable/2024-05-01/managedClusters.json
+```
+
+### Tag: package-preview-2024-05
+
+These settings apply only when `--tag=package-preview-2024-05` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2024-05'
+input-file:
+  - preview/2024-05-02-preview/managedClusters.json
+```
+
+### Tag: package-preview-2024-04
+
+These settings apply only when `--tag=package-preview-2024-04` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2024-04'
+input-file:
+  - preview/2024-04-02-preview/managedClusters.json
+```
+
+### Tag: package-preview-2024-03
+
+These settings apply only when `--tag=package-preview-2024-03` is specified on the command line.
+
+```yaml $(tag) == 'package-preview-2024-03'
+input-file:
+  - preview/2024-03-02-preview/managedClusters.json
+```
+
+### Tag: package-2024-02
+
+These settings apply only when `--tag=package-2024-02` is specified on the command line.
+
+``` yaml $(tag) == 'package-2024-02'
+input-file:
+  - stable/2024-02-01/managedClusters.json
+```
+
+### Tag: package-preview-2024-02
+
+These settings apply only when `--tag=package-preview-2024-02` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2024-02'
+input-file:
+  - preview/2024-02-02-preview/managedClusters.json
+```
+
+### Tag: package-2024-01
+
+These settings apply only when `--tag=package-2024-01` is specified on the command line.
+
+``` yaml $(tag) == 'package-2024-01'
+input-file:
+  - stable/2024-01-01/managedClusters.json
+```
+
+### Tag: package-preview-2024-01
+
+These settings apply only when `--tag=package-preview-2024-01` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2024-01'
+input-file:
+  - preview/2024-01-02-preview/managedClusters.json
+```
+
+### Tag: package-2023-11
+
+These settings apply only when `--tag=package-2023-11` is specified on the command line.
+
+``` yaml $(tag) == 'package-2023-11'
+input-file:
+  - stable/2023-11-01/managedClusters.json
+```
+
+### Tag: package-preview-2023-11
+
+These settings apply only when `--tag=package-preview-2023-11` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2023-11'
+input-file:
+  - preview/2023-11-02-preview/managedClusters.json
+```
+
+### Tag: package-2023-10
+
+These settings apply only when `--tag=package-2023-10` is specified on the command line.
+
+``` yaml $(tag) == 'package-2023-10'
+input-file:
+  - stable/2023-10-01/managedClusters.json
+```
+
+### Tag: package-preview-2023-10
+
+These settings apply only when `--tag=package-preview-2023-10` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2023-10'
+input-file:
+  - preview/2023-10-02-preview/managedClusters.json
+```
+
+### Tag: package-2023-09
+
+These settings apply only when `--tag=package-2023-09` is specified on the command line.
+
+``` yaml $(tag) == 'package-2023-09'
+input-file:
+  - stable/2023-09-01/managedClusters.json
+```
+
+### Tag: package-preview-2023-09
+
+These settings apply only when `--tag=package-preview-2023-09` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2023-09'
+input-file:
+  - preview/2023-09-02-preview/managedClusters.json
+```
+
+### Tag: package-2023-08
+
+These settings apply only when `--tag=package-2023-08` is specified on the command line.
+
+``` yaml $(tag) == 'package-2023-08'
+input-file:
+  - stable/2023-08-01/managedClusters.json
+```
+
+### Tag: package-preview-2023-08
+
+These settings apply only when `--tag=package-preview-2023-08` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2023-08'
+input-file:
+  - preview/2023-08-02-preview/managedClusters.json
+```
+
+### Tag: package-2023-07
+
+These settings apply only when `--tag=package-2023-07` is specified on the command line.
+
+``` yaml $(tag) == 'package-2023-07'
+input-file:
+  - stable/2023-07-01/managedClusters.json
+```
+
+### Tag: package-preview-2023-07
+
+These settings apply only when `--tag=package-preview-2023-07` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2023-07'
+input-file:
+  - preview/2023-07-02-preview/managedClusters.json
+```
+
+### Tag: package-2023-06
+
+These settings apply only when `--tag=package-2023-06` is specified on the command line.
+
+``` yaml $(tag) == 'package-2023-06'
+input-file:
+  - stable/2023-06-01/managedClusters.json
+```
+
+### Tag: package-preview-2023-06
+
+These settings apply only when `--tag=package-preview-2023-06` is specified on the command line.
+
+``` yaml $(tag) == 'package-preview-2023-06'
+input-file:
+  - preview/2023-06-02-preview/managedClusters.json
 ```
 
 ### Tag: package-2023-05
@@ -952,32 +1537,17 @@ This is not used by Autorest itself.
 
 ``` yaml $(swagger-to-sdk)
 swagger-to-sdk:
-  - repo: azure-sdk-for-python-track2
+  - repo: azure-sdk-for-python
   - repo: azure-sdk-for-java
   - repo: azure-sdk-for-go
   - repo: azure-sdk-for-js
-  - repo: azure-sdk-for-net-track2
+  - repo: azure-sdk-for-net
   - repo: azure-sdk-for-node
   - repo: azure-sdk-for-ruby
     after_scripts:
       - bundle install && rake arm:regen_all_profiles['azure_mgmt_container_service']
   - repo: azure-resource-manager-schemas
   - repo: azure-powershell
-```
-
-## C#
-
-These settings apply only when `--csharp` is specified on the command line.
-Please also specify `--csharp-sdks-folder=<path to "SDKs" directory of your azure-sdk-for-net clone>`.
-
-``` yaml $(csharp)
-csharp:
-  azure-arm: true
-  license-header: MICROSOFT_MIT_NO_VERSION
-  namespace: Microsoft.Azure.Management.ContainerService
-  payload-flattening-threshold: 1
-  output-folder: $(csharp-sdks-folder)/containerservice/Microsoft.Azure.Management.ContainerService/src/Generated
-  clear-output-folder: true
 ```
 
 ## Go
@@ -998,7 +1568,35 @@ See configuration in [readme.java.md](./readme.java.md)
 directive:
   - suppress: DefinitionsPropertiesNamesCamelCase
     from: managedClusters.json
+    where: $.definitions.ManagedClusterProperties.properties.enableRBAC
     reason: Name change of "enableRBAC" property would break compatibility
+  - suppress: DefinitionsPropertiesNamesCamelCase
+    from: managedClusters.json
+    where:
+      - $.definitions.AgentPoolGPUProfile.properties.installGPUDriver
+      - $.definitions.AgentPoolSecurityProfile.properties.enableVTPM
+      - $.definitions.BootstrapKubeletConfig.properties.clusterFQDN
+      - $.definitions.ContainerServiceNetworkProfile.properties.clusterAPIConnectivityProfile
+      - $.definitions.LocalDNSProfile.properties.kubeDNSOverrides
+      - $.definitions.LocalDNSProfile.properties.vnetDNSOverrides
+      - $.definitions.MachineOSProfile.properties.enableFIPS
+      - $.definitions.MachineProperties.properties.localDNSProfile
+      - $.definitions.MachineSecurityProfile.properties.enableVTPM
+      - $.definitions.ManagedClusterAADProfile.properties.enableAzureRBAC
+      - $.definitions.ManagedClusterAPIServerAccessProfile.properties.enablePrivateClusterPublicFQDN
+      - $.definitions.ManagedClusterAPIServerAccessProfile.properties.privateDNSZone
+      - $.definitions.ManagedClusterAgentPoolProfileProperties.properties.enableFIPS
+      - $.definitions.ManagedClusterAgentPoolProfileProperties.properties.localDNSProfile
+      - $.definitions.ManagedClusterIngressProfileWebAppRouting.properties.gatewayAPIImplementations
+      - $.definitions.ManagedClusterProperties.properties.azurePortalFQDN
+      - $.definitions.ManagedClusterProperties.properties.enableFIPS
+      - $.definitions.ManagedClusterProperties.properties.privateFQDN
+      - $.definitions.ManagedClusterStorageProfile.properties.blobCSIDriver
+      - $.definitions.ManagedClusterStorageProfile.properties.diskCSIDriver
+      - $.definitions.ManagedClusterStorageProfile.properties.fileCSIDriver
+      - $.definitions.ManagedClusterWindowsProfile.properties.enableCSIProxy
+      - $.definitions.SnapshotProperties.properties.enableFIPS
+    reason: These published GPU, security, DNS/FQDN, storage CSI, and gateway API acronym spellings must remain wire-compatible. This exception applies only to the enumerated existing properties, not new properties.
   - suppress: TrackedResourcePatchOperation
     from: containerService.json
     reason: ACS service is deprecated so a PATCH endpoint won't be implemented
@@ -1010,4 +1608,44 @@ directive:
     from: managedClusters.json
     where: $.definitions.ManagedClusterOIDCIssuerProfile.properties.issuerURL
     reason: For managedCluster.properties.oidcIssuerProfile.issuerURL, already used in preview API
+  - suppress: RequiredPropertiesMissingInResourceModel
+    from: managedClusters.json
+    where: $.definitions.OperationStatusResultList
+    reason: The model referenced in the common type does not conform to the definition of the rule, more details see https://github.com/Azure/azure-openapi-validator/issues/773
+  - suppress: RequiredPropertiesMissingInResourceModel
+    from: managedClusters.json
+    where: $.definitions.NodeImageVersionsListResult
+    reason: The tool compared the stable API version and mistakenly scanned out that this model was not newly added, more details see https://github.com/Azure/azure-openapi-validator/issues/773
+  - suppress: AvoidAdditionalProperties
+    from: managedClusters.json
+    where: $.definitions.NamespaceProperties.properties.labels
+    reason: User defined custom key-value pairs, similar to the allowed "user defined tags." These pairs can have any value, as there is no validation on the values
+  - suppress: AvoidAdditionalProperties
+    from: managedClusters.json
+    where: $.definitions.NamespaceProperties.properties.annotations
+    reason: User defined custom key-value pairs, similar to the allowed "user defined tags." These pairs can have any value, as there is no validation on the values
+  - suppress: AvoidAdditionalProperties
+    from: managedClusters.json
+    where: $.definitions.MachineKubernetesProfile.properties.nodeLabels
+    reason: User defined custom key-value pairs, similar to the allowed "user defined tags." These pairs can have any value, as there is no validation on the values
+  - suppress: AvoidAdditionalProperties
+    from: managedClusters.json
+    where: $.definitions.BootstrapNodeConfig.properties.labels
+    reason: User defined custom key-value pairs, similar to the allowed "user defined tags." These pairs can have any value, as there is no validation on the values
+  - suppress: AvoidAdditionalProperties
+    from: managedClusters.json
+    where: $.definitions.LocalDNSOverrides
+    reason: User defined custom key-value pairs, similar to the allowed "user defined tags." These pairs can have any value, as there is no validation on the values
+  - suppress: RequiredPropertiesMissingInResourceModel
+    from: managedClusters.json
+    where: $.definitions.VmSkusListResult
+    reason: The List VM Skus API is a proxy for the Compute Resource Skus API. Defining a GET endpoint that follows the SKU contract (which in turn does not follow the standard ARM resource model) is allowed as previously discussed in an ARM API review email thread. (tilovell@microsoft.com, suhasrao@microsoft.com)
+  - suppress: BodyTopLevelProperties
+    from: managedClusters.json
+    where: $.definitions.OperationStatusResult
+    reason: OperationStatusResult mirrors the ARM common type shape (`error`, `operations`, `resourceId`, plus `status`, `percentComplete`, `startTime`, `endTime`, etc.) and adds the AKS-specific read-only `operationType` and `subOperationType` properties. It is only used as an async-operation-status response body, not as a PUT resource body, so the tracked-resource envelope restriction does not apply.
+  - suppress: RequiredPropertiesMissingInResourceModel
+    from: managedClusters.json
+    where: $.definitions.OperationStatusResult
+    reason: OperationStatusResult is an async-operation-status response envelope, not an ARM tracked or proxy resource. It locally declares the ARM common OperationStatusResult fields and adds AKS-specific read-only fields. Therefore, the tracked-resource requirement for read-only name/id/type properties does not apply.
 ```

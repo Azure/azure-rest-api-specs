@@ -1,0 +1,20 @@
+{
+  "title": "List Schema Groups",
+  "operationId": "ListSchemaGroups",
+  "parameters": {
+    "api-version": "2023-07-01",
+    "endpoint": "mynamespace.servicebus.windows.net"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "Value": [
+          "group1",
+          "group2",
+          "group3"
+        ],
+        "NextLink": "https://mynamespace.servicebus.windows.net/$schemagroups/?api-version=2023-07&skip=3"
+      }
+    }
+  }
+}
