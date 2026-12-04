@@ -95,7 +95,7 @@ using Microsoft.ProfessionalService;
   "!csharp"
 );
 
-@@doc(
+@@clientDoc(
   ProfessionalServiceResourceProperties.purchaserEmail,
   """
     The purchaser email. Server-derived from authenticated identity. Read-only.
@@ -109,9 +109,11 @@ using Microsoft.ProfessionalService;
     HTTP response bodies in .NET diagnostic content logs. Keep
     `ArmClientOptions.Diagnostics.IsLoggingContentEnabled` disabled when requesting
     customer data.
-    """
+    """,
+  DocumentationMode.replace,
+  "csharp"
 );
-@@doc(
+@@clientDoc(
   ProfessionalServicePurchaseValidationProperties.purchaserEmail,
   """
     The purchaser email. Server-derived from authenticated identity. Read-only.
@@ -125,5 +127,7 @@ using Microsoft.ProfessionalService;
     HTTP response bodies in .NET diagnostic content logs. Keep
     `ArmClientOptions.Diagnostics.IsLoggingContentEnabled` disabled when requesting
     customer data.
-    """
+    """,
+  DocumentationMode.replace,
+  "csharp"
 );
