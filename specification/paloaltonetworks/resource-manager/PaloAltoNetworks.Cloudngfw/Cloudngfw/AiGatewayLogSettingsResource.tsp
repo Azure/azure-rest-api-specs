@@ -1,14 +1,11 @@
 import "@azure-tools/typespec-azure-core";
 import "@azure-tools/typespec-azure-resource-manager";
-import "@typespec/openapi";
 import "@typespec/rest";
 import "@typespec/versioning";
 import "./models.tsp";
 import "./FirewallResource.tsp";
 
 using TypeSpec.Rest;
-using TypeSpec.Http;
-using TypeSpec.OpenAPI;
 using TypeSpec.Versioning;
 using Azure.ResourceManager;
 
@@ -28,19 +25,7 @@ model AiGatewayLogSettingsResource is Azure.ResourceManager.ProxyResource<
     SegmentName = "aiGatewayLogSettings",
     NamePattern = ""
   >;
-  ...EntityTagProperty;
 }
-
-@@encodedName(AiGatewayLogSettingsResource.eTag, "application/json", "etag");
-@@doc(
-  AiGatewayLogSettingsResource.eTag,
-  "Entity tag returned by the partner. Required on update; ignored on create."
-);
-@@visibility(
-  AiGatewayLogSettingsResource.eTag,
-  Lifecycle.Create,
-  Lifecycle.Update
-);
 
 @added(Versions.v2026_11_27_preview)
 @armResourceOperations
