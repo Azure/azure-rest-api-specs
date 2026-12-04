@@ -184,8 +184,9 @@ interface Jobs {
   @tag("JobStream")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/jobstreamoperations")
   @get
-  jobStreamGet is ArmResourceRead<
+  jobStreamGet is ArmResourceReadWithResourceName<
     Job,
+    "JobStream",
     BaseParameters = Azure.ResourceManager.Foundations.DefaultBaseParameters<Job>,
     Response = ArmResponse<JobStream>,
     Parameters = {
