@@ -16,7 +16,6 @@ namespace Azure.AI.Projects;
 // ---------------------------------------------------------------------------
 
 @doc("Who a credential rule acts as.")
-@removed(Versions.v1)
 union CredentialRuleIdentity {
   string,
 
@@ -28,7 +27,6 @@ union CredentialRuleIdentity {
 }
 
 @doc("How a credential is delivered to code in the hosted agent sandbox.")
-@removed(Versions.v1)
 union CredentialRuleMode {
   string,
 
@@ -43,7 +41,6 @@ union CredentialRuleMode {
 }
 
 @doc("The egress settings of a hosted agent version.")
-@removed(Versions.v1)
 model EgressPolicy {
   @doc("""
     Unordered rules that say which credential Foundry may attach to which outbound destination. When omitted or
@@ -55,7 +52,6 @@ model EgressPolicy {
 }
 
 @doc("The source of the credential that a credential rule delivers.")
-@removed(Versions.v1)
 union CredentialRuleType {
   string,
 
@@ -71,7 +67,6 @@ union CredentialRuleType {
 
 @doc("A rule that binds one credential source to the destinations where egress may use it.")
 @discriminator("type")
-@removed(Versions.v1)
 model CredentialRule {
   @doc("A unique name for the rule within the agent version.")
   @pattern("^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
@@ -82,7 +77,6 @@ model CredentialRule {
 }
 
 @doc("A credential rule for one Entra resource.")
-@removed(Versions.v1)
 model EntraCredentialRule extends CredentialRule {
   type: CredentialRuleType.entra;
 
@@ -107,7 +101,6 @@ model EntraCredentialRule extends CredentialRule {
 }
 
 @doc("A credential rule for every non-platform Entra resource without an `entra` rule of its own.")
-@removed(Versions.v1)
 model EntraWildcardCredentialRule extends CredentialRule {
   type: CredentialRuleType.entra_wildcard;
 
@@ -129,7 +122,6 @@ model EntraWildcardCredentialRule extends CredentialRule {
 }
 
 @doc("A credential rule for an egress-enabled project connection.")
-@removed(Versions.v1)
 model ConnectionCredentialRule extends CredentialRule {
   type: CredentialRuleType.connection;
 
@@ -149,7 +141,6 @@ model ConnectionCredentialRule extends CredentialRule {
 }
 
 @doc("Where a credential may be used and how it is written into the request.")
-@removed(Versions.v1)
 model CredentialDestination {
   @doc("The requests this destination covers.")
   @minItems(1)
@@ -167,7 +158,6 @@ model CredentialDestination {
 }
 
 @doc("A request pattern covered by a credential destination.")
-@removed(Versions.v1)
 model CredentialMatch {
   @doc("An exact host, `*.suffix` (subdomains only), or `*` (`entra_wildcard` rules only).")
   host: string;
@@ -180,7 +170,6 @@ model CredentialMatch {
 }
 
 @doc("How a credential is written into a header.")
-@removed(Versions.v1)
 union CredentialHeaderType {
   string,
 
@@ -192,7 +181,6 @@ union CredentialHeaderType {
 }
 
 @doc("A header that carries the credential.")
-@removed(Versions.v1)
 model CredentialHeader {
   @doc("The header name. Defaults to `Authorization`. Hop-by-hop, framing, `Host`, and `Proxy-Authorization` are not allowed.")
   name?: string = "Authorization";

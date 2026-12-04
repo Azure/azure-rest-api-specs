@@ -48,7 +48,6 @@ alias ConnectionAuthorizationRevokeResponse = NoContentResponse &
   ConnectionAuthorizationNoStore;
 
 @doc("Whether the calling user has authorized a connection for an agent.")
-@removed(Versions.v1)
 union ConnectionAuthorizationStatus {
   string,
 
@@ -60,7 +59,6 @@ union ConnectionAuthorizationStatus {
 }
 
 @doc("The calling user's authorization of one project connection for one agent.")
-@removed(Versions.v1)
 model ConnectionAuthorization {
   @doc("The project connection name. Equals the path key.")
   connection: string;

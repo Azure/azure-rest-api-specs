@@ -24,7 +24,6 @@ namespace Azure.AI.Projects;
  */
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Get, grant, and revoke are custom operations on a per-user grant owned by the agent endpoint."
 @tag("Connection Authorizations")
-@removed(Versions.v1)
 interface ConnectionAuthorizations {
   /**
    * Returns the calling user's authorization of a connection for the agent. Read-only; never creates a link or a
