@@ -22,6 +22,10 @@ enum Versions {
 
   @doc("The 2022-12-01 version.")
   v2022_12_01: "2022-12-01",
+
+  @doc("The 2027-01-01-preview version.")
+  @previewVersion
+  v2027_01_01_Preview: "2027-01-01-preview",
 }
 
 @doc("A widget.")
@@ -58,7 +62,12 @@ interface Widgets {
   listWidgets is ResourceList<
     WidgetSuite,
     {
-      parameters: StandardListQueryParameters;
+      parameters: StandardListQueryParameters & {
+        @doc("Return only widgets from this manufacturer.")
+        @added(Versions.v2027_01_01_Preview)
+        @query
+        manufacturerId?: string;
+      };
     }
   >;
 }
