@@ -353,11 +353,21 @@ suppressions:
     where:
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/connections/{connectionName}"].patch.parameters[5].schema.properties.properties
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/projects/{projectName}/connections/{connectionName}"].patch.parameters[6].schema.properties.properties
+  - code: PatchBodyParametersSchema
+    reason: Managed-compute deployment PATCH retains the existing SKU shape with its required name, as documented in the preview contract. Making sku.name optional only in Swagger would advertise unsupported partial updates; review is requested for this specific inherited restriction.
+    from: cognitiveservices.json
+    where:
+      - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/managedComputeDeployments/{deploymentName}"].patch.parameters[5].schema.properties.sku
   - code: DeleteResponseCodes
     reason: The released Project DELETE contract allows immediate completion with 200 or 204 and asynchronous acceptance with 202 and polling headers. This exception preserves those exact response codes pending ARM review; it does not waive DELETE rules for other resource types.
     from: cognitiveservices.json
     where:
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/projects/{projectName}"].delete
+  - code: DeleteResponseCodes
+    reason: Managed-compute deployment DELETE can complete immediately with 200 or 204, or return 202 with polling headers, as documented in the preview contract and TypeSpec suppression. Removing 200 only from Swagger would misrepresent the service; review is requested for these exact response codes.
+    from: cognitiveservices.json
+    where:
+      - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/managedComputeDeployments/{deploymentName}"].delete
   - code: AvoidAdditionalProperties
     reason: Connection metadata uses caller-defined string keys, and CustomKeys.keys accepts caller-defined credential/header names with string secret values. Fixed property names would not represent these inputs. Custom keys remain write-side credentials and are excluded from ordinary November responses; explicit exception review is requested.
     from: cognitiveservices.json
