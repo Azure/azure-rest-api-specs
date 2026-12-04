@@ -260,6 +260,17 @@ interface ClusterResources {
   >;
 }
 
+@@armResourceRead(
+  ClusterResources.getCommandAsync,
+  ClusterResource,
+  "CassandraClusterCommand"
+);
+@@armResourceRead(
+  ClusterResources.getBackup,
+  ClusterResource,
+  "CassandraClusterBackup"
+);
+
 @@maxLength(ClusterResource.name, 100);
 @@minLength(ClusterResource.name, 1);
 @@doc(ClusterResource.name, "Managed Cassandra cluster name.");
