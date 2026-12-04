@@ -23,7 +23,7 @@ model ServiceGroup
     Resource = ServiceGroup,
     KeyName = "serviceGroupName",
     SegmentName = "serviceGroups",
-    NamePattern = ""
+    NamePattern = "^.+$"
   >;
 
   /**
