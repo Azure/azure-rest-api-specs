@@ -97,6 +97,17 @@ using PureStorage.Block;
 );
 @@clientName(StoragePool, "PureStoragePool", "csharp");
 @@clientName(StoragePoolProperties, "PureStoragePoolProperties", "csharp");
+@@clientName(StoragePoolEncryption.keyUrl, "keyUri", "csharp");
+@@clientName(
+  TelemetryTargetProperties.logIngestionUrl,
+  "logIngestionUri",
+  "csharp"
+);
+@@clientName(
+  TelemetryTargetProperties.metricIngestionUrl,
+  "metricIngestionUri",
+  "csharp"
+);
 @@alternateType(
   StoragePoolProperties.reservationResourceId,
   armResourceIdentifier,

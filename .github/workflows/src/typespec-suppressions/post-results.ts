@@ -21,7 +21,7 @@ import {
   TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
   TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
 } from "../label.ts";
-import { removeLabelIfPresent } from "../package-name-approval/labels.ts";
+import { removeLabelIfPresent } from "@azure-tools/github-core/label";
 import {
   buildSuppressionsComment,
   renderSuppressionsCommentBody,
