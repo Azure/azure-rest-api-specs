@@ -66,6 +66,16 @@ using Microsoft.Confluent;
 @@clientName(OrganizationResource, "ConfluentOrganization", "csharp");
 @@clientName(OrganizationResources, "ConfluentOrganization", "csharp");
 @@clientName(ConnectorResource, "ConfluentConnector", "csharp");
+@@clientName(ConnectorClass, "ConfluentConnectorClass", "csharp");
+@@clientName(ConnectorStatus, "ConfluentConnectorStatus", "csharp");
+@@clientName(ConnectorType, "ConfluentConnectorType", "csharp");
+@@clientName(ConnectorInfoBase, "ConfluentConnectorInfo", "csharp");
+@@clientName(
+  ConnectorServiceTypeInfoBase,
+  "ConfluentConnectorServiceTypeInfo",
+  "csharp"
+);
+@@clientName(PartnerInfoBase, "ConfluentPartnerConnectorInfo", "csharp");
 @@alternateType(OrganizationResourceProperties.organizationId, uuid, "csharp");
 @@clientName(ConfluentAgreementResource, "ConfluentAgreement", "csharp");
 @@clientName(ConfluentAgreementProperties.accepted, "IsAccepted", "csharp");
@@ -320,5 +330,25 @@ using Microsoft.Confluent;
 @@alternateType(
   LatestLinkedSaaSResponse.saaSResourceId,
   armResourceIdentifier,
+  "csharp"
+);
+
+@@clientName(MonitorResource, "Monitor", "csharp");
+@@clientName(MonitorResources, "Monitor", "csharp");
+@@clientName(MonitorResourceUpdateParameters, "MonitorPatch", "csharp");
+@@clientName(TagAction, "ConfluentLogFilterAction", "csharp");
+@@clientName(FilteringTag, "ConfluentLogFilteringTag", "csharp");
+@@clientName(LogRules, "ConfluentLogRules", "csharp");
+@@clientName(MonitoringStatus, "ConfluentMonitorStatus", "csharp");
+@@clientName(MonitorProperties, "ConfluentMonitorProperties", "csharp");
+@@clientName(LogRules.sendAadLogs, "IsAadLogSendingEnabled", "csharp");
+@@clientName(
+  LogRules.sendSubscriptionLogs,
+  "IsSubscriptionLogSendingEnabled",
+  "csharp"
+);
+@@clientName(
+  LogRules.sendActivityLogs,
+  "IsActivityLogSendingEnabled",
   "csharp"
 );
