@@ -12,3 +12,7 @@ suppressions:
         - Operation ConnectedRegistriesOperations.update has a new signature
         - Type of property connectedRegistries of class ContainerRegistryManagementClient has changed
         - Parameter tokenId of interface SyncProperties is now optional
+  azure-sdk-for-java:
+    - package: azure-resourcemanager-containerregistry
+      breaking-changes:
+        - "`models.OperationMetricSpecificationDefinition`: `name()` was removed"

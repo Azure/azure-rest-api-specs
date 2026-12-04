@@ -216,7 +216,7 @@ model OperationMetricSpecificationDefinition {
   /**
    * Metric name.
    */
-  name?: string;
+  nameNew?: string;
 
   /**
    * Metric display name.
