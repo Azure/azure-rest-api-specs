@@ -49,7 +49,7 @@ union RecommendationTypeEnum {
   AnalyzeTable: "AnalyzeTable",
 
   /** Recommendation to vacuum a table to reclaim storage and optimize performance. */
-  @added(Versions.v2026_01_01)
+  @added(Versions.v2026_10_01)
   VacuumTable: "VacuumTable",
 }
 
@@ -72,7 +72,7 @@ union RecommendationTypeParameterEnum {
   AnalyzeTable: "AnalyzeTable",
 
   /** Recommendation to vacuum a table to reclaim storage and optimize performance. */
-  @added(Versions.v2026_01_01)
+  @added(Versions.v2026_10_01)
   VacuumTable: "VacuumTable",
 }
 
