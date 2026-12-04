@@ -22,6 +22,7 @@ namespace Azure.AI.ProjectsInternal {
     data_generation_jobs_v1_preview: "DataGenerationJobs=V1Preview",
     models_v1_preview: "Models=V1Preview",
     model_router_controls_v1_preview: "ModelRouterControls=V1Preview",
+    rank_v1_preview: "Rank=V1Preview",
     finetuning_sessions_v1_preview: "FineTuningSessions=V1Preview",
 
     /** Session compute primitives preview (compute, exec, logs, ports and egress policy on hosted agent sessions). */
