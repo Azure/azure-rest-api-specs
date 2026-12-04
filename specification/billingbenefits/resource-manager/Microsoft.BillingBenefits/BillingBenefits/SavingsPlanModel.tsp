@@ -52,6 +52,7 @@ interface SavingsPlanModels {
   /**
    * Update savings plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published savings plan update returns a bodyless 404 response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     SavingsPlanModel,
