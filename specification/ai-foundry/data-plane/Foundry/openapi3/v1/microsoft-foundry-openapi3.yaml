@@ -4899,7 +4899,8 @@ paths:
       description: |-
         Unpublishes a Foundry agent from Microsoft 365 / Microsoft Teams.
 
-        Tenant-scoped agent unpublishing is not supported.
+        Tenant-scoped agent unpublishing is not supported. Requests to unpublish a Tenant publication fail with
+        `400 Bad Request` and root error code `TenantScopedAgentUnpublishingNotSupported`.
         The caller must be authorized to unpublish the agent in its Foundry project.
         Authorization to the Foundry agent and authorization to remove the Microsoft 365 title are separate checks.
         In legacy delegated-user cleanup flows, if the published title is owned by a delegated publisher, the caller must
