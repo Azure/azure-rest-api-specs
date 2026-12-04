@@ -128,6 +128,7 @@ interface ExpressRouteCircuitPeerings {
   /**
    * Gets the specified peering for the express route circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCircuitPeerings")
   @autoRoute
   get is ArmResourceRead<ExpressRouteCircuitPeering, Error = CloudError>;
@@ -135,6 +136,7 @@ interface ExpressRouteCircuitPeerings {
   /**
    * Creates or updates a peering in the specified express route circuits.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCircuitPeerings")
   @autoRoute
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
@@ -145,6 +147,7 @@ interface ExpressRouteCircuitPeerings {
   /**
    * Deletes the specified peering from the specified express route circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ExpressRouteCircuitPeerings")
   @autoRoute
@@ -160,6 +163,7 @@ interface ExpressRouteCircuitPeerings {
   /**
    * Gets all peerings in a specified express route circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCircuitPeerings")
   @autoRoute
   list is ArmResourceListByParent<
@@ -170,6 +174,7 @@ interface ExpressRouteCircuitPeerings {
   /**
    * Gets the currently advertised ARP table associated with the express route circuit in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCircuitArpTable")
   @post
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteCircuits/{circuitName}/peerings/{peeringName}/arpTables/{devicePath}")
@@ -187,6 +192,7 @@ interface ExpressRouteCircuitPeerings {
   /**
    * Gets the currently advertised routes table associated with the express route circuit in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCircuitRoutesTable")
   @post
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteCircuits/{circuitName}/peerings/{peeringName}/routeTables/{devicePath}")
@@ -204,6 +210,7 @@ interface ExpressRouteCircuitPeerings {
   /**
    * Gets the currently advertised routes table summary associated with the express route circuit in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCircuitRoutesTableSummary")
   @post
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteCircuits/{circuitName}/peerings/{peeringName}/routeTablesSummary/{devicePath}")
@@ -221,6 +228,7 @@ interface ExpressRouteCircuitPeerings {
   /**
    * Gets all stats from an express route circuit in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCircuitStats")
   @get
   @action("stats")

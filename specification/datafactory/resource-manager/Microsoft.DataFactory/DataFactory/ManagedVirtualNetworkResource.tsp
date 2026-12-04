@@ -35,6 +35,7 @@ interface ManagedVirtualNetworkResources {
   /**
    * Gets a managed Virtual Network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("managedVirtualNetworks")
   get is ArmResourceRead<
     ManagedVirtualNetworkResource,
@@ -52,6 +53,7 @@ interface ManagedVirtualNetworkResources {
   /**
    * Creates or updates a managed Virtual Network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("managedVirtualNetworks")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
@@ -71,6 +73,7 @@ interface ManagedVirtualNetworkResources {
   /**
    * Lists managed Virtual Networks.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("managedVirtualNetworks")
   listByFactory is ArmResourceListByParent<
     ManagedVirtualNetworkResource,

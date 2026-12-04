@@ -70,6 +70,7 @@ interface AppServicePlans {
   /**
    * Description for Get the RDP password for an IsCustomMode ServerFarm.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the RDP password for an IsCustomMode ServerFarm.")
   @action("getrdppassword")
   getServerFarmRdpPassword is ArmResourceActionSync<
@@ -82,6 +83,7 @@ interface AppServicePlans {
   /**
    * Description for Recycles a managed instance worker machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Recycles a managed instance worker machine.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/serverfarms/{name}/workers/{workerName}/recycleinstance")
   recycleManagedInstanceWorker is AppServicePlanActionParamsOps.ActionSync<
@@ -101,6 +103,7 @@ interface AppServicePlans {
   /**
    * Description for Get the instance details for an app service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the instance details for an app service plan.")
   @action("listinstances")
   getServerFarmInstanceDetails is ArmResourceActionSync<
@@ -113,6 +116,7 @@ interface AppServicePlans {
   /**
    * Description for Get an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get an App Service plan.")
   get is ArmResourceRead<
     AppServicePlan,
@@ -123,6 +127,7 @@ interface AppServicePlans {
   /**
    * Description for Creates or updates an App Service Plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates or updates an App Service Plan.")
@@ -140,6 +145,7 @@ interface AppServicePlans {
   /**
    * Description for Creates or updates an App Service Plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates or updates an App Service Plan.")
@@ -159,12 +165,14 @@ interface AppServicePlans {
   /**
    * Description for Delete an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Delete an App Service plan.")
   delete is ArmResourceDeleteSync<AppServicePlan, Error = DefaultErrorResponse>;
 
   /**
    * Description for Get all App Service plans in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all App Service plans in a resource group.")
   listByResourceGroup is ArmResourceListByParent<
     AppServicePlan,
@@ -175,6 +183,7 @@ interface AppServicePlans {
   /**
    * Description for Get all App Service plans for a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all App Service plans for a subscription.")
   list is ArmListBySubscription<
     AppServicePlan,
@@ -193,6 +202,7 @@ interface AppServicePlans {
   /**
    * Description for List all capabilities of an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List all capabilities of an App Service plan.")
   @get
   @action("capabilities")
@@ -206,6 +216,7 @@ interface AppServicePlans {
   /**
    * Description for Retrieve all Hybrid Connections in use in an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Retrieve all Hybrid Connections in use in an App Service plan.")
   @get
   @action("hybridConnectionRelays")
@@ -220,6 +231,7 @@ interface AppServicePlans {
   /**
    * Description for Restart all apps in an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Restart all apps in an App Service plan.")
   @action("restartSites")
   restartWebApps is ArmResourceActionSync<
@@ -240,6 +252,7 @@ interface AppServicePlans {
   /**
    * Description for Start all apps in an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @added(Versions.v2026_07_15)
   @summary("Start all apps in an App Service plan.")
   @action("startSites")
@@ -253,6 +266,7 @@ interface AppServicePlans {
   /**
    * Description for Stop all apps in an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @added(Versions.v2026_07_15)
   @summary("Stop all apps in an App Service plan.")
   @action("stopSites")
@@ -266,6 +280,7 @@ interface AppServicePlans {
   /**
    * Description for Get all apps associated with an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all apps associated with an App Service plan.")
   @get
   @action("sites")
@@ -299,6 +314,7 @@ interface AppServicePlans {
   /**
    * Description for Gets all selectable SKUs for a given App Service Plan
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets all selectable SKUs for a given App Service Plan")
   @get
   @action("skus")
@@ -312,6 +328,7 @@ interface AppServicePlans {
   /**
    * Description for Gets server farm usage information
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @get
   @action("usages")
   @list
@@ -333,6 +350,7 @@ interface AppServicePlans {
   /**
    * Description for Reboot a worker machine in an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Reboot a worker machine in an App Service plan.")
   @action("reboot")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/serverfarms/{name}/workers/{workerName}/reboot")

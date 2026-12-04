@@ -38,11 +38,13 @@ interface IncidentTasks {
   /**
    * Gets an incident task.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is Extension.Read<OperationalInsights, IncidentTask, Error = CloudError>;
 
   /**
    * Creates or updates the incident task.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is Extension.CreateOrReplaceSync<
     OperationalInsights,
     IncidentTask,
@@ -52,6 +54,7 @@ interface IncidentTasks {
   /**
    * Delete the incident task.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is Extension.DeleteSync<
     OperationalInsights,
     IncidentTask,
@@ -61,6 +64,7 @@ interface IncidentTasks {
   /**
    * Gets all incident tasks.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is Extension.ListByTarget<
     OperationalInsights,
     IncidentTask,

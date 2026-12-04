@@ -52,6 +52,7 @@ interface ApplicationTypeVersionResources {
   /**
    * Get a Service Fabric application type version resource created or in the process of being created in the Service Fabric application type name resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   @summary("Gets a Service Fabric application type version resource.")
   @tag("ApplicationTypeVersion")
   get is ArmResourceRead<ApplicationTypeVersionResource, Error = ErrorModel>;
@@ -59,6 +60,7 @@ interface ApplicationTypeVersionResources {
   /**
    * Create or update a Service Fabric application type version resource with the specified name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "servicefabric is brownfield service with existing non-standard 202 response body"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "servicefabric is brownfield service with existing non-standard response codes"
   @summary("Creates or updates a Service Fabric application type version resource.")
@@ -75,6 +77,7 @@ interface ApplicationTypeVersionResources {
   /**
    * Delete a Service Fabric application type version resource with the specified name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   @summary("Deletes a Service Fabric application type version resource.")
   @tag("ApplicationTypeVersion")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -85,6 +88,7 @@ interface ApplicationTypeVersionResources {
   /**
    * Gets all application type version resources created or in the process of being created in the Service Fabric application type name resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   @summary("Gets the list of application type version resources created in the specified Service Fabric application type name resource.")
   @tag("ApplicationTypeVersion")
   list is ArmResourceListByParent<

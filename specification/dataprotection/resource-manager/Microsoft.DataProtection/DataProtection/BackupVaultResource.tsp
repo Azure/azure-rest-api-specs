@@ -88,6 +88,7 @@ interface BackupVaultResources {
   /**
    * Returns a resource belonging to a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is BackupVaultResourceOps.Read<
     Resource = BackupVaultResource,
     OverrideErrorType = CloudError
@@ -96,6 +97,7 @@ interface BackupVaultResources {
   /**
    * Creates or updates a BackupVault resource belonging to a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is BackupVaultResourceOps.CreateOrUpdateAsync<
     BackupVaultResource,
     Parameters = {
@@ -120,6 +122,7 @@ interface BackupVaultResources {
   /**
    * Updates a BackupVault resource belonging to a resource group. For example, updating tags for a resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-patch" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })
   update is BackupVaultResourceOps.CustomPatchAsync<
@@ -137,6 +140,7 @@ interface BackupVaultResources {
   /**
    * Deletes a BackupVault resource from the resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is BackupVaultResourceOps.DeleteWithoutOkAsync<
     BackupVaultResource,
@@ -150,6 +154,7 @@ interface BackupVaultResources {
   /**
    * Returns resource collection belonging to a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   getInSubscription is ArmListBySubscription<
     BackupVaultResource,
@@ -160,6 +165,7 @@ interface BackupVaultResources {
   /**
    * Gets the operation status for an operation over a BackupVault's context.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @get
   operationStatusBackupVaultContextGet is BackupVaultResourceOps.Read<
     BackupVaultResource,
@@ -176,6 +182,7 @@ interface BackupVaultResources {
   /**
    * Validate whether adhoc backup will be successful or not
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   validateForBackup is BackupVaultResourceOps.ActionAsync<
     BackupVaultResource,
     ValidateForBackupRequest,
@@ -189,6 +196,7 @@ interface BackupVaultResources {
   /**
    * Triggers export of jobs and returns an OperationID to track.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("exportBackupJobs")
   trigger is BackupVaultResourceOps.ActionAsync<
@@ -204,6 +212,7 @@ interface BackupVaultResources {
   /**
    * Gets the operation result of operation triggered by Export Jobs API. If the operation is successful, then it also contains URL of a Blob and a SAS key to access the same. The blob contains exported jobs in JSON serialized format.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @get
   exportJobsOperationResultGet is BackupVaultResourceOps.Read<
@@ -245,6 +254,7 @@ interface BackupVaultOperationResultOps
 
 @armResourceOperations
 interface BackupVaultOperationResults {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   get is BackupVaultOperationResultOps.Read<
     BackupVaultResource,
@@ -268,6 +278,7 @@ interface BackupVaultOperationResults {
   /**
    * Returns resource collection belonging to a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   getInResourceGroup is ArmResourceListByParent<
     BackupVaultResource,

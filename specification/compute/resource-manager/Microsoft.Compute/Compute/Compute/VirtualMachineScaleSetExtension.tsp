@@ -54,6 +54,7 @@ interface VirtualMachineScaleSetExtensions {
   /**
    * The operation to get the extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ComputeResourceRead<
     VirtualMachineScaleSetExtension,
     Parameters = {
@@ -68,6 +69,7 @@ interface VirtualMachineScaleSetExtensions {
   /**
    * The operation to create or update an extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ComputeResourceCreateOrReplaceAsync<
     VirtualMachineScaleSetExtension,
     LroHeaders = ArmLroLocationHeader<FinalResult = VirtualMachineScaleSetExtension> &
@@ -77,6 +79,7 @@ interface VirtualMachineScaleSetExtensions {
   /**
    * The operation to update an extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ComputeCustomPatchAsync<
     VirtualMachineScaleSetExtension,
@@ -93,6 +96,7 @@ interface VirtualMachineScaleSetExtensions {
   /**
    * The operation to delete the extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "deprecated" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "For backward compatibility"
@@ -101,6 +105,7 @@ interface VirtualMachineScaleSetExtensions {
   /**
    * Gets a list of all extensions in a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ComputeResourceListByParent<
     VirtualMachineScaleSetExtension,
     Response = VirtualMachineScaleSetExtensionListResult

@@ -32,6 +32,7 @@ interface DataFlowResources {
   /**
    * Gets a data flow.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("dataFlows")
   get is ArmResourceRead<
     DataFlowResource,
@@ -49,6 +50,7 @@ interface DataFlowResources {
   /**
    * Creates or updates a data flow.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("dataFlows")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
@@ -68,12 +70,14 @@ interface DataFlowResources {
   /**
    * Deletes a data flow.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("dataFlows")
   delete is ArmResourceDeleteSync<DataFlowResource, Error = CloudError>;
 
   /**
    * Lists data flows.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("dataFlows")
   listByFactory is ArmResourceListByParent<
     DataFlowResource,

@@ -51,11 +51,13 @@ interface Standards {
   /**
    * Get a specific security standard for the requested scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<Standard, Error = CloudError>;
 
   /**
    * Create a security standard on the given scope.  Available only for custom standards.  Will create/update the required standard definitions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     Standard,
     Error = CloudError
@@ -64,11 +66,13 @@ interface Standards {
   /**
    * Delete a security standard on a scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<Standard, Error = CloudError>;
 
   /**
    * Get security standards on all your resources inside a scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     Standard,
     Response = ArmResponse<StandardList>,
@@ -78,6 +82,7 @@ interface Standards {
   /**
    * Get a list of all relevant security standards over a subscription level scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listBySubscription is ArmListBySubscription<
     Standard,
     Response = ArmResponse<StandardList>,

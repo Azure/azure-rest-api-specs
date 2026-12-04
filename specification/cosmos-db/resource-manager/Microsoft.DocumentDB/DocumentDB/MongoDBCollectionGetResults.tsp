@@ -87,6 +87,7 @@ interface MongoDBCollectionGetResultsOperationGroup {
   /**
    * Merges the partitions of a MongoDB Collection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
@@ -106,6 +107,7 @@ interface MongoDBCollectionGetResultsOperationGroup {
   /**
    * Retrieves continuous backup information for a Mongodb collection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   retrieveContinuousBackupInformation is ArmResourceActionAsync<
     MongoDBCollectionGetResults,
     ContinuousBackupRestoreLocation,

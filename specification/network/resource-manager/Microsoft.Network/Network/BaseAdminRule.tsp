@@ -48,12 +48,14 @@ interface BaseAdminRules {
   /**
    * Gets a network manager security configuration admin rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @tag("AdminRules")
   get is ArmResourceRead<BaseAdminRule, Error = CommonErrorResponse>;
 
   /**
    * Creates or updates an admin rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @tag("AdminRules")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     BaseAdminRule,
@@ -63,6 +65,7 @@ interface BaseAdminRules {
   /**
    * Deletes an admin rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("AdminRules")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -84,6 +87,7 @@ interface BaseAdminRules {
   /**
    * List all network manager security configuration admin rules.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @tag("AdminRules")
   list is ArmResourceListByParent<
     BaseAdminRule,

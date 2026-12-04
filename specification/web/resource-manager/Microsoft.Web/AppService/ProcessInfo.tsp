@@ -68,6 +68,7 @@ interface ProcessInfos {
   /**
    * Description for Get process information by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get process information by its ID for a specific scaled-out instance in a web site.")
   getInstanceProcess is ProcessInfoOps.Read<
     ProcessInfo,
@@ -78,6 +79,7 @@ interface ProcessInfos {
   /**
    * Description for Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.")
@@ -90,6 +92,7 @@ interface ProcessInfos {
   /**
    * Description for Get list of processes for a web site, or a deployment slot, or for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get list of processes for a web site, or a deployment slot, or for a specific scaled-out instance in a web site.")
   listInstanceProcesses is ProcessInfoOps.List<
     ProcessInfo,
@@ -100,6 +103,7 @@ interface ProcessInfos {
   /**
    * Description for Get a memory dump of a process by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get a memory dump of a process by its ID for a specific scaled-out instance in a web site.")
   @get
   @action("dump")
@@ -121,6 +125,7 @@ interface ProcessInfos {
   /**
    * Description for List the threads in a process by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("List the threads in a process by its ID for a specific scaled-out instance in a web site.")
   @get
   @list
@@ -163,6 +168,7 @@ interface ProcessInfoOperationGroup {
   /**
    * Description for Get process information by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get process information by its ID for a specific scaled-out instance in a web site.")
   getProcess is ProcessInfoOperationGroupOps.Read<
     ProcessInfo,
@@ -173,6 +179,7 @@ interface ProcessInfoOperationGroup {
   /**
    * Description for Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.")
@@ -185,6 +192,7 @@ interface ProcessInfoOperationGroup {
   /**
    * Description for Get list of processes for a web site, or a deployment slot, or for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get list of processes for a web site, or a deployment slot, or for a specific scaled-out instance in a web site.")
   listProcesses is ProcessInfoOperationGroupOps.List<
     ProcessInfo,
@@ -195,6 +203,7 @@ interface ProcessInfoOperationGroup {
   /**
    * Description for Get a memory dump of a process by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get a memory dump of a process by its ID for a specific scaled-out instance in a web site.")
   @get
   @action("dump")
@@ -216,6 +225,7 @@ interface ProcessInfoOperationGroup {
   /**
    * Description for List the threads in a process by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("List the threads in a process by its ID for a specific scaled-out instance in a web site.")
   @get
   @action("threads")
@@ -270,6 +280,7 @@ interface InstanceProcessSlotOperationGroup {
   /**
    * Description for Get process information by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get process information by its ID for a specific scaled-out instance in a web site.")
   getInstanceProcessSlot is InstanceProcessSlotOps.Read<
     ProcessInfo,
@@ -280,6 +291,7 @@ interface InstanceProcessSlotOperationGroup {
   /**
    * Description for Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.")
@@ -292,6 +304,7 @@ interface InstanceProcessSlotOperationGroup {
   /**
    * Description for Get list of processes for a web site, or a deployment slot, or for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get list of processes for a web site, or a deployment slot, or for a specific scaled-out instance in a web site.")
   @segment("processes")
   listInstanceProcessesSlot is InstanceProcessSlotOps.List<
@@ -303,6 +316,7 @@ interface InstanceProcessSlotOperationGroup {
   /**
    * Description for Get a memory dump of a process by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get a memory dump of a process by its ID for a specific scaled-out instance in a web site.")
   @get
   @action("dump")
@@ -324,6 +338,7 @@ interface InstanceProcessSlotOperationGroup {
   /**
    * Description for List the threads in a process by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("List the threads in a process by its ID for a specific scaled-out instance in a web site.")
   @get
   @list
@@ -372,6 +387,7 @@ interface ProcessSlotOperationGroup {
   /**
    * Description for Get process information by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get process information by its ID for a specific scaled-out instance in a web site.")
   getProcessSlot is ProcessSlotOperationGroupOps.Read<
     ProcessInfo,
@@ -382,6 +398,7 @@ interface ProcessSlotOperationGroup {
   /**
    * Description for Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Terminate a process by its ID for a web site, or a deployment slot, or specific scaled-out instance in a web site.")
@@ -394,6 +411,7 @@ interface ProcessSlotOperationGroup {
   /**
    * Description for Get list of processes for a web site, or a deployment slot, or for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get list of processes for a web site, or a deployment slot, or for a specific scaled-out instance in a web site.")
   listProcessesSlot is ProcessSlotOperationGroupOps.List<
     ProcessInfo,
@@ -404,6 +422,7 @@ interface ProcessSlotOperationGroup {
   /**
    * Description for Get a memory dump of a process by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get a memory dump of a process by its ID for a specific scaled-out instance in a web site.")
   @get
   @action("dump")
@@ -425,6 +444,7 @@ interface ProcessSlotOperationGroup {
   /**
    * Description for List the threads in a process by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("List the threads in a process by its ID for a specific scaled-out instance in a web site.")
   @get
   @list

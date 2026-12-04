@@ -16,6 +16,7 @@ namespace Microsoft.StorageCache;
 /**
  * Check that subnets will be valid for AML file system create calls.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError and returns HTTP 400 with AmlFilesystemCheckSubnetError."
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -33,6 +34,7 @@ op checkAmlFSSubnets is ArmProviderActionSync<
 /**
  * Get the number of available IP addresses needed for the AML file system information provided.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
 #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @operationId("getRequiredAmlFSSubnetsSize")
@@ -51,6 +53,7 @@ interface SkusOperationGroup {
   /**
    * Get the list of StorageCache.Cache SKUs available to this subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("SKUs")
   @autoRoute
   @get
@@ -68,6 +71,7 @@ interface UsageModelsOperationGroup {
   /**
    * Get the list of cache usage models available to this subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("UsageModels")
   @autoRoute
   @get
@@ -85,6 +89,7 @@ interface AscOperationsOperationGroup {
   /**
    * Gets the status of an asynchronous operation for the Azure HPC Cache
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AscOperations")
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.StorageCache/locations/{location}/ascOperations/{operationId}")
   @get
@@ -107,6 +112,7 @@ interface AscUsagesOperationGroup {
   /**
    * Gets the quantity used and quota limit for resources
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AscUsages")
   @autoRoute
   @get

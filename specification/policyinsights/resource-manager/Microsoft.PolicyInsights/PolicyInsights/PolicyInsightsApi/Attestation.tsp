@@ -89,6 +89,7 @@ interface Attestations {
   /**
    * Gets an existing attestation at subscription scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getAtSubscription is AttestationSubscriptionOps.Read<
     Attestation,
     ErrorType = ErrorResponse
@@ -97,6 +98,7 @@ interface Attestations {
   /**
    * Creates or updates an attestation at subscription scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   createOrUpdateAtSubscription is AttestationSubscriptionOps.CreateOrUpdateAsync<
     Attestation,
     LroHeaders = ArmLroLocationHeader<FinalResult = Attestation> &
@@ -107,6 +109,7 @@ interface Attestations {
   /**
    * Deletes an existing attestation at subscription scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   deleteAtSubscription is AttestationSubscriptionOps.DeleteSync<
     Attestation,
     ErrorType = ErrorResponse
@@ -115,6 +118,7 @@ interface Attestations {
   /**
    * Gets all attestations for the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listForSubscription is AttestationSubscriptionOps.List<
     Attestation,
     Response = ArmResponse<AttestationListResult>,
@@ -140,6 +144,7 @@ interface Attestations {
   /**
    * Gets an existing attestation at resource group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getAtResourceGroup is AttestationResourceGroupOps.Read<
     Attestation,
     OverrideErrorType = ErrorResponse
@@ -148,6 +153,7 @@ interface Attestations {
   /**
    * Creates or updates an attestation at resource group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   createOrUpdateAtResourceGroup is AttestationResourceGroupOps.CreateOrUpdateAsync<
     Attestation,
     LroHeaders = ArmLroLocationHeader<FinalResult = Attestation> &
@@ -158,6 +164,7 @@ interface Attestations {
   /**
    * Deletes an existing attestation at resource group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   deleteAtResourceGroup is AttestationResourceGroupOps.DeleteSync<
     Attestation,
     OverrideErrorType = ErrorResponse
@@ -166,6 +173,7 @@ interface Attestations {
   /**
    * Gets all attestations for the resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listForResourceGroup is AttestationResourceGroupOps.List<
     Attestation,
     Response = ArmResponse<AttestationListResult>,
@@ -191,6 +199,7 @@ interface Attestations {
   /**
    * Gets an existing attestation at resource scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getAtResource is AttestationAtResourceOps.Read<
     Attestation,
     OverrideErrorType = ErrorResponse
@@ -199,6 +208,7 @@ interface Attestations {
   /**
    * Creates or updates an attestation at resource scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   createOrUpdateAtResource is AttestationAtResourceOps.CreateOrUpdateAsync<
     Attestation,
     Response =
@@ -213,6 +223,7 @@ interface Attestations {
   /**
    * Deletes an existing attestation at individual resource scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   deleteAtResource is AttestationAtResourceOps.DeleteSync<
     Attestation,
     Response =
@@ -225,6 +236,7 @@ interface Attestations {
   /**
    * Gets all attestations for a resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listForResource is AttestationAtResourceOps.List<
     Attestation,
     Parameters = {

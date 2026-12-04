@@ -79,11 +79,13 @@ interface WorkflowRuns {
   /**
    * Gets a workflow run.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is WorkflowRunsOps.Read<WorkflowRun, OverrideErrorType = ErrorResponse>;
 
   /**
    * Gets a list of workflow runs.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is WorkflowRunsOps.List<
     WorkflowRun,
     Parameters = {
@@ -105,6 +107,7 @@ interface WorkflowRuns {
   /**
    * Cancels a workflow run.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   cancel is WorkflowRunsOps.ActionSync<
     WorkflowRun,
     void,

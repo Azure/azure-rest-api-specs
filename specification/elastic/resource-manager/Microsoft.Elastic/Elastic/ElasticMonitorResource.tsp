@@ -56,6 +56,7 @@ interface ElasticMonitorResources {
   /**
    * Get detailed properties of a specific Elastic monitor resource, helping you manage observability and performance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   get is ArmResourceRead<
     ElasticMonitorResource,
     Error = ResourceProviderDefaultErrorResponse
@@ -64,6 +65,7 @@ interface ElasticMonitorResources {
   /**
    * Create a new Elastic monitor resource in your Azure subscription, enabling observability and monitoring of your Azure resources through Elastic.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   create is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<
     ElasticMonitorResource,
     Error = ResourceProviderDefaultErrorResponse,
@@ -90,6 +92,7 @@ interface ElasticMonitorResources {
   /**
    * Delete an existing Elastic monitor resource from your Azure subscription, removing its observability and monitoring capabilities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     ElasticMonitorResource,
@@ -111,6 +114,7 @@ interface ElasticMonitorResources {
   /**
    * List all Elastic monitor resources within a specified resource group of the subscription, helping you audit and manage your monitoring setup.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   listByResourceGroup is ArmResourceListByParent<
     ElasticMonitorResource,
     Response = ArmResponse<ElasticMonitorResourceListResponse>,
@@ -120,6 +124,7 @@ interface ElasticMonitorResources {
   /**
    * List all Elastic monitor resources within a specified subscription, helping you audit and manage your monitoring setup.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   list is ArmListBySubscription<
     ElasticMonitorResource,
     Response = ArmResponse<ElasticMonitorResourceListResponse>,
@@ -129,6 +134,7 @@ interface ElasticMonitorResources {
   /**
    * List all resources currently being monitored by the Elastic monitor resource, helping you manage observability.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   @list
   @action("listMonitoredResources")
   monitoredResourcesList is ArmResourceActionSync<
@@ -141,6 +147,7 @@ interface ElasticMonitorResources {
   /**
    * Fetch detailed information about Elastic cloud deployments corresponding to the Elastic monitor resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   @action("listDeploymentInfo")
   deploymentInfoList is ArmResourceActionSync<
     ElasticMonitorResource,
@@ -152,6 +159,7 @@ interface ElasticMonitorResources {
   /**
    * Create or update external user configurations for your Elastic monitor resource, enabling access and management by external users.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   @action("createOrUpdateExternalUser")
   createOrUpdate is ArmResourceActionSync<
     ElasticMonitorResource,
@@ -164,6 +172,7 @@ interface ElasticMonitorResources {
   /**
    * Retrieve marketplace and organization billing information mapped to the given Elastic monitor resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   @action("getBillingInfo")
   billingInfoGet is ArmResourceActionSync<
     ElasticMonitorResource,
@@ -175,6 +184,7 @@ interface ElasticMonitorResources {
   /**
    * List all active deployments associated with the marketplace subscription linked to the given Elastic monitor resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   @list
   @action("listConnectedPartnerResources")
   connectedPartnerResourcesList is ArmResourceActionSync<
@@ -187,6 +197,7 @@ interface ElasticMonitorResources {
   /**
    * List all VM resources currently being monitored by the Elastic monitor resource, helping you manage observability.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("listVMHost")
   @list
@@ -200,6 +211,7 @@ interface ElasticMonitorResources {
   /**
    * List detailed information about VM ingestion that will be monitored by the Elastic monitor resource, ensuring optimal observability and performance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   @action("vmIngestionDetails")
   details is ArmResourceActionSync<
     ElasticMonitorResource,
@@ -211,6 +223,7 @@ interface ElasticMonitorResources {
   /**
    * Update the VM details that will be monitored by the Elastic monitor resource, ensuring optimal observability and performance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("vmCollectionUpdate")
   vMCollectionUpdate is ArmResourceActionSync<
@@ -224,6 +237,7 @@ interface ElasticMonitorResources {
   /**
    * List all upgradable versions for your Elastic monitor resource, helping you plan and execute upgrades.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   @action("listUpgradableVersions")
   upgradableVersionsDetails is ArmResourceActionSync<
     ElasticMonitorResource,
@@ -235,6 +249,7 @@ interface ElasticMonitorResources {
   /**
    * Upgrade the Elastic monitor resource to a newer version, ensuring optimal observability and performance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   upgrade is ArmResourceActionAsyncBase<
     ElasticMonitorResource,
     ElasticMonitorUpgrade,
@@ -247,6 +262,7 @@ interface ElasticMonitorResources {
   /**
    * List all traffic filters associated with your Elastic monitor resource, helping you manage network traffic control.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("listAllTrafficFilters")
   @operationId("AllTrafficFilters_list")
@@ -260,6 +276,7 @@ interface ElasticMonitorResources {
   /**
    * List all traffic filters associated with your Elastic monitor resource, helping you manage network traffic control.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("listAssociatedTrafficFilters")
   @operationId("listAssociatedTrafficFilters_list")
@@ -273,6 +290,7 @@ interface ElasticMonitorResources {
   /**
    * Create and associate an IP filter with your Elastic monitor resource to control and manage network traffic.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("createAndAssociateIPFilter")
@@ -306,6 +324,7 @@ interface ElasticMonitorResources {
   /**
    * Create and associate a PL filter with your Elastic monitor resource to control and manage network traffic.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("createAndAssociatePLFilter")
@@ -346,6 +365,7 @@ interface ElasticMonitorResources {
   /**
    * Associate a traffic filter with your Elastic monitor resource to control and manage network traffic.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   @action("associateTrafficFilter")
   associate is ArmResourceActionAsyncBase<
     ElasticMonitorResource,
@@ -366,6 +386,7 @@ interface ElasticMonitorResources {
   /**
    * Detach and delete an existing traffic filter from your Elastic monitor resource, removing its network traffic control capabilities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   @action("detachAndDeleteTrafficFilter")
   detachAndDeleteTrafficFilterDelete is ArmResourceActionSync<
     ElasticMonitorResource,
@@ -385,6 +406,7 @@ interface ElasticMonitorResources {
   /**
    * Detach an existing traffic filter from your Elastic monitor resource, removing its network traffic control capabilities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   @action("detachTrafficFilter")
   detachTrafficFilterUpdate is ArmResourceActionAsyncBase<
     ElasticMonitorResource,
@@ -405,6 +427,7 @@ interface ElasticMonitorResources {
   /**
    * Delete an existing traffic filter associated with your Elastic monitor resource, removing its network traffic control capabilities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   @action("deleteTrafficFilter")
   trafficFiltersDelete is ArmResourceActionSync<
     ElasticMonitorResource,

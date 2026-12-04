@@ -56,6 +56,7 @@ interface HeatMapModels {
   /**
    * Gets latest heatmap for Traffic Manager profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is HeatMapModelsOps.Read<
     HeatMapModel,
     Parameters = {

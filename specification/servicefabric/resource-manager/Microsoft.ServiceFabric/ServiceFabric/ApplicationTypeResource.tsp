@@ -51,6 +51,7 @@ interface ApplicationTypeResources {
   /**
    * Get a Service Fabric application type name resource created or in the process of being created in the Service Fabric cluster resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   @summary("Gets a Service Fabric application type name resource.")
   @tag("ApplicationType")
   get is ArmResourceRead<ApplicationTypeResource, Error = ErrorModel>;
@@ -58,6 +59,7 @@ interface ApplicationTypeResources {
   /**
    * Create or update a Service Fabric application type name resource with the specified name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "servicefabric is brownfield service existing api without 201 response code"
   @summary("Creates or updates a Service Fabric application type name resource.")
   @tag("ApplicationType")
@@ -70,6 +72,7 @@ interface ApplicationTypeResources {
   /**
    * Delete a Service Fabric application type name resource with the specified name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   @summary("Deletes a Service Fabric application type name resource.")
   @tag("ApplicationType")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -80,6 +83,7 @@ interface ApplicationTypeResources {
   /**
    * Gets all application type name resources created or in the process of being created in the Service Fabric cluster resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   @summary("Gets the list of application type name resources created in the specified Service Fabric cluster resource.")
   @tag("ApplicationType")
   list is ArmResourceListByParent<

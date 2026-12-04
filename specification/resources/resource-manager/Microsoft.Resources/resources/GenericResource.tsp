@@ -98,12 +98,14 @@ interface Resources {
   /**
    * Gets a resource by ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   getById is genericOps.Read<GenericResource>;
 
   /**
    * Create a resource by ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   createOrUpdateById is genericOps.CreateOrUpdateAsync<
@@ -121,12 +123,14 @@ interface Resources {
   /**
    * Update a resource by ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   updateById is genericOps.CustomPatchAsync<GenericResource, GenericResource>;
 
   /**
    * Deletes a resource by ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   deleteById is genericOps.DeleteWithoutOkAsync<
     GenericResource,
@@ -188,6 +192,7 @@ interface SpecificResources {
   /**
    * Gets a resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   @tag("Resources")
   get is specificResourcesOps.Read<GenericResource>;
@@ -195,6 +200,7 @@ interface SpecificResources {
   /**
    * Creates a resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "For backward compatibility"
   @tag("Resources")
@@ -213,6 +219,7 @@ interface SpecificResources {
   /**
    * Updates a resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   @tag("Resources")
   update is specificResourcesOps.CustomPatchAsync<
@@ -223,6 +230,7 @@ interface SpecificResources {
   /**
    * Deletes a resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   @tag("Resources")
   delete is specificResourcesOps.DeleteWithoutOkAsync<

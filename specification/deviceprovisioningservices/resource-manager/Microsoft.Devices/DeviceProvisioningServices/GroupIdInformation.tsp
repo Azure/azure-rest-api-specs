@@ -58,6 +58,7 @@ interface GroupIdInformations {
   /**
    * Get the specified private link resource for the given provisioning service
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   getPrivateLinkResources is GroupIdInformationsOps.Read<
     GroupIdInformation,
     Response = ArmResponse<GroupIdInformation>
@@ -66,6 +67,7 @@ interface GroupIdInformations {
   /**
    * List private link resources for the given provisioning service
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   listPrivateLinkResources is GroupIdInformationsOps.ListSinglePage<
     GroupIdInformation,
     Response = ArmResponse<PrivateLinkResources>

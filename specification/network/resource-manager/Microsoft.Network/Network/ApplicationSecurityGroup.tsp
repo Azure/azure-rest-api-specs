@@ -18,12 +18,14 @@ interface ApplicationSecurityGroups {
   /**
    * Gets information about the specified application security group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ApplicationSecurityGroups")
   get is ArmResourceRead<ApplicationSecurityGroup, Error = CloudError>;
 
   /**
    * Creates or updates an application security group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ApplicationSecurityGroups")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     ApplicationSecurityGroup,
@@ -33,6 +35,7 @@ interface ApplicationSecurityGroups {
   /**
    * Updates an application security group's tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-patch" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("applicationSecurityGroups")
   @patch(#{ implicitOptionality: false })
@@ -45,6 +48,7 @@ interface ApplicationSecurityGroups {
   /**
    * Deletes the specified application security group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ApplicationSecurityGroups")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -59,12 +63,14 @@ interface ApplicationSecurityGroups {
   /**
    * Gets all the application security groups in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ApplicationSecurityGroups")
   list is ArmResourceListByParent<ApplicationSecurityGroup, Error = CloudError>;
 
   /**
    * Gets all application security groups in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ApplicationSecurityGroups")
   listAll is ArmListBySubscriptionWithResourceName<
     ApplicationSecurityGroup,

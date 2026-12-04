@@ -34,6 +34,7 @@ interface Galleries {
   /**
    * Retrieves information about a Shared Image Gallery.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Galleries")
   get is ComputeResourceRead<
     Gallery,
@@ -55,6 +56,7 @@ interface Galleries {
   /**
    * Create or update a Shared Image Gallery.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "For backward compatibility"
   @tag("Galleries")
@@ -77,6 +79,7 @@ interface Galleries {
   /**
    * Update a Shared Image Gallery.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Galleries")
   @patch(#{ implicitOptionality: false })
   update is ComputeCustomPatchAsync<
@@ -90,6 +93,7 @@ interface Galleries {
   /**
    * Delete a Shared Image Gallery.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   @tag("Galleries")
   delete is ComputeResourceDeleteAsync<
@@ -103,6 +107,7 @@ interface Galleries {
   /**
    * List galleries under a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Galleries")
   listByResourceGroup is ComputeResourceListByParent<
     Gallery,
@@ -112,6 +117,7 @@ interface Galleries {
   /**
    * List galleries under a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Galleries")
   list is ComputeListBySubscription<
     Gallery,
@@ -121,6 +127,7 @@ interface Galleries {
   /**
    * List soft-deleted resources of an artifact in the gallery, such as soft-deleted gallery image version of an image.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -157,6 +164,7 @@ interface Galleries {
   /**
    * Update sharing profile of a gallery.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body"
   @action("share")

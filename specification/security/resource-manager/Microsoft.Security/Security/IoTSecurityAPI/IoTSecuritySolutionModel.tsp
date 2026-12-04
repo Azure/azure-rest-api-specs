@@ -42,12 +42,14 @@ interface IoTSecuritySolutionModels {
   /**
    * User this method to get details of a specific IoT Security solution based on solution name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("IoT Security Solution")
   get is ArmResourceRead<IoTSecuritySolutionModel, Error = CloudError>;
 
   /**
    * Use this method to create or update yours IoT Security solution
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("IoT Security Solution")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     IoTSecuritySolutionModel,
@@ -57,6 +59,7 @@ interface IoTSecuritySolutionModels {
   /**
    * Use this method to update existing IoT Security solution tags or user defined resources. To update other fields use the CreateOrUpdate method.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-patch" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("IoT Security Solution")
   @patch(#{ implicitOptionality: false })
@@ -69,12 +72,14 @@ interface IoTSecuritySolutionModels {
   /**
    * Use this method to delete yours IoT Security solution
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("IoT Security Solution")
   delete is ArmResourceDeleteSync<IoTSecuritySolutionModel, Error = CloudError>;
 
   /**
    * Use this method to get the list IoT Security solutions organized by resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("IoT Security Solution")
   listByResourceGroup is ArmResourceListByParent<
     IoTSecuritySolutionModel,
@@ -92,6 +97,7 @@ interface IoTSecuritySolutionModels {
   /**
    * Use this method to get the list of IoT Security solutions by subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("IoT Security Solution")
   listBySubscription is ArmListBySubscription<
     IoTSecuritySolutionModel,

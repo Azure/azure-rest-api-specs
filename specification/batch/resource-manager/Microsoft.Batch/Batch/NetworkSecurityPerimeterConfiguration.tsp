@@ -27,6 +27,7 @@ interface NetworkSecurityPerimeterConfigurations {
   /**
    * Gets information about the specified NSP configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getConfiguration is NspConfigurationOperations.Read<
     ParentResource = BatchAccount,
     Resource = NetworkSecurityPerimeterConfiguration,
@@ -36,6 +37,7 @@ interface NetworkSecurityPerimeterConfigurations {
   /**
    * Lists all of the NSP configurations in the specified account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   listConfigurations is NspConfigurationOperations.ListByParent<
     ParentResource = BatchAccount,

@@ -30,11 +30,13 @@ interface NetworkSecurityPerimeterConfigurations {
   /**
    * Gets the specified Network Security Perimeter configuration associated with the Bot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   get is ArmResourceRead<NetworkSecurityPerimeterConfiguration, Error = Error>;
 
   /**
    * List Network Security Perimeter configurations associated with the Bot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   list is ArmResourceListByParent<
     NetworkSecurityPerimeterConfiguration,
     Response = ArmResponse<NetworkSecurityPerimeterConfigurationList>,

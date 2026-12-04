@@ -42,6 +42,7 @@ interface JobResources {
   /**
    * Gets information about the specified job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   get is ArmResourceRead<
     JobResource,
     Parameters = {
@@ -57,6 +58,7 @@ interface JobResources {
   /**
    * Creates a new job with the specified parameters. Existing job cannot be updated with this API and should instead be updated with the Update job API.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   create is ArmResourceCreateOrReplaceAsync<
     JobResource,
@@ -70,6 +72,7 @@ interface JobResources {
   /**
    * Updates the properties of an existing job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-patch" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
@@ -89,6 +92,7 @@ interface JobResources {
   /**
    * Deletes a job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     JobResource,
@@ -102,6 +106,7 @@ interface JobResources {
   /**
    * Lists all the jobs available under the given resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     JobResource,
     Parameters = {
@@ -118,6 +123,7 @@ interface JobResources {
   /**
    * Lists all the jobs available under the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   list is ArmListBySubscription<
     JobResource,
     Parameters = {
@@ -134,6 +140,7 @@ interface JobResources {
   /**
    * Book shipment pick up.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   bookShipmentPickUp is ArmResourceActionSync<
     JobResource,
     ShipmentPickUpRequest,
@@ -144,6 +151,7 @@ interface JobResources {
   /**
    * CancelJob.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   cancel is ArmResourceActionSync<
     JobResource,
     CancellationReason,
@@ -154,6 +162,7 @@ interface JobResources {
   /**
    * This method gets the unencrypted secrets related to the job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   @list
   listCredentials is ArmResourceActionSync<
     JobResource,
@@ -165,6 +174,7 @@ interface JobResources {
   /**
    * Request to mark devices for a given job as shipped
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   markDevicesShipped is ArmResourceActionSync<
     JobResource,
     MarkDevicesShippedRequest,
@@ -176,6 +186,7 @@ interface JobResources {
 /**
  * Request to mitigate for a given job
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
 @action("mitigate")
 @tag("JobResources")
 op mitigate is ArmResourceActionSync<

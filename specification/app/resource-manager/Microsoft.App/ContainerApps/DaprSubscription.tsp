@@ -61,24 +61,28 @@ interface DaprSubscriptions {
   /**
    * Get a dapr subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get a dapr subscription.")
   get is DaprSubscriptionOps.Read<DaprSubscription>;
 
   /**
    * Creates or updates a Dapr subscription in a Managed Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Creates or updates a Dapr subscription.")
   createOrUpdate is DaprSubscriptionOps.CreateOrUpdateSync<DaprSubscription>;
 
   /**
    * Delete a Dapr subscription from a Managed Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Delete a Dapr subscription.")
   delete is DaprSubscriptionOps.DeleteSync<DaprSubscription>;
 
   /**
    * Get the Dapr subscriptions for a managed environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the Dapr subscriptions for a managed environment.")
   list is DaprSubscriptionOps.List<
     DaprSubscription,

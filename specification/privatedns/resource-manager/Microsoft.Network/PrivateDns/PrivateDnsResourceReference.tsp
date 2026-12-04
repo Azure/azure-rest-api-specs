@@ -16,6 +16,7 @@ interface PrivateDnsResourceReferenceOperations {
   /**
    * Returns the private DNS zone records specified by the referencing targetResourceIds.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @action("getPrivateDnsResourceReference")
   getByTargetResources is ArmProviderActionSync<

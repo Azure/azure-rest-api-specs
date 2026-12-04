@@ -89,11 +89,13 @@ interface FirstPartyServiceTags {
   /**
    * Gets the specified first party service tag.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<FirstPartyServiceTag, Error = CloudError>;
 
   /**
    * Creates or updates a first party service tag.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     FirstPartyServiceTag,
     Error = CloudError
@@ -102,6 +104,7 @@ interface FirstPartyServiceTags {
   /**
    * Updates a first party service tag tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchAsync<
     FirstPartyServiceTag,
@@ -112,6 +115,7 @@ interface FirstPartyServiceTags {
   /**
    * Deletes the specified first party service tag.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "Matching existing Network resource pattern (VirtualNetwork, LoadBalancer, etc.) that supports both sync (200) and async (202) delete"
   delete is ArmResourceDeleteWithoutOkAsync<
     FirstPartyServiceTag,
@@ -125,11 +129,13 @@ interface FirstPartyServiceTags {
   /**
    * Gets all the first party service tags in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<FirstPartyServiceTag, Error = CloudError>;
 
   /**
    * Gets all the first party service tags in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listAll is ArmListBySubscriptionWithResourceName<
     FirstPartyServiceTag,
     OverrideResourceName = "FirstPartyServiceTag",

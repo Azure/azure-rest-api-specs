@@ -146,6 +146,7 @@ interface ManagedEnvironments {
   /**
    * Checks whether a Managed Environment can be migrated to a target mode.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @added(Versions.v2026_07_01)
   @action("checkMigrationEligibility")
   @summary("Checks whether a Managed Environment can be migrated to a target mode.")

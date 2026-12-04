@@ -78,6 +78,7 @@ interface VirtualMachines {
   /**
    * Retrieves information about the model view or the instance view of a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ComputeResourceRead<
     VirtualMachine,
     Parameters = {
@@ -92,6 +93,7 @@ interface VirtualMachines {
   /**
    * The operation to create or update a virtual machine. Please note some properties can be set only during virtual machine creation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state"
   createOrUpdate is ComputeResourceCreateOrReplaceAsync<
     VirtualMachine,
@@ -115,6 +117,7 @@ interface VirtualMachines {
   /**
    * The operation to update a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ComputeCustomPatchAsync<
     VirtualMachine,
@@ -140,6 +143,7 @@ interface VirtualMachines {
   /**
    * The operation to delete a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "deprecated" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "For backward compatibility"
@@ -157,6 +161,7 @@ interface VirtualMachines {
   /**
    * Lists all of the virtual machines in the specified resource group. Use the nextLink property in the response to get the next page of virtual machines.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ComputeResourceListByParent<
     VirtualMachine,
     Parameters = {
@@ -178,6 +183,7 @@ interface VirtualMachines {
   /**
    * Lists all of the virtual machines in the specified subscription. Use the nextLink property in the response to get the next page of virtual machines.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listAll is ComputeListBySubscription<
     VirtualMachine,
     Parameters = {
@@ -205,6 +211,7 @@ interface VirtualMachines {
   /**
    * Assess patches on the VM.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   assessPatches is ComputeResourceActionAsync<
     VirtualMachine,
     void,
@@ -214,6 +221,7 @@ interface VirtualMachines {
   /**
    * Attach and detach data disks to/from the virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   attachDetachDataDisks is ComputeResourceActionAsync<
     VirtualMachine,
     AttachDetachDataDisksRequest,
@@ -223,6 +231,7 @@ interface VirtualMachines {
   /**
    * Captures the VM by copying virtual hard disks of the VM and outputs a template that can be used to create similar VMs.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   capture is ComputeResourceActionAsync<
     VirtualMachine,
     VirtualMachineCaptureParameters,
@@ -232,6 +241,7 @@ interface VirtualMachines {
   /**
    * Converts virtual machine disks from blob-based to managed disks. Virtual machine must be stop-deallocated before invoking this operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   convertToManagedDisks is ComputeResourceActionAsync<
     VirtualMachine,
     void,
@@ -242,6 +252,7 @@ interface VirtualMachines {
   /**
    * Shuts down the virtual machine and releases the compute resources. You are not billed for the compute resources that this virtual machine uses.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   deallocate is ComputeResourceActionAsync<
     VirtualMachine,
     void,
@@ -268,11 +279,13 @@ interface VirtualMachines {
   /**
    * Sets the OS state of the virtual machine to generalized. It is recommended to sysprep the virtual machine before performing this operation. For Windows, please refer to [Create a managed image of a generalized VM in Azure](https://docs.microsoft.com/azure/virtual-machines/windows/capture-image-resource). For Linux, please refer to [How to create an image of a virtual machine or VHD](https://docs.microsoft.com/azure/virtual-machines/linux/capture-image).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   generalize is ComputeResourceActionSync<VirtualMachine, void, OkResponse>;
 
   /**
    * Installs patches on the VM.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   installPatches is ComputeResourceActionAsync<
     VirtualMachine,
     VirtualMachineInstallPatchesParameters,
@@ -282,6 +295,7 @@ interface VirtualMachines {
   /**
    * Retrieves information about the run-time state of a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @get
   instanceView is ComputeResourceActionSync<
@@ -293,6 +307,7 @@ interface VirtualMachines {
   /**
    * The operation to perform maintenance on a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   performMaintenance is ComputeResourceActionAsync<
     VirtualMachine,
     void,
@@ -303,6 +318,7 @@ interface VirtualMachines {
   /**
    * The operation to power off (stop) a virtual machine. The virtual machine can be restarted with the same provisioned resources. You are still charged for this virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   powerOff is ComputeResourceActionAsync<
     VirtualMachine,
     void,
@@ -321,6 +337,7 @@ interface VirtualMachines {
   /**
    * The operation to reapply a virtual machine's state.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   reapply is ComputeResourceActionAsync<
     VirtualMachine,
     void,
@@ -331,6 +348,7 @@ interface VirtualMachines {
   /**
    * Shuts down the virtual machine, moves it to a new node, and powers it back on.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   redeploy is ComputeResourceActionAsync<
     VirtualMachine,
     void,
@@ -341,6 +359,7 @@ interface VirtualMachines {
   /**
    * Reimages (upgrade the operating system) a virtual machine which don't have a ephemeral OS disk, for virtual machines who have a ephemeral OS disk the virtual machine is reset to initial state. NOTE: The retaining of old OS disk depends on the value of deleteOption of OS disk. If deleteOption is detach, the old OS disk will be preserved after reimage. If deleteOption is delete, the old OS disk will be deleted after reimage. The deleteOption of the OS disk should be updated accordingly before performing the reimage.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   reimage is ComputeResourceActionAsync<
     VirtualMachine,
     Request = VirtualMachineReimageParameters,
@@ -353,6 +372,7 @@ interface VirtualMachines {
   /**
    * The operation to restart a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   restart is ComputeResourceActionAsync<
     VirtualMachine,
     void,
@@ -363,6 +383,7 @@ interface VirtualMachines {
   /**
    * The operation to retrieve SAS URIs for a virtual machine's boot diagnostic logs.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   retrieveBootDiagnosticsData is ComputeResourceActionSync<
     VirtualMachine,
     void,
@@ -380,6 +401,7 @@ interface VirtualMachines {
   /**
    * The operation to simulate the eviction of spot virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   simulateEviction is ComputeResourceActionSync<
     VirtualMachine,
     void,
@@ -389,6 +411,7 @@ interface VirtualMachines {
   /**
    * The operation to start a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   start is ComputeResourceActionAsync<
     VirtualMachine,
     void,
@@ -399,6 +422,7 @@ interface VirtualMachines {
   /**
    * Lists all available virtual machine sizes to which the specified virtual machine can be resized.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @get
   @action("vmSizes")
@@ -412,6 +436,7 @@ interface VirtualMachines {
   /**
    * Run command on the VM.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   runCommand is ComputeResourceActionAsync<
     VirtualMachine,
     RunCommandInput,
@@ -421,6 +446,7 @@ interface VirtualMachines {
   /**
    * Migrate a virtual machine from availability set to Flexible Virtual Machine Scale Set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @action("migrateToVirtualMachineScaleSet")
   @operationId("VirtualMachines_migrateToVMScaleSet")

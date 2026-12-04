@@ -30,6 +30,7 @@ interface ConnectedEnvironmentsStorages {
   /**
    * Get storage for a connectedEnvironment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get storage for a connectedEnvironment.")
   get is ArmResourceRead<
     ConnectedEnvironmentStorage,
@@ -51,6 +52,7 @@ interface ConnectedEnvironmentsStorages {
   /**
    * Get all storages for a connectedEnvironment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all storages for a connectedEnvironment.")
   list is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
     ConnectedEnvironmentStorage,

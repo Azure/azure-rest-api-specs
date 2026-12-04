@@ -18,6 +18,7 @@ interface ClustersOperationGroup {
   /**
    * List the quantity of available pre-provisioned Event Hubs Clusters, indexed by Azure region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @get
   @action("availableClusterRegions")
@@ -33,6 +34,7 @@ interface NamespacesOperationGroup {
   /**
    * Check the give Namespace name availability.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   checkNameAvailability is ArmProviderActionSync<
     Request = CheckNameAvailabilityParameter,

@@ -18,6 +18,7 @@ interface AttestationProvidersOperationGroup {
   /**
    * Get the default provider
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published CloudError response."
   @autoRoute
   @get
   @action("defaultProviders")
@@ -30,6 +31,7 @@ interface AttestationProvidersOperationGroup {
   /**
    * Get the default provider by location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published CloudError response."
   @autoRoute
   @get
   @action("defaultProvider")

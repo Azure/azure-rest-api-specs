@@ -32,6 +32,7 @@ interface RoleEligibilityScheduleInstances {
   /**
    * Gets the specified role eligibility schedule instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("roleEligibilityScheduleInstances")
   get is Extension.Read<
     Extension.ScopeParameter,
@@ -42,6 +43,7 @@ interface RoleEligibilityScheduleInstances {
   /**
    * Gets role eligibility schedule instances of a role eligibility schedule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("roleEligibilityScheduleInstances")
   listForScope is Extension.ListByTarget<
     Extension.ScopeParameter,

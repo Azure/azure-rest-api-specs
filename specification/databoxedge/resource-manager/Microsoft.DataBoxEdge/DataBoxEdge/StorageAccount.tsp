@@ -32,12 +32,14 @@ interface StorageAccounts {
   /**
    * Gets a StorageAccount by name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Gets a StorageAccount by name.")
   get is ArmResourceRead<StorageAccount, Error = CloudError>;
 
   /**
    * Creates a new StorageAccount or updates an existing StorageAccount on the device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates a new StorageAccount or updates an existing StorageAccount on the device.")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
@@ -52,11 +54,13 @@ interface StorageAccounts {
   /**
    * Deletes the StorageAccount on the Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteWithoutOkAsync<StorageAccount, Error = CloudError>;
 
   /**
    * Lists all the StorageAccounts in a Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Lists all the StorageAccounts in a Data Box Edge/Data Box Gateway device.")
   listByDataBoxEdgeDevice is ArmResourceListByParent<
     StorageAccount,

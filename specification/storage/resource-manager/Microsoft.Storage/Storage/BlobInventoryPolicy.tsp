@@ -58,11 +58,13 @@ interface BlobInventoryPolicies {
   /**
    * Gets the blob inventory policy associated with the specified storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is BlobInventoryPolicyOps.Read<BlobInventoryPolicy>;
 
   /**
    * Sets the blob inventory policy to the specified storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is BlobInventoryPolicyOps.CreateOrUpdateSync<
     BlobInventoryPolicy,
@@ -72,11 +74,13 @@ interface BlobInventoryPolicies {
   /**
    * Deletes the blob inventory policy associated with the specified storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is BlobInventoryPolicyOps.DeleteSync<BlobInventoryPolicy>;
 
   /**
    * Gets the blob inventory policy associated with the specified storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is ArmResourceListByParent<
     BlobInventoryPolicy,
     Response = ArmResponse<ListBlobInventoryPolicy>,

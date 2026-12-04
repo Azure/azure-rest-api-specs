@@ -28,6 +28,7 @@ interface SapMonitors {
   /**
    * The product Microsoft.Workloads/sapMonitors (AMS Classic) is officially retired as of May 31, 2023.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #deprecated "deprecated on origin swagger"
   @tag("HanaOnAzure")
   @summary("Gets properties of a SAP monitor.")
@@ -36,6 +37,7 @@ interface SapMonitors {
   /**
    * The product Microsoft.Workloads/sapMonitors (AMS Classic) is officially retired as of May 31, 2023.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #deprecated "deprecated on origin swagger"
   @tag("HanaOnAzure")
   @summary("Creates a SAP monitor.")
@@ -49,6 +51,7 @@ interface SapMonitors {
   /**
    * The product Microsoft.Workloads/sapMonitors (AMS Classic) is officially retired as of May 31, 2023.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #deprecated "deprecated on origin swagger"
   @tag("HanaOnAzure")
   @summary("Patches the Tags field of a SAP monitor.")
@@ -62,6 +65,7 @@ interface SapMonitors {
   /**
    * The product Microsoft.Workloads/sapMonitors (AMS Classic) is officially retired as of May 31, 2023.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #deprecated "deprecated on origin swagger"
   @tag("HanaOnAzure")
@@ -78,6 +82,7 @@ interface SapMonitors {
   /**
    * The product Microsoft.Workloads/sapMonitors (AMS Classic) is officially retired as of May 31, 2023.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #deprecated "deprecated on origin swagger"
   @tag("HanaOnAzure")
   @summary("Gets a list of SAP monitors in the specified subscription.")

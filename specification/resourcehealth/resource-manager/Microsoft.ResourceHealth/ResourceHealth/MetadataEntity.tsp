@@ -29,6 +29,7 @@ interface MetadataEntities {
   /**
    * Gets the list of metadata entities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("Metadata")
   getEntity is ArmResourceRead<
     MetadataEntity,
@@ -39,6 +40,7 @@ interface MetadataEntities {
   /**
    * Gets the list of metadata entities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("Metadata")
   list is ArmResourceListByParent<
     MetadataEntity,

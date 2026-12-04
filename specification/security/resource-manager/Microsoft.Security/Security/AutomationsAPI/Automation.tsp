@@ -51,11 +51,13 @@ interface Automations {
   /**
    * Retrieves information about the model of a security automation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<Automation, Error = CloudError>;
 
   /**
    * Creates or updates a security automation. If a security automation is already created and a subsequent request is issued for the same automation id, then it will be updated.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     Automation,
     Error = CloudError
@@ -64,6 +66,7 @@ interface Automations {
   /**
    * Updates a security automation
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-patch" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
@@ -75,11 +78,13 @@ interface Automations {
   /**
    * Deletes a security automation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<Automation, Error = CloudError>;
 
   /**
    * Lists all the security automations in the specified resource group. Use the 'nextLink' property in the response to get the next page of security automations for the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     Automation,
     Response = ArmResponse<AutomationList>,
@@ -89,6 +94,7 @@ interface Automations {
   /**
    * Lists all the security automations in the specified subscription. Use the 'nextLink' property in the response to get the next page of security automations for the specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmListBySubscription<
     Automation,
     Response = ArmResponse<AutomationList>,
@@ -98,6 +104,7 @@ interface Automations {
   /**
    * Validates the security automation model before create or update. Any validation errors are returned to the client.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   validate is ArmResourceActionSync<
     Automation,
     Automation,

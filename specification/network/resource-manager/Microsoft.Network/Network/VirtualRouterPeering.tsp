@@ -43,11 +43,13 @@ interface VirtualRouterPeerings {
   /**
    * Gets the specified Virtual Router Peering.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   get is ArmResourceRead<VirtualRouterPeering, Error = Error>;
 
   /**
    * Creates or updates the specified Virtual Router Peering.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     VirtualRouterPeering,
     Error = Error
@@ -56,6 +58,7 @@ interface VirtualRouterPeerings {
   /**
    * Deletes the specified peering from a Virtual Router.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     VirtualRouterPeering,
@@ -69,6 +72,7 @@ interface VirtualRouterPeerings {
   /**
    * Lists all Virtual Router Peerings in a Virtual Router resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   list is ArmResourceListByParent<VirtualRouterPeering, Error = Error>;
 }
 

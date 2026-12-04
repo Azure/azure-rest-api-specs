@@ -35,6 +35,7 @@ interface MonitorTagRules {
   /**
    * Gets a named rule set for a Confluent monitor.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   get is ArmResourceRead<
     MonitorTagRule,
     Error = ResourceProviderDefaultErrorResponse
@@ -44,6 +45,7 @@ interface MonitorTagRules {
    * Creates or fully replaces a named rule set that specifies which Azure logs
    * are sent through a Confluent monitor.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     MonitorTagRule,
     Error = ResourceProviderDefaultErrorResponse
@@ -52,6 +54,7 @@ interface MonitorTagRules {
   /**
    * Deletes a named rule set from a Confluent monitor.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   delete is ArmResourceDeleteSync<
     MonitorTagRule,
     Error = ResourceProviderDefaultErrorResponse
@@ -60,6 +63,7 @@ interface MonitorTagRules {
   /**
    * Lists the rule sets configured for a Confluent monitor.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   listByMonitor is ArmResourceListByParent<
     MonitorTagRule,
     Error = ResourceProviderDefaultErrorResponse

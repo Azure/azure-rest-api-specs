@@ -30,12 +30,14 @@ interface PrivateEndpointConnections {
   /**
    * Get a private endpoint connection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Gets private endpoint connection information.")
   get is ArmResourceRead<PrivateEndpointConnection, Error = ErrorResponseModel>;
 
   /**
    * Create or update a private endpoint connection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Approves/Rejects private endpoint connection request.")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     PrivateEndpointConnection,
@@ -47,6 +49,7 @@ interface PrivateEndpointConnections {
   /**
    * Delete a private endpoint connection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes private endpoint connection.")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -61,6 +64,7 @@ interface PrivateEndpointConnections {
   /**
    * Get private endpoint connections for account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Gets private endpoint connections.")
   listByAccount is ArmResourceListByParent<
     PrivateEndpointConnection,

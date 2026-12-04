@@ -38,6 +38,7 @@ interface CustomDnsSuffixConfigurations {
   /**
    * Get Custom Dns Suffix configuration of an App Service Environment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get Custom Dns Suffix configuration of an App Service Environment")
   getAseCustomDnsSuffixConfiguration is ArmResourceRead<
     CustomDnsSuffixConfiguration,
@@ -47,6 +48,7 @@ interface CustomDnsSuffixConfigurations {
   /**
    * Update Custom Dns Suffix configuration of an App Service Environment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Update Custom Dns Suffix configuration of an App Service Environment")
   updateAseCustomDnsSuffixConfiguration is ArmResourceCreateOrReplaceSync<
@@ -58,6 +60,7 @@ interface CustomDnsSuffixConfigurations {
   /**
    * Delete Custom Dns Suffix configuration of an App Service Environment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-unknown" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete Custom Dns Suffix configuration of an App Service Environment")

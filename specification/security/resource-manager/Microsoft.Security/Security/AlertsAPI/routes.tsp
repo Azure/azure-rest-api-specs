@@ -20,6 +20,7 @@ interface AlertsOperationGroup {
   /**
    * List all the alerts that are associated with the subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Alerts")
   @autoRoute
   @get
@@ -33,6 +34,7 @@ interface AlertsOperationGroup {
   /**
    * List all the alerts that are associated with the resource group
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Alerts")
   @autoRoute
   @get
@@ -46,6 +48,7 @@ interface AlertsOperationGroup {
   /**
    * Simulate security alerts
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-operation-at-original-uri" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Alerts")

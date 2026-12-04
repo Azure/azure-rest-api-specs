@@ -61,6 +61,7 @@ interface SiteAuthSettingsV2s {
   /**
    * Description for Gets site's Authentication / Authorization settings for apps via the V2 format
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets site's Authentication / Authorization settings for apps via the V2 format")
   getAuthSettingsV2WithoutSecrets is SiteAuthSettingsV2Ops.Read<
     SiteAuthSettingsV2,
@@ -70,6 +71,7 @@ interface SiteAuthSettingsV2s {
   /**
    * Description for Updates site's Authentication / Authorization settings for apps via the V2 format
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates site's Authentication / Authorization settings for apps via the V2 format")
   updateAuthSettingsV2 is SiteAuthSettingsV2Ops.CreateOrUpdateSync<
@@ -81,6 +83,7 @@ interface SiteAuthSettingsV2s {
   /**
    * Description for Gets site's Authentication / Authorization settings for apps via the V2 format
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets site's Authentication / Authorization settings for apps via the V2 format")
   @get
   @action("list")
@@ -129,6 +132,7 @@ interface SiteAuthSettingsV2OperationGroup {
   /**
    * Gets site's Authentication / Authorization settings for apps via the V2 format
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets site's Authentication / Authorization settings for apps via the V2 format")
   getAuthSettingsV2WithoutSecretsSlot is SiteAuthSettingsV2OperationGroupOps.Read<
     SiteAuthSettingsV2,
@@ -138,6 +142,7 @@ interface SiteAuthSettingsV2OperationGroup {
   /**
    * Description for Updates site's Authentication / Authorization settings for apps via the V2 format
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates site's Authentication / Authorization settings for apps via the V2 format")
   updateAuthSettingsV2Slot is SiteAuthSettingsV2OperationGroupOps.CreateOrUpdateSync<
@@ -149,6 +154,7 @@ interface SiteAuthSettingsV2OperationGroup {
   /**
    * Description for Gets site's Authentication / Authorization settings for apps via the V2 format
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets site's Authentication / Authorization settings for apps via the V2 format")
   @get
   @action("list")

@@ -32,6 +32,7 @@ interface VirtualNetworkPeerings {
   /**
    * Gets the workspace vNet Peering.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @tag("vNetPeering")
   @operationId("vNetPeering_Get")
@@ -44,6 +45,7 @@ interface VirtualNetworkPeerings {
   /**
    * Creates vNet Peering for workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @tag("vNetPeering")
   @operationId("vNetPeering_CreateOrUpdate")
@@ -57,6 +59,7 @@ interface VirtualNetworkPeerings {
   /**
    * Deletes the workspace vNetPeering.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   @tag("vNetPeering")
@@ -73,6 +76,7 @@ interface VirtualNetworkPeerings {
   /**
    * Lists the workspace vNet Peerings.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @tag("vNetPeering")
   @operationId("vNetPeering_ListByWorkspace")

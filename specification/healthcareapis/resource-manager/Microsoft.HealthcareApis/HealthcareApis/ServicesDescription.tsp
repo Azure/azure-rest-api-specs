@@ -46,12 +46,14 @@ interface ServicesDescriptions {
   /**
    * Get the metadata of a service instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @tag("Resource")
   get is ArmResourceRead<ServicesDescription, Error = ErrorDetails>;
 
   /**
    * Create or update the metadata of a service instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @tag("Resource")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     ServicesDescription,
@@ -63,6 +65,7 @@ interface ServicesDescriptions {
   /**
    * Update the metadata of a service instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @tag("Resource")
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
@@ -77,6 +80,7 @@ interface ServicesDescriptions {
   /**
    * Delete a service instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @tag("Resource")
   delete is ArmResourceDeleteWithoutOkAsync<
     ServicesDescription,
@@ -86,6 +90,7 @@ interface ServicesDescriptions {
   /**
    * Get all the service instances in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @tag("Collection")
   listByResourceGroup is ArmResourceListByParent<
     ServicesDescription,
@@ -95,6 +100,7 @@ interface ServicesDescriptions {
   /**
    * Get all the service instances in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @tag("Collection")
   list is ArmListBySubscription<ServicesDescription, Error = ErrorDetails>;
 }

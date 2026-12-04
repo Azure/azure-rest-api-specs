@@ -74,6 +74,7 @@ interface CertificateResponses {
   /**
    * Get the certificate from the provisioning service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   get is ArmResourceRead<
     CertificateResponse,
     Parameters = {
@@ -89,6 +90,7 @@ interface CertificateResponses {
   /**
    * Add new certificate or update an existing certificate.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     CertificateResponse,
@@ -106,6 +108,7 @@ interface CertificateResponses {
   /**
    * Deletes the specified certificate associated with the Provisioning Service
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   delete is ArmResourceDeleteSync<
     CertificateResponse,
     Parameters = {
@@ -156,6 +159,7 @@ interface CertificateResponses {
   /**
    * Get all the certificates tied to the provisioning service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   list is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
     CertificateResponse,
     Response = ArmResponse<CertificateListDescription>,
@@ -165,6 +169,7 @@ interface CertificateResponses {
   /**
    * Generate verification code for Proof of Possession.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   generateVerificationCode is ArmResourceActionSync<
     CertificateResponse,
     void,
@@ -222,6 +227,7 @@ interface CertificateResponses {
   /**
    * Verifies the certificate's private key possession by providing the leaf cert issued by the verifying pre uploaded certificate.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @action("verify")
   verifyCertificate is ArmResourceActionSync<
     CertificateResponse,

@@ -45,6 +45,7 @@ interface AccessReviewDefaultSettingsOperationGroup {
   /**
    * Get access review default settings for the subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("GetAccessReviewDefaultSettings")
   @action("accessReviewScheduleSettings/default")
   get is AccessReviewDefaultSettingsOperationGroupOps.Read<
@@ -55,6 +56,7 @@ interface AccessReviewDefaultSettingsOperationGroup {
   /**
    * Get access review default settings for the subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("PutAccessReviewDefaultSettings")
@@ -91,6 +93,7 @@ interface ScopeAccessReviewDefaultSettings {
   /**
    * Get access review default settings for the subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("GetAccessReviewDefaultSettings")
   @action("accessReviewScheduleSettings/default")
   get is ScopeAccessReviewDefaultSettingOps.Read<
@@ -101,6 +104,7 @@ interface ScopeAccessReviewDefaultSettings {
   /**
    * Get access review default settings for the subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("PutAccessReviewDefaultSettings")
   @action("accessReviewScheduleSettings/default")

@@ -40,12 +40,14 @@ interface IpamPools {
   /**
    * Gets the specific Pool resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Gets the specific Pool resource.")
   get is ArmResourceRead<IpamPool, Error = CommonErrorResponse>;
 
   /**
    * Creates/Updates the Pool resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Creates/Updates the Pool resource.")
   create is ArmResourceCreateOrReplaceAsync<
     IpamPool,
@@ -63,6 +65,7 @@ interface IpamPools {
   /**
    * Updates the specific Pool resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Updates the specific Pool resource.")
   @patch(#{ implicitOptionality: false })
   update is Azure.ResourceManager.Legacy.CustomPatchSync<
@@ -83,6 +86,7 @@ interface IpamPools {
   /**
    * Delete the Pool resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Delete the Pool resource.")
   delete is ArmResourceDeleteWithoutOkAsync<
     IpamPool,
@@ -100,6 +104,7 @@ interface IpamPools {
   /**
    * Gets list of Pool resources at Network Manager level.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Gets list of Pool resources at Network Manager level.")
   list is ArmResourceListByParent<
     IpamPool,
@@ -111,6 +116,7 @@ interface IpamPools {
   /**
    * Get the Pool Usage.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Get the Pool Usage.")
   getPoolUsage is ArmResourceActionSync<
     IpamPool,
@@ -122,6 +128,7 @@ interface IpamPools {
   /**
    * List Associated Resource in the Pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("List Associated Resource in the Pool.")
   @list
   listAssociatedResources is ArmResourceActionSync<

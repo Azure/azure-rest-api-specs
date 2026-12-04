@@ -93,11 +93,13 @@ interface RecordSets {
   /**
    * Gets a record set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is RecordSetOps.Read<RecordSet>;
 
   /**
    * Creates or updates a record set within a Private DNS zone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is RecordSetOps.CreateOrUpdateSync<
     RecordSet,
     Parameters = {
@@ -120,6 +122,7 @@ interface RecordSets {
   /**
    * Updates a record set within a Private DNS zone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is RecordSetOps.CustomPatchAsync<
     RecordSet,
@@ -138,6 +141,7 @@ interface RecordSets {
   /**
    * Deletes a record set from a Private DNS zone. This operation cannot be undone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is RecordSetOps.DeleteSync<
     RecordSet,
     Parameters = {
@@ -153,6 +157,7 @@ interface RecordSets {
   /**
    * Lists the record sets of a specified type in a Private DNS zone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   listByType is RecordSetOperationOps.Read<
     RecordSet,

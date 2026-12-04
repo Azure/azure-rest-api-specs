@@ -38,11 +38,13 @@ interface AutoScaleVCores {
   /**
    * Gets details about the specified auto scale v-core.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<AutoScaleVCore, Error = ErrorResponse>;
 
   /**
    * Provisions the specified auto scale v-core based on the configuration specified in the request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   create is ArmResourceCreateOrReplaceSync<
     AutoScaleVCore,
@@ -53,6 +55,7 @@ interface AutoScaleVCores {
   /**
    * Updates the current state of the specified auto scale v-core.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     AutoScaleVCore,
@@ -63,11 +66,13 @@ interface AutoScaleVCores {
   /**
    * Deletes the specified auto scale v-core.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   delete is ArmResourceDeleteSync<AutoScaleVCore, Error = ErrorResponse>;
 
   /**
    * Gets all the auto scale v-cores for the given resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listByResourceGroup is ArmResourceListByParent<
     AutoScaleVCore,
     Response = ArmResponse<AutoScaleVCoreListResult>,
@@ -77,6 +82,7 @@ interface AutoScaleVCores {
   /**
    * Lists all the auto scale v-cores for the given subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listBySubscription is ArmListBySubscription<
     AutoScaleVCore,
     Response = ArmResponse<AutoScaleVCoreListResult>,

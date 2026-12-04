@@ -32,11 +32,13 @@ interface CommunityGalleryImages {
   /**
    * Get a community gallery image.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ComputeResourceRead<CommunityGalleryImage>;
 
   /**
    * List community gallery images inside a gallery.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ComputeResourceListByParent<
     CommunityGalleryImage,
     Response = CommunityGalleryImageList

@@ -33,6 +33,7 @@ interface AutoscaleSettingResources {
   /**
    * Gets an autoscale setting
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses AutoscaleErrorResponse for its error response."
   @tag("AutoscaleSettings")
   get is ArmResourceRead<
     AutoscaleSettingResource,
@@ -42,6 +43,7 @@ interface AutoscaleSettingResources {
   /**
    * Creates or updates an autoscale setting.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses AutoscaleErrorResponse for its error response."
   @tag("AutoscaleSettings")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     AutoscaleSettingResource,
@@ -51,6 +53,7 @@ interface AutoscaleSettingResources {
   /**
    * Updates an existing AutoscaleSettingsResource. To update other fields use the CreateOrUpdate method.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses AutoscaleErrorResponse for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     AutoscaleSettingResource,
@@ -61,6 +64,7 @@ interface AutoscaleSettingResources {
   /**
    * Deletes and autoscale setting
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses AutoscaleErrorResponse for its error response."
   @tag("AutoscaleSettings")
   delete is ArmResourceDeleteSync<
     AutoscaleSettingResource,
@@ -70,6 +74,7 @@ interface AutoscaleSettingResources {
   /**
    * Lists the autoscale settings for a resource group
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses AutoscaleErrorResponse for its error response."
   @tag("AutoscaleSettings")
   listByResourceGroup is ArmResourceListByParent<
     AutoscaleSettingResource,
@@ -80,6 +85,7 @@ interface AutoscaleSettingResources {
   /**
    * Lists the autoscale settings for a subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses AutoscaleErrorResponse for its error response."
   @tag("AutoscaleSettings")
   listBySubscription is ArmListBySubscription<
     AutoscaleSettingResource,
@@ -90,6 +96,7 @@ interface AutoscaleSettingResources {
   /**
    * get predictive autoscale metric future data
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses AutoscaleErrorResponse for its error response."
   @get
   @action("predictiveMetrics")
   @tag("Metrics")

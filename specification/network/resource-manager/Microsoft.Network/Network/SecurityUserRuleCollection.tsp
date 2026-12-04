@@ -40,11 +40,13 @@ interface SecurityUserRuleCollections {
   /**
    * Gets a network manager security user configuration rule collection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<SecurityUserRuleCollection, Error = CloudError>;
 
   /**
    * Creates or updates a security user rule collection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     SecurityUserRuleCollection,
     Error = CloudError
@@ -53,6 +55,7 @@ interface SecurityUserRuleCollections {
   /**
    * Deletes a Security User Rule collection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     SecurityUserRuleCollection,
@@ -73,6 +76,7 @@ interface SecurityUserRuleCollections {
   /**
    * Lists all the security user rule collections in a security configuration, in a paginated format.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     SecurityUserRuleCollection,
     Parameters = {

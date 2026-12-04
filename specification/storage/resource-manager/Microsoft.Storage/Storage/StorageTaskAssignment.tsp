@@ -31,11 +31,13 @@ interface StorageTaskAssignments {
   /**
    * Get the storage task assignment properties
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<StorageTaskAssignment, Error = ErrorResponse>;
 
   /**
    * Asynchronously creates a new storage task assignment sub-resource with the specified parameters. If a storage task assignment is already created and a subsequent create request is issued with different properties, the storage task assignment properties will be updated. If a storage task assignment is already created and a subsequent create or update request is issued with the exact same set of properties, the request will succeed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "Existing API returns 202 for LRO PUT"
   @put
   @Azure.Core.useFinalStateVia("azure-async-operation")
@@ -52,6 +54,7 @@ interface StorageTaskAssignments {
   /**
    * Update storage task assignment properties
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @patch(#{ implicitOptionality: false })
   @Azure.Core.useFinalStateVia("azure-async-operation")
   update is ArmCustomPatchAsync<
@@ -67,6 +70,7 @@ interface StorageTaskAssignments {
   /**
    * Delete the storage task assignment sub-resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-private-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @autoRoute
   @armResourceDelete(StorageTaskAssignment)
@@ -88,6 +92,7 @@ interface StorageTaskAssignments {
   /**
    * List all the storage task assignments in an account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is ArmResourceListByParent<
     StorageTaskAssignment,
     Parameters = {
@@ -104,6 +109,7 @@ interface StorageTaskAssignments {
   /**
    * Fetch the report summary of a single storage task assignment's instances
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @get
   @list
   @action("reports")

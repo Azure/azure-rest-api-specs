@@ -34,11 +34,13 @@ interface FirewallPolicyDrafts {
   /**
    * Get a draft Firewall Policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<FirewallPolicyDraft, Error = CloudError>;
 
   /**
    * Create or update a draft Firewall Policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     FirewallPolicyDraft,
     Error = CloudError
@@ -47,6 +49,7 @@ interface FirewallPolicyDrafts {
   /**
    * Delete a draft policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<FirewallPolicyDraft, Error = CloudError>;
 }
 

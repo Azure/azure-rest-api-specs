@@ -28,11 +28,13 @@ interface AzureBackupJobResources {
   /**
    * Gets a job with id in a backup vault
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<Resource = AzureBackupJobResource, Error = CloudError>;
 
   /**
    * Returns list of jobs belonging to a backup vault
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   list is ArmResourceListByParent<
     AzureBackupJobResource,

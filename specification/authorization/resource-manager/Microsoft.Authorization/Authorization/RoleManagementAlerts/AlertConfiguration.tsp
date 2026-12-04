@@ -32,6 +32,7 @@ interface AlertConfigurations {
   /**
    * Get the specified alert configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is Extension.Read<
     Extension.ScopeParameter,
     AlertConfiguration,
@@ -41,6 +42,7 @@ interface AlertConfigurations {
   /**
    * Update an alert configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is Extension.CustomPatchSync<
     Extension.ScopeParameter,
@@ -53,6 +55,7 @@ interface AlertConfigurations {
   /**
    * Gets alert configurations for a resource scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listForScope is Extension.ListByTarget<
     Extension.ScopeParameter,
     AlertConfiguration,

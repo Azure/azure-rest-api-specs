@@ -62,6 +62,7 @@ interface BatchPricings {
   /**
    * Lists the pricing batch resources for the specified scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Uses a plural operation group to avoid conflicting with the PricingBatch model name."
   @tag("PricingBatch")
   @operationId("BatchPricings_List")
@@ -74,6 +75,7 @@ interface BatchPricings {
   /**
    * Gets the current pricing batch configuration for the specified scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Uses a plural operation group to avoid conflicting with the PricingBatch model name."
   @tag("PricingBatch")
   @operationId("BatchPricings_Get")
@@ -82,6 +84,7 @@ interface BatchPricings {
   /**
    * Updates multiple pricing plan configurations in a single operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Uses a plural operation group to avoid conflicting with the PricingBatch model name."
   @tag("PricingBatch")
   @operationId("BatchPricings_CreateOrUpdate")

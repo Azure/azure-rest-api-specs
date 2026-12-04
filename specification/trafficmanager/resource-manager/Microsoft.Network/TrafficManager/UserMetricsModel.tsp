@@ -45,11 +45,13 @@ interface UserMetricsModels {
   /**
    * Get the subscription-level key used for Real User Metrics collection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is UserMetricsModelOps.Read<UserMetricsModel>;
 
   /**
    * Create or update a subscription-level key used for Real User Metrics collection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is UserMetricsModelOps.CreateOrUpdateSync<
     Resource = UserMetricsModel,
@@ -60,6 +62,7 @@ interface UserMetricsModels {
   /**
    * Delete a subscription-level key used for Real User Metrics collection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   delete is UserMetricsModelOps.DeleteSync<

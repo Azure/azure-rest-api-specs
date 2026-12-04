@@ -63,6 +63,7 @@ interface BackupInstanceResources {
   /**
    * Gets a backup instance with name in a backup vault
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is BackupInstanceResourceOps.Read<
     Resource = BackupInstanceResource,
     OverrideErrorType = CloudError
@@ -71,6 +72,7 @@ interface BackupInstanceResources {
   /**
    * Create or update a backup instance in a backup vault
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is BackupInstanceResourceOps.CreateOrUpdateAsync<
     BackupInstanceResource,
@@ -94,6 +96,7 @@ interface BackupInstanceResources {
   /**
    * Delete a backup instance in a backup vault
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is BackupInstanceResourceOps.DeleteWithoutOkAsync<
     BackupInstanceResource,
@@ -113,6 +116,7 @@ interface BackupInstanceResources {
   /**
    * Trigger adhoc backup
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("backup")
   adhocBackup is BackupInstanceResourceOps.ActionAsync<
     BackupInstanceResource,
@@ -139,6 +143,7 @@ interface BackupInstanceResources {
   /**
    * rehydrate recovery point for restore for a BackupInstance
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("rehydrate")
   triggerRehydrate is BackupInstanceResourceOps.ActionAsync<
@@ -154,6 +159,7 @@ interface BackupInstanceResources {
   /**
    * Triggers restore for a BackupInstance
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("restore")
   triggerRestore is BackupInstanceResourceOps.ActionAsync<
     BackupInstanceResource,
@@ -174,6 +180,7 @@ interface BackupInstanceResources {
   /**
    * This operation will resume backups for backup instance
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   resumeBackups is BackupInstanceResourceOps.ActionAsync<
     BackupInstanceResource,
     void,
@@ -187,6 +194,7 @@ interface BackupInstanceResources {
   /**
    * This operation will resume protection for a stopped backup instance
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @removed(Versions.v2026_04_01_preview)
   @added(Versions.v2026_06_01)
   @renamedFrom(Versions.v2026_04_01_preview, "resumeProtection")
@@ -203,6 +211,7 @@ interface BackupInstanceResources {
   /**
    * This operation will resume protection for a stopped backup instance
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_04_01_preview)
   @removed(Versions.v2026_06_01)
   @renamedFrom(Versions.v2026_06_01, "resumeProtection")
@@ -220,6 +229,7 @@ interface BackupInstanceResources {
   /**
    * This operation will stop protection of a backup instance and data will be held forever
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   stopProtection is BackupInstanceResourceOps.ActionAsync<
     BackupInstanceResource,
     StopProtectionRequest,
@@ -240,6 +250,7 @@ interface BackupInstanceResources {
   /**
    * This operation will stop backup for a backup instance and retains the backup data as per the policy (except latest Recovery point, which will be retained forever)
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   suspendBackups is BackupInstanceResourceOps.ActionAsync<
     BackupInstanceResource,
     SuspendBackupRequest,
@@ -261,6 +272,7 @@ interface BackupInstanceResources {
    * Sync backup instance again in case of failure
    * This action will retry last failed operation and will bring backup instance to valid state
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("sync")
   syncBackupInstance is BackupInstanceResourceOps.ActionAsync<
     BackupInstanceResource,
@@ -275,6 +287,7 @@ interface BackupInstanceResources {
   /**
    * Validates if Restore can be triggered for a DataSource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("validateRestore")
   validateForRestore is BackupInstanceResourceOps.ActionAsync<
     BackupInstanceResource,
@@ -286,6 +299,7 @@ interface BackupInstanceResources {
     OverrideErrorType = CloudError
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("findRestorableTimeRanges")
   find is BackupInstanceResourceOps.ActionSync<
@@ -329,6 +343,7 @@ interface BackupInstances {
   /**
    * Get result of backup instance creation operation
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   getBackupInstanceOperationResult is BackupInstanceOps.Read<
     BackupInstanceResource,
@@ -339,6 +354,7 @@ interface BackupInstances {
   /**
    * Gets a backup instances belonging to a backup vault
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   list is ArmResourceListByParent<
     BackupInstanceResource,

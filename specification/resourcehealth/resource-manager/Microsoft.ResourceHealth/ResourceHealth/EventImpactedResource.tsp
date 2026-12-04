@@ -60,6 +60,7 @@ interface EventImpactedResources {
   /**
    * Gets the specific impacted resource in the subscription by an event.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is EventImpactedResourceOps.Read<
     EventImpactedResource,
     ErrorType = ErrorResponse
@@ -68,6 +69,7 @@ interface EventImpactedResources {
   /**
    * Lists impacted resources in the subscription by an event.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listBySubscriptionIdAndEventId is EventImpactedResourceOps.List<
     EventImpactedResource,
     Parameters = {
@@ -114,6 +116,7 @@ interface ImpactedResources {
   /**
    * Gets the specific impacted resource in the tenant by an event.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("EventImpactedResources")
   getByTenantId is ImpactedResourceOps.Read<
     EventImpactedResource,
@@ -123,6 +126,7 @@ interface ImpactedResources {
   /**
    * Lists impacted resources in the tenant by an event.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("EventImpactedResources")
   listByTenantIdAndEventId is ImpactedResourceOps.List<
     EventImpactedResource,

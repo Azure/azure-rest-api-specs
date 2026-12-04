@@ -40,6 +40,7 @@ interface NetworkManagerRoutingConfigurations {
   /**
    * Retrieves a network manager routing configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     NetworkManagerRoutingConfiguration,
     Error = CloudError
@@ -48,6 +49,7 @@ interface NetworkManagerRoutingConfigurations {
   /**
    * Creates or updates a network manager routing configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     NetworkManagerRoutingConfiguration,
     Error = CloudError
@@ -56,6 +58,7 @@ interface NetworkManagerRoutingConfigurations {
   /**
    * Deletes a network manager routing configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     NetworkManagerRoutingConfiguration,
@@ -76,6 +79,7 @@ interface NetworkManagerRoutingConfigurations {
   /**
    * Lists all the network manager routing configurations in a network manager, in a paginated format.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     NetworkManagerRoutingConfiguration,
     Parameters = {

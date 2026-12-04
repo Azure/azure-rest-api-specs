@@ -30,6 +30,7 @@ interface ServerEndpoints {
   /**
    * Get a ServerEndpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   get is ArmResourceRead<
     ServerEndpoint,
     Response = ServerEndpoint & {
@@ -47,6 +48,7 @@ interface ServerEndpoints {
   /**
    * Create a new ServerEndpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @put
   @Azure.Core.useFinalStateVia("location")
@@ -79,6 +81,7 @@ interface ServerEndpoints {
   /**
    * Patch a given ServerEndpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   @patch(#{ implicitOptionality: false })
   @Azure.Core.useFinalStateVia("location")
   update is Legacy.CustomPatchAsync<
@@ -111,6 +114,7 @@ interface ServerEndpoints {
   /**
    * Delete a given ServerEndpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     ServerEndpoint,
@@ -139,6 +143,7 @@ interface ServerEndpoints {
   /**
    * Get a ServerEndpoint list.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   listBySyncGroup is ArmResourceListByParent<
     ServerEndpoint,
     Response = ArmResponse<ServerEndpointArray> & {
@@ -160,6 +165,7 @@ interface ServerEndpoints {
   /**
    * Recall a server endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("ServerEndpoints_recallAction")
   recallAction is ArmResourceActionSync<
