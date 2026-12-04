@@ -2678,7 +2678,7 @@ model VirtualNetworkTapPropertiesFormat {
   /**
    * The type of the virtual network tap.
    */
-  @added(Versions.v2025_09_01)
+  @added(Versions.v2026_05_01)
   @visibility(Lifecycle.Read)
   virtualNetworkTapType?: VirtualNetworkTapType;
 
@@ -2699,7 +2699,7 @@ model VirtualNetworkTapPropertiesFormat {
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Preserve the service's existing acronym capitalization in this public property name."
   @renamedFrom(
-    Versions.v2025_09_01,
+    Versions.v2026_05_01,
     "destinationLoadBalancerFrontEndIPConfiguration"
   )
   destinationLoadBalancerFrontendIPConfiguration?: FrontendIPConfiguration;
