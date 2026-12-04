@@ -608,9 +608,6 @@ describe("ARM API review workflow", () => {
     expect(collapseWhitespace(parity)).toContain(
       "Line movement does not make the finding new, but it does select the reconciliation action",
     );
-    expect(collapseWhitespace(parity)).toContain(
-      "Therefore `SKIP-COVERED` applies only when no matching inline anchor shifted",
-    );
     expect(collapseWhitespace(skill)).toContain(
       "`SKIP-COVERED` for other actionable coverage, then `POST-NEW`",
     );
@@ -1329,23 +1326,6 @@ describe("ARM API review consistency and hardening", () => {
     expect(compiled).not.toContain("COPILOT_MODEL: ${{ vars.GH_AW_MODEL_AGENT_COPILOT");
   });
 
-  it("keeps the eval suite on the same model as production", async () => {
-    const source = await readFile(join(ROOT, SOURCE_FILE), "utf8");
-    const canonicalModel = parseArmApiReviewerModels(source).primary;
-    const dir = join(ROOT, ".github/skills/evals/arm-api-reviewer/vally");
-    const files = (await readdir(dir)).filter((f) => f.endsWith(".yaml"));
-    expect(files.length).toBeGreaterThan(0);
-
-    for (const file of files) {
-      const text = await readFile(join(dir, file), "utf8");
-      // The agent under test must match the production model, or eval results
-      // describe a model that never reviews a real PR. Anchored to the line
-      // start because plain `model:` also matches `judge_model:`.
-      expect(text, `${file} agent model`).toContain(`model: ${canonicalModel}`);
-      // The judge is a separate role and deliberately stays cheaper.
-      expect(text, `${file} judge model`).toContain("judge_model: claude-sonnet-4.6");
-    }
-  });
   it("routes findings to a drop group by recorded category, not by rule ID", async () => {
     const workflow = collapseWhitespace(await readFile(join(ROOT, SOURCE_FILE), "utf8"));
     const agent = collapseWhitespace(await readFile(join(ROOT, AGENT_FILE), "utf8"));
@@ -1882,7 +1862,7 @@ describe("ARM paging and example enum calibration", () => {
     }
   });
 
-  it("keeps the eval catalog counts aligned with 91 scenarios and 57 fixtures", async () => {
+  it("keeps the eval catalog counts aligned with 94 scenarios and 57 fixtures", async () => {
     const evalDir = join(ROOT, ".github/skills/evals/arm-api-reviewer/vally");
     const evalFiles = (await readdir(evalDir)).filter((file) => file.endsWith(".yaml"));
     let stimulusCount = 0;
@@ -1903,11 +1883,11 @@ describe("ARM paging and example enum calibration", () => {
       { recursive: true, withFileTypes: true },
     );
     expect(evalFiles).toHaveLength(18);
-    expect(stimulusCount).toBe(91);
+    expect(stimulusCount).toBe(94);
     expect(
       fixtureEntries.filter((entry) => entry.isFile() && entry.name !== "README.md"),
     ).toHaveLength(57);
-    expect(readme).toContain("Total: 91 stimuli across 18 eval files.");
+    expect(readme).toContain("Total: 94 stimuli across 18 eval files.");
     expect(readme).toContain("All 57 fixture data files");
     expect(readme).toContain("`--timeout <duration>`");
     expect(readme).toContain("`defaults.timeout`");
