@@ -193,6 +193,23 @@ using PaloAltoNetworks.Cloudngfw;
 @@clientName(NetworkType, "FirewallNetworkType", "csharp");
 @@clientName(NetworkType.VNET, "Vnet", "csharp");
 @@clientName(NetworkType.VWAN, "Vwan", "csharp");
+@@clientName(FirewallMode.CNGFW, "Cngfw", "csharp");
+@@clientName(FirewallMode.AIRSM, "Airsm", "csharp");
+@@clientName(
+  StrataCloudManagerConfig,
+  "StrataCloudManagerConfiguration",
+  "csharp"
+);
+@@clientName(
+  FirewallDeploymentProperties.strataCloudManagerConfig,
+  "StrataCloudManagerConfiguration",
+  "csharp"
+);
+@@clientName(
+  FirewallResourceUpdateProperties.strataCloudManagerConfig,
+  "StrataCloudManagerConfiguration",
+  "csharp"
+);
 @@clientName(PanoramaConfig, "FirewallPanoramaConfiguration", "csharp");
 @@clientName(PanoramaStatus, "FirewallPanoramaStatus", "csharp");
 @@clientName(PlanData, "FirewallBillingPlanInfo", "csharp");
