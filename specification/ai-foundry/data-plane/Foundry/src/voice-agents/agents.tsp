@@ -654,12 +654,13 @@ model VoiceExternalEndpointConversationEngine extends VoiceConversationEngine {
   type: VoiceConversationEngineType.external_endpoint;
 
   /**
-   * The Connection name, or its full ARM resource ID in the same project as the voice agent.
-   * The service resolves the reference in the authorized project and preserves the supplied reference on readback.
+   * The name of a Connection in the same project as the voice agent. Azure Resource Manager resource IDs are not supported.
+   * The service resolves the name in the authorized project and preserves the supplied name on readback.
    */
   @minLength(1)
   @maxLength(2048)
-  project_connection_id: string;
+  @pattern("^[^/]+$")
+  connection_name: string;
 }
 
 @doc("The tool kinds supported by a voice agent.")

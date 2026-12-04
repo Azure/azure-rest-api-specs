@@ -110142,20 +110142,21 @@ components:
       type: object
       required:
         - type
-        - project_connection_id
+        - connection_name
       properties:
         type:
           type: string
           enum:
             - external_endpoint
           description: Selects a customer-hosted external conversation engine.
-        project_connection_id:
+        connection_name:
           type: string
           minLength: 1
           maxLength: 2048
+          pattern: ^[^/]+$
           description: |-
-            The Connection name, or its full ARM resource ID in the same project as the voice agent.
-            The service resolves the reference in the authorized project and preserves the supplied reference on readback.
+            The name of a Connection in the same project as the voice agent. Azure Resource Manager resource IDs are not supported.
+            The service resolves the name in the authorized project and preserves the supplied name on readback.
       unevaluatedProperties:
         not: {}
       allOf:
