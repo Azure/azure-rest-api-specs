@@ -31,12 +31,14 @@ interface ContainerAppsSourceControls {
   /**
    * Get a SourceControl of a Container App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get a SourceControl of a Container App.")
   get is ArmResourceRead<SourceControl, Error = DefaultErrorResponse>;
 
   /**
    * Create or update the SourceControl for a Container App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Create or update the SourceControl for a Container App.")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     SourceControl,
@@ -58,6 +60,7 @@ interface ContainerAppsSourceControls {
   /**
    * Delete a Container App SourceControl.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete a Container App SourceControl.")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -98,6 +101,7 @@ interface ContainerAppsSourceControls {
   /**
    * Get the Container App SourceControls in a given resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the Container App SourceControls in a given resource group.")
   listByContainerApp is ArmResourceListByParent<
     SourceControl,

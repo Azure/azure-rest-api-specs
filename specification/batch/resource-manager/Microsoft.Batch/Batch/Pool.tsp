@@ -50,6 +50,7 @@ interface Pools {
   /**
    * Gets information about the specified pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     Pool,
     Response = ArmResourceUpdatedResponse<Pool> & EtagResponseHeaders,
@@ -59,6 +60,7 @@ interface Pools {
   /**
    * Creates a new pool inside the specified account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "Legacy behavior"
   create is ArmResourceCreateOrReplaceSync<
     Pool,
@@ -84,6 +86,7 @@ interface Pools {
   /**
    * Updates the properties of an existing pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     Pool,
@@ -103,6 +106,7 @@ interface Pools {
   /**
    * Deletes the specified pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "Legacy design"
   delete is ArmResourceDeleteWithoutOkAsync<
     Pool,
@@ -116,6 +120,7 @@ interface Pools {
   /**
    * Lists all of the pools in the specified account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByBatchAccount is ArmResourceListByParent<
     Pool,
     Parameters = {
@@ -156,6 +161,7 @@ interface Pools {
   /**
    * Disables automatic scaling for a pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   disableAutoScale is ArmResourceActionSync<
     Pool,
     void,
@@ -166,6 +172,7 @@ interface Pools {
   /**
    * This does not restore the pool to its previous state before the resize operation: it only stops any further changes being made, and the pool maintains its current state. After stopping, the pool stabilizes at the number of nodes it was at when the stop operation was done. During the stop operation, the pool allocation state changes first to stopping and then to steady. A resize operation need not be an explicit resize pool request; this API can also be used to halt the initial sizing of the pool when it is created.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   stopResize is ArmResourceActionSync<
     Pool,
     void,

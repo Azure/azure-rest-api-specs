@@ -31,6 +31,7 @@ interface AccessReviewDecisions {
   /**
    * Get my single access review instance decision.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("GetAccessReviewMyInstanceDecision")
   getById is ArmResourceRead<
     AccessReviewDecision,
@@ -41,6 +42,7 @@ interface AccessReviewDecisions {
   /**
    * Record a decision.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("PatchAccessReviewMyInstanceDecision")
   @patch(#{ implicitOptionality: false })
   patch is ArmCustomPatchSync<
@@ -53,6 +55,7 @@ interface AccessReviewDecisions {
   /**
    * Get my access review instance decisions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("GetAccessReviewMyInstanceDecisions")
   list is ArmResourceListByParent<
     AccessReviewDecision,

@@ -34,6 +34,7 @@ interface RoleEligibilityScheduleRequests {
   /**
    * Get the specified role eligibility schedule request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("RoleEligibilityScheduleRequests")
   get is Extension.Read<
     Extension.ScopeParameter,
@@ -44,6 +45,7 @@ interface RoleEligibilityScheduleRequests {
   /**
    * Creates a role eligibility schedule request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("RoleEligibilityScheduleRequests")
   create is Extension.CreateOrReplaceSync<
@@ -56,6 +58,7 @@ interface RoleEligibilityScheduleRequests {
   /**
    * Gets role eligibility schedule requests for a scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("RoleEligibilityScheduleRequests")
   listForScope is Extension.ListByTarget<
     Extension.ScopeParameter,
@@ -73,6 +76,7 @@ interface RoleEligibilityScheduleRequests {
   /**
    * Cancels a pending role eligibility schedule request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("RoleEligibilityScheduleRequests")
   cancel is Extension.ActionSync<
     Extension.ScopeParameter,
@@ -85,6 +89,7 @@ interface RoleEligibilityScheduleRequests {
   /**
    * Validates a new role eligibility schedule request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("RoleEligibilityScheduleRequests")
   validate is Extension.ActionSync<
     Extension.ScopeParameter,

@@ -31,11 +31,13 @@ interface Alerts {
   /**
    * Get the specified alert.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is Extension.Read<Extension.ScopeParameter, Alert, Error = CloudError>;
 
   /**
    * Update an alert.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is Extension.CustomPatchSync<
     Extension.ScopeParameter,
@@ -48,6 +50,7 @@ interface Alerts {
   /**
    * Gets alerts for a resource scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listForScope is Extension.ListByTarget<
     Extension.ScopeParameter,
     Alert,
@@ -57,6 +60,7 @@ interface Alerts {
   /**
    * Refresh an alert.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   refresh is Extension.ActionAsyncBase<
     Extension.ScopeParameter,
