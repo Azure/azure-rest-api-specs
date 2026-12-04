@@ -732,6 +732,7 @@ namespace Azure.AI.Projects {
     compute_primitives?: SessionComputePrimitives;
 
     @doc("Egress settings for this agent version. `credential_rules` say which credential Foundry may deliver and where egress may use it. Requires `Foundry-Features: EgressCredentialRules=V1Preview`.")
+    @removed(Versions.v1)
     @extension(
       "x-ms-foundry-meta",
       #{

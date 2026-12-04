@@ -48619,7 +48619,7 @@
             "items": {
               "$ref": "#/components/schemas/CredentialHeader"
             },
-            "description": "The headers that carry the credential. Defaults to `Authorization: Bearer <credential>`. Required for `CustomKeys` connections."
+            "description": "The headers that carry the credential. Defaults to `Authorization: Bearer <credential>`."
           },
           "inject": {
             "type": "boolean",
@@ -48644,14 +48644,6 @@
           "format": {
             "type": "string",
             "description": "For `raw`: a template with exactly one `{0}`, for example `token {0}`. Defaults to `{0}`."
-          },
-          "username": {
-            "type": "string",
-            "description": "For `basic`: the user name. Cannot contain `:`."
-          },
-          "key": {
-            "type": "string",
-            "description": "For `CustomKeys` connections: the name of the stored key that goes in this header."
           }
         },
         "description": "A header that carries the credential."
@@ -48665,7 +48657,6 @@
             "type": "string",
             "enum": [
               "bearer",
-              "basic",
               "raw"
             ]
           }
@@ -50290,7 +50281,7 @@
               "$ref": "#/components/schemas/CredentialRule"
             },
             "maxItems": 50,
-            "description": "Unordered rules that say which credential Foundry may attach to which outbound destination. When omitted or\nempty, the version keeps today's behavior. When present, the sandbox token endpoint serves only resources covered\nby a rule or a platform audience. All rules together can declare at most 50 destinations."
+            "description": "Unordered rules that say which credential Foundry may attach to which outbound destination. When omitted or\nempty, the version keeps today's behavior. When present, the sandbox token endpoint serves only resources covered\nby a rule or a platform audience. All rules together can declare at most 100 matches."
           }
         },
         "description": "The egress settings of a hosted agent version."

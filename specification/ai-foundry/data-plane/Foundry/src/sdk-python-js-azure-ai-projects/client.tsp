@@ -31,6 +31,7 @@ import "../schedules/routes.tsp";
 import "../toolboxes/routes.tsp";
 import "../skills/routes.tsp";
 import "../agents-session-files/routes.tsp";
+import "../agents-connection-authorizations/routes.tsp";
 //import "../evaluation-suites/routes.tsp";
 
 // Create a ".beta" subclient for the above beta operations
@@ -127,6 +128,11 @@ using Azure.AI.Projects;
 @@clientName(Agents.listAgentVersions, "listVersions");
 @@clientName(Agents.enableAgent, "enable");
 @@clientName(Agents.disableAgent, "disable");
+
+// Connection authorizations are agent operations: client.agents.get_authorization, grant_authorization, revoke_authorization.
+@@clientLocation(ConnectionAuthorizations.getAuthorization, Agents);
+@@clientLocation(ConnectionAuthorizations.grantAuthorization, Agents);
+@@clientLocation(ConnectionAuthorizations.revokeAuthorization, Agents);
 @@clientName(
   Agents.createAgentVersionFromManifest,
   "create_version_from_manifest",
