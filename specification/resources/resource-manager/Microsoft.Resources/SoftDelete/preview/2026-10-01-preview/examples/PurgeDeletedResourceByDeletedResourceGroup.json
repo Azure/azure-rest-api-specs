@@ -1,0 +1,20 @@
+{
+  "operationId": "DeletedResourcesByDeletedResourceGroup_Purge",
+  "title": "Purge Deleted Resource By Deleted Resource Group",
+  "parameters": {
+    "api-version": "2026-10-01-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "deletedResourceGroupId": "22222222-0000-0000-0000-000000000000",
+    "deletedResourceId": "11111111-0000-0000-0000-000000000000"
+  },
+  "responses": {
+    "200": {},
+    "202": {
+      "headers": {
+        "Location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Resources/operationStatuses/00000000-0000-0000-0000-000000000111?api-version=2026-10-01-preview",
+        "Retry-After": 15
+      }
+    },
+    "204": {}
+  }
+}
