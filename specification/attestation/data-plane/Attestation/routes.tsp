@@ -4,6 +4,7 @@ import "./models.tsp";
 import "@typespec/openapi";
 
 using TypeSpec.Http;
+using TypeSpec.Versioning;
 
 namespace AttestationService;
 
@@ -225,6 +226,14 @@ interface TcbBaselines {
        */
       @path
       attestationType: AttestationType;
+
+      /**
+       * When specified, returns only the baseline with this baseline version.
+       * When omitted, all baselines are returned.
+       */
+      @added(Versions.v2027_01_01_preview)
+      @query
+      baselineVersion?: string;
     },
     TcbBaselineResult
   >;

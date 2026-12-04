@@ -50,6 +50,18 @@ using AttestationService;
 @@usage(AttestationResult, Usage.output, "csharp");
 @@usage(AttestationCertificateManagementBody, Usage.output, "csharp");
 
+// The Python SDK's hand-written customizations in _patch.py wrap these JWT body models.
+@@usage(CertificateModification, Usage.output, "python");
+@@usage(PolicyModification, Usage.output, "python");
+@@usage(AttestOpenEnclaveRequest, Usage.output, "python");
+@@usage(AttestSgxEnclaveRequest, Usage.output, "python");
+@@usage(PolicyCertificatesResult, Usage.output, "python");
+@@usage(PolicyCertificatesModificationResult, Usage.output, "python");
+@@usage(StoredAttestationPolicy, Usage.output, "python");
+@@usage(PolicyResult, Usage.output, "python");
+@@usage(AttestationResult, Usage.output, "python");
+@@usage(AttestationCertificateManagementBody, Usage.output, "python");
+
 @@access(PolicyResult, Access.public, "csharp");
 @@access(AttestationCertificateManagementBody, Access.public, "csharp");
 @@access(TpmAttestationRequest, Access.public, "csharp");
