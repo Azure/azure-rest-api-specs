@@ -70,6 +70,7 @@ interface AppSettingKeyVaultReference {
   /**
    * Description for Gets the config reference and status of an app
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the config reference and status of an app")
   getAppSettingKeyVaultReference is ApiKVReferenceOps.Read<
     ApiKVReference,
@@ -79,6 +80,7 @@ interface AppSettingKeyVaultReference {
   /**
    * Description for Gets the config reference app settings and status of an app
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the config reference app settings and status of an app")
   getAppSettingsKeyVaultReferences is ApiKVReferenceOps.List<
     ApiKVReference,
@@ -125,6 +127,7 @@ interface SiteConnectionStringKeyVaultReference {
   /**
    * Description for Gets the config reference and status of an app
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the config reference and status of an app")
   getSiteConnectionStringKeyVaultReference is ApiKVReferenceOperationGroupOps.Read<
     ApiKVReference,
@@ -134,6 +137,7 @@ interface SiteConnectionStringKeyVaultReference {
   /**
    * Description for Gets the config reference app settings and status of an app
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the config reference app settings and status of an app")
   @segment("connectionstrings")
   getSiteConnectionStringKeyVaultReferences is ApiKVReferenceOperationGroupOps.List<
@@ -185,6 +189,7 @@ interface AppSettingKeyVaultReferenceSlot {
   /**
    * Description for Gets the config reference and status of an app
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the config reference and status of an app")
   getAppSettingKeyVaultReferenceSlot is AppSettingKeyVaultReferenceSlotOps.Read<
     ApiKVReference,
@@ -194,6 +199,7 @@ interface AppSettingKeyVaultReferenceSlot {
   /**
    * Description for Gets the config reference app settings and status of an app
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the config reference app settings and status of an app")
   getAppSettingsKeyVaultReferencesSlot is AppSettingKeyVaultReferenceSlotOps.List<
     ApiKVReference,
@@ -245,6 +251,7 @@ interface SiteConnectionStringKeyVaultReferenceSlot {
   /**
    * Description for Gets the config reference and status of an app
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the config reference and status of an app")
   getSiteConnectionStringKeyVaultReferenceSlot is SiteConnectionStringKeyVaultReferenceSlotOps.Read<
     ApiKVReference,
@@ -254,6 +261,7 @@ interface SiteConnectionStringKeyVaultReferenceSlot {
   /**
    * Description for Gets the config reference app settings and status of an app
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the config reference app settings and status of an app")
   @segment("connectionstrings")
   getSiteConnectionStringKeyVaultReferencesSlot is SiteConnectionStringKeyVaultReferenceSlotOps.List<

@@ -56,12 +56,14 @@ interface Alerts {
   /**
    * Get an alert that is associated with a subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Alerts")
   getSubscriptionLevel is AlertOps.Read<Alert, OverrideErrorType = CloudError>;
 
   /**
    * List all the alerts that are associated with the subscription that are stored in a specific location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Alerts")
   listSubscriptionLevelByRegion is AlertOps.List<
     Alert,
@@ -72,6 +74,7 @@ interface Alerts {
   /**
    * Update the alert's state
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("dismiss")
   @tag("Alerts")
   updateSubscriptionLevelStateToDismiss is AlertOps.ActionSync<
@@ -84,6 +87,7 @@ interface Alerts {
   /**
    * Update the alert's state
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("resolve")
   @tag("Alerts")
   updateSubscriptionLevelStateToResolve is AlertOps.ActionSync<
@@ -96,6 +100,7 @@ interface Alerts {
   /**
    * Update the alert's state
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("activate")
   @tag("Alerts")
   updateSubscriptionLevelStateToActivate is AlertOps.ActionSync<
@@ -108,6 +113,7 @@ interface Alerts {
   /**
    * Update the alert's state
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("inProgress")
   @tag("Alerts")
   updateSubscriptionLevelStateToInProgress is AlertOps.ActionSync<
@@ -144,6 +150,7 @@ interface AlertOperationGroup {
   /**
    * Get an alert that is associated a resource group or a resource in a resource group
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Alerts")
   getResourceGroupLevel is AlertOperationGroupOps.Read<
     Alert,
@@ -162,6 +169,7 @@ interface AlertOperationGroup {
   /**
    * Update the alert's state
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("resolve")
   @tag("Alerts")
   updateResourceGroupLevelStateToResolve is AlertOperationGroupOps.ActionSync<
@@ -174,6 +182,7 @@ interface AlertOperationGroup {
   /**
    * Update the alert's state
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("dismiss")
   @tag("Alerts")
   updateResourceGroupLevelStateToDismiss is AlertOperationGroupOps.ActionSync<
@@ -186,6 +195,7 @@ interface AlertOperationGroup {
   /**
    * Update the alert's state
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("activate")
   @tag("Alerts")
   updateResourceGroupLevelStateToActivate is AlertOperationGroupOps.ActionSync<
@@ -198,6 +208,7 @@ interface AlertOperationGroup {
   /**
    * Update the alert's state
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("inProgress")
   @tag("Alerts")
   updateResourceGroupLevelStateToInProgress is AlertOperationGroupOps.ActionSync<

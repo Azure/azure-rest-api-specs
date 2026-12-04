@@ -18,12 +18,14 @@ interface OutboundRules {
   /**
    * Gets the specified load balancer outbound rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("LoadBalancers")
   get is ArmResourceRead<OutboundRule, Error = CloudError>;
 
   /**
    * Gets all the outbound rules in a load balancer.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("LoadBalancers")
   list is ArmResourceListByParent<
     OutboundRule,

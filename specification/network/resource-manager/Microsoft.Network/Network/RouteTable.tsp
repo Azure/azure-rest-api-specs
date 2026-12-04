@@ -18,6 +18,7 @@ interface RouteTables {
   /**
    * Gets the specified route table.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     RouteTable,
     Parameters = {
@@ -33,6 +34,7 @@ interface RouteTables {
   /**
    * Create or updates a route table in a specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     RouteTable,
     Error = CloudError
@@ -41,6 +43,7 @@ interface RouteTables {
   /**
    * Updates a route table tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
     RouteTable,
@@ -51,6 +54,7 @@ interface RouteTables {
   /**
    * Deletes the specified route table.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     RouteTable,
@@ -64,11 +68,13 @@ interface RouteTables {
   /**
    * Gets all route tables in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<RouteTable, Error = CloudError>;
 
   /**
    * Gets all route tables in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listAll is ArmListBySubscriptionWithResourceName<
     RouteTable,
     OverrideResourceName = "RouteTable",

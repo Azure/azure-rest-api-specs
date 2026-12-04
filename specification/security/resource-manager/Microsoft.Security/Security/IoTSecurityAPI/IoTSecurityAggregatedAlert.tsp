@@ -41,12 +41,14 @@ interface IoTSecurityAggregatedAlerts {
   /**
    * Use this method to get a single the aggregated alert of yours IoT Security solution. This aggregation is performed by alert name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Aggregated Alert")
   get is ArmResourceRead<IoTSecurityAggregatedAlert, Error = CloudError>;
 
   /**
    * Use this method to get the aggregated alert list of yours IoT Security solution.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Aggregated Alert")
   list is ArmResourceListByParent<
     IoTSecurityAggregatedAlert,
@@ -64,6 +66,7 @@ interface IoTSecurityAggregatedAlerts {
   /**
    * Use this method to dismiss an aggregated IoT Security Solution Alert.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Aggregated Alert")
   dismiss is ArmResourceActionSync<
     IoTSecurityAggregatedAlert,

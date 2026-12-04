@@ -33,6 +33,7 @@ interface RegulatoryComplianceAssessments {
   /**
    * Supported regulatory compliance details and state for selected assessment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("RegulatoryCompliance")
   get is ArmResourceRead<
     RegulatoryComplianceAssessment,
@@ -43,6 +44,7 @@ interface RegulatoryComplianceAssessments {
   /**
    * Details and state of assessments mapped to selected regulatory compliance control
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("RegulatoryCompliance")
   list is ArmResourceListByParent<
     RegulatoryComplianceAssessment,

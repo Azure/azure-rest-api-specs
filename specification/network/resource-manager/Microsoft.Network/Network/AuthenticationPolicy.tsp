@@ -172,12 +172,14 @@ interface AuthenticationPolicies {
   /**
    * Retrieve the authentication policy with specified name within a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AuthenticationPolicies")
   get is ArmResourceRead<AuthenticationPolicy, Error = CloudError>;
 
   /**
    * Creates or updates an authentication policy with the specified name within a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AuthenticationPolicies")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     AuthenticationPolicy,
@@ -187,6 +189,7 @@ interface AuthenticationPolicies {
   /**
    * Updates the tags and identity of an authentication policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AuthenticationPolicies")
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
@@ -198,18 +201,21 @@ interface AuthenticationPolicies {
   /**
    * Deletes the specified authentication policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AuthenticationPolicies")
   delete is ArmResourceDeleteSync<AuthenticationPolicy, Error = CloudError>;
 
   /**
    * Lists all of the authentication policies within a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AuthenticationPolicies")
   list is ArmResourceListByParent<AuthenticationPolicy, Error = CloudError>;
 
   /**
    * Gets all the authentication policies in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AuthenticationPolicies")
   listAll is ArmListBySubscriptionWithResourceName<
     AuthenticationPolicy,

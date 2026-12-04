@@ -41,11 +41,13 @@ interface ExpressRouteCircuitConnections {
   /**
    * Gets the specified Express Route Circuit Connection from the specified express route circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<ExpressRouteCircuitConnection, Error = CloudError>;
 
   /**
    * Creates or updates a Express Route Circuit Connection in the specified express route circuits.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     ExpressRouteCircuitConnection,
     Error = CloudError
@@ -54,6 +56,7 @@ interface ExpressRouteCircuitConnections {
   /**
    * Deletes the specified Express Route Circuit Connection from the specified express route circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     ExpressRouteCircuitConnection,
@@ -67,6 +70,7 @@ interface ExpressRouteCircuitConnections {
   /**
    * Gets all global reach connections associated with a private peering in an express route circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     ExpressRouteCircuitConnection,
     Error = CloudError

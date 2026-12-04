@@ -19,6 +19,7 @@ interface Subnets {
   /**
    * Gets the specified subnet by virtual network and resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Subnets")
   get is ArmResourceRead<
     Subnet,
@@ -35,12 +36,14 @@ interface Subnets {
   /**
    * Creates or updates a subnet in the specified virtual network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Subnets")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<Subnet, Error = CloudError>;
 
   /**
    * Deletes the specified subnet.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Subnets")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -55,12 +58,14 @@ interface Subnets {
   /**
    * Gets all subnets in a virtual network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Subnets")
   list is ArmResourceListByParent<Subnet, Error = CloudError>;
 
   /**
    * Prepares a subnet by applying network intent policies.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("PrepareNetworkPolicies")
   prepareNetworkPolicies is ArmResourceActionAsync<
     Subnet,
@@ -76,6 +81,7 @@ interface Subnets {
   /**
    * Unprepares a subnet by removing network intent policies.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("UnprepareNetworkPolicies")
   unprepareNetworkPolicies is ArmResourceActionAsync<
     Subnet,
@@ -91,6 +97,7 @@ interface Subnets {
   /**
    * Gets a list of resource navigation links for a subnet.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @get
   @action("ResourceNavigationLinks")
   resourceNavigationLinksList is ArmResourceActionSync<
@@ -103,6 +110,7 @@ interface Subnets {
   /**
    * Gets a list of service association links for a subnet.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @get
   @action("ServiceAssociationLinks")
   serviceAssociationLinksList is ArmResourceActionSync<

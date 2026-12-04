@@ -46,11 +46,13 @@ interface ScopeConnections {
   /**
    * Get specified scope connection created by this Network Manager.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<ScopeConnection, Error = CloudError>;
 
   /**
    * Creates or updates scope connection from Network Manager
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     ScopeConnection,
     Error = CloudError
@@ -59,11 +61,13 @@ interface ScopeConnections {
   /**
    * Delete the pending scope connection created by this network manager.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<ScopeConnection, Error = CloudError>;
 
   /**
    * List all scope connections created by this network manager.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     ScopeConnection,
     Parameters = {

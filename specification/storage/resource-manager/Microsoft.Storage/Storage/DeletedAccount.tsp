@@ -30,6 +30,7 @@ interface DeletedAccounts {
   /**
    * Get properties of specified deleted account resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<
     DeletedAccount,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters,

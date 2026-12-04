@@ -50,12 +50,14 @@ interface Accounts {
   /**
    * Get an account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Gets the account resource.")
   get is ArmResourceRead<Account, Error = ErrorResponseModel>;
 
   /**
    * Creates or updates an account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Create or update an account resource.")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     Account,
@@ -67,6 +69,7 @@ interface Accounts {
   /**
    * Updates an account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Patches the account resource.")
   @patch(#{ implicitOptionality: false })
@@ -86,6 +89,7 @@ interface Accounts {
   /**
    * Deletes an account resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes the account resource.")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -100,6 +104,7 @@ interface Accounts {
   /**
    * List accounts in ResourceGroup
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Gets the accounts resources by resource group.")
   listByResourceGroup is ArmResourceListByParent<
     Account,
@@ -117,6 +122,7 @@ interface Accounts {
   /**
    * List accounts in Subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Gets the accounts resources by subscription.")
   listBySubscription is ArmListBySubscription<
     Account,
@@ -134,6 +140,7 @@ interface Accounts {
   /**
    * Add the administrator for root collection associated with this account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Add the administrator for root collection.")
   addRootCollectionAdmin is ArmResourceActionSync<
     Account,
@@ -145,6 +152,7 @@ interface Accounts {
   /**
    * List the authorization keys associated with this account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Lists the keys asynchronous.")
   @action("listkeys")
   listKeys is ArmResourceActionSync<
@@ -157,6 +165,7 @@ interface Accounts {
   /**
    * Gets details from a list of feature names.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Gets a list of features and their status for the account.\r\nStatus of enabled features will be true. Status of disabled features will be false.\r\nFeatures that don't exist will be excluded from the results.")
   @operationId("Features_AccountGet")
@@ -171,6 +180,7 @@ interface Accounts {
   /**
    * Lists all ingestion private endpoint connections
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Lists all ingestion private endpoint connections.")
   @operationId("IngestionPrivateEndpointConnections_List")
@@ -187,6 +197,7 @@ interface Accounts {
   /**
    * Update ingestion private endpoint connection status
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates ingestion private endpoint connection status.")
   @operationId("IngestionPrivateEndpointConnections_UpdateStatus")

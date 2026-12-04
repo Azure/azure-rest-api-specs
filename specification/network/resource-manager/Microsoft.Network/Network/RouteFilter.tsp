@@ -60,6 +60,7 @@ interface RouteFilters {
   /**
    * Gets the specified route filter.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("RouteFilters")
   @autoRoute
   get is ArmResourceRead<
@@ -77,6 +78,7 @@ interface RouteFilters {
   /**
    * Creates or updates a route filter in a specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("RouteFilters")
   @autoRoute
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
@@ -87,6 +89,7 @@ interface RouteFilters {
   /**
    * Updates tags of a route filter.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("RouteFilters")
   @autoRoute
   @patch(#{ implicitOptionality: false })
@@ -99,6 +102,7 @@ interface RouteFilters {
   /**
    * Deletes the specified route filter.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @Azure.Core.useFinalStateVia("azure-async-operation")
@@ -117,6 +121,7 @@ interface RouteFilters {
   /**
    * Gets all route filters in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("RouteFilters")
   @autoRoute
   listByResourceGroup is ArmResourceListByParent<
@@ -127,6 +132,7 @@ interface RouteFilters {
   /**
    * Gets all route filters in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("RouteFilters")
   @autoRoute
   list is ArmListBySubscriptionWithResourceName<
@@ -138,6 +144,7 @@ interface RouteFilters {
   /**
    * Deletes the specified rule from a route filter.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("RouteFilterRules")
   @delete
   @Azure.Core.useFinalStateVia("azure-async-operation")
@@ -161,6 +168,7 @@ interface RouteFilters {
   /**
    * Gets the specified rule from a route filter.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("RouteFilterRules")
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/routeFilters/{routeFilterName}/routeFilterRules/{ruleName}")
@@ -174,6 +182,7 @@ interface RouteFilters {
   /**
    * Creates or updates a route in the specified route filter.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("RouteFilterRules")
   @put
@@ -196,6 +205,7 @@ interface RouteFilters {
   /**
    * Gets all RouteFilterRules in a route filter.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("RouteFilterRules")
   @list
   @get

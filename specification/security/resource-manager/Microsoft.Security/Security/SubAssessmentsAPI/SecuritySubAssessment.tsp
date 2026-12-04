@@ -79,6 +79,7 @@ interface SecuritySubAssessments {
   /**
    * Get a security sub-assessment on your scanned resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("SubAssessments")
   get is SecuritySubAssessmentOps.Read<
     SecuritySubAssessment,
@@ -88,6 +89,7 @@ interface SecuritySubAssessments {
   /**
    * Get security sub-assessments on all your scanned resources inside a scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("SubAssessments")
   list is SecuritySubAssessmentOps.List<
     SecuritySubAssessment,

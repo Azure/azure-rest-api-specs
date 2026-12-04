@@ -19,6 +19,7 @@ interface PrivateEndpointConnections {
   /**
    * Get the specific private end point connection by specific private link service in the resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @tag("PrivateLinkServices")
   getPrivateEndpointConnection is ArmResourceRead<
     PrivateEndpointConnection,
@@ -35,6 +36,7 @@ interface PrivateEndpointConnections {
   /**
    * Approve or reject private end point connection for a private link service in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("PrivateLinkServices")
   updatePrivateEndpointConnection is ArmResourceCreateOrReplaceSync<
@@ -46,6 +48,7 @@ interface PrivateEndpointConnections {
   /**
    * Delete private end point connection for a private link service in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("PrivateLinkServices")
   deletePrivateEndpointConnection is ArmResourceDeleteWithoutOkAsync<
@@ -60,6 +63,7 @@ interface PrivateEndpointConnections {
   /**
    * Gets all private end point connections for a specific private link service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @tag("PrivateLinkServices")
   listPrivateEndpointConnections is ArmResourceListByParent<
     PrivateEndpointConnection,

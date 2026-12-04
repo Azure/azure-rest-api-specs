@@ -39,6 +39,7 @@ interface StaticSiteCustomDomainOverviewARMResources {
   /**
    * Description for Gets an existing custom domain for a particular static site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets an existing custom domain for a particular static site.")
   getStaticSiteCustomDomain is ArmResourceRead<
     StaticSiteCustomDomainOverviewARMResource,
@@ -48,6 +49,7 @@ interface StaticSiteCustomDomainOverviewARMResources {
   /**
    * Description for Creates a new static site custom domain in an existing resource group and static site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates a new static site custom domain in an existing resource group and static site.")
@@ -66,6 +68,7 @@ interface StaticSiteCustomDomainOverviewARMResources {
   /**
    * Description for Deletes a custom domain.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a custom domain.")
   deleteStaticSiteCustomDomain is ArmResourceDeleteWithoutOkAsync<
@@ -77,6 +80,7 @@ interface StaticSiteCustomDomainOverviewARMResources {
   /**
    * Description for Gets all static site custom domains for a particular static site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets all static site custom domains for a particular static site.")
   listStaticSiteCustomDomains is ArmResourceListByParent<
     StaticSiteCustomDomainOverviewARMResource,
@@ -87,6 +91,7 @@ interface StaticSiteCustomDomainOverviewARMResources {
   /**
    * Description for Validates a particular custom domain can be added to a static site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Validates a particular custom domain can be added to a static site.")
   @action("validate")
   validateCustomDomainCanBeAddedToStaticSite is ArmResourceActionAsync<

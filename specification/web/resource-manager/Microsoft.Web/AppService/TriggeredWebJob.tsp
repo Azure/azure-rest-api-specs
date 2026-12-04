@@ -68,6 +68,7 @@ interface TriggeredWebJobs {
   /**
    * Description for Gets a triggered web job by its ID for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Gets a triggered web job by its ID for an app, or a deployment slot.")
   getTriggeredWebJobSlot is TriggeredWebJobOps.Read<
     TriggeredWebJob,
@@ -78,6 +79,7 @@ interface TriggeredWebJobs {
   /**
    * Description for Delete a triggered web job by its ID for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Delete a triggered web job by its ID for an app, or a deployment slot.")
   deleteTriggeredWebJobSlot is TriggeredWebJobOps.DeleteSync<
     TriggeredWebJob,
@@ -87,6 +89,7 @@ interface TriggeredWebJobs {
   /**
    * Description for List triggered web jobs for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List triggered web jobs for an app, or a deployment slot.")
   listTriggeredWebJobsSlot is TriggeredWebJobOps.List<
     TriggeredWebJob,
@@ -97,6 +100,7 @@ interface TriggeredWebJobs {
   /**
    * Description for Run a triggered web job for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Run a triggered web job for an app, or a deployment slot.")
   @action("run")
@@ -141,6 +145,7 @@ interface TriggeredWebJobOperationGroup {
   /**
    * Description for Gets a triggered web job by its ID for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Gets a triggered web job by its ID for an app, or a deployment slot.")
   getTriggeredWebJob is TriggeredWebJobOperationGroupOps.Read<
     TriggeredWebJob,
@@ -151,6 +156,7 @@ interface TriggeredWebJobOperationGroup {
   /**
    * Description for Delete a triggered web job by its ID for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Delete a triggered web job by its ID for an app, or a deployment slot.")
   deleteTriggeredWebJob is TriggeredWebJobOperationGroupOps.DeleteSync<
     TriggeredWebJob,
@@ -160,6 +166,7 @@ interface TriggeredWebJobOperationGroup {
   /**
    * Description for List triggered web jobs for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List triggered web jobs for an app, or a deployment slot.")
   listTriggeredWebJobs is TriggeredWebJobOperationGroupOps.List<
     TriggeredWebJob,
@@ -170,6 +177,7 @@ interface TriggeredWebJobOperationGroup {
   /**
    * Description for Run a triggered web job for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Run a triggered web job for an app, or a deployment slot.")
   @action("run")

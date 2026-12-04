@@ -35,6 +35,7 @@ interface ProductPackageModels {
   /**
    * Gets a package by its identifier from the catalog.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ContentProductPackages")
   get is Extension.Read<
     OperationalInsights,
@@ -48,6 +49,7 @@ interface ProductPackageModels {
    * - properties/installed
    * - properties/packagedContent
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ContentProductPackages")
   list is Extension.ListByTarget<
     OperationalInsights,

@@ -47,12 +47,14 @@ interface AzureFirewalls {
   /**
    * Gets the specified Azure Firewall.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AzureFirewalls")
   get is ArmResourceRead<AzureFirewall, Error = CloudError>;
 
   /**
    * Creates or updates the specified Azure Firewall.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AzureFirewalls")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     AzureFirewall,
@@ -70,6 +72,7 @@ interface AzureFirewalls {
   /**
    * Updates tags of an Azure Firewall resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("AzureFirewalls")
   @patch(#{ implicitOptionality: false })
@@ -84,6 +87,7 @@ interface AzureFirewalls {
   /**
    * Deletes the specified Azure Firewall.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("AzureFirewalls")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -98,12 +102,14 @@ interface AzureFirewalls {
   /**
    * Lists all Azure Firewalls in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AzureFirewalls")
   list is ArmResourceListByParent<AzureFirewall, Error = CloudError>;
 
   /**
    * Gets all the Azure Firewalls in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AzureFirewalls")
   listAll is ArmListBySubscriptionWithResourceName<
     AzureFirewall,
@@ -114,6 +120,7 @@ interface AzureFirewalls {
   /**
    * Retrieves a list of all IP prefixes that azure firewall has learned to not SNAT.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("learnedIPPrefixes")
   listLearnedPrefixes is ArmResourceActionAsync<
     AzureFirewall,
@@ -125,6 +132,7 @@ interface AzureFirewalls {
   /**
    * Runs a packet capture on AzureFirewall.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AzureFirewalls")
   packetCapture is ArmResourceActionAsyncBase<
     AzureFirewall,
@@ -137,6 +145,7 @@ interface AzureFirewalls {
   /**
    * Runs a packet capture operation on AzureFirewall.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AzureFirewalls")
   packetCaptureOperation is ArmResourceActionAsync<
     AzureFirewall,

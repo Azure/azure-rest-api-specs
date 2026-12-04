@@ -38,12 +38,14 @@ interface NspAssociations {
   /**
    * Gets the specified NSP association by name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterAssociations")
   get is ArmResourceRead<NspAssociation, Error = CloudError>;
 
   /**
    * Creates or updates a NSP resource association.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -64,6 +66,7 @@ interface NspAssociations {
   /**
    * Deletes an NSP association resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("NetworkSecurityPerimeterAssociations")
@@ -80,6 +83,7 @@ interface NspAssociations {
   /**
    * Lists the NSP resource associations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterAssociations")
   list is ArmResourceListByParent<
     NspAssociation,
@@ -105,6 +109,7 @@ interface NspAssociations {
   /**
    * Reconcile NSP association
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-model-request-body" "Back compat: Existing reconcile retains its request-body shape; preserve wire compatibility."
   @tag("NetworkSecurityPerimeterAssociations")
   reconcile is ArmResourceActionSync<

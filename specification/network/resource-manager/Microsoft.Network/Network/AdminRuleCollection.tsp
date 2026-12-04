@@ -40,11 +40,13 @@ interface AdminRuleCollections {
   /**
    * Gets a network manager security admin configuration rule collection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   get is ArmResourceRead<AdminRuleCollection, Error = CommonErrorResponse>;
 
   /**
    * Creates or updates an admin rule collection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     AdminRuleCollection,
     Error = CommonErrorResponse
@@ -53,6 +55,7 @@ interface AdminRuleCollections {
   /**
    * Deletes an admin rule collection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     AdminRuleCollection,
@@ -73,6 +76,7 @@ interface AdminRuleCollections {
   /**
    * Lists all the rule collections in a security admin configuration, in a paginated format.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   list is ArmResourceListByParent<
     AdminRuleCollection,
     Parameters = {

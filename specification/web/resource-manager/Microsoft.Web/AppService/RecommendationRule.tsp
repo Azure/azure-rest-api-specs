@@ -60,6 +60,7 @@ interface RecommendationRules {
   /**
    * Description for Get a recommendation rule for an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get a recommendation rule for an app.")
   getRuleDetailsByHostingEnvironment is RecommendationRuleOps.Read<
     RecommendationRule,
@@ -82,6 +83,7 @@ interface RecommendationRules {
   /**
    * Description for Disables the specific rule for a web site permanently.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Disables the specific rule for a web site permanently.")
   @action("disable")
   disableRecommendationForHostingEnvironment is RecommendationRuleOps.ActionSync<
@@ -131,6 +133,7 @@ interface Recommendations {
   /**
    * Description for Get a recommendation rule for an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get a recommendation rule for an app.")
   getRuleDetailsByWebApp is RecommendationOps.Read<
     RecommendationRule,
@@ -153,6 +156,7 @@ interface Recommendations {
   /**
    * Description for Disables the specific rule for a web site permanently.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Disables the specific rule for a web site permanently.")
   @action("disable")
   disableRecommendationForSite is RecommendationOps.ActionSync<

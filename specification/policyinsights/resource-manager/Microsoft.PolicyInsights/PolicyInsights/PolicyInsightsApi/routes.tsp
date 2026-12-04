@@ -15,6 +15,7 @@ interface RemediationsOperationGroup {
   /**
    * Gets all deployments for a remediation at management group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/listDeployments")
   @list
   @post
@@ -51,6 +52,7 @@ interface RemediationsOperationGroup {
   /**
    * Cancels a remediation at management group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/cancel")
   @post
   cancelAtManagementGroup(
@@ -93,6 +95,7 @@ interface PolicyEventsOperationGroup {
   /**
    * Queries policy events for the resources under the management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")
   @list
   @post
@@ -185,6 +188,7 @@ interface PolicyEventsOperationGroup {
   /**
    * Queries policy events for the resources under the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @autoRoute
   @list
   @action("queryResults")
@@ -269,6 +273,7 @@ interface PolicyEventsOperationGroup {
   /**
    * Queries policy events for the resources under the resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @autoRoute
   @list
   @action("queryResults")
@@ -353,6 +358,7 @@ interface PolicyEventsOperationGroup {
   /**
    * Queries policy events for the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/{+resourceId}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")
   @list
   @post
@@ -447,6 +453,7 @@ interface PolicyEventsOperationGroup {
   /**
    * Queries policy events for the subscription level policy set definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policySetDefinitions/{policySetDefinitionName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")
   @list
   @post
@@ -540,6 +547,7 @@ interface PolicyEventsOperationGroup {
   /**
    * Queries policy events for the subscription level policy definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyDefinitions/{policyDefinitionName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")
   @list
   @post
@@ -633,6 +641,7 @@ interface PolicyEventsOperationGroup {
   /**
    * Queries policy events for the subscription level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")
   @list
   @post
@@ -726,6 +735,7 @@ interface PolicyEventsOperationGroup {
   /**
    * Queries policy events for the resource group level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")
   @list
   @post
@@ -853,6 +863,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Queries policy states for the resources under the management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")
   @list
   @post
@@ -945,6 +956,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Summarizes policy states for the resources under the management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")
   @post
   summarizeForManagementGroup(
@@ -1004,6 +1016,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Queries policy states for the resources under the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @autoRoute
   @list
   @action("queryResults")
@@ -1088,6 +1101,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Summarizes policy states for the resources under the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @autoRoute
   @action("summarize")
   summarizeForSubscription is ArmProviderActionSync<
@@ -1139,6 +1153,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Queries policy states for the resources under the resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @autoRoute
   @list
   @action("queryResults")
@@ -1223,6 +1238,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Summarizes policy states for the resources under the resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @autoRoute
   @action("summarize")
   summarizeForResourceGroup is ArmProviderActionSync<
@@ -1274,6 +1290,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Queries policy states for the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/{+resourceId}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")
   @list
   @post
@@ -1368,6 +1385,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Summarizes policy states for the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/{+resourceId}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")
   @post
   summarizeForResource(
@@ -1422,6 +1440,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Triggers a policy evaluation scan for all the resources under the subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -1449,6 +1468,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Triggers a policy evaluation scan for all the resources under the resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/policyStates/latest/triggerEvaluation")
   @post
   triggerResourceGroupEvaluation(
@@ -1479,6 +1499,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Queries policy states for the subscription level policy set definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policySetDefinitions/{policySetDefinitionName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")
   @list
   @post
@@ -1573,6 +1594,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Summarizes policy states for the subscription level policy set definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policySetDefinitions/{policySetDefinitionName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")
   @post
   summarizeForPolicySetDefinition(
@@ -1634,6 +1656,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Queries policy states for the subscription level policy definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyDefinitions/{policyDefinitionName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")
   @list
   @post
@@ -1728,6 +1751,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Summarizes policy states for the subscription level policy definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyDefinitions/{policyDefinitionName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")
   @post
   summarizeForPolicyDefinition(
@@ -1789,6 +1813,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Queries policy states for the subscription level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")
   @list
   @post
@@ -1883,6 +1908,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Summarizes policy states for the subscription level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")
   @post
   summarizeForSubscriptionLevelPolicyAssignment(
@@ -1944,6 +1970,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Queries policy states for the resource group level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")
   @list
   @post
@@ -2044,6 +2071,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Summarizes policy states for the resource group level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")
   @post
   summarizeForResourceGroupLevelPolicyAssignment(
@@ -2114,6 +2142,7 @@ interface PolicyMetadataNonResourceOperationGroup {
   /**
    * Get a list of the policy metadata resources.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @list
   @get
@@ -2138,6 +2167,7 @@ interface PolicyRestrictionsOperationGroup {
   /**
    * Checks what restrictions Azure Policy will place on a resource within a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @action("checkPolicyRestrictions")
   checkAtSubscriptionScope is ArmProviderActionSync<
@@ -2149,6 +2179,7 @@ interface PolicyRestrictionsOperationGroup {
   /**
    * Checks what restrictions Azure Policy will place on a resource within a resource group. Use this when the resource group the resource will be created in is already known.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @action("checkPolicyRestrictions")
   checkAtResourceGroupScope is ArmProviderActionSync<
@@ -2160,6 +2191,7 @@ interface PolicyRestrictionsOperationGroup {
   /**
    * Checks what restrictions Azure Policy will place on resources within a management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/checkPolicyRestrictions")
   @post
   checkAtManagementGroupScope(
@@ -2264,6 +2296,7 @@ interface ComponentPolicyStatesOperationGroup {
   /**
    * Queries component policy states under subscription scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @action("queryResults")
   listQueryResultsForSubscription is ArmProviderActionSync<
@@ -2275,6 +2308,7 @@ interface ComponentPolicyStatesOperationGroup {
   /**
    * Queries component policy states under resource group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @action("queryResults")
   listQueryResultsForResourceGroup is ArmProviderActionSync<
@@ -2286,6 +2320,7 @@ interface ComponentPolicyStatesOperationGroup {
   /**
    * Queries component policy states for the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @route("/{+resourceId}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults")
   @post
   listQueryResultsForResource(
@@ -2371,6 +2406,7 @@ interface ComponentPolicyStatesOperationGroup {
   /**
    * Queries component policy states for the subscription level policy definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyDefinitions/{policyDefinitionName}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults")
   @post
   listQueryResultsForPolicyDefinition(
@@ -2458,6 +2494,7 @@ interface ComponentPolicyStatesOperationGroup {
   /**
    * Queries component policy states for the subscription level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults")
   @post
   listQueryResultsForSubscriptionLevelPolicyAssignment(
@@ -2545,6 +2582,7 @@ interface ComponentPolicyStatesOperationGroup {
   /**
    * Queries component policy states for the resource group level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults")
   @post
   listQueryResultsForResourceGroupLevelPolicyAssignment(

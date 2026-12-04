@@ -21,6 +21,7 @@ interface AllowedConnectionsOperationGroup {
   /**
    * Gets the list of all possible traffic between resources for the subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
   @get
@@ -38,6 +39,7 @@ interface DiscoveredSecuritySolutionsOperationGroup {
   /**
    * Gets a list of discovered Security Solutions for the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
   @get
@@ -55,6 +57,7 @@ interface ExternalSecuritySolutionsOperationGroup {
   /**
    * Gets a list of external security solutions for the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
   @get
@@ -72,6 +75,7 @@ interface JitNetworkAccessPoliciesOperationGroup {
   /**
    * Policies for protecting resources using Just-in-Time access control.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
   @get
@@ -84,6 +88,7 @@ interface JitNetworkAccessPoliciesOperationGroup {
   /**
    * Policies for protecting resources using Just-in-Time access control for the subscription, location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
   @get
@@ -101,6 +106,7 @@ interface SecuritySolutionsOperationGroup {
   /**
    * Gets a list of Security Solutions for the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
   @get
@@ -117,6 +123,7 @@ interface SecuritySolutionsReferenceDataOperationGroup {
   /**
    * Gets a list of all supported Security Solutions for the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @autoRoute
   @operationId("securitySolutionsReferenceData_List")
@@ -131,6 +138,7 @@ interface SecuritySolutionsReferenceDataOperationGroup {
   /**
    * Gets list of all supported Security Solutions for subscription and location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @tag("SecuritySolutionsReferenceData")
   @get
@@ -156,6 +164,7 @@ interface TopologyOperationGroup {
   /**
    * Gets a list that allows to build a topology view of a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
   @get

@@ -31,6 +31,7 @@ interface Applications {
   /**
    * Get a specific application for the requested scope by applicationId
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is SubscriptionSecurityApplicationOps.Read<
     Application,
     ErrorType = CloudError
@@ -39,6 +40,7 @@ interface Applications {
   /**
    * Creates or update a security application on the given subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is SubscriptionSecurityApplicationOps.CreateOrUpdateSync<
     Application,
     ErrorType = CloudError
@@ -47,6 +49,7 @@ interface Applications {
   /**
    * Delete an Application over a given scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is SubscriptionSecurityApplicationOps.DeleteSync<
     Application,
     ErrorType = CloudError
@@ -55,6 +58,7 @@ interface Applications {
   /**
    * Get a list of all relevant applications over a subscription level scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is SubscriptionSecurityApplicationOps.List<
     Application,
     Response = ArmResponse<ApplicationsList>,
@@ -119,6 +123,7 @@ interface SecurityConnectorApplication {
   /**
    * Get a specific application for the requested scope by applicationId
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Applications")
   get is SecurityConnectorApplicationOps.Read<
     Application,
@@ -128,6 +133,7 @@ interface SecurityConnectorApplication {
   /**
    * Creates or update a security Application on the given security connector.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Applications")
   createOrUpdate is SecurityConnectorApplicationOps.CreateOrUpdateSync<
     Application,
@@ -137,6 +143,7 @@ interface SecurityConnectorApplication {
   /**
    * Delete an Application over a given scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Applications")
   delete is SecurityConnectorApplicationOps.DeleteSync<
     Application,
@@ -146,6 +153,7 @@ interface SecurityConnectorApplication {
   /**
    * Get a list of all relevant applications over a security connector level scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Applications")
   list is SecurityConnectorApplicationOps.List<
     Application,

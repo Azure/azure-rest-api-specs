@@ -80,6 +80,7 @@ interface StorageAccounts {
   /**
    * Checks that the storage account name is valid and is not already in use.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   checkNameAvailability is ArmProviderActionSync<
     Request = StorageAccountCheckNameAvailabilityParameters,
@@ -91,6 +92,7 @@ interface StorageAccounts {
   /**
    * Returns the properties for the specified storage account including but not limited to name, SKU name, location, and account status. The ListKeys operation should be used to retrieve storage keys.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getProperties is ArmResourceRead<
     StorageAccount,
     Parameters = {
@@ -106,6 +108,7 @@ interface StorageAccounts {
   /**
    * Asynchronously creates a new storage account with the specified parameters. If an account is already created and a subsequent create request is issued with different properties, the account properties will be updated. If an account is already created and a subsequent create or update request is issued with the exact same set of properties, the request will succeed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @armResourceCreateOrUpdate(StorageAccount)
@@ -126,6 +129,7 @@ interface StorageAccounts {
   /**
    * The update operation can be used to update the SKU, encryption, access tier, or tags for a storage account. It can also be used to map the account to a custom domain. Only one custom domain is supported per storage account; the replacement/change of custom domain is not supported. In order to replace an old custom domain, the old value must be cleared/unregistered before a new value can be set. The update of multiple properties is supported. This call does not change the storage keys for the account. If you want to change the storage account keys, use the regenerate keys operation. The location and name of the storage account cannot be changed after creation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     StorageAccount,
@@ -136,11 +140,13 @@ interface StorageAccounts {
   /**
    * Deletes a storage account in Microsoft Azure.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   delete is ArmResourceDeleteSync<StorageAccount, Error = ErrorResponse>;
 
   /**
    * Lists all the storage accounts available under the given resource group. Note that storage keys are not returned; use the ListKeys operation for this.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listByResourceGroup is ArmResourceListByParent<
     StorageAccount,
     Error = ErrorResponse
@@ -149,11 +155,13 @@ interface StorageAccounts {
   /**
    * Lists all the storage accounts available under the subscription. Note that storage keys are not returned; use the ListKeys operation for this.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is ArmListBySubscription<StorageAccount, Error = ErrorResponse>;
 
   /**
    * Lists the access keys or Kerberos keys (if active directory enabled) for the specified storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listKeys is ArmResourceActionSync<
     StorageAccount,
     void,
@@ -165,6 +173,7 @@ interface StorageAccounts {
   /**
    * Regenerates one of the access keys or Kerberos keys for the specified storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   regenerateKey is ArmResourceActionSync<
     StorageAccount,
     StorageAccountRegenerateKeyParameters,
@@ -175,6 +184,7 @@ interface StorageAccounts {
   /**
    * List SAS credentials of a storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("ListAccountSas")
   listAccountSAS is ArmResourceActionSync<
@@ -187,6 +197,7 @@ interface StorageAccounts {
   /**
    * List service SAS credentials of a specific resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("ListServiceSas")
   listServiceSAS is ArmResourceActionSync<
@@ -199,6 +210,7 @@ interface StorageAccounts {
   /**
    * A failover request can be triggered for a storage account in the event a primary endpoint becomes unavailable for any reason. The failover occurs from the storage account's primary cluster to the secondary cluster for RA-GRS accounts. The secondary cluster will become primary after failover and the account is converted to LRS. In the case of a Planned Failover, the primary and secondary clusters are swapped after failover and the account remains geo-replicated. Failover should continue to be used in the event of availability issues as Planned failover is only available while the primary and secondary endpoints are available. The primary use case of a Planned Failover is disaster recovery testing drills. This type of failover is invoked by setting FailoverType parameter to 'Planned'. Learn more about the failover options here- https://learn.microsoft.com/azure/storage/common/storage-disaster-recovery-guidance
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   failover is ArmResourceActionAsync<
     StorageAccount,
     void,
@@ -214,6 +226,7 @@ interface StorageAccounts {
   /**
    * Live Migration of storage account to enable Hns
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @action("hnsonmigration")
   hierarchicalNamespaceMigration is ArmResourceActionAsync<
     StorageAccount,
@@ -237,6 +250,7 @@ interface StorageAccounts {
   /**
    * Abort live Migration of storage account to enable Hns
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @action("aborthnsonmigration")
   abortHierarchicalNamespaceMigration is ArmResourceActionAsync<
     StorageAccount,
@@ -252,6 +266,7 @@ interface StorageAccounts {
   /**
    * Account Migration request can be triggered for a storage account to change its redundancy level. The migration updates the non-zonal redundant storage account to a zonal redundant account or vice-versa in order to have better reliability and availability. Zone-redundant storage (ZRS) replicates your storage account synchronously across three Azure availability zones in the primary region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @action("startAccountMigration")
   customerInitiatedMigration is ArmResourceActionAsync<
     StorageAccount,
@@ -267,6 +282,7 @@ interface StorageAccounts {
   /**
    * Restore blobs in the specified blob ranges
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   restoreBlobRanges is ArmResourceActionAsyncBase<
     StorageAccount,
@@ -285,6 +301,7 @@ interface StorageAccounts {
   /**
    * Revoke user delegation keys.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   revokeUserDelegationKeys is ArmResourceActionSync<
     StorageAccount,
     void,
@@ -295,6 +312,7 @@ interface StorageAccounts {
   /**
    * Gets the private link resources that need to be created for a storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @get
   @action("privateLinkResources")
   listByStorageAccount is ArmResourceActionSync<
@@ -307,6 +325,7 @@ interface StorageAccounts {
   /**
    * Fetch the report summary of all the storage task assignments and instances in an account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @get
   @list
   @action("reports")

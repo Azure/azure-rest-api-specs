@@ -71,6 +71,7 @@ interface StaticSiteUserProvidedFunctionAppARMResources {
   /**
    * Description for Gets the details of the user provided function app registered with a static site build
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the details of the user provided function app registered with a static site build")
   getUserProvidedFunctionAppForStaticSiteBuild is StaticSiteUserProvidedFunctionAppARMResourceOps.Read<
     StaticSiteUserProvidedFunctionAppARMResource,
@@ -80,6 +81,7 @@ interface StaticSiteUserProvidedFunctionAppARMResources {
   /**
    * Description for Register a user provided function app with a static site build
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Register a user provided function app with a static site build")
@@ -104,6 +106,7 @@ interface StaticSiteUserProvidedFunctionAppARMResources {
   /**
    * Description for Detach the user provided function app from the static site build
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Detach the user provided function app from the static site build")
   detachUserProvidedFunctionAppFromStaticSiteBuild is StaticSiteUserProvidedFunctionAppARMResourceOps.DeleteSync<
     StaticSiteUserProvidedFunctionAppARMResource,
@@ -113,6 +116,7 @@ interface StaticSiteUserProvidedFunctionAppARMResources {
   /**
    * Description for Gets the details of the user provided function apps registered with a static site build
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the details of the user provided function apps registered with a static site build")
   getUserProvidedFunctionAppsForStaticSiteBuild is StaticSiteUserProvidedFunctionAppARMResourceOps.List<
     StaticSiteUserProvidedFunctionAppARMResource,
@@ -153,6 +157,7 @@ interface StaticSiteUserProvidedFunctionAppARMResourceOperationGroup {
   /**
    * Description for Gets the details of the user provided function app registered with a static site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the details of the user provided function app registered with a static site")
   getUserProvidedFunctionAppForStaticSite is StaticSiteUserProvidedFunctionAppARMResourceOperationGroupOps.Read<
     StaticSiteUserProvidedFunctionAppARMResource,
@@ -162,6 +167,7 @@ interface StaticSiteUserProvidedFunctionAppARMResourceOperationGroup {
   /**
    * Description for Register a user provided function app with a static site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Register a user provided function app with a static site")
@@ -186,6 +192,7 @@ interface StaticSiteUserProvidedFunctionAppARMResourceOperationGroup {
   /**
    * Description for Detach the user provided function app from the static site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Detach the user provided function app from the static site")
   detachUserProvidedFunctionAppFromStaticSite is StaticSiteUserProvidedFunctionAppARMResourceOperationGroupOps.DeleteSync<
     StaticSiteUserProvidedFunctionAppARMResource,
@@ -195,6 +202,7 @@ interface StaticSiteUserProvidedFunctionAppARMResourceOperationGroup {
   /**
    * Description for Gets the details of the user provided function apps registered with a static site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the details of the user provided function apps registered with a static site")
   getUserProvidedFunctionAppsForStaticSite is StaticSiteUserProvidedFunctionAppARMResourceOperationGroupOps.List<
     StaticSiteUserProvidedFunctionAppARMResource,

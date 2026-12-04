@@ -30,6 +30,7 @@ interface EmergingIssuesGetResults {
   /**
    * Gets Azure services' emerging issues.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("EmergingIssues")
   get is ArmResourceRead<
     EmergingIssuesGetResult,
@@ -41,6 +42,7 @@ interface EmergingIssuesGetResults {
   /**
    * Lists Azure services' emerging issues.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("EmergingIssues")
   list is ArmResourceListByParent<
     EmergingIssuesGetResult,

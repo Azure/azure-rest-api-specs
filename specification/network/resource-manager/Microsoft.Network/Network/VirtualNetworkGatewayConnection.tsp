@@ -40,12 +40,14 @@ interface VirtualNetworkGatewayConnections {
   /**
    * Gets the specified virtual network gateway connection by resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGatewayConnections")
   get is ArmResourceRead<VirtualNetworkGatewayConnection, Error = CloudError>;
 
   /**
    * Creates or updates a virtual network gateway connection in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGatewayConnections")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     VirtualNetworkGatewayConnection,
@@ -55,6 +57,7 @@ interface VirtualNetworkGatewayConnections {
   /**
    * Updates a virtual network gateway connection tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("VirtualNetworkGatewayConnections")
   @patch(#{ implicitOptionality: false })
@@ -69,6 +72,7 @@ interface VirtualNetworkGatewayConnections {
   /**
    * Deletes the specified virtual network Gateway connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("VirtualNetworkGatewayConnections")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -83,6 +87,7 @@ interface VirtualNetworkGatewayConnections {
   /**
    * The List VirtualNetworkGatewayConnections operation retrieves all the virtual network gateways connections created.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGatewayConnections")
   list is ArmResourceListByParent<
     VirtualNetworkGatewayConnection,
@@ -92,6 +97,7 @@ interface VirtualNetworkGatewayConnections {
   /**
    * Gets a xml format representation for vpn device configuration script.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   @action("vpndeviceconfigurationscript")
   vpnDeviceConfigurationScript is ArmResourceActionSync<
@@ -106,6 +112,7 @@ interface VirtualNetworkGatewayConnections {
   /**
    * The Put VirtualNetworkGatewayConnectionSharedKey operation sets the virtual network gateway connection shared key for passed virtual network gateway connection in the specified resource group through Network resource provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGatewayConnections")
   @put
   @action("sharedkey")
@@ -125,6 +132,7 @@ interface VirtualNetworkGatewayConnections {
   /**
    * The Get VirtualNetworkGatewayConnectionSharedKey operation retrieves information about the specified virtual network gateway connection shared key through Network resource provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGatewayConnections")
   @get
   @action("sharedkey")
@@ -138,6 +146,7 @@ interface VirtualNetworkGatewayConnections {
   /**
    * The VirtualNetworkGatewayConnectionResetSharedKey operation resets the virtual network gateway connection shared key for passed virtual network gateway connection in the specified resource group through Network resource provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGatewayConnections")
   @action("sharedkey/reset")
   resetSharedKey is ArmResourceActionAsync<
@@ -150,6 +159,7 @@ interface VirtualNetworkGatewayConnections {
   /**
    * Starts packet capture on virtual network gateway connection in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @tag("VirtualNetworkGatewayConnections")
   startPacketCapture is ArmResourceActionAsync<
     VirtualNetworkGatewayConnection,
@@ -166,6 +176,7 @@ interface VirtualNetworkGatewayConnections {
   /**
    * Stops packet capture on virtual network gateway connection in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @tag("VirtualNetworkGatewayConnections")
   stopPacketCapture is ArmResourceActionAsync<
     VirtualNetworkGatewayConnection,
@@ -181,6 +192,7 @@ interface VirtualNetworkGatewayConnections {
   /**
    * Lists IKE Security Associations for the virtual network gateway connection in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("VirtualNetworkGatewayConnections")
   @action("getikesas")
   getIkeSas is ArmResourceActionAsync<
@@ -197,6 +209,7 @@ interface VirtualNetworkGatewayConnections {
   /**
    * Resets the virtual network gateway connection specified.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("VirtualNetworkGatewayConnections")
   @action("resetconnection")
   resetConnection is ArmResourceActionAsyncBase<

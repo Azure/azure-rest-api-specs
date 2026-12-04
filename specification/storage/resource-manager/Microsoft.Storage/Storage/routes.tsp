@@ -18,6 +18,7 @@ interface SkusOperationGroup {
   /**
    * Lists the available SKUs supported by Microsoft.Storage for given subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @get
   @list
@@ -35,6 +36,7 @@ interface DeletedAccountsOperationGroup {
   /**
    * Lists deleted accounts under the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @get
   @list
@@ -52,6 +54,7 @@ interface UsagesOperationGroup {
   /**
    * Gets the current usage count and the limit for the resources of the location under the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @get
   @list

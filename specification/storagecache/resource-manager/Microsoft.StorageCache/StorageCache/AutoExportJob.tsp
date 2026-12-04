@@ -80,6 +80,7 @@ interface AutoExportJobs {
   /**
    * Returns all the auto export jobs the user has access to under an AML File System.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("autoExportJobs_ListByAmlFilesystem")
   @tag("autoExportJob")

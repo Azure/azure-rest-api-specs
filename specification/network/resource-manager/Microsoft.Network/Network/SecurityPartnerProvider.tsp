@@ -38,11 +38,13 @@ interface SecurityPartnerProviders {
   /**
    * Gets the specified Security Partner Provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<SecurityPartnerProvider, Error = CloudError>;
 
   /**
    * Creates or updates the specified Security Partner Provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     SecurityPartnerProvider,
     Error = CloudError
@@ -51,6 +53,7 @@ interface SecurityPartnerProviders {
   /**
    * Updates tags of a Security Partner Provider resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
     SecurityPartnerProvider,
@@ -61,6 +64,7 @@ interface SecurityPartnerProviders {
   /**
    * Deletes the specified Security Partner Provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     SecurityPartnerProvider,
@@ -74,6 +78,7 @@ interface SecurityPartnerProviders {
   /**
    * Lists all Security Partner Providers in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     SecurityPartnerProvider,
     Error = CloudError
@@ -82,6 +87,7 @@ interface SecurityPartnerProviders {
   /**
    * Gets all the Security Partner Providers in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmListBySubscriptionWithResourceName<
     SecurityPartnerProvider,
     OverrideResourceName = "SecurityPartnerProvider",

@@ -18,6 +18,7 @@ interface NetworkSecurityGroups {
   /**
    * Gets the specified network security group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     NetworkSecurityGroup,
     Parameters = {
@@ -33,6 +34,7 @@ interface NetworkSecurityGroups {
   /**
    * Creates or updates a network security group in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     NetworkSecurityGroup,
     Error = CloudError
@@ -41,6 +43,7 @@ interface NetworkSecurityGroups {
   /**
    * Updates a network security group tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
     NetworkSecurityGroup,
@@ -51,6 +54,7 @@ interface NetworkSecurityGroups {
   /**
    * Deletes the specified network security group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     NetworkSecurityGroup,
@@ -64,11 +68,13 @@ interface NetworkSecurityGroups {
   /**
    * Gets all network security groups in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<NetworkSecurityGroup, Error = CloudError>;
 
   /**
    * Gets all network security groups in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listAll is ArmListBySubscriptionWithResourceName<
     NetworkSecurityGroup,
     OverrideResourceName = "NetworkSecurityGroup",

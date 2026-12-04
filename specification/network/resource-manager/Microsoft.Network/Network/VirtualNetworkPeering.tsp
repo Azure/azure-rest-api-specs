@@ -18,11 +18,13 @@ interface VirtualNetworkPeerings {
   /**
    * Gets the specified virtual network peering.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<VirtualNetworkPeering, Error = CloudError>;
 
   /**
    * Creates or updates a peering in the specified virtual network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     VirtualNetworkPeering,
     Parameters = {
@@ -38,6 +40,7 @@ interface VirtualNetworkPeerings {
   /**
    * Deletes the specified virtual network peering.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     VirtualNetworkPeering,
@@ -51,6 +54,7 @@ interface VirtualNetworkPeerings {
   /**
    * Gets all virtual network peerings in a virtual network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<VirtualNetworkPeering, Error = CloudError>;
 }
 

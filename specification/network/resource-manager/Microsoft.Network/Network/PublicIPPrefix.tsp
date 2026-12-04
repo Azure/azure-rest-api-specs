@@ -56,6 +56,7 @@ interface PublicIPPrefixes {
   /**
    * Gets the specified public IP prefix in a specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     PublicIPPrefix,
     Parameters = {
@@ -71,6 +72,7 @@ interface PublicIPPrefixes {
   /**
    * Creates or updates a static or dynamic public IP prefix.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     PublicIPPrefix,
     LroHeaders = ArmLroLocationHeader<FinalResult = PublicIPPrefix> &
@@ -81,6 +83,7 @@ interface PublicIPPrefixes {
   /**
    * Updates public IP prefix tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
     PublicIPPrefix,
@@ -91,6 +94,7 @@ interface PublicIPPrefixes {
   /**
    * Deletes the specified public IP prefix.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     PublicIPPrefix,
@@ -104,11 +108,13 @@ interface PublicIPPrefixes {
   /**
    * Gets all public IP prefixes in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<PublicIPPrefix, Error = CloudError>;
 
   /**
    * Gets all the public IP prefixes in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listAll is ArmListBySubscriptionWithResourceName<
     PublicIPPrefix,
     OverrideResourceName = "PublicIPPrefix",

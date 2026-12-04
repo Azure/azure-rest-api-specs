@@ -78,6 +78,7 @@ interface WorkflowEnvelopes {
   /**
    * Get workflow information by its ID for web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get workflow information by its ID for web site, or a deployment slot.")
   getInstanceWorkflowSlot is WorkflowEnvelopeOps.Read<
     WorkflowEnvelope,
@@ -88,6 +89,7 @@ interface WorkflowEnvelopes {
   /**
    * List the workflows for a web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List the workflows for a web site, or a deployment slot.")
   listInstanceWorkflowsSlot is WorkflowEnvelopeOps.List<
     WorkflowEnvelope,
@@ -129,6 +131,7 @@ interface WorkflowEnvelopeOperationGroup {
   /**
    * Get workflow information by its ID for web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get workflow information by its ID for web site, or a deployment slot.")
   getWorkflow is WorkflowEnvelopeOperationGroupOps.Read<
     WorkflowEnvelope,
@@ -139,6 +142,7 @@ interface WorkflowEnvelopeOperationGroup {
   /**
    * List the workflows for a web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List the workflows for a web site, or a deployment slot.")
   listWorkflows is WorkflowEnvelopeOperationGroupOps.List<
     WorkflowEnvelope,

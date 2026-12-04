@@ -29,11 +29,13 @@ interface LocalUserOperationGroup {
   /**
    * Get the local user of the storage account by username.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<LocalUser, Error = ErrorResponse>;
 
   /**
    * Create or update the properties of a local user associated with the storage account. Properties for NFSv3 enablement and extended groups cannot be set with other properties.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "For backward compatibility"
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     LocalUser,
@@ -44,11 +46,13 @@ interface LocalUserOperationGroup {
   /**
    * Deletes the local user associated with the specified storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   delete is ArmResourceDeleteSync<LocalUser, Error = ErrorResponse>;
 
   /**
    * List the local users associated with the storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is ArmResourceListByParent<
     LocalUser,
     Parameters = {
@@ -79,6 +83,7 @@ interface LocalUserOperationGroup {
   /**
    * List SSH authorized keys and shared key of the local user.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listKeys is ArmResourceActionSync<
     LocalUser,
     void,
@@ -89,6 +94,7 @@ interface LocalUserOperationGroup {
   /**
    * Regenerate the local user SSH password.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   regeneratePassword is ArmResourceActionSync<
     LocalUser,
     void,

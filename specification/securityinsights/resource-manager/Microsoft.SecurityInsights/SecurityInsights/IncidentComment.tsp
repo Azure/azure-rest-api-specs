@@ -35,6 +35,7 @@ interface IncidentComments {
   /**
    * Gets a comment for a given incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is Extension.Read<
     OperationalInsights,
     IncidentComment,
@@ -44,6 +45,7 @@ interface IncidentComments {
   /**
    * Creates or updates a comment for a given incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is Extension.CreateOrReplaceSync<
     OperationalInsights,
     IncidentComment,
@@ -53,6 +55,7 @@ interface IncidentComments {
   /**
    * Deletes a comment for a given incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is Extension.DeleteSync<
     OperationalInsights,
     IncidentComment,
@@ -62,6 +65,7 @@ interface IncidentComments {
   /**
    * Gets all comments for a given incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is Extension.ListByTarget<
     OperationalInsights,
     IncidentComment,

@@ -36,12 +36,14 @@ interface ReplicationProtectionIntents {
   /**
    * Gets the details of an ASR replication protection intent.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the details of a Replication protection intent item.")
   get is ArmResourceRead<ReplicationProtectionIntent, Error = never>;
 
   /**
    * The operation to create an ASR replication protection intent item.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Create protection intent Resource.")
   create is Azure.ResourceManager.Legacy.CreateOrUpdateSync<
@@ -54,6 +56,7 @@ interface ReplicationProtectionIntents {
   /**
    * Gets the list of ASR replication protection intent objects in the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of replication protection intent objects.")
   list is ArmResourceListByParent<
     ReplicationProtectionIntent,

@@ -64,6 +64,7 @@ interface DeletedVaultsOperationStatus
 @added(Versions.v2025_08_01)
 interface DeletedVaults {
   /** List deleted vaults in a subscription. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listBySubscriptionId is ArmListBySubscription<
     DeletedVault,
     Response = ArmResponse<DeletedVaultList>,
@@ -71,6 +72,7 @@ interface DeletedVaults {
   >;
 
   /** Get a specific deleted vault. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is DeletedVaultOps.Read<DeletedVault, OverrideErrorType = CloudError>;
 
   /** Start undelete of a deleted vault. */
@@ -85,6 +87,7 @@ interface DeletedVaults {
   /**
    * Get the operation status of a deleted vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @get
   getOperationStatus is DeletedVaultsOperationStatus.Read<

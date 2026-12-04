@@ -71,6 +71,7 @@ interface VpnSiteLinkConnections {
   /**
    * Retrieves the details of a vpn site link connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is VpnSiteLinkConnectionsOps.Read<
     VpnSiteLinkConnection,
     OverrideErrorType = CloudError
@@ -79,6 +80,7 @@ interface VpnSiteLinkConnections {
   /**
    * Retrieves all vpn site link connections for a particular virtual wan vpn gateway vpn connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByVpnConnection is ArmResourceListByParent<
     VpnSiteLinkConnection,
     Parameters = {
@@ -95,6 +97,7 @@ interface VpnSiteLinkConnections {
   /**
    * Resets the VpnLink connection specified.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("vpnLinkConnections")
   @action("resetconnection")
   resetConnection is VpnSiteLinkConnectionsOps.ActionAsync<
@@ -108,6 +111,7 @@ interface VpnSiteLinkConnections {
   /**
    * Lists IKE Security Associations for Vpn Site Link Connection in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @action("getikesas")
   getIkeSas is VpnSiteLinkConnectionsOps.ActionAsync<
     VpnSiteLinkConnection,

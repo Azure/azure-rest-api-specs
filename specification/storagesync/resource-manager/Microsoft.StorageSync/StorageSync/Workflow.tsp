@@ -28,6 +28,7 @@ interface Workflows {
   /**
    * Get Workflows resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   get is ArmResourceRead<
     Workflow,
     Response = ArmResponse<Workflow> & {
@@ -45,6 +46,7 @@ interface Workflows {
   /**
    * Get a Workflow List
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   listByStorageSyncService is ArmResourceListByParent<
     Workflow,
     Response = ArmResponse<WorkflowArray> & {
@@ -62,6 +64,7 @@ interface Workflows {
   /**
    * Abort the given workflow.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   abort is ArmResourceActionSync<
     Workflow,
     void,

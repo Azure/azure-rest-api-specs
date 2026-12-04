@@ -38,11 +38,13 @@ interface VaultExtendedInfoResources {
   /**
    * Get the vault extended info.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<VaultExtendedInfoResource, Error = CloudError>;
 
   /**
    * Create vault extended info.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     VaultExtendedInfoResource,
@@ -53,6 +55,7 @@ interface VaultExtendedInfoResources {
   /**
    * Update vault extended info.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     VaultExtendedInfoResource,
