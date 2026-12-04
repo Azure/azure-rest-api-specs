@@ -395,6 +395,71 @@ namespace JavaScriptToolCompatibility {
 // time being we define output item as a generic dictionary.
 @@alternateType(OpenAI.OutputItem, Record<unknown>);
 
+// The shared Session route has no wire discriminator. Give Python a concrete
+// response model without changing either service payload or other SDKs.
+@clientNamespace("azure.ai.projects", "python")
+namespace PythonSessionCompatibility {
+  /**
+   * A Hosted or Managed Session returned by the shared Session operations.
+   * Both expose agent_session_id and version_indicator. Managed Sessions also
+   * expose agent_definition, agent_name and runtime state. Fields absent from the service
+   * response remain unset.
+   */
+  model AgentSessionResult {
+    ...PickProperties<
+      Session,
+      "agent_session_id" | "status" | "created_at" | "last_accessed_at"
+    >;
+
+    /** The supplied version indicator, or null for a Managed Session created without one. */
+    version_indicator: VersionIndicator | null;
+
+    ...OptionalProperties<OmitProperties<
+      Session,
+      | "agent_session_id"
+      | "version_indicator"
+      | "status"
+      | "created_at"
+      | "last_accessed_at"
+    >>;
+    ...OptionalProperties<OmitProperties<
+      AgentSessionResource,
+      | "agent_session_id"
+      | "version_indicator"
+      | "status"
+      | "created_at"
+      | "last_accessed_at"
+      | "expires_at"
+    >>;
+  }
+
+  /** A Hosted resource or Managed summary returned by list Sessions. */
+  model AgentSessionListItemResult {
+    ...PickProperties<
+      SessionSummary,
+      "agent_session_id" | "created_at" | "last_accessed_at" | "expires_at"
+    >;
+    ...OptionalProperties<PickProperties<SessionSummary, "agent_name">>;
+    ...OptionalProperties<OmitProperties<
+      AgentSessionResource,
+      "agent_session_id" | "created_at" | "last_accessed_at" | "expires_at"
+    >>;
+  }
+}
+
+@@alternateType(
+  AgentSession,
+  PythonSessionCompatibility.AgentSessionResult,
+  "python"
+);
+@@alternateType(
+  AgentSessionListItem,
+  PythonSessionCompatibility.AgentSessionListItemResult,
+  "python"
+);
+@@usage(AgentSessionResource, Usage.output | Usage.json, "python");
+@@access(AgentSessionResource, Access.public, "python");
+
 // Session operations all use "session_id". Session file operations all use "agent_session_id". Consolidate to use "session_id" everywhere.
 @@clientName(UploadSessionFileParams.agent_session_id, "session_id", "python");
 @@clientName(
