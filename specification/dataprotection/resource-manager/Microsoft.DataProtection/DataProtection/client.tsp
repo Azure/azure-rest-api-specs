@@ -1102,3 +1102,33 @@ model BackupFindRestorableTimeRangesResponse
   "CrossTenantVaultMappingRemoveContent",
   "csharp"
 );
+
+// Preserve the GA resource names when their models are reused on cross-tenant routes.
+@@clientName(AzureBackupJobResources, "DataProtectionBackupJobs", "csharp");
+@@clientName(
+  AzureBackupRecoveryPointResources,
+  "DataProtectionBackupRecoveryPoints",
+  "csharp"
+);
+
+// Give safe-flattening a descriptive C# wrapper name; the wire envelope is unchanged.
+@@clientName(
+  CrossTenantVaultMappingRemoveRequest.properties,
+  "ResourceGuardOperations",
+  "csharp"
+);
+@@clientName(
+  OperationResource,
+  "DataProtectionOperationStatusResult",
+  "csharp"
+);
+@@clientName(
+  BackupInstanceOperationResultFromDppCrossTenantVault.get,
+  "GetOperationResult",
+  "csharp"
+);
+@@clientName(
+  BackupInstanceOperationStatusFromDppCrossTenantVault.get,
+  "GetOperationStatus",
+  "csharp"
+);
