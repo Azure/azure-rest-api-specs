@@ -895,6 +895,7 @@ model RuleEntry {
    */
   ruleName: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only priority; the rule also checks response-only properties."
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @visibility(Lifecycle.Read)
   priority?: int32;
