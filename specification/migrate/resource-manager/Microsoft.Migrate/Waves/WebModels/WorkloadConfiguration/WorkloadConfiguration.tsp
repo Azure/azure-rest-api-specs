@@ -13,14 +13,9 @@ namespace Microsoft.Migrate;
 @doc("Response payload for the exportWorkloadConfiguration action.")
 @added(ApiVersions.v2026_09_01_preview)
 model ExportWorkloadConfigurationResponse {
-  @doc("The read-only SAS URI from which the exported workload configuration CSV can be downloaded.")
-  @secret
+  @doc("The Azure Resource Manager resource ID of the committed workload configuration export artifact.")
   @visibility(Lifecycle.Read)
-  downloadSasUri: string;
-
-  @doc("The UTC expiration timestamp of the returned download SAS URI.")
-  @visibility(Lifecycle.Read)
-  expirationTime: utcDateTime;
+  artifactId?: string;
 }
 
 @doc("Response payload for the validateWorkloadConfiguration action.")

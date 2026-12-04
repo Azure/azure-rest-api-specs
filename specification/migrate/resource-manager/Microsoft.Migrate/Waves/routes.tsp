@@ -174,7 +174,7 @@ interface Waves {
   >;
 
   @added(ApiVersions.v2026_09_01_preview)
-  @doc("Export the workload configuration of a wave as a CSV and return a read-only download SAS URI. Long-running operation.")
+  @doc("Export the workload configuration of a wave as a ZIP archive and return the Azure Resource Manager resource ID of the committed export artifact. Long-running operation.")
   @action("exportWorkloadConfiguration")
   exportWorkloadConfiguration is ArmResourceActionAsync<
     Wave,

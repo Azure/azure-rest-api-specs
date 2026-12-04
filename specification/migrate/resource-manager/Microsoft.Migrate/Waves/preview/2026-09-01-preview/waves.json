@@ -3839,7 +3839,7 @@
         "tags": [
           "Waves"
         ],
-        "description": "Export the workload configuration of a wave as a CSV and return a read-only download SAS URI. Long-running operation.",
+        "description": "Export the workload configuration of a wave as a ZIP archive and return the Azure Resource Manager resource ID of the committed export artifact. Long-running operation.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
@@ -4403,24 +4403,12 @@
       "type": "object",
       "description": "Response payload for the exportWorkloadConfiguration action.",
       "properties": {
-        "downloadSasUri": {
+        "artifactId": {
           "type": "string",
-          "format": "password",
-          "description": "The read-only SAS URI from which the exported workload configuration CSV can be downloaded.",
-          "readOnly": true,
-          "x-ms-secret": true
-        },
-        "expirationTime": {
-          "type": "string",
-          "format": "date-time",
-          "description": "The UTC expiration timestamp of the returned download SAS URI.",
+          "description": "The Azure Resource Manager resource ID of the committed workload configuration export artifact.",
           "readOnly": true
         }
-      },
-      "required": [
-        "downloadSasUri",
-        "expirationTime"
-      ]
+      }
     },
     "FetchSasUriRequest": {
       "type": "object",
