@@ -284,7 +284,9 @@ union BenefitUtilizationSummaryReportSchema {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   Kind: "Kind",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "The CSV column name is self-describing."
+  /**
+   * ARM SKU name.
+   */
   @added(Versions.v2026_08_01)
   ARMSkuName: "ARMSkuName",
 
@@ -305,11 +307,15 @@ union BenefitUtilizationSummaryReportSchema {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   UtilizedPercentage: "UtilizedPercentage",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "The CSV column name is self-describing."
+  /**
+   * Utilization percentage by hour.
+   */
   @added(Versions.v2026_08_01)
   UtilizationPercentageByHour: "UtilizationPercentageByHour",
 
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "The CSV column name is self-describing."
+  /**
+   * Used quantity.
+   */
   @added(Versions.v2026_08_01)
   UsedQuantity: "UsedQuantity",
 }

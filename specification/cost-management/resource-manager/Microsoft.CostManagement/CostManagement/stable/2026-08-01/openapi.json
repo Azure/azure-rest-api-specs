@@ -2731,10 +2731,7 @@
     "/providers/Microsoft.BillingBenefits/flexPlans/{flexPlanOrderId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries": {
       "get": {
         "operationId": "BenefitUtilizationSummaries_ListByFlexPlanOrder",
-        "description": "Lists the Flex Plan utilization summaries for Daily, Monthly, and FullTerm grain.",
-        "externalDocs": {
-          "url": "https://learn.microsoft.com/rest/api/cost-management/"
-        },
+        "description": "Lists the Flex Plan utilization summaries for Daily, Monthly, and FullTerm grain.\nFor more information, see https://learn.microsoft.com/rest/api/cost-management/.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
@@ -2814,10 +2811,7 @@
     "/providers/Microsoft.BillingBenefits/flexPlans/{flexPlanOrderId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport": {
       "post": {
         "operationId": "FlexPlanReports_GenerateBenefitUtilizationSummariesReportByFlexPlanOrderId",
-        "description": "Triggers generation of a benefit utilization summaries report for the provided Flex Plan order.",
-        "externalDocs": {
-          "url": "https://learn.microsoft.com/rest/api/cost-management/"
-        },
+        "description": "Triggers generation of a benefit utilization summaries report for the provided Flex Plan order.\nFor more information, see https://learn.microsoft.com/rest/api/cost-management/.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
@@ -2877,10 +2871,7 @@
     "/providers/Microsoft.BillingBenefits/flexPlans/{flexPlanOrderId}/terms/{flexPlanId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries": {
       "get": {
         "operationId": "BenefitUtilizationSummaries_ListByFlexPlanOrderAndTerm",
-        "description": "Lists the Flex Plan utilization summaries for Daily, Monthly, and FullTerm grain.",
-        "externalDocs": {
-          "url": "https://learn.microsoft.com/rest/api/cost-management/"
-        },
+        "description": "Lists the Flex Plan utilization summaries for Daily, Monthly, and FullTerm grain.\nFor more information, see https://learn.microsoft.com/rest/api/cost-management/.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
@@ -2967,10 +2958,7 @@
     "/providers/Microsoft.BillingBenefits/flexPlans/{flexPlanOrderId}/terms/{flexPlanId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport": {
       "post": {
         "operationId": "FlexPlanReports_GenerateBenefitUtilizationSummariesReportByFlexPlanId",
-        "description": "Triggers generation of a benefit utilization summaries report for the provided Flex Plan order and term.",
-        "externalDocs": {
-          "url": "https://learn.microsoft.com/rest/api/cost-management/"
-        },
+        "description": "Triggers generation of a benefit utilization summaries report for the provided Flex Plan order and term.\nFor more information, see https://learn.microsoft.com/rest/api/cost-management/.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
@@ -6008,7 +5996,8 @@
           },
           {
             "name": "ARMSkuName",
-            "value": "ARMSkuName"
+            "value": "ARMSkuName",
+            "description": "ARM SKU name."
           },
           {
             "name": "AvgUtilizationPercentage",
@@ -6044,11 +6033,13 @@
           },
           {
             "name": "UtilizationPercentageByHour",
-            "value": "UtilizationPercentageByHour"
+            "value": "UtilizationPercentageByHour",
+            "description": "Utilization percentage by hour."
           },
           {
             "name": "UsedQuantity",
-            "value": "UsedQuantity"
+            "value": "UsedQuantity",
+            "description": "Used quantity."
           }
         ]
       }

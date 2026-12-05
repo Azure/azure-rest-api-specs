@@ -180,11 +180,19 @@ using Microsoft.CostManagement;
 );
 @@clientLocation(
   GenerateBenefitUtilizationSummariesReportOperationGroup.generateByFlexPlanOrderId,
-  "GenerateBenefitUtilizationSummariesReport"
+  "FlexPlanReports"
+);
+@@clientName(
+  GenerateBenefitUtilizationSummariesReportOperationGroup.generateByFlexPlanOrderId,
+  "GenerateBenefitUtilizationSummariesReportByFlexPlanOrderId"
 );
 @@clientLocation(
   GenerateBenefitUtilizationSummariesReportOperationGroup.generateByFlexPlanId,
-  "GenerateBenefitUtilizationSummariesReport"
+  "FlexPlanReports"
+);
+@@clientName(
+  GenerateBenefitUtilizationSummariesReportOperationGroup.generateByFlexPlanId,
+  "GenerateBenefitUtilizationSummariesReportByFlexPlanId"
 );
 
 @@clientLocation(

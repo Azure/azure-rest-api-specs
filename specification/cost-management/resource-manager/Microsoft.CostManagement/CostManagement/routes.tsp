@@ -299,15 +299,13 @@ interface BenefitUtilizationSummariesOperationGroup {
 
   /**
    * Lists the Flex Plan utilization summaries for Daily, Monthly, and FullTerm grain.
+   * For more information, see https://learn.microsoft.com/rest/api/cost-management/.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "The operation preserves the existing OpenAPI contract."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation" "The operation follows the legacy provider routing pattern used by the converted interface."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "The operation follows the legacy provider routing pattern used by this interface."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "The operation spreads the legacy API version parameter."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "The operation remains in the existing converted interface."
   @added(Versions.v2026_08_01)
-  @operationId("BenefitUtilizationSummaries_ListByFlexPlanOrder")
-  @externalDocs("https://learn.microsoft.com/rest/api/cost-management/")
   @autoRoute
   @get
   @action("benefitUtilizationSummaries")
@@ -345,15 +343,13 @@ interface BenefitUtilizationSummariesOperationGroup {
 
   /**
    * Lists the Flex Plan utilization summaries for Daily, Monthly, and FullTerm grain.
+   * For more information, see https://learn.microsoft.com/rest/api/cost-management/.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "The operation preserves the existing OpenAPI contract."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation" "The operation follows the legacy provider routing pattern used by the converted interface."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "The operation follows the legacy provider routing pattern used by this interface."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "The operation spreads the legacy API version parameter."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "The operation remains in the existing converted interface."
   @added(Versions.v2026_08_01)
-  @operationId("BenefitUtilizationSummaries_ListByFlexPlanOrderAndTerm")
-  @externalDocs("https://learn.microsoft.com/rest/api/cost-management/")
   @autoRoute
   @get
   @action("benefitUtilizationSummaries")
@@ -648,11 +644,9 @@ interface GenerateBenefitUtilizationSummariesReportOperationGroup {
 
   /**
    * Triggers generation of a benefit utilization summaries report for the provided Flex Plan order.
+   * For more information, see https://learn.microsoft.com/rest/api/cost-management/.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "The operation preserves the existing OpenAPI contract."
   @added(Versions.v2026_08_01)
-  @operationId("FlexPlanReports_GenerateBenefitUtilizationSummariesReportByFlexPlanOrderId")
-  @externalDocs("https://learn.microsoft.com/rest/api/cost-management/")
   @autoRoute
   @action("generateBenefitUtilizationSummariesReport")
   @post
@@ -687,11 +681,9 @@ interface GenerateBenefitUtilizationSummariesReportOperationGroup {
 
   /**
    * Triggers generation of a benefit utilization summaries report for the provided Flex Plan order and term.
+   * For more information, see https://learn.microsoft.com/rest/api/cost-management/.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "The operation preserves the existing OpenAPI contract."
   @added(Versions.v2026_08_01)
-  @operationId("FlexPlanReports_GenerateBenefitUtilizationSummariesReportByFlexPlanId")
-  @externalDocs("https://learn.microsoft.com/rest/api/cost-management/")
   @autoRoute
   @action("generateBenefitUtilizationSummariesReport")
   @post
