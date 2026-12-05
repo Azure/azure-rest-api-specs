@@ -5217,6 +5217,14 @@ model ToolControlEntry {
    * The opaque MCP connector catalog identifier, not an Azure resource ID. Applies only to type mcp and cannot be specified together with serverUrl.
    */
   connectorId?: string;
+
+  /**
+   * The domains that Grounding with Bing Search may return results from. Applies only to type bing_grounding; omit the property to apply no domain restriction. When specified, the list must contain 1 to 250 unique entries, compared case-insensitively, and at most 250 distinct entries may be specified across all bing_grounding entries in allowedTools. Each entry is a host name, optionally followed by one or two path segments, such as contoso.com, docs.contoso.com/products, or contoso.com/docs/products. An entry must not contain a scheme, wildcard, port, user information, query, fragment, or trailing slash.
+   */
+  @added(Versions.v2026_11_15_preview)
+  @minItems(1)
+  @maxItems(250)
+  allowedDomains?: string[];
 }
 
 /**
