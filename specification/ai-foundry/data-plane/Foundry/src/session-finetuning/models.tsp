@@ -1,5 +1,7 @@
 import "../common/service.tsp";
 import "../common/custom-types.tsp";
+import "@typespec/events";
+import "@typespec/sse";
 
 namespace Azure.AI.ProjectsInternal {
   using Azure.AI.Projects;
@@ -14,10 +16,100 @@ namespace Azure.AI.ProjectsInternal {
 
     /** Log-probabilities of the generated tokens, when available. */
     logprobs?: float64[] | null;
+
+    /** Independently selected decode-time top-K token IDs per generated token. */
+    score_centering_head_tokens?: int32[][];
+
+    /** Decode-time sampler logprobs corresponding to the head token IDs. */
+    score_centering_head_logprobs?: float64[][];
+
+    /** Verified decode-time checkpoint, token-prefix digest and probability mode. */
+    score_centering_provenance?: Record<string>;
   }
 }
 
 namespace Azure.AI.Projects.SessionFineTuning {
+  /**
+   * An opaque completion-feed position consisting of two unsigned 64-bit decimal
+   * integers separated by a hyphen. Compare components numerically, not lexically.
+   */
+  @pattern("^[0-9]{1,20}-[0-9]{1,20}$")
+  scalar FineTuningCompletionCursor extends string;
+
+  /**
+   * Receipt and contiguous handled-prefix progress for one observation round.
+   * The service rejects unknown fields, cursor components above uint64, and
+   * processed_cursor greater than read_cursor. ACK is applied before SSE headers.
+   */
+  @Azure.ClientGenerator.Core.clientName(
+    "FineTuningRetrieveFuturesContent",
+    "csharp"
+  )
+  model FineTuningRetrieveFuturesRequest {
+    /** Last received event ID; reads return events strictly after this position. */
+    read_cursor?: FineTuningCompletionCursor = "0-0";
+
+    /**
+     * Contiguous handled prefix, no greater than read_cursor. ACK trims entries
+     * strictly below this position, not the entry at this position.
+     */
+    processed_cursor?: FineTuningCompletionCursor = "0-0";
+
+    /**
+     * Observation wait in seconds. Zero applies ACK only and returns HTTP 204.
+     * Positive waits are capped by the server at 30 seconds, including setup
+     * and streaming; the request accepts larger nonnegative integer values.
+     */
+    #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "The existing request accepts nonnegative integers without a fixed bit-size maximum; positive observation waits are capped server-side."
+    @minValue(0)
+    wait_seconds?: integer = 30;
+  }
+
+  /** Exact terminal statuses accepted by the completion notification protocol. */
+  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "The completion protocol accepts only these two terminal sampling statuses."
+  union FineTuningCompletionStatus {
+    /** The sampling result was persisted successfully. */
+    completed: "completed",
+
+    /** Sampling failed and the terminal error was persisted. */
+    failed: "failed",
+  }
+
+  /** Notification of a persisted terminal sampling result, not the result itself. */
+  model FineTuningRequestCompletion {
+    /** Request identifier to retrieve using the existing request-status GET. */
+    @minLength(1)
+    @pattern("^\\S+$")
+    request_id: string;
+
+    /** Terminal status of the persisted sampling request. */
+    status: FineTuningCompletionStatus;
+  }
+
+  /**
+   * Events in a bounded observation response. Delivery may repeat; the event ID
+   * is a receipt cursor, not an ACK. A cursorless end event with data {} indicates
+   * planned expiry, not completion of all sampling work. Interrupted streams may
+   * omit end. Comments such as ': connected' do not advance either cursor.
+   */
+  #suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "SSE event names discriminate distinct wire envelopes; the cursorless end event does not inherit completion metadata."
+  @TypeSpec.Events.events
+  union FineTuningCompletionEvents {
+    /** A terminal sampling notification with a separate SSE delivery ID. */
+    completion: {
+      /** Delivery position carried in the SSE id field, outside JSON data. */
+      id: FineTuningCompletionCursor,
+
+      /** JSON payload carried in the SSE data field. */
+      @TypeSpec.Events.data
+      data: FineTuningRequestCompletion,
+    },
+
+    /** Planned end of this observation window; no SSE id is emitted. */
+    @TypeSpec.SSE.terminalEvent
+    end: {},
+  }
+
   // clientName decorators are C#-only; Python and the wire/service contract are unchanged.
 
   // ─── Enums ────────────────────────────────────────────────────────────────────
@@ -59,6 +151,12 @@ namespace Azure.AI.Projects.SessionFineTuning {
 
     /** REINFORCE-style importance-sampled policy gradient loss. */
     importance_sampling: "importance_sampling",
+
+    /** Experimental sum-reduced token-level truncated IS with detached upper-capped ratio weights. */
+    tis: "tis",
+
+    /** Experimental native partial-head score centering, optionally weighted with truncated IS. */
+    score_centering: "score_centering",
 
     /** PPO (Proximal Policy Optimization) clipped surrogate loss. */
     ppo: "ppo",
@@ -134,6 +232,9 @@ namespace Azure.AI.Projects.SessionFineTuning {
   model TensorData {
     /** The floating-point values of the tensor. */
     data: float64[];
+
+    /** Optional dimensions for multidimensional loss inputs. */
+    shape?: int32[];
   }
 
   /** A text-token or image chunk within a model input, identified by its type. */
@@ -251,6 +352,15 @@ namespace Azure.AI.Projects.SessionFineTuning {
 
   /** Token-generation sampling parameters. */
   model FineTuningSamplingParams {
+    /**
+     * Experimental decode-time head capture: 0 disables, 1..128 requests top-K.
+     * Requires temperature=1, top_p=1, top_k=-1 and no response_format.
+     * Unsupported with text-only input.
+     */
+    @minValue(0)
+    @maxValue(128)
+    score_centering_head_size?: int32;
+
     /** Maximum number of tokens to generate. Must be positive. */
     @minValue(1)
     max_tokens: int32;
@@ -295,6 +405,15 @@ namespace Azure.AI.Projects.SessionFineTuning {
      * Omit or pass empty array to skip KL.
      */
     logprobs?: TensorData;
+
+    /** Decode-time head token IDs with shape (target_length, K), K <= 128. */
+    score_centering_head_tokens?: TensorData;
+
+    /** Decode-time sampler head logprobs matching the head token shape. */
+    score_centering_head_logprobs?: TensorData;
+
+    /** Optional 0/1 head-entry mask; inactive prompt/tool positions should be masked. */
+    score_centering_head_mask?: TensorData;
   }
 
   /** A single training example. */
@@ -311,7 +430,11 @@ namespace Azure.AI.Projects.SessionFineTuning {
     /** PPO (Proximal Policy Optimization) / CISPO (Clipped Importance-Sampled Policy Optimization): lower clip threshold. */
     clip_low_threshold?: float64;
 
-    /** PPO (Proximal Policy Optimization) / CISPO (Clipped Importance-Sampled Policy Optimization): upper clip threshold. */
+    /**
+     * PPO / CISPO: upper clip threshold. TIS: upper-only token ratio cap,
+     * finite and at least 1; defaults to 2. Score centering: optional TIS
+     * weighting cap; omit for standalone centering.
+     */
     clip_high_threshold?: float64;
 
     /** SAPO (Soft Adaptive Policy Optimization): positive advantage temperature. */
@@ -370,7 +493,16 @@ namespace Azure.AI.Projects.SessionFineTuning {
     /** Indicates that the request completed successfully. */
     status: "completed";
 
-    /** Raw result payload, whose properties depend on the submitted request. */
+    /**
+     * Raw result payload, whose properties depend on the submitted request.
+     * Completed text-only reference training reports loss_fn_output_type as
+     * "scalar", an empty loss_fn_outputs array, and aggregate numeric metrics.
+     * Completed text-only sampling returns choices with index, sample_ref, and
+     * finish_reason. Valid choices include a public assistant message without
+     * an outcome field. Invalid choices include outcome "invalid_model_output"
+     * and a safe reason, without a public message. Their opaque sample_ref
+     * remains usable for reference training.
+     */
     result: Record<unknown>;
   }
 
@@ -473,6 +605,41 @@ namespace Azure.AI.Projects.SessionFineTuning {
 
   // ─── Checkpoint resource ──────────────────────────────────────────────────────
 
+  /** Public publication progress, distinct from checkpoint save completion. */
+  model FineTuningCheckpointPublicationState {
+    /** Opaque identifier of the publication operation. */
+    @visibility(Lifecycle.Read)
+    operation_id: string;
+
+    /** Publication status: pending, completed, or failed. */
+    @visibility(Lifecycle.Read)
+    status: string;
+
+    /** Current publication phase. */
+    @visibility(Lifecycle.Read)
+    phase: string;
+
+    /** Sanitized reason for the current publication state. */
+    @visibility(Lifecycle.Read)
+    reason?: string | null;
+
+    /** Sanitized failure code, when available. */
+    @visibility(Lifecycle.Read)
+    error_code?: string | null;
+
+    /** Sanitized progress or failure message, when available. */
+    @visibility(Lifecycle.Read)
+    message?: string | null;
+
+    /** Opaque diagnostic reference, when available. */
+    @visibility(Lifecycle.Read)
+    debug_ref?: string | null;
+
+    /** Whether retrying the publication operation is recommended. */
+    @visibility(Lifecycle.Read)
+    should_retry?: boolean | null;
+  }
+
   /** A checkpoint item returned in GET /fine_tuning/sessions/{sessionId}/checkpoints. */
   model FineTuningCheckpoint {
     /** Identifier of the saved checkpoint within the session. */
@@ -485,11 +652,27 @@ namespace Azure.AI.Projects.SessionFineTuning {
     checkpoint_type: FineTuningCheckpointType;
 
     /**
-     * Timestamp when the checkpoint was saved.
+     * Timestamp when the checkpoint was saved, or null if saving has not completed.
      * The fine-tuning service returns an RFC 3339 UTC date-time string, not Unix epoch seconds.
      */
     @visibility(Lifecycle.Read)
-    time: utcDateTime;
+    time: utcDateTime | null;
+
+    /** Save status: pending, completed, or failed. This is not safety approval. */
+    @visibility(Lifecycle.Read)
+    status?: string;
+
+    /** Publication progress for a protected checkpoint, when available. */
+    @visibility(Lifecycle.Read)
+    publication?: FineTuningCheckpointPublicationState | null;
+
+    /** Whether publication is required before this checkpoint can be deployed. */
+    @visibility(Lifecycle.Read)
+    publication_required?: boolean;
+
+    /** Canonical deployment eligibility; null for an unprotected legacy checkpoint. */
+    @visibility(Lifecycle.Read)
+    deployment_eligible?: boolean | null;
 
     /** Training step associated with the checkpoint, when recorded. */
     @visibility(Lifecycle.Read)
@@ -553,7 +736,9 @@ namespace Azure.AI.Projects.SessionFineTuning {
 
     /**
      * Training tier. Set this property explicitly to select the tier.
-     * If omitted, tier selection is left to the service.
+     * If omitted, the service selects the default for the account and available
+     * capacity. Explicit tier choices are preserved. No client-side default
+     * is applied.
      */
     training_type?: FineTuningTrainingType;
   }
@@ -609,11 +794,17 @@ namespace Azure.AI.Projects.SessionFineTuning {
     loss_fn_config?: LossFnConfig;
   }
 
-  /** Request body for POST /fine_tuning/sessions/{sessionId}/forward_backward. */
+  /**
+   * Request body for POST /fine_tuning_sessions/{sessionId}/forward_backward.
+   * Supply exactly one of forward_backward_input and text_only_input.
+   */
   @Azure.ClientGenerator.Core.clientName("ForwardBackwardContent", "csharp")
   model ForwardBackwardRequest {
     /** Batch inputs for the combined forward and backward pass. */
-    forward_backward_input: ForwardBackwardInput;
+    forward_backward_input?: ForwardBackwardInput | null;
+
+    /** Opaque sample references and scalar advantages for protected text-only training. */
+    text_only_input?: FineTuningTextOnlyTrainingInput | null;
   }
 
   /**
@@ -624,21 +815,21 @@ namespace Azure.AI.Projects.SessionFineTuning {
     ...ForwardBackwardInput;
   }
 
-  /** Request body for POST /fine_tuning/sessions/{sessionId}/forward. */
+  /** Request body for POST /fine_tuning_sessions/{sessionId}/forward. */
   @Azure.ClientGenerator.Core.clientName("ForwardContent", "csharp")
   model ForwardRequest {
     /** Batch inputs for the forward-only pass. */
     forward_input: ForwardInput;
   }
 
-  /** Request body for POST /fine_tuning/sessions/{sessionId}/optim_step. */
+  /** Request body for POST /fine_tuning_sessions/{sessionId}/optim_step. */
   @Azure.ClientGenerator.Core.clientName("OptimStepContent", "csharp")
   model OptimStepRequest {
     /** Adam optimizer parameters used to apply accumulated gradients. */
     adam_params: AdamParams;
   }
 
-  /** Request body for POST /fine_tuning/sessions/{sessionId}/checkpoint. */
+  /** Request body for POST /fine_tuning_sessions/{sessionId}/checkpoint. */
   @Azure.ClientGenerator.Core.clientName("SaveCheckpointContent", "csharp")
   model SaveCheckpointRequest {
     /**
@@ -659,7 +850,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
   }
 
   /**
-   * Request body for POST /fine_tuning/sessions/{sessionId}/checkpoint_sample.
+   * Request body for POST /fine_tuning_sessions/{sessionId}/checkpoint_sample.
    * Supply either path or both sampling_session_seq_id and seq_id. The service
    * validates this requirement at runtime.
    */
@@ -681,14 +872,22 @@ namespace Azure.AI.Projects.SessionFineTuning {
     type?: "save_weights_for_sampler" = "save_weights_for_sampler";
   }
 
-  /** Request body for POST /fine_tuning/sessions/{sessionId}/sample. */
+  /**
+   * Request body for POST /fine_tuning_sessions/{sessionId}/sample.
+   * Supply exactly one of prompt and text_only_input. Text-only mode requires
+   * a positive num_samples and does not support prompt log-probabilities,
+   * response_format, or caller-selected stopping criteria.
+   */
   @Azure.ClientGenerator.Core.clientName("FineTuningSampleContent", "csharp")
   model FineTuningSampleRequest {
     /** Number of independent completions to generate. If omitted, the service defaults to 1. */
     num_samples?: int32 = 1;
 
     /** Tokenised input prompt. */
-    prompt: FineTuningModelInput;
+    prompt?: FineTuningModelInput | null;
+
+    /** Complete public message history and optional function definitions for text-only sampling. */
+    text_only_input?: FineTuningTextOnlySampleInput | null;
 
     /** Parameters controlling token generation. */
     sampling_params: FineTuningSamplingParams;
@@ -727,7 +926,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
     checkpoints: FineTuningCheckpoint[];
   }
 
-  /** Response from POST /fine_tuning/sessions/{sessionId}/complete. */
+  /** Response from POST /fine_tuning_sessions/{sessionId}/complete. */
   @Azure.ClientGenerator.Core.clientName("FineTuningCompleteResult", "csharp")
   model FineTuningCompleteResponse {
     /** Identifier of the session being unloaded. */
@@ -739,7 +938,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
     request_id: string;
   }
 
-  /** Response from DELETE /fine_tuning/sessions/{sessionId}. */
+  /** Response from DELETE /fine_tuning_sessions/{sessionId}. */
   @Azure.ClientGenerator.Core.clientName(
     "FineTuningDeleteSessionResult",
     "csharp"
@@ -753,7 +952,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
     deleted: boolean;
   }
 
-  /** Response from POST /fine_tuning/sessions/{sessionId}/heartbeat. */
+  /** Response from POST /fine_tuning_sessions/{sessionId}/heartbeat. */
   @Azure.ClientGenerator.Core.clientName("FineTuningHeartbeatResult", "csharp")
   model FineTuningHeartbeatResponse {
     /** Identifier of the session whose heartbeat was refreshed, when included by the service. */
@@ -764,4 +963,255 @@ namespace Azure.AI.Projects.SessionFineTuning {
   // ─── Sampling output primitives ───────────────────────────────────────────────
 
   alias FineTuningSampledSequence = Azure.AI.ProjectsInternal.FineTuningSampledSequence;
+
+  /** A public function call with JSON-object-encoded arguments. */
+  model FineTuningTextOnlyFunctionCall {
+    /** Function name containing 1-64 letters, digits, underscores, or hyphens. */
+    @pattern("^[a-zA-Z0-9_-]{1,64}$")
+    name: string;
+
+    /** A string encoding a finite JSON object, not private model evidence. */
+    arguments: string;
+  }
+
+  /** Shared identity of a public tool call. Only the function variant is currently supported. */
+  @discriminator("type")
+  model FineTuningTextOnlyToolCallBase {
+    /** Nonempty identifier without whitespace, unique across the supplied history. */
+    @minLength(1)
+    @maxLength(256)
+    id: string;
+
+    /** Identifies the tool-call variant. */
+    type: string;
+  }
+
+  /** A public assistant function call with a unique conversation-local identifier. */
+  model FineTuningTextOnlyToolCall extends FineTuningTextOnlyToolCallBase {
+    /** The supported tool-call kind. */
+    type: "function";
+
+    /** Public function name and arguments. */
+    function: FineTuningTextOnlyFunctionCall;
+  }
+
+  /** Supported roles in the input-only text-only message history. */
+  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "This input-only discriminator accepts exactly the four message roles supported by the text-only service."
+  union FineTuningTextOnlyMessageRole {
+    /** System instructions. */
+    system: "system",
+
+    /** User input. */
+    user: "user",
+
+    /** Previous assistant output. */
+    assistant: "assistant",
+
+    /** Public function results. */
+    tool: "tool",
+  }
+
+  /** An editable public message without private tokens or reasoning. */
+  @discriminator("role")
+  model FineTuningTextOnlyMessage {
+    /** Source of this message. */
+    role: FineTuningTextOnlyMessageRole;
+  }
+
+  /** System instructions in the public text-only history. */
+  model FineTuningTextOnlySystemMessage extends FineTuningTextOnlyMessage {
+    /** Source of this message. */
+    role: FineTuningTextOnlyMessageRole.system;
+
+    /** Public text content. */
+    content: string;
+  }
+
+  /** User input in the public text-only history. */
+  model FineTuningTextOnlyUserMessage extends FineTuningTextOnlyMessage {
+    /** Source of this message. */
+    role: FineTuningTextOnlyMessageRole.user;
+
+    /** Public text content. */
+    content: string;
+  }
+
+  /** A public assistant message containing text, function calls, or both. */
+  model FineTuningTextOnlyAssistantMessage extends FineTuningTextOnlyMessage {
+    /** Source of this message. */
+    role: FineTuningTextOnlyMessageRole.assistant;
+
+    /** Public text, required unless at least one tool call is supplied. */
+    content?: string | null;
+
+    /** Function calls made by the assistant. */
+    tool_calls?: FineTuningTextOnlyToolCall[];
+  }
+
+  /** A public function result. */
+  model FineTuningTextOnlyToolMessage extends FineTuningTextOnlyMessage {
+    /** Source of this message. */
+    role: FineTuningTextOnlyMessageRole.tool;
+
+    /** Identifier of the function call that produced this result. */
+    @minLength(1)
+    @maxLength(256)
+    tool_call_id: string;
+
+    /** Public function-result text. */
+    content: string;
+
+    /** Function name, required if its preceding call is absent from the history. */
+    @pattern("^[a-zA-Z0-9_-]{1,64}$")
+    name?: string;
+  }
+
+  /** A public function definition whose parameters describe a JSON object. */
+  model FineTuningTextOnlyFunctionDefinition {
+    /** Function name, unique among the supplied definitions. */
+    @pattern("^[a-zA-Z0-9_-]{1,64}$")
+    name: string;
+
+    /** Optional public function description. */
+    description?: string;
+
+    /** JSON schema with type equal to object. */
+    parameters: Record<unknown>;
+  }
+
+  /** A public text-only tool definition. Only the function variant is currently supported. */
+  @discriminator("type")
+  model FineTuningTextOnlyToolBase {
+    /** Identifies the tool-definition variant. */
+    type: string;
+  }
+
+  /** A function available to a public text-only conversation. */
+  model FineTuningTextOnlyTool extends FineTuningTextOnlyToolBase {
+    /** The supported tool kind. */
+    type: "function";
+
+    /** Public function definition. */
+    function: FineTuningTextOnlyFunctionDefinition;
+  }
+
+  /** Supported reasoning effort for model-specific protected text-only sampling. */
+  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "The protected text-only service rejects unsupported reasoning-effort labels; unknown labels are not part of this gated input contract."
+  union FineTuningTextOnlyReasoningEffort {
+    /** Use low reasoning effort. */
+    low: "low",
+
+    /** Use medium reasoning effort. */
+    medium: "medium",
+
+    /** Use high reasoning effort. */
+    high: "high",
+  }
+
+  /** Complete public input for opt-in text-only sampling. */
+  model FineTuningTextOnlySampleInput {
+    /** Ordered public history. Only system, user, assistant, and tool roles are supported. */
+    @minItems(1)
+    messages: FineTuningTextOnlyMessage[];
+
+    /** Optional public function definitions. */
+    tools?: FineTuningTextOnlyTool[];
+
+    /** Model-specific reasoning effort. Omission or null leaves the model codec's default unchanged. */
+    #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "This nullable protected input accepts only the service's supported labels; null preserves the model codec default."
+    reasoning_effort?: FineTuningTextOnlyReasoningEffort | null;
+  }
+
+  /** One opaque sample reference and its finite scalar training advantage. */
+  model FineTuningTextOnlyTrainingSample {
+    /** Opaque server locator, not an authorization credential. References in one batch must be unique. */
+    @minLength(1)
+    sample_ref: string;
+
+    /** Finite scalar advantage assigned to this exact generated sample. */
+    advantage: float64;
+  }
+
+  /** Supported loss functions for opaque-reference training. */
+  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "The text-only service rejects loss functions outside this closed set."
+  union FineTuningTextOnlyLossFn {
+    /** Importance-sampling policy-gradient loss. */
+    importance_sampling: "importance_sampling",
+
+    /** Experimental sum-reduced upper-only token-level truncated importance sampling. */
+    tis: "tis",
+
+    /** Proximal policy optimization. */
+    ppo: "ppo",
+
+    /** Clipped importance-sampled policy optimization. */
+    cispo: "cispo",
+
+    /** Soft adaptive policy optimization. */
+    sapo: "sapo",
+  }
+
+  /** Reference-based training input. Token batches must not accompany this input. */
+  model FineTuningTextOnlyTrainingInput {
+    /** Exact generated samples to train on. */
+    @minItems(1)
+    samples: FineTuningTextOnlyTrainingSample[];
+
+    /** Supported reference loss function. Defaults to importance_sampling on the service. */
+    loss_fn?: FineTuningTextOnlyLossFn = "importance_sampling";
+
+    /** Optional configuration for the selected reference loss function. */
+    loss_fn_config?: Record<unknown> | null;
+  }
+
+  /** Metadata for one version-bound file in an authorized staged checkpoint copy. */
+  model FineTuningCheckpointDownloadFile {
+    /** Opaque generation-bound file identifier. */
+    @pattern("^[0-9a-f]{64}$")
+    file_id: string;
+
+    /** Portable relative filename within the checkpoint, never an absolute or traversal path. */
+    filename: string;
+
+    /** Exact file size in bytes. */
+    @minValue(0)
+    size_bytes: int64;
+
+    /** Strong entity tag required as If-Match when reading this exact file generation. */
+    etag: string;
+
+    /** Request-relative API locator resolved against the successful preparation URL, not a storage URL. */
+    download_url: string;
+  }
+
+  /** Supported checkpoint preparation states. */
+  union FineTuningCheckpointDownloadStatus {
+    string,
+
+    /** The checkpoint copy is still being prepared. */
+    pending: "Pending",
+
+    /** Preparation succeeded and produced the file inventory. */
+    succeeded: "Succeeded",
+
+    /** Preparation failed without delivering files. */
+    failed: "Failed",
+  }
+
+  /**
+   * Checkpoint preparation response. HTTP 202 is used only for Pending.
+   * HTTP 200 reports Succeeded with files, or Failed without an inventory.
+   */
+  @Azure.ClientGenerator.Core.clientName(
+    "FineTuningCheckpointDownloadResult",
+    "csharp"
+  )
+  model FineTuningCheckpointDownloadResponse {
+    /** Current preparation state. */
+    status: FineTuningCheckpointDownloadStatus;
+
+    /** Complete version-bound file inventory, present only after successful preparation. */
+    @minItems(1)
+    files?: FineTuningCheckpointDownloadFile[];
+  }
 }
