@@ -174,7 +174,9 @@ interface Containers {
 
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @multipartBody
-      body: OpenAI.CreateContainerFileBody;
+      body: {
+        ...OpenAI.CreateContainerFileBody;
+      };
     },
     OpenAI.ContainerFileResource
   >;
