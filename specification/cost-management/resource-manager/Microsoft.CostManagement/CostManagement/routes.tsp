@@ -1,7 +1,9 @@
 // FIXME: Operations in this file are not detected as a resource operation, please confirm the conversion result manually
 
 import "@azure-tools/typespec-azure-core";
+import "@azure-tools/typespec-client-generator-core";
 import "@typespec/rest";
+import "@typespec/versioning";
 import "./models.tsp";
 import "@azure-tools/typespec-azure-resource-manager";
 import "@typespec/openapi";
@@ -10,6 +12,7 @@ using TypeSpec.Rest;
 using TypeSpec.Http;
 using Azure.ResourceManager;
 using TypeSpec.OpenAPI;
+using TypeSpec.Versioning;
 
 namespace Microsoft.CostManagement;
 
@@ -58,6 +61,7 @@ interface BenefitRecommendationsOperationGroup {
    * List of recommendations for purchasing savings plan.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation" "The operation follows the legacy provider routing pattern used by the converted interface."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -104,6 +108,7 @@ interface BenefitUtilizationSummariesOperationGroup {
    * Lists savings plan utilization summaries for the enterprise agreement scope. Supported at grain values: 'Daily' and 'Monthly'.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation" "The operation follows the legacy provider routing pattern used by the converted interface."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -148,6 +153,7 @@ interface BenefitUtilizationSummariesOperationGroup {
    * Lists savings plan utilization summaries for billing profile. Supported at grain values: 'Daily' and 'Monthly'.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation" "The operation follows the legacy provider routing pattern used by the converted interface."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -199,6 +205,7 @@ interface BenefitUtilizationSummariesOperationGroup {
    * Lists the savings plan utilization summaries for daily or monthly grain.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation" "The operation follows the legacy provider routing pattern used by the converted interface."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -242,6 +249,7 @@ interface BenefitUtilizationSummariesOperationGroup {
    * Lists the savings plan utilization summaries for daily or monthly grain.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation" "The operation follows the legacy provider routing pattern used by the converted interface."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -285,6 +293,101 @@ interface BenefitUtilizationSummariesOperationGroup {
     @path
     @segment("savingsPlans")
     savingsPlanId: string,
+
+    ...Azure.ResourceManager.Legacy.Provider,
+  ): BenefitUtilizationSummariesListResult | ErrorResponse;
+
+  /**
+   * Lists the Flex Plan utilization summaries for Daily, Monthly, and FullTerm grain.
+   * For more information, see https://learn.microsoft.com/rest/api/cost-management/.
+   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation" "The operation follows the legacy provider routing pattern used by the converted interface."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "The operation follows the legacy provider routing pattern used by this interface."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "The operation spreads the legacy API version parameter."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "The operation remains in the existing converted interface."
+  @added(Versions.v2026_08_01)
+  @autoRoute
+  @get
+  @action("benefitUtilizationSummaries")
+  @list
+  listByFlexPlanOrder(
+    ...ApiVersionParameter,
+
+    /**
+     * Supports filtering by properties/usageDate.
+     */
+    @query("$filter")
+    $filter?: string,
+
+    /**
+     * Grain.
+     */
+    @query("grainParameter")
+    grainParameter?: FlexPlanGrainParameter,
+
+    /** The provider namespace. */
+    @path
+    @segment("providers")
+    @key
+    providerNamespace: "Microsoft.BillingBenefits",
+
+    /**
+     * Flex plan order ID.
+     */
+    @path
+    @segment("flexPlans")
+    flexPlanOrderId: string,
+
+    ...Azure.ResourceManager.Legacy.Provider,
+  ): BenefitUtilizationSummariesListResult | ErrorResponse;
+
+  /**
+   * Lists the Flex Plan utilization summaries for Daily, Monthly, and FullTerm grain.
+   * For more information, see https://learn.microsoft.com/rest/api/cost-management/.
+   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation" "The operation follows the legacy provider routing pattern used by the converted interface."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "The operation follows the legacy provider routing pattern used by this interface."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "The operation spreads the legacy API version parameter."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "The operation remains in the existing converted interface."
+  @added(Versions.v2026_08_01)
+  @autoRoute
+  @get
+  @action("benefitUtilizationSummaries")
+  @list
+  listByFlexPlanOrderAndTerm(
+    ...ApiVersionParameter,
+
+    /**
+     * Supports filtering by properties/usageDate.
+     */
+    @query("$filter")
+    $filter?: string,
+
+    /**
+     * Grain.
+     */
+    @query("grainParameter")
+    grainParameter?: FlexPlanGrainParameter,
+
+    /** The provider namespace. */
+    @path
+    @segment("providers")
+    @key
+    providerNamespace: "Microsoft.BillingBenefits",
+
+    /**
+     * Flex plan order ID.
+     */
+    @path
+    @segment("flexPlans")
+    flexPlanOrderId: string,
+
+    /**
+     * Flex plan ID, which is the term ID.
+     */
+    @path
+    @segment("terms")
+    flexPlanId: string,
 
     ...Azure.ResourceManager.Legacy.Provider,
   ): BenefitUtilizationSummariesListResult | ErrorResponse;
@@ -526,6 +629,87 @@ interface GenerateBenefitUtilizationSummariesReportOperationGroup {
     @path
     @segment("savingsPlans")
     savingsPlanId: string,
+
+    ...Azure.ResourceManager.Legacy.Provider,
+
+    /**
+     * Async Benefit Utilization Summary report to be created.
+     */
+    @body
+    body: BenefitUtilizationSummariesRequest,
+  ):
+    | BenefitUtilizationSummariesOperationStatus
+    | ArmAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = BenefitUtilizationSummariesOperationStatus>>
+    | CommonTypes.ErrorResponse;
+
+  /**
+   * Triggers generation of a benefit utilization summaries report for the provided Flex Plan order.
+   * For more information, see https://learn.microsoft.com/rest/api/cost-management/.
+   */
+  @added(Versions.v2026_08_01)
+  @autoRoute
+  @action("generateBenefitUtilizationSummariesReport")
+  @post
+  @armResourceCollectionAction
+  generateByFlexPlanOrderId(
+    ...ApiVersionParameter,
+
+    /** The provider namespace. */
+    @path
+    @segment("providers")
+    @key
+    providerNamespace: "Microsoft.BillingBenefits",
+
+    /**
+     * Flex Plan order ID.
+     */
+    @path
+    @segment("flexPlans")
+    flexPlanOrderId: string,
+
+    ...Azure.ResourceManager.Legacy.Provider,
+
+    /**
+     * Async Benefit Utilization Summary report to be created.
+     */
+    @body
+    body: BenefitUtilizationSummariesRequest,
+  ):
+    | BenefitUtilizationSummariesOperationStatus
+    | ArmAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = BenefitUtilizationSummariesOperationStatus>>
+    | CommonTypes.ErrorResponse;
+
+  /**
+   * Triggers generation of a benefit utilization summaries report for the provided Flex Plan order and term.
+   * For more information, see https://learn.microsoft.com/rest/api/cost-management/.
+   */
+  @added(Versions.v2026_08_01)
+  @autoRoute
+  @action("generateBenefitUtilizationSummariesReport")
+  @post
+  @armResourceCollectionAction
+  generateByFlexPlanId(
+    ...ApiVersionParameter,
+
+    /** The provider namespace. */
+    @path
+    @segment("providers")
+    @key
+    providerNamespace: "Microsoft.BillingBenefits",
+
+    /**
+     * Flex Plan order ID.
+     */
+    @path
+    @segment("flexPlans")
+    flexPlanOrderId: string,
+
+    /**
+     * Flex Plan ID, which is the term ID.
+     */
+    @path
+    @segment("terms")
+    flexPlanId: string,
 
     ...Azure.ResourceManager.Legacy.Provider,
 
