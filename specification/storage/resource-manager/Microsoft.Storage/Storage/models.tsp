@@ -5682,6 +5682,13 @@ model LocalUserProperties {
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   isNFSv3Enabled?: boolean;
+
+  /**
+   * Customer-defined key/value labels for identifying the local user. Supports up to 50 entries. Keys must contain at least one non-whitespace character and be at most 128 UTF-8 bytes. Values must be at most 256 UTF-8 bytes.
+   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Local user tags are customer-defined key/value labels with arbitrary keys that the service stores and returns without interpreting their shape."
+  @added(Versions.v2026_12_01)
+  tags?: Record<string>;
 }
 
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"

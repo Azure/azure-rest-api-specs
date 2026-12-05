@@ -1,0 +1,36 @@
+{
+  "parameters": {
+    "accountName": "contosostorage",
+    "api-version": "2026-12-01",
+    "resourceGroupName": "contoso-rg",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "username": "datauploader"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/contoso-rg/providers/Microsoft.Storage/storageAccounts/contosostorage/localUsers/datauploader",
+        "name": "datauploader",
+        "properties": {
+          "homeDirectory": "uploads",
+          "permissionScopes": [
+            {
+              "permissions": "rwc",
+              "resourceName": "incoming",
+              "service": "blob"
+            }
+          ],
+          "sid": "S-1-2-0-125132-153423-36235-1000",
+          "tags": {
+            "client": "contoso-data-platform",
+            "environment": "production"
+          },
+          "userId": 1000
+        },
+        "type": "Microsoft.Storage/storageAccounts/localUsers"
+      }
+    }
+  },
+  "operationId": "LocalUsers_Get",
+  "title": "Get local user with tags"
+}

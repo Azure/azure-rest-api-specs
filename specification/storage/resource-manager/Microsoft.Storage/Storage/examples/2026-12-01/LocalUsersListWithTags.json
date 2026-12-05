@@ -1,0 +1,61 @@
+{
+  "parameters": {
+    "$expand": "tags",
+    "accountName": "contosostorage",
+    "api-version": "2026-12-01",
+    "resourceGroupName": "contoso-rg",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "value": [
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/contoso-rg/providers/Microsoft.Storage/storageAccounts/contosostorage/localUsers/datauploader",
+            "name": "datauploader",
+            "properties": {
+              "homeDirectory": "uploads",
+              "permissionScopes": [
+                {
+                  "permissions": "rwc",
+                  "resourceName": "incoming",
+                  "service": "blob"
+                }
+              ],
+              "sid": "S-1-2-0-125132-153423-36235-1000",
+              "tags": {
+                "client": "contoso-data-platform",
+                "environment": "production"
+              },
+              "userId": 1000
+            },
+            "type": "Microsoft.Storage/storageAccounts/localUsers"
+          },
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/contoso-rg/providers/Microsoft.Storage/storageAccounts/contosostorage/localUsers/analyticsreader",
+            "name": "analyticsreader",
+            "properties": {
+              "homeDirectory": "analytics",
+              "permissionScopes": [
+                {
+                  "permissions": "rl",
+                  "resourceName": "reports",
+                  "service": "blob"
+                }
+              ],
+              "sid": "S-1-2-0-533672-235636-66334-1001",
+              "tags": {
+                "client": "fabrikam-analytics",
+                "environment": "staging"
+              },
+              "userId": 1001
+            },
+            "type": "Microsoft.Storage/storageAccounts/localUsers"
+          }
+        ]
+      }
+    }
+  },
+  "operationId": "LocalUsers_List",
+  "title": "List local users with tags"
+}

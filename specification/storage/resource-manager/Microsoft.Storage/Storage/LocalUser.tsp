@@ -9,6 +9,7 @@ using TypeSpec.Rest;
 using Azure.ResourceManager;
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
+using TypeSpec.Versioning;
 
 namespace Microsoft.Storage;
 /**
@@ -71,6 +72,13 @@ interface LocalUserOperationGroup {
        */
       @query("$include")
       $include?: ListLocalUserIncludeParam;
+
+      /**
+       * Optional. Set to "tags" to include each local user's customer-defined tags in the response.
+       */
+      @added(Versions.v2026_12_01)
+      @query("$expand")
+      $expand?: "tags";
     },
     Response = ArmResponse<LocalUsers>,
     Error = ErrorResponse
