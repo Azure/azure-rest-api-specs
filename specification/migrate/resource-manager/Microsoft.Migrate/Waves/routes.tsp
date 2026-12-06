@@ -13,9 +13,6 @@ import "./WebModels/MigrationEntity/MigrationEntity.tsp";
 import "./WebModels/MigrationEntityGroup/MigrationEntityGroups.tsp";
 import "./WebModels/Tasks/Tasks.tsp";
 import "./WebModels/Tasks/TaskSummary.tsp";
-import "./WebModels/Runbook/Runbook.tsp";
-import "./WebModels/RunbookExecution/RunbookExecution.tsp";
-import "./Common/ArmModels/Artifact.tsp";
 import "./Common/ArmModels/MigrateProject.tsp";
 
 using TypeSpec.Http;
@@ -27,17 +24,6 @@ using OpenAPI;
 
 namespace Microsoft.Migrate;
 
-@doc("Long-running operation headers with status polling available from the August 2026 API version.")
-model WaveLroHeaders<
-  FinalResult extends TypeSpec.Reflection.Model | unknown | void = void
-> {
-  ...ArmLroLocationHeader<FinalResult = FinalResult>;
-  ...ArmAsyncOperationHeader<UrlValue = ResourceLocation<ArmOperationStatus>>;
-  ...Azure.Core.Foundations.RetryAfterHeader;
-}
-
-@@added(WaveLroHeaders.azureAsyncOperation, ApiVersions.v2026_08_01_preview);
-
 @armResourceOperations
 interface MigrateProjects {
   @doc("A long-running resource action.")
@@ -45,8 +31,7 @@ interface MigrateProjects {
   generateWavePlan is ArmResourceActionAsync<
     MigrateProject,
     GenerateWavePlanRequest,
-    GenerateWavePlanResponse,
-    LroHeaders = WaveLroHeaders<GenerateWavePlanResponse>
+    GenerateWavePlanResponse
   >;
 
   @added(ApiVersions.v2026_02_01_preview)
@@ -55,8 +40,7 @@ interface MigrateProjects {
   refreshEntities is ArmResourceActionAsync<
     MigrateProject,
     RefreshEntitiesRequest,
-    RefreshEntitiesResponse,
-    LroHeaders = WaveLroHeaders<RefreshEntitiesResponse>
+    RefreshEntitiesResponse
   >;
 
   @added(ApiVersions.v2026_06_01_preview)
@@ -64,8 +48,7 @@ interface MigrateProjects {
   createWavesFromPlan is ArmResourceActionAsync<
     MigrateProject,
     CreateWavesFromPlanRequest,
-    CreateWavesFromPlanResponse,
-    LroHeaders = WaveLroHeaders<CreateWavesFromPlanResponse>
+    CreateWavesFromPlanResponse
   >;
 
   @added(ApiVersions.v2026_06_01_preview)
@@ -92,8 +75,7 @@ interface MigrateProjects {
   importWavePlan is ArmResourceActionAsync<
     MigrateProject,
     ImportWavePlanRequest,
-    ImportWavePlanResponse,
-    LroHeaders = WaveLroHeaders<ImportWavePlanResponse>
+    ImportWavePlanResponse
   >;
 }
 
@@ -109,10 +91,7 @@ interface Waves {
   listByParent is ArmResourceListByParent<Wave>;
 
   @added(ApiVersions.v2025_03_30_preview)
-  delete is ArmResourceDeleteWithoutOkAsync<
-    Wave,
-    LroHeaders = WaveLroHeaders<FinalResult = void>
-  >;
+  delete is ArmResourceDeleteWithoutOkAsync<Wave>;
 
   @added(ApiVersions.v2025_03_30_preview)
   @doc("Refresh operation to update wave")
@@ -126,14 +105,6 @@ interface MigrationEntities {
   @added(ApiVersions.v2025_03_30_preview)
   create is ArmResourceCreateOrUpdateAsync<MigrationEntity>;
 
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Updates a migration entity.")
-  update is ArmCustomPatchAsync<
-    MigrationEntity,
-    MigrationEntityPatch,
-    LroHeaders = WaveLroHeaders<FinalResult = MigrationEntity>
-  >;
-
   @added(ApiVersions.v2025_03_30_preview)
   get is ArmResourceRead<MigrationEntity>;
 
@@ -141,10 +112,7 @@ interface MigrationEntities {
   listByParent is ArmResourceListByParent<MigrationEntity>;
 
   @added(ApiVersions.v2025_03_30_preview)
-  delete is ArmResourceDeleteWithoutOkAsync<
-    MigrationEntity,
-    LroHeaders = WaveLroHeaders<FinalResult = void>
-  >;
+  delete is ArmResourceDeleteWithoutOkAsync<MigrationEntity>;
 }
 
 @armResourceOperations
@@ -159,10 +127,7 @@ interface MigrationEntityGroups {
   listByParent is ArmResourceListByParent<MigrationEntityGroup>;
 
   @added(ApiVersions.v2025_03_30_preview)
-  delete is ArmResourceDeleteWithoutOkAsync<
-    MigrationEntityGroup,
-    LroHeaders = WaveLroHeaders<FinalResult = void>
-  >;
+  delete is ArmResourceDeleteWithoutOkAsync<MigrationEntityGroup>;
 }
 
 @armResourceOperations
@@ -177,10 +142,7 @@ interface Tasks {
   listByParent is ArmResourceListByParent<Task>;
 
   @added(ApiVersions.v2025_03_30_preview)
-  delete is ArmResourceDeleteWithoutOkAsync<
-    Task,
-    LroHeaders = WaveLroHeaders<FinalResult = void>
-  >;
+  delete is ArmResourceDeleteWithoutOkAsync<Task>;
 
   @added(ApiVersions.v2025_03_30_preview)
   @doc("Retrieves task summary across all tasks in the project.")
@@ -189,192 +151,5 @@ interface Tasks {
     MigrateProject,
     TaskSummaryRequest,
     TaskSummaryResponse
-  >;
-}
-
-@armResourceOperations
-interface Runbooks {
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Creates or updates a runbook.")
-  create is ArmResourceCreateOrUpdateAsync<Runbook>;
-
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Gets a runbook.")
-  get is ArmResourceRead<Runbook>;
-
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Lists runbooks in a migrate project.")
-  listByParent is ArmResourceListByParent<Runbook>;
-
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Deletes a runbook.")
-  delete is ArmResourceDeleteWithoutOkAsync<
-    Runbook,
-    LroHeaders = WaveLroHeaders<FinalResult = void>
-  >;
-
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Starts an execution of the runbook.")
-  @action("execute")
-  execute is ArmResourceActionAsync<
-    Runbook,
-    void,
-    RunbookExecution,
-    LroHeaders = WaveLroHeaders<FinalResult = RunbookExecution>
-  >;
-
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Regenerates the runbook from its current scope and configuration.")
-  @action("regenerate")
-  regenerate is ArmResourceActionAsync<
-    Runbook,
-    void,
-    Runbook,
-    LroHeaders = WaveLroHeaders<FinalResult = Runbook>
-  >;
-
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Generates an upload URL for runbook artifact content.")
-  @action("generateUploadUrl")
-  generateUploadUrl is ArmResourceActionSync<
-    Runbook,
-    ArtifactUploadUrlRequest,
-    ArtifactUploadUrlResponse
-  >;
-
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Generates a download URL for runbook artifact content.")
-  @action("generateDownloadUrl")
-  generateDownloadUrl is ArmResourceActionSync<
-    Runbook,
-    ArtifactDownloadUrlRequest,
-    ArtifactDownloadUrlResponse
-  >;
-
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Validates the runbook input and returns the validated runbook.")
-  @action("validateInput")
-  validateInput is ArmResourceActionAsync<
-    Runbook,
-    void,
-    Runbook,
-    LroHeaders = WaveLroHeaders<FinalResult = Runbook>
-  >;
-
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Adds a step to the runbook.")
-  @action("addStep")
-  addStep is ArmResourceActionAsync<
-    Runbook,
-    RunbookStepAddRequest,
-    Runbook,
-    LroHeaders = WaveLroHeaders<FinalResult = Runbook>
-  >;
-
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Updates a step in the runbook.")
-  @action("updateStep")
-  updateStep is ArmResourceActionAsync<
-    Runbook,
-    RunbookStepUpdateRequest,
-    Runbook,
-    LroHeaders = WaveLroHeaders<FinalResult = Runbook>
-  >;
-
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Deletes a step from the runbook.")
-  @action("deleteStep")
-  deleteStep is ArmResourceActionAsync<
-    Runbook,
-    RunbookStepDeleteRequest,
-    Runbook,
-    LroHeaders = WaveLroHeaders<FinalResult = Runbook>
-  >;
-
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Merges multiple runbook workstreams into one workstream.")
-  @action("mergeWorkstreams")
-  mergeWorkstreams is ArmResourceActionAsync<
-    Runbook,
-    RunbookWorkstreamsMergeRequest,
-    Runbook,
-    LroHeaders = WaveLroHeaders<FinalResult = Runbook>
-  >;
-
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Splits selected steps into a new runbook workstream.")
-  @action("splitWorkstream")
-  splitWorkstream is ArmResourceActionAsync<
-    Runbook,
-    RunbookWorkstreamSplitRequest,
-    Runbook,
-    LroHeaders = WaveLroHeaders<FinalResult = Runbook>
-  >;
-}
-
-@armResourceOperations
-interface RunbookExecutions {
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Gets a runbook execution.")
-  get is ArmResourceRead<RunbookExecution>;
-
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Lists executions of a runbook.")
-  listByParent is ArmResourceListByParent<RunbookExecution>;
-
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Updates a runbook execution.")
-  update is ArmCustomPatchAsync<
-    RunbookExecution,
-    RunbookExecutionPatch,
-    LroHeaders = WaveLroHeaders<FinalResult = RunbookExecution>
-  >;
-
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Generates a download URL for runbook execution artifact content.")
-  @action("generateDownloadUrl")
-  generateDownloadUrl is ArmResourceActionSync<
-    RunbookExecution,
-    ArtifactDownloadUrlRequest,
-    ArtifactDownloadUrlResponse
-  >;
-
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Generates an upload URL for runbook execution artifact content.")
-  @action("generateUploadUrl")
-  generateUploadUrl is ArmResourceActionSync<
-    RunbookExecution,
-    ArtifactUploadUrlRequest,
-    ArtifactUploadUrlResponse
-  >;
-
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Performs an action on the runbook execution.")
-  @action("performAction")
-  performAction is ArmResourceActionAsync<
-    RunbookExecution,
-    RunbookExecutionActionRequest,
-    RunbookExecution,
-    LroHeaders = WaveLroHeaders<FinalResult = RunbookExecution>
-  >;
-
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Updates the status of a step in the runbook execution.")
-  @action("updateStepStatus")
-  updateStepStatus is ArmResourceActionAsync<
-    RunbookExecution,
-    RunbookExecutionActionRequest,
-    RunbookExecution,
-    LroHeaders = WaveLroHeaders<FinalResult = RunbookExecution>
-  >;
-
-  @added(ApiVersions.v2026_08_01_preview)
-  @doc("Provides an approval decision for a step in the runbook execution.")
-  @action("provideApproval")
-  provideApproval is ArmResourceActionAsync<
-    RunbookExecution,
-    RunbookExecutionActionRequest,
-    RunbookExecution,
-    LroHeaders = WaveLroHeaders<FinalResult = RunbookExecution>
   >;
 }
