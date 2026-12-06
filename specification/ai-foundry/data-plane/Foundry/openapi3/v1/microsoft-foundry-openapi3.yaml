@@ -42577,7 +42577,7 @@ components:
               format: uri
             - type: 'null'
           description: A URI pointing to additional failure context, when supplied by the runtime. It is not an operation-monitor or artifact-download URI.
-      description: Stored job-level failure diagnostics returned inside a successful job-resource response. This is a direct error object, not the HTTP error response (`TrainingJobsErrorResponse`), although both use the same camel-case `innerError` nesting. The fields follow the existing resource wire contract, including `referenceCode`. Some stored diagnostics are incomplete. Missing or null diagnostic fields do not change a Failed execution outcome. Internal debug information is not part of this contract.
+      description: Stored job-level failure diagnostics returned inside a successful job-resource response. This is a direct error object with `innerError` at the top level. It is not the HTTP error response (`TrainingJobsErrorResponse`), which carries the same nested codes inside its `InnerError` additional information entry. The fields follow the existing resource wire contract, including `referenceCode`. Some stored diagnostics are incomplete. Missing or null diagnostic fields do not change a Failed execution outcome. Internal debug information is not part of this contract.
     CommandJobInnerError:
       type: object
       properties:
@@ -42591,7 +42591,7 @@ components:
             - $ref: '#/components/schemas/CommandJobInnerError'
             - type: 'null'
           description: A further nested diagnostic code, when recorded.
-      description: Nested diagnostic codes, used by the job resource's stored error and by the HTTP error response. The JSON spelling is `innerError` at each nested level. Each level is more specific than its parent; use the deepest code you recognize.
+      description: Nested diagnostic codes used by the job resource's stored error. The HTTP error response uses the same shape for the `info.value` of its `InnerError` additional information entry. The JSON spelling is `innerError` at each nested level. Each level is more specific than its parent; use the deepest code you recognize.
     CommandJobLimits:
       type: object
       required:
@@ -94047,7 +94047,7 @@ components:
       properties:
         code:
           type: string
-          description: A server-defined error code. For training job service errors this is a general classification such as `UserError`; inspect `innerError` for more specific codes. Codes are extensible.
+          description: A server-defined error code. For training job service errors this is a general classification such as `UserError`; the specific code is in the `InnerError` entry of `additionalInfo`. Codes are extensible.
         message:
           type: string
           description: A human-readable description of the error, intended for developers. Do not parse it for programmatic handling.
@@ -94063,17 +94063,26 @@ components:
                 $ref: '#/components/schemas/TrainingJobsError'
             - type: 'null'
           description: Related errors, when available.
-        innerError:
-          anyOf:
-            - $ref: '#/components/schemas/CommandJobInnerError'
-            - type: 'null'
-          description: More specific nested error codes, when available. Use the deepest code you recognize.
-        referenceCode:
-          anyOf:
-            - type: string
-            - type: 'null'
-          description: A service-defined reference that classifies the failure, when available. Tolerate unrecognized values.
+        additionalInfo:
+          type: array
+          items:
+            $ref: '#/components/schemas/TrainingJobsErrorAdditionalInfo'
+          description: Additional structured information about the error, when available. The entry whose `type` is `InnerError` carries the specific error code at `info.value.code`, with more specific codes nested in `info.value.innerError`; use the deepest code you recognize. Other entries, such as `Correlation`, carry diagnostic values to include in support requests.
       description: Error details for a failed training_jobs request.
+    TrainingJobsErrorAdditionalInfo:
+      type: object
+      required:
+        - type
+        - info
+      properties:
+        type:
+          type: string
+          description: The kind of additional information, such as `InnerError` or `Correlation`. Types are extensible; ignore types you don't recognize.
+        info:
+          type: object
+          additionalProperties: {}
+          description: The additional information. The service wraps the value in a `value` property. For the `InnerError` type, `info.value` has the nested `code` and `innerError` shape of `CommandJobInnerError`.
+      description: Additional structured information about a failed training_jobs request.
     TrainingJobsErrorResponse:
       type: object
       required:
@@ -94082,7 +94091,7 @@ components:
         error:
           $ref: '#/components/schemas/TrainingJobsError'
           description: The error details.
-      description: 'The HTTP error response for the training_jobs operations. Errors from the training job service use the Azure Machine Learning error format: `error.code` is a general classification such as `UserError`, and more specific codes are nested in `error.innerError`. Gateway-generated errors can contain only `code` and `message`. Tolerate additional properties.'
+      description: 'The HTTP error response for the training_jobs operations. Errors from the training job service use the Azure Resource Manager error format: `error.code` is a general classification such as `UserError`, and the specific code is in the `additionalInfo` entry whose `type` is `InnerError`, at `info.value.code`, with more specific codes nested in `info.value.innerError`. Gateway-generated errors can contain only `code` and `message`. Tolerate additional properties and unrecognized additional information types.'
     TreatmentEffectType:
       anyOf:
         - type: string

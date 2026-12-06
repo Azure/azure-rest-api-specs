@@ -372,7 +372,7 @@ union CommandJobStatus {
   Canceled: "Canceled",
 }
 
-@doc("Stored job-level failure diagnostics returned inside a successful job-resource response. This is a direct error object, not the HTTP error response (`TrainingJobsErrorResponse`), although both use the same camel-case `innerError` nesting. The fields follow the existing resource wire contract, including `referenceCode`. Some stored diagnostics are incomplete. Missing or null diagnostic fields do not change a Failed execution outcome. Internal debug information is not part of this contract.")
+@doc("Stored job-level failure diagnostics returned inside a successful job-resource response. This is a direct error object with `innerError` at the top level. It is not the HTTP error response (`TrainingJobsErrorResponse`), which carries the same nested codes inside its `InnerError` additional information entry. The fields follow the existing resource wire contract, including `referenceCode`. Some stored diagnostics are incomplete. Missing or null diagnostic fields do not change a Failed execution outcome. Internal debug information is not part of this contract.")
 model CommandJobError {
   @doc("Server-defined failure classification, or null if it was not recorded. Codes are extensible; use recognized codes for programmatic handling, not message text.")
   code: string | null;
@@ -396,7 +396,7 @@ model CommandJobError {
   detailsUri?: url | null;
 }
 
-@doc("Nested diagnostic codes, used by the job resource's stored error and by the HTTP error response. The JSON spelling is `innerError` at each nested level. Each level is more specific than its parent; use the deepest code you recognize.")
+@doc("Nested diagnostic codes used by the job resource's stored error. The HTTP error response uses the same shape for the `info.value` of its `InnerError` additional information entry. The JSON spelling is `innerError` at each nested level. Each level is more specific than its parent; use the deepest code you recognize.")
 model CommandJobInnerError {
   @doc("A more specific server-defined diagnostic code, when recorded.")
   code?: string | null;
@@ -406,7 +406,7 @@ model CommandJobInnerError {
 }
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "HTTP error envelope, named like the shared ApiErrorResponse; .NET reports failures through RequestFailedException."
-@doc("The HTTP error response for the training_jobs operations. Errors from the training job service use the Azure Machine Learning error format: `error.code` is a general classification such as `UserError`, and more specific codes are nested in `error.innerError`. Gateway-generated errors can contain only `code` and `message`. Tolerate additional properties.")
+@doc("The HTTP error response for the training_jobs operations. Errors from the training job service use the Azure Resource Manager error format: `error.code` is a general classification such as `UserError`, and the specific code is in the `additionalInfo` entry whose `type` is `InnerError`, at `info.value.code`, with more specific codes nested in `info.value.innerError`. Gateway-generated errors can contain only `code` and `message`. Tolerate additional properties and unrecognized additional information types.")
 @error
 model TrainingJobsErrorResponse {
   @doc("The error details.")
@@ -415,7 +415,7 @@ model TrainingJobsErrorResponse {
 
 @doc("Error details for a failed training_jobs request.")
 model TrainingJobsError {
-  @doc("A server-defined error code. For training job service errors this is a general classification such as `UserError`; inspect `innerError` for more specific codes. Codes are extensible.")
+  @doc("A server-defined error code. For training job service errors this is a general classification such as `UserError`; the specific code is in the `InnerError` entry of `additionalInfo`. Codes are extensible.")
   code: string;
 
   @doc("A human-readable description of the error, intended for developers. Do not parse it for programmatic handling.")
@@ -427,11 +427,17 @@ model TrainingJobsError {
   @doc("Related errors, when available.")
   details?: TrainingJobsError[] | null;
 
-  @doc("More specific nested error codes, when available. Use the deepest code you recognize.")
-  innerError?: CommandJobInnerError | null;
+  @doc("Additional structured information about the error, when available. The entry whose `type` is `InnerError` carries the specific error code at `info.value.code`, with more specific codes nested in `info.value.innerError`; use the deepest code you recognize. Other entries, such as `Correlation`, carry diagnostic values to include in support requests.")
+  additionalInfo?: TrainingJobsErrorAdditionalInfo[];
+}
 
-  @doc("A service-defined reference that classifies the failure, when available. Tolerate unrecognized values.")
-  referenceCode?: string | null;
+@doc("Additional structured information about a failed training_jobs request.")
+model TrainingJobsErrorAdditionalInfo {
+  @doc("The kind of additional information, such as `InnerError` or `Correlation`. Types are extensible; ignore types you don't recognize.")
+  type: string;
+
+  @doc("The additional information. The service wraps the value in a `value` property. For the `InnerError` type, `info.value` has the nested `code` and `innerError` shape of `CommandJobInnerError`.")
+  info: Record<unknown>;
 }
 
 #suppress "@azure-tools/typespec-azure-core/no-string-discriminator" "Use an extensible union instead of a plain string"
