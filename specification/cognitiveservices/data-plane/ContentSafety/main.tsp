@@ -46,6 +46,9 @@ enum Versions {
   v2026_09_01_preview: "2026-09-01-preview",
 
   @doc("Public preview that evolves Unified Moderate to canonical Agent Hooks context evaluation while preserving previously released contracts.")
-  @Azure.Core.previewVersion
   v2026_10_15_preview: "2026-10-15-preview",
+
+  @doc("Public preview that adds optional category descriptions to text analysis.")
+  @Azure.Core.previewVersion
+  v2027_02_01_preview: "2027-02-01-preview",
 }

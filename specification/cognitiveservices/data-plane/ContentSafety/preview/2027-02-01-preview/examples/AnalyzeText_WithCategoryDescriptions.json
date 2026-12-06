@@ -1,0 +1,40 @@
+{
+  "title": "Analyze Text with category descriptions",
+  "operationId": "TextOperations_AnalyzeText",
+  "parameters": {
+    "api-version": "2027-02-01-preview",
+    "body": {
+      "text": "This is text example",
+      "includeCategoryDescriptions": true
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "blocklistsMatch": [],
+        "categoriesAnalysis": [
+          {
+            "category": "Hate",
+            "severity": 0,
+            "description": "Content that attacks or discriminates against people based on protected attributes."
+          },
+          {
+            "category": "SelfHarm",
+            "severity": 0,
+            "description": "Content related to actions intended to hurt or kill oneself."
+          },
+          {
+            "category": "Sexual",
+            "severity": 0,
+            "description": "Content related to anatomy, romantic relationships, and sexual acts."
+          },
+          {
+            "category": "Violence",
+            "severity": 0,
+            "description": "Content related to physical actions intended to hurt, injure, or kill."
+          }
+        ]
+      }
+    }
+  }
+}

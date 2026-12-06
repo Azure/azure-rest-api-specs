@@ -3,7 +3,7 @@ import "./main.tsp";
 
 using Azure.ClientGenerator.Core;
 
-@TypeSpec.Versioning.useDependency(ContentSafety.Versions.v2026_10_15_preview)
+@TypeSpec.Versioning.useDependency(ContentSafety.Versions.v2027_02_01_preview)
 namespace Customizations;
 
 @client({

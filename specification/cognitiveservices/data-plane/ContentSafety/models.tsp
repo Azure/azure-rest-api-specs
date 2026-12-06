@@ -83,6 +83,10 @@ model AnalyzeTextOptions {
 
   @doc("This refers to the type of text analysis output. If no value is assigned, the default value will be \"FourSeverityLevels\".")
   outputType?: AnalyzeTextOutputType = AnalyzeTextOutputType.FourSeverityLevels;
+
+  @doc("When set to true, each category analysis result can include a description of the category. When omitted or set to false, descriptions are not returned.")
+  @added(ContentSafety.Versions.v2027_02_01_preview)
+  includeCategoryDescriptions?: boolean;
 }
 
 @doc("The text analysis response.")
@@ -116,6 +120,10 @@ model TextCategoriesAnalysis {
 
   @doc("The value increases with the severity of the input content. The value of this field is determined by the output type specified in the request. The output type could be ‘FourSeverityLevels’ or ‘EightSeverity Levels’, and the output value can be 0, 2, 4, 6 or 0, 1, 2, 3, 4, 5, 6, or 7.")
   severity?: int32;
+
+  @doc("A description of the category. Returned only when includeCategoryDescriptions is set to true in the request.")
+  @added(ContentSafety.Versions.v2027_02_01_preview)
+  description?: string;
 }
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
