@@ -53,7 +53,7 @@ model ArtifactListResult {
 
 /** Raw file bytes and representation headers, streamed through the service. */
 @added(QuantumWorkspaceAPIVersion.v2026_11_01_preview)
-model JobFileResult {
+model JobArtifactContentResult {
   /** The file was read successfully. */
   @statusCode
   statusCode: 200;

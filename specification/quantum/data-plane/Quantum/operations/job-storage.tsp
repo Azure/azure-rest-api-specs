@@ -51,7 +51,7 @@ interface JobStorage {
       @path(#{ allowReserved: true })
       path: string;
     },
-    JobFileResult,
+    JobArtifactContentResult,
     DefaultServiceTraits
   >;
 }
