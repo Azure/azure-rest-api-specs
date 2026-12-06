@@ -22,6 +22,10 @@ namespace Azure.AI.ProjectsInternal {
     data_generation_jobs_v1_preview: "DataGenerationJobs=V1Preview",
     models_v1_preview: "Models=V1Preview",
     model_router_controls_v1_preview: "ModelRouterControls=V1Preview",
+
+    @removed(Versions.v1)
+    rank_v1_preview: "Rank=V1Preview",
+
     finetuning_sessions_v1_preview: "FineTuningSessions=V1Preview",
 
     /** The Foundry command training jobs V1 preview feature opt-in. */
@@ -30,6 +34,9 @@ namespace Azure.AI.ProjectsInternal {
     /** Session compute primitives preview (compute, exec, logs, ports and egress policy on hosted agent sessions). */
     @removed(Versions.v1)
     session_compute_v1_preview: "SessionCompute=V1Preview",
+
+    /** Connection authorizations preview: get, grant, and revoke a user's authorization of a connection for an agent. */
+    connection_authorizations_v1_preview: "ConnectionAuthorizations=V1Preview",
   }
 }
 
@@ -128,6 +135,9 @@ namespace Azure.AI.Projects {
 
     @removed(Versions.v1)
     container_agents_v1_preview: "ContainerAgents=V1Preview",
+
+    /** Egress credential rules for hosted agents. */
+    egress_credential_rules_v1_preview: "EgressCredentialRules=V1Preview",
 
     /** The Microsoft Copilot V1 preview feature opt-in. */
     microsoft_copilot_v1_preview: "MicrosoftCopilot=V1Preview",
