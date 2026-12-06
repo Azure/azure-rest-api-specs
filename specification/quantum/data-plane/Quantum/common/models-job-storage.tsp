@@ -64,7 +64,7 @@ model JobFileResult {
 
   /** The length of the returned file contents in bytes. */
   @header("Content-Length")
-  contentLength: int64;
+  contentLength?: int64;
 
   /** The quoted entity tag of the returned file revision. */
   @header("ETag")
@@ -72,13 +72,9 @@ model JobFileResult {
 
   /** The HTTP date when the file was last modified. */
   @header("Last-Modified")
-  lastModified: string;
+  lastModified?: string;
 
   /** The content encoding, when the stored file is encoded. */
   @header("Content-Encoding")
   contentEncoding?: string;
-
-  /** Prevents caching of job data. */
-  @header("Cache-Control")
-  cacheControl: "no-store";
 }
