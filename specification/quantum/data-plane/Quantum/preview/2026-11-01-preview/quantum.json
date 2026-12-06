@@ -849,11 +849,7 @@
               },
               "ETag": {
                 "type": "string",
-                "description": "The quoted entity tag of the returned file revision."
-              },
-              "Last-Modified": {
-                "type": "string",
-                "description": "The HTTP date when the file was last modified."
+                "description": "An opaque entity tag for the returned content."
               }
             }
           },
@@ -1667,6 +1663,10 @@
         }
       }
     },
+    "Azure.Core.eTag": {
+      "type": "string",
+      "description": "The ETag (or entity tag) HTTP response header is an identifier for a specific version of a resource.\nIt lets caches be more efficient and save bandwidth, as a web server does not need to resend a full response if the content was not changed.\n\nIt is a string of ASCII characters placed between double quotes, like \"675af34563dc-tr34\"."
+    },
     "CostEstimate": {
       "type": "object",
       "description": "The job cost billed by the provider. The final cost on your bill might be slightly different due to added taxes and currency conversion rates.",
@@ -1955,6 +1955,10 @@
         "id": {
           "type": "string",
           "description": "The hierarchical artifact-relative path, such as diagnostics/logs/run.txt.\nUse this value as the path parameter when retrieving the artifact."
+        },
+        "etag": {
+          "$ref": "#/definitions/Azure.Core.eTag",
+          "description": "An opaque entity tag that changes when the artifact's content changes."
         }
       },
       "required": [

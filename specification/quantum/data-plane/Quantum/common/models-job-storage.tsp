@@ -37,6 +37,9 @@ model JobArtifact {
    * Use this value as the path parameter when retrieving the artifact.
    */
   id: string;
+
+  /** An opaque entity tag that changes when the artifact's content changes. */
+  etag?: Azure.Core.eTag;
 }
 
 /** A page of customer-readable artifact references. */
@@ -66,13 +69,9 @@ model JobArtifactContentResult {
   @header("Content-Length")
   contentLength?: int64;
 
-  /** The quoted entity tag of the returned file revision. */
+  /** An opaque entity tag for the returned content. */
   @header("ETag")
-  eTag: string;
-
-  /** The HTTP date when the file was last modified. */
-  @header("Last-Modified")
-  lastModified?: string;
+  eTag?: Azure.Core.eTag;
 
   /** The content encoding, when the stored file is encoded. */
   @header("Content-Encoding")
