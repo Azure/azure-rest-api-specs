@@ -116,6 +116,14 @@ op listLedgerEntries is ConfidentialLedgerCommon.LedgerOperation<
      */
     @query("tag")
     tag?: string;
+
+    /**
+     * If true, pending entries are included in the result. If omitted or false,
+     * only committed entries are returned.
+     */
+    @added(Versions.v2027_02_01_preview)
+    @query("includePending")
+    includePending?: boolean;
   },
   PagedLedgerEntries
 >;
