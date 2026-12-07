@@ -20,7 +20,7 @@ import { byDate, invert } from "../../../shared/src/sort.ts";
 import { TYPESPEC_SUPPRESSIONS_APPROVED_LABEL } from "../label.ts";
 import {
   TYPESPEC_SUPPRESSIONS_APPROVERS_POLICY_URL,
-  TYPESPEC_SUPPRESSIONS_REVIEWERS,
+  TYPESPEC_SUPPRESSIONS_REVIEW_GUIDANCE,
 } from "./review-guidance.ts";
 
 import { createHash } from "node:crypto";
@@ -354,7 +354,7 @@ export function renderSuppressionsCommentBody(
   const summaryParts = [approvalState, pluralize(totalCount, "suppression")];
   const approvalGuidance = isApproved
     ? `The <code>${TYPESPEC_SUPPRESSIONS_APPROVED_LABEL}</code> label has been applied.`
-    : `Ask ${TYPESPEC_SUPPRESSIONS_REVIEWERS} to review each rule, source location, and justification. They can apply <code>${TYPESPEC_SUPPRESSIONS_APPROVED_LABEL}</code> only if every suppression has a compelling justification and no reasonable alternative.`;
+    : `${TYPESPEC_SUPPRESSIONS_REVIEW_GUIDANCE} The reviewer can apply <code>${TYPESPEC_SUPPRESSIONS_APPROVED_LABEL}</code> only if every suppression has a compelling justification and no reasonable alternative.`;
 
   const sectionLines = [
     `## ${TYPESPEC_SUPPRESSIONS_SECTION_TITLE}`,

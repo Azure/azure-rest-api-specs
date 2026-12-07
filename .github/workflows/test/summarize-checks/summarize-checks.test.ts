@@ -937,10 +937,10 @@ describe("Summarize Checks Unit Tests", () => {
       expect(comment).toContain("typespec-suppressions-approved");
       const suppressionStep = rows(comment)?.find((row) => row[0] === "TypeSpec suppressions")?.[2];
       expect(suppressionStep).toContain(
-        "ARM API reviewer (`arm-api-reviewers`) for management-plane (ARM) PRs",
+        "For management-plane (ARM) PRs, include these suppressions in the ARM review.",
       );
       expect(suppressionStep).toContain(
-        "data-plane API reviewer (`azure-data-plane-api-reviewers`) for data-plane PRs",
+        "For data-plane PRs, ask a data-plane API reviewer (`azure-data-plane-api-reviewers`) to review them.",
       );
       expect(status.result).toBe("FAILURE");
     });
@@ -951,8 +951,12 @@ describe("Summarize Checks Unit Tests", () => {
       });
 
       expect(comment).toContain("If the check reports suppressions requiring approval");
-      expect(comment).toContain("ARM API reviewer (`arm-api-reviewers`)");
-      expect(comment).toContain("data-plane API reviewer (`azure-data-plane-api-reviewers`)");
+      expect(comment).toContain(
+        "For management-plane (ARM) PRs, include these suppressions in the ARM review.",
+      );
+      expect(comment).toContain(
+        "For data-plane PRs, ask a data-plane API reviewer (`azure-data-plane-api-reviewers`) to review them.",
+      );
       expect(comment).toContain("If the check failed for another reason");
     });
 

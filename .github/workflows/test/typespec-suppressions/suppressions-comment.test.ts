@@ -156,9 +156,11 @@ describe("renderSuppressionsCommentBody", () => {
 
     expect(body).toContain("## TypeSpec suppressions requiring review");
     expect(body).toContain("Suppressions are strongly discouraged");
-    expect(body).toContain("ARM API reviewer (`arm-api-reviewers`) for management-plane (ARM) PRs");
     expect(body).toContain(
-      "data-plane API reviewer (`azure-data-plane-api-reviewers`) for data-plane PRs",
+      "For management-plane (ARM) PRs, include these suppressions in the ARM review.",
+    );
+    expect(body).toContain(
+      "For data-plane PRs, ask a data-plane API reviewer (`azure-data-plane-api-reviewers`) to review them.",
     );
     expect(body).toContain(
       "https://github.com/Azure/azure-rest-api-specs/blob/main/.github/protected-labels.yml",

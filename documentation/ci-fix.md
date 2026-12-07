@@ -396,12 +396,12 @@ suppression, prefer fixing the underlying issue:
    string explaining why the rule cannot be satisfied; suppressions with no
    justification are flagged.
 3. **If the suppression is legitimate and requires approval**, ask the
-   appropriate API reviewer: an ARM API reviewer (`arm-api-reviewers`) for
-   management-plane (ARM) PRs, or a data-plane API reviewer
-   (`azure-data-plane-api-reviewers`) for data-plane PRs. The reviewer can
-   apply the `typespec-suppressions-approved` label after reviewing every
-   justification. The [protected-label policy](../.github/protected-labels.yml)
-   lists all authorized teams and users. The `TypeSpec Suppressions` check remains
+   suppressions as part of the ARM review for management-plane (ARM) PRs. For
+   data-plane PRs, ask a data-plane API reviewer
+   (`azure-data-plane-api-reviewers`) to review them. The reviewer can apply the
+   `typespec-suppressions-approved` label after reviewing every justification.
+   The [protected-label policy](../.github/protected-labels.yml) lists all
+   authorized teams and users. The `TypeSpec Suppressions` check remains
    blocking until the suppression is resolved or the label is applied.
 
 ### Reproduce locally

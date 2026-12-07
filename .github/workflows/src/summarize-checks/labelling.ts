@@ -25,7 +25,7 @@ import {
 } from "../label.ts";
 import {
   TYPESPEC_SUPPRESSIONS_APPROVERS_POLICY_URL,
-  TYPESPEC_SUPPRESSIONS_REVIEWERS,
+  TYPESPEC_SUPPRESSIONS_REVIEW_GUIDANCE,
 } from "../typespec-suppressions/review-guidance.ts";
 import { brchTsg, diagramTsg, notReadyForArmReviewReason, wrapInArmReviewMessage } from "./tsgs.ts";
 
@@ -1193,7 +1193,7 @@ const rulesPri1TypeSpecSuppressions = [
     anyRequiredLabels: [TYPESPEC_SUPPRESSIONS_APPROVED_LABEL],
     name: "TypeSpec suppressions",
     awaitingReview: true,
-    nextStep: `Ask ${TYPESPEC_SUPPRESSIONS_REVIEWERS} to review and approve the suppressions.`,
+    nextStep: `${TYPESPEC_SUPPRESSIONS_REVIEW_GUIDANCE} The reviewer can apply the approval label if every justification is acceptable.`,
     troubleshootingGuide: renderMarkdownDoc([
       `This PR introduced or changed TypeSpec suppressions that require review.`,
       paragraph(
