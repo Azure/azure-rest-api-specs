@@ -18,13 +18,13 @@ namespace Azure.AI.ProjectsInternal {
     rtc_call_sdp_create: "rtc.call.sdp.create",
   }
 
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   union VoiceAgentLiveClientEventTypeExtension {
     rtc_call_sdp_create: "rtc.call.sdp.create",
     session_avatar_connect: "session.avatar.connect",
   }
 
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   union VoiceAgentLiveServerEventTypeExtension {
     rtc_call_sdp_created: "rtc.call.sdp.created",
     session_avatar_configured: "session.avatar.configured",
@@ -1166,14 +1166,14 @@ namespace Azure.AI.Projects {
 
   #suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Expose the native Live client event union in OpenAPI."
   @doc("A client event sent over a GPT Live voice-agent WebSocket.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   union VoiceAgentLiveClientEvent {
     native: OpenAI.LiveClientEvent,
   }
 
   #suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Expose the native Live server event union in OpenAPI."
   @doc("A server event received over a GPT Live voice-agent WebSocket.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   union VoiceAgentLiveServerEvent {
     native: OpenAI.LiveServerEvent,
   }
@@ -1184,7 +1184,7 @@ namespace Azure.AI.Projects {
   alias VoiceAgentLiveServerEventTypeExtension = Azure.AI.ProjectsInternal.VoiceAgentLiveServerEventTypeExtension;
 
   @doc("Foundry members added to the native Live client-event discriminator.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   union VoiceAgentLiveClientEventTypeExtensions {
     @doc("The Foundry Live client-event kinds.")
     voice_agent: VoiceAgentLiveClientEventTypeExtension,
@@ -1197,7 +1197,7 @@ namespace Azure.AI.Projects {
   );
 
   @doc("Foundry members added to the native Live server-event discriminator.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   union VoiceAgentLiveServerEventTypeExtensions {
     @doc("The Foundry Live server-event kinds.")
     voice_agent: VoiceAgentLiveServerEventTypeExtension,
@@ -1214,7 +1214,6 @@ namespace Azure.AI.Projects {
     Foundry creates the session from the agent definition and uses only this offer.
     """)
   @usage(VoiceAgentClientEventUsage)
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveClientEventRtcCallSdpCreate
     extends OpenAI.LiveClientEvent {
     @doc("The event type. Always `rtc.call.sdp.create`.")
@@ -1229,7 +1228,6 @@ namespace Azure.AI.Projects {
 
   @doc("The `rtc.call.sdp.created` Live server event: the SDP answer for a `transport=webrtc` session. `session.started` follows.")
   @usage(VoiceAgentServerEventUsage)
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveServerEventRtcCallSdpCreated
     extends OpenAI.LiveServerEvent {
     @doc("The event type. Always `rtc.call.sdp.created`.")
@@ -1337,7 +1335,6 @@ namespace Azure.AI.Projects {
   );
 
   @doc("Live session resource reported to Foundry clients. GPT Live runs native client delegation for foundry_managed_agent sessions; Foundry reports the effective owner.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveSessionResource {
     ...OmitProperties<OpenAI.LiveSessionResourceParam, "delegation" | "audio">;
 
@@ -1348,11 +1345,11 @@ namespace Azure.AI.Projects {
     delegation?: VoiceAgentLiveDelegation | null;
 
     @doc("The session's avatar settings as the voice service applies them, when the agent has an avatar.")
+    @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
     avatar?: VoiceAgentSessionAvatarConfig;
   }
 
   @doc("Live delegation trigger metadata reported to Foundry clients. This object contains metadata, not the task text.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveDelegationItem {
     ...OmitProperties<OpenAI.LiveDelegationItem, "target">;
 

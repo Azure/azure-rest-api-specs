@@ -25,8 +25,9 @@ const VoiceAgentRequiredPreview = #{
   required_previews: #[AgentDefinitionOptInKeys.voice_agents_v1_preview],
 };
 
-// Generally available voice-agent surfaces that accept a preview-only value or variant: GPT Live (`sub_protocol: live`),
-// Handoff (inline subagents), and SIP telephony. Requests that use those values must send `VoiceAgents=V1Preview`.
+// Generally available voice-agent surfaces that accept a preview-only value or variant: Handoff (inline subagents), SIP
+// telephony, and the GPT Live avatar, noise reduction, and echo cancellation. Requests that use those values must send
+// `VoiceAgents=V1Preview`.
 const VoiceAgentConditionalPreview = #{
   conditional_previews: #[AgentDefinitionOptInKeys.voice_agents_v1_preview],
 };
@@ -128,7 +129,6 @@ model VoiceAgentBaseDefinition extends AgentDefinition {
 }
 
 @doc("Voice protocol; realtime includes cascaded models.")
-@extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
 union VoiceAgentSubProtocol {
   realtime: "realtime",
   live: "live",
@@ -212,7 +212,6 @@ model VoiceAgentDefinition extends VoiceAgentBaseDefinition {
   managed speech-to-speech experience using a GPT Live model. Establish Live voice sessions through
   `GET /agents/{agent_name}/endpoint/protocols/voice/live/sessions`. Every create or update produces a new immutable version.
   """)
-@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentLiveDefinition extends VoiceAgentBaseDefinition {
   @doc("Selects the Live protocol.")
   sub_protocol: VoiceAgentSubProtocol.live;
@@ -240,16 +239,17 @@ model VoiceAgentLiveDefinition extends VoiceAgentBaseDefinition {
     """)
   delegation?: VoiceAgentLiveDelegation;
 
-  @doc("Optional avatar configuration.")
+  @doc("Optional avatar configuration. The avatar is in preview and requires `VoiceAgents=V1Preview`.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   avatar?: VoiceAgentAvatarConfig;
 }
 
 @doc("Live audio settings: the native startup audio format and voice, plus input processing that the voice service applies.")
-@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentLiveAudioConfig {
   ...OpenAI.LiveInitialSessionAudioParam;
 
-  @doc("Input noise reduction and echo cancellation.")
+  @doc("Input noise reduction and echo cancellation. They are in preview and require `VoiceAgents=V1Preview`.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   input?: VoiceAgentLiveAudioInputConfig;
 }
 
@@ -272,14 +272,12 @@ model VoiceAgentLiveAudioInputConfig {
 
 @doc("Who handles delegated work for a Live voice agent.")
 @discriminator("type")
-@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentLiveDelegation {
   @doc("The delegation owner.")
   type: VoiceAgentLiveDelegationType;
 }
 
 @doc("Supported owners of work delegated by a Live voice agent.")
-@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 union VoiceAgentLiveDelegationType {
   @doc("The application handles delegated work.")
   client: "client",
@@ -292,21 +290,18 @@ union VoiceAgentLiveDelegationType {
 }
 
 @doc("Delegates work to the application using native client delegation.")
-@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentLiveClientDelegation extends VoiceAgentLiveDelegation {
   ...OmitProperties<OpenAI.LiveClientDelegationParam, "type">;
   type: VoiceAgentLiveDelegationType.client;
 }
 
 @doc("Delegates work to a Responses backend using native Responses settings.")
-@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentLiveResponsesDelegation extends VoiceAgentLiveDelegation {
   ...OmitProperties<OpenAI.LiveResponsesDelegationParam, "type">;
   type: VoiceAgentLiveDelegationType.responses;
 }
 
 @doc("Delegates to a same-project prompt agent using native client delegation. Requires [thinking] and/or [commentary] output sections.")
-@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentLiveManagedAgentDelegation extends VoiceAgentLiveDelegation {
   @doc("Canonical delegation type; legacy managed_prompt_agent values are returned as foundry_managed_agent.")
   type: VoiceAgentLiveDelegationType.foundry_managed_agent;

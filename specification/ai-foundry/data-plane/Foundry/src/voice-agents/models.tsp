@@ -4,7 +4,6 @@ import "@azure-tools/typespec-azure-core";
 import "../agents/models.tsp";
 import "./agents.tsp";
 import "./handoff.tsp";
-import "./openai-preview-models.tsp";
 
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
@@ -168,7 +167,6 @@ namespace Azure.AI.Projects {
   // ---------------------------------------------------------------------------
 
   @doc("Persisted guidance accepted by Live. The service populates commentary, thinking, or both. Agent delegation section markers are removed before storage.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveDelegationResultItem {
     @doc("Guidance for Live to communicate to the user.")
     commentary?: string;
@@ -178,7 +176,6 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Delegation owner. Foundry agent targets use native client delegation upstream.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   union VoiceAgentLiveDelegationTarget {
     string,
     responses: "responses",
@@ -187,7 +184,6 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Persisted delegation outcome, not speech or playback status.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   union VoiceAgentLiveDelegationStatus {
     string,
     in_progress: "in_progress",
@@ -198,7 +194,6 @@ namespace Azure.AI.Projects {
   }
 
   @doc("A Live session persisted when effective store is true. Uses voice-conversation lifecycle and retention; items are retrieved separately.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveConversation {
     ...OmitProperties<VoiceConversation, "usage">;
 
@@ -207,7 +202,6 @@ namespace Azure.AI.Projects {
   }
 
   @doc("The kind of a persisted Live conversation item.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   union VoiceAgentLiveConversationItemType {
     string,
     input: "input",
@@ -217,7 +211,6 @@ namespace Azure.AI.Projects {
 
   @doc("A stored speech segment or delegation. Speech segments are not native turns or proof of playback; delegation results are separate from spoken transcripts.")
   @discriminator("type")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveConversationItem {
     @doc("The persisted item kind.")
     type: VoiceAgentLiveConversationItemType;
@@ -227,7 +220,6 @@ namespace Azure.AI.Projects {
   }
 
   @doc("A stored user speech segment.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveInputConversationItem
     extends VoiceAgentLiveConversationItem {
     type: VoiceAgentLiveConversationItemType.input;
@@ -240,7 +232,6 @@ namespace Azure.AI.Projects {
   }
 
   @doc("A stored assistant speech segment.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveOutputConversationItem
     extends VoiceAgentLiveConversationItem {
     type: VoiceAgentLiveConversationItemType.output;
@@ -254,7 +245,6 @@ namespace Azure.AI.Projects {
 
   @doc("A stored delegation using native fields with Foundry-specific targets. Its id is the native delegation ID.")
   @discriminator("target")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveDelegationConversationItem
     extends VoiceAgentLiveConversationItem {
     ...OmitProperties<OpenAI.LiveDelegationItem, "id" | "type" | "target">;
@@ -268,7 +258,6 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Results supplied by the application for client delegation.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveClientDelegationConversationItem
     extends VoiceAgentLiveDelegationConversationItem {
     target: VoiceAgentLiveDelegationTarget.client;
@@ -281,7 +270,6 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Stored Responses delegation output, separate from Live speech.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveResponsesDelegationConversationItem
     extends VoiceAgentLiveDelegationConversationItem {
     target: VoiceAgentLiveDelegationTarget.responses;
@@ -291,7 +279,6 @@ namespace Azure.AI.Projects {
   }
 
   @doc("Stored prompt-agent delegation state and accepted results.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveFoundryManagedAgentDelegationItem
     extends VoiceAgentLiveDelegationConversationItem {
     target: VoiceAgentLiveDelegationTarget.foundry_managed_agent;
