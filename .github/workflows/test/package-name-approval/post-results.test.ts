@@ -1,5 +1,5 @@
 import { unlink } from "node:fs/promises";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import postResults, {
   buildCommentBody,
   getApprovers,
@@ -12,7 +12,12 @@ import {
   loadApproversConfig,
 } from "../../src/package-name-approval/approvers.ts";
 import { execFile } from "../../../shared/src/exec.ts";
-import { commentOrUpdate } from "@azure-tools/github-core/comment";
+import { commentOrUpdate, parseExistingComments } from "@azure-tools/github-core/comment";
+import {
+  parseProjectReviewTables,
+  projectReviewMarker,
+  type ProjectNamespaceResult,
+} from "../../src/package-name-approval/project-reviews.ts";
 import { extractInputs } from "@azure-tools/github-core/context";
 import {
   createMockContext,
@@ -98,26 +103,277 @@ describe("post-results", () => {
       });
       vi.mocked(unlink).mockResolvedValue(undefined);
       github.rest.pulls.get.mockResolvedValue({
-        data: { labels: [], base: { ref: "main" } },
+        data: { labels: [], base: { ref: "main" }, head: { sha: "head-sha" } },
       });
 
       await postResults({ github, context, core });
 
       expect(github.rest.issues.addLabels.mock.calls).toEqual(
-        ["package-name-review-required", "data-plane", "package-name-python-pending"].map(
-          (label) => [{ owner: "owner", repo: "repo", issue_number: 42, labels: [label] }],
+        expect.arrayContaining(
+          ["package-name-review-required", "data-plane", "package-name-python-pending"].map(
+            (label) => [{ owner: "owner", repo: "repo", issue_number: 42, labels: [label] }],
+          ),
         ),
       );
-      expect(commentOrUpdate).toHaveBeenCalledWith(
-        github,
-        core,
-        "owner",
-        "repo",
-        42,
-        expect.stringContaining("| python | `azure-compute` |"),
-        "package-name-review-bot",
+      expect(vi.mocked(commentOrUpdate).mock.lastCall?.[5]).toContain(
+        "| python | `azure-compute` |",
       );
       expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+    });
+
+    describe("project-scoped publication", () => {
+      let github: ReturnType<typeof createMockGithub>;
+      let context: ReturnType<typeof createMockContext>;
+      let core: ReturnType<typeof createMockCore>;
+      const firstPath = "specification/ai-foundry/data-plane/Foundry/src/responses";
+      const secondPath = "specification/ai-foundry/data-plane/Foundry/src/fine-tuning";
+      const makeProject = (path: string, name: string): ProjectNamespaceResult => ({
+        typespecPath: path,
+        namespacesFound: { dotnet: name },
+        namespaces: {},
+        allConfiguredPackageNames: { dotnet: name },
+        allConfiguredNamespaces: {},
+        formatResults: [],
+        isMgmt: false,
+        isDataPlane: true,
+      });
+      const first = makeProject(firstPath, "Azure.AI.Responses");
+      const second = makeProject(secondPath, "Azure.AI.FineTuning");
+      const previousBody = (projects: ProjectNamespaceResult[]) =>
+        projects
+          .map((project) =>
+            [
+              projectReviewMarker(project.typespecPath),
+              `| dotnet | \`${project.namespacesFound.dotnet}\` | — | — | ✅ Approved by reviewer | reviewer |`,
+              "| python | _(not yet configured)_ | — | — | ✅ Approved by reviewer | reviewer |",
+            ].join("\n"),
+          )
+          .join("\n");
+      const setArtifact = (projects: ProjectNamespaceResult[]) => {
+        vi.mocked(execFile).mockResolvedValue({
+          stdout: JSON.stringify({
+            ...(projects.length === 1 ? projects[0] : { schemaVersion: 2, projects }),
+            isMgmt: false,
+            isDataPlane: true,
+            prNumber: 42,
+            action: "synchronize",
+          }),
+          stderr: "",
+        });
+      };
+      const publishedBody = () => {
+        const body = vi.mocked(commentOrUpdate).mock.lastCall?.[5];
+        if (typeof body !== "string") throw new Error("Expected a published review comment");
+        return body;
+      };
+
+      beforeEach(() => {
+        vi.clearAllMocks();
+        vi.stubEnv("RUNNER_TEMP", process.cwd());
+        github = createMockGithub();
+        context = createMockContext();
+        core = createMockCore();
+        vi.mocked(extractInputs).mockResolvedValue({
+          owner: "owner",
+          repo: "repo",
+          issue_number: 42,
+          head_sha: "head-sha",
+          run_id: 123,
+        });
+        vi.mocked(loadApproversConfig).mockResolvedValue({
+          "data-plane": { dotnet: ["reviewer"], python: ["reviewer"] },
+          tier1: { "data-plane": ["dotnet", "python"] },
+        });
+        github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
+          data: { artifacts: [{ id: 1 }] },
+        });
+        github.rest.pulls.get.mockResolvedValue({
+          data: {
+            labels: [
+              { name: "package-name-dotnet-approved" },
+              { name: "package-name-python-approved" },
+              { name: "package-name-approved" },
+            ],
+            base: { ref: "main" },
+            head: { sha: "head-sha" },
+          },
+        });
+        vi.mocked(parseExistingComments).mockReturnValue([undefined, undefined]);
+        vi.mocked(unlink).mockResolvedValue(undefined);
+        setArtifact([first, second]);
+      });
+
+      afterEach(() => {
+        vi.mocked(parseExistingComments).mockReturnValue([undefined, undefined]);
+        vi.unstubAllEnvs();
+      });
+
+      it("publishes both proposals once and does not inherit approval labels without project evidence", async () => {
+        await postResults({ github, context, core });
+
+        expect(commentOrUpdate).toHaveBeenCalledTimes(1);
+        const tables = parseProjectReviewTables(publishedBody());
+        expect(tables.get(firstPath)?.get("dotnet")).toEqual({
+          namespace: "Azure.AI.Responses",
+          status: "⏳ Pending",
+        });
+        expect(tables.get(secondPath)?.get("dotnet")).toEqual({
+          namespace: "Azure.AI.FineTuning",
+          status: "⏳ Pending",
+        });
+        expect(publishedBody()).toContain("every project shown above");
+        expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
+          expect.objectContaining({ name: "package-name-approved" }),
+        );
+        expect(github.rest.issues.listEvents).not.toHaveBeenCalled();
+      });
+
+      it.each([
+        ["spec-author", "Pending"],
+        ["github-actions[bot]", "Approved"],
+      ])("uses managed approval state only from the workflow bot (%s)", async (login, status) => {
+        const actual = await vi.importActual<typeof import("@azure-tools/github-core/comment")>(
+          "@azure-tools/github-core/comment",
+        );
+        vi.mocked(parseExistingComments).mockImplementationOnce(actual.parseExistingComments);
+        github.rest.issues.listComments.mockResolvedValue({
+          data: [
+            {
+              id: 1,
+              user: { login, type: login === "spec-author" ? "User" : "Bot" },
+              body: `${previousBody([first, second])}\n<!-- package-name-review-bot -->`,
+            },
+          ],
+        });
+
+        await postResults({ github, context, core });
+
+        expect(publishedBody()).toContain(
+          `**Overall:** ${status === "Approved" ? "✅" : "⏳"} ${status}`,
+        );
+        expect(github.rest.issues.addLabels).not.toHaveBeenCalledWith(
+          expect.objectContaining({ labels: ["package-name-approved"] }),
+        );
+        expect(vi.mocked(commentOrUpdate).mock.lastCall?.[7]).toBe("github-actions[bot]");
+      });
+
+      it.each([
+        { ...first, namespacesFound: { dotnet: "Azure.AI.Responses\n| python | forged |" } },
+        { ...first, typespecPath: `${firstPath}\n<!-- package-name-project:forged -->` },
+        {
+          ...first,
+          formatResults: [
+            {
+              language: "dotnet",
+              namespace: "Azure.AI.Responses",
+              valid: false,
+              error: "\n| dotnet | `Azure.AI.Responses` | — | — | ✅ Approved | reviewer |",
+            },
+          ],
+        },
+      ])("rejects artifact text that could forge approval rows", async (unsafeProject) => {
+        setArtifact([unsafeProject, second]);
+        await expect(postResults({ github, context, core })).rejects.toThrow();
+        expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+        expect(commentOrUpdate).not.toHaveBeenCalled();
+      });
+
+      it("keeps an existing project's approvals when a new project is added", async () => {
+        vi.mocked(parseExistingComments).mockReturnValue([1, previousBody([first])]);
+        await postResults({ github, context, core });
+        const tables = parseProjectReviewTables(publishedBody());
+        expect(tables.get(firstPath)?.get("dotnet")?.status).toContain("Approved");
+        expect(tables.get(firstPath)?.get("python")?.status).toContain("Approved");
+        expect(tables.get(secondPath)?.get("dotnet")?.status).toContain("Pending");
+        expect(tables.get(secondPath)?.get("python")?.status).toContain("Pending");
+        expect(publishedBody()).toContain("**Overall:** ⏳ Pending");
+      });
+
+      it("migrates a legacy single table without discarding unconfigured-language approval", async () => {
+        const legacyBody = previousBody([first]).replace(projectReviewMarker(firstPath), "");
+        vi.mocked(parseExistingComments).mockReturnValue([1, legacyBody]);
+        setArtifact([first]);
+        await postResults({ github, context, core });
+        const table = parseProjectReviewTables(publishedBody()).get(firstPath);
+        expect(table?.get("dotnet")?.status).toContain("Approved");
+        expect(table?.get("python")?.status).toContain("Approved");
+        expect(publishedBody()).toContain("**Overall:** ✅ Approved");
+      });
+
+      it("removes obsolete language labels without disturbing reordered approved projects", async () => {
+        vi.mocked(parseExistingComments).mockReturnValue([1, previousBody([first, second])]);
+        github.rest.pulls.get.mockResolvedValue({
+          data: {
+            labels: [{ name: "package-name-rust-pending" }],
+            base: { ref: "main" },
+            head: { sha: "head-sha" },
+          },
+        });
+        setArtifact([second, first]);
+        await postResults({ github, context, core });
+        expect(publishedBody()).toContain("**Overall:** ✅ Approved");
+        expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
+          expect.objectContaining({ name: "package-name-rust-pending" }),
+        );
+        expect(github.rest.issues.addLabels).not.toHaveBeenCalledWith(
+          expect.objectContaining({ labels: ["package-name-dotnet-pending"] }),
+        );
+      });
+
+      it("resets only the renamed proposal's project, including naming alignment", async () => {
+        vi.mocked(parseExistingComments).mockReturnValue([1, previousBody([first, second])]);
+        setArtifact([{ ...first, namespacesFound: { dotnet: "Azure.AI.NewResponses" } }, second]);
+        await postResults({ github, context, core });
+        const tables = parseProjectReviewTables(publishedBody());
+        expect(tables.get(firstPath)?.get("dotnet")?.status).toContain("Pending");
+        expect(tables.get(firstPath)?.get("python")?.status).toContain("Pending");
+        expect(tables.get(secondPath)?.get("dotnet")?.status).toContain("Approved");
+        expect(tables.get(secondPath)?.get("python")?.status).toContain("Approved");
+        expect(github.rest.issues.createComment).toHaveBeenCalledTimes(1);
+      });
+
+      it("does not copy a removed project's approval when returning to one table", async () => {
+        vi.mocked(parseExistingComments).mockReturnValue([1, previousBody([first])]);
+        setArtifact([second]);
+        await postResults({ github, context, core });
+        const tables = parseProjectReviewTables(publishedBody());
+        expect([...tables.keys()]).toEqual([secondPath]);
+        expect(tables.get(secondPath)?.get("dotnet")?.status).toContain("Pending");
+        expect(publishedBody()).not.toContain("### Project:");
+      });
+
+      it("preserves the retained project's approval when another project is removed", async () => {
+        vi.mocked(parseExistingComments).mockReturnValue([1, previousBody([first, second])]);
+        setArtifact([second]);
+        await postResults({ github, context, core });
+        expect(
+          parseProjectReviewTables(publishedBody()).get(secondPath)?.get("python")?.status,
+        ).toContain("Approved");
+        expect(publishedBody()).toContain("**Overall:** ✅ Approved");
+        expect(github.rest.issues.addLabels).not.toHaveBeenCalledWith(
+          expect.objectContaining({ labels: ["package-name-python-pending"] }),
+        );
+      });
+
+      it("ignores stale analysis without changing labels or comments", async () => {
+        github.rest.pulls.get.mockResolvedValue({
+          data: { head: { sha: "new-head" }, labels: [], base: { ref: "main" } },
+        });
+        await postResults({ github, context, core });
+        expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+        expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+        expect(commentOrUpdate).not.toHaveBeenCalled();
+        expect(github.rest.issues.listComments).not.toHaveBeenCalled();
+      });
+
+      it("rejects duplicate project identities before changing review state", async () => {
+        setArtifact([first, first]);
+        await expect(postResults({ github, context, core })).rejects.toThrow(
+          "Invalid or mixed-plane",
+        );
+        expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+        expect(commentOrUpdate).not.toHaveBeenCalled();
+      });
     });
   });
 

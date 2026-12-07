@@ -237,7 +237,7 @@ describe("detect-namespaces", () => {
     expect(core.setOutput).toHaveBeenCalledWith("results", "true");
   });
 
-  it("does not associate aggregated results with a single project", async () => {
+  it("keeps proposals and configured names with their owning projects", async () => {
     const otherFile = "specification/storage/Storage.Management/tspconfig.yaml";
     mockFileStatuses([], { additions: [file, otherFile] });
     vi.mocked(generateTypeSpecMetadata)
@@ -250,15 +250,47 @@ describe("detect-namespaces", () => {
         "specification/compute/Compute.Management",
         "specification/storage/Storage.Management",
       ],
-      namespacesFound: {
-        dotnet: "Azure.ResourceManager.Compute",
-        python: "azure-mgmt-storage",
-      },
+      projects: [
+        {
+          typespecPath: "specification/compute/Compute.Management",
+          namespacesFound: { dotnet: "Azure.ResourceManager.Compute" },
+          allConfiguredPackageNames: { dotnet: "Azure.ResourceManager.Compute" },
+        },
+        {
+          typespecPath: "specification/storage/Storage.Management",
+          namespacesFound: { python: "azure-mgmt-storage" },
+          allConfiguredPackageNames: { python: "azure-mgmt-storage" },
+        },
+      ],
     });
     expect(core.setOutput).toHaveBeenCalledWith("results", "true");
   });
 
-  it("excludes unchanged projects from paths while retaining all configured names", async () => {
+  it("validates management-plane format for each project's proposal instead of the last name", async () => {
+    mockFileStatuses([], {
+      additions: [file, "specification/storage/Storage.Management/tspconfig.yaml"],
+    });
+    vi.mocked(generateTypeSpecMetadata)
+      .mockResolvedValueOnce(metadata())
+      .mockResolvedValueOnce(
+        metadata({ csharp: [{ packageName: "Azure.ResourceManager.Storage" }] }),
+      );
+    vi.mocked(loadFormatRules).mockResolvedValue({ dotnet: { pattern: "Azure.*" } });
+    vi.mocked(validateAllNamespaces).mockImplementation((names) => [
+      { language: "dotnet", namespace: names.dotnet, valid: true },
+    ]);
+
+    await detectNamespaces(args());
+
+    expect(writtenResults()).toMatchObject({
+      projects: [
+        { formatResults: [{ namespace: "Azure.ResourceManager.Compute", valid: true }] },
+        { formatResults: [{ namespace: "Azure.ResourceManager.Storage", valid: true }] },
+      ],
+    });
+  });
+
+  it("excludes unchanged projects without borrowing their configured names", async () => {
     const otherFile = "specification/storage/Storage.Management/tspconfig.yaml";
     mockFileStatuses([otherFile], { additions: [file] });
     const unchanged = metadata({ python: [{ packageName: "azure-mgmt-storage" }] });
@@ -273,9 +305,62 @@ describe("detect-namespaces", () => {
       namespacesFound: { dotnet: "Azure.ResourceManager.Compute" },
       allConfiguredPackageNames: {
         dotnet: "Azure.ResourceManager.Compute",
-        python: "azure-mgmt-storage",
       },
     });
+  });
+
+  it("retains both Foundry .NET proposals from the #47581 layout", async () => {
+    const root = "specification/ai-foundry/data-plane/Foundry/src";
+    const responses = `${root}/sdk-csharp-azure-ai-agentserver-responses`;
+    const fineTuning = `${root}/sdk-python-azure-ai-finetuningsessions`;
+    mockFileStatuses([], {
+      additions: [`${responses}/tspconfig.yaml`, `${fineTuning}/tspconfig.yaml`],
+    });
+    vi.mocked(generateTypeSpecMetadata)
+      .mockResolvedValueOnce(
+        metadata({ csharp: [{ packageName: "Azure.AI.AgentServer.Responses" }] }, "data"),
+      )
+      .mockResolvedValueOnce(
+        metadata(
+          {
+            csharp: [{ packageName: "Azure.AI.FineTuningSessions" }],
+            java: [{ packageName: "com.azure:azure-ai-finetuningsessions" }],
+            python: [{ packageName: "azure-ai-finetuningsessions" }],
+            typescript: [{ packageName: "@azure/ai-finetuningsessions" }],
+          },
+          "data",
+        ),
+      );
+
+    await detectNamespaces(args());
+
+    expect(writtenResults()).toMatchObject({
+      projects: [
+        { typespecPath: responses, namespacesFound: { dotnet: "Azure.AI.AgentServer.Responses" } },
+        {
+          typespecPath: fineTuning,
+          namespacesFound: {
+            dotnet: "Azure.AI.FineTuningSessions",
+            java: "com.azure:azure-ai-finetuningsessions",
+            python: "azure-ai-finetuningsessions",
+            typescript: "@azure/ai-finetuningsessions",
+          },
+        },
+      ],
+    });
+  });
+
+  it("rejects mixed-plane proposals before publishing an artifact", async () => {
+    mockFileStatuses([], {
+      additions: [file, "specification/ai-foundry/data-plane/Foundry/tspconfig.yaml"],
+    });
+    vi.mocked(generateTypeSpecMetadata)
+      .mockResolvedValueOnce(metadata())
+      .mockResolvedValueOnce(metadata({ python: [{ packageName: "azure-ai-foundry" }] }, "data"));
+
+    await expect(detectNamespaces(args())).rejects.toThrow("Mixed management-plane and data-plane");
+    expect(writeFile).not.toHaveBeenCalled();
+    expect(core.setOutput).not.toHaveBeenCalled();
   });
 
   it("excludes skipped projects from the artifact paths", async () => {

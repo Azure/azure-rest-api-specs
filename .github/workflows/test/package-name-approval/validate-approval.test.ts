@@ -127,6 +127,61 @@ describe("validate-approval", () => {
   });
 
   describe("labeled - per-language approval", () => {
+    it("approves the language across both project tables and updates the overall result", async () => {
+      context.payload = createPRLabeledPayload({
+        action: "labeled",
+        labelName: "package-name-java-approved",
+        actor: "approver1",
+        labels: [
+          "package-name-review-required",
+          "package-name-java-approved",
+          "package-name-java-pending",
+        ],
+      });
+      github.rest.pulls.get.mockResolvedValue({
+        data: { labels: [{ name: "package-name-java-approved" }] },
+      });
+      github.rest.issues.listComments.mockResolvedValue({
+        data: [
+          {
+            id: 123,
+            user: { type: "Bot" },
+            body: [
+              "### Project: A",
+              "| java | `azure-ai-a` | — | — | ⏳ Pending | reviewer |",
+              "### Project: B",
+              "| java | `azure-ai-b` | — | — | ⏳ Pending | reviewer |",
+              "**Overall:** ⏳ Pending",
+              "<!-- package-name-review-bot -->",
+            ].join("\n"),
+          },
+        ],
+      });
+
+      await validateApproval(args());
+
+      expect(github.rest.issues.updateComment).toHaveBeenCalledWith(
+        expect.objectContaining({
+          comment_id: 123,
+          body: expect.stringContaining(
+            "| java | `azure-ai-a` | — | — | ✅ Approved by @approver1 |",
+          ) as unknown,
+        }),
+      );
+      expect(github.rest.issues.updateComment).toHaveBeenCalledWith(
+        expect.objectContaining({
+          body: expect.stringContaining(
+            "| java | `azure-ai-b` | — | — | ✅ Approved by @approver1 |",
+          ) as unknown,
+        }),
+      );
+      expect(github.rest.issues.updateComment).toHaveBeenCalledWith(
+        expect.objectContaining({
+          body: expect.stringContaining("**Overall:** ✅ Approved") as unknown,
+        }),
+      );
+    });
+
     it("should skip when package-name-review-required label is absent", async () => {
       context.payload = createPRLabeledPayload({
         action: "labeled",

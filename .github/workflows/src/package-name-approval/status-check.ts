@@ -5,7 +5,7 @@ import { extractInputs } from "@azure-tools/github-core/context";
  * Verify package name approval status and report as a commit status on the PR.
  */
 export default async function statusCheck({ github, context, core }: GitHubScriptArgs) {
-  const { owner, repo, issue_number } = await extractInputs(github, context, core);
+  const { owner, repo, issue_number, head_sha } = await extractInputs(github, context, core);
   const { data: pr } = await github.rest.pulls.get({
     owner,
     repo,
@@ -13,6 +13,26 @@ export default async function statusCheck({ github, context, core }: GitHubScrip
   });
 
   const labels: string[] = pr.labels.map((label: { name?: string }) => label.name ?? "");
+  if (context.eventName === "workflow_run") {
+    if (pr.head.sha !== head_sha) {
+      core.warning("Ignoring stale package-name analysis status");
+      return;
+    }
+    const conclusion = (context.payload as { workflow_run?: { conclusion?: string } }).workflow_run
+      ?.conclusion;
+    if (conclusion !== "success") {
+      core.warning(`Package-name analysis did not succeed (${conclusion}); keeping review pending`);
+      await github.rest.repos.createCommitStatus({
+        owner,
+        repo,
+        sha: pr.head.sha,
+        state: "pending",
+        context: "Package Name Approval",
+        description: "Package name analysis must succeed before approval",
+      });
+      return;
+    }
+  }
 
   if (!labels.includes("package-name-review-required")) {
     core.info("No package name review required, passing");

@@ -56,6 +56,31 @@ describe("status-check", () => {
     );
   });
 
+  it("does not publish a stale workflow run's status on the current head", async () => {
+    context.eventName = "workflow_run";
+    context.payload = { workflow_run: { conclusion: "success" } };
+    github.rest.pulls.get.mockResolvedValue({
+      data: { labels: [], head: { sha: "new-head" } },
+    });
+    await statusCheck(args());
+    expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
+  });
+
+  it.each(["failure", "cancelled"])(
+    "keeps %s analysis pending even before labels exist",
+    async (conclusion) => {
+      context.eventName = "workflow_run";
+      context.payload = { workflow_run: { conclusion } };
+      github.rest.pulls.get.mockResolvedValue({
+        data: { labels: [], head: { sha: "head" } },
+      });
+      await statusCheck(args());
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: "pending", sha: "head" }),
+      );
+    },
+  );
+
   it("should fail when pending labels remain", async () => {
     github.rest.pulls.get.mockResolvedValue({
       data: {

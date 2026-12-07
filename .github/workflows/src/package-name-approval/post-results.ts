@@ -11,26 +11,53 @@ import { loadApproversConfig } from "./approvers.ts";
 import { buildApprovalResetComment } from "../label-policy-comments.ts";
 import { ALLOWED_BOT_LOGINS } from "./policy.ts";
 import { removeLabelIfPresent } from "@azure-tools/github-core/label";
+import {
+  FormatValidationResultSchema,
+  ProjectNamespaceResultSchema,
+  parseProjectReviewTables,
+  projectReviewMarker,
+  reviewProject,
+  type ProjectNamespaceResult,
+  type ReviewRow,
+} from "./project-reviews.ts";
 
-const FormatValidationResultSchema = z.object({
-  valid: z.boolean(),
-  namespace: z.string(),
-  language: z.string(),
-  matchedRule: z.string().optional(),
-  error: z.string().optional(),
-});
+const REVIEW_COMMENT_AUTHOR = "github-actions[bot]";
 
-const NamespaceResultsSchema = z.object({
-  namespacesFound: z.record(z.string(), z.string()),
-  namespaces: z.record(z.string(), z.string()).optional().default({}),
-  allConfiguredPackageNames: z.record(z.string(), z.string()).optional().default({}),
-  allConfiguredNamespaces: z.record(z.string(), z.string()).optional().default({}),
-  formatResults: z.array(FormatValidationResultSchema).optional().default([]),
-  isMgmt: z.boolean(),
-  isDataPlane: z.boolean(),
-  prNumber: z.number().int().positive(),
-  action: z.string().optional(),
-});
+const NamespaceResultsSchema = z
+  .object({
+    namespacesFound: z.record(z.string(), z.string()).default({}),
+    namespaces: z.record(z.string(), z.string()).optional().default({}),
+    allConfiguredPackageNames: z.record(z.string(), z.string()).optional().default({}),
+    allConfiguredNamespaces: z.record(z.string(), z.string()).optional().default({}),
+    formatResults: z.array(FormatValidationResultSchema).optional().default([]),
+    isMgmt: z.boolean(),
+    isDataPlane: z.boolean(),
+    prNumber: z.number().int().positive(),
+    action: z.string().optional(),
+    schemaVersion: z.literal(2).optional(),
+    typespecPath: z.string().min(1).nullable().optional(),
+    projects: z.array(ProjectNamespaceResultSchema).min(2).optional(),
+  })
+  .superRefine((results, ctx) => {
+    if (results.projects) {
+      const paths = results.projects.map((project) => project.typespecPath);
+      if (
+        results.schemaVersion !== 2 ||
+        new Set(paths).size !== paths.length ||
+        results.projects.some(
+          (project) =>
+            project.isMgmt !== results.isMgmt ||
+            project.isDataPlane !== results.isDataPlane ||
+            project.isMgmt === project.isDataPlane ||
+            Object.keys(project.namespacesFound).length === 0,
+        )
+      ) {
+        ctx.addIssue({ code: "custom", message: "Invalid or mixed-plane package-name projects" });
+      }
+    } else if (results.schemaVersion === 2 || Object.keys(results.namespacesFound).length === 0) {
+      ctx.addIssue({ code: "custom", message: "Package-name results contain no review proposals" });
+    }
+  });
 
 async function downloadNamespaceResults(
   github: GitHub,
@@ -203,6 +230,9 @@ export function buildCommentBody({
   resetLanguages,
   preservedApprovals,
   allLanguages,
+  projectPath,
+  includeGuidance = true,
+  showProjectHeading = true,
 }: {
   approversConfig: import("./approvers.ts").ApproversConfig;
   namespacesFound: Record<string, string>;
@@ -213,8 +243,11 @@ export function buildCommentBody({
   isMgmt: boolean;
   baseRef: string;
   resetLanguages?: string[];
-  preservedApprovals?: Map<string, { namespace: string; status: string }>;
+  preservedApprovals?: ReadonlyMap<string, ReviewRow>;
   allLanguages: string[];
+  projectPath?: string;
+  includeGuidance?: boolean;
+  showProjectHeading?: boolean;
 }) {
   const planeType = isMgmt ? "Management Plane" : "Data Plane";
   const reviewTable = [
@@ -255,6 +288,7 @@ export function buildCommentBody({
       displayNs = "—";
       status = "⏳ Pending";
     }
+    status = preservedApprovals?.get(language)?.status ?? status;
 
     const formatResult = formatMap.get(language);
     const formatStatus = !isChanged
@@ -274,7 +308,9 @@ export function buildCommentBody({
 
   const formatErrors = formatResults.filter((result) => !result.valid);
   return renderMarkdownDoc([
-    "## Package Name Review Required",
+    projectPath
+      ? `${showProjectHeading ? `### Project: \`${projectPath}\`\n\n` : ""}${projectReviewMarker(projectPath)}`
+      : "## Package Name Review Required",
     `**Plane:** ${planeType}`,
     reviewTable.join("\n"),
     formatErrors.length > 0
@@ -285,26 +321,171 @@ export function buildCommentBody({
           "> _Format validation does not block approval but should be reviewed._",
         ].join("\n")
       : undefined,
-    [
-      "**How to approve:**",
-      "- Per language: apply `package-name-<language>-approved` label",
-      "- All at once: apply `package-name-approved-all` label (shortcut for mgmt plane)",
-      "",
-      "Merge is blocked until all languages are approved.",
-    ].join("\n"),
+    includeGuidance ? approvalGuidance() : undefined,
     resetLanguages && resetLanguages.length > 0
       ? `> ⚠️ **Package name changed** -- approvals for ${resetLanguages.join(", ")} have been reset.`
       : undefined,
-    [
-      `_Approver list: [.github/protected-labels.yml](../blob/${baseRef}/.github/protected-labels.yml)_`,
-      `_Process: [.github/workflows/src/package-name-approval/PACKAGE-NAME-REVIEW-PROCESS.md](../blob/${baseRef}/.github/workflows/src/package-name-approval/PACKAGE-NAME-REVIEW-PROCESS.md)_`,
-      "_Package names extracted via tsp compile with typespec-metadata emitter_",
-    ].join("\n"),
+    includeGuidance
+      ? [
+          `_Approver list: [.github/protected-labels.yml](../blob/${baseRef}/.github/protected-labels.yml)_`,
+          `_Process: [.github/workflows/src/package-name-approval/PACKAGE-NAME-REVIEW-PROCESS.md](../blob/${baseRef}/.github/workflows/src/package-name-approval/PACKAGE-NAME-REVIEW-PROCESS.md)_`,
+          "_Package names extracted via tsp compile with typespec-metadata emitter_",
+        ].join("\n")
+      : undefined,
   ]);
 }
 
+function approvalGuidance(multipleProjects = false): string {
+  return [
+    "**How to approve:**",
+    "- Per language: apply `package-name-<language>-approved` label",
+    "- All at once: apply `package-name-approved-all` label (shortcut for mgmt plane)",
+    ...(multipleProjects
+      ? ["", "A language approval applies to that language in every project shown above."]
+      : []),
+    "",
+    multipleProjects
+      ? "Merge is blocked until every required language is approved for every project."
+      : "Merge is blocked until all languages are approved.",
+  ].join("\n");
+}
+
+async function postProjectResults({
+  github,
+  core,
+  owner,
+  repo,
+  issueNumber,
+  projects,
+  existingLabels,
+  approversConfig,
+  baseRef,
+}: {
+  github: GitHub;
+  core: Core;
+  owner: string;
+  repo: string;
+  issueNumber: number;
+  projects: ProjectNamespaceResult[];
+  existingLabels: string[];
+  approversConfig: import("./approvers.ts").ApproversConfig;
+  baseRef: string;
+}): Promise<void> {
+  const comments = await github.paginate(github.rest.issues.listComments, {
+    owner,
+    repo,
+    issue_number: issueNumber,
+    per_page: PER_PAGE_MAX,
+  });
+  const [, existingBody] = parseExistingComments(
+    comments.filter((comment) => comment.user?.login === REVIEW_COMMENT_AUTHOR),
+    "package-name-review-bot",
+  );
+  let previous = parseProjectReviewTables(existingBody ?? "");
+  if (previous.size === 0 && projects.length === 1 && existingBody) {
+    previous = parseProjectReviewTables(
+      `${projectReviewMarker(projects[0].typespecPath)}\n${existingBody}`,
+    );
+  }
+  const tier1 = projects[0].isMgmt
+    ? (approversConfig.tier1?.["management-plane"] ?? [])
+    : (approversConfig.tier1?.["data-plane"] ?? []);
+  const reviews = projects.map((project) => ({
+    project,
+    ...reviewProject(project, tier1, previous.get(project.typespecPath)),
+  }));
+  const languages = new Set(reviews.flatMap((review) => review.languages));
+  const pending = new Set(reviews.flatMap((review) => review.pendingLanguages));
+  const resets = [...new Set(reviews.flatMap((review) => review.resetLanguages))];
+  const labelsToAdd = new Set<string>();
+  const labelsToRemove = new Set<string>();
+  for (const language of languages) {
+    const approved = `package-name-${language}-approved`;
+    const pendingLabel = `package-name-${language}-pending`;
+    labelsToAdd.add(pending.has(language) ? pendingLabel : approved);
+    labelsToRemove.add(pending.has(language) ? approved : pendingLabel);
+  }
+  for (const label of existingLabels) {
+    const language = /^package-name-(\w+)-(?:pending|approved)$/.exec(label)?.[1];
+    if (language && !languages.has(language)) labelsToRemove.add(label);
+  }
+  if (pending.size > 0) {
+    labelsToAdd.add("package-name-review-required");
+    labelsToRemove.add("package-name-approved");
+    labelsToRemove.add("package-name-approved-all");
+  } else {
+    labelsToAdd.add("package-name-approved");
+    labelsToRemove.add("package-name-review-required");
+  }
+  if (projects[0].isMgmt) labelsToAdd.add("Mgmt");
+  else {
+    labelsToAdd.add("data-plane");
+    if (existingLabels.includes("Mgmt")) labelsToRemove.add("Mgmt");
+  }
+  const sections = reviews.map((review) =>
+    buildCommentBody({
+      approversConfig,
+      ...review.project,
+      baseRef,
+      allLanguages: review.languages,
+      preservedApprovals: review.preservedApprovals,
+      resetLanguages: review.resetLanguages,
+      projectPath: review.project.typespecPath,
+      includeGuidance: false,
+      showProjectHeading: projects.length > 1,
+    }),
+  );
+  const body = renderMarkdownDoc([
+    "## Package Name Review Required",
+    ...sections,
+    `**Overall:** ${pending.size === 0 ? "✅ Approved" : "⏳ Pending"}`,
+    approvalGuidance(projects.length > 1),
+    `_Approver list: [.github/protected-labels.yml](../blob/${baseRef}/.github/protected-labels.yml)_`,
+    `_Process: [.github/workflows/src/package-name-approval/PACKAGE-NAME-REVIEW-PROCESS.md](../blob/${baseRef}/.github/workflows/src/package-name-approval/PACKAGE-NAME-REVIEW-PROCESS.md)_`,
+  ]);
+  // Resolve reset actors before removing the labels that identify their approvals.
+  const approvers = await resolveResetApprovers(github, owner, repo, issueNumber, resets);
+  for (const label of labelsToAdd) {
+    if (!existingLabels.includes(label)) {
+      await github.rest.issues.addLabels({
+        owner,
+        repo,
+        issue_number: issueNumber,
+        labels: [label],
+      });
+    }
+  }
+  for (const label of labelsToRemove) {
+    if (existingLabels.includes(label)) {
+      await removeLabelIfPresent(github, owner, repo, issueNumber, label);
+    }
+  }
+  await commentOrUpdate(
+    github,
+    core,
+    owner,
+    repo,
+    issueNumber,
+    body,
+    "package-name-review-bot",
+    REVIEW_COMMENT_AUTHOR,
+  );
+  if (resets.length > 0) {
+    await github.rest.issues.createComment({
+      owner,
+      repo,
+      issue_number: issueNumber,
+      body: buildApprovalResetComment({ resetLanguages: resets, approvers }),
+    });
+  }
+}
+
 export default async function postResults({ github, context, core }: GitHubScriptArgs) {
-  const { owner, repo, issue_number, run_id } = await extractInputs(github, context, core);
+  const { owner, repo, issue_number, run_id, head_sha } = await extractInputs(
+    github,
+    context,
+    core,
+  );
   const approversConfig = await loadApproversConfig();
   const results = await downloadNamespaceResults(github, core, owner, repo, run_id);
 
@@ -337,6 +518,10 @@ export default async function postResults({ github, context, core }: GitHubScrip
       repo,
       pull_number: issue_number,
     });
+    if (pr.head.sha !== head_sha) {
+      core.warning(`Ignoring stale package-name results from run ${run_id}`);
+      return;
+    }
     const existingLabels = pr.labels.map((label: { name?: string }) => label.name ?? "");
 
     if (existingLabels.includes("package-name-review-required")) {
@@ -384,8 +569,27 @@ export default async function postResults({ github, context, core }: GitHubScrip
     repo,
     pull_number: issue_number,
   });
+  if (pr.head.sha !== head_sha) {
+    core.warning(`Ignoring stale package-name results from run ${run_id}`);
+    return;
+  }
 
   const existingLabels: string[] = pr.labels.map((label: { name?: string }) => label.name ?? "");
+  if (results.projects || results.typespecPath) {
+    const projects = results.projects ?? [ProjectNamespaceResultSchema.parse(results)];
+    await postProjectResults({
+      github,
+      core,
+      owner,
+      repo,
+      issueNumber: issue_number,
+      projects,
+      existingLabels,
+      approversConfig,
+      baseRef: pr.base.ref,
+    });
+    return;
+  }
   const languages = Object.keys(results.namespacesFound);
 
   const resetLanguages: string[] = [];
