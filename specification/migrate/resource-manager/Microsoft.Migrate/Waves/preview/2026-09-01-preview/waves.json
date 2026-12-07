@@ -3491,6 +3491,9 @@
           }
         },
         "x-ms-examples": {
+          "Get a wave without a migration schedule": {
+            "$ref": "./examples/Waves_Get_Unscheduled.json"
+          },
           "Waves_Get_MaximumSet": {
             "$ref": "./examples/Waves_Get_MaximumSet_Gen.json"
           }
@@ -3654,6 +3657,9 @@
         "x-ms-examples": {
           "Clear a wave's dependencies": {
             "$ref": "./examples/Waves_Update_ClearDependencies.json"
+          },
+          "Clear the planned dates without changing wave dependencies": {
+            "$ref": "./examples/Waves_Update_ClearPlannedDates.json"
           },
           "Update a wave's schedule and dependencies": {
             "$ref": "./examples/Waves_Update_MaximumSet_Gen.json"
@@ -6796,6 +6802,11 @@
           "type": "string",
           "format": "arm-id",
           "description": "Resource ID of the prerequisite wave.",
+          "x-ms-mutability": [
+            "read",
+            "update",
+            "create"
+          ],
           "x-ms-arm-id-details": {
             "allowedResources": [
               {
@@ -6877,7 +6888,8 @@
       "properties": {
         "description": {
           "type": "string",
-          "description": "Description of the wave."
+          "description": "Description of the wave.",
+          "x-nullable": true
         },
         "displayName": {
           "type": "string",
@@ -6886,16 +6898,19 @@
         "plannedStartDate": {
           "type": "string",
           "format": "date-time",
-          "description": "Planned start date of the wave."
+          "description": "Planned start date of the wave.",
+          "x-nullable": true
         },
         "plannedCompletionDate": {
           "type": "string",
           "format": "date-time",
-          "description": "Planned completion date of the wave."
+          "description": "Planned completion date of the wave.",
+          "x-nullable": true
         },
         "dependsOn": {
           "type": "array",
-          "description": "Waves this wave depends on. On update, omit this property to keep the dependencies, or send an empty array to clear them.",
+          "description": "Waves this wave depends on. On update, omit this property or send null to keep the dependencies, or send an empty array to clear them.",
+          "x-nullable": true,
           "items": {
             "$ref": "#/definitions/WaveDependency"
           },
@@ -6941,7 +6956,8 @@
             },
             "description": {
               "type": "string",
-              "description": "Description of the wave."
+              "description": "Description of the wave.",
+              "x-nullable": true
             },
             "displayName": {
               "type": "string",
@@ -6954,22 +6970,26 @@
             "status": {
               "type": "string",
               "description": "The status of the wave.",
+              "x-nullable": true,
               "readOnly": true
             },
             "plannedStartDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Planned start date of the wave."
+              "description": "Planned start date of the wave.",
+              "x-nullable": true
             },
             "plannedCompletionDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Planned completion date of the wave."
+              "description": "Planned completion date of the wave.",
+              "x-nullable": true
             },
             "actualStartDate": {
               "type": "string",
               "format": "date-time",
               "description": "Actual start date of the wave.",
+              "x-nullable": true,
               "readOnly": true
             },
             "stage": {
@@ -6980,6 +7000,7 @@
             "executionMode": {
               "$ref": "#/definitions/ExecutionMode",
               "description": "Execution mode for the migration process.",
+              "x-nullable": true,
               "readOnly": true
             },
             "migrationStatus": {
@@ -6989,7 +7010,8 @@
             },
             "dependsOn": {
               "type": "array",
-              "description": "Waves this wave depends on. On update, omit this property to keep the dependencies, or send an empty array to clear them.",
+              "description": "Waves this wave depends on. On update, omit this property or send null to keep the dependencies, or send an empty array to clear them.",
+              "x-nullable": true,
               "items": {
                 "$ref": "#/definitions/WaveDependency"
               },
@@ -7001,12 +7023,14 @@
               "type": "string",
               "format": "date-time",
               "description": "UTC time when the service created the wave.",
+              "x-nullable": true,
               "readOnly": true
             },
             "updatedTimestamp": {
               "type": "string",
               "format": "date-time",
               "description": "UTC time when the service last updated the wave.",
+              "x-nullable": true,
               "readOnly": true
             }
           }
@@ -7174,7 +7198,8 @@
         },
         "description": {
           "type": "string",
-          "description": "Description of the wave."
+          "description": "Description of the wave.",
+          "x-nullable": true
         },
         "displayName": {
           "type": "string",
@@ -7187,22 +7212,26 @@
         "status": {
           "type": "string",
           "description": "The status of the wave.",
+          "x-nullable": true,
           "readOnly": true
         },
         "plannedStartDate": {
           "type": "string",
           "format": "date-time",
-          "description": "Planned start date of the wave."
+          "description": "Planned start date of the wave.",
+          "x-nullable": true
         },
         "plannedCompletionDate": {
           "type": "string",
           "format": "date-time",
-          "description": "Planned completion date of the wave."
+          "description": "Planned completion date of the wave.",
+          "x-nullable": true
         },
         "actualStartDate": {
           "type": "string",
           "format": "date-time",
           "description": "Actual start date of the wave.",
+          "x-nullable": true,
           "readOnly": true
         },
         "stage": {
@@ -7213,6 +7242,7 @@
         "executionMode": {
           "$ref": "#/definitions/ExecutionMode",
           "description": "Execution mode for the migration process.",
+          "x-nullable": true,
           "readOnly": true
         },
         "migrationStatus": {
@@ -7222,7 +7252,8 @@
         },
         "dependsOn": {
           "type": "array",
-          "description": "Waves this wave depends on. On update, omit this property to keep the dependencies, or send an empty array to clear them.",
+          "description": "Waves this wave depends on. On update, omit this property or send null to keep the dependencies, or send an empty array to clear them.",
+          "x-nullable": true,
           "items": {
             "$ref": "#/definitions/WaveDependency"
           },
@@ -7234,19 +7265,20 @@
           "type": "string",
           "format": "date-time",
           "description": "UTC time when the service created the wave.",
+          "x-nullable": true,
           "readOnly": true
         },
         "updatedTimestamp": {
           "type": "string",
           "format": "date-time",
           "description": "UTC time when the service last updated the wave.",
+          "x-nullable": true,
           "readOnly": true
         }
       },
       "required": [
         "displayName",
-        "arg",
-        "plannedStartDate"
+        "arg"
       ]
     },
     "WaveSelectionItem": {
