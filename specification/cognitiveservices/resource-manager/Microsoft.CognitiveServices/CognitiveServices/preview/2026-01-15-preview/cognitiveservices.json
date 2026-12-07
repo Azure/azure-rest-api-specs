@@ -15128,6 +15128,16 @@
         }
       }
     },
+    "ProjectManagedIdentityAuthTypeConnectionProperties": {
+      "type": "object",
+      "description": "Connection properties for authentication using the project's managed identity.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "ProjectManagedIdentity"
+    },
     "ProjectProperties": {
       "type": "object",
       "description": "Properties of Cognitive Services Project'.",

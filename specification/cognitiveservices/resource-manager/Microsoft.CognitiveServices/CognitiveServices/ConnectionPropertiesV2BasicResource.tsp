@@ -81,6 +81,16 @@ model ManagedIdentityAuthTypeConnectionPropertiesRead
   >;
 }
 
+/** Project-managed identity connection properties returned by ordinary resource operations. */
+@added(Versions.v2026_11_01)
+model ProjectManagedIdentityAuthTypeConnectionPropertiesRead
+  extends ConnectionPropertiesV2Read {
+  ...PickProperties<
+    ProjectManagedIdentityAuthTypeConnectionProperties,
+    "authType"
+  >;
+}
+
 /** Username and password connection properties returned by ordinary resource operations. */
 @added(Versions.v2026_11_01)
 model UsernamePasswordAuthTypeConnectionPropertiesRead

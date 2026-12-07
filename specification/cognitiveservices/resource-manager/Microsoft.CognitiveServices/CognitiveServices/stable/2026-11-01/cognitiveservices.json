@@ -7202,6 +7202,9 @@
         "x-ms-examples": {
           "CreateProjectConnection": {
             "$ref": "./examples/ProjectConnection/create.json"
+          },
+          "CreateProjectConnectionWithProjectManagedIdentity": {
+            "$ref": "./examples/ProjectConnection/createWithProjectManagedIdentity.json"
           }
         }
       },
@@ -15797,6 +15800,26 @@
           "readOnly": true
         }
       }
+    },
+    "ProjectManagedIdentityAuthTypeConnectionProperties": {
+      "type": "object",
+      "description": "Connection properties for authentication using the project's managed identity.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "ProjectManagedIdentity"
+    },
+    "ProjectManagedIdentityAuthTypeConnectionPropertiesRead": {
+      "type": "object",
+      "description": "Project-managed identity connection properties returned by ordinary resource operations.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2Read"
+        }
+      ],
+      "x-ms-discriminator-value": "ProjectManagedIdentity"
     },
     "ProjectProperties": {
       "type": "object",

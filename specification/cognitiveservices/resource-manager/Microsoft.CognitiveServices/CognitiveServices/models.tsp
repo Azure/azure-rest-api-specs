@@ -6081,6 +6081,13 @@ model ManagedIdentityAuthTypeConnectionProperties
   authType: "ManagedIdentity";
 }
 
+/** Connection properties for authentication using the project's managed identity. */
+model ProjectManagedIdentityAuthTypeConnectionProperties
+  extends ConnectionPropertiesV2 {
+  /** Authenticates using the project's managed identity without connection credentials. */
+  authType: "ProjectManagedIdentity";
+}
+
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "Credential model containing managed identity client ID and resource ID"
 model ConnectionManagedIdentity {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "The client id for ConnectionManagedIdentity"
