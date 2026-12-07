@@ -18,13 +18,13 @@ model AppNetProfile
     AppNetProfile,
     KeyName = "appNetProfileName",
     SegmentName = "appNetProfiles",
-    NamePattern = "^[a-z0-9][-a-z0-9]{1,22}[a-z0-9]$"
+    NamePattern = "^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$"
   >;
   ...EntityTagProperty;
 }
 
-@@minLength(AppNetProfile.name, 3);
-@@maxLength(AppNetProfile.name, 24);
+@@minLength(AppNetProfile.name, 1);
+@@maxLength(AppNetProfile.name, 63);
 
 @doc("The properties of an AppNet profile.")
 @added(Versions.v2027_02_02_preview)
