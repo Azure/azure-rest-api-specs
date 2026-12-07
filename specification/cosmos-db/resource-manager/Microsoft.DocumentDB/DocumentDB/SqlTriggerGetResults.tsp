@@ -41,7 +41,7 @@ model SqlTriggerGetResults
   identity?: ManagedServiceIdentity;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface SqlTriggerGetResultsOperationGroup {
   /**
    * Gets the SQL trigger under an existing Azure Cosmos DB database account.

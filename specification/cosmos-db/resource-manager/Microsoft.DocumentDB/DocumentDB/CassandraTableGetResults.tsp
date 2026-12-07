@@ -40,7 +40,7 @@ model CassandraTableGetResults
   identity?: ManagedServiceIdentity;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface CassandraTableGetResultsOperationGroup {
   /**
    * Gets the Cassandra table under an existing Azure Cosmos DB database account.

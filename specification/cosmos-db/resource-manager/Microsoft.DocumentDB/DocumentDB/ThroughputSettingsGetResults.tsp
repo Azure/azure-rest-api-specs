@@ -76,7 +76,7 @@ alias ThroughputSettingsGetResultsOperationGroupOps = Azure.ResourceManager.Lega
   "CosmosDBSqlDatabaseThroughputSetting"
 >;
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface ThroughputSettingsGetResultsOperationGroup {
   /**
    * Gets the RUs per second of the SQL database under an existing Azure Cosmos DB database account with the provided name.
@@ -202,7 +202,7 @@ alias SqlResourcesThroughputSettingsGetResultsOperationGroupOps = Azure.Resource
   "CosmosDBSqlContainerThroughputSetting"
 >;
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface SqlResourcesThroughputSettingsGetResultsOperationGroup {
   /**
    * Gets the RUs per second of the SQL container under an existing Azure Cosmos DB database account.
@@ -318,7 +318,7 @@ alias MongoDBResourceOps = Azure.ResourceManager.Legacy.LegacyOperations<
   "MongoDBDatabaseThroughputSetting"
 >;
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface MongoDBResources {
   /**
    * Gets the RUs per second of the MongoDB database under an existing Azure Cosmos DB database account with the provided name.
@@ -448,7 +448,7 @@ alias MongoDBResourcesThroughputSettingsGetResultsOperationGroupOps = Azure.Reso
   "MongoDBCollectionThroughputSetting"
 >;
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface MongoDBResourcesThroughputSettingsGetResultsOperationGroup {
   /**
    * Gets the RUs per second of the MongoDB collection under an existing Azure Cosmos DB database account with the provided name.
@@ -572,7 +572,7 @@ alias TableResourceOps = Azure.ResourceManager.Legacy.LegacyOperations<
   "CosmosTableThroughputSetting"
 >;
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface TableResources {
   /**
    * Gets the RUs per second of the Table under an existing Azure Cosmos DB database account with the provided name.
@@ -656,7 +656,7 @@ alias CassandraResourceOps = Azure.ResourceManager.Legacy.LegacyOperations<
   "CassandraKeyspaceThroughputSetting"
 >;
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface CassandraResources {
   /**
    * Gets the RUs per second of the Cassandra Keyspace under an existing Azure Cosmos DB database account with the provided name.
@@ -747,7 +747,7 @@ alias CassandraResourcesThroughputSettingsGetResultsOperationGroupOps = Azure.Re
 >;
 
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface CassandraResourcesThroughputSettingsGetResultsOperationGroup {
   /**
    * Gets the RUs per second of the Cassandra table under an existing Azure Cosmos DB database account with the provided name.
@@ -840,7 +840,7 @@ alias ViewCassandraResourcesThroughputSettingsGetResultsOperationGroupOps = Azur
 @added(Versions.v2026_09_01_preview)
 @removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface ViewCassandraResourcesThroughputSettingsGetResultsOperationGroup {
   /**
    * Gets the RUs per second of the Cassandra view under an existing Azure Cosmos DB database account with the provided name.
@@ -924,7 +924,7 @@ alias GremlinResourceOps = Azure.ResourceManager.Legacy.LegacyOperations<
   "GremlinDatabaseThroughputSetting"
 >;
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface GremlinResources {
   /**
    * Gets the RUs per second of the Gremlin database under an existing Azure Cosmos DB database account with the provided name.
@@ -1015,7 +1015,7 @@ alias GremlinResourcesThroughputSettingsGetResultsOperationGroupOps = Azure.Reso
 >;
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface GremlinResourcesThroughputSettingsGetResultsOperationGroup {
   /**
    * Gets the Gremlin graph throughput under an existing Azure Cosmos DB database account with the provided name.

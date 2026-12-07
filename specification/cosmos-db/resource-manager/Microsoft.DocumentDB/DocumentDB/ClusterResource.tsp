@@ -49,7 +49,7 @@ alias DeallocateParameters = {
   `x-ms-force-deallocate`?: string;
 };
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface ClusterResources {
   /**
    * Get the properties of a managed Cassandra cluster.

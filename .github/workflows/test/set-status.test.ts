@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { CheckConclusion, CheckStatus, CommitStatusState } from "../../shared/src/github.ts";
 import { fullGitSha } from "../../shared/test/examples.ts";
 import {
+  findLatestWorkflowRun,
+  matchesWorkflowName,
   MONITORED_STATUS_CHECKS,
   selectChecksForEvent,
   syncMonitoredStatusesImpl,
@@ -15,6 +17,44 @@ import {
 const AVOCADO_CHECK = MONITORED_STATUS_CHECKS.find(
   (c) => c.requiredStatusName === "Swagger Avocado",
 )!;
+
+describe("findLatestWorkflowRun", () => {
+  it("matches canonical and [TEST-IGNORE] names and returns the most recently updated run", () => {
+    expect(
+      matchesWorkflowName("Swagger Avocado - Analyze Code", "Swagger Avocado - Analyze Code"),
+    ).toBe(true);
+    expect(
+      matchesWorkflowName(
+        "[TEST-IGNORE] Swagger Avocado - Analyze Code",
+        "Swagger Avocado - Analyze Code",
+      ),
+    ).toBe(true);
+    expect(matchesWorkflowName("Other Workflow", "Swagger Avocado - Analyze Code")).toBe(false);
+    expect(matchesWorkflowName(null, "Swagger Avocado - Analyze Code")).toBe(false);
+
+    const latest = findLatestWorkflowRun(
+      [
+        {
+          id: 1,
+          name: "Swagger Avocado - Analyze Code",
+          updated_at: "2026-01-01T00:00:00Z",
+        },
+        {
+          id: 2,
+          name: "[TEST-IGNORE] Swagger Avocado - Analyze Code",
+          updated_at: "2026-01-02T00:00:00Z",
+        },
+        {
+          id: 3,
+          name: "Unrelated Workflow",
+          updated_at: "2026-01-03T00:00:00Z",
+        },
+      ],
+      "Swagger Avocado - Analyze Code",
+    );
+    expect(latest?.id).toBe(2);
+  });
+});
 
 describe("selectChecksForEvent", () => {
   it("selects all checks on PR open/synchronize/reopened", () => {
@@ -182,7 +222,7 @@ describe("syncMonitoredStatusesImpl", () => {
         }
       }
 
-      await syncMonitoredStatusesImpl({
+      const result = await syncMonitoredStatusesImpl({
         owner: "test-owner",
         repo: "test-repo",
         head_sha: fullGitSha,
@@ -201,7 +241,8 @@ describe("syncMonitoredStatusesImpl", () => {
         context: "Swagger Avocado",
         target_url: expectedUrl,
       });
-      expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "true");
+      expect(result).toEqual({ armSignoffRecheckNeeded: true, errors: [] });
+      expect(core.setOutput).not.toHaveBeenCalled();
     },
   );
 
@@ -281,25 +322,23 @@ describe("syncMonitoredStatusesImpl", () => {
     });
   });
 
-  it("isolates per-check sync errors so sibling checks and ARM recheck still complete before failing", async () => {
+  it("isolates per-check sync errors so sibling checks still run and returns errors", async () => {
     github.rest.repos.createCommitStatus
       .mockRejectedValueOnce(new Error("transient API error"))
       .mockResolvedValueOnce({});
 
-    await expect(
-      syncMonitoredStatusesImpl({
-        owner: "test-owner",
-        repo: "test-repo",
-        head_sha: fullGitSha,
-        issue_number: 123,
-        target_url: "https://test.com/run",
-        github,
-        core,
-        checks: MONITORED_STATUS_CHECKS.filter((c) =>
-          ["Swagger ModelValidation", "Swagger Avocado"].includes(c.requiredStatusName),
-        ),
-      }),
-    ).rejects.toThrow("Failed to sync 1 check status(es): Swagger Avocado: transient API error");
+    const result = await syncMonitoredStatusesImpl({
+      owner: "test-owner",
+      repo: "test-repo",
+      head_sha: fullGitSha,
+      issue_number: 123,
+      target_url: "https://test.com/run",
+      github,
+      core,
+      checks: MONITORED_STATUS_CHECKS.filter((c) =>
+        ["Swagger ModelValidation", "Swagger Avocado"].includes(c.requiredStatusName),
+      ),
+    });
 
     // First check (Swagger Avocado) failed, yet sibling check (Swagger ModelValidation) still wrote.
     expect(github.rest.repos.createCommitStatus).toHaveBeenCalledTimes(2);
@@ -310,36 +349,36 @@ describe("syncMonitoredStatusesImpl", () => {
     expect(core.error).toHaveBeenCalledWith(
       "Failed to sync status 'Swagger Avocado': transient API error",
     );
-    expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "false");
+    expect(result.armSignoffRecheckNeeded).toBe(false);
+    expect(result.errors.map((e) => e.message)).toEqual(["Swagger Avocado: transient API error"]);
   });
 
-  it("emits arm_signoff_recheck_needed immediately so a later check failure cannot suppress ARM dispatch", async () => {
+  it("preserves armSignoffRecheckNeeded when a later check fails", async () => {
     github.rest.repos.createCommitStatus
       .mockResolvedValueOnce({})
       .mockRejectedValueOnce(new Error("transient API error"));
 
-    await expect(
-      syncMonitoredStatusesImpl({
-        owner: "test-owner",
-        repo: "test-repo",
-        head_sha: fullGitSha,
-        issue_number: 123,
-        target_url: "https://test.com/run",
-        github,
-        core,
-        checks: MONITORED_STATUS_CHECKS.filter((c) =>
-          ["Swagger Avocado", "Swagger ModelValidation"].includes(c.requiredStatusName),
-        ),
-      }),
-    ).rejects.toThrow(
-      "Failed to sync 1 check status(es): Swagger ModelValidation: transient API error",
-    );
+    const result = await syncMonitoredStatusesImpl({
+      owner: "test-owner",
+      repo: "test-repo",
+      head_sha: fullGitSha,
+      issue_number: 123,
+      target_url: "https://test.com/run",
+      github,
+      core,
+      checks: MONITORED_STATUS_CHECKS.filter((c) =>
+        ["Swagger Avocado", "Swagger ModelValidation"].includes(c.requiredStatusName),
+      ),
+    });
 
-    expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "true");
+    expect(result.armSignoffRecheckNeeded).toBe(true);
+    expect(result.errors.map((e) => e.message)).toEqual([
+      "Swagger ModelValidation: transient API error",
+    ]);
   });
 
-  it("sets arm_signoff_recheck_needed to false for non-ARM checks", async () => {
-    await syncMonitoredStatusesImpl({
+  it("returns armSignoffRecheckNeeded false for non-ARM checks", async () => {
+    const result = await syncMonitoredStatusesImpl({
       owner: "test-owner",
       repo: "test-repo",
       head_sha: fullGitSha,
@@ -352,6 +391,222 @@ describe("syncMonitoredStatusesImpl", () => {
       ),
     });
 
-    expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", "false");
+    expect(result).toEqual({ armSignoffRecheckNeeded: false, errors: [] });
+  });
+
+  it("avoids ARM signoff loops on unchanged non-targeted runs and preserves targeted retries", async () => {
+    github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+      data: [
+        {
+          id: 10,
+          name: "Swagger Avocado - Analyze Code",
+          status: CheckStatus.COMPLETED,
+          conclusion: CheckConclusion.SUCCESS,
+          updated_at: "2026-01-01",
+          html_url: "https://test.com/avocado-run",
+        },
+      ],
+    });
+    github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
+      data: {
+        statuses: [
+          {
+            context: "Swagger Avocado",
+            state: CommitStatusState.SUCCESS,
+            description: null,
+            target_url: "https://test.com/avocado-run",
+          },
+        ],
+        total_count: 1,
+      },
+    });
+
+    // Unchanged status on workflow_dispatch (empty eventTargetedContexts) -> no ARM loop.
+    const backfillResult = await syncMonitoredStatusesImpl({
+      owner: "test-owner",
+      repo: "test-repo",
+      head_sha: fullGitSha,
+      issue_number: 123,
+      target_url: "https://test.com/run",
+      github,
+      core,
+      checks: [AVOCADO_CHECK],
+      eventTargetedContexts: new Set(),
+    });
+    expect(backfillResult).toEqual({ armSignoffRecheckNeeded: false, errors: [] });
+
+    // Unchanged status on an Avocado-targeted retry -> still signals recheck.
+    const retryResult = await syncMonitoredStatusesImpl({
+      owner: "test-owner",
+      repo: "test-repo",
+      head_sha: fullGitSha,
+      issue_number: 123,
+      target_url: "https://test.com/run",
+      github,
+      core,
+      checks: [AVOCADO_CHECK],
+      eventTargetedContexts: new Set(["Swagger Avocado"]),
+    });
+    expect(retryResult).toEqual({ armSignoffRecheckNeeded: true, errors: [] });
+  });
+
+  it("preserves existing fallback URL for label-overridden checks without an analyzer run", async () => {
+    github.rest.issues.listLabelsOnIssue.mockResolvedValue({
+      data: [{ name: "Approved-Avocado" }],
+    });
+    github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({ data: [] });
+    github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
+      data: {
+        statuses: [
+          {
+            context: "Swagger Avocado",
+            state: CommitStatusState.SUCCESS,
+            description: "Found label 'Approved-Avocado'",
+            target_url: "https://test.com/previous-summarize-run",
+          },
+        ],
+        total_count: 1,
+      },
+    });
+
+    const result = await syncMonitoredStatusesImpl({
+      owner: "test-owner",
+      repo: "test-repo",
+      head_sha: fullGitSha,
+      issue_number: 123,
+      target_url: "https://test.com/new-summarize-run",
+      github,
+      core,
+      checks: [AVOCADO_CHECK],
+      eventTargetedContexts: new Set(),
+    });
+
+    expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
+    expect(result).toEqual({ armSignoffRecheckNeeded: false, errors: [] });
+
+    // Once an analyzer run appears, the status upgrades its target_url to the analyzer report.
+    github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+      data: [
+        {
+          id: 55,
+          name: "Swagger Avocado - Analyze Code",
+          status: CheckStatus.COMPLETED,
+          conclusion: CheckConclusion.FAILURE,
+          updated_at: "2026-01-01",
+          html_url: "https://test.com/avocado-run",
+        },
+      ],
+    });
+    github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
+      data: [{ name: "job-summary" }],
+    });
+
+    const upgradedResult = await syncMonitoredStatusesImpl({
+      owner: "test-owner",
+      repo: "test-repo",
+      head_sha: fullGitSha,
+      issue_number: 123,
+      target_url: "https://test.com/new-summarize-run",
+      github,
+      core,
+      checks: [AVOCADO_CHECK],
+      eventTargetedContexts: new Set(),
+    });
+
+    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith({
+      owner: "test-owner",
+      repo: "test-repo",
+      sha: fullGitSha,
+      state: CommitStatusState.SUCCESS,
+      context: "Swagger Avocado",
+      description: "Found label 'Approved-Avocado'",
+      target_url: "https://test.com/avocado-run",
+    });
+    expect(upgradedResult).toEqual({ armSignoffRecheckNeeded: true, errors: [] });
+  });
+
+  it("fails closed on unverified overrides and re-resolves failed job links on rerun attempt 2", async () => {
+    github.rest.issues.listLabelsOnIssue.mockResolvedValue({
+      data: [{ name: "typespec-suppressions-approved" }],
+    });
+    github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+      data: [
+        {
+          id: 777,
+          run_attempt: 1,
+          name: "TypeSpec Suppressions - Analyze Code",
+          status: CheckStatus.COMPLETED,
+          conclusion: CheckConclusion.FAILURE,
+          updated_at: "2026-01-01",
+          html_url: "https://test.com/actions/runs/777",
+        },
+        {
+          id: 888,
+          run_attempt: 2,
+          name: "Swagger ModelValidation - Analyze Code",
+          status: CheckStatus.COMPLETED,
+          conclusion: CheckConclusion.FAILURE,
+          updated_at: "2026-01-02",
+          html_url: "https://test.com/actions/runs/888",
+        },
+      ],
+    });
+    github.rest.actions.listWorkflowRunArtifacts.mockImplementation(
+      ({ run_id }: { run_id: number }) =>
+        Promise.resolve({ data: run_id === 777 ? [{ name: "job-summary" }] : [] }),
+    );
+    github.rest.actions.listJobsForWorkflowRun.mockResolvedValue({
+      data: [
+        {
+          conclusion: CheckConclusion.FAILURE,
+          html_url: "https://test.com/actions/runs/888/job/1002",
+        },
+      ],
+    });
+    github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
+      data: {
+        statuses: [
+          {
+            context: "Swagger ModelValidation",
+            state: CommitStatusState.FAILURE,
+            description: null,
+            target_url: "https://test.com/actions/runs/888/job/999?pr=123",
+          },
+        ],
+        total_count: 1,
+      },
+    });
+
+    await syncMonitoredStatusesImpl({
+      owner: "test-owner",
+      repo: "test-repo",
+      head_sha: fullGitSha,
+      issue_number: 123,
+      target_url: "https://test.com/current-run",
+      github,
+      core,
+      checks: MONITORED_STATUS_CHECKS.filter((c) =>
+        ["TypeSpec Suppressions", "Swagger ModelValidation"].includes(c.requiredStatusName),
+      ),
+      unverifiedOverrideContexts: new Set(["TypeSpec Suppressions"]),
+    });
+
+    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith({
+      owner: "test-owner",
+      repo: "test-repo",
+      sha: fullGitSha,
+      state: CommitStatusState.FAILURE,
+      context: "TypeSpec Suppressions",
+      target_url: "https://test.com/actions/runs/777",
+    });
+    // Attempt 2 on run 888 must not keep attempt 1's stale job/999 URL.
+    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith({
+      owner: "test-owner",
+      repo: "test-repo",
+      sha: fullGitSha,
+      state: CommitStatusState.FAILURE,
+      context: "Swagger ModelValidation",
+      target_url: "https://test.com/actions/runs/888/job/1002?pr=123",
+    });
   });
 });
