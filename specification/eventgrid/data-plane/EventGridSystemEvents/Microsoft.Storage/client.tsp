@@ -19,11 +19,11 @@ using Azure.ClientGenerator.Core;
   Access.public
 );
 @@usage(
-  Microsoft.EventGrid.SystemEvents.StorageBlobMetadataUpdatedEventData,
+  Microsoft.EventGrid.SystemEvents.StorageBlobMetadataUpdateEventData,
   Usage.output | Usage.json
 );
 @@access(
-  Microsoft.EventGrid.SystemEvents.StorageBlobMetadataUpdatedEventData,
+  Microsoft.EventGrid.SystemEvents.StorageBlobMetadataUpdateEventData,
   Access.public
 );
 @@usage(
@@ -180,7 +180,7 @@ using Azure.ClientGenerator.Core;
   "csharp"
 );
 @@useSystemTextJsonConverter(
-  Microsoft.EventGrid.SystemEvents.StorageBlobMetadataUpdatedEventData,
+  Microsoft.EventGrid.SystemEvents.StorageBlobMetadataUpdateEventData,
   "csharp"
 );
 @@useSystemTextJsonConverter(
