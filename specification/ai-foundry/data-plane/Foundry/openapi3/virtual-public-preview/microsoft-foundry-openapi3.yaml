@@ -109318,7 +109318,7 @@ components:
           description: The identifier of the subagent consultation.
         call_id:
           type: string
-          description: The identifier of the function call that initiated the consultation, or a service-generated client invocation identifier for an Invocations follow-up.
+          description: The identifier of the function call that initiated the consultation.
         subagent_name:
           type: string
           description: The name of the consulted subagent.
@@ -109350,7 +109350,7 @@ components:
           description: The identifier of the subagent consultation.
         call_id:
           type: string
-          description: The identifier of the function call that initiated the consultation, or a service-generated client invocation identifier for an Invocations follow-up.
+          description: The identifier of the function call that initiated the consultation.
         subagent_name:
           type: string
           description: The name of the consulted subagent.
@@ -109413,7 +109413,7 @@ components:
           description: The identifier of the subagent consultation.
         call_id:
           type: string
-          description: The identifier of the function call that initiated the consultation, or a service-generated client invocation identifier for an Invocations follow-up.
+          description: The identifier of the function call that initiated the consultation.
         subagent_name:
           type: string
           description: The name of the consulted subagent.
@@ -109882,7 +109882,7 @@ components:
           description: A description of the subagent's capabilities, used by the voice agent to decide whether to forward a query.
         enable_client_event_bridge:
           type: boolean
-          description: Whether to enable the client event bridge for this subagent's consultations. Defaults to `false`. Responses events use projected public fields and validated function/MCP results. Voice-compatible Invocations specialists forward opaque application events and accept `response.invoke_input` for a new consultation on the same hosted session. The bridge requires a plain WebSocket connection.
+          description: Whether to enable the client event bridge for this subagent's consultations. Defaults to `false`.
           default: false
         response_policy:
           $ref: '#/components/schemas/VoiceAgentSubagentResponsePolicy'

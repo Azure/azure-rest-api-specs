@@ -72,7 +72,7 @@ namespace Azure.AI.ProjectsInternal {
     @doc("The identifier of the subagent consultation.")
     consultation_id: string;
 
-    @doc("The identifier of the function call that initiated the consultation, or a service-generated client invocation identifier for an Invocations follow-up.")
+    @doc("The identifier of the function call that initiated the consultation.")
     call_id: string;
 
     @doc("The name of the consulted subagent.")

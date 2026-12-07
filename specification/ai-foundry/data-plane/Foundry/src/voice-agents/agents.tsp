@@ -491,7 +491,7 @@ model VoiceAgentSubagent {
   @doc("A description of the subagent's capabilities, used by the voice agent to decide whether to forward a query.")
   agent_capabilities: string;
 
-  @doc("Whether to enable the client event bridge for this subagent's consultations. Defaults to `false`. Responses events use projected public fields and validated function/MCP results. Voice-compatible Invocations specialists forward opaque application events and accept `response.invoke_input` for a new consultation on the same hosted session. The bridge requires a plain WebSocket connection.")
+  @doc("Whether to enable the client event bridge for this subagent's consultations. Defaults to `false`.")
   enable_client_event_bridge?: boolean = false;
 
   @doc("Policy for acknowledging forwarded requests and filling gaps while waiting for this subagent's response.")
