@@ -251,6 +251,7 @@ interface DataBoxEdgeDevices {
   /**
    * Triggers support package on the device
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method SupportPackages.triggerSupportPackage; renaming it would change the client API."
   @summary("Triggers support package on the device")
   triggerSupportPackage is ArmResourceActionAsync<
     DataBoxEdgeDevice,

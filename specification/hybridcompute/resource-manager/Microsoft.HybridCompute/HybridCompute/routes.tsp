@@ -28,6 +28,7 @@ interface LicensesOperationGroup {
   /**
    * The operation to validate a license.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Licenses.validateLicense; renaming it would change the client API."
   @tag("licenses")
   @autoRoute
   @action("validateLicense")

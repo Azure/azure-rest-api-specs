@@ -604,6 +604,7 @@ interface ManagedClusters {
   /**
    * See [supported Kubernetes versions](https://docs.microsoft.com/azure/aks/supported-kubernetes-versions) for more details about the version lifecycle.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method AgentPools.getAvailableAgentPoolVersions; renaming it would change the client API."
   @tag("AgentPools")
   @get
   @action("availableAgentPoolVersions")

@@ -18,6 +18,7 @@ interface ClustersOperationGroup {
   /**
    * List the quantity of available pre-provisioned Event Hubs Clusters, indexed by Azure region.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Clusters.listAvailableClusterRegion; renaming it would change the client API."
   @autoRoute
   @get
   @action("availableClusterRegions")

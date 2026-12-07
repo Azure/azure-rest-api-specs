@@ -79,6 +79,7 @@ interface ResourceGuards {
   /**
    * Returns collection of operation request objects for a critical operation protected by the given ResourceGuard resource.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method ResourceGuards.getDefaultDeleteResourceGuardProxyRequestsObject; renaming it would change the client API."
   getDefaultDeleteResourceGuardProxyRequestsObject is ResourceGuardOps.Read<
     Resource = DppBaseResource,
     OverrideErrorType = CloudError
@@ -87,6 +88,7 @@ interface ResourceGuards {
   /**
    * Returns collection of operation request objects for a critical operation protected by the given ResourceGuard resource.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method ResourceGuards.getDeleteResourceGuardProxyRequestsObjects; renaming it would change the client API."
   @segment("deleteResourceGuardProxyRequests")
   getDeleteResourceGuardProxyRequestsObjects is ResourceGuardOps.List<
     DppBaseResource,
