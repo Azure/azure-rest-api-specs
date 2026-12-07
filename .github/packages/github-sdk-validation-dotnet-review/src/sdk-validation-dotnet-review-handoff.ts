@@ -25,7 +25,7 @@ import type { RetryOptions } from "@azure-tools/github-core/retries";
 import {
   collectTypeSpecReviewContext,
   TYPESPEC_REVIEW_CONTEXT_FILE_NAME,
-} from "../../../workflows/src/sdk-validation-typespec-context.ts";
+} from "./sdk-validation-typespec-context.ts";
 
 export const EXPECTED_DOTNET_CHECK_NAME = "SDK Validation - .NET" as const;
 export const EXPECTED_AZURE_PIPELINES_APP_NAME = "Azure Pipelines" as const;

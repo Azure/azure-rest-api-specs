@@ -26,11 +26,6 @@ on:
             run_id: context.payload.workflow_run.id,
             per_page: 100,
           });
-          const runAttempt = context.payload.workflow_run.run_attempt;
-          if (!Number.isSafeInteger(runAttempt) || runAttempt < 1) {
-            throw new Error(`Invalid workflow run attempt: ${JSON.stringify(runAttempt)}`);
-          }
-          const attemptSuffix = `-attempt-${runAttempt}`;
           const artifacts = response.data.artifacts.filter(
             (artifact) =>
               !artifact.expired &&

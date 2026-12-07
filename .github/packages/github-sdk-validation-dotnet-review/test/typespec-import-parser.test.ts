@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getLocalTypeSpecImports } from "../../typespec-import-parser/src/index.ts";
+import { getLocalTypeSpecImports } from "../src/typespec-import-parser.ts";
 
 describe("getLocalTypeSpecImports", () => {
   it("returns sorted relative TypeSpec imports without loading imported files", async () => {

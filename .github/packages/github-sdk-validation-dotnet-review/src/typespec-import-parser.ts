@@ -9,11 +9,11 @@ export async function getLocalTypeSpecImports(
 ): Promise<string[]> {
   const host: CompilerHost = {
     ...NodeHost,
-    readFile: async (requestedPath) => {
+    readFile: (requestedPath) => {
       if (requestedPath !== filePath) {
         throw new Error(`Unexpected TypeSpec source request '${requestedPath}'`);
       }
-      return createSourceFile(content, filePath);
+      return Promise.resolve(createSourceFile(content, filePath));
     },
   };
   const loader = await unsafe_createSourceLoader(host, { externals: () => true });

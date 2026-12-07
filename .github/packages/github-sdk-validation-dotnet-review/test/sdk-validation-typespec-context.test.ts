@@ -5,7 +5,7 @@ import {
   MAX_TYPESPEC_CONTEXT_FILES,
   MAX_TYPESPEC_CONTEXT_TOTAL_BYTES,
 } from "../src/sdk-validation-typespec-context.ts";
-import { createMockContext, createMockGithub } from "./mocks.ts";
+import { createMockContext, createMockGithub } from "@azure-tools/github-core/test/mocks";
 
 const HEAD_SHA = "1".repeat(40);
 const BASE_SHA = "2".repeat(40);

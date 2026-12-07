@@ -1,6 +1,7 @@
 import path from "node:path";
-import { isSafeRelativePosixPath } from "../../shared/src/sdk-types.ts";
-import type { Context, GitHub } from "./github.ts";
+import type { Context, GitHub } from "@azure-tools/github-core/github";
+import { isSafeRelativePosixPath } from "@azure-tools/specs-shared/sdk-types";
+import { getLocalTypeSpecImports } from "./typespec-import-parser.ts";
 
 export const TYPESPEC_REVIEW_CONTEXT_FILE_NAME = "typespec-review-context.json";
 export const MAX_TYPESPEC_CONTEXT_FILES = 512;
@@ -377,7 +378,6 @@ export async function collectTypeSpecReviewContext(params: {
   projectRoots: readonly string[];
 }): Promise<TypeSpecReviewContext> {
   const { github, context, prNumber, headSha, baseSha, changedFileCount, projectRoots } = params;
-  const { getLocalTypeSpecImports } = await import("../../typespec-import-parser/src/index.ts");
   // Compare immutable commits so patches and file contents describe the same revision.
   const changedFiles = (
     await getChangedFiles({ github, context, baseSha, headSha, changedFileCount })
