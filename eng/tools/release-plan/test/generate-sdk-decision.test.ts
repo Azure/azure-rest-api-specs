@@ -27,6 +27,33 @@ const baseSdkInfo = [
 ];
 
 describe("checkIfSdkNeedsToBeGenerated", () => {
+  it.each([
+    { ReleaseExclusionStatus: "MissingEmitterConfig" },
+    { ReleaseStatus: "Released" },
+    { SdkPullRequestUrl: "https://github.com/Azure/azure-sdk-for-net/pull/123" },
+  ])("applies provisioning-specific skip decisions: %j", async (status) => {
+    const octokit = createOctokitMock(
+      vi.fn().mockResolvedValue({ data: { state: "closed", merged_at: "2026-12-01" } }),
+    );
+    await expect(
+      checkIfSdkNeedsToBeGenerated({
+        language: ".NET",
+        isProvisioning: true,
+        outcomeNormalized: "existing_by_path",
+        sdkInfoItems: [
+          { Language: ".NET" },
+          {
+            Language: ".NET",
+            IsProvisioning: true,
+            PackageName: "Azure.Provisioning.Test",
+            ...status,
+          },
+        ],
+        octokit,
+      }),
+    ).resolves.toBe(false);
+  });
+
   it("returns true for created outcome without consulting GitHub", async () => {
     const octokit = createOctokitMock();
 
