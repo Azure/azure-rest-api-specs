@@ -145,17 +145,17 @@ The **SDK Breaking Change Collection** workflow runs daily at 06:00 UTC and can 
 started manually. It selects open, closed, and merged PRs updated in the preceding 24 hours
 that currently have, or previously had, a `BreakingChange-<language>-Sdk` label.
 
-Download its `sdk-breaking-change-collection` artifact for JSON and Markdown reports containing
-the available analysis categories, suggested fixes, mitigation proposals, newly added
-`sdk-suppressions.yaml` entries, and actual TypeSpec customization diffs (including `client.tsp`).
-Artifacts are retained for 90 days. Collection is read-only; it does not apply mitigations,
-add suppressions, or generate SDKs.
+Download its `sdk-breaking-change-collection` artifact for JSON and Markdown reports of newly
+added `sdk-suppressions.yaml` entries and changed customizations in `client.tsp`. Suppressions
+include the SDK language, package, original breaking-change message, and inferred kind (such
+as model removal, enum value removal, or signature change). Client customizations include the
+kind (such as SDK naming, flattening, or signature overrides), language scope, target, and
+exact before/after TypeSpec code. Comments and formatting-only changes are ignored.
 
-Final actions are evidence-based inferences: `suppress` requires an exact new suppression for
-the reported project, SDK language, package, and breaking change; `mitigate` requires a complete
-customization statement from the analysis to appear in the TypeSpec additions. Other cases
-remain `unknown`. These actions do not imply successful SDK validation or suppression approval.
-The 24-hour window selects PRs, while resolution evidence covers their full PR diff.
-Analysis comments overwritten by later runs and patches omitted by GitHub are explicitly
-reported as limitations; historical reports cannot always be reconstructed.
+The 24-hour window selects PRs; changes are compared against each PR's merge base. Other
+TypeSpec files and unrelated suppressions are not inspected. Collection is read-only:
+suppression entries do not imply approval, and client customizations are inferred mitigation
+candidates, not proof of successful SDK validation. Unrecognized messages/scopes are marked
+`unknown`; unscoped decorators apply to all SDKs, and exclusions retain their scope meaning.
+Artifacts are retained for 90 days.
 ```

@@ -21,10 +21,11 @@ jobs:
           sparse-checkout: |
             .github
             eng
+            libs
           persist-credentials: false
       - name: Install dependencies
-        uses: ./.github/actions/install-deps-github-script
-      - name: Collect breaking changes and resolution evidence
+        uses: ./.github/actions/setup-node-install-deps
+      - name: Collect SDK suppressions and client mitigation customizations
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           REPORT_DIRECTORY: ${{ runner.temp }}/sdk-breaking-change-collection
