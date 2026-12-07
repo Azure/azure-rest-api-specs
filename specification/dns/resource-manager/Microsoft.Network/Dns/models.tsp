@@ -22,6 +22,8 @@ enum RecordType {
   TLSA,
   DS,
   NAPTR,
+  SVCB,
+  HTTPS,
 }
 
 /**
@@ -281,6 +283,20 @@ model RecordSetProperties {
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @identifiers(#[])
   NAPTRRecords?: NaptrRecord[];
+
+  /**
+   * The list of SVCB records in the record set.
+   */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Record set property names use the uppercase record type to match the existing DNS record set properties."
+  @identifiers(#[])
+  SVCBRecords?: SvcbRecord[];
+
+  /**
+   * The list of HTTPS records in the record set.
+   */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Record set property names use the uppercase record type to match the existing DNS record set properties."
+  @identifiers(#[])
+  HTTPSRecords?: HttpsRecord[];
 }
 
 /**
@@ -548,6 +564,67 @@ model NaptrRecord {
    * The replacement is a fully qualified domain name (FQDN) of the next domain name that you want the DDDS application to submit a DNS query for. The DDDS application replaces the input value with the value specified for replacement. Specify either a value for 'regexp' or a value for 'replacement'. If you specify a value for 'regexp', specify a dot (.) for 'replacement'.
    */
   replacement?: string;
+}
+
+/**
+ * An SVCB or HTTPS service parameter (SvcParam), as defined in RFC 9460: https://www.rfc-editor.org/rfc/rfc9460
+ */
+model SvcParam {
+  /**
+   * The key of this service parameter (SvcParamKey). Must be 1-63 characters consisting of lowercase letters, digits, or dashes, and must be unique within a record. Must be a key registered in the IANA "DNS SVCB" registry (for example "mandatory", "alpn", "no-default-alpn", "port", "ipv4hint", "ech", "ipv6hint", "dohpath", or "ohttp") or a custom key in the form "keyNNNNN", where NNNNN is between 100 and 65534.
+   */
+  key: string;
+
+  /**
+   * The values of this service parameter (SvcParamValue). The total length of all values combined must not exceed 255 characters. Additional rules depend on the key; for example, "no-default-alpn" and "ohttp" require an empty list, and "port" requires a single value between 0 and 65535.
+   */
+  value?: string[];
+}
+
+/**
+ * An SVCB record. For more information about the SVCB record format, see RFC 9460: https://www.rfc-editor.org/rfc/rfc9460
+ */
+model SvcbRecord {
+  /**
+   * The priority of this SVCB record. 0 indicates AliasMode, in which service parameters must not be specified. A value from 1 to 65535 indicates ServiceMode, where lower values have higher precedence.
+   */
+  @minValue(0)
+  @maxValue(65535)
+  svcPriority: int32;
+
+  /**
+   * The domain name of the alternative endpoint (ServiceMode) or alias target (AliasMode) of this SVCB record. A value of "." indicates the owner name of the record in ServiceMode, or that the service is unavailable in AliasMode.
+   */
+  targetName: string;
+
+  /**
+   * The service parameters of this SVCB record. A record can have at most 14 parameters.
+   */
+  @identifiers(#["key"])
+  svcParams?: SvcParam[];
+}
+
+/**
+ * An HTTPS record. For more information about the HTTPS record format, see RFC 9460: https://www.rfc-editor.org/rfc/rfc9460
+ */
+model HttpsRecord {
+  /**
+   * The priority of this HTTPS record. 0 indicates AliasMode, in which service parameters must not be specified. A value from 1 to 65535 indicates ServiceMode, where lower values have higher precedence.
+   */
+  @minValue(0)
+  @maxValue(65535)
+  svcPriority: int32;
+
+  /**
+   * The domain name of the alternative endpoint (ServiceMode) or alias target (AliasMode) of this HTTPS record. A value of "." indicates the owner name of the record in ServiceMode, or that the service is unavailable in AliasMode.
+   */
+  targetName: string;
+
+  /**
+   * The service parameters of this HTTPS record. A record can have at most 14 parameters.
+   */
+  @identifiers(#["key"])
+  svcParams?: SvcParam[];
 }
 
 /**

@@ -41,7 +41,8 @@ namespace Microsoft.Network;
  */
 enum Versions {
   /**
-   * The 2023-07-01-preview API version.
+   * The 2026-06-01-preview API version.
    */
-  v2023_07_01_preview: "2023-07-01-preview",
+  @previewVersion
+  v2026_06_01_preview: "2026-06-01-preview",
 }
