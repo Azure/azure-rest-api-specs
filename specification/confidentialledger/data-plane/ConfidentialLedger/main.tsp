@@ -48,8 +48,8 @@ enum Versions {
   /**
    * The 2026-07-31-preview API version.
    */
-  @Azure.Core.previewVersion
   #suppress "@azure-tools/typespec-azure-core/preview-version-last-member" "Existing preview version is intentionally retained; older API versions must not change."
+  @Azure.Core.previewVersion
   v2026_07_31_preview: "2026-07-31-preview",
 
   /**
