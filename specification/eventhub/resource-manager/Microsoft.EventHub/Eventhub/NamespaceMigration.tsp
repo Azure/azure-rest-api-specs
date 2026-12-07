@@ -9,7 +9,6 @@ using TypeSpec.Rest;
 using Azure.ResourceManager;
 using TypeSpec.Http;
 using TypeSpec.Versioning;
-using Azure.ClientGenerator.Core;
 
 namespace Microsoft.EventHub;
 
@@ -96,7 +95,6 @@ model NamespaceMigrationReplicationLagProperties {
   breakdowns?: ReplicaLagInfo[];
 }
 
-#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "A migration is stopped with the terminate action; the singleton resource itself cannot be deleted."
 @added(Versions.v2026_09_01_preview)
 @armResourceOperations
 interface NamespaceMigrations {
@@ -108,10 +106,8 @@ interface NamespaceMigrations {
   /**
    * Triggers a migration of the namespace to a new SKU across the specified target locations.
    */
-  @action("trigger")
-  trigger is ArmResourceActionNoResponseContentAsync<
+  createOrUpdate is ArmResourceCreateOrReplaceAsync<
     NamespaceMigration,
-    NamespaceMigrationConfiguration,
     LroHeaders = ArmCombinedLroHeaders &
       Azure.Core.Foundations.RetryAfterHeader,
     Error = ErrorResponse
@@ -120,10 +116,8 @@ interface NamespaceMigrations {
   /**
    * Terminates an in-progress namespace migration.
    */
-  @action("terminate")
-  terminate is ArmResourceActionNoResponseContentAsync<
+  delete is ArmResourceDeleteWithoutOkAsync<
     NamespaceMigration,
-    void,
     LroHeaders = ArmCombinedLroHeaders &
       Azure.Core.Foundations.RetryAfterHeader,
     Error = ErrorResponse
@@ -154,11 +148,4 @@ interface NamespaceMigrationReplicationLags {
 );
 @@doc(NamespaceMigrationReplicationLag.properties,
   "The properties of the replication lag."
-);
-@@doc(
-  NamespaceMigrations.trigger::parameters.body,
-  "Parameters that describe the target SKU and locations for the namespace migration."
-);
-@@clientName(NamespaceMigrations.trigger::parameters.body,
-  "parameters"
 );
