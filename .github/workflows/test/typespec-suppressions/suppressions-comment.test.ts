@@ -6,7 +6,7 @@ import {
   getSuppressionApprovalFingerprint,
   renderSuppressionsCommentBody,
 } from "../../src/typespec-suppressions/suppressions-comment.ts";
-import { createMockCore, createMockGithub } from "../mocks.ts";
+import { createMockCore, createMockGithub } from "@azure-tools/github-core/test/mocks";
 
 const mockCore = createMockCore();
 
@@ -20,7 +20,10 @@ function mockArtifactDownload(report: object): { data: Buffer } {
   };
 }
 
-function mockAnalyzeCodeRun(github: import("../mocks.ts").MockGithub, runOverrides: object = {}) {
+function mockAnalyzeCodeRun(
+  github: import("@azure-tools/github-core/test/mocks").MockGithub,
+  runOverrides: object = {},
+) {
   github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
     data: {
       workflow_runs: [
@@ -153,6 +156,15 @@ describe("renderSuppressionsCommentBody", () => {
 
     expect(body).toContain("## TypeSpec suppressions requiring review");
     expect(body).toContain("Suppressions are strongly discouraged");
+    expect(body).toContain(
+      "For management-plane (ARM) PRs, include these suppressions in the ARM review.",
+    );
+    expect(body).toContain(
+      "For data-plane PRs, ask a data-plane API reviewer (`azure-data-plane-api-reviewers`) to review them.",
+    );
+    expect(body).toContain(
+      "https://github.com/Azure/azure-rest-api-specs/blob/main/.github/protected-labels.yml",
+    );
     expect(body).toContain("❌ Approval required — 1 suppression");
     // Source link text is the file name + line only (full path stays in the href).
     expect(body).toContain(
@@ -191,6 +203,8 @@ describe("renderSuppressionsCommentBody", () => {
     });
     expect(approved).toContain("✅ Approved");
     expect(approved).toContain('<td align="center">✅</td>');
+    expect(approved).toContain("label has been applied");
+    expect(approved).not.toContain("Ask an ARM API reviewer");
   });
 });
 
