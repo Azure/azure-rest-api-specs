@@ -61,6 +61,7 @@ interface SerialPorts {
   /**
    * Gets the configured settings for a serial port
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourceType}/{parentResource} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is ArmResourceRead<
     SerialPort,
     BaseParameters = ParentResourceParameters,
@@ -70,6 +71,7 @@ interface SerialPorts {
   /**
    * Creates or updates a serial port
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourceType}/{parentResource} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   create is ArmResourceCreateOrReplaceSync<
     SerialPort,
@@ -81,6 +83,7 @@ interface SerialPorts {
   /**
    * Lists all of the configured serial ports for a parent resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourceType}/{parentResource} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
     SerialPort,
     BaseParameters = ParentResourceParameters,
@@ -100,6 +103,7 @@ interface SerialPorts {
   /**
    * Connect to serial port of the target resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourceType}/{parentResource} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   connect is ArmResourceActionSync<
     SerialPort,
     void,

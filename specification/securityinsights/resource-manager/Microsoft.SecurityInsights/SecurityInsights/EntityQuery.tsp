@@ -38,6 +38,7 @@ interface EntityQueries {
   /**
    * Gets an entity query.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Extension.Read<
     workspaceExternalResource,
     EntityQuery,
@@ -47,6 +48,7 @@ interface EntityQueries {
   /**
    * Creates or updates the entity query.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   createOrUpdate is Azure.ResourceManager.Legacy.Extension.CreateOrReplaceSync<
     workspaceExternalResource,
     EntityQuery,
@@ -57,6 +59,7 @@ interface EntityQueries {
   /**
    * Delete the entity query.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   delete is Extension.DeleteSync<
     workspaceExternalResource,
     EntityQuery,
@@ -66,6 +69,7 @@ interface EntityQueries {
   /**
    * Gets all entity queries.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Extension.ListByTarget<
     workspaceExternalResource,
     EntityQuery,

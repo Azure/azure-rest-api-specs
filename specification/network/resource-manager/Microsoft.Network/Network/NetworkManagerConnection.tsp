@@ -111,6 +111,7 @@ interface ManagementGroupNetworkManagerConnections {
   /**
    * Get a specified connection created by this management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("NetworkManagerConnections")
   get is Extension.Read<
     Extension.ManagementGroup<"managementGroupId">,
@@ -121,6 +122,7 @@ interface ManagementGroupNetworkManagerConnections {
   /**
    * Create a network manager connection on this management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("NetworkManagerConnections")
   createOrUpdate is Extension.CreateOrReplaceSync<
     Extension.ManagementGroup<"managementGroupId">,
@@ -131,6 +133,7 @@ interface ManagementGroupNetworkManagerConnections {
   /**
    * Delete specified pending connection created by this management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("NetworkManagerConnections")
   delete is Extension.DeleteSync<
     Extension.ManagementGroup<"managementGroupId">,
@@ -141,6 +144,7 @@ interface ManagementGroupNetworkManagerConnections {
   /**
    * List all network manager connections created by this management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("NetworkManagerConnections")
   list is Extension.ListByTarget<
     Extension.ManagementGroup<"managementGroupId">,

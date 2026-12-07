@@ -38,6 +38,7 @@ interface ProductSettings {
   /**
    * Gets a setting.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Settings")
   get is Extension.Read<
     workspaceExternalResource,
@@ -48,6 +49,7 @@ interface ProductSettings {
   /**
    * Updates setting.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Settings")
   update is Extension.CreateOrReplaceSync<
     workspaceExternalResource,
@@ -58,6 +60,7 @@ interface ProductSettings {
   /**
    * Delete setting of the product.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Settings")
   delete is Extension.DeleteSync<
     workspaceExternalResource,
@@ -68,6 +71,7 @@ interface ProductSettings {
   /**
    * List of all the settings
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Settings")
   list is Extension.ListByTarget<
     workspaceExternalResource,

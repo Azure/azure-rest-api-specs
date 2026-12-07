@@ -108,11 +108,13 @@ interface IncomingQuotaTransfers {
   /**
    * Get an incoming quota transfer.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/providers/{targetProvider}/locations/{region} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is IncomingQuotaTransferOps.Read<IncomingQuotaTransfer>;
 
   /**
    * List incoming quota transfers at the (subscription, targetProvider, region) scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/providers/{targetProvider}/locations/{region} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is IncomingQuotaTransferOps.List<IncomingQuotaTransfer>;
 
   /**
@@ -126,6 +128,7 @@ interface IncomingQuotaTransfers {
    * must equal `properties.sourceEtag` returned on a prior GET; a stale value yields
    * 412 SourceResourceModified.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/providers/{targetProvider}/locations/{region} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @action("approve")
   approve is IncomingQuotaTransferOps.ActionAsync<
     IncomingQuotaTransfer,
@@ -158,6 +161,7 @@ interface IncomingQuotaTransfers {
    * Reject a Pending incoming quota transfer. Synchronous. The `If-Match` header value
    * must equal `properties.sourceEtag` returned on a prior GET.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/providers/{targetProvider}/locations/{region} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @action("reject")
   reject is IncomingQuotaTransferOps.ActionSync<
     IncomingQuotaTransfer,

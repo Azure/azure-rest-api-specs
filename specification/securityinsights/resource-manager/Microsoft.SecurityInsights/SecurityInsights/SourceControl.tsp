@@ -38,11 +38,13 @@ interface SourceControls {
   /**
    * Gets a source control byt its identifier.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Extension.Read<OperationalInsights, SourceControl, Error = CloudError>;
 
   /**
    * Creates a source control.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   create is Extension.CreateOrReplaceSync<
     OperationalInsights,
     SourceControl,
@@ -52,6 +54,7 @@ interface SourceControls {
   /**
    * Gets all source controls, without source control items.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Extension.ListByTarget<
     OperationalInsights,
     SourceControl,
@@ -62,6 +65,7 @@ interface SourceControls {
   /**
    * Delete a source control.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   delete is Extension.ActionSync<
     OperationalInsights,
     SourceControl,

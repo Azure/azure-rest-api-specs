@@ -437,6 +437,7 @@ interface DeploymentExtendedManagementGroup {
   /**
    * Gets a deployment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/managementGroups/{groupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Deployments")
   getAtManagementGroupScope is Extension.Read<
     Extension.ManagementGroup<"groupId">,
@@ -447,6 +448,7 @@ interface DeploymentExtendedManagementGroup {
   /**
    * Checks whether the deployment exists.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published HEAD operation uses /providers/Microsoft.Management/managementGroups/{groupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Deployments")
   checkExistenceAtManagementGroupScope is Extension.CheckExistence<
     Extension.ManagementGroup<"groupId">,
@@ -457,6 +459,7 @@ interface DeploymentExtendedManagementGroup {
   /**
    * You can provide the template and parameters directly in the request or link to JSON files.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /providers/Microsoft.Management/managementGroups/{groupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @summary("Deploys resources at management group scope.")
   @tag("Deployments")
   createOrUpdateAtManagementGroupScope is Azure.ResourceManager.Legacy.Extension.CreateOrUpdateAsync<
@@ -471,6 +474,7 @@ interface DeploymentExtendedManagementGroup {
   /**
    * A template deployment that is currently running cannot be deleted. Deleting a template deployment removes the associated deployment operations. This is an asynchronous operation that returns a status of 202 until the template deployment is successfully deleted. The Location response header contains the URI that is used to obtain the status of the process. While the process is running, a call to the URI in the Location header returns a status of 202. When the process finishes, the URI in the Location header returns a status of 204 on success. If the asynchronous request failed, the URI in the Location header returns an error-level status code.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /providers/Microsoft.Management/managementGroups/{groupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @summary("Deletes a deployment from the deployment history.")
   @tag("Deployments")
   deleteAtManagementGroupScope is Extension.DeleteWithoutOkAsync<
@@ -482,6 +486,7 @@ interface DeploymentExtendedManagementGroup {
   /**
    * Get all the deployments for a management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/managementGroups/{groupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Deployments")
   listAtManagementGroupScope is Extension.ListByTarget<
     Extension.ManagementGroup<"groupId">,
@@ -506,6 +511,7 @@ interface DeploymentExtendedManagementGroup {
   /**
    * You can cancel a deployment only if the provisioningState is Accepted or Running. After the deployment is canceled, the provisioningState is set to Canceled. Canceling a template deployment stops the currently running template deployment and leaves the resources partially deployed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /providers/Microsoft.Management/managementGroups/{groupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @summary("Cancels a currently running template deployment.")
   @tag("Deployments")
   @action("cancel")
@@ -520,6 +526,7 @@ interface DeploymentExtendedManagementGroup {
   /**
    * Validates whether the specified template is syntactically correct and will be accepted by Azure Resource Manager..
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /providers/Microsoft.Management/managementGroups/{groupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "For backward compatibility"
   @tag("Deployments")
   @action("validate")
@@ -544,6 +551,7 @@ interface DeploymentExtendedManagementGroup {
   /**
    * Returns changes that will be made by the deployment if executed at the scope of the management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /providers/Microsoft.Management/managementGroups/{groupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Deployments")
   @action("whatIf")
   whatIfAtManagementGroupScope is Extension.ActionAsync<
@@ -557,6 +565,7 @@ interface DeploymentExtendedManagementGroup {
   /**
    * Exports the template used for specified deployment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /providers/Microsoft.Management/managementGroups/{groupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Deployments")
   @action("exportTemplate")
   exportTemplateAtManagementGroupScope is Extension.ActionSync<
@@ -570,6 +579,7 @@ interface DeploymentExtendedManagementGroup {
   /**
    * Gets a deployments operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/managementGroups/{groupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("DeploymentOperations")
   @get
   @route("/providers/Microsoft.Management/managementGroups/{groupId}/providers/Microsoft.Resources/deployments/{deploymentName}/operations/{operationId}")
@@ -590,6 +600,7 @@ interface DeploymentExtendedManagementGroup {
   /**
    * Gets all deployments operations for a deployment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/managementGroups/{groupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("DeploymentOperations")
   @list
   @get

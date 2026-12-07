@@ -183,21 +183,25 @@ interface PolicyDefinitionVersions {
   /**
    * This operation retrieves the policy definition version in the given management group with the given name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/managementGroups/{managementGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   getAtManagementGroup is PolicyDefinitionVersionManagementGroupOps.Read<PolicyDefinitionVersion>;
 
   /**
    * This operation creates or updates a policy definition version in the given management group with the given name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /providers/Microsoft.Management/managementGroups/{managementGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   createOrUpdateAtManagementGroup is PolicyDefinitionVersionManagementGroupOps.CreateOrUpdateSync<PolicyDefinitionVersion>;
 
   /**
    * This operation deletes the policy definition in the given management group with the given name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /providers/Microsoft.Management/managementGroups/{managementGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   deleteAtManagementGroup is PolicyDefinitionVersionManagementGroupOps.DeleteSync<PolicyDefinitionVersion>;
 
   /**
    * This operation retrieves a list of all the policy definition versions for the given policy definition in the given management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/managementGroups/{managementGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   listByManagementGroup is PolicyDefinitionVersionManagementGroupOps.List<
     PolicyDefinitionVersion,
     Parameters = {

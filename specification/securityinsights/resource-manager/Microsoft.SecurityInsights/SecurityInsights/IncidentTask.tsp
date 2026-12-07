@@ -38,11 +38,13 @@ interface IncidentTasks {
   /**
    * Gets an incident task.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Extension.Read<OperationalInsights, IncidentTask, Error = CloudError>;
 
   /**
    * Creates or updates the incident task.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   createOrUpdate is Extension.CreateOrReplaceSync<
     OperationalInsights,
     IncidentTask,
@@ -52,6 +54,7 @@ interface IncidentTasks {
   /**
    * Delete the incident task.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   delete is Extension.DeleteSync<
     OperationalInsights,
     IncidentTask,
@@ -61,6 +64,7 @@ interface IncidentTasks {
   /**
    * Gets all incident tasks.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Extension.ListByTarget<
     OperationalInsights,
     IncidentTask,

@@ -111,21 +111,25 @@ namespace Microsoft.Monitor {
     /**
      * Gets the trace association at the resource scope.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{providerType}/{resourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
     get is TraceAssociationResourceOperations.Read<TraceAssociationResource>;
 
     /**
      * Creates or replaces the trace association at the resource scope.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{providerType}/{resourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
     createOrUpdate is TraceAssociationResourceOperations.CreateOrUpdateSync<TraceAssociationResource>;
 
     /**
      * Deletes the trace association at the resource scope.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{providerType}/{resourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
     delete is TraceAssociationResourceOperations.DeleteSync<TraceAssociationResource>;
 
     /**
      * Lists the trace associations that apply to the resource scope.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{providerType}/{resourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
     list is TraceAssociationResourceOperations.List<TraceAssociationResource>;
   }
 }

@@ -36,12 +36,14 @@ interface WorkspaceManagerGroups {
   /**
    * Gets a workspace manager group
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("workspaceManagerGroups")
   get is Extension.Read<workspaceExternalResource, WorkspaceManagerGroup>;
 
   /**
    * Creates or updates a workspace manager group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("workspaceManagerGroups")
   createOrUpdate is Extension.CreateOrReplaceSync<
     workspaceExternalResource,
@@ -51,6 +53,7 @@ interface WorkspaceManagerGroups {
   /**
    * Deletes a workspace manager group
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("workspaceManagerGroups")
   delete is Extension.DeleteSync<
     workspaceExternalResource,
@@ -60,6 +63,7 @@ interface WorkspaceManagerGroups {
   /**
    * Gets all workspace manager groups in the Sentinel workspace manager
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("workspaceManagerGroups")
   list is Extension.ListByTarget<
     workspaceExternalResource,

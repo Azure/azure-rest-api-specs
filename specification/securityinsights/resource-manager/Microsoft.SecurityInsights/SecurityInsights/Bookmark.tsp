@@ -35,12 +35,14 @@ interface Bookmarks {
   /**
    * Gets a bookmark.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Bookmarks")
   get is Extension.Read<OperationalInsights, Bookmark, Error = CloudError>;
 
   /**
    * Creates or updates the bookmark.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Bookmarks")
   createOrUpdate is Extension.CreateOrReplaceSync<
     OperationalInsights,
@@ -51,6 +53,7 @@ interface Bookmarks {
   /**
    * Delete the bookmark.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Bookmarks")
   delete is Extension.DeleteSync<
     OperationalInsights,
@@ -61,6 +64,7 @@ interface Bookmarks {
   /**
    * Gets all bookmarks.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Bookmarks")
   list is Extension.ListByTarget<
     OperationalInsights,
@@ -72,6 +76,7 @@ interface Bookmarks {
   /**
    * Expand an bookmark
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Bookmark")
   @added(Versions.v2025_10_01_preview)
   expand is Extension.ActionSync<

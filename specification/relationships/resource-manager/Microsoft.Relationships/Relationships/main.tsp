@@ -334,15 +334,19 @@ alias ServiceGroup = Extension.ExternalResource<
 @armResourceOperations
 @added(Versions.`2026-03-01-preview`)
 interface DependencyOfRelationshipsByServiceGroup {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Extension.Read<ServiceGroup, DependencyOfRelationship>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   createOrUpdate is Extension.CreateOrReplaceAsync<
     ServiceGroup,
     DependencyOfRelationship
   >;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   delete is Extension.DeleteWithoutOkAsync<
     ServiceGroup,
     DependencyOfRelationship
   >;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Extension.ListByTarget<ServiceGroup, DependencyOfRelationship>;
 }
 

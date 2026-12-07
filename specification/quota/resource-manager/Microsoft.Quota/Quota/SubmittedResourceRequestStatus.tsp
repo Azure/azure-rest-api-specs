@@ -30,6 +30,7 @@ interface SubmittedResourceRequestStatuses {
   /**
    * Get API to check the status of a GroupQuota request by requestId.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Extension.Read<
     Extension.ManagementGroup<"managementGroupId">,
     SubmittedResourceRequestStatus

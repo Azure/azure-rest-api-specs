@@ -45,6 +45,7 @@ interface ProvidersOperationGroup {
   /**
    * Registers a management group with a resource provider. Use this operation to register a resource provider with resource types that can be deployed at the management group scope. It does not recursively register subscriptions within the management group. Instead, you must register subscriptions individually.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /providers/Microsoft.Management/managementGroups/{groupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Providers")
   @route("/providers/Microsoft.Management/managementGroups/{groupId}/providers/{resourceProviderNamespace}/register")
   @post

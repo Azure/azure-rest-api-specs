@@ -32,6 +32,7 @@ interface EntityQueryTemplates {
   /**
    * Gets an entity query.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("EntityQueries")
   get is Extension.Read<
     workspaceExternalResource,
@@ -42,6 +43,7 @@ interface EntityQueryTemplates {
   /**
    * Gets all entity query templates.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("EntityQueries")
   list is Extension.ListByTarget<
     workspaceExternalResource,

@@ -113,24 +113,28 @@ interface Variables {
   /**
    * This operation retrieves a single variable, given its name and the  management group it was created at.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @summary("Retrieves a variable.")
   getAtManagementGroup is VariableManagementGroupOps.Read<Variable>;
 
   /**
    *  This operation creates or updates a variable with the given  management group and name. Policy variables can only be used by a policy definition at the scope they are created or below.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @summary("Creates or updates a variable.")
   createOrUpdateAtManagementGroup is VariableManagementGroupOps.CreateOrUpdateSync<Variable>;
 
   /**
    * This operation deletes a variable, given its name and the management group it was created in. The scope of a variable is the part of its ID preceding '/providers/Microsoft.Authorization/variables/{variableName}'.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @summary("Deletes a variable.")
   deleteAtManagementGroup is VariableManagementGroupOps.DeleteSync<Variable>;
 
   /**
    * This operation retrieves the list of all variables applicable to the management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @summary("Retrieves all variables that are at this management group level.")
   listForManagementGroup is VariableManagementGroupOps.List<Variable>;
 }

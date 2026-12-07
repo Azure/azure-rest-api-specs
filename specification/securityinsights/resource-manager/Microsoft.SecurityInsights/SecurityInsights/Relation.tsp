@@ -36,6 +36,7 @@ interface Relations {
   /**
    * Gets a relation for a given incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("IncidentRelations")
   get is Extension.Read<
     OperationalInsights,
@@ -47,6 +48,7 @@ interface Relations {
   /**
    * Creates or updates a relation for a given incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("IncidentRelations")
   createOrUpdate is Extension.CreateOrReplaceSync<
     OperationalInsights,
@@ -58,6 +60,7 @@ interface Relations {
   /**
    * Deletes a relation for a given incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("IncidentRelations")
   delete is Extension.DeleteSync<
     OperationalInsights,
@@ -69,6 +72,7 @@ interface Relations {
   /**
    * Gets all relations for a given incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("IncidentRelations")
   list is Extension.ListByTarget<
     OperationalInsights,
@@ -164,11 +168,13 @@ interface BookmarkRelations {
   /**
    * Gets a bookmark relation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is BookmarkRelationsOps.Read<Relation, ErrorType = CloudError>;
 
   /**
    * Creates the bookmark relation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   createOrUpdate is BookmarkRelationsOps.CreateOrUpdateSync<
     Relation,
     Request = Relation,
@@ -178,11 +184,13 @@ interface BookmarkRelations {
   /**
    * Delete the bookmark relation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   delete is BookmarkRelationsOps.DeleteSync<Relation, ErrorType = CloudError>;
 
   /**
    * Gets all bookmark relations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is BookmarkRelationsOps.List<
     Relation,
     Parameters = {
@@ -273,11 +281,13 @@ interface EntityRelations {
   /**
    * Gets an entity relation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   getRelation is EntityRelationOps.Read<Relation, ErrorType = CloudError>;
 
   /**
    * Gets all relations of an entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is EntityRelationOps.List<
     Relation,
     Parameters = {

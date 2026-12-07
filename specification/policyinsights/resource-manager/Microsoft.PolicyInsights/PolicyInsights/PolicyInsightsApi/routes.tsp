@@ -15,6 +15,7 @@ interface RemediationsOperationGroup {
   /**
    * Gets all deployments for a remediation at management group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /providers/{managementGroupsNamespace}/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/listDeployments")
   @list
   @post
@@ -51,6 +52,7 @@ interface RemediationsOperationGroup {
   /**
    * Cancels a remediation at management group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /providers/{managementGroupsNamespace}/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/cancel")
   @post
   cancelAtManagementGroup(
@@ -93,6 +95,7 @@ interface PolicyEventsOperationGroup {
   /**
    * Queries policy events for the resources under the management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /providers/{managementGroupsNamespace}/managementGroups/{managementGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")
   @list
   @post
@@ -447,6 +450,7 @@ interface PolicyEventsOperationGroup {
   /**
    * Queries policy events for the subscription level policy set definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policySetDefinitions/{policySetDefinitionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policySetDefinitions/{policySetDefinitionName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")
   @list
   @post
@@ -540,6 +544,7 @@ interface PolicyEventsOperationGroup {
   /**
    * Queries policy events for the subscription level policy definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyDefinitions/{policyDefinitionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyDefinitions/{policyDefinitionName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")
   @list
   @post
@@ -633,6 +638,7 @@ interface PolicyEventsOperationGroup {
   /**
    * Queries policy events for the subscription level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")
   @list
   @post
@@ -726,6 +732,7 @@ interface PolicyEventsOperationGroup {
   /**
    * Queries policy events for the resource group level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")
   @list
   @post
@@ -853,6 +860,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Queries policy states for the resources under the management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /providers/{managementGroupsNamespace}/managementGroups/{managementGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")
   @list
   @post
@@ -945,6 +953,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Summarizes policy states for the resources under the management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /providers/{managementGroupsNamespace}/managementGroups/{managementGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")
   @post
   summarizeForManagementGroup(
@@ -1479,6 +1488,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Queries policy states for the subscription level policy set definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policySetDefinitions/{policySetDefinitionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policySetDefinitions/{policySetDefinitionName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")
   @list
   @post
@@ -1573,6 +1583,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Summarizes policy states for the subscription level policy set definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policySetDefinitions/{policySetDefinitionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policySetDefinitions/{policySetDefinitionName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")
   @post
   summarizeForPolicySetDefinition(
@@ -1634,6 +1645,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Queries policy states for the subscription level policy definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyDefinitions/{policyDefinitionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyDefinitions/{policyDefinitionName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")
   @list
   @post
@@ -1728,6 +1740,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Summarizes policy states for the subscription level policy definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyDefinitions/{policyDefinitionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyDefinitions/{policyDefinitionName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")
   @post
   summarizeForPolicyDefinition(
@@ -1789,6 +1802,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Queries policy states for the subscription level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")
   @list
   @post
@@ -1883,6 +1897,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Summarizes policy states for the subscription level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")
   @post
   summarizeForSubscriptionLevelPolicyAssignment(
@@ -1944,6 +1959,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Queries policy states for the resource group level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")
   @list
   @post
@@ -2044,6 +2060,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Summarizes policy states for the resource group level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")
   @post
   summarizeForResourceGroupLevelPolicyAssignment(
@@ -2160,6 +2177,7 @@ interface PolicyRestrictionsOperationGroup {
   /**
    * Checks what restrictions Azure Policy will place on resources within a management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /providers/{managementGroupsNamespace}/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/checkPolicyRestrictions")
   @post
   checkAtManagementGroupScope(
@@ -2371,6 +2389,7 @@ interface ComponentPolicyStatesOperationGroup {
   /**
    * Queries component policy states for the subscription level policy definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyDefinitions/{policyDefinitionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyDefinitions/{policyDefinitionName}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults")
   @post
   listQueryResultsForPolicyDefinition(
@@ -2458,6 +2477,7 @@ interface ComponentPolicyStatesOperationGroup {
   /**
    * Queries component policy states for the subscription level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults")
   @post
   listQueryResultsForSubscriptionLevelPolicyAssignment(
@@ -2545,6 +2565,7 @@ interface ComponentPolicyStatesOperationGroup {
   /**
    * Queries component policy states for the resource group level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults")
   @post
   listQueryResultsForResourceGroupLevelPolicyAssignment(

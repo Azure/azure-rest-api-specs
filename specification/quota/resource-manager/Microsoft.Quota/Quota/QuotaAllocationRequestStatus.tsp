@@ -79,6 +79,7 @@ interface QuotaAllocationRequestStatuses {
   /**
    * Get the quota allocation request status for the subscriptionId by allocationId.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is QuotaAllocationRequestStatusesOps.Read<
     QuotaAllocationRequestStatus,
     Parameters = {
@@ -94,6 +95,7 @@ interface QuotaAllocationRequestStatuses {
   /**
    * Get all the quotaAllocationRequests for a resourceProvider/location. The filter paramter for location is required.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is QuotaAllocationRequestStatusesOps.List<
     QuotaAllocationRequestStatus,
     Parameters = {

@@ -37,12 +37,14 @@ interface TemplateModels {
    * - properties/mainTemplate
    * - properties/dependantTemplates
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ContentTemplates")
   get is Extension.Read<OperationalInsights, TemplateModel, Error = CloudError>;
 
   /**
    * Install a template.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ContentTemplates")
   install is Extension.CreateOrReplaceSync<
     OperationalInsights,
@@ -53,6 +55,7 @@ interface TemplateModels {
   /**
    * Delete an installed template.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ContentTemplates")
   delete is Extension.DeleteSync<
     OperationalInsights,
@@ -66,6 +69,7 @@ interface TemplateModels {
    * - properties/mainTemplate
    * - properties/dependantTemplates
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ContentTemplates")
   list is Extension.ListByTarget<
     OperationalInsights,

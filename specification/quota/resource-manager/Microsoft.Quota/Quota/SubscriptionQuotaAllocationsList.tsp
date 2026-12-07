@@ -83,11 +83,13 @@ interface SubscriptionQuotaAllocationsLists {
   /**
    * Gets all the quota allocated to a subscription for the specified resource provider and location for resource names passed in $filter=resourceName eq {SKU}. This will include the GroupQuota and total quota allocated to the subscription. Only the Group quota allocated to the subscription can be allocated back to the MG Group Quota.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is SubscriptionQuotaAllocationsListsOps.Read<SubscriptionQuotaAllocationsList>;
 
   /**
    * Request to assign quota from group quota to a specific Subscription. The assign GroupQuota to subscriptions or reduce the quota allocated to subscription to give back the unused quota ( quota >= usages) to the groupQuota. So, this API can be used to assign Quota to subscriptions and assign back unused quota to group quota, which can be assigned to another subscriptions in the GroupQuota. User can collect unused quotas from multiple subscriptions within the groupQuota and assign the groupQuota to the subscription, where it's needed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PATCH operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @patch(#{ implicitOptionality: false })
   update is SubscriptionQuotaAllocationsListsOps.CustomPatchAsync<
     SubscriptionQuotaAllocationsList,

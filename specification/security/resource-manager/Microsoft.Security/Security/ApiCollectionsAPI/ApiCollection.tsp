@@ -44,6 +44,7 @@ interface ApiCollections {
   /**
    * Gets an Azure API Management API if it has been onboarded to Microsoft Defender for APIs. If an Azure API Management API is onboarded to Microsoft Defender for APIs, the system will monitor the operations within the Azure API Management API for intrusive behaviors and provide alerts for attacks that have been detected.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @summary("Gets an onboarded Azure API Management API")
   @tag("D4APICollection")
   @tag("APIMConfig")
@@ -55,6 +56,7 @@ interface ApiCollections {
   /**
    * Onboard an Azure API Management API to Microsoft Defender for APIs. The system will start monitoring the operations within the Azure Management API for intrusive behaviors and provide alerts for attacks that have been detected.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @summary("Onboard an Azure API Management API to Microsoft Defender for APIs")
   @tag("OnboardToD4API")
   @tag("APIMConfig")
@@ -70,6 +72,7 @@ interface ApiCollections {
   /**
    * Offboard an Azure API Management API from Microsoft Defender for APIs. The system will stop monitoring the operations within the Azure API Management API for intrusive behaviors.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @summary("Offboard an Azure API Management API from Microsoft Defender for APIs")
   @tag("OffboardFromD4API")
   @tag("APIMConfig")
@@ -81,6 +84,7 @@ interface ApiCollections {
   /**
    * Gets a list of Azure API Management APIs that have been onboarded to Microsoft Defender for APIs. If an Azure API Management API is onboarded to Microsoft Defender for APIs, the system will monitor the operations within the Azure API Management API for intrusive behaviors and provide alerts for attacks that have been detected.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @summary("Gets a list of onboarded Azure API Management APIs")
   @tag("D4APICollectionList")
   @tag("APIMConfig")

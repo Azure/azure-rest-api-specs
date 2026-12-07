@@ -30,6 +30,7 @@ interface GroupQuotaSubscriptionRequestStatuses {
   /**
    * Get API to check the status of a subscriptionIds request by requestId.  Use the polling API - OperationsStatus URI specified in Azure-AsyncOperation header field, with retry-after duration in seconds to check the intermediate status. This API provides the finals status with the request details and status.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Extension.Read<
     Extension.ManagementGroup<"managementGroupId">,
     GroupQuotaSubscriptionRequestStatus
@@ -38,6 +39,7 @@ interface GroupQuotaSubscriptionRequestStatuses {
   /**
    * List API to check the status of a subscriptionId requests by requestId. Request history is maintained for 1 year.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Extension.ListByTarget<
     Extension.ManagementGroup<"managementGroupId">,
     GroupQuotaSubscriptionRequestStatus,

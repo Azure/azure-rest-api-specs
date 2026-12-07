@@ -64,6 +64,7 @@ interface SloView {
   /**
   POST Actions
   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @post
   @armResourceCollectionAction

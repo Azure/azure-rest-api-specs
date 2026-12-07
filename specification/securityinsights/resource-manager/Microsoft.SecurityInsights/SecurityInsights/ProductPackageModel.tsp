@@ -35,6 +35,7 @@ interface ProductPackageModels {
   /**
    * Gets a package by its identifier from the catalog.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ContentProductPackages")
   get is Extension.Read<
     OperationalInsights,
@@ -48,6 +49,7 @@ interface ProductPackageModels {
    * - properties/installed
    * - properties/packagedContent
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ContentProductPackages")
   list is Extension.ListByTarget<
     OperationalInsights,

@@ -119,6 +119,7 @@ interface Remediations {
   /**
    * Gets an existing remediation at management group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/{managementGroupsNamespace}/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   getAtManagementGroup is RemediationManagementGroupOps.Read<
     Remediation,
     ErrorType = ErrorResponse
@@ -127,6 +128,7 @@ interface Remediations {
   /**
    * Creates or updates a remediation at management group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /providers/{managementGroupsNamespace}/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   createOrUpdateAtManagementGroup is RemediationManagementGroupOps.CreateOrUpdateSync<
     Remediation,
     Response =
@@ -138,6 +140,7 @@ interface Remediations {
   /**
    * Deletes an existing remediation at management group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /providers/{managementGroupsNamespace}/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   deleteAtManagementGroup is RemediationManagementGroupOps.DeleteSync<
     Remediation,
@@ -148,6 +151,7 @@ interface Remediations {
   /**
    * Gets all remediations for the management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/{managementGroupsNamespace}/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   listForManagementGroup is RemediationManagementGroupOps.List<
     Remediation,
     Response = ArmResponse<RemediationListResult>,

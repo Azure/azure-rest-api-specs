@@ -35,6 +35,7 @@ interface ActionResponses {
   /**
    * Gets the action of alert rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Actions")
   get is Extension.Read<
     OperationalInsights,
@@ -46,6 +47,7 @@ interface ActionResponses {
    * Creates or updates the action of alert rule.
    */
   // Customized resource creation, since request body isn't the resource itself
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @autoRoute
   @put
   @tag("Actions")
@@ -63,6 +65,7 @@ interface ActionResponses {
   /**
    * Delete the action of alert rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Actions")
   delete is Extension.DeleteSync<
     OperationalInsights,
@@ -73,6 +76,7 @@ interface ActionResponses {
   /**
    * Gets all actions of alert rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Actions")
   listByAlertRule is Extension.ListByTarget<
     OperationalInsights,

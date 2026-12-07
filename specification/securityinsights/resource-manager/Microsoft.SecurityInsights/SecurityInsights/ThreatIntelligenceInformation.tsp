@@ -38,6 +38,7 @@ interface ThreatIntelligenceInformationOperations {
   /**
    * View a threat intelligence indicator by name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ThreatIntelligence")
   get is Extension.Read<
     OperationalInsights,
@@ -49,6 +50,7 @@ interface ThreatIntelligenceInformationOperations {
   /**
    * Update a threat Intelligence indicator.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ThreatIntelligence")
   create is Extension.CreateOrReplaceSync<
     OperationalInsights,
@@ -63,6 +65,7 @@ interface ThreatIntelligenceInformationOperations {
   /**
    * Delete a threat intelligence indicator.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ThreatIntelligence")
   delete is Extension.DeleteSync<
     OperationalInsights,
@@ -74,6 +77,7 @@ interface ThreatIntelligenceInformationOperations {
   /**
    * Get all threat intelligence indicators.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ThreatIntelligence")
   list is Extension.ListByTarget<
     OperationalInsights,
@@ -111,6 +115,7 @@ interface ThreatIntelligenceInformationOperations {
   /**
    * Append tags to a threat intelligence indicator.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ThreatIntelligence")
   appendTags is Extension.ActionSync<
     OperationalInsights,
@@ -124,6 +129,7 @@ interface ThreatIntelligenceInformationOperations {
   /**
    * Replace tags added to a threat intelligence indicator.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ThreatIntelligence")
   replaceTags is Extension.ActionSync<
     OperationalInsights,

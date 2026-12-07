@@ -74,6 +74,7 @@ interface PolicyDefinitionVersionsOperationGroup {
   /**
    * This operation lists all the policy definition versions for all policy definitions at the management group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /providers/Microsoft.Management/managementGroups/{managementGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @summary("Lists all policy definition versions at management group scope.")
   @post
   @segment("listPolicyDefinitionVersions")
@@ -101,6 +102,7 @@ interface PolicySetDefinitionVersionsOperationGroup {
   /**
    * This operation lists all the policy set definition versions for all policy set definitions at the management group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /providers/Microsoft.Management/managementGroups/{managementGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @summary("Lists all policy set definition versions at management group scope.")
   @post
   @segment("listPolicySetDefinitionVersions")
@@ -132,6 +134,7 @@ interface PolicyTokensOperationGroup {
   /**
    * This operation acquires a policy token in the given management group for the given request body.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /providers/Microsoft.Management/managementGroups/{managementGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @summary("Acquires a policy token at management group level.")
   @autoRoute
   @post

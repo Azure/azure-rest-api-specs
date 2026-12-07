@@ -119,6 +119,7 @@ interface SecurityConnectorApplication {
   /**
    * Get a specific application for the requested scope by applicationId
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/securityConnectors/{securityConnectorName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Applications")
   get is SecurityConnectorApplicationOps.Read<
     Application,
@@ -128,6 +129,7 @@ interface SecurityConnectorApplication {
   /**
    * Creates or update a security Application on the given security connector.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/securityConnectors/{securityConnectorName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Applications")
   createOrUpdate is SecurityConnectorApplicationOps.CreateOrUpdateSync<
     Application,
@@ -137,6 +139,7 @@ interface SecurityConnectorApplication {
   /**
    * Delete an Application over a given scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/securityConnectors/{securityConnectorName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Applications")
   delete is SecurityConnectorApplicationOps.DeleteSync<
     Application,
@@ -146,6 +149,7 @@ interface SecurityConnectorApplication {
   /**
    * Get a list of all relevant applications over a security connector level scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/securityConnectors/{securityConnectorName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Applications")
   list is SecurityConnectorApplicationOps.List<
     Application,

@@ -34,12 +34,14 @@ interface PackageModels {
   /**
    * Gets an installed packages by its id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ContentPackages")
   get is Extension.Read<OperationalInsights, PackageModel, Error = CloudError>;
 
   /**
    * Install a package to the workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ContentPackages")
   install is Extension.CreateOrReplaceSync<
     OperationalInsights,
@@ -50,6 +52,7 @@ interface PackageModels {
   /**
    * Uninstall a package from the workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ContentPackages")
   uninstall is Extension.DeleteSync<
     OperationalInsights,
@@ -60,6 +63,7 @@ interface PackageModels {
   /**
    * Gets all installed packages.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ContentPackages")
   list is Extension.ListByTarget<
     OperationalInsights,

@@ -78,6 +78,7 @@ interface TenantActionGroupResources {
   /**
    * Get a tenant action group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Extension.Read<
     Extension.ManagementGroup<"managementGroupId">,
     TenantActionGroupResource,
@@ -90,6 +91,7 @@ interface TenantActionGroupResources {
   /**
    * Create a new tenant action group or update an existing one.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   createOrUpdate is Extension.CreateOrReplaceSync<
     Extension.ManagementGroup<"managementGroupId">,
     TenantActionGroupResource,
@@ -102,6 +104,7 @@ interface TenantActionGroupResources {
   /**
    * Updates an existing tenant action group's tags. To update other fields use the CreateOrUpdate method.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PATCH operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @patch(#{ implicitOptionality: false })
   update is Extension.CustomPatchSync<
     Extension.ManagementGroup<"managementGroupId">,
@@ -116,6 +119,7 @@ interface TenantActionGroupResources {
   /**
    * Delete a tenant action group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   delete is Extension.DeleteSync<
     Extension.ManagementGroup<"managementGroupId">,
     TenantActionGroupResource,
@@ -128,6 +132,7 @@ interface TenantActionGroupResources {
   /**
    * Get a list of all tenant action groups in a management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   listByManagementGroupId is Extension.ListByTarget<
     Extension.ManagementGroup<"managementGroupId">,
     TenantActionGroupResource,
@@ -142,6 +147,7 @@ interface TenantActionGroupResources {
 /**
  * Send test notifications to a set of provided receivers
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /providers/Microsoft.Management/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
 @action("createNotifications")
 op createNotificationsAtTenantActionGroupResourceLevel is Extension.ActionAsync<
   Extension.ManagementGroup<"managementGroupId">,
@@ -156,6 +162,7 @@ op createNotificationsAtTenantActionGroupResourceLevel is Extension.ActionAsync<
 /**
  * Get the test notifications by the notification id
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/microsoft.Management/managementGroups/{managementGroupId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
 @get
 @action("{notificationId}")
 @route("/providers/microsoft.Management/managementGroups/{managementGroupId}/providers/microsoft.Insights/tenantActionGroups/{tenantActionGroupName}/notificationStatus/{notificationId}")

@@ -37,12 +37,14 @@ interface DataConnectors {
   /**
    * Gets a data connector.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Data Connectors")
   get is Extension.Read<OperationalInsights, DataConnector, Error = CloudError>;
 
   /**
    * Creates or updates the data connector.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Data Connectors")
   createOrUpdate is Extension.CreateOrReplaceSync<
     OperationalInsights,
@@ -53,6 +55,7 @@ interface DataConnectors {
   /**
    * Delete the data connector.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Data Connectors")
   delete is Extension.DeleteSync<
     OperationalInsights,
@@ -63,6 +66,7 @@ interface DataConnectors {
   /**
    * Gets all data connectors.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Data Connectors")
   list is Extension.ListByTarget<
     OperationalInsights,
@@ -74,6 +78,7 @@ interface DataConnectors {
   /**
    * Connects a data connector.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Data Connectors Connect")
   @added(Versions.v2025_10_01_preview)
   connect is Extension.ActionSync<
@@ -87,6 +92,7 @@ interface DataConnectors {
   /**
    * Disconnect a data connector.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Data Connectors Disconnect")
   @added(Versions.v2025_10_01_preview)
   disconnect is Extension.ActionSync<

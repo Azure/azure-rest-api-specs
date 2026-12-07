@@ -114,6 +114,7 @@ interface SentinelOnboardingStates {
   /**
    * Get Sentinel onboarding state
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Extension.Read<
     OperationalInsights,
     SentinelOnboardingState,
@@ -123,6 +124,7 @@ interface SentinelOnboardingStates {
   /**
    * Create Sentinel onboarding state
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   create is SentinelOnboardingStatesOps.CreateOrUpdateSync<
     SentinelOnboardingState,
     ErrorType = CloudError,
@@ -133,6 +135,7 @@ interface SentinelOnboardingStates {
   /**
    * Delete Sentinel onboarding state
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   delete is Extension.DeleteSync<
     OperationalInsights,
     SentinelOnboardingState,
@@ -142,6 +145,7 @@ interface SentinelOnboardingStates {
   /**
    * Gets all Sentinel onboarding states
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is SentinelOnboardingStatesOperations.ListSinglePage<
     SentinelOnboardingState,
     Response = ArmResponse<SentinelOnboardingStatesList>,

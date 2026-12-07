@@ -35,6 +35,7 @@ interface Recommendations {
   /**
    * Gets a recommendation by its id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("recommendations")
   singleRecommendation is Extension.Read<
     workspaceExternalResource,
@@ -45,6 +46,7 @@ interface Recommendations {
   /**
    * Patch a recommendation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PATCH operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("recommendations")
   @patch(#{ implicitOptionality: false })
   recommendation is Extension.CustomPatchSync<
@@ -57,6 +59,7 @@ interface Recommendations {
   /**
    * Gets a list of all recommendations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("recommendations")
   list is Extension.ListByTarget<
     workspaceExternalResource,
@@ -68,6 +71,7 @@ interface Recommendations {
   /**
    * Reevaluate a recommendation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @action("triggerEvaluation")
   @tag("recommendations")
   reevaluateRecommendation is Extension.ActionSync<

@@ -147,18 +147,22 @@ model ServiceGroupParameters is ServiceGroupBaseParameters {
 @doc("Defines operations for managing SLI resources.")
 @armResourceOperations(Sli)
 interface Slis {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @doc("Gets an SLI resource.")
   @route(ServiceGroupRoute)
   get is ArmResourceRead<Sli, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @doc("Creates or updates an SLI resource.")
   @route(ServiceGroupRoute)
   createOrUpdate is ArmResourceCreateOrReplaceSync<Sli, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @doc("Deletes an SLI resource.")
   @route(ServiceGroupRoute)
   delete is ArmResourceDeleteSync<Sli, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @doc("Lists all SLI resources under a parent resource.")
   @route(ServiceGroupRoute)
   listByParent is ArmResourceListByParent<Sli, ServiceGroupParameters>;

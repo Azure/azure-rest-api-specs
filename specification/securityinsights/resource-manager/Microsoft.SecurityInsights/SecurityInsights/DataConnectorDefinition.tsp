@@ -38,6 +38,7 @@ interface DataConnectorDefinitions {
   /**
    * Gets a data connector definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ConnectorDefinitions")
   get is Extension.Read<
     OperationalInsights,
@@ -48,6 +49,7 @@ interface DataConnectorDefinitions {
   /**
    * Creates or updates the data connector definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ConnectorDefinitions")
   createOrUpdate is Extension.CreateOrReplaceSync<
     OperationalInsights,
@@ -58,6 +60,7 @@ interface DataConnectorDefinitions {
   /**
    * Delete the data connector definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ConnectorDefinitions")
   delete is Extension.DeleteSync<
     OperationalInsights,
@@ -68,6 +71,7 @@ interface DataConnectorDefinitions {
   /**
    * Gets all data connector definitions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ConnectorDefinitions")
   list is Extension.ListByTarget<
     OperationalInsights,

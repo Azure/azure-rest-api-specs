@@ -74,12 +74,14 @@ interface Incidents {
   /**
    * Gets a given incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Incidents")
   get is Extension.Read<OperationalInsights, Incident, Error = CloudError>;
 
   /**
    * Creates or updates an incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Incidents")
   createOrUpdate is Extension.CreateOrReplaceSync<
     OperationalInsights,
@@ -90,6 +92,7 @@ interface Incidents {
   /**
    * Deletes a given incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Incidents")
   delete is Extension.DeleteSync<
     OperationalInsights,
@@ -100,6 +103,7 @@ interface Incidents {
   /**
    * Gets all incidents.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Incidents")
   list is Extension.ListByTarget<
     OperationalInsights,
@@ -137,6 +141,7 @@ interface Incidents {
   /**
    * Triggers playbook on a specific incident
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("manualTrigger")
   runPlaybook is IncidentOps.ActionSync<
@@ -155,6 +160,7 @@ interface Incidents {
   /**
    * Gets all alerts for an incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @action("alerts")
   @tag("IncidentAlerts")
   listAlerts is Extension.ActionSync<
@@ -168,6 +174,7 @@ interface Incidents {
   /**
    * Gets all bookmarks for an incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @action("bookmarks")
   @tag("IncidentBookmarks")
   listBookmarks is Extension.ActionSync<
@@ -181,6 +188,7 @@ interface Incidents {
   /**
    * Gets all entities for an incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published POST operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @action("entities")
   @tag("IncidentEntities")
   listEntities is Extension.ActionSync<

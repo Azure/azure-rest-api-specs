@@ -42,6 +42,7 @@ interface ReplicationEligibilityResultsOperationGroup {
   /**
    * Validates whether a given VM can be protected or not in which case returns list of errors.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{virtualMachineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @summary("Gets the validation errors in case the VM is unsuitable for protection.")
   get is ArmResourceRead<
     ReplicationEligibilityResults,
@@ -52,6 +53,7 @@ interface ReplicationEligibilityResultsOperationGroup {
   /**
    * Validates whether a given VM can be protected or not in which case returns list of errors.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This published GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{virtualMachineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @summary("Gets the validation errors in case the VM is unsuitable for protection.")
   list is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
     ReplicationEligibilityResults,
