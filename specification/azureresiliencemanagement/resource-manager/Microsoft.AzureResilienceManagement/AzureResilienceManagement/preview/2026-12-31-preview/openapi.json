@@ -6169,6 +6169,39 @@
         "scriptResourceId"
       ]
     },
+    "CyberRecoveryRestoreReadinessStatus": {
+      "type": "object",
+      "description": "Details of the most recent restore readiness check of a cyber recovery plan.",
+      "properties": {
+        "lastExecutedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The most recent execution time of the recovery orchestration plan in UTC.",
+          "readOnly": true
+        },
+        "operationStatus": {
+          "$ref": "#/definitions/RecoveryOperationStatus",
+          "description": "The status of the most recent execution of the recovery orchestration plan.",
+          "readOnly": true
+        },
+        "errorDetails": {
+          "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorDetail",
+          "description": "Error details for the most recent execution of the recovery orchestration plan.",
+          "readOnly": true
+        },
+        "jobId": {
+          "type": "string",
+          "format": "arm-id",
+          "description": "The resource ID of the recovery job that ran the restore readiness check.",
+          "readOnly": true
+        },
+        "triggeredBy": {
+          "$ref": "#/definitions/JobTriggeredBy",
+          "description": "Whether the restore readiness check was triggered by a user or by the system.",
+          "readOnly": true
+        }
+      }
+    },
     "CyberResiliencyGroupProperties": {
       "type": "object",
       "description": "Cyber resiliency properties for a recovery orchestration group.",
@@ -6224,6 +6257,11 @@
         "targetEnvironment": {
           "$ref": "#/definitions/TargetEnvironment",
           "description": "The required subscriptions and locations where recovery is targeted."
+        },
+        "latestRestoreReadinessStatus": {
+          "$ref": "#/definitions/CyberRecoveryRestoreReadinessStatus",
+          "description": "The status of the most recent restore readiness check of the recovery plan.",
+          "readOnly": true
         }
       },
       "required": [
