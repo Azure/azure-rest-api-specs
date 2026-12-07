@@ -53,6 +53,18 @@ model CustomAIModelProperties {
   @doc("Azure resource id of the ModelSource to use when pulling artifacts. Used to determine model location and access. Immutable after creation.")
   modelSourceResourceId: ModelSourceResourceId;
 
+  @visibility(Lifecycle.Create, Lifecycle.Read)
+  @maxItems(10)
+  @identifiers(#["name"])
+  @doc("""
+    LoRA adapters served together with this model. Every deployment of this
+    model loads all of the listed adapters. Adapter names must be unique
+    within the model; this is validated by the service, and a request with
+    duplicate names is rejected with HTTP 400 (Bad Request). Immutable after
+    creation: to change the adapters, create a new `CustomAIModel`.
+    """)
+  loraAdapters?: LoraAdapter[];
+
   @doc("Optional. Free-form description of the model. Mutable.")
   @maxLength(250)
   description?: string;
@@ -82,6 +94,53 @@ model BaseModelReference {
   config?: Record<unknown>;
 }
 
+@doc("""
+  A LoRA adapter served together with a custom AI model. Exactly one of
+  `image` or `persistentVolumeClaim` must be set. This constraint is
+  validated by the service, and a request that sets both or neither is
+  rejected with HTTP 400 (Bad Request).
+  """)
+model LoraAdapter {
+  @visibility(Lifecycle.Create, Lifecycle.Read)
+  @maxLength(31)
+  @pattern("^[a-z0-9]([-a-z0-9]*[a-z0-9])?$")
+  @doc("The adapter name. Must be unique within the model.")
+  name: string;
+
+  @visibility(Lifecycle.Create, Lifecycle.Read)
+  @doc("An OCI image that contains the adapter files in its `/data` directory.")
+  image?: LoraAdapterImageSource;
+
+  @visibility(Lifecycle.Create, Lifecycle.Read)
+  @doc("An existing PersistentVolumeClaim that contains the adapter files.")
+  persistentVolumeClaim?: LoraAdapterPersistentVolumeClaimSource;
+}
+
+@doc("An OCI image source for a LoRA adapter.")
+model LoraAdapterImageSource {
+  @visibility(Lifecycle.Create, Lifecycle.Read)
+  @doc("The image reference, e.g. `contoso.azurecr.io/adapters/legal:v1`.")
+  reference: string;
+
+  @visibility(Lifecycle.Create, Lifecycle.Read)
+  @doc("Azure resource ID of a `ContainerRegistry` ModelSource whose credential is used to pull the image. Omit for images in public registries.")
+  modelSourceResourceId?: ModelSourceResourceId;
+}
+
+@doc("""
+  A PersistentVolumeClaim source for a LoRA adapter. The claim is resolved
+  by name in the AI Manager namespace of each deployment that uses the
+  model, so every namespace that deploys the model must contain a claim
+  with this name. The claim is mounted read-only.
+  """)
+model LoraAdapterPersistentVolumeClaimSource {
+  @visibility(Lifecycle.Create, Lifecycle.Read)
+  @maxLength(253)
+  @pattern("^[a-z0-9]([-.a-z0-9]*[a-z0-9])?$")
+  @doc("The name of the PersistentVolumeClaim.")
+  claimName: string;
+}
+
 #suppress "@azure-tools/typespec-azure-core/casing-style" "AIModel is a valid name"
 @doc("Provisioning state of a CustomAIModel resource.")
 union CustomAIModelProvisioningState {
@@ -103,7 +162,7 @@ union CustomAIModelProvisioningState {
 interface CustomAIModels {
   get is ArmResourceRead<CustomAIModel>;
 
-  @doc("Create or update a `CustomAIModel`. This is a full-replace operation: any optional property omitted from the request body is reset to its default value, or cleared if it has no default. To safely modify a subset of fields (e.g. `description`), perform a GET, modify the returned resource, and PUT it back using the returned ETag via the `If-Match` header. A PUT that changes the immutable `modelId` or `modelSourceResourceId` is rejected.")
+  @doc("Create or update a `CustomAIModel`. This is a full-replace operation: any optional property omitted from the request body is reset to its default value, or cleared if it has no default. To safely modify a subset of fields (e.g. `description`), perform a GET, modify the returned resource, and PUT it back using the returned ETag via the `If-Match` header. A PUT that changes the immutable `modelId`, `modelSourceResourceId`, or `loraAdapters` is rejected; omitting `loraAdapters` from a PUT on a model that has adapters counts as a change.")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     CustomAIModel,
     BaseParameters = Azure.ResourceManager.Foundations.BaseParameters<CustomAIModel> &
