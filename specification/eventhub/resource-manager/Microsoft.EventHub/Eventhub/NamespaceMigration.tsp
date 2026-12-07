@@ -16,7 +16,6 @@ namespace Microsoft.EventHub;
  * The migration of an Event Hubs namespace to a new SKU.
  */
 @added(Versions.v2026_09_01_preview)
-@singleton("sku")
 @parentResource(EHNamespace)
 model NamespaceMigration
   is Azure.ResourceManager.ProxyResource<NamespaceMigrationProperties> {

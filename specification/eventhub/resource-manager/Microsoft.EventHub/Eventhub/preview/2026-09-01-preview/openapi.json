@@ -4736,7 +4736,7 @@
         }
       }
     },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/sku/trigger": {
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/{migrationName}/trigger": {
       "post": {
         "operationId": "NamespaceMigrations_Trigger",
         "tags": [
@@ -4762,6 +4762,15 @@
             "minLength": 6,
             "maxLength": 50,
             "pattern": "^[a-zA-Z][a-zA-Z0-9-]{6,50}[a-zA-Z0-9]$"
+          },
+          {
+            "name": "migrationName",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The migration resource name. Must be 'sku'.",
+            "default": "sku",
+            "pattern": "^sku$"
           },
           {
             "name": "parameters",
@@ -4814,7 +4823,7 @@
         "x-ms-long-running-operation": true
       }
     },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/sku/terminate": {
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/{migrationName}/terminate": {
       "post": {
         "operationId": "NamespaceMigrations_Terminate",
         "tags": [
@@ -4840,6 +4849,15 @@
             "minLength": 6,
             "maxLength": 50,
             "pattern": "^[a-zA-Z][a-zA-Z0-9-]{6,50}[a-zA-Z0-9]$"
+          },
+          {
+            "name": "migrationName",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The migration resource name. Must be 'sku'.",
+            "default": "sku",
+            "pattern": "^sku$"
           }
         ],
         "responses": {
@@ -4883,7 +4901,7 @@
         "x-ms-long-running-operation": true
       }
     },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/sku": {
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/{migrationName}": {
       "get": {
         "operationId": "NamespaceMigrations_Get",
         "tags": [
@@ -4909,6 +4927,15 @@
             "minLength": 6,
             "maxLength": 50,
             "pattern": "^[a-zA-Z][a-zA-Z0-9-]{6,50}[a-zA-Z0-9]$"
+          },
+          {
+            "name": "migrationName",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The migration resource name. Must be 'sku'.",
+            "default": "sku",
+            "pattern": "^sku$"
           }
         ],
         "responses": {
@@ -4932,7 +4959,7 @@
         }
       }
     },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/sku/replicationLags": {
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/{migrationName}/replicationLags": {
       "get": {
         "operationId": "NamespaceMigrationReplicationLags_List",
         "tags": [
@@ -4958,6 +4985,15 @@
             "minLength": 6,
             "maxLength": 50,
             "pattern": "^[a-zA-Z][a-zA-Z0-9-]{6,50}[a-zA-Z0-9]$"
+          },
+          {
+            "name": "migrationName",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The migration resource name. Must be 'sku'.",
+            "default": "sku",
+            "pattern": "^sku$"
           }
         ],
         "responses": {
@@ -4984,7 +5020,7 @@
         }
       }
     },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/sku/replicationLags/{replicationLagName}": {
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/{migrationName}/replicationLags/{replicationLagName}": {
       "get": {
         "operationId": "NamespaceMigrationReplicationLags_Get",
         "tags": [
@@ -5010,6 +5046,15 @@
             "minLength": 6,
             "maxLength": 50,
             "pattern": "^[a-zA-Z][a-zA-Z0-9-]{6,50}[a-zA-Z0-9]$"
+          },
+          {
+            "name": "migrationName",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The migration resource name. Must be 'sku'.",
+            "default": "sku",
+            "pattern": "^sku$"
           },
           {
             "name": "replicationLagName",
