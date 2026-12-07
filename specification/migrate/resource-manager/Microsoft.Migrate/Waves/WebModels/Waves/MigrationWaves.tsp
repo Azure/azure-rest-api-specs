@@ -63,6 +63,65 @@ model WaveProperties is AzureResourceProperties {
   @added(ApiVersions.v2026_09_01_preview)
   @visibility(Lifecycle.Read)
   migrationStatus?: MigrationStatus;
+
+  /** Waves this wave depends on. On update, omit this property to keep the dependencies, or send an empty array to clear them. */
+  @added(ApiVersions.v2026_09_01_preview)
+  @identifiers(#["waveArmId"])
+  dependsOn?: WaveDependency[];
+
+  /** UTC time when the service created the wave. */
+  @added(ApiVersions.v2026_09_01_preview)
+  @visibility(Lifecycle.Read)
+  createdTimestamp?: utcDateTime;
+
+  /** UTC time when the service last updated the wave. */
+  @added(ApiVersions.v2026_09_01_preview)
+  @visibility(Lifecycle.Read)
+  updatedTimestamp?: utcDateTime;
+}
+
+/** A prerequisite wave in the same migration project. */
+@added(ApiVersions.v2026_09_01_preview)
+model WaveDependency {
+  /** Resource ID of the prerequisite wave. */
+  waveArmId: armResourceIdentifier<[
+    {
+      type: "Microsoft.Migrate/migrateProjects/waves";
+    }
+  ]>;
+
+  /** Why the current wave depends on the prerequisite wave. */
+  reasons?: string;
+}
+
+/** Changes to an existing migration wave. */
+@added(ApiVersions.v2026_09_01_preview)
+model WavePatch {
+  /** The wave properties to update. */
+  properties: WavePatchProperties;
+}
+
+/** Properties that can be changed on an existing migration wave. */
+@added(ApiVersions.v2026_09_01_preview)
+model WavePatchProperties
+  is OptionalProperties<PickProperties<
+    WaveProperties,
+    | "displayName"
+    | "description"
+    | "plannedStartDate"
+    | "plannedCompletionDate"
+    | "dependsOn"
+  >>;
+
+/** Snapshot returned when a wave update is accepted, before the updated resource is available. */
+@added(ApiVersions.v2026_09_01_preview)
+model WavePatchResult {
+  ...Azure.ResourceManager.Foundations.ProxyResource;
+
+  /** Wave properties available when the update was queued. */
+  properties?: OptionalProperties<WaveProperties>;
+
+  ...EntityTagProperty;
 }
 
 @doc("ARG query and other details to create workloads within a wave.")

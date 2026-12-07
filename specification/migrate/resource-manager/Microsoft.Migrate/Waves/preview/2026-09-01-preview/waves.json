@@ -3579,6 +3579,91 @@
         },
         "x-ms-long-running-operation": true
       },
+      "patch": {
+        "operationId": "Waves_Update",
+        "tags": [
+          "Waves"
+        ],
+        "description": "Update the editable properties of an existing migration wave.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "projectName",
+            "in": "path",
+            "description": "Migrate Project Name",
+            "required": true,
+            "type": "string",
+            "pattern": "^[^<>&:\\?/#]{1,260}$"
+          },
+          {
+            "name": "waveName",
+            "in": "path",
+            "description": "Migration Wave Resource",
+            "required": true,
+            "type": "string",
+            "pattern": "^[^<>&:\\?/#]{1,260}$"
+          },
+          {
+            "name": "properties",
+            "in": "body",
+            "description": "The resource properties to be updated.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/WavePatch"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "The request has been accepted for processing, but processing has not yet completed.",
+            "schema": {
+              "$ref": "#/definitions/WavePatchResult"
+            },
+            "headers": {
+              "Azure-AsyncOperation": {
+                "type": "string",
+                "format": "uri",
+                "description": "A link to the status monitor"
+              },
+              "Location": {
+                "type": "string",
+                "description": "The Location header contains the URL where the status of the long running operation can be checked."
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Clear a wave's dependencies": {
+            "$ref": "./examples/Waves_Update_ClearDependencies.json"
+          },
+          "Update a wave's schedule and dependencies": {
+            "$ref": "./examples/Waves_Update_MaximumSet_Gen.json"
+          }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "original-uri"
+        },
+        "x-ms-long-running-operation": true
+      },
       "delete": {
         "operationId": "Waves_Delete",
         "tags": [
@@ -4298,6 +4383,10 @@
         "expiresAt"
       ]
     },
+    "Azure.Core.armResourceType": {
+      "type": "string",
+      "description": "Represents an Azure Resource Type."
+    },
     "CreateWavesFromPlanRequest": {
       "type": "object",
       "description": "Request body for creating waves from a wave plan.",
@@ -4973,6 +5062,35 @@
               }
             ]
           }
+        },
+        "parentMigrationEntityId": {
+          "type": "string",
+          "format": "arm-id",
+          "description": "Resource ID of the parent migration entity, if this entity is a child.",
+          "x-ms-arm-id-details": {
+            "allowedResources": [
+              {
+                "type": "Microsoft.Migrate/migrateProjects/migrationEntities"
+              }
+            ]
+          }
+        },
+        "associatedWaveIds": {
+          "type": "array",
+          "description": "Contains the owning wave's resource ID, or is empty if the entity has no owning wave.",
+          "items": {
+            "type": "string",
+            "format": "arm-id",
+            "description": "A type definition that refers the id to an Azure Resource Manager resource.",
+            "x-ms-arm-id-details": {
+              "allowedResources": [
+                {
+                  "type": "Microsoft.Migrate/migrateProjects/waves"
+                }
+              ]
+            }
+          },
+          "readOnly": true
         },
         "associatedMigrationEntityGroupIds": {
           "type": "array",
@@ -6670,6 +6788,31 @@
         }
       ]
     },
+    "WaveDependency": {
+      "type": "object",
+      "description": "A prerequisite wave in the same migration project.",
+      "properties": {
+        "waveArmId": {
+          "type": "string",
+          "format": "arm-id",
+          "description": "Resource ID of the prerequisite wave.",
+          "x-ms-arm-id-details": {
+            "allowedResources": [
+              {
+                "type": "Microsoft.Migrate/migrateProjects/waves"
+              }
+            ]
+          }
+        },
+        "reasons": {
+          "type": "string",
+          "description": "Why the current wave depends on the prerequisite wave."
+        }
+      },
+      "required": [
+        "waveArmId"
+      ]
+    },
     "WaveInventory": {
       "type": "object",
       "description": "Inventory whose membership in a wave is changed. Specify at least one application or workload resource ID across the two lists. Omitted lists are treated as empty.",
@@ -6714,6 +6857,166 @@
       "required": [
         "value"
       ]
+    },
+    "WavePatch": {
+      "type": "object",
+      "description": "Changes to an existing migration wave.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/WavePatchProperties",
+          "description": "The wave properties to update."
+        }
+      },
+      "required": [
+        "properties"
+      ]
+    },
+    "WavePatchProperties": {
+      "type": "object",
+      "description": "Properties that can be changed on an existing migration wave.",
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Description of the wave."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display Name of the wave."
+        },
+        "plannedStartDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Planned start date of the wave."
+        },
+        "plannedCompletionDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Planned completion date of the wave."
+        },
+        "dependsOn": {
+          "type": "array",
+          "description": "Waves this wave depends on. On update, omit this property to keep the dependencies, or send an empty array to clear them.",
+          "items": {
+            "$ref": "#/definitions/WaveDependency"
+          },
+          "x-ms-identifiers": [
+            "waveArmId"
+          ]
+        }
+      }
+    },
+    "WavePatchResult": {
+      "type": "object",
+      "description": "Snapshot returned when a wave update is accepted, before the updated resource is available.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "arm-id",
+          "description": "Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}",
+          "readOnly": true
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the resource",
+          "readOnly": true
+        },
+        "type": {
+          "$ref": "#/definitions/Azure.Core.armResourceType",
+          "description": "The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\"",
+          "readOnly": true
+        },
+        "systemData": {
+          "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/systemData",
+          "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information.",
+          "readOnly": true
+        },
+        "properties": {
+          "type": "object",
+          "description": "Wave properties available when the update was queued.",
+          "properties": {
+            "provisioningState": {
+              "$ref": "#/definitions/ProvisioningState",
+              "description": "The status of the last operation.",
+              "readOnly": true
+            },
+            "description": {
+              "type": "string",
+              "description": "Description of the wave."
+            },
+            "displayName": {
+              "type": "string",
+              "description": "Display Name of the wave."
+            },
+            "arg": {
+              "$ref": "#/definitions/Arg",
+              "description": "ARG query and other details to create workloads within a wave"
+            },
+            "status": {
+              "type": "string",
+              "description": "The status of the wave.",
+              "readOnly": true
+            },
+            "plannedStartDate": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Planned start date of the wave."
+            },
+            "plannedCompletionDate": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Planned completion date of the wave."
+            },
+            "actualStartDate": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Actual start date of the wave.",
+              "readOnly": true
+            },
+            "stage": {
+              "type": "string",
+              "description": "The current stage of the wave.",
+              "readOnly": true
+            },
+            "executionMode": {
+              "$ref": "#/definitions/ExecutionMode",
+              "description": "Execution mode for the migration process.",
+              "readOnly": true
+            },
+            "migrationStatus": {
+              "$ref": "#/definitions/MigrationStatus",
+              "description": "Normalized migration status of the wave.",
+              "readOnly": true
+            },
+            "dependsOn": {
+              "type": "array",
+              "description": "Waves this wave depends on. On update, omit this property to keep the dependencies, or send an empty array to clear them.",
+              "items": {
+                "$ref": "#/definitions/WaveDependency"
+              },
+              "x-ms-identifiers": [
+                "waveArmId"
+              ]
+            },
+            "createdTimestamp": {
+              "type": "string",
+              "format": "date-time",
+              "description": "UTC time when the service created the wave.",
+              "readOnly": true
+            },
+            "updatedTimestamp": {
+              "type": "string",
+              "format": "date-time",
+              "description": "UTC time when the service last updated the wave.",
+              "readOnly": true
+            }
+          }
+        },
+        "eTag": {
+          "type": "string",
+          "description": "If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields.",
+          "readOnly": true
+        }
+      }
     },
     "WavePlanListItem": {
       "type": "object",
@@ -6915,6 +7218,28 @@
         "migrationStatus": {
           "$ref": "#/definitions/MigrationStatus",
           "description": "Normalized migration status of the wave.",
+          "readOnly": true
+        },
+        "dependsOn": {
+          "type": "array",
+          "description": "Waves this wave depends on. On update, omit this property to keep the dependencies, or send an empty array to clear them.",
+          "items": {
+            "$ref": "#/definitions/WaveDependency"
+          },
+          "x-ms-identifiers": [
+            "waveArmId"
+          ]
+        },
+        "createdTimestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "UTC time when the service created the wave.",
+          "readOnly": true
+        },
+        "updatedTimestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "UTC time when the service last updated the wave.",
           "readOnly": true
         }
       },

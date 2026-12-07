@@ -55,6 +55,23 @@ model MigrationEntityProperties is AzureResourceProperties {
     }
   ]>;
 
+  /** Resource ID of the parent migration entity, if this entity is a child. */
+  @added(ApiVersions.v2026_09_01_preview)
+  parentMigrationEntityId?: armResourceIdentifier<[
+    {
+      type: "Microsoft.Migrate/migrateProjects/migrationEntities";
+    }
+  ]>;
+
+  /** Contains the owning wave's resource ID, or is empty if the entity has no owning wave. */
+  @added(ApiVersions.v2026_09_01_preview)
+  @visibility(Lifecycle.Read)
+  associatedWaveIds?: Array<armResourceIdentifier<[
+    {
+      type: "Microsoft.Migrate/migrateProjects/waves";
+    }
+  ]>>;
+
   @doc("associated Migration Entity Group Id")
   associatedMigrationEntityGroupIds?: Array<armResourceIdentifier<[
     {
