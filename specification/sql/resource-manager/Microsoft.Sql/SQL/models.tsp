@@ -2460,26 +2460,31 @@ union LegacyManagedDatabaseCreateMode {
   /**
    * Default
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Default: "Default",
 
   /**
    * RestoreExternalBackup
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   RestoreExternalBackup: "RestoreExternalBackup",
 
   /**
    * PointInTimeRestore
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   PointInTimeRestore: "PointInTimeRestore",
 
   /**
    * Recovery
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Recovery: "Recovery",
 
   /**
    * RestoreLongTermRetentionBackup
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   RestoreLongTermRetentionBackup: "RestoreLongTermRetentionBackup",
 }
 
@@ -8577,6 +8582,7 @@ union DatabaseOperationType {
   /**
    * Create
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Create: "Create",
 }
 
