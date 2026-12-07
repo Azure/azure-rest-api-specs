@@ -18,6 +18,10 @@ import { execFile } from "../../../shared/src/exec.ts";
 import { PER_PAGE_MAX } from "../../../shared/src/github.ts";
 import { byDate, invert } from "../../../shared/src/sort.ts";
 import { TYPESPEC_SUPPRESSIONS_APPROVED_LABEL } from "../label.ts";
+import {
+  TYPESPEC_SUPPRESSIONS_APPROVERS_POLICY_URL,
+  TYPESPEC_SUPPRESSIONS_REVIEW_GUIDANCE,
+} from "./review-guidance.ts";
 
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
@@ -348,13 +352,20 @@ export function renderSuppressionsCommentBody(
   const totalCount = newSuppressions.length + changedSuppressions.length;
 
   const summaryParts = [approvalState, pluralize(totalCount, "suppression")];
+  const approvalGuidance = isApproved
+    ? `The <code>${TYPESPEC_SUPPRESSIONS_APPROVED_LABEL}</code> label has been applied.`
+    : `${TYPESPEC_SUPPRESSIONS_REVIEW_GUIDANCE} The reviewer can apply <code>${TYPESPEC_SUPPRESSIONS_APPROVED_LABEL}</code> only if every suppression has a compelling justification and no reasonable alternative.`;
 
   const sectionLines = [
     `## ${TYPESPEC_SUPPRESSIONS_SECTION_TITLE}`,
     "",
     `**Status:** ${summaryParts.join(" — ")}`,
     "",
-    `This PR adds or updates the TypeSpec suppressions listed below. <strong>Suppressions are strongly discouraged</strong> — they bypass linter rules that protect API quality and consistency. Authors should avoid adding new suppressions and prefer fixing the underlying issue; reviewers should approve only when there is a clear, compelling justification and no reasonable alternative. Review each linked rule and source location, then apply <code>${TYPESPEC_SUPPRESSIONS_APPROVED_LABEL}</code> only if every justification is acceptable. The <strong>Status</strong> column shows ✅ once the label is applied and ❌ while approval is pending.`,
+    `This PR adds or updates the TypeSpec suppressions listed below. <strong>Suppressions are strongly discouraged</strong> — they bypass linter rules that protect API quality and consistency. Authors should avoid adding new suppressions and prefer fixing the underlying issue.`,
+    "",
+    `<strong>Approval:</strong> ${approvalGuidance} See the [protected-label policy](${TYPESPEC_SUPPRESSIONS_APPROVERS_POLICY_URL}) for all authorized teams and users.`,
+    "",
+    `The <strong>Status</strong> column shows ✅ once the label is applied and ❌ while approval is pending.`,
     "",
   ];
 
