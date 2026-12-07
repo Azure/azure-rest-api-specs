@@ -40,6 +40,12 @@ model JobArtifact {
 
   /** An opaque entity tag that changes when the artifact's content changes. */
   etag?: Azure.Core.eTag;
+
+  /** The artifact size in bytes. */
+  contentLength?: int64;
+
+  /** The time when the artifact was last modified. */
+  lastModifiedTime?: utcDateTime;
 }
 
 /** A page of customer-readable artifact references. */
@@ -72,6 +78,11 @@ model JobArtifactContentResult {
   /** An opaque entity tag for the returned content. */
   @header("ETag")
   eTag?: Azure.Core.eTag;
+
+  /** The time when the artifact was last modified. */
+  @encode("rfc7231")
+  @header("Last-Modified")
+  lastModified?: utcDateTime;
 
   /** The content encoding, when the stored file is encoded. */
   @header("Content-Encoding")

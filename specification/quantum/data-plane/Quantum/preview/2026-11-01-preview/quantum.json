@@ -850,6 +850,11 @@
               "ETag": {
                 "type": "string",
                 "description": "An opaque entity tag for the returned content."
+              },
+              "Last-Modified": {
+                "type": "string",
+                "format": "date-time-rfc7231",
+                "description": "The time when the artifact was last modified."
               }
             }
           },
@@ -1959,6 +1964,16 @@
         "etag": {
           "$ref": "#/definitions/Azure.Core.eTag",
           "description": "An opaque entity tag that changes when the artifact's content changes."
+        },
+        "contentLength": {
+          "type": "integer",
+          "format": "int64",
+          "description": "The artifact size in bytes."
+        },
+        "lastModifiedTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The time when the artifact was last modified."
         }
       },
       "required": [
