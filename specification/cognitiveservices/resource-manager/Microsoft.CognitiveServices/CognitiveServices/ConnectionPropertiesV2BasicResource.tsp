@@ -253,6 +253,7 @@ interface ConnectionPropertiesV2BasicResources {
   /**
    * Lists Cognitive Services account connection by name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("AccountConnectionResource")
   get is ConnectionPropertiesV2BasicResourceOps.Read<
     ConnectionPropertiesV2BasicResource,
@@ -263,6 +264,7 @@ interface ConnectionPropertiesV2BasicResources {
    * Create or update Cognitive Services account connection under the specified account.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "PUT response codes for 'get' match existing service endpoint behavior"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("AccountConnectionResource")
   create is ConnectionPropertiesV2BasicResourceOps.CreateOrUpdateSync<
     ConnectionPropertiesV2BasicResource,
@@ -273,6 +275,7 @@ interface ConnectionPropertiesV2BasicResources {
   /**
    * Update Cognitive Services account connection under the specified account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("AccountConnectionResource")
   @patch(#{ implicitOptionality: false })
   update is ConnectionPropertiesV2BasicResourceOps.CustomPatchSync<
@@ -291,6 +294,7 @@ interface ConnectionPropertiesV2BasicResources {
   /**
    * Lists all the available  Cognitive Services account connections under the specified account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("AccountConnectionResource")
   list is ConnectionPropertiesV2BasicResourceOps.List<
     ConnectionPropertiesV2BasicResource,
@@ -343,6 +347,7 @@ interface ProjectConnections {
   /**
    * Lists Cognitive Services project connection by name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("ProjectConnectionResource")
   get is ProjectConnectionOps.Read<
     ConnectionPropertiesV2BasicResource,
@@ -353,6 +358,7 @@ interface ProjectConnections {
    * Create or update Cognitive Services project connection under the specified project.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "PUT response codes for 'get' match existing service endpoint behavior"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("ProjectConnectionResource")
   create is ProjectConnectionOps.CreateOrUpdateSync<
     ConnectionPropertiesV2BasicResource,
@@ -363,6 +369,7 @@ interface ProjectConnections {
   /**
    * Update Cognitive Services project connection under the specified project.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("ProjectConnectionResource")
   @patch(#{ implicitOptionality: false })
   update is ProjectConnectionOps.CustomPatchSync<
@@ -381,6 +388,7 @@ interface ProjectConnections {
   /**
    * Lists all the available Cognitive Services project connections under the specified project.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("ProjectConnectionResource")
   list is ProjectConnectionOps.List<
     ConnectionPropertiesV2BasicResource,
