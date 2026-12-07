@@ -86,7 +86,29 @@ alias BrowserSessionOptionalProperties = {
   @added(Versions.v2026_11_01_preview)
   @visibility(Lifecycle.Read, Lifecycle.Create)
   proxyConfig?: ProxyConfigReference;
+
+  @doc("The ID of the secret store the browser session uses, in GUID format.")
+  @added(Versions.v2026_12_01_preview)
+  @visibility(Lifecycle.Read, Lifecycle.Create, Lifecycle.Update)
+  secretStoreId?: Azure.Core.uuid;
+
+  @doc("The browser profile the browser session starts with.")
+  @added(Versions.v2026_12_01_preview)
+  @visibility(Lifecycle.Read, Lifecycle.Create, Lifecycle.Update)
+  browserProfile?: BrowserProfileReference;
 };
+
+@doc("A reference to a browser profile for a browser session.")
+@added(Versions.v2026_12_01_preview)
+model BrowserProfileReference {
+  @doc("The browser profile ID in GUID format.")
+  @visibility(Lifecycle.Read, Lifecycle.Create)
+  id?: Azure.Core.uuid;
+
+  @doc("Whether the changes made in the browser session are saved back to the browser profile.")
+  @visibility(Lifecycle.Read, Lifecycle.Create, Lifecycle.Update)
+  saveChanges?: boolean;
+}
 
 @doc("A reference to a saved proxy configuration in the session's workspace.")
 @added(Versions.v2026_11_01_preview)

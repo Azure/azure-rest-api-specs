@@ -1,0 +1,91 @@
+{
+  "title": "BrowserSessions_CreateOrUpdate",
+  "operationId": "BrowserSessions_CreateOrUpdate",
+  "parameters": {
+    "api-version": "2026-12-01-preview",
+    "workspaceId": "00000000-0000-0000-0000-000000000000",
+    "sessionId": "00000000-0000-0000-0000-000000000000",
+    "resource": {
+      "displayName": "SampleBrowserSession",
+      "operatingSystem": "Linux",
+      "protocol": "CDP",
+      "secretStoreId": "dddddddd-eeee-ffff-0000-111111111111",
+      "browserProfile": {
+        "id": "eeeeeeee-ffff-0000-1111-222222222222",
+        "saveChanges": true
+      },
+      "proxyConfig": {
+        "id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+        "name": "corporate-proxy"
+      },
+      "sessionArtifacts": {
+        "enabled": "Enabled"
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "displayName": "SampleBrowserSession",
+        "creatorId": "00000000-0000-0000-0000-000000000000",
+        "creatorName": "string",
+        "source": {
+          "id": "00000000-0000-0000-0000-000000000000",
+          "type": "PlaywrightWorkspacesTestRun"
+        },
+        "startTime": "2026-06-06T11:43:28.954Z",
+        "status": "Created",
+        "browserType": "Chromium",
+        "operatingSystem": "Linux",
+        "protocol": "CDP",
+        "proxyConfig": {
+          "id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+          "name": "corporate-proxy"
+        },
+        "secretStoreId": "dddddddd-eeee-ffff-0000-111111111111",
+        "browserProfile": {
+          "id": "eeeeeeee-ffff-0000-1111-222222222222",
+          "saveChanges": true
+        },
+        "liveViewUri": "https://live.playwright.microsoft.com/?dummyParam=dummyValue",
+        "sessionArtifacts": {
+          "enabled": "Enabled",
+          "status": "NotStarted"
+        }
+      }
+    },
+    "201": {
+      "body": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "displayName": "SampleBrowserSession",
+        "creatorId": "00000000-0000-0000-0000-000000000000",
+        "creatorName": "string",
+        "source": {
+          "id": "00000000-0000-0000-0000-000000000000",
+          "type": "PlaywrightWorkspacesTestRun"
+        },
+        "startTime": "2026-06-06T11:43:28.954Z",
+        "status": "Created",
+        "browserType": "Chromium",
+        "operatingSystem": "Linux",
+        "protocol": "CDP",
+        "proxyConfig": {
+          "id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+          "name": "corporate-proxy"
+        },
+        "browserEndpoint": "wss://dummyRegion.browser.playwright.microsoft.com/ws?dummyParam=dummyValue",
+        "secretStoreId": "dddddddd-eeee-ffff-0000-111111111111",
+        "browserProfile": {
+          "id": "eeeeeeee-ffff-0000-1111-222222222222",
+          "saveChanges": true
+        },
+        "liveViewUri": "https://live.playwright.microsoft.com/?dummyParam=dummyValue",
+        "sessionArtifacts": {
+          "enabled": "Enabled",
+          "status": "NotStarted"
+        }
+      }
+    }
+  }
+}
