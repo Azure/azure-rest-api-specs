@@ -4736,9 +4736,9 @@
         }
       }
     },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/triggerMigration": {
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/sku/trigger": {
       "post": {
-        "operationId": "NamespaceMigrations_TriggerMigration",
+        "operationId": "NamespaceMigrations_Trigger",
         "tags": [
           "NamespaceMigrations"
         ],
@@ -4804,8 +4804,8 @@
           }
         },
         "x-ms-examples": {
-          "NamespaceMigrationsTriggerMigration": {
-            "$ref": "./examples/NameSpaces/NamespaceMigrationsTriggerMigration.json"
+          "NamespaceMigrationsTrigger": {
+            "$ref": "./examples/NameSpaces/NamespaceMigrationsTrigger.json"
           }
         },
         "x-ms-long-running-operation-options": {
@@ -4814,9 +4814,9 @@
         "x-ms-long-running-operation": true
       }
     },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/terminateMigration": {
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/sku/terminate": {
       "post": {
-        "operationId": "NamespaceMigrations_TerminateMigration",
+        "operationId": "NamespaceMigrations_Terminate",
         "tags": [
           "NamespaceMigrations"
         ],
@@ -4873,8 +4873,8 @@
           }
         },
         "x-ms-examples": {
-          "NamespaceMigrationsTerminateMigration": {
-            "$ref": "./examples/NameSpaces/NamespaceMigrationsTerminateMigration.json"
+          "NamespaceMigrationsTerminate": {
+            "$ref": "./examples/NameSpaces/NamespaceMigrationsTerminate.json"
           }
         },
         "x-ms-long-running-operation-options": {
@@ -4883,7 +4883,7 @@
         "x-ms-long-running-operation": true
       }
     },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/default": {
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/sku": {
       "get": {
         "operationId": "NamespaceMigrations_Get",
         "tags": [
@@ -4932,7 +4932,7 @@
         }
       }
     },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/default/replicationLags": {
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/sku/replicationLags": {
       "get": {
         "operationId": "NamespaceMigrationReplicationLags_List",
         "tags": [
@@ -4981,6 +4981,65 @@
         },
         "x-ms-pageable": {
           "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/sku/replicationLags/{replicationLagName}": {
+      "get": {
+        "operationId": "NamespaceMigrationReplicationLags_Get",
+        "tags": [
+          "NamespaceMigrationReplicationLags"
+        ],
+        "description": "Gets the replication lag of a namespace migration for a single target.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The Namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50,
+            "pattern": "^[a-zA-Z][a-zA-Z0-9-]{6,50}[a-zA-Z0-9]$"
+          },
+          {
+            "name": "replicationLagName",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the migration target the replication lag is reported for.",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/NamespaceMigrationReplicationLag"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "NamespaceMigrationReplicationLagsGet": {
+            "$ref": "./examples/NameSpaces/NamespaceMigrationReplicationLagsGet.json"
+          }
         }
       }
     }
@@ -8157,6 +8216,16 @@
           "$ref": "#/definitions/NamespaceMigrationProperties",
           "description": "The properties of the namespace migration.",
           "x-ms-client-flatten": true
+        },
+        "location": {
+          "type": "string",
+          "description": "The geo-location where the resource lives",
+          "readOnly": true
+        },
+        "sku": {
+          "$ref": "#/definitions/Sku",
+          "description": "The target SKU of the migration.",
+          "readOnly": true
         }
       },
       "allOf": [

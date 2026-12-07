@@ -3,7 +3,21 @@
     "api-version": "2026-09-01-preview",
     "namespaceName": "sdk-Namespace-8980",
     "resourceGroupName": "ResurceGroupSample",
-    "subscriptionId": "SampleSubscription"
+    "subscriptionId": "SampleSubscription",
+    "parameters": {
+      "properties": {
+        "migration": {
+          "targetSku": "Dedicated",
+          "targetCapacity": 1,
+          "locations": [
+            {
+              "locationName": "eastus",
+              "clusterArmId": "/subscriptions/SampleSubscription/resourceGroups/ResurceGroupSample/providers/Microsoft.EventHub/clusters/sampleCluster"
+            }
+          ]
+        }
+      }
+    }
   },
   "responses": {
     "202": {
@@ -14,6 +28,6 @@
     },
     "204": {}
   },
-  "operationId": "NamespaceMigrations_TerminateMigration",
-  "title": "NamespaceMigrationsTerminateMigration"
+  "operationId": "NamespaceMigrations_Trigger",
+  "title": "NamespaceMigrationsTrigger"
 }
