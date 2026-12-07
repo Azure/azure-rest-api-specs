@@ -27,6 +27,10 @@ parameters:
     displayName: Vally trials per stimulus
     type: number
     default: 1
+  - name: publishDashboardResults
+    displayName: "Publish trusted main results to Blob (includes pipeline-wide Azure Storage egress)"
+    type: boolean
+    default: true
 
 variables:
   - template: /eng/pipelines/templates/variables/image.yml
@@ -40,6 +44,8 @@ variables:
 extends:
   template: /eng/common/pipelines/templates/stages/archetype-eval.yml
   parameters:
+    createDashboardBundle: true
+    publishDashboardResults: ${{ parameters.publishDashboardResults }}
     vallyRoot: .github/skills/azure-typespec-author/evaluate
     evalGlobs:
       - "evals/*.eval.yaml"
