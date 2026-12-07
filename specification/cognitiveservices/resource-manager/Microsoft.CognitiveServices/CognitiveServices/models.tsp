@@ -4160,7 +4160,7 @@ model DeploymentProperties {
   routing?: DeploymentRouting;
 
   /**
-   * The text watermarking behavior for this deployment. A platform-controlled subscription setting takes precedence when one is configured.
+   * The text watermarking behavior for this deployment. When this property is not set, a subscription-level text watermarking policy may apply.
    */
   @added(Versions.v2026_11_15_preview)
   textWatermarking?: TextWatermarkingMode;
