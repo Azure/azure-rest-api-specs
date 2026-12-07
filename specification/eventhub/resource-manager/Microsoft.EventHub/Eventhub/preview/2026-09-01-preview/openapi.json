@@ -4736,9 +4736,9 @@
         }
       }
     },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/{migrationName}/trigger": {
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/triggerSkuMigration": {
       "post": {
-        "operationId": "NamespaceMigrations_Trigger",
+        "operationId": "NamespaceMigrations_TriggerSkuMigration",
         "tags": [
           "NamespaceMigrations"
         ],
@@ -4762,15 +4762,6 @@
             "minLength": 6,
             "maxLength": 50,
             "pattern": "^[a-zA-Z][a-zA-Z0-9-]{6,50}[a-zA-Z0-9]$"
-          },
-          {
-            "name": "migrationName",
-            "in": "path",
-            "required": true,
-            "type": "string",
-            "description": "The migration resource name. Must be 'sku'.",
-            "default": "sku",
-            "pattern": "^sku$"
           },
           {
             "name": "parameters",
@@ -4813,8 +4804,8 @@
           }
         },
         "x-ms-examples": {
-          "NamespaceMigrationsTrigger": {
-            "$ref": "./examples/NameSpaces/NamespaceMigrationsTrigger.json"
+          "NamespaceMigrationsTriggerSkuMigration": {
+            "$ref": "./examples/NameSpaces/NamespaceMigrationsTriggerSkuMigration.json"
           }
         },
         "x-ms-long-running-operation-options": {
@@ -4823,9 +4814,9 @@
         "x-ms-long-running-operation": true
       }
     },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/{migrationName}/terminate": {
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/terminateSkuMigration": {
       "post": {
-        "operationId": "NamespaceMigrations_Terminate",
+        "operationId": "NamespaceMigrations_TerminateSkuMigration",
         "tags": [
           "NamespaceMigrations"
         ],
@@ -4849,15 +4840,6 @@
             "minLength": 6,
             "maxLength": 50,
             "pattern": "^[a-zA-Z][a-zA-Z0-9-]{6,50}[a-zA-Z0-9]$"
-          },
-          {
-            "name": "migrationName",
-            "in": "path",
-            "required": true,
-            "type": "string",
-            "description": "The migration resource name. Must be 'sku'.",
-            "default": "sku",
-            "pattern": "^sku$"
           }
         ],
         "responses": {
@@ -4891,8 +4873,8 @@
           }
         },
         "x-ms-examples": {
-          "NamespaceMigrationsTerminate": {
-            "$ref": "./examples/NameSpaces/NamespaceMigrationsTerminate.json"
+          "NamespaceMigrationsTerminateSkuMigration": {
+            "$ref": "./examples/NameSpaces/NamespaceMigrationsTerminateSkuMigration.json"
           }
         },
         "x-ms-long-running-operation-options": {
