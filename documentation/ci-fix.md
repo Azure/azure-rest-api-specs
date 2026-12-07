@@ -366,7 +366,7 @@ by other validations in this repo):
 
 | Check name | Purpose |
 |------------|---------|
-| `TypeSpec Suppressions - Analyze Code` | Computes the impacted TypeSpec folders, runs the analyzer, writes the markdown summary + a JSON report artifact (`typespec-suppressions-report`), and emits inline `::warning` annotations anchored to each suppression on the PR diff. |
+| `TypeSpec Suppressions - Analyze Code` | Computes the impacted TypeSpec folders, runs the analyzer, writes the markdown summary + a JSON report artifact (`typespec-suppressions-report.json`), and emits inline `::warning` annotations anchored to each suppression on the PR diff. |
 | `Summarize Checks` | Reports the `TypeSpec Suppressions` check status and review comment; approval is granted by applying the `typespec-suppressions-approved` label. |
 | `TypeSpec Suppressions - Test` | Runs the analyzer tool's own test suite. |
 
@@ -377,7 +377,7 @@ by other validations in this repo):
   justification.
 - **Inline `::warning` annotations** appear on the PR diff at each suppression's
   source location.
-- The full structured report is uploaded as the `typespec-suppressions-report`
+- The full structured report is uploaded as the `typespec-suppressions-report.json`
   build artifact.
 
 ### What to do
