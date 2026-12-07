@@ -55,7 +55,8 @@ model CreateWavesFromPlanResponse {
 
   @doc("The read-only SAS URI for the exported error CSV.")
   @visibility(Lifecycle.Read)
-  sasUri?: string;
+  @typeChangedFrom(ApiVersions.v2026_08_01_preview, string)
+  sasUri?: SasUriSecret;
 
   @doc("The expiry timestamp (UTC) for the error CSV SAS URI.")
   @visibility(Lifecycle.Read)

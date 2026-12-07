@@ -8,6 +8,10 @@ using Azure.ResourceManager;
 
 namespace Microsoft.Migrate;
 
+@doc("A SAS URI. The value is a secret.")
+@secret
+scalar SasUriSecret extends string;
+
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name consistent with existing wave plan action models in this API"
 @doc("Request body for the fetchSASUri action.")
 @added(ApiVersions.v2026_06_01_preview)
@@ -28,7 +32,8 @@ model FetchSasUriRequest {
 model FetchSasUriResponse {
   @doc("The write-targeted SAS URI to which the caller should PUT the CSV payload.")
   @visibility(Lifecycle.Read)
-  sasUri: string;
+  @typeChangedFrom(ApiVersions.v2026_08_01_preview, string)
+  sasUri: SasUriSecret;
 
   @doc("The UTC expiration timestamp of the returned SAS URI.")
   @visibility(Lifecycle.Read)

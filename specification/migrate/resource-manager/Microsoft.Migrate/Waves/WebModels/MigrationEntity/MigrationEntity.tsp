@@ -74,11 +74,23 @@ model MigrationEntityProperties is AzureResourceProperties {
 
   @doc("Execution Stage of Migration Entity.")
   @visibility(Lifecycle.Read)
+  @removed(ApiVersions.v2026_08_01_preview)
   executionStage?: string;
+
+  @doc("Execution Stage of Migration Entity.")
+  @added(ApiVersions.v2026_08_01_preview)
+  @encodedName("application/json", "executionStage")
+  executionStageWritable?: string;
 
   @doc("Execution Status of Migration Entity.")
   @visibility(Lifecycle.Read)
+  @removed(ApiVersions.v2026_08_01_preview)
   executionStatus?: string;
+
+  @doc("Execution Status of Migration Entity.")
+  @added(ApiVersions.v2026_08_01_preview)
+  @encodedName("application/json", "executionStatus")
+  executionStatusWritable?: string;
 
   @doc("Execution Readiness of Migration Entity.")
   @visibility(Lifecycle.Read)
@@ -95,6 +107,30 @@ model MigrationEntityProperties is AzureResourceProperties {
 
   @doc("Assessed Entity ARM Id")
   assessedEntityArmId?: string;
+
+  @doc("The migration status as reported by the migration tool.")
+  @added(ApiVersions.v2026_08_01_preview)
+  toolReportedMigrationStatus?: string;
+}
+
+@added(ApiVersions.v2026_08_01_preview)
+@doc("The updatable properties of a Migration Entity.")
+model MigrationEntityUpdate {
+  @doc("The properties to update.")
+  properties?: MigrationEntityUpdateProperties;
+}
+
+@added(ApiVersions.v2026_08_01_preview)
+@doc("The updatable properties of a Migration Entity.")
+model MigrationEntityUpdateProperties {
+  @doc("Execution Stage of Migration Entity.")
+  executionStage?: string;
+
+  @doc("Execution Status of Migration Entity.")
+  executionStatus?: string;
+
+  @doc("The migration status as reported by the migration tool.")
+  toolReportedMigrationStatus?: string;
 }
 
 @doc("The base Migration Specific Properties model.")

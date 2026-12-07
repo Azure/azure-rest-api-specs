@@ -1,0 +1,46 @@
+{
+  "title": "Runbooks_DeleteStep_MaximumSet",
+  "operationId": "Runbooks_DeleteStep",
+  "parameters": {
+    "api-version": "2026-08-01-preview",
+    "subscriptionId": "11111111-2222-3333-4444-555555555555",
+    "resourceGroupName": "rgwaves",
+    "projectName": "myProject",
+    "runbookName": "runbook1",
+    "body": {
+      "stepId": "step-1"
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "properties": {
+          "provisioningState": "Succeeded",
+          "scope": {
+            "scopeType": "Wave"
+          },
+          "artifactId": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rgwaves/providers/Microsoft.Migrate/migrateProjects/myProject/runbooks/runbook1/artifacts/artifact1",
+          "state": "Active",
+          "description": "Description"
+        },
+        "eTag": "\"0a00b0c0-0000-0000-0000-000000000000\"",
+        "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rgwaves/providers/Microsoft.Migrate/migrateProjects/myProject/runbooks/runbook1",
+        "name": "runbook1",
+        "type": "Microsoft.Migrate/migrateProjects/runbooks",
+        "systemData": {
+          "createdBy": "user@contoso.com",
+          "createdByType": "User",
+          "createdAt": "2026-12-01T12:00:00.000Z",
+          "lastModifiedBy": "user@contoso.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-12-01T12:00:00.000Z"
+        }
+      }
+    },
+    "202": {
+      "headers": {
+        "Location": "https://management.azure.com/operationresults/operation1?api-version=2026-08-01-preview"
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "title": "RunbookExecutions_ProvideApproval_MaximumSet",
+  "operationId": "RunbookExecutions_ProvideApproval",
+  "parameters": {
+    "api-version": "2026-08-01-preview",
+    "subscriptionId": "11111111-2222-3333-4444-555555555555",
+    "resourceGroupName": "rgwaves",
+    "projectName": "myProject",
+    "runbookName": "runbook1",
+    "runbookExecutionName": "execution1",
+    "body": {
+      "action": "Approve",
+      "comment": "Approved by owner",
+      "targetId": "step-1",
+      "entities": [
+        "entity1"
+      ]
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "properties": {
+          "provisioningState": "Succeeded",
+          "runbookArtifactVersionId": "v1",
+          "executionArtifactId": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rgwaves/providers/Microsoft.Migrate/migrateProjects/myProject/runbooks/runbook1/artifacts/artifact1",
+          "status": "Running",
+          "startTime": "2026-12-01T12:00:00.000Z",
+          "endTime": "2026-12-01T12:00:00.000Z"
+        },
+        "eTag": "\"0a00b0c0-0000-0000-0000-000000000000\"",
+        "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rgwaves/providers/Microsoft.Migrate/migrateProjects/myProject/runbooks/runbook1/executions/execution1",
+        "name": "execution1",
+        "type": "Microsoft.Migrate/migrateProjects/runbooks/executions",
+        "systemData": {
+          "createdBy": "user@contoso.com",
+          "createdByType": "User",
+          "createdAt": "2026-12-01T12:00:00.000Z",
+          "lastModifiedBy": "user@contoso.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-12-01T12:00:00.000Z"
+        }
+      }
+    },
+    "202": {
+      "headers": {
+        "Location": "https://management.azure.com/operationresults/operation1?api-version=2026-08-01-preview"
+      }
+    }
+  }
+}

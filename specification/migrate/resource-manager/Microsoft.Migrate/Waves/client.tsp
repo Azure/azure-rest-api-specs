@@ -65,3 +65,122 @@ namespace Microsoft.Migrate {
 }
 
 @@alternateType(Tasks.create::parameters.resource, TaskCreate, "javascript");
+
+// The 2026-08-01-preview contract makes executionStage and executionStatus writable.
+// The writable declarations use distinct TypeSpec names so earlier versions keep their read-only schema.
+@@clientName(
+  MigrationEntityProperties.executionStage,
+  "executionStageReadOnly",
+  "csharp"
+);
+@@clientName(
+  MigrationEntityProperties.executionStageWritable,
+  "executionStage",
+  "csharp"
+);
+@@clientName(
+  MigrationEntityProperties.executionStatus,
+  "executionStatusReadOnly",
+  "csharp"
+);
+@@clientName(
+  MigrationEntityProperties.executionStatusWritable,
+  "executionStatus",
+  "csharp"
+);
+@@clientName(
+  MigrationEntityProperties.executionStage,
+  "executionStageReadOnly",
+  "java"
+);
+@@clientName(
+  MigrationEntityProperties.executionStageWritable,
+  "executionStage",
+  "java"
+);
+@@clientName(
+  MigrationEntityProperties.executionStatus,
+  "executionStatusReadOnly",
+  "java"
+);
+@@clientName(
+  MigrationEntityProperties.executionStatusWritable,
+  "executionStatus",
+  "java"
+);
+@@clientName(
+  MigrationEntityProperties.executionStage,
+  "executionStageReadOnly",
+  "python"
+);
+@@clientName(
+  MigrationEntityProperties.executionStageWritable,
+  "executionStage",
+  "python"
+);
+@@clientName(
+  MigrationEntityProperties.executionStatus,
+  "executionStatusReadOnly",
+  "python"
+);
+@@clientName(
+  MigrationEntityProperties.executionStatusWritable,
+  "executionStatus",
+  "python"
+);
+@@clientName(
+  MigrationEntityProperties.executionStage,
+  "executionStageReadOnly",
+  "javascript"
+);
+@@clientName(
+  MigrationEntityProperties.executionStageWritable,
+  "executionStage",
+  "javascript"
+);
+@@clientName(
+  MigrationEntityProperties.executionStatus,
+  "executionStatusReadOnly",
+  "javascript"
+);
+@@clientName(
+  MigrationEntityProperties.executionStatusWritable,
+  "executionStatus",
+  "javascript"
+);
+
+// C# SDK naming for runbook models.
+@@clientName(AddRunbookStepRequest, "AddRunbookStepContent", "csharp");
+@@clientName(UpdateRunbookStepRequest, "UpdateRunbookStepContent", "csharp");
+@@clientName(DeleteRunbookStepRequest, "DeleteRunbookStepContent", "csharp");
+@@clientName(
+  SplitRunbookWorkstreamRequest,
+  "SplitRunbookWorkstreamContent",
+  "csharp"
+);
+@@clientName(
+  MergeRunbookWorkstreamsRequest,
+  "MergeRunbookWorkstreamsContent",
+  "csharp"
+);
+@@clientName(
+  GenerateDownloadUrlRequest,
+  "GenerateDownloadUriContent",
+  "csharp"
+);
+@@clientName(
+  GenerateDownloadUrlResponse,
+  "GenerateDownloadUriResult",
+  "csharp"
+);
+@@clientName(GenerateUploadUrlRequest, "GenerateUploadUriContent", "csharp");
+@@clientName(GenerateUploadUrlResponse, "GenerateUploadUriResult", "csharp");
+@@clientName(GenerateDownloadUrlResponse.downloadUrl, "DownloadUri", "csharp");
+@@clientName(GenerateUploadUrlResponse.uploadUrl, "UploadUri", "csharp");
+@@clientName(
+  RunbookExecutionActionRequest,
+  "RunbookExecutionActionContent",
+  "csharp"
+);
+@@clientName(MigrationEntityUpdate, "MigrationEntityPatch", "csharp");
+@@clientName(RunbookExecutionUpdate, "RunbookExecutionPatch", "csharp");

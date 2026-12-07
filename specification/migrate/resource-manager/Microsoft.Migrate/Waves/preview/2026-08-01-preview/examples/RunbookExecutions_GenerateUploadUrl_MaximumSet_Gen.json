@@ -1,0 +1,24 @@
+{
+  "title": "RunbookExecutions_GenerateUploadUrl_MaximumSet",
+  "operationId": "RunbookExecutions_GenerateUploadUrl",
+  "parameters": {
+    "api-version": "2026-08-01-preview",
+    "subscriptionId": "11111111-2222-3333-4444-555555555555",
+    "resourceGroupName": "rgwaves",
+    "projectName": "myProject",
+    "runbookName": "runbook1",
+    "runbookExecutionName": "execution1",
+    "body": {
+      "path": "runbook/content.zip"
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "path": "runbook/content.zip",
+        "uploadUrl": "https://contoso.blob.core.windows.net/runbooks/content?sv=2026-08-01&sig=REDACTED",
+        "expiresAt": "2026-12-01T12:00:00.000Z"
+      }
+    }
+  }
+}

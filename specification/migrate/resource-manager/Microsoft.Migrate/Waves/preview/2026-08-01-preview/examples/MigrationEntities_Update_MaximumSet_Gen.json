@@ -1,0 +1,66 @@
+{
+  "title": "MigrationEntities_Update_MaximumSet",
+  "operationId": "MigrationEntities_Update",
+  "parameters": {
+    "api-version": "2026-08-01-preview",
+    "subscriptionId": "11111111-2222-3333-4444-555555555555",
+    "resourceGroupName": "rgwaves",
+    "projectName": "myProject",
+    "migrationEntityName": "entity1",
+    "properties": {
+      "properties": {
+        "executionStage": "executionStage-value",
+        "executionStatus": "executionStatus-value",
+        "toolReportedMigrationStatus": "toolReportedMigrationStatus-value"
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "properties": {
+          "provisioningState": "Succeeded",
+          "partnerResourceArmId": "partnerResourceArmId-value",
+          "targetAzureResourceArmId": "targetAzureResourceArmId-value",
+          "associatedInventoryResourceId": "associatedInventoryResourceId-value",
+          "inventoryDisplayName": "inventoryDisplayName-value",
+          "associatedAssessmentId": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rgwaves/providers/Microsoft.Migrate/assessmentProjects/myAssessmentProject/assessments/myAssessment",
+          "associatedWaveId": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rgwaves/providers/Microsoft.Migrate/migrateProjects/myProject/waves/wave1",
+          "associatedMigrationEntityGroupIds": [
+            "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rgwaves/providers/Microsoft.Migrate/migrateProjects/myProject/migrationEntityGroups/group1"
+          ],
+          "executionStartDate": "2026-12-01T12:00:00.000Z",
+          "target": "target-value",
+          "migrationStrategy": "None",
+          "executionStage": "executionStage-value",
+          "executionStatus": "executionStatus-value",
+          "executionReadiness": "executionReadiness-value",
+          "migrationSpecificProperties": {
+            "instanceType": "ServerMigration"
+          },
+          "migrationTool": "migrationTool-value",
+          "migrationPath": "migrationPath-value",
+          "assessedEntityArmId": "assessedEntityArmId-value",
+          "toolReportedMigrationStatus": "toolReportedMigrationStatus-value"
+        },
+        "eTag": "\"0a00b0c0-0000-0000-0000-000000000000\"",
+        "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rgwaves/providers/Microsoft.Migrate/migrateProjects/myProject/migrationEntities/entity1",
+        "name": "entity1",
+        "type": "Microsoft.Migrate/migrateProjects/migrationEntities",
+        "systemData": {
+          "createdBy": "user@contoso.com",
+          "createdByType": "User",
+          "createdAt": "2026-12-01T12:00:00.000Z",
+          "lastModifiedBy": "user@contoso.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-12-01T12:00:00.000Z"
+        }
+      }
+    },
+    "202": {
+      "headers": {
+        "Location": "https://management.azure.com/operationresults/operation1?api-version=2026-08-01-preview"
+      }
+    }
+  }
+}
