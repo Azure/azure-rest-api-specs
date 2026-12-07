@@ -22,6 +22,9 @@ enum Versions {
 
   @doc("The 2022-12-01 version.")
   v2022_12_01: "2022-12-01",
+
+  @doc("The 2027-04-01-preview version.")
+  v2027_04_01_Preview: "2027-04-01-preview",
 }
 
 @doc("A widget.")
@@ -37,6 +40,10 @@ model WidgetSuite {
 
   @doc("The faked shared model.")
   sharedModel?: FakedSharedModel;
+
+  @added(Versions.v2027_04_01_Preview)
+  @doc("Resource tags as key/value string pairs. A widget can have at most 15 tags; keys can be up to 128 characters and values up to 256 characters.")
+  tags?: Record<string>;
 }
 
 interface Widgets {
@@ -59,6 +66,13 @@ interface Widgets {
     WidgetSuite,
     {
       parameters: StandardListQueryParameters;
+      ...Azure.Core.Traits.ListQueryParametersTrait<{
+        @added(Versions.v2027_04_01_Preview)
+        @query
+        @pattern("^[^=]+=.*$")
+        @doc("Filters widgets to those having the given tag, formatted as 'key=value'. Only one tag filter is allowed per request.")
+        tag?: string;
+      }>;
     }
   >;
 }
