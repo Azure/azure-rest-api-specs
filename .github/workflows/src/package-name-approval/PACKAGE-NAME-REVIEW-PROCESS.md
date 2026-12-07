@@ -41,7 +41,7 @@ Languages with configuration in `tspconfig.yaml` show their proposed package nam
 
 ### Status + Approval
 
-The status workflow posts the package name review comment (showing both package name and namespace per language), applies `package-name-<lang>-pending` labels for all Tier 1 languages, and validates architect approval labels.
+The status workflow posts the package name review comment (showing both package name and namespace per language) and applies `package-name-<lang>-pending` labels for all Tier 1 languages. Summarize Checks validates architect approval labels.
 
 - **Data plane:** Each language architect approves their language by applying `package-name-<lang>-approved`
 - **Management plane:** ArthurMa1978 or m-nash can apply `package-name-approved-all` to approve all languages at once
@@ -149,12 +149,13 @@ Package name format validation (regex-based naming rules from `.github/package-n
 
 ## Security Model
 
-The approval workflow uses `pull_request_target` events, which grant write access to the repository. This is required because `pull_request` events from forks run with read-only permissions and cannot modify labels or commit statuses.
+Approval labels are enforced by Summarize Checks (`summarize-checks.yaml`), which runs with write access on `pull_request_target` and `workflow_run` events, serialized per PR. This is required because `pull_request` events from forks run with read-only permissions and cannot modify labels or commit statuses.
 
 Mitigations:
 
 - **Detection runs in read-only context:** The `pull_request` workflow (`package-name-approval-code.yaml`) checks out the PR and runs `tsp compile` to extract metadata. This workflow has read-only permissions and cannot modify labels or commit statuses.
 - **Label/status changes use `pull_request_target` and `workflow_run`:** These workflows have write access but only read configuration files (approvers YAML, format rules) from the base branch, never execute PR code.
+- **Authoritative label history:** Summarize Checks validates each package-name label's latest change and its actor from the PR's issue events, not from the triggering payload. A later run still enforces a change whose own run was replaced in the per-PR queue. Label changes on closed PRs are enforced without publishing a status; reopening also reconciles the label history. If the history doesn't match the current labels, the status isn't updated and the run fails so it can be retried.
 - **Unauthorized label reversal:** If an unauthorized user adds an approval label, the workflow removes it and posts a warning comment.
 - **Unauthorized removal guard:** If an unauthorized user removes a pending label, the workflow re-applies it.
 - **Approver allowlist:** Only users listed in `.github/protected-labels.yml` can approve package names.

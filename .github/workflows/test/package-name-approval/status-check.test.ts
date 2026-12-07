@@ -135,6 +135,25 @@ describe("status-check", () => {
     },
   );
 
+  it("does not create a duplicate status when the current status is already correct", async () => {
+    github.rest.pulls.get.mockResolvedValue({
+      data: { labels: [{ name: "other-label" }], head: { sha: "abc123" } },
+    });
+    github.rest.repos.listCommitStatusesForRef.mockResolvedValue({
+      data: [
+        {
+          context: "Package Name Approval",
+          state: "success",
+          description: "No package name review required",
+        },
+      ],
+    });
+
+    await statusCheck(args());
+
+    expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
+  });
+
   it("should fail when pending labels remain", async () => {
     github.rest.pulls.get.mockResolvedValue({
       data: {

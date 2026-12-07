@@ -68,6 +68,10 @@ import {
 } from "../set-status.ts";
 import { reconcileTypeSpecSuppressions } from "../typespec-suppressions/suppressions-comment.ts";
 import {
+  isPackageNameLabelTrigger,
+  reconcilePackageNameLabels,
+} from "../package-name-approval/reconcile-labels.ts";
+import {
   ImpactAssessmentSchema,
   brChRevApproval,
   type ImpactAssessment,
@@ -354,6 +358,24 @@ export default async function summarizeChecks({
     // retry targeting so stale events do not trigger spurious ARM signoff rechecks.
     const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: issue_number });
     if (pr.state !== undefined && pr.state !== "open") {
+      if (isPackageNameLabelTrigger(context)) {
+        const result = await reconcilePackageNameLabels({
+          github,
+          core,
+          owner,
+          repo,
+          issueNumber: issue_number,
+          headSha: pr.head.sha,
+          currentLabels: pr.labels.map((label) => (typeof label === "string" ? label : label.name)),
+          triggeredByLabelEvent: true,
+          publishStatus: false,
+        });
+        if (result.errors.length > 0) {
+          const message = result.errors.map((error) => error.message).join("; ");
+          core.error(`Package name approval reconciliation failed: ${message}`);
+          throw new Error(`Package name approval reconciliation failed: ${message}`);
+        }
+      }
       core.info(`Skipping Summarize Checks for closed PR #${issue_number} (${pr.state}).`);
       return;
     }
@@ -398,6 +420,33 @@ export default async function summarizeChecks({
       return pending;
     };
 
+    let currentLabels = getLabelNames(pr);
+
+    let packageNameResult: Awaited<ReturnType<typeof reconcilePackageNameLabels>>;
+    try {
+      packageNameResult = await reconcilePackageNameLabels({
+        github,
+        core,
+        owner,
+        repo,
+        issueNumber: issue_number,
+        headSha: effectiveHeadSha,
+        currentLabels,
+        triggeredByLabelEvent: isPackageNameLabelTrigger(context),
+      });
+    } catch (error) {
+      core.error(
+        `Package name approval reconciliation failed: ${error instanceof Error ? error.message : String(error)}`,
+      );
+      throw error;
+    }
+    if (packageNameResult.errors.length > 0) {
+      const message = packageNameResult.errors.map((error) => error.message).join("; ");
+      core.error(`Package name approval reconciliation failed: ${message}`);
+      throw new Error(`Package name approval reconciliation failed: ${message}`);
+    }
+    currentLabels = packageNameResult.labels;
+
     let workflowRuns: WorkflowRuns | undefined;
     const deferredErrors: Error[] = [];
 
@@ -417,7 +466,6 @@ export default async function summarizeChecks({
       deferredErrors.push(listError);
     }
 
-    let currentLabels = getLabelNames(pr);
     const unverifiedOverrideContexts = new Set<string>();
 
     if (workflowRuns) {
