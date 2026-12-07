@@ -935,7 +935,25 @@ describe("Summarize Checks Unit Tests", () => {
       expect(comment).not.toContain("Other outstanding requirements");
       expect(comment.split("<details>")[0]).toContain("6 requirements need attention");
       expect(comment).toContain("typespec-suppressions-approved");
+      const suppressionStep = rows(comment)?.find((row) => row[0] === "TypeSpec suppressions")?.[2];
+      expect(suppressionStep).toContain(
+        "ARM API reviewer (`arm-api-reviewers`) for management-plane (ARM) PRs",
+      );
+      expect(suppressionStep).toContain(
+        "data-plane API reviewer (`azure-data-plane-api-reviewers`) for data-plane PRs",
+      );
       expect(status.result).toBe("FAILURE");
+    });
+
+    it("distinguishes a suppression review from other check failures", () => {
+      const [comment] = summarize({
+        required: [run("TypeSpec Suppressions", "completed", "failure")],
+      });
+
+      expect(comment).toContain("If the check reports suppressions requiring approval");
+      expect(comment).toContain("ARM API reviewer (`arm-api-reviewers`)");
+      expect(comment).toContain("data-plane API reviewer (`azure-data-plane-api-reviewers`)");
+      expect(comment).toContain("If the check failed for another reason");
     });
 
     it("removes resolved requirements and their guidance from the next summary", () => {

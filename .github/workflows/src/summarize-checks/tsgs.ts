@@ -4,6 +4,10 @@
  **/
 
 import { TYPESPEC_SUPPRESSIONS_APPROVED_LABEL } from "../label.ts";
+import {
+  TYPESPEC_SUPPRESSIONS_APPROVERS_POLICY_URL,
+  TYPESPEC_SUPPRESSIONS_REVIEWERS,
+} from "../typespec-suppressions/review-guidance.ts";
 import { labelBadge } from "./label-badge.ts";
 import {
   inlineCode,
@@ -50,9 +54,12 @@ export const specChangePoliciesTsg = paragraph(
 );
 
 export const typeSpecSuppressionsTsg = paragraph(
-  "This PR introduced TypeSpec suppressions that require review. Inspect the suppression details in the",
-  "**TypeSpec suppressions requiring review** comment on this PR and ask the appropriate reviewer to apply the",
-  `${labelBadge(TYPESPEC_SUPPRESSIONS_APPROVED_LABEL)} label. ${diagramTsg(1, true)}.`,
+  "If the check reports suppressions requiring approval, inspect the",
+  "**TypeSpec suppressions requiring review** comment on this PR and ask",
+  `${TYPESPEC_SUPPRESSIONS_REVIEWERS} to review them and apply`,
+  `the ${labelBadge(TYPESPEC_SUPPRESSIONS_APPROVED_LABEL)} label if every justification is acceptable.`,
+  `See the ${link("protected-label policy", TYPESPEC_SUPPRESSIONS_APPROVERS_POLICY_URL)} for all authorized teams and users.`,
+  `If the check failed for another reason, address its diagnostics and rerun it. ${diagramTsg(1, true)}.`,
 );
 
 export const brchHref = link("aka.ms/brch", "https://aka.ms/brch");
