@@ -8,7 +8,6 @@ import {
   createNextStepsComment,
   getCheckInfo,
   getCheckRunTuple,
-  getExistingLabels,
   getImpactAssessment,
   summarizeChecksImpl,
   updateLabels,
@@ -952,7 +951,7 @@ describe("Summarize Checks Integration Tests", () => {
         );
 
         const head_sha = "961faf0dd048e0b846026bc84fdd795f4b46e9e8";
-        const expectedLabels = await getExistingLabels(github, owner, repo, issue_number);
+        const expectedLabels = pr.labels.map((label) => label.name);
 
         const [requiredCheckRuns, fyiCheckRuns, impactAssessment] = await getCheckRunTuple(
           github,
@@ -961,7 +960,6 @@ describe("Summarize Checks Integration Tests", () => {
           repo,
           head_sha,
           pr.base.ref,
-          [],
           issue_number,
         );
 
@@ -1035,7 +1033,6 @@ describe("Summarize Checks Unit Tests", () => {
       "repo",
       fullGitSha,
       "main",
-      [],
       1,
     );
     const [comment, result] = createNextStepsComment(
@@ -1101,7 +1098,6 @@ describe("Summarize Checks Unit Tests", () => {
       "repo",
       fullGitSha,
       "main",
-      [],
       1,
     );
     const [comment] = createNextStepsComment(
@@ -1169,16 +1165,7 @@ describe("Summarize Checks Unit Tests", () => {
       ],
     });
 
-    const [, checks] = await getCheckRunTuple(
-      github,
-      core,
-      "owner",
-      "repo",
-      fullGitSha,
-      "main",
-      [],
-      1,
-    );
+    const [, checks] = await getCheckRunTuple(github, core, "owner", "repo", fullGitSha, "main", 1);
 
     expect(checks.map(({ name, status, url }) => ({ name, status, url }))).toEqual([
       { name: "Swagger LintDiff", status: "in_progress", url: "https://checks.example/current" },
