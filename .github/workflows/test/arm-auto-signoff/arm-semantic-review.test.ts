@@ -31,12 +31,64 @@ const headSha = "0123456789abcdef0123456789abcdef01234567";
 const runId = 456;
 const runAttempt = 1;
 const runUrl = "https://github.com/Azure/azure-rest-api-specs/actions/runs/456";
+const criticVerdict =
+  "critic-verdict: finding=pass | graph=na | reconciliation=pass | coverage=approve | iteration=1 | pr=Azure/azure-rest-api-specs#123";
+
+function criticLog(marker = criticVerdict) {
+  return runtimeLog([...criticAttempt(marker), recordEvent]);
+}
+
+const recordEvent = {
+  type: "tool.execution_start",
+  data: { toolName: "safeoutputs-record_arm_semantic_review", toolCallId: "record" },
+};
+
+function criticAttempt(marker = criticVerdict, id = "critic-1") {
+  return [
+    {
+      type: "tool.execution_start",
+      data: {
+        toolName: "task",
+        toolCallId: id,
+        arguments: {
+          agent_type: "arm-api-review-critic-runtime",
+          mode: "sync",
+          prompt: `Review target: ${owner}/${repo}#${issueNumber}\nSession SHA: ${headSha}`,
+        },
+      },
+    },
+    {
+      type: "subagent.started",
+      data: { toolCallId: id, agentName: "arm-api-review-critic-runtime" },
+    },
+    {
+      type: "tool.execution_complete",
+      data: {
+        toolCallId: id,
+        success: true,
+        result: { content: `<!-- ${marker} -->\n\nCritic report.` },
+      },
+    },
+  ];
+}
+
+function runtimeLog(events: unknown[]) {
+  return [
+    { type: "session.start", data: { sessionId: "review-session" } },
+    ...events,
+    { type: "tool.execution_complete", data: { toolCallId: "record", success: true } },
+    { type: "result", sessionId: "review-session", exitCode: 0 },
+  ]
+    .map((event) => `2026-01-01T00:00:00.0000000Z ${JSON.stringify(event)}`)
+    .join("\n");
+}
 
 const passedResult: SemanticReviewResult = {
   blockingCount: 0,
   reviewScope: SemanticReviewScope.Full,
   completion: SemanticReviewCompletion.Complete,
   incompleteReason: SemanticReviewIncompleteReason.None,
+  criticVerdict,
 };
 
 function agentOutput(result: SemanticReviewResult = passedResult) {
@@ -48,6 +100,7 @@ function agentOutput(result: SemanticReviewResult = passedResult) {
         scope: result.reviewScope,
         completeness: result.completion,
         incomplete_reason: result.incompleteReason,
+        critic_verdict: result.criticVerdict,
       },
     ],
   };
@@ -75,6 +128,10 @@ function createPublisherGithub() {
       artifacts: [{ name: `head-sha=${headSha}` }, { name: `issue-number=${issueNumber}` }],
     },
   });
+  github.rest.actions.listJobsForWorkflowRunAttempt.mockResolvedValue({
+    data: { jobs: [{ id: 789, name: "agent", conclusion: "success" }] },
+  });
+  github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({ data: criticLog() });
   // Default: small PR well within automated review limits
   github.rest.pulls.get.mockResolvedValue({ data: smallPullRequest });
   return github;
@@ -172,6 +229,21 @@ describe("parseSemanticReviewResult", () => {
       value: "unknown",
       message: "Invalid ARM semantic review incomplete reason",
     },
+    {
+      field: "critic_verdict",
+      value: undefined,
+      message: "Missing or malformed final ARM Critic verdict",
+    },
+    {
+      field: "critic_verdict",
+      value: criticVerdict.replace("finding=pass", "finding=unknown"),
+      message: "Missing or malformed final ARM Critic verdict",
+    },
+    {
+      field: "critic_verdict",
+      value: criticVerdict.replace("iteration=1", "iteration=4"),
+      message: "Missing or malformed final ARM Critic verdict",
+    },
   ])("rejects an invalid $field", ({ field, value, message }) => {
     expect(() =>
       parseSemanticReviewResult({ items: [{ ...agentOutput().items[0], [field]: value }] }),
@@ -218,6 +290,7 @@ describe("evaluateSemanticReview", () => {
 
   it.each([
     SemanticReviewIncompleteReason.CriticUnavailable,
+    SemanticReviewIncompleteReason.CriticVerificationFailed,
     SemanticReviewIncompleteReason.RequiredEvidenceUnavailable,
     SemanticReviewIncompleteReason.ToolFailure,
     SemanticReviewIncompleteReason.StaleSha,
@@ -495,13 +568,273 @@ describe("publishArmSemanticReviewStatus", () => {
     const { github } = await runPublisher({
       output: agentOutput({ ...passedResult, blockingCount: 3 }),
     });
-
     expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
       expect.objectContaining({
         state: CommitStatusState.FAILURE,
         description: "Changes requested: 3 Blocking finding(s)",
       }),
     );
+  });
+
+  describe("final Critic gate", () => {
+    it.each([
+      "finding=fail",
+      "finding=invalidated",
+      "graph=fail-fabrication",
+      "reconciliation=fail",
+      "reconciliation=na",
+      "coverage=request-expansion",
+      "coverage=needs-discussion",
+      "unavailable",
+    ])("withholds both completed outcomes for %s", async (failure) => {
+      const field = failure.split("=")[0];
+      const marker =
+        failure === "unavailable"
+          ? failure
+          : criticVerdict.replace(new RegExp(`${field}=[^ |]+`), failure);
+      for (const blockingCount of [0, 2]) {
+        const { github } = await runPublisher({
+          output: agentOutput({ ...passedResult, blockingCount, criticVerdict: marker }),
+        });
+        expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+          expect.objectContaining({
+            state: CommitStatusState.ERROR,
+            description: "Review incomplete: critic-verification-failed",
+          }),
+        );
+        expect(github.rest.pulls.get).not.toHaveBeenCalled();
+        expect(github.rest.actions.downloadJobLogsForWorkflowRun).not.toHaveBeenCalled();
+      }
+    });
+
+    it("reads only GitHub-hosted logs from the current run attempt", async () => {
+      const { github } = await runPublisher();
+      expect(github.rest.actions.listJobsForWorkflowRunAttempt).toHaveBeenCalledExactlyOnceWith({
+        owner,
+        repo,
+        run_id: runId,
+        attempt_number: runAttempt,
+        per_page: PER_PAGE_MAX,
+      });
+      expect(github.rest.actions.downloadJobLogsForWorkflowRun).toHaveBeenCalledExactlyOnceWith({
+        owner,
+        repo,
+        job_id: 789,
+      });
+    });
+
+    it("ignores setup diagnostics before the native runtime session", async () => {
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: `2026-01-01T00:00:00.0000000Z {\npretty-printed setup diagnostics\n}\n${criticLog()}`,
+      });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.SUCCESS }),
+      );
+    });
+
+    it.each([
+      {
+        name: "no dispatch",
+        events: [recordEvent],
+      },
+      {
+        name: "a quoted passing marker, not a task response",
+        events: [{ type: "assistant.message", data: { content: criticVerdict } }, recordEvent],
+      },
+      {
+        name: "a different subagent",
+        events: criticAttempt().map((event) => ({
+          ...event,
+          data: {
+            ...event.data,
+            arguments: { agent_type: "explore", prompt: criticVerdict },
+          },
+        })),
+      },
+      {
+        name: "a task that never spawned the configured Critic",
+        events: criticAttempt().filter((event) => event.type !== "subagent.started"),
+      },
+      {
+        name: "an unfinished final dispatch after an earlier success",
+        events: [...criticAttempt(), criticAttempt(criticVerdict, "critic-2")[0]],
+      },
+      {
+        name: "a failed final dispatch after an earlier success",
+        events: [
+          ...criticAttempt(),
+          ...criticAttempt(criticVerdict, "critic-2").map((event) =>
+            event.type === "tool.execution_complete"
+              ? { ...event, data: { ...event.data, success: false } }
+              : event,
+          ),
+        ],
+      },
+      {
+        name: "earlier success followed by a failed verdict",
+        events: [
+          ...criticAttempt(),
+          ...criticAttempt(
+            criticVerdict.replace("reconciliation=pass", "reconciliation=fail"),
+            "critic-2",
+          ),
+        ],
+      },
+      {
+        name: "a verdict from another PR",
+        events: criticAttempt(criticVerdict.replace("#123", "#999")),
+      },
+      {
+        name: "a different pinned SHA in the dispatch",
+        events: criticAttempt().map((event) =>
+          event.type === "tool.execution_start"
+            ? {
+                ...event,
+                data: {
+                  ...event.data,
+                  arguments: {
+                    ...event.data.arguments,
+                    prompt: `Review target: ${owner}/${repo}#${issueNumber}\nSession SHA: ${"a".repeat(40)}`,
+                  },
+                },
+              }
+            : event,
+        ),
+      },
+      {
+        name: "the result recorded before the Critic finished",
+        events: [recordEvent, ...criticAttempt()],
+      },
+    ])("rejects a complete claim with $name", async ({ events }) => {
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: runtimeLog([
+          ...events,
+          ...(events.some((event) => event === recordEvent) ? [] : [recordEvent]),
+        ]),
+      });
+      const { core } = await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({
+          state: CommitStatusState.ERROR,
+          description: "Review incomplete: result could not be validated",
+        }),
+      );
+      expect(core.warning).toHaveBeenCalled();
+      expect(github.rest.pulls.get).not.toHaveBeenCalled();
+    });
+
+    it.each([0, 2])("allows a genuine successful retry with %s blockers", async (blockingCount) => {
+      const finalMarker = criticVerdict.replace("iteration=1", "iteration=2");
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: runtimeLog([
+          ...criticAttempt(
+            criticVerdict
+              .replace("reconciliation=pass", "reconciliation=fail")
+              .replace("coverage=approve", "coverage=request-expansion"),
+          ),
+          ...criticAttempt(finalMarker, "critic-2"),
+          recordEvent,
+        ]),
+      });
+      await runPublisher({
+        github,
+        output: agentOutput({ ...passedResult, blockingCount, criticVerdict: finalMarker }),
+      });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({
+          state: blockingCount === 0 ? CommitStatusState.SUCCESS : CommitStatusState.FAILURE,
+        }),
+      );
+    });
+
+    it("accepts non-failing warnings allowed by the Critic protocol", async () => {
+      const marker = criticVerdict
+        .replace("finding=pass", "finding=warn")
+        .replace("graph=na", "graph=warn")
+        .replace("reconciliation=pass", "reconciliation=warn");
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: criticLog(marker),
+      });
+      await runPublisher({
+        github,
+        output: agentOutput({ ...passedResult, criticVerdict: marker }),
+      });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.SUCCESS }),
+      );
+    });
+
+    it.each([
+      { name: "missing agent job", jobs: [] },
+      {
+        name: "failed agent job",
+        jobs: [{ id: 789, name: "agent", conclusion: "failure" }],
+      },
+      {
+        name: "ambiguous agent jobs",
+        jobs: [
+          { id: 789, name: "agent", conclusion: "success" },
+          { id: 790, name: "agent", conclusion: "success" },
+        ],
+      },
+    ])("fails closed for $name", async ({ jobs }) => {
+      const github = createPublisherGithub();
+      github.rest.actions.listJobsForWorkflowRunAttempt.mockResolvedValue({ data: { jobs } });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.ERROR }),
+      );
+      expect(github.rest.actions.downloadJobLogsForWorkflowRun).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      { name: "empty logs", log: "" },
+      { name: "malformed JSON", log: "{invalid" },
+      {
+        name: "truncated runtime events",
+        log: runtimeLog([...criticAttempt(), recordEvent])
+          .split("\n")
+          .slice(0, -1)
+          .join("\n"),
+      },
+      { name: "a failed runtime", log: criticLog().replace('"exitCode":0', '"exitCode":1') },
+    ])("fails closed for $name", async ({ log }) => {
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({ data: log });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.ERROR }),
+      );
+    });
+
+    it("does not accept markers printed by post-processing after the runtime exits", async () => {
+      const github = createPublisherGithub();
+      const log = runtimeLog([recordEvent]);
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: `${log}\n${criticLog()}`,
+      });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.ERROR }),
+      );
+    });
+
+    it("fails closed and logs a job-log download error", async () => {
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockRejectedValue(
+        new Error("logs expired"),
+      );
+      const { core } = await runPublisher({ github });
+      expect(core.warning).toHaveBeenCalledWith("logs expired");
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.ERROR }),
+      );
+    });
   });
 
   it("publishes Manual review required for a scoped clean review", async () => {

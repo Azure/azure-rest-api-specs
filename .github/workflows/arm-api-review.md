@@ -294,6 +294,9 @@ checkout: false
 # `env` context and rejects the entire workflow before any trigger can run.
 engine:
   id: copilot
+  # The trusted publisher reads task invocation/response events from GitHub-hosted job logs,
+  # not from a model-writable artifact or a reviewer-authored verification claim.
+  args: ["--output-format=json", "--stream=on"]
 model: gpt-5.6-sol?effort=high
 tools:
   github:
@@ -384,6 +387,7 @@ safe-outputs:
             [
               "none",
               "critic-unavailable",
+              "critic-verification-failed",
               "required-evidence-unavailable",
               "tool-failure",
               "stale-sha",
@@ -391,6 +395,10 @@ safe-outputs:
             ]
         blocking_count:
           description: "Number of verified, currently applicable Blocking findings after reconciliation"
+          required: true
+          type: string
+        critic_verdict:
+          description: "Final critic-verdict header payload without HTML comment delimiters, or unavailable"
           required: true
           type: string
       steps:
@@ -688,6 +696,7 @@ Track two values for the final semantic result:
   verification finish normally. Otherwise it is `incomplete`.
 - `incomplete_reason` is `none` when completeness is `complete`. When incomplete,
   use the most specific reason: `critic-unavailable` after all Critic retries fail;
+  `critic-verification-failed` when the final verdict still fails verification;
   `discussion-data-unavailable` when comments, reviews, or threads cannot be
   fetched completely; `stale-sha` when the pinned review target moved or became
   unreachable; `tool-failure` when a required tool operation failed; otherwise
@@ -697,7 +706,9 @@ Before any `report_incomplete` stop after the target PR and head SHA are known,
 also call `record_arm_semantic_review` with the current scope,
 `completeness: incomplete`, the most specific `incomplete_reason` above, and the
 number of verified Blocking findings known to remain applicable at that point.
-Use `"0"` if the failure occurs before finding reconciliation.
+Use `"0"` if the failure occurs before finding reconciliation. Include
+`critic_verdict: unavailable` if no valid final Critic response is available;
+otherwise copy its header payload as specified in Step 8.
 
 ## Review Workflow
 
@@ -932,16 +943,34 @@ forms: `Previous version: <path> at <full-40-char-base-sha>` or
 <full-40-char-base-sha>`. The base SHA is required even for a new service. Also
 pass the complete reconciliation plan (including overflow rows), prior failures,
 considered-and-declined candidates, graph status, and iteration number.
+Invoke the Critic synchronously (`mode: sync`). Begin each dispatch prompt with
+these two literal lines, using the authoritative target and pinned SHA:
+
+```text
+Review target: <owner/repo#number>
+Session SHA: <full-40-char-session-sha>
+```
 
 - Treat an empty response or tool error as a failed dispatch and retry up to
   three total attempts.
-- Start at iteration 1. On iterations 2 and 3, pass the prior FAIL set and a
+- Start at iteration 1 and increment on every dispatch, including failed
+  dispatches; never exceed three total dispatches. On iterations 2 and 3, pass the prior FAIL set and a
   considered-and-declined list containing each missed-violation candidate that
   was evaluated but not promoted, with a one-line rationale.
 - Apply line, rule, severity, classification, downstream-CI, and
   reconciliation corrections before posting. Require the Critic to compare the
   report's approval-label inventory and every applicable `Approval context`
   paragraph with current PR metadata. Re-dispatch after corrections.
+- Only the **last** dispatch counts. A finding `fail`/`invalidated`, graph
+  `fail-fabrication`, reconciliation `fail`/`na`, or coverage other than `approve`
+  prevents a complete semantic result, even if an earlier iteration passed.
+  Correct the review and re-dispatch within the three-dispatch budget. When the
+  budget is exhausted, record `completeness: incomplete` and
+  `incomplete_reason: critic-verification-failed`; leave ARM queue/signoff labels
+  unchanged. Do not treat dropping failed findings as a successful verification:
+  the revised posting set and reconciliation plan need a fresh successful verdict.
+  This autonomous completion gate is stricter than the shared protocol's
+  advisory coverage policy for interactive posting.
 - When the Critic returned a verdict, post a Blocking finding only when it
   confirms that finding with High or Medium confidence. In autonomous mode there
   is no human override path: drop any finding that still FAILs after the third
@@ -1393,12 +1422,19 @@ Call `record_arm_semantic_review` exactly once after queuing the review body:
 - `scope`: `full` or `scoped`, as recorded during Trigger Validation;
 - `completeness`: `complete` or `incomplete`;
 - `incomplete_reason`: `none` when complete; otherwise one of
-  `critic-unavailable`, `required-evidence-unavailable`, `tool-failure`,
+  `critic-unavailable`, `critic-verification-failed`, `required-evidence-unavailable`, `tool-failure`,
   `stale-sha`, or `discussion-data-unavailable`;
 - `blocking_count`: the number of verified Blocking findings that remain
   applicable after reconciliation. Include an unresolved finding classified as
   `SKIP-COVERED`; do not count fixed, verified addressed exceptions, Critic-dropped, or
   overflow-only candidates.
+- `critic_verdict`: copy the first-line marker from the **last** Critic dispatch
+  response as plain text **without** its `<!-- ` and ` -->` delimiters, starting
+  with `critic-verdict: finding=...` and preserving every payload field,
+  including iteration and PR identity. HTML comments are stripped by the safe
+  output sanitizer, including in custom job string inputs. Use `unavailable`
+  if the last dispatch failed or returned no valid marker, or no dispatch ran.
+  Never synthesize a passing marker.
 
 Use `blocking_count: "0"` after a clean re-review. Do not claim `full` or
 `complete` when any required evidence was unavailable. `complete` requires
@@ -1406,7 +1442,12 @@ Use `blocking_count: "0"` after a clean re-review. Do not claim `full` or
 Trusted workflow artifacts attach the pull request, head SHA, and run attempt;
 never reproduce those correlation values in this model-generated result. The
 trusted `record_arm_semantic_review` job validates the item and publishes the
-head-bound status inside this reviewer run. Universal Auto-Signoff consumes the
+head-bound status inside this reviewer run. A complete result additionally
+requires the final marker to match the successful synchronous Critic invocation
+and response in this attempt's GitHub-hosted agent job log, before the result
+was recorded. Reviewer prose and artifact copies do not prove verification.
+Missing, malformed, unfinished, mismatched, or unsuccessful verification yields
+**Review incomplete**, never a completed result. Universal Auto-Signoff consumes the
 status after trusted result publication or finalization.
 
 The final status is:
