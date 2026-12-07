@@ -1419,6 +1419,22 @@ noise.
 
 Call `record_arm_semantic_review` exactly once after queuing the review body:
 
+Use a single synchronous Bash invocation of the `safeoutputs` CLI, with no
+other commands, pipes, substitutions, or redirections. Supply the actual values
+as single-quoted literals, using these five options:
+
+```bash
+safeoutputs record_arm_semantic_review \
+  --blocking_count '<count>' \
+  --scope '<scope>' \
+  --completeness '<completeness>' \
+  --incomplete_reason '<reason>' \
+  --critic_verdict '<verdict>'
+```
+
+The trusted publisher checks the completed command against the recorded output
+and requires it to occur after the final Critic response.
+
 - `scope`: `full` or `scoped`, as recorded during Trigger Validation;
 - `completeness`: `complete` or `incomplete`;
 - `incomplete_reason`: `none` when complete; otherwise one of

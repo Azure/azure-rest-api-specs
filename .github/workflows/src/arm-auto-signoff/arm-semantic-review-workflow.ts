@@ -226,12 +226,7 @@ export default async function publishArmSemanticReviewStatus({
         job_id: agents[0].id,
       });
       if (typeof jobLog !== "string") throw new Error("ARM reviewer job log is unavailable");
-      verifyFinalCriticVerdict(
-        jobLog,
-        result.criticVerdict,
-        `${owner}/${repo}#${issueNumber}`,
-        headSha,
-      );
+      verifyFinalCriticVerdict(jobLog, result, `${owner}/${repo}#${issueNumber}`, headSha);
       core.info("Final Critic verdict matches this attempt's runtime invocation and response");
     }
     if (claimsVerifiedCompletion && result.reviewScope === SemanticReviewScope.Full) {

@@ -9,6 +9,7 @@ import {
   getSemanticReviewOutcome,
   addSpecificationChanges,
   checkPullRequestSize,
+  parseCriticVerdict,
   parseSemanticReviewResult,
   SemanticReviewCompletion,
   SemanticReviewIncompleteReason,
@@ -43,6 +44,19 @@ const recordEvent = {
   data: { toolName: "safeoutputs-record_arm_semantic_review", toolCallId: "record" },
 };
 
+function criticResponse(marker = criticVerdict) {
+  const verdict = parseCriticVerdict(marker);
+  const display = (value: string) =>
+    value === "na" ? "N/A" : value.replaceAll("-", " ").toUpperCase();
+  return (
+    `<!-- ${marker} -->\n\n### Verdict\n\n` +
+    `- Finding accuracy: **${display(verdict.finding)}**\n` +
+    `- Graph integrity: **${display(verdict.graph)}**\n` +
+    `- Reconciliation accuracy: **${display(verdict.reconciliation)}**\n` +
+    `- Coverage quality: **${display(verdict.coverage)}**`
+  );
+}
+
 function criticAttempt(marker = criticVerdict, id = "critic-1") {
   return [
     {
@@ -66,20 +80,59 @@ function criticAttempt(marker = criticVerdict, id = "critic-1") {
       data: {
         toolCallId: id,
         success: true,
-        result: { content: `<!-- ${marker} -->\n\nCritic report.` },
+        result: { content: criticResponse(marker) },
       },
     },
   ];
 }
 
 function runtimeLog(events: unknown[]) {
+  return runtimeAttempt(
+    1,
+    "review-session",
+    [...events, { type: "tool.execution_complete", data: { toolCallId: "record", success: true } }],
+    0,
+  );
+}
+
+function cliRecordEvents(result: SemanticReviewResult = passedResult) {
+  const command =
+    `safeoutputs record_arm_semantic_review --blocking_count '${result.blockingCount}' ` +
+    `--scope '${result.reviewScope}' --completeness '${result.completion}' ` +
+    `--incomplete_reason '${result.incompleteReason}' --critic_verdict '${result.criticVerdict}'`;
+  // Event shape captured from github/gh-aw's Copilot smoke run 37866304925.
   return [
-    { type: "session.start", data: { sessionId: "review-session" } },
+    {
+      type: "tool.execution_start",
+      data: { toolCallId: "cli-record", toolName: "bash", arguments: { command } },
+    },
+    {
+      type: "tool.execution_complete",
+      data: {
+        toolCallId: "cli-record",
+        success: true,
+        shellExecution: { exitCode: 0 },
+        result: { content: '{"result":"success"}\n' },
+      },
+    },
+  ] as const;
+}
+
+function runtimeAttempt(attempt: number, session: string, events: unknown[], exitCode: number) {
+  return [
+    `[copilot-harness] attempt ${attempt}: process started (pid=123)`,
+    { type: "session.start", data: { sessionId: session } },
     ...events,
-    { type: "tool.execution_complete", data: { toolCallId: "record", success: true } },
-    { type: "result", sessionId: "review-session", exitCode: 0 },
+    { type: "result", sessionId: session, exitCode },
+    `[copilot-harness] attempt ${attempt}: process closed exitCode=${exitCode} duration=1s stdout=1B stderr=0B hasOutput=true`,
+    ...(exitCode === 0
+      ? [`[copilot-harness] success on attempt ${attempt}: totalDuration=1s`]
+      : []),
   ]
-    .map((event) => `2026-01-01T00:00:00.0000000Z ${JSON.stringify(event)}`)
+    .map(
+      (event) =>
+        `2026-01-01T00:00:00.0000000Z ${typeof event === "string" ? event : JSON.stringify(event)}`,
+    )
     .join("\n");
 }
 
@@ -577,6 +630,27 @@ describe("publishArmSemanticReviewStatus", () => {
   });
 
   describe("final Critic gate", () => {
+    it("accepts a matching verdict table", async () => {
+      const body =
+        `<!-- ${criticVerdict} -->\n\n### Verdict\n\n` +
+        "| Track | Verdict |\n| --- | --- |\n" +
+        "| Finding accuracy | PASS |\n| Graph integrity | N/A |\n" +
+        "| Reconciliation accuracy | PASS |\n| Coverage quality | APPROVE |\n";
+      const events = criticAttempt().map((event) =>
+        event.type === "tool.execution_complete"
+          ? { ...event, data: { ...event.data, result: { content: body } } }
+          : event,
+      );
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: runtimeLog([...events, ...cliRecordEvents()]),
+      });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.SUCCESS }),
+      );
+    });
+
     it.each([
       "finding=fail",
       "finding=invalidated",
@@ -623,6 +697,148 @@ describe("publishArmSemanticReviewStatus", () => {
       });
     });
 
+    it("accepts a successful CLI recording after the final Critic", async () => {
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: runtimeLog([...criticAttempt(), ...cliRecordEvents()]),
+      });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.SUCCESS }),
+      );
+    });
+
+    it("does not mistake another CLI safe output from a real smoke run for the semantic result", async () => {
+      // Captured from github/gh-aw run 37866304925, with unrelated paths and body omitted.
+      const actualEvents = [
+        {
+          type: "tool.execution_start",
+          data: {
+            toolCallId: "toolu_01C8AxbwiPqrbTVZcP5gehW4",
+            toolName: "bash",
+            arguments: {
+              command:
+                'safeoutputs set_issue_type \'{"issue_number":"aw_smoke1","issue_type":"Bug"}\'',
+            },
+          },
+        },
+        {
+          type: "tool.execution_complete",
+          data: {
+            toolCallId: "toolu_01C8AxbwiPqrbTVZcP5gehW4",
+            success: true,
+            shellExecution: { exitCode: 0 },
+            result: { content: '{"result":"success"}' },
+          },
+        },
+      ];
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: runtimeLog([...criticAttempt(), ...actualEvents]),
+      });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.ERROR }),
+      );
+    });
+
+    it.each([
+      "wrong output",
+      "shell expression",
+      "unseparated options",
+      "failed shell",
+      "record before Critic",
+    ])("rejects CLI recording evidence with %s", async (kind) => {
+      const [start, end] = cliRecordEvents();
+      let command = start.data.arguments.command;
+      if (kind === "wrong output")
+        command = command.replace("--blocking_count '0'", "--blocking_count '1'");
+      if (kind === "shell expression") command = `echo ignored; ${command}`;
+      if (kind === "unseparated options") command = command.replace("' --scope", "'--scope");
+      const events = [
+        { ...start, data: { ...start.data, arguments: { command } } },
+        {
+          ...end,
+          data: {
+            ...end.data,
+            shellExecution: { exitCode: kind === "failed shell" ? 1 : 0 },
+          },
+        },
+      ];
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: runtimeLog(
+          kind === "record before Critic"
+            ? [...events, ...criticAttempt()]
+            : [...criticAttempt(), ...events],
+        ),
+      });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.ERROR }),
+      );
+    });
+
+    it("accepts a continued session after a failed process", async () => {
+      const completedRecord = {
+        type: "tool.execution_complete",
+        data: { toolCallId: "record", success: true },
+      };
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: [
+          runtimeAttempt(1, "review-session", criticAttempt(), 1),
+          runtimeAttempt(2, "review-session", [recordEvent, completedRecord], 0),
+        ].join("\n"),
+      });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.SUCCESS }),
+      );
+    });
+
+    it("allows a new Critic dispatch when the previous process was interrupted mid-dispatch", async () => {
+      const marker = criticVerdict.replace("iteration=1", "iteration=2");
+      const result = { ...passedResult, criticVerdict: marker };
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: [
+          runtimeAttempt(1, "review-session", criticAttempt().slice(0, 2), 1),
+          runtimeAttempt(
+            2,
+            "review-session",
+            [...criticAttempt(marker, "critic-2"), ...cliRecordEvents(result)],
+            0,
+          ),
+        ].join("\n"),
+      });
+      await runPublisher({ github, output: agentOutput(result) });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.SUCCESS }),
+      );
+    });
+
+    it("accepts a fresh successful session but does not mix its evidence with the prior session", async () => {
+      const completedRecord = {
+        type: "tool.execution_complete",
+        data: { toolCallId: "record", success: true },
+      };
+      const failedAttempt = runtimeAttempt(1, "old-session", criticAttempt(), 1);
+      for (const [events, expected] of [
+        [[...criticAttempt(), recordEvent, completedRecord], CommitStatusState.SUCCESS],
+        [[recordEvent, completedRecord], CommitStatusState.ERROR],
+      ] as const) {
+        const github = createPublisherGithub();
+        github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+          data: `${failedAttempt}\n${runtimeAttempt(2, "new-session", [...events], 0)}`,
+        });
+        await runPublisher({ github });
+        expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+          expect.objectContaining({ state: expected }),
+        );
+      }
+    });
+
     it("ignores setup diagnostics before the native runtime session", async () => {
       const github = createPublisherGithub();
       github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
@@ -631,6 +847,38 @@ describe("publishArmSemanticReviewStatus", () => {
       await runPublisher({ github });
       expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
         expect.objectContaining({ state: CommitStatusState.SUCCESS }),
+      );
+    });
+
+    it.each([
+      {
+        name: "a passing header with a failing body",
+        body: criticResponse().replace(
+          "Reconciliation accuracy: **PASS**",
+          "Reconciliation accuracy: **FAIL**",
+        ),
+      },
+      {
+        name: "a missing verdict body",
+        body: `<!-- ${criticVerdict} -->\nCritic report.`,
+      },
+      {
+        name: "duplicate verdict tracks",
+        body: `${criticResponse()}\n- Coverage quality: **REQUEST EXPANSION**`,
+      },
+    ])("rejects $name", async ({ body }) => {
+      const events = criticAttempt().map((event) =>
+        event.type === "tool.execution_complete"
+          ? { ...event, data: { ...event.data, result: { content: body } } }
+          : event,
+      );
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: runtimeLog([...events, recordEvent]),
+      });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.ERROR }),
       );
     });
 

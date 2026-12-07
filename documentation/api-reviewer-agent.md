@@ -114,6 +114,10 @@ The publisher checks the declared final verdict against Copilot's structured
 task dispatch, subagent identity, and response in GitHub-hosted agent job logs
 for the same run attempt, PR, and pinned head SHA. A reviewer-authored field,
 quoted marker, or model-writable artifact alone is not proof of verification.
+The Critic's verdict body must agree with its marker. CLI recording must be a
+single literal `safeoutputs record_arm_semantic_review` command matching the
+recorded result; its successful completion must follow the final Critic response.
+For harness retries, evidence is retained only across the same resumed session.
 Unavailable logs also leave the result incomplete. This establishes runtime
 provenance, not proof that the Critic's semantic judgment is correct; it trusts
 GitHub Actions and the configured Copilot runtime, not a compromised runner.
