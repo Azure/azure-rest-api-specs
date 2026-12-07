@@ -609,8 +609,13 @@ model BuilderAppPatchProperties {
 model BuilderAppTelemetryPatch {
   /** Azure Monitor Logs destination. A supplied destination replaces the current one; null disables export. */
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "JSON merge-patch null disables Azure Monitor Logs export, which an omitted property cannot express."
-  azureMonitorLogs?: BuilderAppAzureMonitorLogs | null;
+  azureMonitorLogs?: BuilderAppAzureMonitorLogsPatch | null;
 }
+
+/** Azure Monitor Logs destination supplied in PATCH. It replaces the current destination as a unit, so dataCollectionEndpointUrl, dataCollectionRuleImmutableId, and streamName are required whenever it is supplied. */
+@added(Versions.v2026_11_15)
+model BuilderAppAzureMonitorLogsPatch
+  is OptionalProperties<BuilderAppAzureMonitorLogs>;
 
 /** PATCH accepts variables and connections. */
 @added(Versions.v2026_11_15)

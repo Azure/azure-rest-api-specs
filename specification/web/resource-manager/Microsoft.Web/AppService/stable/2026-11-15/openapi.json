@@ -45593,6 +45593,30 @@
         "streamName"
       ]
     },
+    "BuilderAppAzureMonitorLogsPatch": {
+      "type": "object",
+      "description": "Azure Monitor Logs destination supplied in PATCH. It replaces the current destination as a unit, so dataCollectionEndpointUrl, dataCollectionRuleImmutableId, and streamName are required whenever it is supplied.",
+      "properties": {
+        "dataCollectionEndpointUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "HTTPS data collection endpoint under ingest.monitor.azure.com."
+        },
+        "dataCollectionRuleImmutableId": {
+          "type": "string",
+          "description": "Immutable data collection rule ingestion identifier, not the rule's Azure Resource Manager resource ID."
+        },
+        "streamName": {
+          "type": "string",
+          "description": "Custom stream declared by the rule."
+        },
+        "identityResourceId": {
+          "type": "string",
+          "format": "arm-id",
+          "description": "User-assigned ingestion identity. Omit to use the app's system-assigned identity."
+        }
+      }
+    },
     "BuilderAppBeginSourceUploadRequest": {
       "type": "object",
       "description": "Request to begin or replay a bounded source archive upload.",
@@ -47275,7 +47299,7 @@
       "description": "Telemetry destinations accepted by PATCH.",
       "properties": {
         "azureMonitorLogs": {
-          "$ref": "#/definitions/BuilderAppAzureMonitorLogs",
+          "$ref": "#/definitions/BuilderAppAzureMonitorLogsPatch",
           "description": "Azure Monitor Logs destination. A supplied destination replaces the current one; null disables export.",
           "x-nullable": true
         }
