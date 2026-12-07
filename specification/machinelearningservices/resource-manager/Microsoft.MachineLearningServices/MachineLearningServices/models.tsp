@@ -9117,6 +9117,76 @@ model WorkspaceConnectionPropertiesV2 {
   useWorkspaceManagedIdentity?: boolean;
 }
 
+alias EntraWorkspaceConnectionAudience = {
+  /** The audience for the Microsoft Entra access token. */
+  audience?: string;
+};
+
+/** Workspace connection properties for authentication using the project's managed identity. */
+model ProjectManagedIdentityAuthTypeWorkspaceConnectionProperties
+  extends WorkspaceConnectionPropertiesV2 {
+  /** Authentication type of the connection target. */
+  authType: "ProjectManagedIdentity";
+
+  ...EntraWorkspaceConnectionAudience;
+}
+
+/** Workspace connection properties for authentication using the account's managed identity. */
+model AccountManagedIdentityAuthTypeWorkspaceConnectionProperties
+  extends WorkspaceConnectionPropertiesV2 {
+  /** Authentication type of the connection target. */
+  authType: "AccountManagedIdentity";
+
+  ...EntraWorkspaceConnectionAudience;
+}
+
+/**
+ * Workspace connection properties for delegated shared access signature authentication.
+ * The caller does not supply credentials. Only the list secrets action can return a
+ * scoped token in `credentials.scopedToken` for this authentication type.
+ */
+model DelegatedSasAuthTypeWorkspaceConnectionProperties
+  extends WorkspaceConnectionPropertiesV2 {
+  /** Authentication type of the connection target. */
+  authType: "DelegatedSAS";
+}
+
+/** Workspace connection properties for authentication using a user's Microsoft Entra token. */
+model UserEntraTokenAuthTypeWorkspaceConnectionProperties
+  extends WorkspaceConnectionPropertiesV2 {
+  /** Authentication type of the connection target. */
+  authType: "UserEntraToken";
+
+  ...EntraWorkspaceConnectionAudience;
+}
+
+/** Workspace connection properties for authentication with an agent impersonating a user. */
+model AgentUserImpersonationAuthTypeWorkspaceConnectionProperties
+  extends WorkspaceConnectionPropertiesV2 {
+  /** Authentication type of the connection target. */
+  authType: "AgentUserImpersonation";
+
+  ...EntraWorkspaceConnectionAudience;
+}
+
+/** Workspace connection properties for authentication using an agentic identity token. */
+model AgenticIdentityTokenAuthTypeWorkspaceConnectionProperties
+  extends WorkspaceConnectionPropertiesV2 {
+  /** Authentication type of the connection target. */
+  authType: "AgenticIdentityToken";
+
+  ...EntraWorkspaceConnectionAudience;
+}
+
+/** Workspace connection properties for agentic user authentication. */
+model AgenticUserAuthTypeWorkspaceConnectionProperties
+  extends WorkspaceConnectionPropertiesV2 {
+  /** Authentication type of the connection target. */
+  authType: "AgenticUser";
+
+  ...EntraWorkspaceConnectionAudience;
+}
+
 /**
  * The properties that the machine learning workspace connection will be updated with.
  */
