@@ -176,6 +176,7 @@ interface ManagedInstances {
   /**
    * Gets the collection of outbound network dependencies for the given managed instance.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method ManagedInstances.listOutboundNetworkDependenciesByManagedInstance; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @list
   @get
