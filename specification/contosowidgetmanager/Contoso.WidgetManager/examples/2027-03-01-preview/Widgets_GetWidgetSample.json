@@ -1,0 +1,30 @@
+{
+  "operationId": "Widgets_GetWidget",
+  "title": "Get widget by widget name.",
+  "parameters": {
+    "api-version": "2027-03-01-preview",
+    "widgetName": "searchbox"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "name": "bingsearch",
+        "manufacturerId": "a-22-01",
+        "maintenanceWindow": {
+          "dayOfWeek": "Sunday",
+          "startTime": "02:00",
+          "durationInMinutes": 60
+        }
+      }
+    },
+    "default": {
+      "body": {
+        "error": {
+          "code": "Error code",
+          "message": "Error message",
+          "details": []
+        }
+      }
+    }
+  }
+}

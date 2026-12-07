@@ -22,6 +22,43 @@ enum Versions {
 
   @doc("The 2022-12-01 version.")
   v2022_12_01: "2022-12-01",
+
+  @doc("The 2027-03-01-preview version.")
+  @previewVersion
+  v2027_03_01_Preview: "2027-03-01-preview",
+}
+
+@doc("A recurring maintenance window for a widget.")
+@added(Versions.v2027_03_01_Preview)
+model MaintenanceWindow {
+  @doc("Day of the week the window starts.")
+  dayOfWeek: string;
+
+  @doc("Start time of the window in UTC, formatted as HH:mm.")
+  startTime: string;
+
+  @doc("Length of the window in minutes.")
+  durationInMinutes: int32;
+}
+
+@doc("A maintenance event that ran on a widget.")
+@added(Versions.v2027_03_01_Preview)
+@resource("maintenanceEvents")
+@parentResource(WidgetSuite)
+model MaintenanceEvent {
+  @key("eventId")
+  @doc("The event ID.")
+  @visibility(Lifecycle.Read)
+  eventId: string;
+
+  @doc("When the event started.")
+  startedAt: utcDateTime;
+
+  @doc("When the event ended, if it has ended.")
+  endedAt?: utcDateTime;
+
+  @doc("Outcome of the event.")
+  status: string;
 }
 
 @doc("A widget.")
@@ -37,6 +74,10 @@ model WidgetSuite {
 
   @doc("The faked shared model.")
   sharedModel?: FakedSharedModel;
+
+  @doc("The maintenance window for the widget.")
+  @added(Versions.v2027_03_01_Preview)
+  maintenanceWindow?: MaintenanceWindow;
 }
 
 interface Widgets {
@@ -61,4 +102,12 @@ interface Widgets {
       parameters: StandardListQueryParameters;
     }
   >;
+
+  @doc("Get a maintenance event for a widget.")
+  @added(Versions.v2027_03_01_Preview)
+  getMaintenanceEvent is ResourceRead<MaintenanceEvent>;
+
+  @doc("List maintenance events for a widget.")
+  @added(Versions.v2027_03_01_Preview)
+  listMaintenanceEvents is ResourceList<MaintenanceEvent>;
 }
