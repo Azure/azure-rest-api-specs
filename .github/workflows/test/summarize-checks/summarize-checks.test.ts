@@ -1240,11 +1240,14 @@ describe("Summarize Checks Unit Tests", () => {
       {
         description: "partially completed required checks",
         required: [run("TypeSpec Validation"), run("license/cla", "QUEUED", null)],
-        result: "pending",
+        result: "SUCCESS",
       },
       {
         description: "pending required checks",
-        required: [run("TypeSpec Validation", "IN_PROGRESS", null)],
+        required: [
+          run("TypeSpec Validation", "IN_PROGRESS", null),
+          run("license/cla", "QUEUED", null),
+        ],
         result: "pending",
       },
       {
@@ -1302,6 +1305,35 @@ describe("Summarize Checks Unit Tests", () => {
       const [, status] = summarize(options);
       expect(status.result).toBe(result);
     });
+
+    it.each([
+      {
+        description: "pending",
+        status: "queued",
+        conclusion: null,
+        label: "Pending",
+        nextStep: "Wait for the check; GitHub branch protection still requires it to pass.",
+      },
+      {
+        description: "failed",
+        status: "completed",
+        conclusion: "failure",
+        label: "Action required",
+        nextStep:
+          "Follow the check's instructions; GitHub branch protection still requires it to pass.",
+      },
+    ])(
+      "does not gate the aggregate on a $description CLA check",
+      ({ status: checkStatus, conclusion, label, nextStep }) => {
+        const [comment, result] = summarize({
+          required: [run("license/cla", checkStatus, conclusion)],
+        });
+
+        expect(result.result).toBe("SUCCESS");
+        expect(rows(comment)).toContainEqual(["`license/cla`", label, nextStep]);
+        expect(comment).toContain("Automated requirements met; warnings need attention.");
+      },
+    );
 
     it("shows a clear success row without implying that review requirements can be skipped", () => {
       const [comment] = summarize();

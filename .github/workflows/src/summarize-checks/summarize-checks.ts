@@ -149,6 +149,7 @@ const FYI_CHECK_NAMES = [
 ];
 const AUTOMATED_CHECK_NAME = "Automated merging requirements met";
 const IMPACT_CHECK_NAME = "Summarize PR Impact";
+const GITHUB_ENFORCED_CHECK_NAMES = new Set(["license/cla"]);
 const NEXT_STEPS_COMMENT_ID = "NextStepsToMerge";
 const MAX_IMPACT_ASSESSMENT_BYTES = 16 * 1024 * 1024;
 
@@ -1176,9 +1177,17 @@ export function createNextStepsComment(
   sdkBreakingChangesSummary: string = "",
   privateFork: boolean = false,
 ): [string, CheckRunResult] {
-  const failingRequiredChecks = requiredRuns.filter((run) => checkRunIsSuccessful(run) === false);
+  const aggregateRequiredRuns = requiredRuns.filter(
+    (run) => !GITHUB_ENFORCED_CHECK_NAMES.has(run.name),
+  );
+  const githubEnforcedRequiredChecks = requiredRuns.filter(
+    (run) => GITHUB_ENFORCED_CHECK_NAMES.has(run.name) && checkRunIsSuccessful(run) !== true,
+  );
+  const failingRequiredChecks = aggregateRequiredRuns.filter(
+    (run) => checkRunIsSuccessful(run) === false,
+  );
 
-  const pendingRequiredChecks = requiredRuns.filter(
+  const pendingRequiredChecks = aggregateRequiredRuns.filter(
     (run) => run.status.toLowerCase() !== "completed",
   );
 
@@ -1198,6 +1207,7 @@ export function createNextStepsComment(
     core,
     labels,
     `${repo}/${targetBranch}`,
+    githubEnforcedRequiredChecks,
     pendingRequiredChecks,
     failingRequiredChecks,
     failingFyiChecks,
@@ -1218,6 +1228,7 @@ function buildNextStepsToMergeCommentBody(
   core: Core,
   labels: string[],
   targetBranch: string,
+  githubEnforcedRequiredChecks: CheckRunData[],
   pendingRequiredChecks: CheckRunData[],
   failingRequiredChecks: CheckRunData[],
   failingFyiChecks: CheckRunData[],
@@ -1228,10 +1239,13 @@ function buildNextStepsToMergeCommentBody(
   privateFork: boolean,
 ): [string, CheckRunResult] {
   const violatedReqLabelsRules = getViolatedRequiredLabelsRules(core, labels, targetBranch);
+  const githubEnforcedRequirements = buildGitHubEnforcedCheckSummaries(
+    githubEnforcedRequiredChecks,
+  );
 
   const anyBlockerPresent =
     privateFork || failingRequiredChecks.length > 0 || violatedReqLabelsRules.length > 0;
-  const anyFyiPresent = failingFyiChecks.length > 0;
+  const anyFyiPresent = failingFyiChecks.length > 0 || githubEnforcedRequirements.length > 0;
   // we consider requirements met if there are:
   // - no blockers (which includes violated labelling rules in its definition) (anyBlockerPresent)
   // - that none of the required checks are in_progress or queued
@@ -1250,6 +1264,7 @@ function buildNextStepsToMergeCommentBody(
     failingFyiChecks,
     violatedReqLabelsRules,
     buildPendingRequirements(assessmentCompleted, pendingRequiredChecks),
+    githubEnforcedRequirements,
     completedChecks,
     target_url,
     sdkBreakingChangesSummary,
@@ -1303,6 +1318,7 @@ function buildPendingRequirements(
  * @param failingFyiChecks - Failing FYI checks
  * @param violatedRequiredLabelsRules - Violated required label rules
  * @param pendingRequirements - Incomplete assessment and required checks
+ * @param githubEnforcedRequirements - Required checks whose status is enforced by GitHub
  * @param completedChecks - Successful monitored checks
  * @param target_url - The target URL for the automated checks met run which will be set at the outset of summarize-checks
  * @returns The Markdown body and the automated merging requirements status.
@@ -1315,6 +1331,7 @@ function getCommentBody(
   failingFyiChecks: CheckRunData[],
   violatedRequiredLabelsRules: RequiredLabelRule[],
   pendingRequirements: RequirementSummary[],
+  githubEnforcedRequirements: RequirementSummary[],
   completedChecks: CheckRunData[],
   target_url: string,
   sdkBreakingChangesSummary: string,
@@ -1367,6 +1384,7 @@ function getCommentBody(
     ...buildLabelRequirementSummaries(violatedRequiredLabelsRules),
     ...buildFailingCheckSummaries(failingRequiredChecks, "required"),
     ...pendingRequirements,
+    ...githubEnforcedRequirements,
   ];
   if (privateFork) {
     blockingRequirements.unshift({
@@ -1482,6 +1500,20 @@ function buildFailingCheckSummaries(
       nextStep: "Open the failed check, address its diagnostics, then rerun CI.",
       guidance: check.checkInfo.troubleshootingGuide.trim(),
     }));
+}
+
+function buildGitHubEnforcedCheckSummaries(checks: CheckRunData[]): RequirementSummary[] {
+  return checks.map((check) => {
+    const failed = checkRunIsSuccessful(check) === false;
+    const running = check.status.toLowerCase() === "in_progress";
+    return {
+      name: formatCheckName(check),
+      status: failed ? "action-required" : running ? "running" : "pending",
+      nextStep: failed
+        ? "Follow the check's instructions; GitHub branch protection still requires it to pass."
+        : "Wait for the check; GitHub branch protection still requires it to pass.",
+    };
+  });
 }
 
 /**
