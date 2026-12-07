@@ -2799,6 +2799,9 @@
           },
           "UpdateBuilderAppReplaceTags": {
             "$ref": "./examples/BuilderApps_UpdateReplaceTags.json"
+          },
+          "UpdateBuilderAppScalingAndTelemetry": {
+            "$ref": "./examples/BuilderApps_UpdateScalingAndTelemetry.json"
           }
         },
         "x-ms-long-running-operation-options": {
@@ -46499,12 +46502,21 @@
           "type": "string",
           "format": "arm-id",
           "description": "Desired user-assigned identity used for AZURE_CLIENT_ID, also available through PUT and GET. In PATCH, supply it with an identity object, name a user-assigned identity in the resulting assignment, and omit source and versionConfiguration. The selection applies on the next deployment."
+        },
+        "scaling": {
+          "$ref": "#/definitions/BuilderAppScaling",
+          "description": "Scaling fields to merge into the current policy. Omitted fields keep their current values, and the merged policy must be valid. Null resets scaling to the platform default.",
+          "x-nullable": true
+        },
+        "telemetry": {
+          "$ref": "#/definitions/BuilderAppTelemetryPatch",
+          "description": "Telemetry destinations to update. Omitted destinations keep their current values."
         }
       }
     },
     "BuilderAppPatchVersionConfiguration": {
       "type": "object",
-      "description": "PATCH accepts variables and connections but not component configuration.",
+      "description": "PATCH accepts variables and connections.",
       "properties": {
         "variables": {
           "type": "array",
@@ -46775,19 +46787,11 @@
         },
         "telemetry": {
           "$ref": "#/definitions/BuilderAppTelemetry",
-          "description": "Telemetry applied independently of version activation. Omission or {} on PUT disables export. Not accepted by PATCH.",
-          "x-ms-mutability": [
-            "read",
-            "create"
-          ]
+          "description": "Telemetry applied independently of version activation. Omission or {} on PUT disables export. PATCH replaces the supplied Azure Monitor Logs destination and preserves it when omitted."
         },
         "scaling": {
           "$ref": "#/definitions/BuilderAppScaling",
-          "description": "Per-component scaling applied independently of version activation. Not accepted by PATCH.",
-          "x-ms-mutability": [
-            "read",
-            "create"
-          ]
+          "description": "App-wide scaling applied independently of version activation. Omission or {} on PUT resets to the platform default. PATCH merges the supplied fields."
         },
         "runtime": {
           "$ref": "#/definitions/BuilderAppRuntime",
@@ -46943,30 +46947,8 @@
     },
     "BuilderAppScaling": {
       "type": "object",
-      "description": "Desired scaling policies for named components.",
+      "description": "App-wide horizontal scaling policy.\nWhen any field is supplied, minReplicas and maxReplicas are both required; {} resets scaling to the platform default.\nWhen maxReplicas is greater than 1, supply a CPU or memory utilization target or RequestBased HTTP scaling.",
       "properties": {
-        "components": {
-          "type": "array",
-          "description": "Scaling policies joined to the active manifest by component name. Names must be unique and identify scalable manifest components; unknown or static targets are rejected.",
-          "maxItems": 20,
-          "items": {
-            "$ref": "#/definitions/BuilderAppScalingComponent"
-          },
-          "x-ms-identifiers": [
-            "name"
-          ]
-        }
-      }
-    },
-    "BuilderAppScalingComponent": {
-      "type": "object",
-      "description": "Autoscaling policy for one component.",
-      "properties": {
-        "name": {
-          "type": "string",
-          "description": "Component name.",
-          "maxLength": 63
-        },
         "minReplicas": {
           "type": "integer",
           "format": "int32",
@@ -46983,23 +46965,22 @@
         "cpuUtilizationPercent": {
           "type": "integer",
           "format": "int32",
-          "description": "Target average CPU utilization percentage."
+          "description": "Target average CPU utilization, as a whole percentage.",
+          "minimum": 1,
+          "maximum": 100
         },
         "memoryUtilizationPercent": {
           "type": "integer",
           "format": "int32",
-          "description": "Target average memory utilization percentage."
+          "description": "Target average memory utilization, as a whole percentage.",
+          "minimum": 1,
+          "maximum": 100
         },
         "httpScaling": {
           "$ref": "#/definitions/BuilderAppHttpScaling",
           "description": "HTTP request scaling. Defaults to None, or RequestBased when minReplicas is zero."
         }
-      },
-      "required": [
-        "name",
-        "minReplicas",
-        "maxReplicas"
-      ]
+      }
     },
     "BuilderAppSource": {
       "type": "object",
@@ -47285,7 +47266,18 @@
       "properties": {
         "azureMonitorLogs": {
           "$ref": "#/definitions/BuilderAppAzureMonitorLogs",
-          "description": "Azure Monitor Logs destination. An empty telemetry object disables export."
+          "description": "Azure Monitor Logs destination. On PUT, an empty telemetry object disables export."
+        }
+      }
+    },
+    "BuilderAppTelemetryPatch": {
+      "type": "object",
+      "description": "Telemetry destinations accepted by PATCH.",
+      "properties": {
+        "azureMonitorLogs": {
+          "$ref": "#/definitions/BuilderAppAzureMonitorLogs",
+          "description": "Azure Monitor Logs destination. A supplied destination replaces the current one; null disables export.",
+          "x-nullable": true
         }
       }
     },
@@ -47375,20 +47367,6 @@
         "value"
       ]
     },
-    "BuilderAppVersionComponent": {
-      "type": "object",
-      "description": "Version configuration for a named component.",
-      "properties": {
-        "name": {
-          "type": "string",
-          "description": "Component name. Must identify a component in the app manifest.",
-          "maxLength": 63
-        }
-      },
-      "required": [
-        "name"
-      ]
-    },
     "BuilderAppVersionConfiguration": {
       "type": "object",
       "description": "External configuration captured by an application version.",
@@ -47402,21 +47380,6 @@
           },
           "x-ms-identifiers": [
             "name"
-          ]
-        },
-        "components": {
-          "type": "array",
-          "description": "Named components in the version configuration, unique by name. Not accepted by PATCH.",
-          "maxItems": 20,
-          "items": {
-            "$ref": "#/definitions/BuilderAppVersionComponent"
-          },
-          "x-ms-identifiers": [
-            "name"
-          ],
-          "x-ms-mutability": [
-            "read",
-            "create"
           ]
         },
         "connections": {

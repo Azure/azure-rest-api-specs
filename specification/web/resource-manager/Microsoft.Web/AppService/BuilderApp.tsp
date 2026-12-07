@@ -46,12 +46,10 @@ model BuilderAppProperties {
   /** Desired external configuration captured by the next application version. Omission on PUT resets it; omission on PATCH preserves it. */
   versionConfiguration?: BuilderAppVersionConfiguration;
 
-  /** Telemetry applied independently of version activation. Omission or {} on PUT disables export. Not accepted by PATCH. */
-  @visibility(Lifecycle.Read, Lifecycle.Create)
+  /** Telemetry applied independently of version activation. Omission or {} on PUT disables export. PATCH replaces the supplied Azure Monitor Logs destination and preserves it when omitted. */
   telemetry?: BuilderAppTelemetry;
 
-  /** Per-component scaling applied independently of version activation. Not accepted by PATCH. */
-  @visibility(Lifecycle.Read, Lifecycle.Create)
+  /** App-wide scaling applied independently of version activation. Omission or {} on PUT resets to the platform default. PATCH merges the supplied fields. */
   scaling?: BuilderAppScaling;
 
   /** The deployment currently serving traffic. */
@@ -311,12 +309,6 @@ model BuilderAppVersionConfiguration {
   @identifiers(#["name"])
   variables?: BuilderAppVariable[];
 
-  /** Named components in the version configuration, unique by name. Not accepted by PATCH. */
-  @maxItems(20)
-  @identifiers(#["name"])
-  @visibility(Lifecycle.Read, Lifecycle.Create)
-  components?: BuilderAppVersionComponent[];
-
   /**
    * Service connections captured by the next application version, unique by name ignoring case.
    * Omission on PUT resets connections; [] clears them. PATCH omission preserves them.
@@ -324,14 +316,6 @@ model BuilderAppVersionConfiguration {
   @maxItems(20)
   @identifiers(#["name"])
   connections?: BuilderAppConnection[];
-}
-
-/** Version configuration for a named component. */
-@added(Versions.v2026_11_15)
-model BuilderAppVersionComponent {
-  /** Component name. Must identify a component in the app manifest. */
-  @maxLength(63)
-  name: string;
 }
 
 /** A named service connection projected into application environment variables. */
@@ -519,7 +503,7 @@ union BuilderAppRunState {
 /** Runtime telemetry destinations. */
 @added(Versions.v2026_11_15)
 model BuilderAppTelemetry {
-  /** Azure Monitor Logs destination. An empty telemetry object disables export. */
+  /** Azure Monitor Logs destination. On PUT, an empty telemetry object disables export. */
   azureMonitorLogs?: BuilderAppAzureMonitorLogs;
 }
 
@@ -539,35 +523,30 @@ model BuilderAppAzureMonitorLogs {
   identityResourceId?: Azure.Core.armResourceIdentifier;
 }
 
-/** Desired scaling policies for named components. */
+/**
+ * App-wide horizontal scaling policy.
+ * When any field is supplied, minReplicas and maxReplicas are both required; {} resets scaling to the platform default.
+ * When maxReplicas is greater than 1, supply a CPU or memory utilization target or RequestBased HTTP scaling.
+ */
 @added(Versions.v2026_11_15)
 model BuilderAppScaling {
-  /** Scaling policies joined to the active manifest by component name. Names must be unique and identify scalable manifest components; unknown or static targets are rejected. */
-  @maxItems(20)
-  @identifiers(#["name"])
-  components?: BuilderAppScalingComponent[];
-}
-
-/** Autoscaling policy for one component. */
-@added(Versions.v2026_11_15)
-model BuilderAppScalingComponent {
-  /** Component name. */
-  @maxLength(63)
-  name: string;
-
   /** Minimum replicas; zero enables scale-to-zero and requires RequestBased HTTP scaling. */
   @minValue(0)
-  minReplicas: int32;
+  minReplicas?: int32;
 
   /** Maximum replicas, greater than minReplicas and at most 20. */
   @minValue(1)
   @maxValue(20)
-  maxReplicas: int32;
+  maxReplicas?: int32;
 
-  /** Target average CPU utilization percentage. */
+  /** Target average CPU utilization, as a whole percentage. */
+  @minValue(1)
+  @maxValue(100)
   cpuUtilizationPercent?: int32;
 
-  /** Target average memory utilization percentage. */
+  /** Target average memory utilization, as a whole percentage. */
+  @minValue(1)
+  @maxValue(100)
   memoryUtilizationPercent?: int32;
 
   /** HTTP request scaling. Defaults to None, or RequestBased when minReplicas is zero. */
@@ -616,9 +595,24 @@ model BuilderAppPatchProperties {
 
   /** Desired user-assigned identity used for AZURE_CLIENT_ID, also available through PUT and GET. In PATCH, supply it with an identity object, name a user-assigned identity in the resulting assignment, and omit source and versionConfiguration. The selection applies on the next deployment. */
   azureClientIdIdentityResourceId?: Azure.Core.armResourceIdentifier;
+
+  /** Scaling fields to merge into the current policy. Omitted fields keep their current values, and the merged policy must be valid. Null resets scaling to the platform default. */
+  #suppress "@azure-tools/typespec-azure-core/no-nullable" "JSON merge-patch null resets scaling to the platform default, which an omitted property cannot express."
+  scaling?: BuilderAppScaling | null;
+
+  /** Telemetry destinations to update. Omitted destinations keep their current values. */
+  telemetry?: BuilderAppTelemetryPatch;
 }
 
-/** PATCH accepts variables and connections but not component configuration. */
+/** Telemetry destinations accepted by PATCH. */
+@added(Versions.v2026_11_15)
+model BuilderAppTelemetryPatch {
+  /** Azure Monitor Logs destination. A supplied destination replaces the current one; null disables export. */
+  #suppress "@azure-tools/typespec-azure-core/no-nullable" "JSON merge-patch null disables Azure Monitor Logs export, which an omitted property cannot express."
+  azureMonitorLogs?: BuilderAppAzureMonitorLogs | null;
+}
+
+/** PATCH accepts variables and connections. */
 @added(Versions.v2026_11_15)
 model BuilderAppPatchVersionConfiguration {
   /** Omit to preserve; [] clears; a supplied list replaces the set and preserves omitted existing values. */

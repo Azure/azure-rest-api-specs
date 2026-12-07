@@ -32,11 +32,6 @@
               "value": "example-value"
             }
           ],
-          "components": [
-            {
-              "name": "web"
-            }
-          ],
           "connections": [
             {
               "name": "orders-db",
@@ -70,15 +65,10 @@
           }
         },
         "scaling": {
-          "components": [
-            {
-              "name": "web",
-              "minReplicas": 1,
-              "maxReplicas": 3,
-              "cpuUtilizationPercent": 70,
-              "httpScaling": "RequestBased"
-            }
-          ]
+          "minReplicas": 1,
+          "maxReplicas": 3,
+          "cpuUtilizationPercent": 70,
+          "httpScaling": "RequestBased"
         },
         "previews": {
           "settings": {
@@ -185,15 +175,10 @@
             }
           },
           "scaling": {
-            "components": [
-              {
-                "name": "web",
-                "minReplicas": 1,
-                "maxReplicas": 3,
-                "cpuUtilizationPercent": 70,
-                "httpScaling": "RequestBased"
-              }
-            ]
+            "minReplicas": 1,
+            "maxReplicas": 3,
+            "cpuUtilizationPercent": 70,
+            "httpScaling": "RequestBased"
           }
         },
         "systemData": {
@@ -276,15 +261,10 @@
             }
           },
           "scaling": {
-            "components": [
-              {
-                "name": "web",
-                "minReplicas": 1,
-                "maxReplicas": 3,
-                "cpuUtilizationPercent": 70,
-                "httpScaling": "RequestBased"
-              }
-            ]
+            "minReplicas": 1,
+            "maxReplicas": 3,
+            "cpuUtilizationPercent": 70,
+            "httpScaling": "RequestBased"
           }
         },
         "systemData": {
