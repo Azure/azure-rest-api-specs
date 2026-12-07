@@ -571,12 +571,12 @@ model NaptrRecord {
  */
 model SvcParam {
   /**
-   * The key of this service parameter (SvcParamKey). Must be 1-63 characters consisting of lowercase letters, digits, or dashes, and must be unique within a record. Must be a key registered in the IANA "DNS SVCB" registry (for example "mandatory", "alpn", "no-default-alpn", "port", "ipv4hint", "ech", "ipv6hint", "dohpath", or "ohttp") or a custom key in the form "keyNNNNN", where NNNNN is between 100 and 65534.
+   * The key of this service parameter (SvcParamKey). Must be 1-63 characters consisting of lowercase letters, digits, or dashes, and must be unique within a record. Supported keys are "mandatory", "alpn", "no-default-alpn", "port", "ipv4hint", "ech", and "ipv6hint", or a custom key in the form "keyNNNNN", where NNNNN is between 100 and 65534.
    */
   key: string;
 
   /**
-   * The values of this service parameter (SvcParamValue). The total length of all values combined must not exceed 255 characters. Additional rules depend on the key; for example, "no-default-alpn" and "ohttp" require an empty list, and "port" requires a single value between 0 and 65535.
+   * The values of this service parameter (SvcParamValue). The total length of all values combined must not exceed 255 characters. Additional rules depend on the key; for example, "no-default-alpn" requires an empty list, and "port" requires a single value between 0 and 65535.
    */
   value?: string[];
 }
