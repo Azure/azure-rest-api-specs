@@ -117,6 +117,24 @@ const suppressions = await getSuppressionsForTools(
 The function checks unique tool names in the order provided and returns all matching entries.
 Callers remain responsible for interpreting rule-scoped suppressions.
 
+To include source locations, pass `{ includeSource: true }` as the fourth argument to either
+function. The third argument remains the context for conditional suppressions:
+
+```ts
+const suppressions = await getSuppressions(
+  "TypeSpecValidation",
+  "specification/foo/Microsoft.Foo",
+  {},
+  { includeSource: true },
+);
+// Each suppression has a source, e.g.
+// { path: "/absolute/path/to/suppressions.yaml", line: 12, column: 3 }
+```
+
+`source.path` is absolute; `source.line` and `source.column` are one-based positions of the YAML
+entry's value (usually the first key of a block mapping). Locations are absent by default,
+including in CLI output.
+
 A directory glob can suppress every Swagger file below an API-version folder:
 
 ```yaml
