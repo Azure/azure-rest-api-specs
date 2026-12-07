@@ -185,4 +185,4 @@ namespace Microsoft.Migrate {
 @@clientName(MigrationEntityUpdate, "MigrationEntityPatch", "csharp");
 @@clientName(RunbookExecutionUpdate, "RunbookExecutionPatch", "csharp");
 @@clientName(Microsoft.Migrate, "MigrateMgmtClient", "python");
-@@clientName(TaskStatusCounts.statusCounts, "Counts", "csharp");
+@@clientName(TaskSummaryItem.statusCounts, "StatusCountSummary", "csharp");
