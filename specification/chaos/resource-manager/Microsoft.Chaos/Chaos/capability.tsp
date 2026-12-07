@@ -18,11 +18,13 @@ interface Capabilities {
   /**
    * Get a Capability resource that extends a Target resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{parentProviderNamespace}/{parentResourceType}/{parentResourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is ArmResourceRead<Capability, CapabilityParentResourceParameters>;
 
   /**
    * Create or update a Capability resource that extends a Target resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{parentProviderNamespace}/{parentResourceType}/{parentResourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     Capability,
     CapabilityParentResourceParameters
@@ -31,6 +33,7 @@ interface Capabilities {
   /**
    * Delete a Capability that extends a Target resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{parentProviderNamespace}/{parentResourceType}/{parentResourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   delete is ArmResourceDeleteSync<
     Capability,
     CapabilityParentResourceParameters
@@ -39,6 +42,7 @@ interface Capabilities {
   /**
    * Get a list of Capability resources that extend a Target resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{parentProviderNamespace}/{parentResourceType}/{parentResourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is ArmResourceListByParent<
     Capability,
     {

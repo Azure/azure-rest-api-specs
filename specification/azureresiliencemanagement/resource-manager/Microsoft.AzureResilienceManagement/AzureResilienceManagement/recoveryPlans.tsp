@@ -35,6 +35,7 @@ namespace Microsoft.AzureResilienceManagement;
 @removed(Versions.v2026_09_30_preview)
 @renamedFrom(Versions.v2026_09_30_preview, "RecoveryPlans")
 interface RecoveryPlansOld {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @doc("Get a RecoveryPlan Deprecated: API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version.")
@@ -42,6 +43,7 @@ interface RecoveryPlansOld {
   @sharedRoute
   get is ArmResourceRead<RecoveryPlan, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PUT operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @doc("Create a RecoveryPlan Deprecated: API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version.")
@@ -52,6 +54,7 @@ interface RecoveryPlansOld {
     ServiceGroupParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PATCH operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @doc("Update a RecoveryPlan Deprecated: API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version.")
@@ -63,6 +66,7 @@ interface RecoveryPlansOld {
     ServiceGroupParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing DELETE operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @doc("Delete a RecoveryPlan Deprecated: API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version.")
@@ -73,6 +77,7 @@ interface RecoveryPlansOld {
     ServiceGroupParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @doc("List RecoveryPlan resources by tenant Deprecated: API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version.")
@@ -89,10 +94,12 @@ interface RecoveryPlansOld {
 @doc("Operations for managing Recovery Orchestration Plans.")
 @added(Versions.v2026_09_30_preview)
 interface RecoveryPlans {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @sharedRoute
   get is ArmResourceRead<RecoveryPlan, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PUT operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @sharedRoute
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
@@ -100,6 +107,7 @@ interface RecoveryPlans {
     ServiceGroupParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PATCH operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @sharedRoute
   update is ArmResourcePatchAsync<
@@ -108,6 +116,7 @@ interface RecoveryPlans {
     ServiceGroupParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing DELETE operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @sharedRoute
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -115,6 +124,7 @@ interface RecoveryPlans {
     ServiceGroupParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @sharedRoute
   list is ArmResourceListByParent<
@@ -131,11 +141,13 @@ model RecoveryPlanListResult is ResourceListResult<RecoveryPlan>;
 @added(Versions.v2026_11_30_preview)
 @doc("Operations for managing recovery configuration profiles.")
 interface RecoveryConfigProfiles {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @added(Versions.v2026_11_30_preview)
   @route(ServiceGroupRoute)
   @doc("Gets a recovery configuration profile.")
   get is ArmResourceRead<RecoveryConfigProfile, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PUT operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @added(Versions.v2026_11_30_preview)
   @route(ServiceGroupRoute)
   @doc("Creates or replaces a recovery configuration profile.")
@@ -144,6 +156,7 @@ interface RecoveryConfigProfiles {
     ServiceGroupParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PATCH operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @added(Versions.v2026_11_30_preview)
   @route(ServiceGroupRoute)
   @doc("Updates a recovery configuration profile. Omitted fields remain unchanged.")
@@ -153,6 +166,7 @@ interface RecoveryConfigProfiles {
     ServiceGroupParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @added(Versions.v2026_11_30_preview)
   @route(ServiceGroupRoute)
   @doc("Lists recovery configuration profiles under a recovery plan.")
@@ -161,6 +175,7 @@ interface RecoveryConfigProfiles {
     ServiceGroupParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing DELETE operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @added(Versions.v2026_11_30_preview)
   @route(ServiceGroupRoute)
   @doc("Deletes a recovery configuration profile.")
@@ -175,6 +190,7 @@ interface RecoveryConfigProfiles {
 @removed(Versions.v2026_09_30_preview)
 @renamedFrom(Versions.v2026_09_30_preview, "RecoveryPlanActions")
 interface RecoveryPlanActionsOld {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -188,6 +204,7 @@ interface RecoveryPlanActionsOld {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -201,6 +218,7 @@ interface RecoveryPlanActionsOld {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -214,6 +232,7 @@ interface RecoveryPlanActionsOld {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -227,6 +246,7 @@ interface RecoveryPlanActionsOld {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -240,6 +260,7 @@ interface RecoveryPlanActionsOld {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -253,6 +274,7 @@ interface RecoveryPlanActionsOld {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -266,6 +288,7 @@ interface RecoveryPlanActionsOld {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -281,6 +304,7 @@ interface RecoveryPlanActionsOld {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -296,6 +320,7 @@ interface RecoveryPlanActionsOld {
     OptionalRequestBody = true
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -312,6 +337,7 @@ interface RecoveryPlanActionsOld {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -325,6 +351,7 @@ interface RecoveryPlanActionsOld {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -338,6 +365,7 @@ interface RecoveryPlanActionsOld {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -353,6 +381,7 @@ interface RecoveryPlanActionsOld {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -368,6 +397,7 @@ interface RecoveryPlanActionsOld {
     OptionalRequestBody = true
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -381,6 +411,7 @@ interface RecoveryPlanActionsOld {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -399,6 +430,7 @@ interface RecoveryPlanActionsOld {
 @doc("Actions for managing Recovery Orchestration Plans.")
 @added(Versions.v2026_09_30_preview)
 interface RecoveryPlanActions {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @post
   @doc("This action finalizes the recovery orchestration plan, ensuring all necessary configurations are in place.")
@@ -410,6 +442,7 @@ interface RecoveryPlanActions {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @post
   @doc("This action adds or updates the resources to be included in the recovery orchestration plan.")
@@ -421,6 +454,7 @@ interface RecoveryPlanActions {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @post
   @doc("This action checks if the recovery orchestration plan is eligible for operations like failover and reprotect, ensuring it meets the necessary criteria.")
@@ -432,6 +466,7 @@ interface RecoveryPlanActions {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @post
   @doc("This action checks if the recovery orchestration plan is eligible for failover operation, ensuring it meets the necessary criteria and provides a list of qualified and unqualified resources.")
@@ -443,6 +478,7 @@ interface RecoveryPlanActions {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @post
   @doc("This action checks if the recovery orchestration plan is eligible for failover commit operation, ensuring it meets the necessary criteria and provides a list of qualified and unqualified resources.")
@@ -454,6 +490,7 @@ interface RecoveryPlanActions {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @post
   @doc("This action checks if the recovery orchestration plan is eligible for test failover operation, ensuring it meets the necessary criteria and provides a list of qualified and unqualified resources.")
@@ -465,6 +502,7 @@ interface RecoveryPlanActions {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @post
   @doc("This action checks if the recovery orchestration plan is eligible for test failover cleanup operation, ensuring it meets the necessary criteria and provides a list of qualified and unqualified resources.")
@@ -476,6 +514,7 @@ interface RecoveryPlanActions {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @post
   @doc("This action checks if the recovery orchestration plan is eligible for reprotect operation, ensuring it meets the necessary criteria and provides a list of qualified and unqualified resources.")
@@ -488,6 +527,7 @@ interface RecoveryPlanActions {
     OptionalRequestBody = true
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @post
   @doc("This action performs the necessary readiness check on the recovery orchestration plan to ensure it is in the desired state and eligible for all recovery actions, including all protected resources.")
@@ -502,6 +542,7 @@ interface RecoveryPlanActions {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @added(Versions.v2026_12_30_preview)
   @route(ServiceGroupRoute)
   @post
@@ -517,6 +558,7 @@ interface RecoveryPlanActions {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @added(Versions.v2026_12_30_preview)
   @route(ServiceGroupRoute)
   @post
@@ -532,6 +574,7 @@ interface RecoveryPlanActions {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @added(Versions.v2026_12_30_preview)
   @route(ServiceGroupRoute)
   @post
@@ -547,6 +590,7 @@ interface RecoveryPlanActions {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @post
   @doc("This action triggers the failover operation on the recovery orchestration plan for the qualified resources.")
@@ -558,6 +602,7 @@ interface RecoveryPlanActions {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @post
   @doc("This action triggers the failover commit operation on the recovery orchestration plan for the qualified resources.")
@@ -569,6 +614,7 @@ interface RecoveryPlanActions {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @post
   @doc("This action triggers the reprotect operation on the recovery orchestration plan for the qualified resources.")
@@ -581,6 +627,7 @@ interface RecoveryPlanActions {
     OptionalRequestBody = true
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @post
   @doc("This action triggers the test failover operation on the recovery orchestration plan for the qualified resources.")
@@ -592,6 +639,7 @@ interface RecoveryPlanActions {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @post
   @doc("This action triggers the test failover cleanup operation on the recovery orchestration plan for the qualified resources.")
@@ -611,6 +659,7 @@ interface RecoveryPlanActions {
 interface RecoveryResourcesOld {
   // ONLY Get and List are exposed to the user.
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @doc("Get a RecoveryResource Deprecated: API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version.")
@@ -618,6 +667,7 @@ interface RecoveryResourcesOld {
   @sharedRoute
   get is ArmResourceRead<RecoveryResource, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @doc("List RecoveryResource resources by RecoveryPlan Deprecated: API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version.")
@@ -632,10 +682,12 @@ interface RecoveryResourcesOld {
 interface RecoveryResources {
   // ONLY Get and List are exposed to the user.
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @sharedRoute
   get is ArmResourceRead<RecoveryResource, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @sharedRoute
   list is ArmResourceListByParent<RecoveryResource, ServiceGroupParameters>;
@@ -646,6 +698,7 @@ interface RecoveryResources {
 @removed(Versions.v2026_09_30_preview)
 @renamedFrom(Versions.v2026_09_30_preview, "RecoveryJobs")
 interface RecoveryJobsOld {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @doc("Get a RecoveryJob Deprecated: API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version.")
@@ -653,6 +706,7 @@ interface RecoveryJobsOld {
   @sharedRoute
   get is ArmResourceRead<RecoveryJob, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @doc("List RecoveryJob resources by RecoveryPlan Deprecated: API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version.")
@@ -660,6 +714,7 @@ interface RecoveryJobsOld {
   @sharedRoute
   list is ArmResourceListByParent<RecoveryJob, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -675,6 +730,7 @@ interface RecoveryJobsOld {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -689,6 +745,7 @@ interface RecoveryJobsOld {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -704,6 +761,7 @@ interface RecoveryJobsOld {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -718,6 +776,7 @@ interface RecoveryJobsOld {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -736,14 +795,17 @@ interface RecoveryJobsOld {
 @doc("Operations for managing recovery jobs.")
 @added(Versions.v2026_09_30_preview)
 interface RecoveryJobs {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @sharedRoute
   get is ArmResourceRead<RecoveryJob, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @sharedRoute
   list is ArmResourceListByParent<RecoveryJob, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @post
   @doc("This action attempts to cancel the ongoing recovery orchestration job.")
@@ -755,6 +817,7 @@ interface RecoveryJobs {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @post
   @doc("This action resumes the ongoing recovery orchestration job that was paused for required user intervention.")
@@ -766,6 +829,7 @@ interface RecoveryJobs {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @post
   @doc("This action retries the ongoing recovery orchestration job for resources that failed in previous attempts.")
@@ -782,12 +846,14 @@ interface RecoveryJobs {
 @doc("Operations for managing recovery child jobs.")
 @removed(Versions.v2026_04_01_preview)
 interface RecoveryChildJobs {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "RecoveryChildJob is deprecated and removed in 2026-04-01-preview."
   @doc("Gets a recovery child job. Deprecated: the RecoveryChildJob resource type is deprecated and is removed in 2026-04-01-preview. Use the recoveryJobResources child of the recovery job (RecoveryJobResources) instead.")
   @route(ServiceGroupRoute)
   @summary("Deprecated. Use RecoveryJobResources instead.")
   get is ArmResourceRead<RecoveryChildJob, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "RecoveryChildJob is deprecated and removed in 2026-04-01-preview."
   @doc("Lists the recovery child jobs of a recovery job. Deprecated: the RecoveryChildJob resource type is deprecated and is removed in 2026-04-01-preview. Use the recoveryJobResources child of the recovery job (RecoveryJobResources) instead.")
   @route(ServiceGroupRoute)
@@ -800,6 +866,7 @@ interface RecoveryChildJobs {
 @removed(Versions.v2026_09_30_preview)
 @renamedFrom(Versions.v2026_09_30_preview, "RecoveryJobResources")
 interface RecoveryJobResourcesOld {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @doc("Get a RecoveryJobResource Deprecated: API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version.")
@@ -807,6 +874,7 @@ interface RecoveryJobResourcesOld {
   @sharedRoute
   get is ArmResourceRead<RecoveryJobResource, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @doc("List RecoveryJobResource resources by RecoveryJob Deprecated: API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version.")
@@ -819,10 +887,12 @@ interface RecoveryJobResourcesOld {
 @doc("Operations for managing recovery job resources.")
 @added(Versions.v2026_09_30_preview)
 interface RecoveryJobResources {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @sharedRoute
   get is ArmResourceRead<RecoveryJobResource, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{serviceGroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @route(ServiceGroupRoute)
   @sharedRoute
   list is ArmResourceListByParent<RecoveryJobResource, ServiceGroupParameters>;

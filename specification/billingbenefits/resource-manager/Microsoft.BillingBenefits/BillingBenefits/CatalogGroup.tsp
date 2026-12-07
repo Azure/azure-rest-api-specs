@@ -42,6 +42,7 @@ interface CatalogGroupsExtensionOps<Scope extends Azure.ResourceManager.Foundati
   /**
    * List catalog groups at the target scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This shared GET operation uses the existing parent scopes /providers/Microsoft.Billing/billingAccounts/{billingAccountName} and /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}; preserve their routes and SDK parameters instead of replacing them with a generic scope."
   list is Extension.ListByTarget<
     Scope,
     CatalogGroup,
@@ -51,6 +52,7 @@ interface CatalogGroupsExtensionOps<Scope extends Azure.ResourceManager.Foundati
   /**
    * Get a specific catalog group at the target scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This shared GET operation uses the existing parent scopes /providers/Microsoft.Billing/billingAccounts/{billingAccountName} and /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}; preserve their routes and SDK parameters instead of replacing them with a generic scope."
   get is Extension.Read<Scope, CatalogGroup>;
 }
 

@@ -126,6 +126,7 @@ interface FunctionsExtension {
   /**
    * Proxies a Functions host call to the function app backed by the container app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/revisions/{revisionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @action("invoke")
   @summary("Proxies a Functions host call to the function app backed by the container app.")
   invokeFunctionsHost is FunctionExtensionOps.ActionSync<

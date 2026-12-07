@@ -18,11 +18,13 @@ interface Targets {
   /**
    * Get a Target resource that extends a tracked regional resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{parentProviderNamespace}/{parentResourceType}/{parentResourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is ArmResourceRead<Target, TargetParentResourceParameters>;
 
   /**
    * Create or update a Target resource that extends a tracked regional resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{parentProviderNamespace}/{parentResourceType}/{parentResourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     Target,
     TargetParentResourceParameters
@@ -31,11 +33,13 @@ interface Targets {
   /**
    * Delete a Target resource that extends a tracked regional resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{parentProviderNamespace}/{parentResourceType}/{parentResourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   delete is ArmResourceDeleteSync<Target, TargetParentResourceParameters>;
 
   /**
    * Get a list of Target resources that extend a tracked regional resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{parentProviderNamespace}/{parentResourceType}/{parentResourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is ArmResourceListByParent<
     Target,
     {
