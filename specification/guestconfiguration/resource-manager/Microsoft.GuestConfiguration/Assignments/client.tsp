@@ -107,6 +107,7 @@ using TypeSpec.Rest;
 @@clientName(Type, "GuestConfigurationAssignmentReportType", "csharp");
 @@clientName(ConfigurationInfo, "GuestConfigurationInfo", "csharp");
 @@clientName(ProxyResource, "GuestConfigurationResourceData", "csharp");
+@@clientName(ProxyResource, "GuestConfigurationResourceData", "java");
 
 // ============================================================================
 // Property renaming - restore old SDK property names for backward compatibility
