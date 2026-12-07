@@ -104,58 +104,8 @@ namespace Microsoft.EventGrid.SystemEvents {
     previous: Record<string>;
   }
 
-  const storageBlobPropertiesUpdatedExample: StorageBlobMetadataUpdatedEventData = #{
-    api: "SetBlobProperties",
-    clientRequestId: "8a632b4c-82db-4c33-80ca-4b3b2491435e",
-    requestId: "bfe68829-0001-0010-0538-00c4b8000000",
-    eTag: "0x8DE000000000001",
-    contentType: "image/png",
-    contentLength: 1024,
-    blobType: "BlockBlob",
-    url: "https://exampleaccount.blob.core.windows.net/examplecontainer/image.png",
-    sequencer: "000000000000000000000000000000010000000000000001",
-    blobPropertiesUpdated: #{
-      ContentType: #{
-        current: "image/png",
-        previous: "application/octet-stream",
-      },
-    },
-    storageDiagnostics: #{},
-  };
-
-  const storageBlobTagsUpdatedExample: StorageBlobMetadataUpdatedEventData = #{
-    api: "SetBlobTags",
-    requestId: "bfe68829-0001-0010-0538-00c4b8000001",
-    blobType: "BlockBlob",
-    url: "https://exampleaccount.blob.core.windows.net/examplecontainer/image.png",
-    sequencer: "000000000000000000000000000000010000000000000002",
-    blobTagsUpdated: #{
-      current: #{ status: "processed" },
-      previous: #{ status: "pending" },
-    },
-    storageDiagnostics: #{},
-  };
-
-  const storageBlobMetadataUpdatedExample: StorageBlobMetadataUpdatedEventData = #{
-    api: "SetBlobMetadata",
-    requestId: "bfe68829-0001-0010-0538-00c4b8000002",
-    blobType: "BlockBlob",
-    url: "https://exampleaccount.blob.core.windows.net/examplecontainer/image.png",
-    sequencer: "000000000000000000000000000000010000000000000003",
-    storageDiagnostics: #{},
-  };
-
-  /** Schema of the Data property of an EventGridEvent for a Microsoft.Storage.BlobMetadataUpdated event. */
-  @example(
-    storageBlobPropertiesUpdatedExample,
-    #{ title: "Blob properties updated" }
-  )
-  @example(storageBlobTagsUpdatedExample, #{ title: "Blob index tags updated" })
-  @example(
-    storageBlobMetadataUpdatedExample,
-    #{ title: "Blob metadata updated" }
-  )
-  model StorageBlobMetadataUpdatedEventData {
+  /** Schema of the Data property of an EventGridEvent for a Microsoft.Storage.BlobMetadataUpdate event. */
+  model StorageBlobMetadataUpdateEventData {
     /** The name of the API/operation that triggered this event. */
     api?: string;
 
