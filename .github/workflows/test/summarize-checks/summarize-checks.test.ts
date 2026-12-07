@@ -935,6 +935,8 @@ describe("Summarize Checks Unit Tests", () => {
       expect(comment).not.toContain("Other outstanding requirements");
       expect(comment.split("<details>")[0]).toContain("6 requirements need attention");
       expect(comment).toContain("typespec-suppressions-approved");
+      expect(comment).toContain("arm-api-reviewers");
+      expect(comment).toContain("azure-data-plane-api-reviewers");
       expect(status.result).toBe("FAILURE");
     });
 
