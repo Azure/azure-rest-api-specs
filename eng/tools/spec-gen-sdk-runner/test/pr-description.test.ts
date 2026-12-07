@@ -30,7 +30,7 @@ function runPowerShell(script: string, env: Record<string, string>) {
   return result;
 }
 
-function render(parameters: Record<string, string> = {}) {
+function render(parameters: Record<string, string | boolean> = {}) {
   return runPowerShell(
     `
     $ErrorActionPreference = 'Stop'
@@ -66,7 +66,7 @@ function scriptOutput(result: ReturnType<typeof runPowerShell>) {
   return { value: output.value, warnings };
 }
 
-function renderedBody(parameters: Record<string, string> = {}): string {
+function renderedBody(parameters: Record<string, string | boolean> = {}): string {
   const output = scriptOutput(render(parameters));
   expect(output.warnings).toEqual([]);
   return output.value;
@@ -90,6 +90,14 @@ function findPipelineScript(
         if (typeof script === "string") {
           return script;
         }
+      }
+      if (
+        "filePath" in value.inputs &&
+        typeof value.inputs.filePath === "string" &&
+        "arguments" in value.inputs &&
+        typeof value.inputs.arguments === "string"
+      ) {
+        return `& "${value.inputs.filePath}" ${value.inputs.arguments}`;
       }
     }
     throw new Error(`The ${displayName} task must contain an inline script.`);
@@ -300,41 +308,245 @@ describe("SDK pull request description", () => {
     expect(result.stdout).not.toContain("## SDK Generation Details");
   });
 
-  test.each([
+  const matching = '[{"version":"2025-01-01","namespace":"Example"}]';
+  const mismatched = '[{"version":"2026-01-01","namespace":"Example"}]';
+  const plannedVersion = JSON.stringify({
+    url: "https://example.test/plans?releaseplan=99",
+    apiVersion: "2025-01-01",
+  });
+  test.each<{
+    apiVersions: string;
+    releasePlan: string;
+    lookup: "new" | "existing" | "failure";
+    complete?: boolean;
+    labelAction?: "add" | "remove" | "none";
+    existingLabel?: boolean;
+  }>([
+    { apiVersions: matching, releasePlan: "{}", lookup: "new" },
+    { apiVersions: "invalid JSON", releasePlan: "invalid JSON", lookup: "new" },
+    { apiVersions: matching, releasePlan: plannedVersion, lookup: "new" },
+    { apiVersions: mismatched, releasePlan: plannedVersion, lookup: "new", labelAction: "add" },
     {
-      apiVersions: JSON.stringify([{ version: "2025-01-01", namespace: "Example" }]),
-      releasePlan: "{}",
+      apiVersions: mismatched,
+      releasePlan: plannedVersion,
+      lookup: "existing",
+      labelAction: "add",
     },
-    { apiVersions: "invalid JSON", releasePlan: "invalid JSON" },
-  ])("submits a complete body even with optional metadata %j", ({ apiVersions, releasePlan }) => {
-    const sdkRoot = fs.mkdtempSync(path.join(os.tmpdir(), "sdk-pr-description-"));
-    temporaryDirectories.push(sdkRoot);
-    const commonScripts = path.join(sdkRoot, "eng/common/scripts");
-    fs.mkdirSync(commonScripts, { recursive: true });
-    fs.writeFileSync(
-      path.join(commonScripts, "Submit-PullRequest.ps1"),
-      "param($RepoOwner,$RepoName,$BaseBranch,$PROwner,$PRBranch,$AuthToken,$PRTitle,$PRBody,$PRLabels,$OpenAsDraft,$UpdateExistingPullRequest)\n@{ body=$PRBody; draft=$OpenAsDraft; update=$UpdateExistingPullRequest } | ConvertTo-Json -Compress",
-    );
+    {
+      apiVersions: mismatched,
+      releasePlan: plannedVersion,
+      lookup: "existing",
+      existingLabel: true,
+      labelAction: "add",
+    },
+    {
+      apiVersions: matching,
+      releasePlan: plannedVersion,
+      lookup: "existing",
+      existingLabel: true,
+      labelAction: "remove",
+    },
+    { apiVersions: matching, releasePlan: plannedVersion, lookup: "existing" },
+    {
+      apiVersions: mismatched,
+      releasePlan: plannedVersion,
+      lookup: "failure",
+      labelAction: "add",
+    },
+    { apiVersions: matching, releasePlan: plannedVersion, lookup: "failure" },
+    { apiVersions: matching, releasePlan: "{}", lookup: "existing", existingLabel: true },
+    {
+      apiVersions: mismatched,
+      releasePlan: plannedVersion,
+      lookup: "existing",
+      complete: false,
+      existingLabel: true,
+    },
+  ])(
+    "submits a complete body even with optional metadata %j",
+    ({
+      apiVersions,
+      releasePlan,
+      lookup,
+      complete = apiVersions !== "invalid JSON",
+      labelAction = "none",
+      existingLabel = false,
+    }) => {
+      const sdkRoot = fs.mkdtempSync(path.join(os.tmpdir(), "sdk-pr-description-"));
+      temporaryDirectories.push(sdkRoot);
+      const commonScripts = path.join(sdkRoot, "eng/common/scripts");
+      fs.mkdirSync(commonScripts, { recursive: true });
+      fs.writeFileSync(
+        path.join(commonScripts, "Submit-PullRequest.ps1"),
+        "param($RepoOwner,$RepoName,$BaseBranch,$PROwner,$PRBranch,$AuthToken,$PRTitle,$PRBody,$PRLabels,$OpenAsDraft,$UpdateExistingPullRequest)\nWrite-Host '##vso[task.setvariable variable=Submitted.PullRequest.Number]123'\n@{ body=$PRBody; draft=$OpenAsDraft; update=$UpdateExistingPullRequest; token=$AuthToken } | ConvertTo-Json -Compress",
+      );
+      fs.writeFileSync(
+        path.join(commonScripts, "Invoke-GitHubAPI.ps1"),
+        `
+      function Get-GitHubPullRequests {
+        param($RepoOwner,$RepoName,$Head,$Base,$AuthToken)
+        Write-Host 'PR lookup called'
+        if ($env:PR_LOOKUP -eq 'failure') { throw 'lookup failed' }
+        if ($RepoOwner -ne 'azure' -or $RepoName -ne 'azure-sdk-for-example' -or $Head -ne 'azure:probe' -or $Base -ne 'main' -or $AuthToken -ne 'not-a-real-token') {
+          throw 'Unexpected PR lookup parameters'
+        }
+        # Mirror Invoke-RestMethod, which emits a JSON array response as a single object.
+        $pullRequests = @()
+        if ($env:PR_LOOKUP -eq 'existing') {
+          $pullRequests = @(@{ labels = @(@{ name = 'Mgmt' }) + @(if ($env:EXISTING_LABEL -eq 'true') { @{ name = 'spec-api-versions-changed' } }) })
+        }
+        Write-Output -NoEnumerate $pullRequests
+      }
+      `,
+      );
+      const pipeline: unknown = parse(
+        fs.readFileSync(
+          path.join(repoRoot, "eng/pipelines/templates/stages/archetype-spec-gen-sdk.yml"),
+          "utf8",
+        ),
+      );
+      const script = findPipelineScript(pipeline, "Create pull request");
+      expect(script).toBeDefined();
+      const macros: Record<string, string> = {
+        SpecRepoDirectory: repoRoot,
+        SdkRepoDirectory: sdkRoot,
+        SdkRepoName: "azure-sdk-for-example",
+        SdkRepoOwner: "azure",
+        SdkPullRequestSourceBranch: "probe",
+        PrTitle: "Probe",
+        "Build.DefinitionName": "SDK Generation",
+        "Build.BuildId": "42",
+        BuildFailedLabel: "",
+        OpenSdkPullRequestAsDraft: "true",
+      };
+      const expanded = script?.replace(/\$\(([^)]+)\)/g, (_match, name: string) => {
+        if (!(name in macros)) {
+          throw new Error(`Unexpected pipeline macro: ${name}`);
+        }
+        return macros[name];
+      });
+      const result = runPowerShell(
+        `
+      $ErrorActionPreference = 'Stop'
+      $output = @(& { ${expanded} } 6>&1)
+      @{
+        value = ($output | Where-Object { $_ -is [string] })
+        warnings = @($output | Where-Object { $_ -is [System.Management.Automation.InformationRecord] } | ForEach-Object { $_.ToString() })
+      } | ConvertTo-Json -Compress
+      `,
+        {
+          SDK_PR_CONFIG_TYPE: requiredParameters.ConfigType,
+          SDK_PR_CONFIG_PATH: requiredParameters.ConfigPath,
+          SDK_PR_SPEC_REPO_URL: requiredParameters.SpecRepoUrl,
+          SDK_PR_SPEC_COMMIT_SHA: requiredParameters.SpecCommitSha,
+          SDK_PR_PIPELINE_RUN: requiredParameters.PipelineRun,
+          SDK_PR_RELEASE_TYPE: "",
+          GENERATED_SDK_API_VERSIONS_JSON: apiVersions,
+          GENERATED_SDK_API_VERSIONS_COMPLETE: String(complete),
+          SDK_PR_GITHUB_TOKEN: "not-a-real-token",
+          RELEASE_PLAN_METADATA: releasePlan,
+          PR_LOOKUP: lookup,
+          EXISTING_LABEL: String(existingLabel),
+        },
+      );
+      const { value: submission, warnings } = scriptOutput(result);
+      const expected = scriptOutput(
+        render({
+          ApiVersionsJson: apiVersions,
+          ReleasePlanJson: releasePlan,
+          CompareApiVersions: true,
+          ApiVersionsComplete: complete,
+        }),
+      );
+      expect(JSON.parse(submission)).toEqual({
+        body: expected.value,
+        draft: true,
+        update: true,
+        token: "not-a-real-token",
+      });
+      expect(expected.value.includes("[!WARNING]")).toBe(apiVersions === mismatched && complete);
+      const removalCandidate =
+        apiVersions === matching && releasePlan === plannedVersion && complete;
+      expect(warnings.includes("PR lookup called")).toBe(removalCandidate);
+      expect(
+        warnings.includes(
+          "##vso[task.logissue type=warning]Could not read SDK PR labels; the spec-api-versions-changed label was not removed.",
+        ),
+      ).toBe(removalCandidate && lookup === "failure");
+      expect(warnings).toEqual(expect.arrayContaining(expected.warnings));
+      const signalPrefix = "##vso[task.setvariable variable=SpecApiVersionsChangedLabelAction]";
+      const signal = warnings.find(
+        (entry): entry is string => typeof entry === "string" && entry.startsWith(signalPrefix),
+      );
+      expect(signal).toBe(`${signalPrefix}${labelAction}`);
+      const submittedNumber = "##vso[task.setvariable variable=Submitted.PullRequest.Number]123";
+      expect(warnings.indexOf(submittedNumber)).toBeLessThan(warnings.indexOf(signal));
+
+      if (labelAction !== "none") {
+        const labelScript = findPipelineScript(pipeline, "Update API versions changed label");
+        expect(labelScript).toBeDefined();
+        const labelMacros: Record<string, string> = {
+          ...macros,
+          SdkRepoDirectory: repoRoot,
+          "Submitted.PullRequest.Number": "123",
+        };
+        const expandedLabelScript = labelScript?.replace(
+          /\$\(([^)]+)\)/g,
+          (_match, name: string) => {
+            if (!(name in labelMacros)) {
+              throw new Error(`Unexpected labeling macro: ${name}`);
+            }
+            return labelMacros[name];
+          },
+        );
+        const labelResult = runPowerShell(
+          `
+          $ErrorActionPreference = 'Stop'
+          $global:labelCalls = @()
+          function Invoke-RestMethod {
+            param($Method,$Uri,$Headers,$Body,$MaximumRetryCount)
+            $global:labelCalls += @{ method=$Method; uri=$Uri; payload=$(if ($Body) { $Body | ConvertFrom-Json } else { $null }); token=$Headers.Authorization }
+          }
+          ${expandedLabelScript}
+          ConvertTo-Json -InputObject @($global:labelCalls) -Compress -Depth 5
+          `,
+          { LABEL_ACTION: labelAction, SDK_PR_GITHUB_TOKEN: "not-a-real-token" },
+        );
+        expect(labelResult.stderr).toBe("");
+        expect(labelResult.status).toBe(0);
+        const labelUri =
+          "https://api.github.com/repos/azure/azure-sdk-for-example/issues/123/labels";
+        expect(JSON.parse(labelResult.stdout)).toEqual([
+          labelAction === "add"
+            ? {
+                method: "POST",
+                uri: labelUri,
+                payload: { labels: ["spec-api-versions-changed"] },
+                token: "bearer not-a-real-token",
+              }
+            : {
+                method: "DELETE",
+                uri: `${labelUri}/spec-api-versions-changed`,
+                payload: null,
+                token: "bearer not-a-real-token",
+              },
+        ]);
+      }
+    },
+  );
+
+  test("adds the auto-release label using the env-mapped token", () => {
     const pipeline: unknown = parse(
       fs.readFileSync(
         path.join(repoRoot, "eng/pipelines/templates/stages/archetype-spec-gen-sdk.yml"),
         "utf8",
       ),
     );
-    const script = findPipelineScript(pipeline, "Create pull request");
-    expect(script).toBeDefined();
+    const script = findPipelineScript(pipeline, "Add auto-release label");
     const macros: Record<string, string> = {
-      SpecRepoDirectory: repoRoot,
-      SdkRepoDirectory: sdkRoot,
+      SdkRepoDirectory: repoRoot,
       SdkRepoName: "azure-sdk-for-example",
-      SdkRepoOwner: "azure",
-      SdkPullRequestSourceBranch: "probe",
-      GH_TOKEN: "not-a-real-token",
-      PrTitle: "Probe",
-      "Build.DefinitionName": "SDK Generation",
-      "Build.BuildId": "42",
-      BuildFailedLabel: "",
-      OpenSdkPullRequestAsDraft: "true",
+      "Submitted.PullRequest.Number": "123",
     };
     const expanded = script?.replace(/\$\(([^)]+)\)/g, (_match, name: string) => {
       if (!(name in macros)) {
@@ -345,33 +557,123 @@ describe("SDK pull request description", () => {
     const result = runPowerShell(
       `
       $ErrorActionPreference = 'Stop'
-      $output = @(& { ${expanded} } 6>&1)
-      @{
-        value = ($output | Where-Object { $_ -is [string] })
-        warnings = @($output | Where-Object { $_ -is [System.Management.Automation.InformationRecord] } | ForEach-Object { $_.ToString() })
-      } | ConvertTo-Json -Compress
+      function Invoke-RestMethod {
+        param($Method,$Uri,$Headers,$Body,$MaximumRetryCount)
+        $global:labelCall = @{ method=$Method; uri=$Uri; payload=($Body | ConvertFrom-Json); token=$Headers.Authorization }
+      }
+      ${expanded}
+      $global:labelCall | ConvertTo-Json -Compress -Depth 5
       `,
-      {
-        SDK_PR_CONFIG_TYPE: requiredParameters.ConfigType,
-        SDK_PR_CONFIG_PATH: requiredParameters.ConfigPath,
-        SDK_PR_SPEC_REPO_URL: requiredParameters.SpecRepoUrl,
-        SDK_PR_SPEC_COMMIT_SHA: requiredParameters.SpecCommitSha,
-        SDK_PR_PIPELINE_RUN: requiredParameters.PipelineRun,
-        SDK_PR_RELEASE_TYPE: "",
-        GENERATED_SDK_API_VERSIONS_JSON: apiVersions,
-        RELEASE_PLAN_METADATA: releasePlan,
-      },
+      { SDK_PR_GITHUB_TOKEN: "not-a-real-token" },
     );
-    const { value: submission, warnings } = scriptOutput(result);
-    const expected = scriptOutput(
-      render({ ApiVersionsJson: apiVersions, ReleasePlanJson: releasePlan }),
-    );
-    expect(JSON.parse(submission)).toEqual({
-      body: expected.value,
-      draft: true,
-      update: true,
+    expect(result.stderr).toBe("");
+    expect(result.status).toBe(0);
+    expect(JSON.parse(result.stdout)).toEqual({
+      method: "POST",
+      uri: "https://api.github.com/repos/azure/azure-sdk-for-example/issues/123/labels",
+      payload: { labels: ["auto-release"] },
+      token: "bearer not-a-real-token",
     });
-    expect(warnings).toEqual(expected.warnings);
+  });
+});
+
+describe("API version release plan comparison", () => {
+  const warningTitle = "**Generated API versions do not match the release plan.**";
+  const versions = [
+    { version: "2026-06-01", namespace: "Microsoft.Network" },
+    { version: "2026-09-01-preview", namespace: "Microsoft.Network" },
+    { version: "2026-06-01", namespace: "Microsoft.Matching" },
+    { version: "2026-07-01" },
+  ];
+  function compare(
+    generated: unknown,
+    apiVersion: unknown,
+    options: Record<string, string | boolean> = {},
+  ) {
+    return scriptOutput(
+      render({
+        CompareApiVersions: true,
+        ApiVersionsComplete: true,
+        ApiVersionsJson: JSON.stringify(generated),
+        ReleasePlanJson: JSON.stringify({
+          url: "https://example.test/plans?releaseplan=99",
+          ...(apiVersion === undefined ? {} : { apiVersion }),
+        }),
+        ...options,
+      }),
+    );
+  }
+  function warningSection(body: string) {
+    return body
+      .split("<!-- azsdk-api-version-warning:v1:start -->")[1]
+      ?.split("<!-- azsdk-api-version-warning:v1:end -->")[0];
+  }
+
+  test.each([undefined, "", "  "])(
+    "skips silently without a release plan API version: %j",
+    (apiVersion) => {
+      const { value: body, warnings } = compare(versions, apiVersion);
+      expect(warnings).toEqual([]);
+      expect(body).not.toContain(warningTitle);
+      expect(body).not.toContain("azsdk-api-version-comparison");
+      expect(body.match(/\[!NOTE\]/g)).toHaveLength(1);
+    },
+  );
+
+  test("lists only namespaces whose generated versions differ, above the details", () => {
+    const { value: body, warnings } = compare(versions, " 2026-06-01 ");
+    expect(warnings).toEqual([]);
+    expect(
+      body.startsWith(
+        "<!-- azsdk-autopr-description:v1:start -->\n<!-- azsdk-api-version-warning:v1:start -->",
+      ),
+    ).toBe(true);
+    expect(body.indexOf(warningTitle)).toBeLessThan(body.indexOf("## SDK Generation Details"));
+    const section = warningSection(body);
+    expect(section).toContain("> The release plan API version is `2026-06-01`.");
+    expect(section).toContain("| Namespace | Generated API Versions |");
+    expect(section).toContain("| `Microsoft.Network` | `2026-06-01`<br>`2026-09-01-preview` |");
+    expect(section).toContain("| Namespace not reported | `2026-07-01` |");
+    expect(section).not.toContain("Microsoft.Matching");
+    expect(body.split("## SDK Generation Details")[1]).toContain("Microsoft.Matching");
+    expect(body.endsWith("<!-- azsdk-autopr-description:v1:end -->")).toBe(true);
+  });
+
+  test("matches the release plan version case-insensitively", () => {
+    const { value: body, warnings } = compare(
+      [{ version: "2026-09-01-Preview", namespace: "A" }],
+      "2026-09-01-preview",
+    );
+    expect(warnings).toEqual([]);
+    expect(body).not.toContain(warningTitle);
+  });
+
+  test.each<[string, Record<string, string | boolean>]>([
+    ["incomplete", { ApiVersionsComplete: false }],
+    ["malformed", { ApiVersionsJson: '[{"version":"x"},{"version":123}]' }],
+    ["empty", { ApiVersionsJson: "[]" }],
+  ])("skips with a pipeline warning for %s generated metadata", (_name, options) => {
+    const { value: body, warnings } = compare(versions, "2025-01-01", options);
+    expect(warnings).toContainEqual(
+      "##vso[task.logissue type=warning]API version comparison skipped: complete generated API version metadata is unavailable.",
+    );
+    expect(body).not.toContain(warningTitle);
+  });
+
+  test("skips with a pipeline warning for a non-string release plan API version", () => {
+    const { value: body, warnings } = compare(versions, 20250101);
+    expect(warnings).toEqual([
+      expect.stringContaining("The release plan API version must be a string"),
+    ]);
+    expect(body).not.toContain(warningTitle);
+    expect(body).toContain("[Release plan #99]");
+  });
+
+  test("escapes warning cells and the release plan version", () => {
+    const { value: body } = compare([{ version: "c``d", namespace: "A|`B\n<!--x-->" }], "a|b");
+    const section = warningSection(body);
+    expect(section).toContain("`a\\|b`");
+    expect(section).toContain("| ``A\\|`B <!--x-->`` | ```c``d``` |");
   });
 });
 
@@ -477,6 +779,7 @@ describe("release plan description metadata", () => {
     fields: Record<string, unknown>,
     asJson: boolean,
     lookupMode: "success" | "missing" | "throw" | "error" | "native-error" = "success",
+    apiSpecItems: unknown[] | "throw" = [],
   ) {
     return runPowerShell(
       `
@@ -489,6 +792,14 @@ describe("release plan description metadata", () => {
         param($Method,$Uri,$Headers,$Body,$ContentType,$MaximumRetryCount)
         if ($env:LOOKUP_MODE -eq 'throw') { throw 'DevOps REST lookup failed' }
         if ($env:LOOKUP_MODE -eq 'error') { Write-Error 'DevOps REST lookup failed'; return }
+        if ($Method -eq 'POST' -and $Body.Contains("[System.Parent] = 123 AND [System.WorkItemType] = 'API Spec'")) {
+          if ($env:API_SPEC_ITEMS -eq 'throw') { throw 'API Spec lookup failed' }
+          $count = (ConvertFrom-Json $env:API_SPEC_ITEMS -NoEnumerate).Count
+          return @{ workItems = @(for ($i = 0; $i -lt $count; $i++) { @{ id = 1000 + $i } }) }
+        }
+        if ($Method -eq 'GET' -and $Uri.Contains('&fields=System.Id,Custom.APISpecversion&')) {
+          return @{ value = @(ConvertFrom-Json $env:API_SPEC_ITEMS -AsHashtable | ForEach-Object { @{ fields = $_ } }) }
+        }
         if ($Method -eq 'POST' -and $Uri.StartsWith('https://dev.azure.com/azure-sdk/Release/_apis/wit/wiql/')) {
           if ($env:LOOKUP_MODE -eq 'missing') { return @{ workItems = @() } }
           return @{ workItems = @(@{ id = 123 }) }
@@ -513,9 +824,46 @@ describe("release plan description metadata", () => {
         PLAN_FIELDS: JSON.stringify(fields),
         AS_JSON: String(asJson),
         LOOKUP_MODE: lookupMode,
+        API_SPEC_ITEMS: apiSpecItems === "throw" ? "throw" : JSON.stringify(apiSpecItems),
       },
     );
   }
+
+  const planFields = {
+    "Custom.ReleasePlanID": 99,
+    "Custom.ReleasePlanSubmittedby": "submitter@example.test",
+  };
+  const planUrl =
+    "https://azsdk-releaseplan-dashboard-hveph5aqhhcfhtgu.westus-01.azurewebsites.net/?releaseplan=99";
+
+  test("adds the API version from the child API Spec work item", () => {
+    const { value, warnings } = scriptOutput(
+      getReleasePlan(planFields, true, "success", [
+        { "System.Id": 1000, "Custom.APISpecversion": " 2025-01-01-preview " },
+      ]),
+    );
+    expect(warnings).toEqual([]);
+    expect(JSON.parse(value)).toEqual({
+      url: planUrl,
+      submittedBy: "submitter@example.test",
+      apiVersion: "2025-01-01-preview",
+    });
+  });
+
+  test.each<[string, unknown[] | "throw", string | undefined]>([
+    ["an empty field", [{ "System.Id": 1000, "Custom.APISpecversion": "" }], undefined],
+    ["a missing child", [], undefined],
+    [
+      "multiple children",
+      [{ "Custom.APISpecversion": "2025-01-01" }, { "Custom.APISpecversion": "2026-01-01" }],
+      "multiple API Spec work items",
+    ],
+    ["a failed child lookup", "throw", "API Spec lookup failed"],
+  ])("omits the API version for %s but keeps the plan", (_name, items, warning) => {
+    const { value, warnings } = scriptOutput(getReleasePlan(planFields, true, "success", items));
+    expect(JSON.parse(value)).toEqual({ url: planUrl, submittedBy: "submitter@example.test" });
+    expect(warnings).toEqual(warning ? [expect.stringContaining(warning)] : []);
+  });
 
   test("returns structured dashboard metadata without confusing work-item and plan IDs", () => {
     const result = getReleasePlan(
@@ -534,6 +882,8 @@ describe("release plan description metadata", () => {
     const result = getReleasePlan(
       { "Custom.ReleasePlanID": 99, "Custom.ReleasePlanSubmittedby": "submitter@example.test" },
       false,
+      "success",
+      "throw",
     );
     const { value, warnings } = scriptOutput(result);
     expect(warnings).toEqual([]);
