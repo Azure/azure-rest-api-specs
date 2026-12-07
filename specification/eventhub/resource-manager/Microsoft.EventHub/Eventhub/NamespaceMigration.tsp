@@ -108,9 +108,9 @@ interface NamespaceMigrations {
   /**
    * Triggers a migration of the namespace to a new SKU across the specified target locations.
    */
-  @action("triggerSkuMigration")
-  triggerSkuMigration is ArmResourceActionNoResponseContentAsync<
-    EHNamespace,
+  @action("trigger")
+  trigger is ArmResourceActionNoResponseContentAsync<
+    NamespaceMigration,
     NamespaceMigrationConfiguration,
     LroHeaders = ArmCombinedLroHeaders &
       Azure.Core.Foundations.RetryAfterHeader,
@@ -120,9 +120,9 @@ interface NamespaceMigrations {
   /**
    * Terminates an in-progress namespace migration.
    */
-  @action("terminateSkuMigration")
-  terminateSkuMigration is ArmResourceActionNoResponseContentAsync<
-    EHNamespace,
+  @action("terminate")
+  terminate is ArmResourceActionNoResponseContentAsync<
+    NamespaceMigration,
     void,
     LroHeaders = ArmCombinedLroHeaders &
       Azure.Core.Foundations.RetryAfterHeader,
@@ -156,9 +156,9 @@ interface NamespaceMigrationReplicationLags {
   "The properties of the replication lag."
 );
 @@doc(
-  NamespaceMigrations.triggerSkuMigration::parameters.body,
+  NamespaceMigrations.trigger::parameters.body,
   "Parameters that describe the target SKU and locations for the namespace migration."
 );
-@@clientName(NamespaceMigrations.triggerSkuMigration::parameters.body,
+@@clientName(NamespaceMigrations.trigger::parameters.body,
   "parameters"
 );
