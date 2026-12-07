@@ -1197,7 +1197,9 @@ const rulesPri1TypeSpecSuppressions = [
         `of suppressions, their justifications, and source locations.`,
       ),
       paragraph(
-        `Reviewers: apply the ${labelBadge(TYPESPEC_SUPPRESSIONS_APPROVED_LABEL)} label after`,
+        `For management-plane PRs, only ARM API reviewers (\`arm-api-reviewers\`) may apply the`,
+        `${labelBadge(TYPESPEC_SUPPRESSIONS_APPROVED_LABEL)} label; for data-plane PRs, only`,
+        `Data-plane API reviewers (\`azure-data-plane-api-reviewers\`) may apply it after`,
         `confirming every justification is acceptable.`,
       ),
     ]),

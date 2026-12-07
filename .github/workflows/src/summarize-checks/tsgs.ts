@@ -51,7 +51,9 @@ export const specChangePoliciesTsg = paragraph(
 
 export const typeSpecSuppressionsTsg = paragraph(
   "This PR introduced TypeSpec suppressions that require review. Inspect the suppression details in the",
-  "**TypeSpec suppressions requiring review** comment on this PR and ask the appropriate reviewer to apply the",
+  "**TypeSpec suppressions requiring review** comment on this PR. For management-plane PRs, ask an ARM API",
+  "reviewer (`arm-api-reviewers`); for data-plane PRs, ask a Data-plane API reviewer",
+  "(`azure-data-plane-api-reviewers`) to apply the",
   `${labelBadge(TYPESPEC_SUPPRESSIONS_APPROVED_LABEL)} label. ${diagramTsg(1, true)}.`,
 );
 

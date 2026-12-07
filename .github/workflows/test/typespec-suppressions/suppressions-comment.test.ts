@@ -156,6 +156,10 @@ describe("renderSuppressionsCommentBody", () => {
 
     expect(body).toContain("## TypeSpec suppressions requiring review");
     expect(body).toContain("Suppressions are strongly discouraged");
+    expect(body).toContain("ARM API reviewers");
+    expect(body).toContain("arm-api-reviewers");
+    expect(body).toContain("Data-plane API reviewers");
+    expect(body).toContain("azure-data-plane-api-reviewers");
     expect(body).toContain("❌ Approval required — 1 suppression");
     // Source link text is the file name + line only (full path stays in the href).
     expect(body).toContain(
