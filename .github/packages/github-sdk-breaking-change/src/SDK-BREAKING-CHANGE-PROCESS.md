@@ -138,4 +138,24 @@ The SDK owner reviews and applies the proposed customization code to mitigate br
 or suppresses accepted breaking changes for the affected language. Once all breaking changes for
 that language have been mitigated or suppressed and the checks confirm that none remain, the
 language's row is removed from the **Next Steps to Merge** summary on its next refresh.
+
+### Daily collection
+
+The **SDK Breaking Change Collection** workflow runs daily at 06:00 UTC and can also be
+started manually. It selects open, closed, and merged PRs updated in the preceding 24 hours
+that currently have, or previously had, a `BreakingChange-<language>-Sdk` label.
+
+Download its `sdk-breaking-change-collection` artifact for JSON and Markdown reports containing
+the available analysis categories, suggested fixes, mitigation proposals, newly added
+`sdk-suppressions.yaml` entries, and actual TypeSpec customization diffs (including `client.tsp`).
+Artifacts are retained for 90 days. Collection is read-only; it does not apply mitigations,
+add suppressions, or generate SDKs.
+
+Final actions are evidence-based inferences: `suppress` requires an exact new suppression for
+the reported project, SDK language, package, and breaking change; `mitigate` requires a complete
+customization statement from the analysis to appear in the TypeSpec additions. Other cases
+remain `unknown`. These actions do not imply successful SDK validation or suppression approval.
+The 24-hour window selects PRs, while resolution evidence covers their full PR diff.
+Analysis comments overwritten by later runs and patches omitted by GitHub are explicitly
+reported as limitations; historical reports cannot always be reconstructed.
 ```
