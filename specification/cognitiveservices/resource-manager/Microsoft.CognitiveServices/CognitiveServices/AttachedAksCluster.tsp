@@ -85,6 +85,7 @@ interface AttachedAksClusters {
    * Lists lightweight AKS attachment summaries for the account.
    * Use GET on an individual attachment to retrieve its full status and bindings.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("AttachedAksClusters")
   list is ArmResourceListByParent<
     AttachedAksCluster,

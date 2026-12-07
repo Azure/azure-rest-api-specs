@@ -134,6 +134,7 @@ interface Configurations {
    * The configuration object for the specified cluster. This API is not recommended and might be removed in the future. Please consider using List configurations API instead.
    */
   #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing get response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   get is ArmResourceRead<
     Cluster,
     Response = ArmResponse<ClusterConfiguration>,
@@ -277,6 +278,7 @@ interface Extensions {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   create is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<
     Cluster,
     Request = Extension,
@@ -296,6 +298,7 @@ interface Extensions {
   /**
    * Gets the extension properties for the specified HDInsight cluster extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   get is ArmResourceRead<
     Cluster,
     Response = ArmResponse<ClusterMonitoringResponse>,
@@ -336,6 +339,7 @@ interface Extensions {
   /**
    * Gets the async operation status.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   getAzureAsyncOperationStatus is ArmResourceRead<
     Cluster,
     Response = ArmResponse<AsyncOperationResult>,
@@ -416,6 +420,7 @@ interface ScriptActions {
   /**
    * Gets the script execution detail for the given script execution ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("ScriptExecutionHistory")
   getExecutionDetail is ArmResourceRead<
     Cluster,

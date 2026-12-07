@@ -315,6 +315,7 @@ interface ExpressRouteCrossConnections {
   /**
    * Gets all peerings in a specified ExpressRouteCrossConnection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("ExpressRouteCrossConnectionPeerings")
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteCrossConnections/{crossConnectionName}/peerings")
@@ -348,6 +349,7 @@ interface ExpressRouteCrossConnections {
   /**
    * Gets the specified peering for the ExpressRouteCrossConnection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("ExpressRouteCrossConnectionPeerings")
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteCrossConnections/{crossConnectionName}/peerings/{peeringName}")
@@ -362,6 +364,7 @@ interface ExpressRouteCrossConnections {
    * Creates or updates a peering in the specified ExpressRouteCrossConnection.
    */
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request and resource response contracts for backward compatibility."
   @tag("ExpressRouteCrossConnectionPeerings")
   @put
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteCrossConnections/{crossConnectionName}/peerings/{peeringName}")
