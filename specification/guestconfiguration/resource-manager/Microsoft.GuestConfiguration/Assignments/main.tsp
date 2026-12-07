@@ -15,6 +15,7 @@ import "./models.tsp";
 import "./back-compatible.tsp";
 import "./GuestConfigurationAssignment.tsp";
 import "./routes.tsp";
+import "./Inventory.tsp";
 import "./client.tsp";
 
 using TypeSpec.Rest;
@@ -39,6 +40,12 @@ enum Versions {
    * The 2024-04-05 API version.
    */
   v2024_04_05: "2024-04-05",
+
+  /**
+   * The 2026-03-19-preview API version.
+   */
+  @Azure.Core.previewVersion
+  v2026_03_19_preview: "2026-03-19-preview",
 }
 
 interface Operations

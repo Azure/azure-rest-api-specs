@@ -36,6 +36,15 @@ modelerfour:
   flatten-models: false
 ```
 
+### Tag: package-2026-03-19-preview
+
+These settings apply only when `--tag=package-2026-03-19-preview` is specified on the command line.
+
+```yaml $(tag) == 'package-2026-03-19-preview'
+input-file:
+  - preview/2026-03-19-preview/guestconfiguration.json
+```
+
 ### Tag: package-2024-04-05
 
 These settings apply only when `--tag=package-2024-04-05` is specified on the command line.

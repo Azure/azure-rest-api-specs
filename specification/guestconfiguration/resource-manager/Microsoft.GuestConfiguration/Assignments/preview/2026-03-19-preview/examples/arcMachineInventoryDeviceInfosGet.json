@@ -1,0 +1,36 @@
+{
+  "operationId": "ArcMachineInventoryDeviceInfos_Get",
+  "title": "Get the device information of an Arc-enabled machine",
+  "parameters": {
+    "api-version": "2026-03-19-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myResourceGroup",
+    "machineName": "myArcMachine",
+    "deviceInfoName": "sample1"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.HybridCompute/machines/myArcMachine/providers/Microsoft.GuestConfiguration/deviceInfos/sample1",
+        "name": "sample1",
+        "type": "Microsoft.GuestConfiguration/deviceInfos",
+        "location": "sample-location",
+        "properties": {
+          "lastObservedAt": "2026-03-01T10:15:30Z",
+          "biosVersion": "1.0.0",
+          "biosReleaseDate": "2025-06-01T00:00:00Z",
+          "systemManufacturer": "Contoso Systems",
+          "systemProductName": "Contoso Server 1000"
+        },
+        "systemData": {
+          "createdBy": "user@contoso.com",
+          "createdByType": "User",
+          "createdAt": "2026-03-01T10:15:30Z",
+          "lastModifiedBy": "user@contoso.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-03-01T10:15:30Z"
+        }
+      }
+    }
+  }
+}

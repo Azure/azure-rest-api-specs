@@ -1,0 +1,36 @@
+{
+  "operationId": "ArcMachineInventoryFirmwareResources_Get",
+  "title": "Get a firmware resource of an Arc-enabled machine",
+  "parameters": {
+    "api-version": "2026-03-19-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myResourceGroup",
+    "machineName": "myArcMachine",
+    "firmwareResourceName": "sample1"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.HybridCompute/machines/myArcMachine/providers/Microsoft.GuestConfiguration/firmwareResources/sample1",
+        "name": "sample1",
+        "type": "Microsoft.GuestConfiguration/firmwareResources",
+        "location": "sample-location",
+        "properties": {
+          "lastObservedAt": "2026-03-01T10:15:30Z",
+          "firmwareClasses": [
+            "firmwareClasses-1",
+            "firmwareClasses-2"
+          ]
+        },
+        "systemData": {
+          "createdBy": "user@contoso.com",
+          "createdByType": "User",
+          "createdAt": "2026-03-01T10:15:30Z",
+          "lastModifiedBy": "user@contoso.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-03-01T10:15:30Z"
+        }
+      }
+    }
+  }
+}

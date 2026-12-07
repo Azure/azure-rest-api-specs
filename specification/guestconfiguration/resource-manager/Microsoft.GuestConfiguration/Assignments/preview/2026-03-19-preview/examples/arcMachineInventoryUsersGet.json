@@ -1,0 +1,44 @@
+{
+  "operationId": "ArcMachineInventoryUsers_Get",
+  "title": "Get a local user of an Arc-enabled machine",
+  "parameters": {
+    "api-version": "2026-03-19-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myResourceGroup",
+    "machineName": "myArcMachine",
+    "userName": "sample1"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.HybridCompute/machines/myArcMachine/providers/Microsoft.GuestConfiguration/users/sample1",
+        "name": "sample1",
+        "type": "Microsoft.GuestConfiguration/users",
+        "location": "sample-location",
+        "properties": {
+          "lastObservedAt": "2026-03-01T10:15:30Z",
+          "fullName": "Sample User",
+          "description": "Sample description.",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+          "domain": "CONTOSO",
+          "enabled": true,
+          "lockout": true,
+          "userPasswordChangePermission": true,
+          "passwordExpires": true,
+          "passwordExpiresInUTC": "2026-06-01T00:00:00Z",
+          "passwordLastSet": "2026-03-01T00:00:00Z",
+          "passwordRequired": true,
+          "accountExpires": "2027-01-01T00:00:00Z"
+        },
+        "systemData": {
+          "createdBy": "user@contoso.com",
+          "createdByType": "User",
+          "createdAt": "2026-03-01T10:15:30Z",
+          "lastModifiedBy": "user@contoso.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-03-01T10:15:30Z"
+        }
+      }
+    }
+  }
+}

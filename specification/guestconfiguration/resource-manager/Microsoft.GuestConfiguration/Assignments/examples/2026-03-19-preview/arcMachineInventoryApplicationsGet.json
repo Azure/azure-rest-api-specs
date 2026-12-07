@@ -1,0 +1,46 @@
+{
+  "operationId": "ArcMachineInventoryApplications_Get",
+  "title": "Get a application of an Arc-enabled machine",
+  "parameters": {
+    "api-version": "2026-03-19-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myResourceGroup",
+    "machineName": "myArcMachine",
+    "applicationName": "sample1"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.HybridCompute/machines/myArcMachine/providers/Microsoft.GuestConfiguration/applications/sample1",
+        "name": "sample1",
+        "type": "Microsoft.GuestConfiguration/applications",
+        "location": "sample-location",
+        "properties": {
+          "lastObservedAt": "2026-03-01T10:15:30Z",
+          "version": "1.2.3",
+          "publisher": "Contoso",
+          "architecture": "x64",
+          "applicationType": "Win32",
+          "displayName": "Contoso Sample",
+          "productCode": "{11111111-2222-3333-4444-555555555555}",
+          "packageCode": "{66666666-7777-8888-9999-000000000000}",
+          "description": "Sample description.",
+          "installDate": "2025-11-20T08:00:00Z",
+          "installLocation": "C:\\Program Files\\Contoso",
+          "installSource": "C:\\Installers",
+          "packageSource": "C:\\Packages",
+          "url": "https://www.contoso.com",
+          "uninstallString": "C:\\Program Files\\Contoso\\uninstall.exe"
+        },
+        "systemData": {
+          "createdBy": "user@contoso.com",
+          "createdByType": "User",
+          "createdAt": "2026-03-01T10:15:30Z",
+          "lastModifiedBy": "user@contoso.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-03-01T10:15:30Z"
+        }
+      }
+    }
+  }
+}

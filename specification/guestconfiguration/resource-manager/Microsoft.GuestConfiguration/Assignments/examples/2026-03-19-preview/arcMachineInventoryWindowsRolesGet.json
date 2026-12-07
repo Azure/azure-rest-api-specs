@@ -1,0 +1,45 @@
+{
+  "operationId": "ArcMachineInventoryWindowsRoles_Get",
+  "title": "Get a Windows role of an Arc-enabled machine",
+  "parameters": {
+    "api-version": "2026-03-19-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myResourceGroup",
+    "machineName": "myArcMachine",
+    "windowsRoleName": "sample1"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.HybridCompute/machines/myArcMachine/providers/Microsoft.GuestConfiguration/windowsRoles/sample1",
+        "name": "sample1",
+        "type": "Microsoft.GuestConfiguration/windowsRoles",
+        "location": "sample-location",
+        "properties": {
+          "lastObservedAt": "2026-03-01T10:15:30Z",
+          "displayName": "Contoso Sample",
+          "description": "Sample description.",
+          "installedState": "Installed",
+          "path": "Web Server (IIS)\\Web Server",
+          "parentRole": "Web-Server",
+          "dependsOn": [
+            "dependsOn-1",
+            "dependsOn-2"
+          ],
+          "subFeatures": [
+            "subFeatures-1",
+            "subFeatures-2"
+          ]
+        },
+        "systemData": {
+          "createdBy": "user@contoso.com",
+          "createdByType": "User",
+          "createdAt": "2026-03-01T10:15:30Z",
+          "lastModifiedBy": "user@contoso.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-03-01T10:15:30Z"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "operationId": "GuestConfigurationHCRPAssignments_Get",
+  "title": "Get a undefined of an Arc-enabled machine",
+  "parameters": {
+    "api-version": "2026-03-19-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myResourceGroup",
+    "machineName": "myArcMachine",
+    "guestConfigurationAssignmentName": "sample1"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.HybridCompute/machines/myArcMachine/providers/Microsoft.GuestConfiguration/guestConfigurationAssignments/sample1",
+        "name": "sample1",
+        "type": "Microsoft.GuestConfiguration/guestConfigurationAssignments",
+        "location": "sample-location",
+        "properties": {
+          "targetResourceId": "sample-targetResourceId",
+          "guestConfiguration": {
+            "kind": "sample-kind",
+            "name": "sample-name",
+            "version": "1.2.3",
+            "contentUri": "sample-contentUri",
+            "contentHash": "sample-contentHash",
+            "contentManagedIdentity": "sample-contentManagedIdentity",
+            "assignmentType": "sample-assignmentType",
+            "assignmentSource": "sample-assignmentSource",
+            "contentType": "sample-contentType",
+            "configurationParameter": [
+              "configurationParameter-1",
+              "configurationParameter-2"
+            ],
+            "configurationProtectedParameter": [
+              "configurationProtectedParameter-1",
+              "configurationProtectedParameter-2"
+            ],
+            "configurationSetting": {
+              "configurationMode": "sample-configurationMode",
+              "allowModuleOverwrite": true,
+              "actionAfterReboot": "sample-actionAfterReboot",
+              "refreshFrequencyMins": "sample-refreshFrequencyMins",
+              "rebootIfNeeded": true,
+              "configurationModeFrequencyMins": "sample-configurationModeFrequencyMins"
+            }
+          },
+          "complianceStatus": "sample-complianceStatus",
+          "lastComplianceStatusChecked": "sample-lastComplianceStatusChecked",
+          "latestReportId": "sample-latestReportId",
+          "parameterHash": "sample-parameterHash",
+          "latestAssignmentReport": {
+            "id": "sample-id",
+            "reportId": "sample-reportId",
+            "assignment": {
+              "name": "sample-name",
+              "configuration": {
+                "name": "sample-name",
+                "version": "1.2.3"
+              }
+            },
+            "vm": {
+              "id": "sample-id",
+              "uuid": "sample-uuid"
+            },
+            "startTime": "sample-startTime",
+            "endTime": "sample-endTime",
+            "complianceStatus": "sample-complianceStatus",
+            "operationType": "sample-operationType",
+            "resources": [
+              "resources-1",
+              "resources-2"
+            ]
+          },
+          "context": "sample-context",
+          "assignmentHash": "sample-assignmentHash",
+          "provisioningState": "sample-provisioningState",
+          "resourceType": "sample-resourceType",
+          "vmssVMList": [
+            "vmssVMList-1",
+            "vmssVMList-2"
+          ]
+        },
+        "systemData": {
+          "createdBy": "user@contoso.com",
+          "createdByType": "User",
+          "createdAt": "2026-03-01T10:15:30Z",
+          "lastModifiedBy": "user@contoso.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-03-01T10:15:30Z"
+        }
+      }
+    }
+  }
+}
