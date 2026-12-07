@@ -727,6 +727,64 @@ describe("ARM review label handoff", () => {
       }
     });
 
+    it("fails closed when a cancelled TypeSpec Suppressions run coincides with an existing approval label", async () => {
+      const github = createMockGithub();
+      const core = createMockCore();
+      github.rest.pulls.get.mockResolvedValue({
+        data: {
+          state: "open",
+          head: { sha: fullGitSha },
+          base: { ref: "main", repo: { private: false } },
+          draft: false,
+          labels: [{ name: "typespec-suppressions-approved" }],
+        },
+      });
+      github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+        data: {
+          workflow_runs: [
+            {
+              id: 750,
+              name: "TypeSpec Suppressions - Analyze Code",
+              event: "pull_request",
+              status: "completed",
+              conclusion: "cancelled",
+              updated_at: "2026-01-01T00:00:00Z",
+              html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/750",
+            },
+          ],
+        },
+      });
+      github.rest.issues.createComment.mockResolvedValue({ data: { id: 10 } });
+
+      const context = {
+        eventName: "workflow_run",
+        runId: 999,
+        repo: { owner: "Azure", repo: "azure-rest-api-specs" },
+        payload: {
+          action: "completed",
+          workflow_run: {
+            id: 750,
+            name: "TypeSpec Suppressions - Analyze Code",
+            event: "pull_request",
+            head_sha: fullGitSha,
+            conclusion: "cancelled",
+            pull_requests: [{ number: 123 }],
+            repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+          },
+        },
+      } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
+
+      await summarizeChecks({ github, core, context });
+
+      // Must NOT turn green via the unverified approval label.
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({
+          context: "TypeSpec Suppressions",
+          state: "failure",
+        }),
+      );
+    });
+
     it("keeps publishing statuses, ARM signoff signal, and Next Steps when breaking-change label or sibling status writes fail", async () => {
       const github = createMockGithub();
       const core = createMockCore();
