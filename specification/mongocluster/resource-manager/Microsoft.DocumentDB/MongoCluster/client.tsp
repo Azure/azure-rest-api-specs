@@ -115,6 +115,11 @@ using Microsoft.DocumentDB;
 @@clientName(DatabaseRole, "MongoClusterDatabaseRole", "csharp");
 @@clientName(NetworkBypassMode, "MongoClusterNetworkBypassMode", "csharp");
 @@clientName(
+  ServiceManagedFailoverMode,
+  "MongoClusterServiceManagedFailoverMode",
+  "csharp"
+);
+@@clientName(
   EntraIdentityProvider,
   "MongoClusterEntraIdentityProvider",
   "csharp"
@@ -161,11 +166,11 @@ namespace Azure.ResourceManager.Models {
 
 @@clientName(
   FirewallRuleProperties.startIpAddress,
-  "$DO_NOT_NORMALIZE$startIpAddress",
+  exact("startIpAddress"),
   "javascript"
 );
 @@clientName(
   FirewallRuleProperties.endIpAddress,
-  "$DO_NOT_NORMALIZE$endIpAddress",
+  exact("endIpAddress"),
   "javascript"
 );

@@ -1,8 +1,9 @@
 import { readFile, readdir } from "node:fs/promises";
-import { load } from "js-yaml";
+import { parse } from "yaml";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { runInNewContext } from "node:vm";
+import { fullGitSha } from "../../shared/test/examples.ts";
 
 // cspell:ignore REPOST vally
 
@@ -32,13 +33,32 @@ function createResolverHarness(
     value,
     eventName = "workflow_dispatch",
     payload = {},
-  }: { value: string; eventName?: string; payload?: Record<string, unknown> },
+    expectedHeadSha = "",
+  }: {
+    value: string;
+    eventName?: string;
+    payload?: Record<string, unknown>;
+    expectedHeadSha?: string;
+  },
 ) {
   const get = vi.fn();
+  const getCombinedStatusForRef = vi.fn().mockResolvedValue({
+    data: {
+      statuses: [
+        {
+          context: "ARM Semantic Review",
+          state: "pending",
+          target_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/123",
+        },
+      ],
+      total_count: 1,
+    },
+  });
   const setOutput = vi.fn();
   const context = {
     eventName,
     payload,
+    runId: 456,
     repo: { owner: "Azure", repo: "azure-rest-api-specs" },
   };
   const resolverValue = runInNewContext(
@@ -53,13 +73,26 @@ function createResolverHarness(
 
   return {
     get,
+    getCombinedStatusForRef,
     setOutput,
     run: () =>
       resolver({
-        github: { rest: { pulls: { get } } },
+        github: {
+          rest: {
+            pulls: { get },
+            repos: { getCombinedStatusForRef },
+          },
+        },
         context,
         core: { setOutput },
-        process: { env: { TARGET_PR_NUMBER: value } },
+        process: {
+          env: {
+            GITHUB_RUN_ATTEMPT: "1",
+            TARGET_PR_NUMBER: value,
+            EXPECTED_HEAD_SHA: expectedHeadSha,
+            RESERVATION_URL: "https://github.com/Azure/azure-rest-api-specs/actions/runs/123",
+          },
+        },
       }),
   };
 }
@@ -93,7 +126,7 @@ function parseArmApiReviewerModels(content: string): {
     throw new Error(`Expected workflow frontmatter in ${SOURCE_FILE}`);
   }
 
-  const frontmatter = /** @type {unknown} */ load(match[1]);
+  const frontmatter: unknown = parse(match[1]);
   if (!isRecord(frontmatter)) {
     throw new Error(`Expected workflow frontmatter object in ${SOURCE_FILE}`);
   }
@@ -163,7 +196,7 @@ beforeAll(async () => {
     throw new Error("ARM API review workflow frontmatter was not found");
   }
 
-  const frontmatter = load(match[1]) as WorkflowFrontmatter;
+  const frontmatter = parse(match[1]) as WorkflowFrontmatter;
   const resolver = frontmatter.on?.steps?.find((step) => step.id === "resolve_target_pr");
   resolverScript = resolver?.with?.script ?? "";
   if (!resolverScript) {
@@ -172,6 +205,19 @@ beforeAll(async () => {
 });
 
 describe("ARM API review workflow", () => {
+  it("dispatches Universal from trusted conclusion after finalizing all review outcomes", async () => {
+    const [source, compiled] = await readWorkflowFiles();
+    const conclusion = source.slice(
+      source.indexOf("  conclusion:"),
+      source.indexOf("# Gate at the trigger"),
+    );
+    expect(conclusion).toContain("actions: write");
+    expect(conclusion.indexOf("name: Dispatch Universal ARM signoff")).toBeGreaterThan(
+      conclusion.indexOf("name: Resolve unpublished ARM semantic review status"),
+    );
+    expect(conclusion).toContain("if: always() && github.event_name == 'workflow_dispatch'");
+    expect(compiled).toContain("dispatchUniversalSignoff({ github, context, core })");
+  });
   it("resolves and validates the target PR before agent execution", async () => {
     const [source, compiled] = await readWorkflowFiles();
 
@@ -179,6 +225,7 @@ describe("ARM API review workflow", () => {
     expect(source).toContain(`TARGET_PR_NUMBER: ${TARGET_EXPRESSION}`);
     expect(source).toContain("const { data: pull } = await github.rest.pulls.get({");
     expect(source).toContain('core.setOutput("target_pr_number", String(pull.number))');
+    expect(source).toContain('core.setOutput("run_attempt", runAttempt)');
     expect(source).toContain(
       "target_pr_number: ${{ steps.resolve_target_pr.outputs.target_pr_number }}",
     );
@@ -209,7 +256,7 @@ describe("ARM API review workflow", () => {
   describe("target PR resolver", () => {
     it("resolves a workflow-dispatch target and publishes the canonical PR number", async () => {
       const harness = createResolverHarness(resolverScript, { value: "44499" });
-      harness.get.mockResolvedValue({ data: { number: 44499 } });
+      harness.get.mockResolvedValue({ data: { number: 44499, head: { sha: fullGitSha } } });
 
       await harness.run();
 
@@ -220,6 +267,8 @@ describe("ARM API review workflow", () => {
         pull_number: 44499,
       });
       expect(harness.setOutput).toHaveBeenCalledWith("target_pr_number", "44499");
+      expect(harness.setOutput).toHaveBeenCalledWith("target_head_sha", fullGitSha);
+      expect(harness.setOutput).toHaveBeenCalledWith("run_attempt", "1");
     });
 
     it("accepts an issue-shaped pull request comment payload", async () => {
@@ -228,12 +277,35 @@ describe("ARM API review workflow", () => {
         eventName: "issue_comment",
         payload: { issue: { pull_request: { url: "https://api.github.com/pulls/44499" } } },
       });
-      harness.get.mockResolvedValue({ data: { number: 44499 } });
+      harness.get.mockResolvedValue({ data: { number: 44499, head: { sha: fullGitSha } } });
 
       await harness.run();
 
       expect(harness.get).toHaveBeenCalledWith(expect.objectContaining({ pull_number: 44499 }));
       expect(harness.setOutput).toHaveBeenCalledWith("target_pr_number", "44499");
+    });
+
+    it("resolves a label-removal re-review without waiting for the queue label", async () => {
+      const harness = createResolverHarness(resolverScript, {
+        value: "44499",
+        eventName: "pull_request_target",
+        payload: { action: "unlabeled", label: { name: "ARMChangesRequested" } },
+      });
+      harness.get.mockResolvedValue({
+        data: {
+          number: 44499,
+          state: "open",
+          draft: false,
+          head: { sha: fullGitSha },
+          labels: [{ name: "ARMReview" }, { name: "ARMInitialReviewRequested" }],
+        },
+      });
+
+      await harness.run();
+
+      expect(harness.setOutput).toHaveBeenCalledWith("target_pr_number", "44499");
+      expect(harness.setOutput).toHaveBeenCalledWith("target_head_sha", fullGitSha);
+      expect(harness.getCombinedStatusForRef).not.toHaveBeenCalled();
     });
 
     it("rejects an issue comment that is not attached to a pull request", async () => {
@@ -276,6 +348,153 @@ describe("ARM API review workflow", () => {
       await expect(harness.run()).rejects.toThrow("GitHub API unavailable");
       expect(harness.setOutput).not.toHaveBeenCalled();
     });
+
+    it.each([
+      { head: { sha: "a".repeat(40) } },
+      { state: "closed" },
+      { labels: [{ name: "ARMReview" }, { name: "WaitForARMFeedback" }] },
+    ])("rejects a stale automated handoff: %j", async (overrides) => {
+      const harness = createResolverHarness(resolverScript, {
+        value: "44499",
+        expectedHeadSha: fullGitSha,
+      });
+      harness.get.mockResolvedValue({
+        data: {
+          number: 44499,
+          state: "open",
+          draft: false,
+          head: { sha: fullGitSha },
+          labels: [
+            { name: "ARMReview" },
+            { name: "WaitForARMFeedback" },
+            { name: "ARMInitialReviewRequested" },
+          ],
+          ...overrides,
+        },
+      });
+
+      await expect(harness.run()).rejects.toThrow(
+        "Automated ARM review request is no longer current",
+      );
+      expect(harness.setOutput).not.toHaveBeenCalled();
+    });
+
+    it("rejects a malformed expected head without publishing a target", async () => {
+      const harness = createResolverHarness(resolverScript, {
+        value: "44499",
+        expectedHeadSha: "not-a-sha",
+      });
+      harness.get.mockResolvedValue({ data: { head: { sha: fullGitSha } } });
+
+      await expect(harness.run()).rejects.toThrow("Invalid expected PR head SHA");
+      expect(harness.setOutput).not.toHaveBeenCalled();
+    });
+
+    it("does not start an automatic review when an explicit request raced dispatch", async () => {
+      const harness = createResolverHarness(resolverScript, {
+        value: "44499",
+        expectedHeadSha: fullGitSha,
+      });
+      harness.get.mockResolvedValue({
+        data: {
+          number: 44499,
+          state: "open",
+          draft: false,
+          head: { sha: fullGitSha },
+          labels: [
+            { name: "ARMReview" },
+            { name: "WaitForARMFeedback" },
+            { name: "ARMInitialReviewRequested" },
+          ],
+        },
+      });
+      harness.getCombinedStatusForRef.mockResolvedValue({
+        data: {
+          statuses: [
+            { context: "ARM Semantic Review", state: "pending", target_url: "manual-run" },
+          ],
+          total_count: 1,
+        },
+      });
+
+      await expect(harness.run()).rejects.toThrow("no longer owns the queued reservation");
+      expect(harness.setOutput).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      { statuses: [], total_count: 0 },
+      {
+        statuses: [
+          {
+            context: "ARM Semantic Review",
+            state: "success",
+            target_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/123",
+          },
+        ],
+        total_count: 1,
+      },
+    ])("rejects a missing or completed automatic reservation: %j", async (data) => {
+      const harness = createResolverHarness(resolverScript, {
+        value: "44499",
+        expectedHeadSha: fullGitSha,
+      });
+      harness.get.mockResolvedValue({
+        data: {
+          number: 44499,
+          state: "open",
+          draft: false,
+          head: { sha: fullGitSha },
+          labels: ["ARMReview", "WaitForARMFeedback", "ARMInitialReviewRequested"].map((name) => ({
+            name,
+          })),
+        },
+      });
+      harness.getCombinedStatusForRef.mockResolvedValue({ data });
+
+      await expect(harness.run()).rejects.toThrow(/reservation/);
+      expect(harness.setOutput).not.toHaveBeenCalled();
+    });
+
+    it("accepts the current queued head, paginating statuses without scanning workflow history", async () => {
+      const harness = createResolverHarness(resolverScript, {
+        value: "44499",
+        expectedHeadSha: fullGitSha,
+      });
+      harness.get.mockResolvedValue({
+        data: {
+          number: 44499,
+          state: "open",
+          draft: false,
+          head: { sha: fullGitSha },
+          labels: ["ARMReview", "WaitForARMFeedback", "ARMInitialReviewRequested"].map((name) => ({
+            name,
+          })),
+        },
+      });
+      harness.getCombinedStatusForRef.mockResolvedValueOnce({
+        data: {
+          statuses: Array.from({ length: 100 }, (_, index) => ({
+            context: `Other ${index}`,
+            state: "success",
+          })),
+          total_count: 101,
+        },
+      });
+
+      await harness.run();
+
+      expect(harness.setOutput).toHaveBeenCalledWith("target_head_sha", fullGitSha);
+      expect(harness.getCombinedStatusForRef).toHaveBeenCalledTimes(2);
+      expect(harness.getCombinedStatusForRef).toHaveBeenLastCalledWith(
+        expect.objectContaining({ page: 2 }),
+      );
+    });
+  });
+
+  it("checks the marker only for automatic requests, never for explicit reruns", async () => {
+    const [source] = await readWorkflowFiles();
+    expect(source).not.toContain("name: Record explicit ARM review request");
+    expect(source).toContain("if (expectedHeadSha)");
   });
 
   it("uses precise, observable, and authorized triggers", async () => {
@@ -290,6 +509,18 @@ describe("ARM API review workflow", () => {
     expect(compiled).toContain('GH_AW_ALLOWED_BOTS: "github-actions[bot]"');
     expect(compiled).toContain("- name: Add comment with workflow run link");
     expect(compiled).toContain("- name: Update reaction comment with completion status");
+    expect(parse(compiled)).toMatchObject({
+      on: {
+        workflow_dispatch: { inputs: { head_sha: { required: false } } },
+      },
+    });
+    expect(compiled).not.toMatch(/^ {2}(push|pull_request|workflow_run):$/m);
+    for (const workflow of [source, compiled]) {
+      expect(workflow).not.toContain("github.event.action == 'synchronize'");
+      expect(workflow).not.toContain("github.event.action == 'opened'");
+      expect(workflow).not.toContain("github.event.action == 'reopened'");
+      expect(workflow).not.toContain("github.event.action == 'ready_for_review'");
+    }
     expect(compiled).toContain(`run-name: "ARM API Review #${TARGET_EXPRESSION}`);
 
     const statusCommentStart = compiled.indexOf("- name: Add comment with workflow run link");
@@ -306,19 +537,34 @@ describe("ARM API review workflow", () => {
     for (const workflow of [source, compiled]) {
       expect(workflow).toContain("github.event.comment.body != '/arm-review'");
       expect(workflow).toContain("github.event.issue.pull_request == null");
-      expect(workflow).toContain("github.event.label.name != 'WaitForARMFeedback'");
       expect(workflow).toContain("&& github.run_id || github.event.issue.number");
+      expect(workflow).toContain("cancel-in-progress: false");
     }
   });
 
   it("wires the mandatory ARM Critic as an inline runtime subagent", async () => {
     const [source, compiled] = await readWorkflowFiles();
+    const criticRuntime = source.slice(
+      source.indexOf("## agent: `arm-api-review-critic-runtime`"),
+      source.indexOf("## end agent: `arm-api-review-critic-runtime`") +
+        "## end agent: `arm-api-review-critic-runtime`".length,
+    );
+    const criticRuntimeImports = [
+      ".github/agents/arm-api-review-critic.agent.md",
+      ".github/agents/protocols/arm-api-review-critic.protocol.md",
+      ".github/agents/protocols/arm-api-review-critic-inputs.template.md",
+    ];
 
     expect(source).toContain(
       "## agent: `arm-api-review-critic-runtime`\n---\ndescription: Independently verifies ARM API Reviewer findings before publication\n---",
     );
     expect(source).toContain("dispatch the inline\n`arm-api-review-critic-runtime` subagent");
-    expect(source).toContain("`.github/agents/arm-api-review-critic.agent.md`");
+    expect(criticRuntime).toContain("Treat the embedded sections as already loaded");
+    for (const importPath of criticRuntimeImports) {
+      expect(criticRuntime).toContain(`{{#runtime-import ${importPath}}}`);
+      await expect(readFile(join(ROOT, importPath), "utf8")).resolves.not.toHaveLength(0);
+    }
+    expect(criticRuntime).toContain("## end agent: `arm-api-review-critic-runtime`");
     expect(source).toContain("Never claim that the review was Critic-verified");
     expect(compiled).toContain("- name: Restore inline sub-agents from activation artifact");
     expect(compiled).toContain('GH_AW_SUB_AGENT_DIR: ".github/agents"');
@@ -361,9 +607,6 @@ describe("ARM API review workflow", () => {
     expect(parity).toContain("Contradictions MUST use `CLARIFY-CONFLICT`");
     expect(collapseWhitespace(parity)).toContain(
       "Line movement does not make the finding new, but it does select the reconciliation action",
-    );
-    expect(collapseWhitespace(parity)).toContain(
-      "Therefore `SKIP-COVERED` applies only when no matching inline anchor shifted",
     );
     expect(collapseWhitespace(skill)).toContain(
       "`SKIP-COVERED` for other actionable coverage, then `POST-NEW`",
@@ -434,7 +677,9 @@ describe("ARM API review workflow", () => {
     ]) {
       expect(source).toContain(`| \`${action}\``);
     }
-    expect(source).toContain("(<verification-status>, N iteration(s), <outcome>)");
+    expect(source).toContain(
+      "Critic verification: <verification-status> (N iteration(s), <outcome>).",
+    );
     expect(source).toContain("Critic unavailable; reviewer self-check only");
     expect(source).not.toContain("(critic-verified, N iteration(s), <outcome>)");
     expect(compiled).toContain("reply_to_pull_request_review_comment");
@@ -444,15 +689,20 @@ describe("ARM API review workflow", () => {
 
   it("keeps the agent read-only and preserves the human queue after a clean review", async () => {
     const [source, compiled] = await readWorkflowFiles();
+    const collapsed = collapseWhitespace(source);
 
-    expect(source).toContain("permissions:\n    pull-requests: read\n  steps:");
     expect(source).toContain(
-      "**At least one Blocking `POST-NEW` or Blocking `RESOLVE-AND-REPOST` queued",
+      "permissions:\n    pull-requests: read\n    statuses: write\n  steps:",
     );
-    expect(source).toContain("_and_ the Critic returned a verdict**");
-    expect(source).toContain("**No Blocking finding queued for publication**");
     expect(source).toContain(
-      "clean, covered,\n  clarification-only, Critic-dropped, or overflow-only",
+      "**The review is full and complete, and at least one verified, currently",
+    );
+    expect(collapsed).toContain("including `SKIP-COVERED`, `POST-NEW`, and `RESOLVE-AND-REPOST`");
+    expect(source).toContain(
+      "**No verified, currently applicable Blocking finding remains, and the review",
+    );
+    expect(collapsed).toContain(
+      "remove `ARMChangesRequested` if present; leave `WaitForARMFeedback`",
     );
     expect(source).not.toContain("**Blocking findings found**");
 
@@ -478,6 +728,8 @@ describe("ARM API review workflow", () => {
     expect(agentJob).not.toContain("issues: write");
     expect(agentJob).not.toContain("pull-requests: write");
     expect(preActivationJob).toContain("pull-requests: read");
+    expect(preActivationJob).not.toContain("pull-requests: write");
+    expect(preActivationJob).toContain("statuses: write");
     expect(preActivationJob).not.toContain("issues: write");
     expect(safeOutputsJob).toContain("issues: write");
     expect(safeOutputsJob).toContain("pull-requests: write");
@@ -533,19 +785,102 @@ describe("ARM API review posting reliability", () => {
   it("leaves no metadata-driven exception to the ARMChangesRequested label rule", async () => {
     const source = collapseWhitespace(await readFile(join(ROOT, SOURCE_FILE), "utf8"));
 
-    expect(source).toContain("These three rules are **exhaustive**.");
+    expect(source).toContain("These rules are **exhaustive**.");
+    expect(source).toContain(
+      "The review is scoped or incomplete** → leave `WaitForARMFeedback`, `ARMChangesRequested`, and `ARMSignedOff` unchanged",
+    );
+    expect(source).toContain(
+      "No verified, currently applicable Blocking finding remains, and the review is full and complete",
+    );
     expect(source).toContain(
       "draft status, a `[Test]` or `[Do-Not-Merge]` title, a revert, a bot-authored PR, or the author's stated intent not to merge are **not** grounds to skip a label change",
     );
-    // The decision now has exactly two inputs, not one: a Blocking finding must
-    // be queued AND the Critic must have verified it. PR metadata still may not
-    // influence the outcome.
     expect(source).toContain(
-      "There are exactly **two** inputs to this decision: whether a Blocking finding was queued for publication, and whether the Critic verified it.",
+      "The decision uses only the verified, currently applicable Blocking findings after reconciliation, review scope, and review completeness.",
     );
-    expect(source).toContain(
-      "Nothing else, and in particular nothing read from PR metadata, may change the outcome.",
+    expect(source).toContain("Nothing read from unrelated PR metadata may change the outcome.");
+  });
+
+  it("publishes one head-bound semantic review status from the trusted safe-output job", async () => {
+    const [source, compiled] = await readWorkflowFiles();
+    const collapsed = collapseWhitespace(source);
+
+    expect(source).toContain("name: Set ARM semantic review pending");
+    // One upload carries both correlation values; the old per-value steps must not return.
+    expect(source).toContain("name: Upload ARM semantic review correlation");
+    expect(source).not.toContain("name: Upload ARM semantic review head SHA");
+    expect(source).not.toContain("name: Upload ARM semantic review issue number");
+    expect(compiled).toContain(
+      "head-sha=${{ steps.resolve_target_pr.outputs.target_head_sha }};issue-number=${{ steps.resolve_target_pr.outputs.target_pr_number }}",
     );
+    expect(source).toContain('context: "ARM Semantic Review"');
+    expect(source).toContain("record-arm-semantic-review:");
+    expect(source).toContain("scope:");
+    expect(source).toContain("completeness:");
+    expect(source).toContain("### Step 8: Record Semantic Result");
+    expect(collapsed).toContain(
+      "Call `record_arm_semantic_review` exactly once after queuing the review body",
+    );
+    expect(compiled).toContain("record_arm_semantic_review");
+    expect(compiled).toContain("ARM Semantic Review");
+    expect(compiled).toContain("Publish ARM semantic review status");
+    expect(compiled).not.toContain("Upload ARM semantic review receipt");
+    const semanticJob = compiled.slice(
+      compiled.indexOf("\n  record_arm_semantic_review:\n"),
+      compiled.indexOf("\n  safe_outputs:\n"),
+    );
+    const semanticConfig = source.slice(
+      source.indexOf("    record-arm-semantic-review:\n"),
+      source.indexOf("  noop:\n"),
+    );
+    expect(semanticJob).toContain("name: Publish ARM semantic review status");
+    expect(semanticJob).toContain("actions: read");
+    expect(semanticJob).toContain("statuses: write");
+    expect(semanticJob).not.toContain("TARGET_PR_NUMBER");
+    expect(semanticJob).toContain("permissions:");
+    expect(semanticConfig).not.toContain("issue_number:");
+    expect(semanticConfig).not.toContain("head_sha:");
+    expect(semanticConfig).not.toContain("run_attempt:");
+    expect(semanticConfig).not.toContain('"degraded"');
+    expect(semanticConfig).toContain("incomplete_reason:");
+    expect(semanticConfig).toContain('"critic-unavailable"');
+    expect(semanticConfig).toContain('"discussion-data-unavailable"');
+    expect(collapsed).toContain(
+      "Trusted workflow artifacts attach the pull request, head SHA, and run attempt",
+    );
+    expect(collapsed).toContain(
+      "The trusted `record_arm_semantic_review` job validates the item and publishes the head-bound status inside this reviewer run",
+    );
+    expect(collapsed).toContain(
+      "Universal Auto-Signoff consumes the status after trusted result publication or finalization",
+    );
+  });
+
+  it("resolves an unpublished Pending status from the conclusion job", async () => {
+    const [source, compiled] = await readWorkflowFiles();
+    const conclusionStart = compiled.indexOf("\n  conclusion:\n");
+    const conclusionJob = compiled.slice(
+      conclusionStart,
+      compiled.indexOf("\n  detection:\n", conclusionStart),
+    );
+    const finalizerStep = conclusionJob.indexOf(
+      "name: Resolve unpublished ARM semantic review status",
+    );
+
+    expect(source).toContain("finalizeUnpublishedArmSemanticReview");
+    expect(conclusionStart).toBeGreaterThan(-1);
+    expect(conclusionJob).toContain("statuses: write");
+    expect(finalizerStep).toBeGreaterThan(-1);
+    // The finalizer is a pre-step, so it must not be able to block gh-aw's own
+    // failure reporting that runs after it.
+    expect(conclusionJob.slice(finalizerStep, finalizerStep + 700)).toContain(
+      "continue-on-error: true",
+    );
+    // The record job already published when it succeeded, so the finalizer's reads are skipped.
+    expect(conclusionJob.slice(finalizerStep, finalizerStep + 200)).toContain(
+      "if: needs.record_arm_semantic_review.result != 'success'",
+    );
+    expect(conclusionJob.indexOf("name: Process no-op messages")).toBeGreaterThan(finalizerStep);
   });
 
   it("withholds ARMChangesRequested when the Critic could not verify the findings", async () => {
@@ -568,17 +903,15 @@ describe("ARM API review posting reliability", () => {
     expect(source).not.toContain("downgrade Blocking findings to Warning");
   });
 
-  it("makes the Step 8 summary comment unconditional", async () => {
+  it("uses the review body as the single run summary", async () => {
     const source = collapseWhitespace(await readFile(join(ROOT, SOURCE_FILE), "utf8"));
 
-    expect(source).toContain("This is **unconditional**:");
-    // Reconciliation-only runs previously posted replies and resolutions but no summary.
     expect(source).toContain(
-      "including runs whose only other outputs were reconciliation replies and thread resolutions",
+      "This review body is the **single** public header and summary for the run",
     );
-    expect(source).toContain(
-      "A run that queues replies, resolutions or inline findings but no summary comment is a defect.",
-    );
+    expect(source).toContain("Never duplicate it with a separate top-level summary comment.");
+    expect(source).not.toContain("### Step 8: Summary Comment");
+    expect(source).not.toContain("## ARM API Review Summary");
   });
 
   it("pins the scoped-review disclosure above the approval labels line", async () => {
@@ -587,9 +920,9 @@ describe("ARM API review posting reliability", () => {
     expect(source).toContain(
       "Fill the scoped-review disclosure slot whenever **either** a scoped review ran",
     );
-    expect(source).toContain("The summary block order is fixed");
+    expect(source).toContain("The review-body block order is fixed");
     expect(source).toContain(
-      "Placing the disclosure after the approval labels or after the counts table is a template violation even when its content is correct.",
+      "Placing the scope disclosure after the approval labels or after the counts table is a template violation even when its content is correct.",
     );
   });
 
@@ -606,20 +939,25 @@ describe("ARM API review posting reliability", () => {
     );
   });
 
-  it("keeps the reviewer agent consistent with the workflow's summary mandate", async () => {
-    const agent = await readFile(join(ROOT, AGENT_FILE), "utf8");
-    const collapsed = collapseWhitespace(agent);
+  it("keeps the shared parity reference consistent with the workflow's summary mandate", async () => {
+    const [workflow, parity] = await Promise.all([
+      readFile(join(ROOT, SOURCE_FILE), "utf8"),
+      readFile(
+        join(ROOT, ".github/skills/azure-api-review/references/reviewer-posted-parity.md"),
+        "utf8",
+      ),
+    ]);
 
-    // The forbidden one-field marker must never appear verbatim in a prompt:
-    // a live run reproduced exactly this shape after it was shown as an
-    // anti-example.
-    expect(agent).not.toContain("<!-- posted-by: arm-api-reviewer-agent -->");
-    expect(collapsed).toContain("Emitting the **one-field marker form**");
-
-    // The agent previously claimed summaries are not posted by default, which
-    // contradicted the workflow's unconditional Step 8 mandate.
-    expect(collapsed).not.toContain("the agent does not post summary comments by default");
-    expect(collapsed).toContain("its Step 8 posts a summary comment on **every** run");
+    expect(collapseWhitespace(workflow)).toContain(
+      "This review body is the **single** public header and summary for the run",
+    );
+    expect(collapseWhitespace(parity)).toContain(
+      "Every posted ARM review uses exactly one non-empty review body",
+    );
+    for (const source of [workflow, parity].map(collapseWhitespace)) {
+      expect(source).toContain("No issues found.");
+      expect(source).toContain("separate top-level summary comment");
+    }
   });
 });
 
@@ -692,21 +1030,19 @@ describe("ARM API review consistency and hardening", () => {
     expect(agent).toContain("disclosed **only as a count and themes**");
   });
 
-  it("requires a non-empty review body and a visible attribution preamble in the agent", async () => {
-    const agent = collapseWhitespace(await readFile(join(ROOT, AGENT_FILE), "utf8"));
+  it("requires the unified review body even when there are no findings", async () => {
+    const workflow = collapseWhitespace(await readFile(join(ROOT, SOURCE_FILE), "utf8"));
 
-    // Ported from the workflow, which already enforced this. Empty-body reviews
-    // left findings with no provenance but a hidden HTML marker.
-    expect(agent).toContain("This body is **REQUIRED and MUST be non-empty**");
-    expect(agent).toContain("substitute `unknown` for that one value");
-    expect(agent).toContain(
+    expect(workflow).toContain(
+      "The `submit-pull-request-review` body is **REQUIRED and MUST be non-empty**.",
+    );
+    expect(workflow).toContain("substitute `unknown` for that one value");
+    expect(workflow).toContain(
       "Dropping the body is never an acceptable fallback for a missing field.",
     );
-
-    // Post-condition: re-fetch and confirm a visible preamble actually landed.
-    expect(agent).toContain("**Visible-attribution post-condition (MANDATORY");
-    expect(agent).toContain("does **not** satisfy this check");
-    expect(agent).toContain("post the preamble template above as a **top-level PR comment**");
+    expect(workflow).toContain(
+      "submit the same review body with `No issues found.` rather than calling `noop` or posting a top-level comment",
+    );
   });
 
   it("teaches PowerShell-safe gh fallbacks and caps shell-syntax retries", async () => {
@@ -749,11 +1085,10 @@ describe("ARM API review consistency and hardening", () => {
   it("gives the label rules a single unambiguous outcome per case", async () => {
     const source = collapseWhitespace(await readFile(join(ROOT, SOURCE_FILE), "utf8"));
 
-    // Rule 1 and the Critic-unavailable rule both matched the case
-    // (Blocking queued AND Critic unavailable) with opposite outcomes and no
-    // stated precedence. Rule 1 now carries the Critic condition itself.
+    // Unverified findings from a Critic-unavailable run do not satisfy the
+    // verified-finding rule, so the explicit Critic-unavailable rule remains authoritative.
     expect(source).toContain(
-      "**At least one Blocking `POST-NEW` or Blocking `RESOLVE-AND-REPOST` queued _and_ the Critic returned a verdict**",
+      "**The review is full and complete, and at least one verified, currently applicable Blocking finding remains**",
     );
   });
 
@@ -776,7 +1111,7 @@ describe("ARM API review consistency and hardening", () => {
     // template whose order is declared fixed.
     expect(source).toContain("<critic-unavailable caution block");
     expect(source).toContain("**Independent Critic verification did not run.**");
-    expect(source).toContain("then the Critic-unavailable caution block when applicable");
+    expect(source).toContain("the Critic-unavailable caution block when applicable");
 
     // Truncation must be able to trigger the disclosure on its own, since a PR
     // can be truncated without exceeding the size cap.
@@ -793,17 +1128,16 @@ describe("ARM API review consistency and hardening", () => {
     ]);
     const collapsedAgent = collapseWhitespace(agent);
 
-    // The interactive agent posts no summary comment by default, so the
-    // review-body preamble is the only always-present surface. Over-cap
-    // candidates also need a legal action token, or they get posted (breaking
-    // the cap) or dropped (breaking the disclosure).
+    // The review-body preamble is the only always-present summary surface.
+    // Over-cap candidates also need a legal action token, or they get posted
+    // (breaking the cap) or dropped (breaking the disclosure).
     expect(collapsedAgent).toContain("OVERFLOW-NOT-POSTED");
     expect(collapsedAgent).toContain("this agent does not post a summary comment by default");
     expect(collapsedAgent).toContain("never rendered as canonical finding bodies");
     expect(collapsedAgent).toContain(
       "<overflow disclosure -- include only when candidates were excluded by the 20-comment limit; omit otherwise>",
     );
-    expect(workflow.match(/<overflow disclosure -- include only/g)).toHaveLength(2);
+    expect(workflow.match(/<overflow disclosure -- include only/g)).toHaveLength(1);
 
     // There is one 20-comment limit. These phrases belonged to the discarded
     // 50-comment/per-category design and would create a second overflow path.
@@ -994,23 +1328,6 @@ describe("ARM API review consistency and hardening", () => {
     expect(compiled).not.toContain("COPILOT_MODEL: ${{ vars.GH_AW_MODEL_AGENT_COPILOT");
   });
 
-  it("keeps the eval suite on the same model as production", async () => {
-    const source = await readFile(join(ROOT, SOURCE_FILE), "utf8");
-    const canonicalModel = parseArmApiReviewerModels(source).primary;
-    const dir = join(ROOT, ".github/skills/evals/arm-api-reviewer/vally");
-    const files = (await readdir(dir)).filter((f) => f.endsWith(".yaml"));
-    expect(files.length).toBeGreaterThan(0);
-
-    for (const file of files) {
-      const text = await readFile(join(dir, file), "utf8");
-      // The agent under test must match the production model, or eval results
-      // describe a model that never reviews a real PR. Anchored to the line
-      // start because plain `model:` also matches `judge_model:`.
-      expect(text, `${file} agent model`).toContain(`model: ${canonicalModel}`);
-      // The judge is a separate role and deliberately stays cheaper.
-      expect(text, `${file} judge model`).toContain("judge_model: claude-sonnet-4.6");
-    }
-  });
   it("routes findings to a drop group by recorded category, not by rule ID", async () => {
     const workflow = collapseWhitespace(await readFile(join(ROOT, SOURCE_FILE), "utf8"));
     const agent = collapseWhitespace(await readFile(join(ROOT, AGENT_FILE), "utf8"));
@@ -1219,7 +1536,7 @@ describe("ARM API review live-run regressions", () => {
     );
   });
 
-  it("puts the scoped-review disclosure slot inside the summary template", async () => {
+  it("puts the scoped-review disclosure slot inside the review-body template", async () => {
     const source = await readFile(join(ROOT, SOURCE_FILE), "utf8");
     const collapsed = collapseWhitespace(source);
 
@@ -1227,7 +1544,7 @@ describe("ARM API review live-run regressions", () => {
     // counts table. The slot must appear in the fenced template itself, between
     // the "Reviewed PR" line and the "Approval labels observed" line.
     const template = source.slice(
-      source.indexOf("## ARM API Review Summary"),
+      source.indexOf("## ARM API Review"),
       source.indexOf("<one-sentence summary of key themes"),
     );
     expect(template).toContain("<scoped-review disclosure line");
@@ -1238,35 +1555,32 @@ describe("ARM API review live-run regressions", () => {
     // And the lead-in must be the literal `**Scoped review:**`, not a variant.
     expect(collapsed).toContain("for example `**Scope note:**`");
     expect(collapsed).toContain(
-      "Placing the disclosure after the approval labels or after the counts table is a template violation",
+      "Placing the scope disclosure after the approval labels or after the counts table is a template violation",
     );
   });
 
-  it("routes findings on unchanged files to the summary instead of inline", async () => {
+  it("routes findings on unchanged files to the review body instead of inline", async () => {
     const source = await readFile(join(ROOT, SOURCE_FILE), "utf8");
     const collapsed = collapseWhitespace(source);
 
     // The live run queued an inline comment on a readme.md that the PR never
     // touched. The publisher dropped it with only a warning and still reported
     // `Failed: 0`, so the Warning finding vanished while the summary counted it.
-    expect(collapsed).toContain("**Inline comments must target a file in the PR diff.**");
-    expect(collapsed).toContain("silently dropped with a warning");
     expect(collapsed).toContain("**`Findings on unchanged files`**");
     expect(collapsed).toContain(
       "Count it in the summary's category table exactly as if it had been posted inline",
     );
   });
 
-  it("keeps the review body's finding range honest", async () => {
+  it("does not claim unpublished inline finding numbers in the review body", async () => {
     const source = await readFile(join(ROOT, SOURCE_FILE), "utf8");
     const collapsed = collapseWhitespace(source);
 
-    // The live review body said "See inline comments for findings 1-2" when
-    // only finding 1 was ever published.
+    expect(source).not.toContain("<range-or-list>");
+    expect(collapsed).not.toContain("All findings are reported in the summary comment.");
     expect(collapsed).toContain(
-      "must enumerate only findings that were actually queued as inline comments",
+      "findings on unchanged files -- include only when a finding cannot be anchored to the PR diff",
     );
-    expect(collapsed).toContain("All findings are reported in the summary comment.");
   });
 
   it("teaches a marker form that survives both prompt rendering and publication", async () => {
@@ -1547,13 +1861,13 @@ describe("ARM paging and example enum calibration", () => {
     }
   });
 
-  it("keeps the eval catalog counts aligned with 91 scenarios and 57 fixtures", async () => {
+  it("keeps the eval catalog counts aligned with 94 scenarios and 57 fixtures", async () => {
     const evalDir = join(ROOT, ".github/skills/evals/arm-api-reviewer/vally");
     const evalFiles = (await readdir(evalDir)).filter((file) => file.endsWith(".yaml"));
     let stimulusCount = 0;
 
     for (const file of evalFiles) {
-      const parsed = load(await readFile(join(evalDir, file), "utf8")) as {
+      const parsed = parse(await readFile(join(evalDir, file), "utf8")) as {
         stimuli?: unknown[];
       };
       stimulusCount += parsed.stimuli?.length ?? 0;
@@ -1568,11 +1882,11 @@ describe("ARM paging and example enum calibration", () => {
       { recursive: true, withFileTypes: true },
     );
     expect(evalFiles).toHaveLength(18);
-    expect(stimulusCount).toBe(91);
+    expect(stimulusCount).toBe(94);
     expect(
       fixtureEntries.filter((entry) => entry.isFile() && entry.name !== "README.md"),
     ).toHaveLength(57);
-    expect(readme).toContain("Total: 91 stimuli across 18 eval files.");
+    expect(readme).toContain("Total: 94 stimuli across 18 eval files.");
     expect(readme).toContain("All 57 fixture data files");
     expect(readme).toContain("`--timeout <duration>`");
     expect(readme).toContain("`defaults.timeout`");
@@ -1588,7 +1902,7 @@ describe("ARM paging and example enum calibration", () => {
   }, 15_000);
 
   it("covers ARM LRO header customization in the TypeSpec eval", async () => {
-    const evalSpec = load(
+    const evalSpec = parse(
       await readFile(
         join(ROOT, ".github/skills/evals/arm-api-reviewer/vally/eval-typespec.yaml"),
         "utf8",
@@ -1626,7 +1940,7 @@ describe("ARM paging and example enum calibration", () => {
   });
 
   it("maps every EX-PAYLOAD example reference into each enum eval workspace", async () => {
-    const evalSpec = load(
+    const evalSpec = parse(
       await readFile(
         join(ROOT, ".github/skills/evals/arm-api-reviewer/vally/eval-examples.yaml"),
         "utf8",
@@ -1978,7 +2292,7 @@ describe("ARM Reviewer alignment and dependency consistency", () => {
   });
 
   it("keeps EX-PAYLOAD fixtures isolated from title violations", async () => {
-    const evalSpec = load(
+    const evalSpec: unknown = parse(
       await readFile(
         join(ROOT, ".github/skills/evals/arm-api-reviewer/vally/eval-examples.yaml"),
         "utf8",

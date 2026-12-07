@@ -45,6 +45,7 @@ using PaloAltoNetworks.Cloudngfw;
   "csharp"
 );
 @@clientName(LogIngestionSettingsResource, "LogIngestionSettings", "csharp");
+@@clientName(AiGatewayLogSettingsResource, "AiGatewayLogSettings", "csharp");
 @@clientName(
   FirewallStatusResource,
   "PaloAltoNetworksFirewallStatus",
@@ -220,6 +221,7 @@ using PaloAltoNetworks.Cloudngfw;
   Azure.Core.armResourceIdentifier,
   "csharp"
 );
+@@clientName(ScmLinkCodeRequest, "ScmLinkCodeContent", "csharp");
 @@clientName(ScopeType, "RulestackScopeType", "csharp");
 @@clientName(ScopeType.LOCAL, "Local", "csharp");
 @@clientName(ScopeType.GLOBAL, "Global", "csharp");

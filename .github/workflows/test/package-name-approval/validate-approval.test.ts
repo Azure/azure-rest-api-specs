@@ -1,19 +1,23 @@
-import type { GitHubScriptArgs } from "../../src/github.ts";
+import type { GitHubScriptArgs } from "@azure-tools/github-core/github";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createMockContext, createMockCore, createMockGithub } from "../mocks.ts";
+import {
+  createMockContext,
+  createMockCore,
+  createMockGithub,
+} from "@azure-tools/github-core/test/mocks";
 
 vi.mock("node:fs/promises", () => ({
   readFile: vi.fn(),
 }));
-vi.mock("js-yaml", () => ({
-  default: { load: vi.fn() },
+vi.mock("yaml", () => ({
+  parse: vi.fn(),
 }));
 
 import { readFile } from "node:fs/promises";
-import yaml from "js-yaml";
+import { parse } from "yaml";
 import validateApproval from "../../src/package-name-approval/validate-approval.ts";
 
-/** Mock protected-labels.yml content (as yaml.load would return) */
+/** Mock protected-labels.yml content */
 const protectedLabelsYaml = {
   "global-approvers": ["global-admin1", "global-admin2"],
   "BreakingChange-Approved-Benign": ["someone"],
@@ -41,7 +45,7 @@ const protectedLabelsYaml = {
 
 function setupMocks() {
   (readFile as ReturnType<typeof vi.fn>).mockResolvedValue("yaml-content");
-  (yaml.load as ReturnType<typeof vi.fn>).mockReturnValue(protectedLabelsYaml);
+  vi.mocked(parse).mockReturnValue(protectedLabelsYaml);
 }
 
 function createPRLabeledPayload({

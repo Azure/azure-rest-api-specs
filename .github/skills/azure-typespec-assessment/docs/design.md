@@ -27,6 +27,12 @@ Included:
 All five dimensions are active. Documentation Completeness checks compiler
 documentation presence without judging prose. Overall safety
 continues to cover REST and downstream SDK compatibility only.
+REST and downstream compatibility verdicts are independent from evidence
+coverage. Confirmed findings produce a failed verdict even when unresolved
+evidence leaves coverage partial. A dimension with blockers and no confirmed
+finding has an unknown verdict rather than a compatibility pass. Coverage is
+complete, partial, or blocked according to how much candidate evidence was
+assessed.
 Changed declaration scope uses actual added and removed lines, including an
 immediately attached documentation/decorator prefix. Declarations present only
 as unified-diff context are excluded.
@@ -55,8 +61,15 @@ Neither mode requires an outer checkout or manual repository/project discovery.
 Local mode retains staged, unstaged, and untracked overlays; immutable PR/head
 mode excludes them.
 
-Production behavior lives under `scripts/`. Code under `evals/` and test files
+Production behavior lives under `scripts/`. Code under `evals/` and `tests/`
 is not imported or used by the runtime.
+
+Preparation, materialization, and finalization must use the same originating
+assessment runtime. Phase records bind its root and code fingerprint to
+input/output content hashes. Integrity checks do not compare filesystem
+timestamps or inode identity: metadata changes and byte-identical replacements
+are harmless. Changed content, runtime mismatches, and missing successful phase
+records remain errors.
 
 The coordinator bootstraps the skill's workspace-locked dependencies before
 loading the assessment implementation. When the installed `yaml` version is
@@ -175,6 +188,14 @@ materialized artifacts during guarded finalization. Documentation checks still
 run when a hunk has no compatibility impact. Inference runs only for hunks
 whose deterministic coverage status is `unknown`; the Agent records the compact
 decision and the materializer writes `inference.json`.
+
+A source hunk mapped to a declaration or operation is not automatically
+`no-impact` merely because no known REST or downstream candidate rule matched.
+Unless it is deterministically documentation-only, contract-neutral supporting
+source, or an explicitly represented artifact-only change, it remains
+`unknown` and is sent to inference with its complete referenced evidence. This
+prevents the candidate rule catalog from acting as an accidental compatibility
+whitelist.
 
 ## 1. Preparation manifest
 
@@ -322,7 +343,9 @@ Preparation rules:
 2. Capture committed, staged, unstaged, and relevant untracked TypeSpec files.
 3. Discover affected `tspconfig.yaml` project roots.
 4. Create detached service-scoped sparse base/current worktrees for source
-   analysis. Artifact roles may both use the current worktree.
+   analysis, including the revision-local `eng/typespec-rulesets` workspace
+   package as a checkout-only support root. Artifact roles may both use the
+   current worktree.
 5. Apply dirty overlays only to the temporary current worktree.
 6. Detect and prepare the locked npm or pnpm toolchain for each worktree.
 7. Select one source revision and API version for each artifact-comparison
@@ -355,7 +378,13 @@ API-version policy:
 2. When current source adds an API version:
    - baseline artifact: current source projected to the previous latest stable
      version;
-   - if no previous stable exists, use the previous latest preview;
+   - if no previous stable exists, use base's latest preview. For a preview-only
+     service, it must strictly precede the target (never the target itself, a
+     later preview, or another version first added by this PR);
+   - project both versions from head. If the selected previous version is not
+     declared in head, record baseline `availability: "unavailable-in-head"`
+     with the planned version and head commit, and compile only the target.
+     Never substitute the comparison-base revision or an older surviving version;
    - target artifact: current source projected to the newest added version.
 3. When an existing API version is modified:
    - baseline artifact: merge-base source projected to the affected version;
@@ -365,6 +394,35 @@ API-version policy:
    - target artifact: current unversioned source.
 5. AutoRest and TCGC always use the same source revision and API version within
    each comparison role.
+6. Existing-preview modifications still compare base and head at the same
+   version. New projects retain an absent baseline and target-only compilation;
+   failed discovery or compilation is a blocker, not evidence of no prior
+   contract and not a trigger for target-only execution.
+7. An existing project's explicitly unavailable head baseline reuses the
+   new-project target-only artifact path without becoming a new project:
+   preserve `classification: existing`, `mode: new-api-version`, discovered
+   versions, and both planned selections. Semantic intents use the real
+   base-to-head source diff and target artifacts; absent before facts do not
+   imply historical absence, additions, or unchanged contracts. Azure Guidelines
+   follows assessed intents, and Documentation Completeness uses independent
+   compiler evidence. Target compiler failures remain genuine scoped blockers.
+8. REST/downstream generate no candidates or inference for an unavailable head
+   baseline. Affected hunks are explicitly blocked, never no-impact. With no
+   comparable project, both dimensions and REST/downstream-only safety are
+   `not-assessed` / `unknown` / `blocked`. Mixed-project findings survive with
+   partial coverage; shared hunks retain available candidates but cannot infer
+   missing compatibility. Other dimensions are not blocked by this absence.
+
+The manifest, normalized AutoRest/TCGC facts, final `artifactComparisons`, and
+report appendix preserve the exact selected version and source commit for each
+role. Preview-only services undergo normal REST/downstream comparison; the lack
+of a stable version is not a compatibility exemption.
+An unavailable head baseline is shown in both compatibility summary cards and
+detailed sections as the muted sentence
+`Not assessed: the baseline API version is not available in head.`
+There is no zero-findings or pass presentation for a wholly unavailable scope.
+Mixed reports retain their real findings and show project-scoped availability
+notes. Other unknown/blocked cases retain the ordinary report layout.
 
 For PR 44988, both artifact roles use the head source:
 
@@ -383,12 +441,20 @@ target   = head source @ 2026-05-01-preview
 Version-aware REST classification:
 
 - In `new-api-version` mode, baseline-to-target wire differences describe
-  version-scoped REST evolution and appear in Semantic operation cards.
-- They do not create REST breaking findings solely because the newly added
-  version differs from the previous version.
-- The baseline projection must be successfully produced from current source;
-  this proves the previous stable/preview version remains representable by the
-  final TypeSpec.
+  cross-version migration compatibility between the selected previous and new
+  API-version projections.
+- Substantive differences remain REST breaking candidates. Do not suppress
+  them merely because the target version is newly published.
+- Exclude only a proven singleton `api-version` selector literal change when
+  its requiredness and serialization are otherwise unchanged.
+- Compare request and response shapes using their emitted visibility:
+  read-only properties do not participate in request compatibility, and
+  create-only properties do not participate in response compatibility.
+- Successful head-source compilation of the previous projection proves only
+  that the projection is representable. It does not prove that the previously
+  published contract was preserved.
+- Preserve unresolved references, ambiguous visibility, and unavailable
+  artifacts as blockers rather than treating missing evidence as compatible.
 - TCGC differences may still be downstream SDK breaking when the generated
   public method/type identity is reused across the version transition.
 - In `existing-api-version` and `unversioned` modes, incompatible
@@ -676,10 +742,17 @@ no directly affected REST operation or the REST contract is unchanged.
 
 ### Semantic intent grouping
 
-Semantic intents are grouped by **coherent TypeSpec change**, not mechanically
-by file, declaration, REST operation, or Git hunk. A coherent change is one
-user-reviewable API behavior goal implemented by one or more related TypeSpec
-hunks.
+The coordinator derives normalized change facts before grouping. Each fact
+records its change type, declaration identity when available, action, facets,
+and exact source-change, hunk, and declaration provenance. Group membership,
+the stable `semantic-<hash>` identity, and the final group boundary are
+coordinator-owned data. Later Agent judgment and report rendering preserve
+them exactly.
+
+Semantic intents are grouped by deterministic evidence, not by Agent
+similarity judgment. A group may represent one coherent TypeSpec behavior
+change, one supporting customization/configuration change, or an explicit
+source-scoped group when stronger evidence is unavailable.
 
 Cross-file grouping is allowed. For example, an LRO helper change, a polling
 response model, and the operations that consume them may form one intent when
@@ -704,10 +777,13 @@ at least one of these relationships:
    directly supports another changed declaration in the same behavior change,
    and symbol/import resolution proves that dependency.
 
-Do not group hunks merely because they are in the same file, project, resource
+Do not group hunks merely because they are in the same project, resource
 family, or pull request. Keep independent changes separate, including SDK
 naming customizations, scalar/type corrections, documentation-only changes,
-and unrelated operations that happen to use the same shared helper.
+and unrelated operations that happen to use the same shared helper. When the
+coordinator cannot establish a stronger relationship, retain an explicit
+source-scoped or standalone group rather than using heuristic similarity to
+force business coherence.
 
 Identical transforms form their own coherent group; they do not merge with
 other behavior groups. For example, all ARM identifier corrections may form
@@ -717,6 +793,14 @@ into the Location-based LRO intent.
 Grouping is deterministic and happens before Agent judgment. The Agent writes
 the title and summary for each supplied group but cannot merge, split, or move
 hunks between groups.
+
+An API-version publication group is pure: all normalized facts must be
+`versioning` facts whose declaration identity is `Versions` or ends in
+`.Versions`. A feature, contract, SDK customization, documentation, or
+configuration fact remains in its normal group even when it shares a file or
+Git hunk with a version declaration. Shared-hunk ownership is resolved
+deterministically while preserving the original file, hunk, declaration,
+operation, and project provenance on the surviving group.
 
 ### Bounded Semantic judgment
 
@@ -742,10 +826,10 @@ not enumerate all operations, declarations, or hunks. Operation count and
 representative examples provide scale and traceability without expanding the
 Agent workload with the size of the affected operation set.
 
-Each non-standalone group records structured `groupingEvidence`. Every evidence
-entry identifies the allowed relationship kind and the exact hunk,
-declaration, and compiled fact IDs supporting that relationship. A group
-containing one standalone hunk uses an empty `groupingEvidence` array.
+Each group records `groupingEvidence` diagnostics and normalized `changeFacts`.
+The report presents the same stable group ID, boundaries, reasons, change
+types, and evidence provenance; it does not reconstruct or regroup the
+coordinator output.
 
 Each meaningful hunk belongs to exactly one semantic intent. Declarations may
 appear in more than one hunk, but each declaration-hunk occurrence belongs to
@@ -964,25 +1048,6 @@ Dimension output:
       "kind": "basic|paging|lro|lropaging"
     }
   },
-  "rootCauses": [
-    {
-      "id": "downstream-root-cause-<hash>",
-      "kind": "method-return-propagation|type-contract-propagation|enum-union-propagation|unresolved",
-      "directCandidateIds": ["downstream-<hash>"],
-      "propagatedCandidateIds": ["downstream-<hash>"],
-      "methodFactIds": ["sdk-fact-<hash>"],
-      "typeFactIds": ["sdk-fact-<hash>"],
-      "referenceEvidence": [
-        {
-          "fromFactId": "sdk-fact-<hash>",
-          "toFactId": "sdk-fact-<hash>",
-          "kind": "parameter|response|property|lro-result|paging-item",
-          "memberName": "segment",
-          "location": "request-path|request-query|request-header|request-body|response-header|response-body"
-        }
-      ]
-    }
-  ],
   "candidates": [
     {
       "id": "downstream-<hash>",
@@ -1041,6 +1106,7 @@ The downstream analyzer emits these candidate rules:
 | Category       | Rule                            | Detected change                                                             |
 | -------------- | ------------------------------- | --------------------------------------------------------------------------- |
 | Method         | `method-removed`                | An existing SDK method is no longer generated.                              |
+| Method         | `method-identity-changed`       | A deterministically paired method changes generated identity or name.       |
 | Method         | `method-location-changed`       | A method moves to another client or operation group.                        |
 | Method         | `method-kind-changed`           | `basic`, `paging`, `lro`, or `lropaging` changes.                           |
 | Method         | `method-parameters-changed`     | The ordered public parameter contract changes.                              |
@@ -1049,6 +1115,7 @@ The downstream analyzer emits these candidate rules:
 | Method         | `method-paging-changed`         | Language-neutral paging metadata or behavior changes.                       |
 | Method         | `method-lro-changed`            | Language-neutral long-running-operation behavior changes.                   |
 | Model          | `model-property-removed`        | A public model property is removed.                                         |
+| Model          | `model-identity-changed`        | Explicit rename lineage changes generated model identity or name.           |
 | Model          | `model-property-changed`        | Property type, optionality, flattening, or access changes.                  |
 | Model          | `model-property-added-required` | A required property is added.                                               |
 | Enum           | `enum-values-removed`           | An enum value is removed or its SDK-facing identity changes.                |
@@ -1062,6 +1129,30 @@ approves or rejects each candidate according to
 `references/downstream-breaking-cases.md`; only approved candidates become
 findings. Root causes are separate deterministic aggregation records that
 connect related candidates and facts but are not candidate rules.
+
+Method and model comparison requires deterministic identity evidence. An exact,
+unique `crossLanguageDefinitionId` pairs the same symbol across baseline and
+target. TCGC generic instantiations may share a declaration ID, so the existing
+TCGC emit pass also records minimal compiler template-argument provenance before
+the upstream YAML serializer removes raw compiler types. Normalization assigns
+distinct concrete node identities for references, reachability, and graph
+construction, while cross-revision pairing uses the declaration plus canonical
+template arguments. It never uses the complete model shape, collection position,
+or generated friendly name as correspondence evidence. A changed identity may
+be paired only through unique source-owned
+`@renamedFrom` metadata whose old and new qualified declarations resolve to
+unique cross-language definitions. Generated display names, HTTP routes,
+request/response shapes, property overlap, and coincident additions/removals
+never establish identity. Missing or ambiguous evidence emits an
+evidence-backed downstream blocker and preserves the baseline/target facts
+instead of fabricating a replacement. Additions and removals remain independent
+when no canonical relationship exists.
+
+Blockers limit only the evidence they actually make unavailable. Deterministic
+candidates with independently resolved facts remain available for Agent
+judgment, and confirmed findings coexist with blockers as failed verdicts with
+partial coverage. An unrelated identity blocker is not a reason to reject a
+candidate.
 
 For `model-property-added-required` candidates, Agent judgment must use the
 model's effective direction:
@@ -1125,6 +1216,45 @@ changed-type, and mapped-method counts remain distinct.
 The bounded judgment procedure and candidate-specific compatibility rules are
 defined in [Downstream SDK Breaking Cases](../references/downstream-breaking-cases.md)
 and [Downstream Candidate Rules](../references/downstream-candidate-rules.md).
+
+### Finding-specific TypeSpec source review
+
+New runs use `pipelineVersion: 2`: compatibility judgment and display-source
+completion execute as two sequential steps inside the single AI stage. Step 2a
+judgment decisions use `schemaVersion: 2` and omit source reviews. Immediately
+when `materialize-assessment-results.ts` freezes `assessment-judgment.json`, it
+either records `not-applicable` `source-association.json` (zero confirmed
+REST/downstream breakings) or writes `agent-workspace/source-association-input.json`
+for confirmed REST/downstream findings only. Rejected candidates do not receive
+source tasks. In Step 2b (same AI turn), the agent writes one selection per
+confirmed contract item to `agent-workspace/source-association-decisions.json`
+(`rationale` optional for `keep`) and runs
+`materialize-assessment-results.ts --work <work> --source-association` to cover
+all accepted finding IDs without rewriting frozen judgment. See the
+[Stage 2 workflow](../references/workflow/compliance-and-materialization.md).
+
+The source stage can:
+
+- keep the deterministic proposal unchanged;
+- refine an existing proposal to a clearer complete minimal declaration set;
+- associate declarations when deterministic mapping did not find one;
+- leave an approved finding explicitly unresolved.
+
+Historical single-phase inputs retain their original per-candidate
+`sourceReviews` contract, including `not-applicable` for rejected candidates.
+
+The complete minimal set contains the declarations needed to understand the
+breaking change and its immediate TypeSpec context. It must not be a lone
+contextless changed line, but it must also exclude unrelated declarations from
+the same file or shared diff hunk.
+
+The Agent selects only declaration IDs; it never authors source text. The
+materializer validates candidate coverage and allowed declaration ownership,
+then resolves IDs against the canonical source index. Assembly preserves the
+full canonical finding `sources` for audit and stores the reviewed projection
+separately as `displaySources`. Rendering prefers `displaySources` and clips
+shared hunks to the selected declaration ranges. An unresolved outcome remains
+visible in the report instead of silently falling back to broad source.
 
 ### Semantic and finding relationships
 
@@ -1345,7 +1475,7 @@ guidance, failed retrievals, confidence, and blockers. It does not repeat
 canonical catalog metadata, query profiles, source/hunk IDs, calculated
 totals/ranks, accounting, or final output wrappers.
 
-`materialize-assessment-results.mjs` then verifies canonical artifact hashes
+`materialize-assessment-results.ts` then verifies canonical artifact hashes
 and exact ID coverage/ownership. It joins canonical metadata, calculates score
 totals and stable ordering, verifies the first four retrievable documents and
 fallback sequence, derives accounting, and atomically writes `inference.json`
@@ -1603,7 +1733,6 @@ File: `model-input.json`
     }
   ],
   "restCandidates": [],
-  "downstreamRootCauses": [],
   "downstreamCandidates": [],
   "complianceSearchRequests": [
     {
@@ -1637,7 +1766,6 @@ File: `model-input.json`
       "facts": 0,
       "semanticReviewUnits": 0,
       "restCandidates": 0,
-      "downstreamRootCauses": 0,
       "downstreamCandidates": 0,
       "complianceSearchRequests": 0
     },
@@ -1871,7 +1999,9 @@ File: `assessment.json`
   "confidence": "high|medium|low",
   "safety": {
     "scope": "rest-and-downstream-only",
-    "status": "passed|failed|not-assessed"
+    "status": "passed|failed|not-assessed",
+    "verdict": "passed|failed|unknown",
+    "coverage": "complete|partial|blocked"
   },
   "dimensions": {
     "semantic": {
@@ -1931,12 +2061,16 @@ File: `assessment.json`
     },
     "rest": {
       "status": "passed|failed|not-assessed",
+      "verdict": "passed|failed|unknown",
+      "coverage": "complete|partial|blocked",
       "findings": [],
       "rejectedCandidateCount": 0,
       "blockers": []
     },
     "downstream": {
       "status": "passed|failed|not-assessed",
+      "verdict": "passed|failed|unknown",
+      "coverage": "complete|partial|blocked",
       "findings": [],
       "methodGroups": [
         {
@@ -1964,22 +2098,8 @@ File: `assessment.json`
         {
           "id": "sdk-type-impact-<hash>",
           "type": "Microsoft.Chaos.ScenarioRun",
-          "locations": ["response-body"],
-          "rootCauseIds": ["downstream-root-cause-<hash>"],
           "findingIds": ["downstream-<hash>"],
-          "affectedMethodCount": 2,
-          "affectedMethods": [
-            {
-              "symbol": "Microsoft.Chaos.ScenarioConfigurations.execute",
-              "referenceFactIds": ["sdk-fact-<hash>"]
-            },
-            {
-              "symbol": "Microsoft.Chaos.ScenarioRuns.cancel",
-              "referenceFactIds": ["sdk-fact-<hash>"]
-            }
-          ],
-          "relatedSemanticIntents": ["semantic-<hash>"],
-          "unresolvedRelationshipReason": null
+          "relatedSemanticIntents": ["semantic-<hash>"]
         }
       ],
       "rejectedCandidateCount": 0,
@@ -2158,7 +2278,8 @@ HTML renders changed parameters and method deltas from this structured data;
 the presentation contract is defined in [HTML requirements](#11-html-requirements).
 Method cards are collapsed by default and contain SDK method identity, a
 `Contract area | Before | After` table, a highlighted breaking rationale, and
-related Semantic intent links. They do not show HTTP method, route, REST
+finding-specific relevant TypeSpec source followed by related Semantic intent
+links. They do not show HTTP method, route, REST
 operation identity, or REST findings. Render only changed parameter and method
 rows: additions/removals use `not present` on the missing side, modifications
 show projected before/after signatures, reordering uses one-based positions,
@@ -2247,11 +2368,12 @@ The separate REST/downstream safety contract never changes.
 
 ### REST contract cards
 
-REST breaking findings use the same visual hierarchy as downstream SDK type
-cards. The renderer groups confirmed REST findings by stable wire-contract
-identity, such as a model, enum, request parameter type, or response header
-type. One contract produces one default-collapsed card and retains every
-deterministically affected REST operation.
+REST breaking findings use the same visual hierarchy as downstream SDK cards.
+The renderer separates direct operation changes from model/type changes.
+Operation cards are grouped by normalized REST operation. Model/type cards are
+grouped by stable wire-contract identity, such as a model, enum, request
+parameter type, or response header type, so one shared model change is not
+repeated for every unchanged consumer.
 
 Presentation rules:
 
@@ -2280,9 +2402,10 @@ Presentation rules:
    details element that is collapsed by default. Its summary shows the
    distinct operation count; expanded rows show operation ID, selected API
    version, HTTP method, and path.
-10. The footer contains only human-readable links to related Semantic intents.
-    Do not repeat Changed TypeSpec source links in the REST card; complete
-    source evidence remains in the Semantic intent and appendix.
+10. After the rationale, show one collapsed **Relevant TypeSpec source**
+    disclosure derived only from finding-specific source hunks. Trim unrelated
+    context while preserving changed lines and directly associated decorators.
+    Complete canonical source evidence remains in JSON.
 11. A REST finding without a proven contract identity remains visible as a
     default-collapsed `Unmapped REST contract change` card. Do not infer a
     contract from source-file coincidence.
@@ -2326,6 +2449,23 @@ method/path, concise mapping reason, REST before/after delta or explicit
 unchanged statement, and downstream outcome. It is deterministic supporting
 evidence, not a separate Semantic or Azure Guidelines assessment, and it does not
 repeat TypeSpec code.
+
+### Downstream method and type rendering
+
+Downstream presentation has two independent groups:
+
+- **Method changes** contains only direct normalized SDK method contract
+  changes.
+- **Model and type changes** contains each changed SDK model, enum, union,
+  client, or other public type once, with affected methods listed beneath the
+  type rather than repeated as full method cards.
+
+Every card follows the same order: changed-only Before/After rows, concise
+breaking rationale, collapsed finding-specific **Relevant TypeSpec source**,
+then relationship details. Raw numeric TCGC `usage` remains available, and the
+deterministic normalized facts also expose decoded flag names plus explicit
+input/output booleans. Unknown usage bits remain visible and are never silently
+discarded.
 
 ### Shared contract rows
 
@@ -2380,7 +2520,7 @@ row presentation as SDK method and SDK type cards:
   change;
 - when normalized structural comparison produces no changed contract row, the
   operation card omits the Before/After table and states `HTTP signature and
-represented payload contract unchanged.` even if upstream version-specific
+  represented payload contract unchanged.` even if upstream version-specific
   reference metadata populated `changedAspects`; and
 - REST breaking cards continue grouping rows by stable REST contract identity,
   while Semantic operation cards group the applicable rows under each
@@ -2529,19 +2669,19 @@ Never label a head-source artifact as a base-commit artifact.
 
 ## 12. Files
 
-| Area                             | Source of truth                                                                                                   |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Skill workflow and boundaries    | `SKILL.md`, `references/workflow.md`                                                                              |
-| Judgment rules                   | `references/classification.md`, `references/downstream-breaking-cases.md`                                         |
-| Azure Guidelines retrieval       | `references/agentic-search.md`, `references/reference-document-links.md`                                          |
-| Source-only documentation checks | `references/document-quality.md`, `scripts/document-quality-input.mjs`, `scripts/document-quality-assessment.mjs` |
-| Output contract                  | `references/output-contract.md`, `scripts/*.schema.json`                                                          |
-| Skill dependency bootstrap       | `scripts/skill-dependencies.mjs`, `scripts/npm-command.mjs`                                                       |
-| Deterministic preparation        | `scripts/prepare-assessment.mjs`, `scripts/package-manager.mjs`, `scripts/run-assessment-analysis.mjs`            |
-| Dimension analyzers              | `scripts/analyze-*.mjs`                                                                                           |
-| Assembly and validation          | `scripts/assemble-assessment.mjs`, `scripts/validate-assessment.mjs`                                              |
-| HTML presentation                | `scripts/assessment-display.mjs`, `scripts/render-assessment-html.mjs`                                            |
-| Regression coverage              | `scripts/*.test.mjs`, `evals/`                                                                                    |
+| Area                             | Source of truth                                                                                                 |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Skill workflow and boundaries    | `SKILL.md`, `references/workflow.md`                                                                            |
+| Judgment rules                   | `references/classification.md`, `references/downstream-breaking-cases.md`                                       |
+| Azure Guidelines retrieval       | `references/agentic-search.md`, `references/reference-document-links.md`                                        |
+| Source-only documentation checks | `references/document-quality.md`, `scripts/document-quality-input.ts`, `scripts/document-quality-assessment.ts` |
+| Output contract                  | `references/output-contract.md`, `scripts/*.schema.json`                                                        |
+| Skill dependency bootstrap       | `scripts/skill-dependencies.ts`, `scripts/npm-command.ts`                                                       |
+| Deterministic preparation        | `scripts/prepare-assessment.ts`, `scripts/package-manager.ts`, `scripts/run-assessment-analysis.ts`             |
+| Dimension analyzers              | `scripts/analyze-*.ts`                                                                                          |
+| Assembly and validation          | `scripts/assemble-assessment.ts`, `scripts/validate-assessment.ts`                                              |
+| HTML presentation                | `scripts/assessment-display.ts`, `scripts/render-assessment-html.ts`                                            |
+| Regression coverage              | `tests/*.test.ts`, `evals/`                                                                                     |
 
 Preserve local assessment reports and user-owned eval changes.
 

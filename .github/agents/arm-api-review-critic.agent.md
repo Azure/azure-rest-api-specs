@@ -200,7 +200,7 @@ read-only inspection"):
 - Any command that materializes a new local clone or worktree of any
   repo (`git clone`, `git worktree add`, `git fetch <new-remote>`). The
   Critic re-fetches individual files via `get_file_contents` or `gh api
-.../contents/...` only; full clones are out of scope and risk pulling
+  .../contents/...` only; full clones are out of scope and risk pulling
   in tooling, hooks, or scripts that could mutate state.
 
 If a finding's re-fetch fails via **both** MCP and the `gh` CLI fallback
@@ -247,7 +247,7 @@ and adds Critic-specific behavioral notes that are not in the protocol.
 4. The list of files reviewed.
 5. The previous-version path and full base commit SHA used for `[NEW]`/`[EXISTING]`
    classification. Local mode always includes `Repository HEAD:
-<full-40-char-sha>`, previous-version path/hash or `None - new service`, and
+   <full-40-char-sha>`, previous-version path/hash or `None - new service`, and
    any `head` manifest entries needed for in-place comparison.
 
 <!-- cspell:ignore REPOST -->
@@ -430,7 +430,7 @@ re-verify the reconciliation plan (Input #6).
 
 Call `pull_request_read(method: "get")` and independently inventory the exact current PR label
 names matching `BreakingChange-Approved-*`, `Versioning-Approved-*`,
-`Approved-Suppression`, or `Approved-TypeSpecSuppression`. Compare that
+`Approved-Suppression`, or `typespec-suppressions-approved`. Compare that
 inventory with the report's `Approval labels observed` line.
 
 - A missing inventory line, an omitted matching label, or a listed label that
@@ -439,13 +439,16 @@ inventory with the report's `Approval labels observed` line.
   paragraph names the observed applicable label or states that no label in the
   applicable breaking-change/versioning family was observed.
 - For each suppression finding, perform the same check using
-  `Approved-Suppression` or `Approved-TypeSpecSuppression` as applicable.
+  `Approved-Suppression` or `typespec-suppressions-approved` as applicable.
 - Missing or contradictory finding guidance is
   `FAIL: approval-context-missing`.
-- A label must not cause a finding to be dropped or downgraded. The context must
-  ask the author to confirm that the PR-level approval covers the specific
-  finding and explain that, when it does, the remaining action is to resolve
-  the conversation.
+- A label alone must not cause a finding to be dropped or downgraded. Unless
+  the shared addressed-exception criteria are already verified, the context
+  must ask the author to confirm that the PR-level approval covers the
+  specific finding and explain that, when it does, the remaining action is to
+  resolve the conversation. On re-review, independently verify those criteria
+  before requesting confirmation again; preserve an addressed finding's
+  historical body and severity without treating it as an active blocker.
 
 If labels changed after the Reviewer's Step 1 snapshot, return the mismatch so
 the Reviewer can refresh the inventory and canonical comment bodies before
@@ -756,14 +759,14 @@ guidance do not count as coverage. Then apply the verdict rules below:
   re-verified at session SHA); and (c) the original line in the existing
   comment is genuinely shifted (the violation is **not** at the original
   line in the current file). If any of these is wrong, mark `FAIL:
-shift-misclassified` and recommend the correction (e.g., "existing
+  shift-misclassified` and recommend the correction (e.g., "existing
   comment is human-origin - reclassify as REPLY-LINE-SHIFT" or "violation
   is still at original line - reclassify as SKIP-COVERED").
 - **REPLY-LINE-SHIFT (Scenario C)**: confirm (a) trusted workflow ownership is
   not proven; a marker under any author other than `github-actions[bot]`
   belongs here; (b) the violation is still present at the new
   line; and (c) the original line is genuinely shifted. Same `FAIL:
-shift-misclassified` reasons apply with symmetric corrections.
+  shift-misclassified` reasons apply with symmetric corrections.
 - **CLARIFY-CONFLICT**: confirm (a) the cited prior item has the same semantic
   identity; (b) its guidance materially conflicts with the current finding;
   (c) the clarification states the prior position, current evidence at the
@@ -775,7 +778,7 @@ shift-misclassified` reasons apply with symmetric corrections.
   For top-level comments/review
   bodies, require one consolidated top-level clarification with links to every
   contradicted item. Failures are `FAIL: clarification-unsupported` or `FAIL:
-conflict-unclarified` as applicable.
+  conflict-unclarified` as applicable.
 - **OVERFLOW-NOT-POSTED**: confirm the row has no posting action or existing-item
   anchor, is excluded from the agreed posting set, and is represented only in
   the review-body overflow count and themes. Do not re-verify it as a finding

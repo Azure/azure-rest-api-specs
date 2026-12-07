@@ -5,6 +5,7 @@ import "./AttributeNamespaces/main.tsp";
 import "./Authorization/main.tsp";
 import "./ClassicAdmin/main.tsp";
 import "./DenyAssignment/main.tsp";
+import "./PrivilegedAccess/main.tsp";
 import "./ProviderOperations/main.tsp";
 import "./RoleAssignment/main.tsp";
 import "./RoleDefinitions/main.tsp";
@@ -17,6 +18,7 @@ using Microsoft.AttributeNamespaces;
 using Microsoft.Authorization;
 using Microsoft.ClassicAdmin;
 using Microsoft.DenyAssignment;
+using Microsoft.PrivilegedAccess;
 using Microsoft.ProviderOperations;
 using Microsoft.RoleAssignment;
 using Microsoft.RoleDefinitions;
@@ -30,6 +32,7 @@ using Microsoft.RoleManagementAlerts;
     Microsoft.Authorization,
     Microsoft.ClassicAdmin,
     Microsoft.DenyAssignment,
+    Microsoft.PrivilegedAccess,
     Microsoft.ProviderOperations,
     Microsoft.RoleAssignment,
     Microsoft.RoleDefinitions,
@@ -72,6 +75,83 @@ union RoleManagementScopeType {
   "go,python"
 );
 @@clientName(EligibleChildResourcesOperationGroup.get, "list", "javascript");
+
+// PrivilegedAccess: `parentResource` collides with a base-class name in the .NET
+// SDK; rename to `parent` for the C# emitter only. Other languages keep the spec name.
+@@clientName(
+  Microsoft.PrivilegedAccess.ResourceProjection.parentResource,
+  "parent",
+  "csharp"
+);
+@@clientName(
+  Microsoft.PrivilegedAccess.MemberType,
+  "PrivilegedResourceMemberType"
+);
+@@clientName(
+  Microsoft.PrivilegedAccess.ParentResource,
+  "ParentResourceScope",
+  "csharp"
+);
+@@clientName(
+  Microsoft.PrivilegedAccess.ResourceProjection,
+  "PrivilegedResourceProjection",
+  "csharp"
+);
+@@clientName(
+  Microsoft.PrivilegedAccess.RelatedResourceProjection,
+  "RelatedPrivilegedResourceProjection",
+  "csharp"
+);
+@@clientName(
+  Microsoft.PrivilegedAccess.RoleSource,
+  "RoleAssignmentSource",
+  "csharp"
+);
+@@clientName(
+  Microsoft.PrivilegedAccess.DirectRoleSource,
+  "DirectRoleAssignmentSource",
+  "csharp"
+);
+@@clientName(
+  Microsoft.PrivilegedAccess.GroupRoleSource,
+  "GroupRoleAssignmentSource",
+  "csharp"
+);
+@@clientName(
+  Microsoft.PrivilegedAccess.AssignmentStatus,
+  "RoleAssignmentStatus",
+  "csharp"
+);
+@@clientName(
+  Microsoft.PrivilegedAccess.ScheduleInfo,
+  "RoleAssignmentScheduleDetails",
+  "csharp"
+);
+@@clientName(
+  Microsoft.PrivilegedAccess.ScheduleExpiration,
+  "RoleAssignmentScheduleExpiration",
+  "csharp"
+);
+@@clientName(
+  Microsoft.PrivilegedAccess.ScheduleExpirationType,
+  "RoleAssignmentScheduleExpirationType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.PrivilegedAccess.ScopeKind,
+  "ResourceScopeKind",
+  "csharp"
+);
+@@clientName(
+  Microsoft.PrivilegedAccess.AccessScopeFilter,
+  "PrivilegedResourceAccessScopeFilter",
+  "csharp"
+);
+@@clientName(
+  Microsoft.PrivilegedAccess.PrivilegedResources.list,
+  "GetPrivilegedResources",
+  "csharp"
+);
 @@clientName(
   Microsoft.Authorization.UsersOrServicePrincipalSetUserType,
   "UserType",
@@ -95,6 +175,16 @@ union RoleManagementScopeType {
 
 // Restore C# GA resource, model, and extensible-enum names.
 @@clientName(
+  RoleAssignmentScheduleRequest,
+  exact("RoleAssignmentScheduleRequest"),
+  "csharp"
+);
+@@clientName(
+  RoleEligibilityScheduleRequest,
+  exact("RoleEligibilityScheduleRequest"),
+  "csharp"
+);
+@@clientName(
   Microsoft.ProviderOperations.ProviderOperationsMetadata,
   "AuthorizationProviderOperationsMetadata",
   "csharp"
@@ -116,6 +206,11 @@ union RoleManagementScopeType {
 );
 
 // Apply reviewed C# names for Access Review and Role Management APIs.
+@@clientName(
+  Microsoft.AttributeNamespaces.ScopeAccessReviewScheduleDefinitions.listForMyApproval,
+  "GetAccessReviewScheduleDefinitionsAssignedForMyApproval",
+  "csharp"
+);
 @@clientName(
   Microsoft.AttributeNamespaces.AccessReviewScheduleSettings.mailNotificationsEnabled,
   "IsMailNotificationsEnabled",
