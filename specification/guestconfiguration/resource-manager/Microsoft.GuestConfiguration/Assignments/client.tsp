@@ -108,6 +108,9 @@ using TypeSpec.Rest;
 @@clientName(ConfigurationInfo, "GuestConfigurationInfo", "csharp");
 @@clientName(ProxyResource, "GuestConfigurationResourceData", "csharp");
 @@clientName(ProxyResource, "GuestConfigurationResourceData", "java");
+@@clientName(ProxyResource, "GuestConfigurationResourceData", "python");
+@@clientName(ProxyResource, "GuestConfigurationResourceData", "javascript");
+@@clientName(ProxyResource, "GuestConfigurationResourceData", "go");
 
 // ============================================================================
 // Property renaming - restore old SDK property names for backward compatibility
