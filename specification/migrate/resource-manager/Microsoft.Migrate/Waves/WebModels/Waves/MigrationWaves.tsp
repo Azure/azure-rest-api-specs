@@ -114,7 +114,7 @@ model WaveDependency {
 @added(ApiVersions.v2026_09_01_preview)
 model WavePatch {
   /** The wave properties to update. */
-  properties: WavePatchProperties;
+  properties?: WavePatchProperties;
 }
 
 /** Properties that can be changed on an existing migration wave. */
@@ -128,17 +128,6 @@ model WavePatchProperties
     | "plannedCompletionDate"
     | "dependsOn"
   >>;
-
-/** Snapshot returned when a wave update is accepted, before the updated resource is available. */
-@added(ApiVersions.v2026_09_01_preview)
-model WavePatchResult {
-  ...Azure.ResourceManager.Foundations.ProxyResource;
-
-  /** Wave properties available when the update was queued. */
-  properties?: OptionalProperties<WaveProperties>;
-
-  ...EntityTagProperty;
-}
 
 @doc("ARG query and other details to create workloads within a wave.")
 model Arg {

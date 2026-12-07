@@ -3625,11 +3625,14 @@
           }
         ],
         "responses": {
-          "202": {
-            "description": "The request has been accepted for processing, but processing has not yet completed.",
+          "200": {
+            "description": "Azure operation completed successfully.",
             "schema": {
-              "$ref": "#/definitions/WavePatchResult"
-            },
+              "$ref": "#/definitions/Wave"
+            }
+          },
+          "202": {
+            "description": "Resource update request accepted.",
             "headers": {
               "Azure-AsyncOperation": {
                 "type": "string",
@@ -4388,10 +4391,6 @@
         "uploadUrl",
         "expiresAt"
       ]
-    },
-    "Azure.Core.armResourceType": {
-      "type": "string",
-      "description": "Represents an Azure Resource Type."
     },
     "CreateWavesFromPlanRequest": {
       "type": "object",
@@ -6877,10 +6876,7 @@
           "$ref": "#/definitions/WavePatchProperties",
           "description": "The wave properties to update."
         }
-      },
-      "required": [
-        "properties"
-      ]
+      }
     },
     "WavePatchProperties": {
       "type": "object",
@@ -6917,128 +6913,6 @@
           "x-ms-identifiers": [
             "waveArmId"
           ]
-        }
-      }
-    },
-    "WavePatchResult": {
-      "type": "object",
-      "description": "Snapshot returned when a wave update is accepted, before the updated resource is available.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "format": "arm-id",
-          "description": "Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}",
-          "readOnly": true
-        },
-        "name": {
-          "type": "string",
-          "description": "The name of the resource",
-          "readOnly": true
-        },
-        "type": {
-          "$ref": "#/definitions/Azure.Core.armResourceType",
-          "description": "The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\"",
-          "readOnly": true
-        },
-        "systemData": {
-          "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/systemData",
-          "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information.",
-          "readOnly": true
-        },
-        "properties": {
-          "type": "object",
-          "description": "Wave properties available when the update was queued.",
-          "properties": {
-            "provisioningState": {
-              "$ref": "#/definitions/ProvisioningState",
-              "description": "The status of the last operation.",
-              "readOnly": true
-            },
-            "description": {
-              "type": "string",
-              "description": "Description of the wave.",
-              "x-nullable": true
-            },
-            "displayName": {
-              "type": "string",
-              "description": "Display Name of the wave."
-            },
-            "arg": {
-              "$ref": "#/definitions/Arg",
-              "description": "ARG query and other details to create workloads within a wave"
-            },
-            "status": {
-              "type": "string",
-              "description": "The status of the wave.",
-              "x-nullable": true,
-              "readOnly": true
-            },
-            "plannedStartDate": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Planned start date of the wave.",
-              "x-nullable": true
-            },
-            "plannedCompletionDate": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Planned completion date of the wave.",
-              "x-nullable": true
-            },
-            "actualStartDate": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Actual start date of the wave.",
-              "x-nullable": true,
-              "readOnly": true
-            },
-            "stage": {
-              "type": "string",
-              "description": "The current stage of the wave.",
-              "readOnly": true
-            },
-            "executionMode": {
-              "$ref": "#/definitions/ExecutionMode",
-              "description": "Execution mode for the migration process.",
-              "x-nullable": true,
-              "readOnly": true
-            },
-            "migrationStatus": {
-              "$ref": "#/definitions/MigrationStatus",
-              "description": "Normalized migration status of the wave.",
-              "readOnly": true
-            },
-            "dependsOn": {
-              "type": "array",
-              "description": "Waves this wave depends on. On update, omit this property or send null to keep the dependencies, or send an empty array to clear them.",
-              "x-nullable": true,
-              "items": {
-                "$ref": "#/definitions/WaveDependency"
-              },
-              "x-ms-identifiers": [
-                "waveArmId"
-              ]
-            },
-            "createdTimestamp": {
-              "type": "string",
-              "format": "date-time",
-              "description": "UTC time when the service created the wave.",
-              "x-nullable": true,
-              "readOnly": true
-            },
-            "updatedTimestamp": {
-              "type": "string",
-              "format": "date-time",
-              "description": "UTC time when the service last updated the wave.",
-              "x-nullable": true,
-              "readOnly": true
-            }
-          }
-        },
-        "eTag": {
-          "type": "string",
-          "description": "If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields.",
-          "readOnly": true
         }
       }
     },

@@ -134,18 +134,13 @@ interface Waves {
   create is ArmResourceCreateOrUpdateAsync<Wave>;
 
   /** Update the editable properties of an existing migration wave. */
-  #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "The existing Wave PATCH returns the queued wave in its 202 response; clients retrieve the completed wave from its resource URI."
   @added(ApiVersions.v2026_09_01_preview)
   @useFinalStateVia("original-uri")
   update is ArmCustomPatchAsync<
     Wave,
     WavePatch,
-    Response = ArmAcceptedLroResponse<
-      "The wave update was accepted.",
-      ArmCombinedLroHeaders<FinalResult = Wave> &
-        Azure.Core.Foundations.RetryAfterHeader
-    > &
-      Body<WavePatchResult>
+    LroHeaders = ArmCombinedLroHeaders<FinalResult = Wave> &
+      Azure.Core.Foundations.RetryAfterHeader
   >;
 
   @added(ApiVersions.v2025_03_30_preview)
