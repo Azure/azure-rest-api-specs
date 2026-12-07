@@ -104,7 +104,7 @@ namespace Microsoft.EventGrid.SystemEvents {
     previous: Record<string>;
   }
 
-  const storageBlobPropertiesUpdatedExample: StorageBlobMetadataUpdatedEventData = #{
+  const storageBlobPropertiesUpdatedExample: StorageBlobMetadataUpdateEventData = #{
     api: "SetBlobProperties",
     clientRequestId: "8a632b4c-82db-4c33-80ca-4b3b2491435e",
     requestId: "bfe68829-0001-0010-0538-00c4b8000000",
@@ -123,7 +123,7 @@ namespace Microsoft.EventGrid.SystemEvents {
     storageDiagnostics: #{},
   };
 
-  const storageBlobTagsUpdatedExample: StorageBlobMetadataUpdatedEventData = #{
+  const storageBlobTagsUpdatedExample: StorageBlobMetadataUpdateEventData = #{
     api: "SetBlobTags",
     requestId: "bfe68829-0001-0010-0538-00c4b8000001",
     blobType: "BlockBlob",
@@ -136,7 +136,7 @@ namespace Microsoft.EventGrid.SystemEvents {
     storageDiagnostics: #{},
   };
 
-  const storageBlobMetadataUpdatedExample: StorageBlobMetadataUpdatedEventData = #{
+  const storageBlobMetadataUpdateExample: StorageBlobMetadataUpdateEventData = #{
     api: "SetBlobMetadata",
     requestId: "bfe68829-0001-0010-0538-00c4b8000002",
     blobType: "BlockBlob",
@@ -145,17 +145,17 @@ namespace Microsoft.EventGrid.SystemEvents {
     storageDiagnostics: #{},
   };
 
-  /** Schema of the Data property of an EventGridEvent for a Microsoft.Storage.BlobMetadataUpdated event. */
+  /** Schema of the Data property of an EventGridEvent for a Microsoft.Storage.BlobMetadataUpdate event. */
   @example(
     storageBlobPropertiesUpdatedExample,
     #{ title: "Blob properties updated" }
   )
   @example(storageBlobTagsUpdatedExample, #{ title: "Blob index tags updated" })
   @example(
-    storageBlobMetadataUpdatedExample,
+    storageBlobMetadataUpdateExample,
     #{ title: "Blob metadata updated" }
   )
-  model StorageBlobMetadataUpdatedEventData {
+  model StorageBlobMetadataUpdateEventData {
     /** The name of the API/operation that triggered this event. */
     api?: string;
 
