@@ -1189,7 +1189,8 @@ const rulesPri1TypeSpecSuppressions = [
     anyRequiredLabels: [TYPESPEC_SUPPRESSIONS_APPROVED_LABEL],
     name: "TypeSpec suppressions",
     awaitingReview: true,
-    nextStep: "Request approval for the suppressions listed in the TypeSpec review comment.",
+    nextStep:
+      "Request approval from an ARM reviewer (management-plane) or data-plane API reviewer (data-plane) for the suppressions listed in the TypeSpec review comment.",
     troubleshootingGuide: renderMarkdownDoc([
       `This PR introduced or changed TypeSpec suppressions that require review.`,
       paragraph(
@@ -1197,8 +1198,10 @@ const rulesPri1TypeSpecSuppressions = [
         `of suppressions, their justifications, and source locations.`,
       ),
       paragraph(
-        `Reviewers: apply the ${labelBadge(TYPESPEC_SUPPRESSIONS_APPROVED_LABEL)} label after`,
-        `confirming every justification is acceptable.`,
+        `Only authorized reviewers can apply the ${labelBadge(TYPESPEC_SUPPRESSIONS_APPROVED_LABEL)}`,
+        `label after confirming every justification is acceptable: ARM reviewers`,
+        `(\`arm-api-reviewers\`) for management-plane (ARM) PRs, and data-plane API reviewers`,
+        `(\`azure-data-plane-api-reviewers\`) for data-plane PRs.`,
       ),
     ]),
   },
