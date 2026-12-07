@@ -63,12 +63,14 @@ interface DatabaseMigrationCosmosDbMongos {
   /**
    * Get Database Migration resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{targetResourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("DatabaseMigrations")
   get is DatabaseMigrationCosmosDbMongoOps.Read<DatabaseMigrationCosmosDbMongo>;
 
   /**
    * Create or Update Database Migration resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{targetResourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("DatabaseMigrations")
   create is DatabaseMigrationCosmosDbMongoOps.CreateOrUpdateAsync<
     DatabaseMigrationCosmosDbMongo,
@@ -79,6 +81,7 @@ interface DatabaseMigrationCosmosDbMongos {
   /**
    * Delete Database Migration resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{targetResourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("DatabaseMigrations")
   delete is DatabaseMigrationCosmosDbMongoOps.DeleteWithoutOkAsync<
     DatabaseMigrationCosmosDbMongo,
@@ -94,6 +97,7 @@ interface DatabaseMigrationCosmosDbMongos {
   /**
    * Get Database Migration resources for the scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{targetResourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("DatabaseMigrations")
   getForScope is DatabaseMigrationCosmosDbMongoOps.List<
     DatabaseMigrationCosmosDbMongo,
@@ -139,12 +143,14 @@ interface DatabaseMigrationsMongoToCosmosDbvCoreMongo {
   /**
    * Get Database Migration resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{targetResourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("DatabaseMigrations")
   get is DatabaseMigrationsMongoToCosmosDbvCoreMongoOps.Read<DatabaseMigrationCosmosDbMongo>;
 
   /**
    * Create or Update Database Migration resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{targetResourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("DatabaseMigrations")
   create is DatabaseMigrationsMongoToCosmosDbvCoreMongoOps.CreateOrUpdateAsync<
     DatabaseMigrationCosmosDbMongo,
@@ -155,6 +161,7 @@ interface DatabaseMigrationsMongoToCosmosDbvCoreMongo {
   /**
    * Delete Database Migration resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{targetResourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("DatabaseMigrations")
   delete is DatabaseMigrationsMongoToCosmosDbvCoreMongoOps.DeleteWithoutOkAsync<
     DatabaseMigrationCosmosDbMongo,
@@ -170,6 +177,7 @@ interface DatabaseMigrationsMongoToCosmosDbvCoreMongo {
   /**
    * Get Database Migration resources for the scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{targetResourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("DatabaseMigrations")
   getForScope is DatabaseMigrationsMongoToCosmosDbvCoreMongoOps.List<
     DatabaseMigrationCosmosDbMongo,

@@ -77,6 +77,7 @@ interface JoinRequests {
   /**
    * get student join requests
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is InvoiceSectionJoinRequestOps.Read<
     JoinRequestDetails,
     ErrorType = DefaultErrorResponse
@@ -85,6 +86,7 @@ interface JoinRequests {
   /**
    * get student join requests
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is InvoiceSectionJoinRequestOps.List<
     JoinRequestDetails,
     Parameters = {
@@ -101,6 +103,7 @@ interface JoinRequests {
   /**
    * Approve student joining the redeemable lab
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @action("approve")
   approve is InvoiceSectionJoinRequestOps.ActionSync<
     JoinRequestDetails,
@@ -112,6 +115,7 @@ interface JoinRequests {
   /**
    * Deny student joining the redeemable lab
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @action("deny")
   deny is InvoiceSectionJoinRequestOps.ActionSync<
     JoinRequestDetails,

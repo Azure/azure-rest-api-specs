@@ -152,6 +152,7 @@ interface ExtensionTypeVersionForReleaseTrainOperationGroup {
   /**
    * Get details of a version for an Extension Type installable to the cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{clusterRp}/{clusterResourceName}/{clusterName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ExtensionTypes")
   @tag("ClusterExtensionTypes")
   clusterGetVersion is ExtensionTypeVersionForReleaseTrainOperationGroupOps.Read<ExtensionTypeVersionForReleaseTrain>;
@@ -159,6 +160,7 @@ interface ExtensionTypeVersionForReleaseTrainOperationGroup {
   /**
    * List the version for an Extension Type installable to the cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{clusterRp}/{clusterResourceName}/{clusterName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ExtensionTypes")
   @tag("ClusterExtensionTypes")
   clusterListVersions is ExtensionTypeVersionForReleaseTrainOperationGroupOps.List<

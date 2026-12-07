@@ -76,6 +76,7 @@ interface Students {
   /**
    * Get the details for a specific student in the specified lab by student alias
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is InvoiceSectionStudentOps.Read<
     StudentDetails,
     ErrorType = DefaultErrorResponse
@@ -84,6 +85,7 @@ interface Students {
   /**
    * Create and add a new student to the specified lab or update the details of an existing student in a lab. Note the student must have a valid tenant to accept the lab after they have been added to lab.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PUT operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   createOrUpdate is InvoiceSectionStudentOps.CreateOrUpdateSync<
     StudentDetails,
     ErrorType = DefaultErrorResponse
@@ -92,6 +94,7 @@ interface Students {
   /**
    * Delete the specified student based on the student alias.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing DELETE operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   delete is InvoiceSectionStudentOps.DeleteSync<
     StudentDetails,
     ErrorType = DeleteErrorResponse
@@ -100,6 +103,7 @@ interface Students {
   /**
    * Get a list of details about students that are associated with the specified lab.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is InvoiceSectionStudentOps.List<
     StudentDetails,
     Parameters = {

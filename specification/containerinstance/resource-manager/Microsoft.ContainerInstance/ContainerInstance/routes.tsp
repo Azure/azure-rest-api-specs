@@ -107,6 +107,7 @@ interface SubnetServiceAssociationLinkOperationGroup {
   /**
    * Delete container group virtual network association links. The operation does not delete other resources provided by the user.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualNetworks/{virtualNetworkName}/subnets/{subnetName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "For backward compatibility"

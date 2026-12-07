@@ -86,6 +86,7 @@ interface ConfigurationAssignments {
   /**
    * Get configuration assignment for resource..
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   getParent is ConfigurationAssignmentOps.Read<
     ConfigurationAssignment,
     ErrorType = MaintenanceError
@@ -94,6 +95,7 @@ interface ConfigurationAssignments {
   /**
    * Register configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   createOrUpdateParent is ConfigurationAssignmentOps.CreateOrUpdateSync<
     ConfigurationAssignment,
     ErrorType = MaintenanceError
@@ -102,6 +104,7 @@ interface ConfigurationAssignments {
   /**
    * Unregister configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   deleteParent is ConfigurationAssignmentOps.DeleteSync<
     ConfigurationAssignment,
@@ -114,6 +117,7 @@ interface ConfigurationAssignments {
   /**
    * List configurationAssignments for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   listParent is ConfigurationAssignmentOps.List<
     ConfigurationAssignment,
     Response = ArmResponse<ListConfigurationAssignmentsResult>,
@@ -168,6 +172,7 @@ interface ConfigurationAssignmentOperationGroup {
   /**
    * Get configuration assignment for resource..
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is ConfigurationAssignmentOperationGroupOps.Read<
     ConfigurationAssignment,
     ErrorType = MaintenanceError
@@ -176,6 +181,7 @@ interface ConfigurationAssignmentOperationGroup {
   /**
    * Register configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   createOrUpdate is ConfigurationAssignmentOperationGroupOps.CreateOrUpdateSync<
     ConfigurationAssignment,
     ErrorType = MaintenanceError
@@ -184,6 +190,7 @@ interface ConfigurationAssignmentOperationGroup {
   /**
    * Unregister configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   delete is ConfigurationAssignmentOperationGroupOps.DeleteSync<
     ConfigurationAssignment,

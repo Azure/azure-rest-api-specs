@@ -102,6 +102,7 @@ interface Labs {
   /**
    * Get the details for a specific lab associated with the provided billing account name, billing profile name, and invoice section name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is InvoiceSectionLabOps.Read<
     LabDetails,
     Parameters = {
@@ -117,6 +118,7 @@ interface Labs {
   /**
    * Create a new lab or update a previously created lab.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PUT operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   createOrUpdate is InvoiceSectionLabOps.CreateOrUpdateSync<
     LabDetails,
     ErrorType = DefaultErrorResponse
@@ -125,6 +127,7 @@ interface Labs {
   /**
    * Delete a specific lab associated with the provided billing account name, billing profile name, and invoice section name. Note all students must be removed from the lab in order to delete the lab.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing DELETE operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   delete is InvoiceSectionLabOps.DeleteSync<
     LabDetails,
     ErrorType = DeleteErrorResponse
@@ -133,6 +136,7 @@ interface Labs {
   /**
    * Get the details for a specific lab associated with the provided billing account name, billing profile name, and invoice section name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is InvoiceSectionLabOps.List<
     LabDetails,
     Parameters = {
@@ -149,6 +153,7 @@ interface Labs {
   /**
    * Get a list of labs associated with the provided billing account name and billing profile name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   listAll is BillingProfileLabOps.List<
     LabDetails,
     Parameters = {
@@ -171,6 +176,7 @@ interface Labs {
   /**
    * Generate invite code for a lab
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @action("generateInviteCode")
   generateInviteCode is InvoiceSectionLabOps.ActionSync<
     LabDetails,

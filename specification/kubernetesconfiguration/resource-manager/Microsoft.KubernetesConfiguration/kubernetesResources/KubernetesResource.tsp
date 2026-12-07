@@ -77,12 +77,14 @@ interface KubernetesResources {
   /**
    * Get the KubernetesResources for a cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{clusterRp}/{clusterResourceName}/{clusterName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("KubernetesResources")
   get is KubernetesResourceOps.Read<KubernetesResource>;
 
   /**
    * List kubernetesResources containers for the cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{clusterRp}/{clusterResourceName}/{clusterName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("KubernetesResources")
   list is KubernetesResourceOps.List<KubernetesResource>;
 }

@@ -144,6 +144,7 @@ interface ExtensionTypeOperationGroup {
   /**
    * Get an Extension Type installable to the cluster based region and type for the cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{clusterRp}/{clusterResourceName}/{clusterName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ExtensionTypes")
   @tag("ClusterExtensionTypes")
   get is ExtensionTypeOperationGroupOps.Read<ExtensionType>;
@@ -151,6 +152,7 @@ interface ExtensionTypeOperationGroup {
   /**
    * List installable Extension Types for the cluster based region and type for the cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{clusterRp}/{clusterResourceName}/{clusterName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("ExtensionTypes")
   @tag("ClusterExtensionTypes")
   list is ExtensionTypeOperationGroupOps.List<

@@ -84,12 +84,14 @@ interface UpgradeAssessments {
   /**
    * Get the upgrade assessment for a cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{clusterRp}/{clusterResourceName}/{clusterName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("UpgradeAssessments")
   get is UpgradeAssessmentOps.Read<UpgradeAssessment>;
 
   /**
    * List upgrade assessments for the cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{clusterRp}/{clusterResourceName}/{clusterName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("UpgradeAssessments")
   list is UpgradeAssessmentOps.List<UpgradeAssessment>;
 }

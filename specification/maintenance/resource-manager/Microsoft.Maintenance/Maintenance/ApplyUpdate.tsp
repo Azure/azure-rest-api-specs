@@ -77,6 +77,7 @@ interface ApplyUpdates {
   /**
    * Track maintenance updates to resource with parent
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   getParent is ApplyUpdateOps.Read<ApplyUpdate, ErrorType = MaintenanceError>;
 }
 
@@ -125,6 +126,7 @@ interface ApplyUpdateOperationGroup {
   /**
    * Track maintenance updates to resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is ApplyUpdateOperationGroupOps.Read<
     ApplyUpdate,
     ErrorType = MaintenanceError
@@ -133,6 +135,7 @@ interface ApplyUpdateOperationGroup {
   /**
    * Apply maintenance updates to resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   createOrUpdateOrCancel is ApplyUpdateOperationGroupOps.CreateOrUpdateSync<
     ApplyUpdate,
     ErrorType = MaintenanceError

@@ -233,6 +233,7 @@ interface EventSubscriptions {
   /**
    * List all event subscriptions that have been created for a specific domain topic.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/domains/{domainName}/topics/{topicName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @summary("List all event subscriptions for a specific domain topic.")
   listByDomainTopic is EventSubScriptionListyByDomainExtensionOps.List<
     EventSubscription,
@@ -598,6 +599,7 @@ interface EventSubscriptionOperationGroup {
   /**
    * List all event subscriptions that have been created for a specific resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerNamespace}/{resourceTypeName}/{resourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @summary("List all event subscriptions.")
   listByResource is EventSubScriptionExtensionOps.List<
     EventSubscription,

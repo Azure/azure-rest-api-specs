@@ -54,6 +54,7 @@ interface VmApplications {
   /**
    * Get a specific application inventory item for a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Azure.ResourceManager.Extension.Read<
     VirtualMachine,
     Application,
@@ -63,6 +64,7 @@ interface VmApplications {
   /**
    * List all application inventory items for a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Azure.ResourceManager.Extension.ListByTarget<
     VirtualMachine,
     Application,
@@ -75,6 +77,7 @@ interface VmCertificates {
   /**
    * Get a specific certificate inventory item for a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Azure.ResourceManager.Extension.Read<
     VirtualMachine,
     Certificate,
@@ -84,6 +87,7 @@ interface VmCertificates {
   /**
    * List all certificate inventory items for a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Azure.ResourceManager.Extension.ListByTarget<
     VirtualMachine,
     Certificate,
@@ -96,6 +100,7 @@ interface VmWindowsRoles {
   /**
    * Get a specific windows role inventory item for a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Azure.ResourceManager.Extension.Read<
     VirtualMachine,
     WindowsRole,
@@ -105,6 +110,7 @@ interface VmWindowsRoles {
   /**
    * List all windows role inventory items for a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Azure.ResourceManager.Extension.ListByTarget<
     VirtualMachine,
     WindowsRole,
@@ -117,6 +123,7 @@ interface VmUsers {
   /**
    * Get a specific user account inventory item for a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Azure.ResourceManager.Extension.Read<
     VirtualMachine,
     User,
@@ -126,6 +133,7 @@ interface VmUsers {
   /**
    * List all user account inventory items for a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Azure.ResourceManager.Extension.ListByTarget<
     VirtualMachine,
     User,
@@ -138,6 +146,7 @@ interface VmServices {
   /**
    * Get a specific service inventory item for a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Azure.ResourceManager.Extension.Read<
     VirtualMachine,
     Service,
@@ -147,6 +156,7 @@ interface VmServices {
   /**
    * List all service inventory items for a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Azure.ResourceManager.Extension.ListByTarget<
     VirtualMachine,
     Service,
@@ -159,6 +169,7 @@ interface VmGroups {
   /**
    * Get a specific group inventory item for a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Azure.ResourceManager.Extension.Read<
     VirtualMachine,
     Group,
@@ -168,6 +179,7 @@ interface VmGroups {
   /**
    * List all group inventory items for a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Azure.ResourceManager.Extension.ListByTarget<
     VirtualMachine,
     Group,
@@ -180,6 +192,7 @@ interface VmDeviceInfos {
   /**
    * Get a specific device info inventory item for a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Azure.ResourceManager.Extension.Read<
     VirtualMachine,
     DeviceInfo,
@@ -189,6 +202,7 @@ interface VmDeviceInfos {
   /**
    * List all device info inventory items for a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Azure.ResourceManager.Extension.ListByTarget<
     VirtualMachine,
     DeviceInfo,
@@ -201,6 +215,7 @@ interface VmFirmwareResources {
   /**
    * Get a specific firmware inventory item for a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Azure.ResourceManager.Extension.Read<
     VirtualMachine,
     FirmwareResource,
@@ -210,6 +225,7 @@ interface VmFirmwareResources {
   /**
    * List all firmware inventory items for a virtual machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Azure.ResourceManager.Extension.ListByTarget<
     VirtualMachine,
     FirmwareResource,
@@ -226,6 +242,7 @@ interface ArcApplications {
   /**
    * Get a specific application inventory item for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     Application,
@@ -235,6 +252,7 @@ interface ArcApplications {
   /**
    * List all application inventory items for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Azure.ResourceManager.Extension.ListByTarget<
     HybridComputeMachine,
     Application,
@@ -247,6 +265,7 @@ interface ArcCertificates {
   /**
    * Get a specific certificate inventory item for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     Certificate,
@@ -256,6 +275,7 @@ interface ArcCertificates {
   /**
    * List all certificate inventory items for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Azure.ResourceManager.Extension.ListByTarget<
     HybridComputeMachine,
     Certificate,
@@ -268,6 +288,7 @@ interface ArcWindowsRoles {
   /**
    * Get a specific windows role inventory item for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     WindowsRole,
@@ -277,6 +298,7 @@ interface ArcWindowsRoles {
   /**
    * List all windows role inventory items for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Azure.ResourceManager.Extension.ListByTarget<
     HybridComputeMachine,
     WindowsRole,
@@ -289,6 +311,7 @@ interface ArcUsers {
   /**
    * Get a specific user account inventory item for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     User,
@@ -298,6 +321,7 @@ interface ArcUsers {
   /**
    * List all user account inventory items for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Azure.ResourceManager.Extension.ListByTarget<
     HybridComputeMachine,
     User,
@@ -310,6 +334,7 @@ interface ArcServices {
   /**
    * Get a specific service inventory item for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     Service,
@@ -319,6 +344,7 @@ interface ArcServices {
   /**
    * List all service inventory items for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Azure.ResourceManager.Extension.ListByTarget<
     HybridComputeMachine,
     Service,
@@ -331,6 +357,7 @@ interface ArcGroups {
   /**
    * Get a specific group inventory item for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     Group,
@@ -340,6 +367,7 @@ interface ArcGroups {
   /**
    * List all group inventory items for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Azure.ResourceManager.Extension.ListByTarget<
     HybridComputeMachine,
     Group,
@@ -352,6 +380,7 @@ interface ArcDeviceInfos {
   /**
    * Get a specific device info inventory item for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     DeviceInfo,
@@ -361,6 +390,7 @@ interface ArcDeviceInfos {
   /**
    * List all device info inventory items for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Azure.ResourceManager.Extension.ListByTarget<
     HybridComputeMachine,
     DeviceInfo,
@@ -373,6 +403,7 @@ interface ArcFirmwareResources {
   /**
    * Get a specific firmware inventory item for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     FirmwareResource,
@@ -382,6 +413,7 @@ interface ArcFirmwareResources {
   /**
    * List all firmware inventory items for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Azure.ResourceManager.Extension.ListByTarget<
     HybridComputeMachine,
     FirmwareResource,

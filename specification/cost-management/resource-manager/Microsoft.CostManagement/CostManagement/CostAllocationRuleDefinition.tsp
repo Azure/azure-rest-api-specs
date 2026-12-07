@@ -37,6 +37,7 @@ interface CostAllocationRuleDefinitions {
   /**
    * Get a cost allocation rule by rule name and billing account or enterprise enrollment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/microsoft.Billing/billingAccounts/{billingAccountId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Extension.Read<
     CostAllocationRuleDefinitionsOps,
     CostAllocationRuleDefinition,
@@ -46,6 +47,7 @@ interface CostAllocationRuleDefinitions {
   /**
    * Create/Update a rule to allocate cost between different resources within a billing account or enterprise enrollment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PUT operation uses /providers/microsoft.Billing/billingAccounts/{billingAccountId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   createOrUpdate is Extension.CreateOrReplaceSync<
     CostAllocationRuleDefinitionsOps,
     CostAllocationRuleDefinition,
@@ -55,6 +57,7 @@ interface CostAllocationRuleDefinitions {
   /**
    * Delete cost allocation rule for billing account or enterprise enrollment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing DELETE operation uses /providers/microsoft.Billing/billingAccounts/{billingAccountId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   delete is Extension.DeleteSync<
     CostAllocationRuleDefinitionsOps,
     CostAllocationRuleDefinition,
@@ -64,6 +67,7 @@ interface CostAllocationRuleDefinitions {
   /**
    * Get the list of all cost allocation rules for a billing account or enterprise enrollment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/microsoft.Billing/billingAccounts/{billingAccountId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Extension.ListByTarget<
     CostAllocationRuleDefinitionsOps,
     CostAllocationRuleDefinition,

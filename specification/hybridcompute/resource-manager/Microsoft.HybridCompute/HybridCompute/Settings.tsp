@@ -74,18 +74,21 @@ interface SettingsOperationGroup {
   /**
    * Returns the base Settings for the target resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{baseProvider}/{baseResourceType}/{baseResourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Settings")
   get is SettingsOps.Read<Settings>;
 
   /**
    * Updates the base Settings of the target resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{baseProvider}/{baseResourceType}/{baseResourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Settings")
   update is SettingsOps.CreateOrUpdateSync<Settings>;
 
   /**
    * Update the base Settings of the target resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PATCH operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{baseProvider}/{baseResourceType}/{baseResourceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("Settings")
   patch is SettingsOps.CustomPatchSync<Settings, PatchModel = Settings>;
 }

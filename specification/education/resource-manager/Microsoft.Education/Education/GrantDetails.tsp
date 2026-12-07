@@ -78,6 +78,7 @@ interface Grants {
   /**
    * Get details for a specific grant linked to the provided billing account and billing profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is BillingProfileGrantOps.Read<
     GrantDetails,
     Parameters = {
@@ -93,6 +94,7 @@ interface Grants {
   /**
    * Get details for a specific grant linked to the provided billing account and billing profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is BillingProfileGrantOps.List<
     GrantDetails,
     Parameters = {

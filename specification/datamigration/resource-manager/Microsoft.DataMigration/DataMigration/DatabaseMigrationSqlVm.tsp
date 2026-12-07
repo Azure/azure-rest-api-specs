@@ -59,6 +59,7 @@ interface DatabaseMigrationSqlVms {
   /**
    * Retrieve the specified database migration for a given SQL VM.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("DatabaseMigrations")
   get is DatabaseMigrationSqlVmOps.Read<
     DatabaseMigrationSqlVm,
@@ -81,6 +82,7 @@ interface DatabaseMigrationSqlVms {
   /**
    * Create a new database migration to a given SQL VM.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("DatabaseMigrations")
   createOrUpdate is DatabaseMigrationSqlVmOps.CreateOrUpdateAsync<
     DatabaseMigrationSqlVm,
@@ -91,6 +93,7 @@ interface DatabaseMigrationSqlVms {
   /**
    * Delete Database Migration resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   @tag("DatabaseMigrationsSqlVm")
   delete is DatabaseMigrationSqlVmOps.DeleteWithoutOkAsync<
@@ -112,6 +115,7 @@ interface DatabaseMigrationSqlVms {
   /**
    * Stop in-progress database migration to SQL VM.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("DatabaseMigrationsSqlVm_cancel")
   @tag("DatabaseMigrations")
@@ -125,6 +129,7 @@ interface DatabaseMigrationSqlVms {
   /**
    * Initiate cutover for in-progress online database migration to SQL VM.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("DatabaseMigrationsSqlVm_cutover")
   @tag("DatabaseMigrations")

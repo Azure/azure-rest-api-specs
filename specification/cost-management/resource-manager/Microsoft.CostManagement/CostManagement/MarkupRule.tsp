@@ -55,6 +55,7 @@ interface MarkupRules {
   /**
    * Get a markup rule by name for a billing account and billing profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Extension.Read<
     MarkupRuleBillingProfile,
     MarkupRule,
@@ -64,6 +65,7 @@ interface MarkupRules {
   /**
    * Create or update a markup rule for a billing account and billing profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PUT operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   createOrUpdate is Extension.CreateOrReplaceSync<
     MarkupRuleBillingProfile,
     MarkupRule,
@@ -73,6 +75,7 @@ interface MarkupRules {
   /**
    * Delete a markup rule for a billing account and billing profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing DELETE operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   delete is Extension.DeleteSync<
     MarkupRuleBillingProfile,
     MarkupRule,
@@ -82,6 +85,7 @@ interface MarkupRules {
   /**
    * List all markup rules for a billing account and billing profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Extension.ListByTarget<
     MarkupRuleBillingProfile,
     MarkupRule,

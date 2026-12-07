@@ -115,6 +115,7 @@ interface ProductList {
   >;
 
   /** Lists products for billing account. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   listByBillingAccount is ArmListByBillingAccount<
     Products,
     Parameters = {
@@ -154,6 +155,7 @@ interface ProductList {
   >;
 
   /** Lists products for billing profile. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   listByBillingProfile is ArmListByBillingProfile<
     Products,
     Parameters = {
@@ -275,6 +277,7 @@ interface ProductGet {
   ): ArmResponse<ProductDetails> | DiscoveryErrorPayload;
 
   /** Gets a single product by billing account. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @autoRoute
   @get
   @armResourceRead(ProductSingle)
@@ -309,6 +312,7 @@ interface ProductGet {
   ): ArmResponse<ProductDetails> | DiscoveryErrorPayload;
 
   /** Gets a single product by billing profile. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @autoRoute
   @get
   @armResourceRead(ProductSingle)

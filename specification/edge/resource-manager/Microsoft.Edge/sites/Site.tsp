@@ -22,23 +22,28 @@ interface SiteOps<
   Scope extends Azure.ResourceManager.Foundations.SimpleResource,
   ResourceName extends valueof string = ""
 > {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{servicegroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   list is Extension.ListByTarget<
     Scope,
     Site,
     OverrideResourceName = ResourceName
   >;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /providers/Microsoft.Management/serviceGroups/{servicegroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   get is Extension.Read<Scope, Site, OverrideResourceName = ResourceName>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PUT operation uses /providers/Microsoft.Management/serviceGroups/{servicegroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   createOrUpdate is Extension.CreateOrUpdateAsync<
     Scope,
     Site,
     OverrideResourceName = ResourceName
   >;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PATCH operation uses /providers/Microsoft.Management/serviceGroups/{servicegroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   update is Extension.CustomPatchSync<
     Scope,
     Site,
     SiteUpdate,
     OverrideResourceName = ResourceName
   >;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing DELETE operation uses /providers/Microsoft.Management/serviceGroups/{servicegroupName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   delete is Extension.DeleteSync<
     Scope,
     Site,

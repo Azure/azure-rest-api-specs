@@ -59,6 +59,7 @@ interface DatabaseMigrationSqlMis {
   /**
    * Retrieve the specified database migration for a given SQL Managed Instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing GET operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("DatabaseMigrations")
   get is DatabaseMigrationSqlMiOps.Read<
     DatabaseMigrationSqlMi,
@@ -81,6 +82,7 @@ interface DatabaseMigrationSqlMis {
   /**
    * Create a new database migration to a given SQL Managed Instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing PUT operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   @tag("DatabaseMigrations")
   createOrUpdate is DatabaseMigrationSqlMiOps.CreateOrUpdateAsync<
     DatabaseMigrationSqlMi,
@@ -91,6 +93,7 @@ interface DatabaseMigrationSqlMis {
   /**
    * Delete Database Migration resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing DELETE operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   @tag("DatabaseMigrations")
   delete is DatabaseMigrationSqlMiOps.DeleteWithoutOkAsync<
@@ -112,6 +115,7 @@ interface DatabaseMigrationSqlMis {
   /**
    * Stop in-progress database migration to SQL Managed Instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("DatabaseMigrationsSqlMi_cancel")
   @tag("DatabaseMigrations")
@@ -125,6 +129,7 @@ interface DatabaseMigrationSqlMis {
   /**
    * Initiate cutover for in-progress online database migration to SQL Managed Instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: This existing POST operation uses /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName} as its parent scope; preserve the existing route and SDK parameters instead of replacing them with a generic scope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("DatabaseMigrationsSqlMi_cutover")
   @tag("DatabaseMigrations")
