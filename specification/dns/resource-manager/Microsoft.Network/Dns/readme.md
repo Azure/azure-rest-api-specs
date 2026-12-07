@@ -58,7 +58,6 @@ directive:
       - $.definitions.RecordSetProperties.properties.NAPTRRecords
       - $.definitions.RecordSetProperties.properties.SVCBRecords
       - $.definitions.RecordSetProperties.properties.HTTPSRecords
-      - $.definitions.RecordSetUpdateParameters.properties.RecordSet
     suppress:
       - DefinitionsPropertiesNamesCamelCase
     reason: DNS Zones API design. We cannot update this since DNS Zones service has already shipped public versions.
@@ -69,32 +68,14 @@ directive:
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}/{recordType}/{relativeRecordSetName}"].get
     suppress: ParametersOrder
     reason: This rule demands changing order of the parameters, but we cannot do it. Changing the order would introduce a breaking change, since DNS Zones service has already shipped public versions.
-  - where: $.definitions.Zone
-    suppress: TopLevelResourcesListBySubscription
-    reason: List by subscription is included in the Zones_List operation.
-  - suppress: CreateOperationAsyncResponseValidation
-    reason: This option is designed for cases where the server does NOT follow ARM guidelines
-    # https://azure.github.io/autorest/extensions/#x-ms-long-running-operation-options
-  - suppress: DeleteOperationAsyncResponseValidation
-    reason: This option is designed for cases where the server does NOT follow ARM guidelines
-    # https://azure.github.io/autorest/extensions/#x-ms-long-running-operation-options
   - suppress: ResourceNameRestriction
     reason: We already have naming validation at service end.
-  - suppress: ResourceMustReferenceCommonTypes
-    reason: 'We have already defined Resource which has exactly same json structure. Not referencing from common-types here to avoid breaking change, since DNS Zones service has already shipped public versions'
   - suppress: LroErrorContent
     reason: 'We have already defined CloudError which has exactly same json structure. Not referencing from common-types here to avoid breaking change, since DNS Zones service has already shipped public versions'
 
 suppressions:
-  - code: XmsLongRunningOperationOptions
-    reason: This option is designed for cases where the server does NOT follow ARM guidelines
-    # https://azure.github.io/autorest/extensions/#x-ms-long-running-operation-options
-  - code: UnSupportedPatchProperties
-    reason: Breaking change to remove name or type properties.
   - code: OperationsAPIImplementation
     reason: Operation APIs for Microsoft.Network are to be defined in Network swagger.
-  - code: GetCollectionOnlyHasValueAndNextLink
-    reason: This is just a Get operation and not a List operation.
   - code: AvoidAdditionalProperties
     reason: This rule demands removing additional properties, but we cannot do it. Removing additional properties would introduce a breaking change, since DNS Zones service has already shipped public versions.
 ```
