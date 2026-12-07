@@ -75,6 +75,14 @@ model ManagedComputeCapacityListParameters {
   @added(Versions.v2026_11_01)
   @query("location")
   location?: string;
+
+  /**
+   * Optional managed compute reservation ARM resource ID. When provided, returns only the free
+   * capacity held by that reservation. Cannot be combined with `deploymentId` or `location`.
+   */
+  @added(Versions.v2027_02_15_preview)
+  @query("reservationId")
+  reservationId?: string;
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "'ManagedComputeCapacities' is a read-only resource type that does not support delete operations"

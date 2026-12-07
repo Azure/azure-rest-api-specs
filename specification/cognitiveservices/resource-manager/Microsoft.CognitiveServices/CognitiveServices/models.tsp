@@ -7199,6 +7199,18 @@ model ManagedComputeDeploymentProperties {
    */
   @visibility(Lifecycle.Read)
   routes?: ManagedComputeDeploymentRoutes;
+
+  /**
+   * ARM resource ID of a fulfilled managed compute reservation in the same subscription to attach
+   * the deployment to. Applies only to `GlobalManagedCompute` and `DataZoneManagedCompute`. May be
+   * set at create or added to an unattached deployment; once attached it cannot be changed or cleared.
+   */
+  @added(Versions.v2027_02_15_preview)
+  reservationId?: Azure.Core.armResourceIdentifier<[
+    {
+      type: "Microsoft.CognitiveServices/FoundryReservations";
+    }
+  ]>;
 }
 
 /**
@@ -7941,6 +7953,12 @@ model ManagedComputeDeploymentInfo {
    * Number of instances for this deployment.
    */
   instanceCount?: int32;
+
+  /**
+   * Full ARM resource ID of the managed compute reservation the deployment is attached to, if any.
+   */
+  @added(Versions.v2027_02_15_preview)
+  reservationId?: string;
 }
 
 /**
@@ -8020,6 +8038,46 @@ model ManagedComputeUsage {
    */
   @identifiers(#["deploymentId"])
   deployments?: ManagedComputeDeploymentInfo[];
+
+  /**
+   * The portion of `limit` held by managed compute reservations for this scope.
+   */
+  @added(Versions.v2027_02_15_preview)
+  reservedLimit?: float64;
+
+  /**
+   * The portion of `reservedLimit` used by deployments attached to reservations.
+   */
+  @added(Versions.v2027_02_15_preview)
+  reservedCurrentValue?: float64;
+
+  /**
+   * Managed compute reservations holding quota for this scope.
+   */
+  @added(Versions.v2027_02_15_preview)
+  @identifiers(#["reservationId"])
+  reservations?: ManagedComputeReservationInfo[];
+}
+
+/**
+ * Managed compute reservation detail within a managed compute usage entry.
+ */
+@added(Versions.v2027_02_15_preview)
+model ManagedComputeReservationInfo {
+  /**
+   * Full ARM resource ID of the reservation.
+   */
+  reservationId: string;
+
+  /**
+   * Number of accelerators held by the reservation.
+   */
+  acceleratorCount?: int64;
+
+  /**
+   * Number of held accelerators used by attached deployments.
+   */
+  usedAcceleratorCount?: int64;
 }
 
 /**

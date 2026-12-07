@@ -1,0 +1,63 @@
+{
+  "operationId": "FoundryReservations_ListByResourceGroup",
+  "title": "List managed compute reservations in a resource group",
+  "parameters": {
+    "api-version": "2027-02-15-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myRG"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "value": [
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/FoundryReservations/h100-prod",
+            "name": "h100-prod",
+            "type": "Microsoft.CognitiveServices/FoundryReservations",
+            "location": "eastus",
+            "sku": {
+              "name": "GlobalManagedCompute",
+              "capacity": 10
+            },
+            "properties": {
+              "scopeId": "",
+              "usedCapacity": 8,
+              "availableCapacity": 2,
+              "provisioningState": "Succeeded",
+              "deploymentTypeProperties": {
+                "acceleratorType": "H100_80GB",
+                "capacityAllocation": "Flexible",
+                "attachedDeployments": {
+                  "count": 1
+                }
+              }
+            }
+          },
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/FoundryReservations/h100-eu",
+            "name": "h100-eu",
+            "type": "Microsoft.CognitiveServices/FoundryReservations",
+            "location": "westeurope",
+            "sku": {
+              "name": "DataZoneManagedCompute",
+              "capacity": 16
+            },
+            "properties": {
+              "scopeId": "EU",
+              "usedCapacity": 0,
+              "availableCapacity": 16,
+              "provisioningState": "Succeeded",
+              "deploymentTypeProperties": {
+                "acceleratorType": "H100_80GB",
+                "capacityAllocation": "Contiguous",
+                "attachedDeployments": {
+                  "count": 0
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
