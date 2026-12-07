@@ -20,7 +20,8 @@ import type {
 
   While handling the incoming trigger, it will:
 
-  - Reconcile breaking-change review labels from completed breaking-change analyzers
+  - Reconcile breaking-change review labels and TypeSpec suppressions feedback from completed
+    pull_request analyzers (including trusted stale-approval invalidation)
   - Sync monitored bypassable check commit statuses
   - Apply or remove labels from the PR based on the status of the checks and other labels
   - Create or update a comment that summarizes the user's "next steps to merge" on the PR.
@@ -68,6 +69,7 @@ import {
   selectChecksForEvent,
   syncMonitoredStatusesImpl,
 } from "../set-status.ts";
+import { reconcileTypeSpecSuppressions } from "../typespec-suppressions/suppressions-comment.ts";
 import {
   ImpactAssessmentSchema,
   brChRevApproval,
@@ -442,6 +444,7 @@ export default async function summarizeChecks({
     }
 
     let currentLabels = pr.labels.map((label) => (typeof label === "string" ? label : label.name));
+    const unverifiedOverrideContexts = new Set<string>();
 
     if (workflowRuns) {
       const breakingChangeResult = await reconcileBreakingChangeLabels({
@@ -456,6 +459,24 @@ export default async function summarizeChecks({
       });
       currentLabels = breakingChangeResult.labels;
       deferredErrors.push(...breakingChangeResult.errors);
+
+      const suppressionsResult = await reconcileTypeSpecSuppressions({
+        github,
+        core,
+        owner,
+        repo,
+        issueNumber: issue_number,
+        headSha: effectiveHeadSha,
+        workflowRuns,
+        currentLabels,
+        commentsCache,
+        listRunArtifacts,
+      });
+      currentLabels = suppressionsResult.labels;
+      deferredErrors.push(...suppressionsResult.errors);
+      if (suppressionsResult.unverifiedOverride) {
+        unverifiedOverrideContexts.add("TypeSpec Suppressions");
+      }
 
       const eventTargetedContexts = isStaleEventSha
         ? new Set<string>()
@@ -472,6 +493,7 @@ export default async function summarizeChecks({
           checks: MONITORED_STATUS_CHECKS,
           eventTargetedContexts,
           armSignoffEligible: true,
+          unverifiedOverrideContexts,
           prLabels: currentLabels,
           workflowRuns,
           listRunArtifacts,
