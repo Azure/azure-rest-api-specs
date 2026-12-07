@@ -151,19 +151,17 @@ model CostControlPatchProperties {
 
 /**
  * A partial budget update. The properties member is required; omitting it returns HTTP 400.
- * Setting properties to null or an empty object ({}) resets grouping to the owner's default counter and removes the filter, notifications, and blocking actions.
- * The provider, category, amount, time grain, and validity window are preserved.
+ * Setting properties to null or an empty object ({}) resets optional settings while preserving required budget properties.
  * A non-empty properties object updates the supplied fields according to their merge semantics; omitted fields retain their existing values.
  */
 @added(Versions.v2026_11_15_preview)
 model CostControlPatch {
   /**
    * The budget properties to update. This member is required; omitting it returns HTTP 400.
-   * Null or an empty object ({}) resets grouping to the owner's default counter and removes the filter, notifications, and blocking actions.
-   * The provider, category, amount, time grain, and validity window are preserved.
+   * Null or an empty object ({}) resets optional settings while preserving required budget properties.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-nullable" "PATCH accepts explicit null to reset optional settings while preserving the provider and required budget fields."
-  properties: CostControlPatchProperties | null;
+  #suppress "@azure-tools/typespec-azure-core/no-nullable" "PATCH uses explicit null to reset optional settings while preserving required budget properties."
+  properties?: CostControlPatchProperties | null;
 }
 
 /** An additional built-in request attribute used to partition a budget into independent counters. */
@@ -492,9 +490,7 @@ interface AccountCostControls {
   >;
 
   /**
-   * Updates an account-owned cost control. The properties member is required; omitting it returns HTTP 400.
-   * Setting properties to null or an empty object ({}) resets grouping to the owner's default counter and removes the filter, notifications, and blocking actions.
-   * The provider, category, amount, time grain, and validity window are preserved.
+   * Updates an account-owned cost control. Omitting properties returns HTTP 400; setting properties to null or an empty object ({}) resets optional settings while preserving required budget properties.
    * A non-empty properties object updates selected fields, preserving omitted fields; a successful update that leaves the cost control unchanged retains its entity tag.
    * The complete merged result may contain at most one notification, including disabled notifications, and one Block action.
    * Exceeding either limit returns HTTP 400 without changing the stored definition.
@@ -552,9 +548,7 @@ interface ProjectCostControls {
   >;
 
   /**
-   * Updates a Foundry project cost control. The properties member is required; omitting it returns HTTP 400.
-   * Setting properties to null or an empty object ({}) resets grouping to the owner's default counter and removes the filter, notifications, and blocking actions.
-   * The provider, category, amount, time grain, and validity window are preserved.
+   * Updates a Foundry project cost control. Omitting properties returns HTTP 400; setting properties to null or an empty object ({}) resets optional settings while preserving required budget properties.
    * A non-empty properties object updates selected fields, preserving omitted fields; a successful update that leaves the cost control unchanged retains its entity tag.
    * The complete merged result may contain at most one notification, including disabled notifications, and one Block action.
    * Exceeding either limit returns HTTP 400 without changing the stored definition.

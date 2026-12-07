@@ -1,6 +1,6 @@
 {
   "operationId": "AccountCostControls_Update",
-  "title": "Reset optional settings with empty properties and preserve the budget",
+  "title": "Clear filters and remove named notifications and blocking actions",
   "parameters": {
     "subscriptionId": "00000000-1111-2222-3333-444444444444",
     "resourceGroupName": "foundry-resource-group",
@@ -9,7 +9,17 @@
     "costControlName": "production-agents",
     "If-Match": "\"00000000-0000-0000-0000-000000000001\"",
     "properties": {
-      "properties": {}
+      "properties": {
+        "filter": null,
+        "notifications": {
+          "usageAlert": null
+        },
+        "providerProperties": {
+          "actions": {
+            "stopRequests": null
+          }
+        }
+      }
     }
   },
   "responses": {
@@ -24,6 +34,12 @@
         "etag": "\"00000000-0000-0000-0000-000000000002\"",
         "properties": {
           "provider": "Microsoft.CognitiveServices",
+          "grouping": [
+            {
+              "name": "agent",
+              "type": "AdditionalInfoKey"
+            }
+          ],
           "category": "Cost",
           "amount": 1000,
           "timeGrain": "Monthly",
