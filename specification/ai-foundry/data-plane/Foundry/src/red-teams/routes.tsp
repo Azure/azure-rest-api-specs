@@ -10,6 +10,7 @@ alias RedTeamsPreviewHeader = WithRequiredFoundryPreviewHeader<FoundryFeaturesOp
 @tag("Redteams")
 interface RedTeams {
   /** Retrieves the specified redteam and its configuration. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method RedTeams.getRedTeam; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "We need explicit definition for header support"
   @summary("Get a redteam")
   get is FoundryResourceOperation<
@@ -21,6 +22,7 @@ interface RedTeams {
   >;
 
   /** Returns the redteams available in the current project. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method RedTeams.listRedTeams; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "We need explicit definition for header support"
   @summary("List redteams")
   @Rest.listsResource(RedTeam)
@@ -31,6 +33,7 @@ interface RedTeams {
   >;
 
   /** Submits a new redteam run for execution with the provided configuration. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method RedTeams.createRedTeamRun; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Create a redteam run")
   @route("runs:run")

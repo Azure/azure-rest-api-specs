@@ -10,6 +10,7 @@ namespace Azure.AI.Projects;
 @tag("Routines")
 interface Routines {
   /** Creates a new routine or replaces an existing routine with the supplied definition. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Routines.createOrUpdateRoutine; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
   @summary("Create or update a routine")
   @operationId("createOrUpdateRoutine")
@@ -23,6 +24,7 @@ interface Routines {
   >;
 
   /** Retrieves the specified routine and its current configuration. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Routines.getRoutine; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
   @summary("Get a routine")
   @operationId("getRoutine")
@@ -36,6 +38,7 @@ interface Routines {
   >;
 
   /** Enables the specified routine so it can be dispatched. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Routines.enableRoutine; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
   @summary("Enable a routine")
   @operationId("enableRoutine")
@@ -49,6 +52,7 @@ interface Routines {
   >;
 
   /** Disables the specified routine so it no longer runs. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Routines.disableRoutine; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
   @summary("Disable a routine")
   @operationId("disableRoutine")
@@ -62,6 +66,7 @@ interface Routines {
   >;
 
   /** Returns the routines available in the current project. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Routines.listRoutines; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
   @summary("List routines")
   @operationId("listRoutines")
@@ -76,6 +81,7 @@ interface Routines {
   >;
 
   /** Deletes the specified routine. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Routines.deleteRoutine; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
   @summary("Delete a routine")
   @operationId("deleteRoutine")
@@ -89,6 +95,7 @@ interface Routines {
   >;
 
   /** Returns prior runs recorded for the specified routine. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Routines.listRoutineRuns; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
   @summary("List prior runs for a routine")
   @operationId("listRoutineRuns")
@@ -103,6 +110,7 @@ interface Routines {
   >;
 
   /** Queues an asynchronous dispatch for the specified routine. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Routines.dispatchRoutine and Routines.dispatchRoutineAsync; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
   @summary("Queue an asynchronous routine dispatch")
   @operationId("dispatchRoutineAsync")

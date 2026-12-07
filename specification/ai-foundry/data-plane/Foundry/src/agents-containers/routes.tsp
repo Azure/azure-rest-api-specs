@@ -18,6 +18,7 @@ interface AgentContainers {
    * Starts the default container for the specified agent version.
    * The long-running operation provisions replicas when a container is not already running.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method AgentContainers.startAgentContainer; renaming it would change the client API."
   @summary("Start an agent container")
   @pollingOperation(AgentContainers.getAgentContainerOperation)
   @post
@@ -52,6 +53,7 @@ interface AgentContainers {
    * Updates the replica settings for the default container of the specified agent version.
    * The long-running operation applies changes only when a container is already running.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method AgentContainers.updateAgentContainer; renaming it would change the client API."
   @summary("Update an agent container")
   @pollingOperation(AgentContainers.getAgentContainerOperation)
   @post
@@ -86,6 +88,7 @@ interface AgentContainers {
    * Stops the default container for the specified agent version.
    * The long-running operation completes even when the container is already stopped.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method AgentContainers.stopAgentContainer; renaming it would change the client API."
   @summary("Stop an agent container")
   @pollingOperation(AgentContainers.getAgentContainerOperation)
   @post
@@ -114,6 +117,7 @@ interface AgentContainers {
    * Deletes the default container for the specified agent version.
    * The long-running operation returns an operation resource that can be polled to completion.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method AgentContainers.deleteAgentContainer; renaming it would change the client API."
   @summary("Delete an agent container")
   @pollingOperation(AgentContainers.getAgentContainerOperation)
   @post
@@ -142,6 +146,7 @@ interface AgentContainers {
    * Retrieves the default container resource for the specified agent version.
    * The response includes the current container state and configuration.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method AgentContainers.getAgentContainer; renaming it would change the client API."
   @summary("Get an agent container")
   @get
   @route("/agents/{agent_name}/versions/{agent_version}/containers/default")
@@ -169,6 +174,7 @@ interface AgentContainers {
    * Streams console or system logs from the default container for the specified agent version.
    * Clients can target a specific replica and request trailing log lines before the chunked text stream begins.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method AgentContainers.streamAgentContainerLogs; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/no-response-body" ""
   @summary("Stream agent container logs")
   @post
@@ -220,6 +226,7 @@ interface AgentContainers {
   /**
    * Retrieves the status and details of the specified container operation for an agent.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method AgentContainers.getAgentContainerOperation; renaming it would change the client API."
   @summary("Get an agent container operation")
   @get
   @route("/agents/{agent_name}/operations/{operation_id}")
@@ -246,6 +253,7 @@ interface AgentContainers {
   /**
    * Returns container operations recorded for the specified agent across its container lifecycle.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method AgentContainers.listAgentContainerOperations; renaming it would change the client API."
   @summary("List agent container operations")
   @get
   @route("/agents/{agent_name}/operations")

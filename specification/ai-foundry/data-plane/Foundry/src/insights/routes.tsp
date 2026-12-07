@@ -47,6 +47,7 @@ alias InsightsGetParams = {
 @route("insights")
 interface Insights {
   /** Generates an insights report from the provided evaluation configuration. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Insights.generateInsight; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Following pattern from rest of foundry."
   @summary("Generate insights")
   @post
@@ -70,6 +71,7 @@ interface Insights {
   >;
 
   /** Retrieves the specified insight report and its results. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Insights.getInsight; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Following pattern from rest of foundry."
   @summary("Get an insight")
   @route("/{id}")
@@ -82,6 +84,7 @@ interface Insights {
   >;
 
   /** Returns insights in reverse chronological order, with the most recent entries first. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Insights.listInsights; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Following pattern from rest of foundry."
   @summary("List insights")
   @list

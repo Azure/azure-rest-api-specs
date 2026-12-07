@@ -20,6 +20,7 @@ interface Responses {
   /**
    * Creates a model response. Provide text or image inputs to generate text or JSON outputs. Have the model call your own custom code or use built-in tools like web search or file search to use your own data as input for the model’s response.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Responses.createResponse; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Intentionally combining response schemas for documentation support."
   @summary("Create a model response")
   @operationId("createResponse")
@@ -41,6 +42,7 @@ interface Responses {
    * @param stream If set to true, model response data will be streamed to the client as it is generated using server-sent events.
    * @param starting_after The sequence number of the event after which to start streaming.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Responses.getResponse; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Intentionally combining response schemas for documentation support."
   @summary("Retrieve a model response")
   @operationId("getResponse")
@@ -76,6 +78,7 @@ interface Responses {
   /**
    * Deletes a model response.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Responses.deleteResponse; renaming it would change the client API."
   @summary("Delete a model response")
   @delete
   @route("{response_id}")
@@ -100,6 +103,7 @@ interface Responses {
   /**
    * Cancels a model response with the given ID. Only responses created with the background parameter set to true can be cancelled.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Responses.cancelResponse; renaming it would change the client API."
   @summary("Cancel a model response")
   @post
   @route("{response_id}/cancel")
@@ -148,6 +152,7 @@ interface Responses {
   /**
    * Returns a collection of all stored responses matching specified filter criteria.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Responses.listResponses; renaming it would change the client API."
   @summary("List responses")
   @get
   @operationId("listResponses")

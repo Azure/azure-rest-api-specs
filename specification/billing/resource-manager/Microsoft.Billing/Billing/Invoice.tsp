@@ -247,6 +247,7 @@ interface Invoices {
   /**
    * Gets the transaction summary for an invoice. Transactions include purchases, refunds and Azure usage charges.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Transactions.getTransactionSummaryByInvoice; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/billing/")
   @tag("Transaction")
