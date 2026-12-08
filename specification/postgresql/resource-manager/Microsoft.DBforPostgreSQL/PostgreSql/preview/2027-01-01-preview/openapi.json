@@ -7982,6 +7982,42 @@
         "value"
       ]
     },
+    "MajorVersionUpgradePrecheckPolicyStatus": {
+      "type": "string",
+      "description": "The outcome of an individual major version upgrade precheck policy. Only Failed blocks the upgrade.",
+      "enum": [
+        "Passed",
+        "Information",
+        "Warning",
+        "Failed"
+      ],
+      "x-ms-enum": {
+        "name": "MajorVersionUpgradePrecheckPolicyStatus",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Passed",
+            "value": "Passed",
+            "description": "The check passed without a finding. The passed property is true."
+          },
+          {
+            "name": "Information",
+            "value": "Information",
+            "description": "The information about expected upgrade behavior. The passed property is true and the upgrade can proceed."
+          },
+          {
+            "name": "Warning",
+            "value": "Warning",
+            "description": "The check identified a risk that should be reviewed. The passed property is true and the upgrade can proceed."
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "The check identified a blocker that must be resolved before upgrading. The passed property is false."
+          }
+        ]
+      }
+    },
     "MajorVersionUpgradePrecheckResource": {
       "type": "object",
       "description": "Major version upgrade precheck resource for a PostgreSQL flexible server.",
@@ -9508,6 +9544,29 @@
         "policyDescription": {
           "type": "string",
           "description": "Description of what the policy validates."
+        },
+        "status": {
+          "$ref": "#/definitions/MajorVersionUpgradePrecheckPolicyStatus",
+          "description": "The outcome of this policy validation. Failed policies use errorCode and errorMessage to describe the blocker.",
+          "readOnly": true
+        },
+        "message": {
+          "type": "string",
+          "description": "The information if a policy has an Information or Warning status.",
+          "readOnly": true
+        },
+        "affectedResources": {
+          "type": "array",
+          "description": "Names of resources affected by the policy finding.",
+          "items": {
+            "type": "string"
+          },
+          "readOnly": true
+        },
+        "recommendedAction": {
+          "type": "string",
+          "description": "Guidance describing what can be done about the policy finding.",
+          "readOnly": true
         }
       }
     },
