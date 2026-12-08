@@ -230,6 +230,11 @@ namespace Azure.AI.Projects {
     "csharp"
   );
   @@clientName(
+    VoiceAgentTelephonyConfig,
+    "VoiceAgentTelephonyConfiguration",
+    "csharp"
+  );
+  @@clientName(
     VoiceAgentSessionUpdateConfig,
     "VoiceAgentSessionUpdateConfiguration",
     "csharp"

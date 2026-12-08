@@ -125,6 +125,52 @@ model VoiceAgentBaseDefinition extends AgentDefinition {
 
   @doc("Persists conversation content and audio in Foundry, not native Live recordings. Defaults to false.")
   store?: boolean = false;
+
+  @doc("Optional telephony settings applied to calls answered by this agent. When omitted, the existing telephony behavior is unchanged. Telephony settings are in preview and require `VoiceAgents=V1Preview`.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  telephony?: VoiceAgentTelephonyConfig;
+}
+
+@doc("Telephony settings for a voice agent.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentTelephonyConfig {
+  @doc("Optional policy that decides whether each inbound call is answered before any media session is created. When omitted, inbound calls are answered as before.")
+  inbound_call_policy?: VoiceAgentInboundCallPolicy;
+}
+
+@doc("The type of an inbound call policy. Additional types may be added over time.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+union VoiceAgentInboundCallPolicyType {
+  string,
+
+  @doc("Synchronously calls a customer HTTPS endpoint and enforces the accept or decline decision it returns.")
+  webhook: "webhook",
+}
+
+@doc("A policy that decides whether an inbound call is answered.")
+@discriminator("type")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentInboundCallPolicy {
+  @doc("The inbound call policy type.")
+  type: VoiceAgentInboundCallPolicyType;
+}
+
+@doc("""
+  An inbound call policy that sends a signed request to a customer webhook for each inbound call and answers or declines
+  the call based on the response.
+  """)
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentWebhookInboundCallPolicy extends VoiceAgentInboundCallPolicy {
+  @doc("The inbound call policy type. Always `webhook`.")
+  type: VoiceAgentInboundCallPolicyType.webhook;
+
+  @doc("""
+    The name of a Foundry connection in the same project with category `InboundCallWebhook`. The connection stores the
+    HTTPS endpoint and the signing secret; the agent exposes only the connection name, never the secret.
+    """)
+  @minLength(1)
+  @example("support-call-admission")
+  connection_name: string;
 }
 
 @doc("Voice protocol; realtime includes cascaded models.")

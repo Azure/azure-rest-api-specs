@@ -83,6 +83,11 @@ using Azure.AI.Projects;
   "java"
 );
 @@clientName(
+  VoiceAgentTelephonyConfig,
+  "VoiceAgentTelephonyConfiguration",
+  "java"
+);
+@@clientName(
   UserConversationSimulationConfiguration.max_num_turns,
   "maximumNumberOfTurns",
   "java"

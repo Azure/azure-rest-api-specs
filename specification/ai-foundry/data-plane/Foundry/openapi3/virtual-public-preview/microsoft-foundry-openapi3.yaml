@@ -95083,6 +95083,12 @@ components:
           type: boolean
           description: Persists conversation content and audio in Foundry, not native Live recordings. Defaults to false.
           default: false
+        telephony:
+          $ref: '#/components/schemas/VoiceAgentTelephonyConfig'
+          description: Optional telephony settings applied to calls answered by this agent. When omitted, the existing telephony behavior is unchanged. Telephony settings are in preview and require `VoiceAgents=V1Preview`.
+          x-ms-foundry-meta:
+            required_previews:
+              - VoiceAgents=V1Preview
       discriminator:
         propertyName: sub_protocol
         mapping:
@@ -95886,6 +95892,32 @@ components:
             - auto
           description: The adaptation strategy. Currently only `auto` is supported.
       description: Voice-optimized instruction adaptation applied while a handoff node is active.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentInboundCallPolicy:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          $ref: '#/components/schemas/VoiceAgentInboundCallPolicyType'
+          description: The inbound call policy type.
+      discriminator:
+        propertyName: type
+        mapping:
+          webhook: '#/components/schemas/VoiceAgentWebhookInboundCallPolicy'
+      description: A policy that decides whether an inbound call is answered.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentInboundCallPolicyType:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - webhook
+      description: The type of an inbound call policy. Additional types may be added over time.
       x-ms-foundry-meta:
         required_previews:
           - VoiceAgents=V1Preview
@@ -98516,6 +98548,16 @@ components:
             - send_dtmf
             - send_sms
       description: A service-managed voice-session control action. Known values are stable; additional values may be added over time.
+    VoiceAgentTelephonyConfig:
+      type: object
+      properties:
+        inbound_call_policy:
+          $ref: '#/components/schemas/VoiceAgentInboundCallPolicy'
+          description: Optional policy that decides whether each inbound call is answered before any media session is created. When omitted, inbound calls are answered as before.
+      description: Telephony settings for a voice agent.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     VoiceAgentTemplateGreetingConfig:
       type: object
       required:
@@ -98863,6 +98905,33 @@ components:
       enum:
         - realtime
       description: The WebSocket subprotocol supported by a voice-agent connection.
+    VoiceAgentWebhookInboundCallPolicy:
+      type: object
+      required:
+        - type
+        - connection_name
+      properties:
+        type:
+          type: string
+          enum:
+            - webhook
+          description: The inbound call policy type. Always `webhook`.
+        connection_name:
+          type: string
+          minLength: 1
+          description: |-
+            The name of a Foundry connection in the same project with category `InboundCallWebhook`. The connection stores the
+            HTTPS endpoint and the signing secret; the agent exposes only the connection name, never the secret.
+          examples:
+            - support-call-admission
+      allOf:
+        - $ref: '#/components/schemas/VoiceAgentInboundCallPolicy'
+      description: |-
+        An inbound call policy that sends a signed request to a customer webhook for each inbound call and answers or declines
+        the call based on the response.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     VoiceAudioCodec:
       anyOf:
         - type: string
