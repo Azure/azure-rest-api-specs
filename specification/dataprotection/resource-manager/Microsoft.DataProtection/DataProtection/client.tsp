@@ -729,6 +729,7 @@ using Microsoft.DataProtection;
 @@clientName(SecretStoreResource, "SecretStoreResourceInfo", "csharp");
 @@alternateType(SecretStoreResource.uri, url, "csharp");
 // Cross-tenant read-projection variants (parity with the shared models above).
+@@clientName(CrossTenantSecretStoreResource, "CrossTenantSecretStore", "csharp");
 @@alternateType(CrossTenantSecretStoreResource.uri, url, "csharp");
 @@clientName(
   CrossTenantBackupInstance.datasourceAuthCredentials,
