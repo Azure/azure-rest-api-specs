@@ -217,6 +217,7 @@ jobs:
             .github/workflows/src/arm-api-review-tools.ts
           if-no-files-found: error
           retention-days: 1
+          overwrite: true
 
   # Pre-activation posts a Pending `ARM Semantic Review` status, but the record job
   # only runs when the agent emitted a semantic item and threat detection passed.
