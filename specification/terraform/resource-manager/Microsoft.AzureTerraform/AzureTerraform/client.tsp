@@ -19,6 +19,11 @@ using Microsoft.AzureTerraform;
 );
 @@clientName(BaseExportModel.maskSensitive, "IsMaskSensitiveEnabled", "csharp");
 @@clientName(
+  BaseExportModel.includeExtensions,
+  "ExtensionsToInclude",
+  "csharp"
+);
+@@clientName(
   BaseExportModel.excludeAzureResource,
   "AzureResourcesToExclude",
   "csharp"
