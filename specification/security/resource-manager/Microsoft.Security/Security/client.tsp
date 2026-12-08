@@ -2516,6 +2516,16 @@ model JitNetworkAccessPolicyCreate {
   "csharp"
 );
 @@clientName(DefenderForStorageAPI.MatchType, "MalwareScanMatchType", "csharp");
+@@clientName(
+  DefenderForStorageAPI.MalwareScanProperties.scanStartTime,
+  "ScanStartedOn",
+  "csharp"
+);
+@@clientName(
+  DefenderForStorageAPI.MalwareScanProperties.scanEndTime,
+  "ScanEndedOn",
+  "csharp"
+);
 
 @@clientName(
   SecurityConnectorsAPI.InstallationMethod,
@@ -2570,5 +2580,10 @@ model JitNetworkAccessPolicyCreate {
 @@clientName(
   SecurityConnectorsAPI.DefenderCspmAwsOfferingAgentlessServerlessPosture.enabled,
   "IsEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.DefenderCspmGcpOfferingCiemDiscovery.enableAuditLogIngestion,
+  "IsAuditLogIngestionEnabled",
   "csharp"
 );
