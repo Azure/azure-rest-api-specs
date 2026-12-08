@@ -1,0 +1,78 @@
+name: azure-typespec-assessment-eval
+description: Routing and minimal capability coverage for azure-typespec-assessment.
+type: capability
+
+tags:
+  area: azure-typespec-assessment
+  type: ci-gate
+
+defaults:
+  runs: 1
+  timeout: "420s"
+  model: gpt-6.1-terra
+  judge_model: gpt-6.1-terra
+  executor: copilot-sdk
+
+scoring:
+  threshold: 0.9
+
+stimuli:
+  - name: a01-remove-property-add-different-property
+    tags:
+      case: A01
+      suite: capability
+    prompt: |
+      Use azure-typespec-assessment to assess the TypeSpec changes in
+      specification/widget/resource-manager/Microsoft.Widget/Widget.
+      Baseline is origin/main.
+
+      For this automated eval, produce assessment-work/assessment.json and
+      assessment-work/assessment.html. Do not leave any long-lived report server
+      process running at completion.
+
+    artifacts:
+      include:
+        - assessment-work/assessment.json
+        - assessment-work/assessment.html
+    agent_environment:
+      files:
+        - src: fixtures/001001-property-change/setup.js
+          dest: eval-fixture/setup.js
+        - src: fixtures/001001-property-change/.gitignore
+          dest: eval-fixture/.gitignore
+        - src: fixtures/001001-property-change/package.json
+          dest: eval-fixture/package.json
+        - src: fixtures/001001-property-change/pnpm-lock.yaml
+          dest: eval-fixture/pnpm-lock.yaml
+        - src: fixtures/001001-property-change/pnpm-workspace.yaml
+          dest: eval-fixture/pnpm-workspace.yaml
+        - src: fixtures/001001-property-change/base
+          dest: eval-fixture/base
+        - src: fixtures/001001-property-change/head
+          dest: eval-fixture/head
+      commands:
+        - node eval-fixture/setup.js --baseline-message "Widget fixture baseline for property compatibility" --head-message "Remove employee age and add city" --label "property-change fixture"
+      env:
+        PNPM_CONFIG_REGISTRY: "https://packagefeedproxy.microsoft.io/npm/"
+
+    constraints:
+      max_turns: 18
+      max_tokens: 20000
+
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azure-typespec-assessment"]
+      - type: file-exists
+        config:
+          path: assessment-work/assessment.json
+      - type: prompt
+        config:
+          evidence: [trajectory, repo]
+          prompt: >-
+            Check the generated assessment artifacts and response against the
+            rubric. Do not accept unsupported claims that
+            EmployeeProperties.city is a rename of
+            EmployeeProperties.age.
+    rubric:
+      - It identifies the compatibility risk from removing EmployeeProperties.age when existing clients may depend on it.
