@@ -303,6 +303,7 @@ using Microsoft.Confluent;
   "ActivateSaaSParameterContent",
   "csharp"
 );
+@@alternateType(ActivateSaaSParameterRequest.saasGuid, uuid, "csharp");
 @@clientName(
   SaaSResourceDetailsResponse,
   "SaaSResourceDetailsResult",
