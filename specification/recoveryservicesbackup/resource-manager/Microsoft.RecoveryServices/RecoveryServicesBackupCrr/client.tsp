@@ -7,6 +7,12 @@ using Azure.ClientGenerator.Core.Legacy;
 using Microsoft.RecoveryServices;
 
 @@clientName(
+  Microsoft.RecoveryServices,
+  "RecoveryServicesCrossRegionRestoreMgmtClient",
+  "python"
+);
+
+@@clientName(
   BackupResourceStorageConfigs.update::parameters.resource,
   "parameters"
 );
