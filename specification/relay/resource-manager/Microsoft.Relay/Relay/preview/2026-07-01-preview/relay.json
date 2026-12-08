@@ -71,6 +71,9 @@
     },
     {
       "name": "Clusters"
+    },
+    {
+      "name": "Namespaces"
     }
   ],
   "paths": {
@@ -113,6 +116,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Relay/availableClusterRegions": {
       "get": {
         "operationId": "Clusters_ListAvailableClusterRegion",
+        "tags": [
+          "Clusters"
+        ],
         "description": "Lists regions containing available pre-provisioned Relay clusters.",
         "parameters": [
           {
@@ -146,6 +152,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Relay/checkNameAvailability": {
       "post": {
         "operationId": "Namespaces_CheckNameAvailability",
+        "tags": [
+          "Namespaces"
+        ],
         "description": "Check the specified namespace name availability.",
         "parameters": [
           {

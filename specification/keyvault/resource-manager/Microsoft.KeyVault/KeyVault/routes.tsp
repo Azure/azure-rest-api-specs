@@ -15,6 +15,7 @@ using Azure.ClientGenerator.Core;
 namespace Microsoft.KeyVault;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Vaults")
 interface VaultsOperationGroup {
   /**
    * Gets information about the deleted vaults in a subscription.
@@ -79,6 +80,7 @@ interface VaultsOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ManagedHsms")
 interface ManagedHsmsOperationGroup {
   /**
    * The List operation gets information about the deleted managed HSMs associated with the subscription.

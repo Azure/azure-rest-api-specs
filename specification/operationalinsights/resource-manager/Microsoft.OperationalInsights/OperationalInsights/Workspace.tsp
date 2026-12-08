@@ -259,7 +259,6 @@ interface Workspaces {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Workspaces")
-  @tag("IntelligencePacks")
   @post
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/intelligencePacks/{intelligencePackName}/Disable")
   disable is IntelligencePackOps.ActionSync<
@@ -275,7 +274,6 @@ interface Workspaces {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Workspaces")
-  @tag("IntelligencePacks")
   @post
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/intelligencePacks/{intelligencePackName}/Enable")
   enable is IntelligencePackOps.ActionSync<
@@ -288,7 +286,6 @@ interface Workspaces {
    * Lists all the intelligence packs possible and whether they are enabled or disabled for a given workspace.
    */
   @tag("Workspaces")
-  @tag("IntelligencePacks")
   @get
   @action("intelligencePacks")
   @autoRoute

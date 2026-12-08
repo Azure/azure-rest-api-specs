@@ -16,6 +16,7 @@ using TypeSpec.Versioning;
 namespace Microsoft.Relay;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "This interface contains a provider-level action rather than resource operations."
+@tag("Clusters")
 @added(Versions.v2026_07_01_preview)
 interface ClustersOperationGroup {
   /**
@@ -32,6 +33,7 @@ interface ClustersOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Namespaces")
 interface NamespacesOperationGroup {
   /**
    * Check the specified namespace name availability.

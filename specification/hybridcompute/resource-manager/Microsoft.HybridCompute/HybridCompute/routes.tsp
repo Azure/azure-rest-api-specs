@@ -83,6 +83,7 @@ interface ExtensionPublisherOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Preserved from the original Swagger contract during TypeSpec conversion to avoid breaking existing client SDKs."
+@tag("privateLinkScopes")
 interface PrivateLinkScopesOperationGroup {
   /**
    * Returns a Azure Arc PrivateLinkScope's validation details.

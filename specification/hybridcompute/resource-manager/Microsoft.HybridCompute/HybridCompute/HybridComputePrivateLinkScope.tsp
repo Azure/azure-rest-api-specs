@@ -23,6 +23,7 @@ model HybridComputePrivateLinkScope
   >;
 }
 
+@tag("privateLinkScopes")
 @armResourceOperations(#{ omitTags: true })
 interface HybridComputePrivateLinkScopes {
   /**

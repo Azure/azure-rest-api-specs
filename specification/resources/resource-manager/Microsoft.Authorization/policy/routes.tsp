@@ -62,6 +62,7 @@ alias PolicyDefinitionManagementGroupListOps = Azure.ResourceManager.Legacy.Exte
 >;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "For backward compatibility"
+@tag("PolicyDefinitionVersions")
 interface PolicyDefinitionVersionsOperationGroup {
   /**
    * This operation lists all the built-in policy definition versions for all built-in policy definitions.
@@ -89,6 +90,7 @@ interface PolicyDefinitionVersionsOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "For backward compatibility"
+@tag("PolicySetDefinitionVersions")
 interface PolicySetDefinitionVersionsOperationGroup {
   /**
    * This operation lists all the built-in policy set definition versions for all built-in policy set definitions.
@@ -116,6 +118,7 @@ interface PolicySetDefinitionVersionsOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "For backward compatibility"
+@tag("PolicyTokens")
 interface PolicyTokensOperationGroup {
   /**
    * This operation acquires a policy token in the given subscription for the given request body.

@@ -225,6 +225,7 @@ interface Machines {
   /**
    * Returns a Azure Arc PrivateLinkScope's validation details for a given machine.
    */
+  @tag("privateLinkScopes")
   @get
   @action("privateLinkScopes/current")
   getValidationDetailsForMachine is ArmResourceActionSync<

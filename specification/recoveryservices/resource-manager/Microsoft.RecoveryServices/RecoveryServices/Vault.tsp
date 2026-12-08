@@ -304,6 +304,7 @@ interface GetOperationResult {
  * Gets the operation status for a resource.
  */
 #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Vaults")
 @get
 op getOperationStatus is VaultStatusOps.Read<
   Vault,

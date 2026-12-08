@@ -16,6 +16,7 @@ using TypeSpec.OpenAPI;
 namespace Microsoft.Consumption;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("PriceSheet")
 interface PriceSheetOperationGroup {
   /**
    * Generates the pricesheet for the provided billing period asynchronously based on the enrollment id
@@ -91,6 +92,7 @@ alias UsageDetailsListParameters = {
 };
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("UsageDetails")
 interface UsageDetailsOperationGroup {
   /**
    * Lists the usage details for the defined scope. Usage details are available via this API only for May 1, 2014 or later.
@@ -134,6 +136,7 @@ alias MarketplacesListParameters = {
 };
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Marketplaces")
 interface MarketplacesOperationGroup {
   /**
    * Lists the marketplaces for a scope at the defined scope. Marketplaces are available via this API only for May 1, 2014 or later.
@@ -153,6 +156,7 @@ interface MarketplacesOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Tags")
 interface TagsOperationGroup {
   /**
    * Get all available tag keys for the defined scope
@@ -170,6 +174,7 @@ interface TagsOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Charges")
 interface ChargesOperationGroup {
   /**
    * Lists the charges based for the defined scope.
@@ -212,6 +217,7 @@ interface ChargesOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Balances")
 interface BalancesOperationGroup {
   /**
    * Gets the balances for a scope by billingAccountId. Balances are available via this API only for May 1, 2014 or later.
@@ -281,6 +287,7 @@ interface BalancesOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ReservationSummaries")
 interface ReservationsSummariesOperationGroup {
   /**
    * Lists the reservations summaries for daily or monthly grain. Note: ARM has a payload size limit of 12MB, so currently callers get 400 when the response size exceeds the ARM limit. In such cases, API call should be made with smaller date ranges.
@@ -428,6 +435,7 @@ interface ReservationsSummariesOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ReservationDetails")
 interface ReservationsDetailsOperationGroup {
   /**
    * Lists the reservations details for provided date range. Note: ARM has a payload size limit of 12MB, so currently callers get 400 when the response size exceeds the ARM limit. If the data size is too large, customers may also get 504 as the API timed out preparing the data. In such cases, API call should be made with smaller date ranges or a call to Generate Reservation Details Report API should be made as it is asynchronous and will not run into response size time outs.
@@ -557,6 +565,7 @@ interface ReservationsDetailsOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ReservationRecommendations")
 interface ReservationRecommendationsOperationGroup {
   /**
    * List of recommendations for purchasing reserved instances.
@@ -582,6 +591,7 @@ interface ReservationRecommendationsOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ReservationRecommendationDetails")
 interface ReservationRecommendationDetailsOperationGroup {
   /**
    * Details of a reservation recommendation for what-if analysis of reserved instances.
@@ -652,6 +662,7 @@ interface ReservationRecommendationDetailsOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ReservationTransactions")
 interface ReservationTransactionsOperationGroup {
   /**
    * List of transactions for reserved instances on billing account scope. Note: The refund transactions are posted along with its purchase transaction (i.e. in the purchase billing month). For example, The refund is requested in May 2021. This refund transaction will have event date as May 2021 but the billing month as April 2020 when the reservation purchase was made. Note: ARM has a payload size limit of 12MB, so currently callers get 400 when the response size exceeds the ARM limit. In such cases, API call should be made with smaller date ranges.
@@ -748,6 +759,7 @@ interface ReservationTransactionsOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("AggregatedCost")
 interface AggregatedCostOperationGroup {
   /**
    * Provides the aggregate cost of a management group and all child management groups by current billing period.
@@ -827,6 +839,7 @@ interface AggregatedCostOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Events")
 interface EventsOperationGroup {
   /**
    * Lists the events that decrements Azure credits or Microsoft Azure consumption commitment for a billing account or a billing profile for a given start and end date.
@@ -917,6 +930,7 @@ interface EventsOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Lots")
 interface LotsOperationGroup {
   /**
    * Lists all Azure credits for a billing account or a billing profile. The API is only supported for Microsoft Customer Agreements (MCA) billing accounts.

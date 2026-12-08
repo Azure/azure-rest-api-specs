@@ -21,6 +21,7 @@ namespace Microsoft.Web;
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ResourceProvider")
 @summary("Validate whether a resource can be moved.")
 @summary("Validate whether a resource can be moved.")
 @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/validateMoveResources")
@@ -42,6 +43,7 @@ op validateMove(
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ResourceProvider")
 @summary("Validate if a resource can be created.")
 @summary("Validate if a resource can be created.")
 @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/validate")
@@ -64,6 +66,7 @@ op validate(
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ResourceProvider")
 @summary("Gets list of available geo regions plus ministamps")
 @autoRoute
 @get
@@ -81,6 +84,7 @@ op getSubscriptionDeploymentLocations is ArmProviderActionSync<
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ResourceProvider")
 @summary("Get a list of available ASE regions and its supported Skus.")
 @autoRoute
 @get
@@ -100,6 +104,7 @@ op listAseRegions is ArmProviderActionSync<
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ResourceProvider")
 @summary("Gets a list of meters for a given location.")
 @autoRoute
 @get
@@ -131,6 +136,7 @@ op listBillingMeters is ArmProviderActionSync<
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ResourceProvider")
 @summary("Check if a resource name is available.")
 @autoRoute
 @action("checknameavailability")
@@ -148,6 +154,7 @@ op checkNameAvailability is ArmProviderActionSync<
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ResourceProvider")
 @summary("Get custom hostnames under this subscription")
 @autoRoute
 @get
@@ -172,6 +179,7 @@ op listCustomHostNameSites is ArmProviderActionSync<
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ResourceProvider")
 @summary("Get a list of available geographical regions.")
 @autoRoute
 @get
@@ -220,6 +228,7 @@ op listGeoRegions is ArmProviderActionSync<
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ResourceProvider")
 @summary("List all apps that are assigned to a hostname.")
 @autoRoute
 @action("listSitesAssignedToHostName")
@@ -238,6 +247,7 @@ op listSiteIdentifiersAssignedToHostName is ArmProviderActionSync<
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ResourceProvider")
 @summary("Check if a resource name is available for DNL sites.")
 @autoRoute
 @action("checknameavailability")
@@ -255,6 +265,7 @@ op regionalCheckNameAvailability is ArmProviderActionSync<
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ResourceProvider")
 @summary("List all premier add-on offers.")
 @autoRoute
 @get
@@ -273,6 +284,7 @@ op listPremierAddOnOffers is ArmProviderActionSync<
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ResourceProvider")
 @summary("List all SKUs.")
 @autoRoute
 @get
@@ -290,6 +302,7 @@ op listSkus is ArmProviderActionSync<
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ResourceProvider")
 @summary("Verifies if this VNET is compatible with an App Service Environment by analyzing the Network Security Group rules.")
 @autoRoute
 op verifyHostingEnvironmentVnet is ArmProviderActionSync<
@@ -306,6 +319,7 @@ op verifyHostingEnvironmentVnet is ArmProviderActionSync<
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ResourceProvider")
 @summary("Move resources between resource groups.")
 @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/moveResources")
 @post
@@ -571,6 +585,7 @@ interface ResourceHealthMetadataNonResourceOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ResourceProvider")
 interface GetUsagesInLocationOperationGroup {
   /**
    * List usages in cores for all skus used by a subscription in a given location, for a specific quota type.

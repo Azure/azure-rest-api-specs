@@ -16,6 +16,7 @@ using TypeSpec.Versioning;
 namespace Microsoft.MachineLearningServices;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Interface defined for custom operations"
+@tag("Usage")
 interface UsagesOperationGroup {
   /**
    * Gets the current usage information as well as limits for AML resources for given subscription and location.
@@ -32,6 +33,7 @@ interface UsagesOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Interface defined for custom operations"
+@tag("VirtualMachineSizes")
 interface VirtualMachineSizesOperationGroup {
   /**
    * Returns supported VM Sizes in a location
@@ -47,6 +49,7 @@ interface VirtualMachineSizesOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Interface defined for custom operations"
+@tag("Quota")
 interface QuotasOperationGroup {
   /**
    * Update quota for each VM family in workspace.
@@ -78,6 +81,7 @@ interface QuotasOperationGroup {
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Interface defined for custom operations"
 #suppress "@azure-tools/typespec-azure-core/casing-style" "Existing API contract uses this naming convention"
+@tag("Quota")
 @removed(Versions.v2025_12_01)
 @added(Versions.v2026_01_15_preview)
 @removed(Versions.v2026_03_01)

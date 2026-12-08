@@ -43,9 +43,6 @@
       "name": "ApiManagementOperations"
     },
     {
-      "name": "Operations"
-    },
-    {
       "name": "ApiManagementGatewayResources"
     },
     {
@@ -350,6 +347,24 @@
     },
     {
       "name": "WorkspaceContracts"
+    },
+    {
+      "name": "Apis"
+    },
+    {
+      "name": "DeletedService"
+    },
+    {
+      "name": "ApiManagementService"
+    },
+    {
+      "name": "Skus"
+    },
+    {
+      "name": "operationStatuses"
+    },
+    {
+      "name": "OperationResults"
     }
   ],
   "paths": {
@@ -357,8 +372,7 @@
       "get": {
         "operationId": "ApiManagementOperations_List",
         "tags": [
-          "ApiManagementOperations",
-          "Operations"
+          "ApiManagementOperations"
         ],
         "description": "Lists all of the available REST API operations of the Microsoft.ApiManagement provider.",
         "parameters": [
@@ -393,6 +407,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.ApiManagement/checkNameAvailability": {
       "post": {
         "operationId": "ApiManagementService_CheckNameAvailability",
+        "tags": [
+          "ApiManagementService"
+        ],
         "description": "Checks availability and correctness of a name for an API Management service.",
         "parameters": [
           {
@@ -435,6 +452,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.ApiManagement/deletedservices": {
       "get": {
         "operationId": "DeletedServices_ListBySubscription",
+        "tags": [
+          "DeletedService"
+        ],
         "description": "Lists all soft-deleted services available for undelete for the given subscription.",
         "parameters": [
           {
@@ -526,6 +546,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.ApiManagement/getDomainOwnershipIdentifier": {
       "post": {
         "operationId": "ApiManagementService_GetDomainOwnershipIdentifier",
+        "tags": [
+          "ApiManagementService"
+        ],
         "description": "Get the custom domain ownership identifier for an API Management service.",
         "parameters": [
           {
@@ -671,6 +694,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.ApiManagement/locations/{location}/operationResults/{operationId}": {
       "get": {
         "operationId": "OperationsResults_Get",
+        "tags": [
+          "OperationResults"
+        ],
         "description": "Returns operation results for long running operations executing DELETE or PATCH on the resource.",
         "parameters": [
           {
@@ -727,6 +753,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.ApiManagement/locations/{location}/operationStatuses/{operationId}": {
       "get": {
         "operationId": "OperationStatus_Get",
+        "tags": [
+          "operationStatuses"
+        ],
         "description": "Returns the current status of an async operation.",
         "parameters": [
           {
@@ -827,6 +856,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.ApiManagement/skus": {
       "get": {
         "operationId": "ApiManagementSkus_List",
+        "tags": [
+          "Skus"
+        ],
         "description": "Gets the list of Microsoft.ApiManagement SKUs available for your Subscription.",
         "parameters": [
           {
@@ -51652,6 +51684,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/apis/{apiId}?export=true": {
       "get": {
         "operationId": "ApiExport_Get",
+        "tags": [
+          "Apis"
+        ],
         "description": "Gets the details of the API specified by its identifier in the format specified to the Storage Blob with SAS Key valid for 5 minutes.",
         "parameters": [
           {
@@ -51776,6 +51811,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/apis/{apiId}?export=true": {
       "get": {
         "operationId": "WorkspaceApiExport_Get",
+        "tags": [
+          "Apis"
+        ],
         "description": "Gets the details of the API specified by its identifier in the format specified to the Storage Blob with SAS Key valid for 5 minutes.",
         "parameters": [
           {

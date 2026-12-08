@@ -14,6 +14,7 @@ using TypeSpec.OpenAPI;
 namespace Microsoft.EventHub;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "This interface contains non-standard operations that are not detected as resource operations from the original OpenAPI specification."
+@tag("Event Hubs Clusters AvailableClusterRegions")
 interface ClustersOperationGroup {
   /**
    * List the quantity of available pre-provisioned Event Hubs Clusters, indexed by Azure region.
@@ -29,6 +30,7 @@ interface ClustersOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "This interface contains non-standard operations that are not detected as resource operations from the original OpenAPI specification."
+@tag("CheckNameAvailability Namespaces")
 interface NamespacesOperationGroup {
   /**
    * Check the give Namespace name availability.

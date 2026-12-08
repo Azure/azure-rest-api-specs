@@ -30,12 +30,14 @@ interface LogAnalyticsQueryPacks {
   /**
    * Returns a Log Analytics QueryPack.
    */
+  @tag("QueryPacks")
   get is ArmResourceRead<LogAnalyticsQueryPack>;
 
   /**
    * Creates (or updates) a Log Analytics QueryPack. Note: You cannot specify a different value for InstrumentationKey nor AppId in the Put operation.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @tag("QueryPacks")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     LogAnalyticsQueryPack,
     Response = ArmResourceUpdatedResponse<LogAnalyticsQueryPack>
@@ -44,6 +46,7 @@ interface LogAnalyticsQueryPacks {
   /**
    * Updates an existing QueryPack's tags. To update other fields use the CreateOrUpdate method.
    */
+  @tag("QueryPacks")
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
     LogAnalyticsQueryPack,
@@ -53,21 +56,25 @@ interface LogAnalyticsQueryPacks {
   /**
    * Deletes a Log Analytics QueryPack.
    */
+  @tag("QueryPacks")
   delete is ArmResourceDeleteSync<LogAnalyticsQueryPack>;
 
   /**
    * Gets a list of Log Analytics QueryPacks within a resource group.
    */
+  @tag("QueryPacks")
   listByResourceGroup is ArmResourceListByParent<LogAnalyticsQueryPack>;
 
   /**
    * Gets a list of all Log Analytics QueryPacks within a subscription.
    */
+  @tag("QueryPacks")
   list is ArmListBySubscription<LogAnalyticsQueryPack>;
 
   /**
    * Search a list of Queries defined within a Log Analytics QueryPack according to given search properties.
    */
+  @tag("QueryPackQueries")
   @list
   @action("queries/search")
   search is ArmResourceActionSync<

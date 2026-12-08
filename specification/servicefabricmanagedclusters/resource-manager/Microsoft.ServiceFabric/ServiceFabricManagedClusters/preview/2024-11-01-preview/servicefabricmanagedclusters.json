@@ -80,6 +80,9 @@
     },
     {
       "name": "NodeTypeSkus"
+    },
+    {
+      "name": "LongRunningOperations"
     }
   ],
   "paths": {
@@ -263,6 +266,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.ServiceFabric/locations/{location}/managedClusterOperationResults/{operationId}": {
       "get": {
         "operationId": "OperationResults_Get",
+        "tags": [
+          "LongRunningOperations"
+        ],
         "summary": "Get long running operation result.",
         "description": "Get long running operation result.",
         "parameters": [
@@ -316,6 +322,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.ServiceFabric/locations/{location}/managedClusterOperations/{operationId}": {
       "get": {
         "operationId": "OperationStatus_Get",
+        "tags": [
+          "LongRunningOperations"
+        ],
         "summary": "Get long running operation status.",
         "description": "Get long running operation status.",
         "parameters": [
@@ -2534,7 +2543,6 @@
       "post": {
         "operationId": "ManagedClusters_GetFaultSimulation",
         "tags": [
-          "ManagedClusters",
           "FaultSimulation"
         ],
         "description": "Gets a fault simulation by the simulationId.",
@@ -2682,7 +2690,6 @@
       "post": {
         "operationId": "ManagedClusters_ListFaultSimulation",
         "tags": [
-          "ManagedClusters",
           "FaultSimulation"
         ],
         "description": "Gets the list of recent fault simulations for the cluster.",
@@ -3233,7 +3240,6 @@
       "post": {
         "operationId": "NodeTypes_GetFaultSimulation",
         "tags": [
-          "NodeTypes",
           "FaultSimulation"
         ],
         "description": "Gets a fault simulation by the simulationId.",
@@ -3296,7 +3302,6 @@
       "post": {
         "operationId": "NodeTypes_ListFaultSimulation",
         "tags": [
-          "NodeTypes",
           "FaultSimulation"
         ],
         "description": "Gets the list of recent fault simulations for the node type.",
@@ -3711,7 +3716,6 @@
       "post": {
         "operationId": "NodeTypes_StartFaultSimulation",
         "tags": [
-          "NodeTypes",
           "FaultSimulation"
         ],
         "description": "Starts a fault simulation on the node type.",
@@ -3786,7 +3790,6 @@
       "post": {
         "operationId": "NodeTypes_StopFaultSimulation",
         "tags": [
-          "NodeTypes",
           "FaultSimulation"
         ],
         "description": "Stops a fault simulation on the node type.",
@@ -3861,7 +3864,6 @@
       "post": {
         "operationId": "ManagedClusters_StartFaultSimulation",
         "tags": [
-          "ManagedClusters",
           "FaultSimulation"
         ],
         "description": "Starts a fault simulation on the cluster.",
@@ -3929,7 +3931,6 @@
       "post": {
         "operationId": "ManagedClusters_StopFaultSimulation",
         "tags": [
-          "ManagedClusters",
           "FaultSimulation"
         ],
         "description": "Stops a fault simulation on the cluster.",

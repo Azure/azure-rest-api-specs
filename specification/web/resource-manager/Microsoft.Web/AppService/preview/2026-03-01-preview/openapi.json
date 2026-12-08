@@ -39,10 +39,10 @@
   },
   "tags": [
     {
-      "name": "Provider"
+      "name": "ResourceProvider"
     },
     {
-      "name": "Operations"
+      "name": "Provider"
     },
     {
       "name": "AppServiceEnvironments"
@@ -385,8 +385,7 @@
       "get": {
         "operationId": "Provider_ListOperations",
         "tags": [
-          "Provider",
-          "Operations"
+          "Provider"
         ],
         "summary": "Gets all available operations for the Microsoft.Web resource provider. Also exposes resource metric definitions",
         "description": "Description for Gets all available operations for the Microsoft.Web resource provider. Also exposes resource metric definitions",
@@ -422,6 +421,9 @@
     "/providers/Microsoft.Web/publishingUsers/web": {
       "get": {
         "operationId": "GetPublishingUser",
+        "tags": [
+          "ResourceProvider"
+        ],
         "summary": "Gets publishing user",
         "description": "Description for Gets publishing user",
         "parameters": [
@@ -446,6 +448,9 @@
       },
       "put": {
         "operationId": "UpdatePublishingUser",
+        "tags": [
+          "ResourceProvider"
+        ],
         "summary": "Updates publishing user",
         "description": "Description for Updates publishing user",
         "parameters": [
@@ -481,6 +486,9 @@
     "/providers/Microsoft.Web/sourcecontrols": {
       "get": {
         "operationId": "ListSourceControls",
+        "tags": [
+          "ResourceProvider"
+        ],
         "summary": "Gets the source controls available for Azure websites.",
         "description": "Description for Gets the source controls available for Azure websites.",
         "parameters": [
@@ -510,6 +518,9 @@
     "/providers/Microsoft.Web/sourcecontrols/{sourceControlType}": {
       "get": {
         "operationId": "GetSourceControl",
+        "tags": [
+          "ResourceProvider"
+        ],
         "summary": "Gets source control token",
         "description": "Description for Gets source control token",
         "parameters": [
@@ -541,6 +552,9 @@
       },
       "put": {
         "operationId": "UpdateSourceControl",
+        "tags": [
+          "ResourceProvider"
+        ],
         "summary": "Updates source control token",
         "description": "Description for Updates source control token",
         "parameters": [
@@ -689,6 +703,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Web/aseRegions": {
       "get": {
         "operationId": "ListAseRegions",
+        "tags": [
+          "ResourceProvider"
+        ],
         "summary": "Get a list of available ASE regions and its supported Skus.",
         "description": "Description for get a list of available ASE regions and its supported Skus.",
         "parameters": [
@@ -800,6 +817,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Web/billingMeters": {
       "get": {
         "operationId": "ListBillingMeters",
+        "tags": [
+          "ResourceProvider"
+        ],
         "summary": "Gets a list of meters for a given location.",
         "description": "Description for Gets a list of meters for a given location.",
         "parameters": [
@@ -893,6 +913,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Web/checknameavailability": {
       "post": {
         "operationId": "CheckNameAvailability",
+        "tags": [
+          "ResourceProvider"
+        ],
         "summary": "Check if a resource name is available.",
         "description": "Description for Check if a resource name is available.",
         "parameters": [
@@ -932,6 +955,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Web/customhostnameSites": {
       "get": {
         "operationId": "ListCustomHostNameSites",
+        "tags": [
+          "ResourceProvider"
+        ],
         "summary": "Get custom hostnames under this subscription",
         "description": "Get custom hostnames under this subscription",
         "parameters": [
@@ -1105,6 +1131,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Web/deploymentLocations": {
       "get": {
         "operationId": "GetSubscriptionDeploymentLocations",
+        "tags": [
+          "ResourceProvider"
+        ],
         "summary": "Gets list of available geo regions plus ministamps",
         "description": "Description for Gets list of available geo regions plus ministamps",
         "parameters": [
@@ -1134,6 +1163,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Web/geoRegions": {
       "get": {
         "operationId": "ListGeoRegions",
+        "tags": [
+          "ResourceProvider"
+        ],
         "summary": "Get a list of available geographical regions.",
         "description": "Description for Get a list of available geographical regions.",
         "parameters": [
@@ -1359,6 +1391,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Web/listSitesAssignedToHostName": {
       "post": {
         "operationId": "ListSiteIdentifiersAssignedToHostName",
+        "tags": [
+          "ResourceProvider"
+        ],
         "summary": "List all apps that are assigned to a hostname.",
         "description": "Description for List all apps that are assigned to a hostname.",
         "parameters": [
@@ -1400,6 +1435,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Web/locations/{location}/checknameavailability": {
       "post": {
         "operationId": "RegionalCheckNameAvailability",
+        "tags": [
+          "ResourceProvider"
+        ],
         "summary": "Check if a resource name is available for DNL sites.",
         "description": "Check if a resource name is available for DNL sites.",
         "parameters": [
@@ -1625,6 +1663,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Web/locations/{location}/usages": {
       "get": {
         "operationId": "GetUsagesInLocation_list",
+        "tags": [
+          "ResourceProvider"
+        ],
         "summary": "Lists subscription core usages for all skus used in a location, for a given type of quota.",
         "description": "List usages in cores for all skus used by a subscription in a given location, for a specific quota type.",
         "parameters": [
@@ -1665,6 +1706,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Web/premieraddonoffers": {
       "get": {
         "operationId": "ListPremierAddOnOffers",
+        "tags": [
+          "ResourceProvider"
+        ],
         "summary": "List all premier add-on offers.",
         "description": "Description for List all premier add-on offers.",
         "parameters": [
@@ -1938,6 +1982,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Web/skus": {
       "get": {
         "operationId": "ListSkus",
+        "tags": [
+          "ResourceProvider"
+        ],
         "summary": "List all SKUs.",
         "description": "Description for List all SKUs.",
         "parameters": [
@@ -2007,6 +2054,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Web/verifyHostingEnvironmentVnet": {
       "post": {
         "operationId": "VerifyHostingEnvironmentVnet",
+        "tags": [
+          "ResourceProvider"
+        ],
         "summary": "Verifies if this VNET is compatible with an App Service Environment by analyzing the Network Security Group rules.",
         "description": "Description for Verifies if this VNET is compatible with an App Service Environment by analyzing the Network Security Group rules.",
         "parameters": [
@@ -2050,6 +2100,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/moveResources": {
       "post": {
         "operationId": "Move",
+        "tags": [
+          "ResourceProvider"
+        ],
         "summary": "Move resources between resource groups.",
         "description": "Description for Move resources between resource groups.",
         "parameters": [
@@ -39407,6 +39460,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/validate": {
       "post": {
         "operationId": "Validate",
+        "tags": [
+          "ResourceProvider"
+        ],
         "summary": "Validate if a resource can be created.",
         "description": "Description for Validate if a resource can be created.",
         "parameters": [
@@ -39448,6 +39504,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/validateMoveResources": {
       "post": {
         "operationId": "ValidateMove",
+        "tags": [
+          "ResourceProvider"
+        ],
         "summary": "Validate whether a resource can be moved.",
         "description": "Description for Validate whether a resource can be moved.",
         "parameters": [
