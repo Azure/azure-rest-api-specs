@@ -190,6 +190,34 @@ jobs:
       target_head_sha: ${{ steps.resolve_target_pr.outputs.target_head_sha }}
       target_pr_number: ${{ steps.resolve_target_pr.outputs.target_pr_number }}
 
+  prepare_arm_review:
+    needs: pre_activation
+    if: needs.pre_activation.outputs.activated == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      run_attempt: ${{ needs.pre_activation.outputs.run_attempt }}
+      target_head_sha: ${{ needs.pre_activation.outputs.target_head_sha }}
+      target_pr_number: ${{ needs.pre_activation.outputs.target_pr_number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows/src
+      - name: Upload trusted ARM review helpers
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: arm-review-helpers
+          include-hidden-files: true
+          path: |
+            .github/workflows/src/arm-api-review-context.ts
+            .github/workflows/src/arm-api-review-tools.ts
+          if-no-files-found: error
+          retention-days: 1
+
   # Pre-activation posts a Pending `ARM Semantic Review` status, but the record job
   # only runs when the agent emitted a semantic item and threat detection passed.
   # The conclusion job runs after every other job regardless of their results, so it
@@ -296,24 +324,23 @@ engine:
   id: copilot
 model: gpt-5.6-sol?effort=high
 steps:
-  - uses: actions/checkout@v7
+  - name: Download trusted ARM review helpers
+    uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
     with:
-      ref: ${{ github.sha }}
-      persist-credentials: false
-      sparse-checkout: |
-        .github/workflows/src
+      name: arm-review-helpers
+      path: ${{ runner.temp }}/arm-review-helpers
   - name: Normalize trusted ARM review context
     uses: actions/github-script@v9.0.0
     env:
       ARM_REVIEW_REPOSITORY: ${{ github.repository }}
-      ARM_REVIEW_PR_NUMBER: ${{ needs.pre_activation.outputs.target_pr_number }}
-      ARM_REVIEW_HEAD_SHA: ${{ needs.pre_activation.outputs.target_head_sha }}
+      ARM_REVIEW_PR_NUMBER: ${{ needs.prepare_arm_review.outputs.target_pr_number }}
+      ARM_REVIEW_HEAD_SHA: ${{ needs.prepare_arm_review.outputs.target_head_sha }}
       ARM_REVIEW_RUN_ID: ${{ github.run_id }}
-      ARM_REVIEW_RUN_ATTEMPT: ${{ needs.pre_activation.outputs.run_attempt }}
+      ARM_REVIEW_RUN_ATTEMPT: ${{ needs.prepare_arm_review.outputs.run_attempt }}
     with:
       script: |
         const { prepareArmReviewContext } = await import(
-          `${process.env.GITHUB_WORKSPACE}/.github/workflows/src/arm-api-review-context.ts`
+          `${process.env.RUNNER_TEMP}/arm-review-helpers/arm-api-review-context.ts`
         );
         await prepareArmReviewContext("/tmp/gh-aw/aw-prompts/prompt.txt", {
           repository: process.env.ARM_REVIEW_REPOSITORY ?? "",
@@ -327,7 +354,7 @@ steps:
     with:
       script: |
         const { prepareArmReviewTools } = await import(
-          `${process.env.GITHUB_WORKSPACE}/.github/workflows/src/arm-api-review-tools.ts`
+          `${process.env.RUNNER_TEMP}/arm-review-helpers/arm-api-review-tools.ts`
         );
         const outputPath = `${process.env.RUNNER_TEMP}/arm-review-safe-output-tools.json`;
         await prepareArmReviewTools(
