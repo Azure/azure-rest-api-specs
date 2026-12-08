@@ -2,7 +2,7 @@
   "parameters": {
     "api-version": "2027-03-01-preview",
     "iotDpsDescription": {
-      "location": "East US",
+      "location": "eastus",
       "properties": {
         "enableDataResidency": false,
         "iotHubs": [
@@ -14,6 +14,23 @@
             "authenticationType": "UserAssigned",
             "selectedUserAssignedIdentityResourceId": "/subscriptions/abcf2d55-764f-419f-974d-f77a55c2ce55/resourcegroups/my-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/my-mi-1",
             "location": "eastus"
+          },
+          {
+            "applyAllocationPolicy": true,
+            "allocationWeight": 1,
+            "hostName": "mySystemAssignedIoTHub.azure-devices.net",
+            "resourceId": "/subscriptions/91d12660-3dec-467a-be2a-213b5544ddc0/resourceGroups/myResourceGroup/providers/Microsoft.Devices/IotHubs/mySystemAssignedIoTHub",
+            "authenticationType": "SystemAssigned",
+            "location": "eastus"
+          },
+          {
+            "applyAllocationPolicy": true,
+            "allocationWeight": 1,
+            "hostName": "myKeyBasedIoTHub.azure-devices.net",
+            "resourceId": "/subscriptions/91d12660-3dec-467a-be2a-213b5544ddc0/resourceGroups/myResourceGroup/providers/Microsoft.Devices/IotHubs/myKeyBasedIoTHub",
+            "authenticationType": "KeyBased",
+            "location": "eastus",
+            "connectionString": "HostName=myKeyBasedIoTHub.azure-devices.net;SharedAccessKeyName=iothubowner;SharedAccessKey=[REDACTED]"
           }
         ]
       },
@@ -22,7 +39,7 @@
         "capacity": 1
       },
       "identity": {
-        "type": "SystemAssigned, UserAssigned",
+        "type": "SystemAssigned,UserAssigned",
         "userAssignedIdentities": {
           "/subscriptions/abcf2d55-764f-419f-974d-f77a55c2ce55/resourcegroups/my-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/my-mi-1": {}
         }
@@ -57,6 +74,24 @@
               "authenticationType": "UserAssigned",
               "selectedUserAssignedIdentityResourceId": "/subscriptions/abcf2d55-764f-419f-974d-f77a55c2ce55/resourcegroups/my-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/my-mi-1",
               "location": "eastus"
+            },
+            {
+              "applyAllocationPolicy": true,
+              "allocationWeight": 1,
+              "hostName": "mySystemAssignedIoTHub.azure-devices.net",
+              "resourceId": "/subscriptions/91d12660-3dec-467a-be2a-213b5544ddc0/resourceGroups/myResourceGroup/providers/Microsoft.Devices/IotHubs/mySystemAssignedIoTHub",
+              "authenticationType": "SystemAssigned",
+              "location": "eastus",
+              "name": "mySystemAssignedIoTHub.azure-devices.net"
+            },
+            {
+              "applyAllocationPolicy": true,
+              "allocationWeight": 1,
+              "hostName": "myKeyBasedIoTHub.azure-devices.net",
+              "resourceId": "/subscriptions/91d12660-3dec-467a-be2a-213b5544ddc0/resourceGroups/myResourceGroup/providers/Microsoft.Devices/IotHubs/myKeyBasedIoTHub",
+              "authenticationType": "KeyBased",
+              "location": "eastus",
+              "name": "myKeyBasedIoTHub.azure-devices.net"
             }
           ],
           "portalOperationsHostName": "myFirstProvisioningService.services.azure-devices-provisioning.net",
@@ -70,7 +105,7 @@
           "tier": "Standard"
         },
         "identity": {
-          "type": "SystemAssigned, UserAssigned",
+          "type": "SystemAssigned,UserAssigned",
           "userAssignedIdentities": {
             "/subscriptions/abcf2d55-764f-419f-974d-f77a55c2ce55/resourcegroups/my-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/my-mi-1": {}
           }
@@ -102,6 +137,24 @@
               "authenticationType": "UserAssigned",
               "selectedUserAssignedIdentityResourceId": "/subscriptions/abcf2d55-764f-419f-974d-f77a55c2ce55/resourcegroups/my-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/my-mi-1",
               "location": "eastus"
+            },
+            {
+              "applyAllocationPolicy": true,
+              "allocationWeight": 1,
+              "hostName": "mySystemAssignedIoTHub.azure-devices.net",
+              "resourceId": "/subscriptions/91d12660-3dec-467a-be2a-213b5544ddc0/resourceGroups/myResourceGroup/providers/Microsoft.Devices/IotHubs/mySystemAssignedIoTHub",
+              "authenticationType": "SystemAssigned",
+              "location": "eastus",
+              "name": "mySystemAssignedIoTHub.azure-devices.net"
+            },
+            {
+              "applyAllocationPolicy": true,
+              "allocationWeight": 1,
+              "hostName": "myKeyBasedIoTHub.azure-devices.net",
+              "resourceId": "/subscriptions/91d12660-3dec-467a-be2a-213b5544ddc0/resourceGroups/myResourceGroup/providers/Microsoft.Devices/IotHubs/myKeyBasedIoTHub",
+              "authenticationType": "KeyBased",
+              "location": "eastus",
+              "name": "myKeyBasedIoTHub.azure-devices.net"
             }
           ],
           "portalOperationsHostName": "myFirstProvisioningService.services.azure-devices-provisioning.net",
@@ -115,7 +168,7 @@
           "tier": "Standard"
         },
         "identity": {
-          "type": "SystemAssigned, UserAssigned",
+          "type": "SystemAssigned,UserAssigned",
           "userAssignedIdentities": {
             "/subscriptions/abcf2d55-764f-419f-974d-f77a55c2ce55/resourcegroups/my-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/my-mi-1": {}
           }

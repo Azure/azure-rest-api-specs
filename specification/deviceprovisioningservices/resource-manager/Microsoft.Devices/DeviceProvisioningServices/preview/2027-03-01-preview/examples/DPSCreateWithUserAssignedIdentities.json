@@ -2,7 +2,7 @@
   "parameters": {
     "api-version": "2027-03-01-preview",
     "iotDpsDescription": {
-      "location": "East US",
+      "location": "eastus",
       "properties": {
         "enableDataResidency": false
       },
@@ -10,7 +10,14 @@
         "name": "S1",
         "capacity": 1
       },
-      "tags": {}
+      "tags": {},
+      "identity": {
+        "type": "SystemAssigned,UserAssigned",
+        "userAssignedIdentities": {
+          "/subscriptions/abcf2d55-764f-419f-974d-f77a55c2ce55/resourcegroups/my-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/my-mi-1": {},
+          "/subscriptions/abcf2d55-764f-419f-974d-f77a55c2ce55/resourcegroups/my-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/my-mi-2": {}
+        }
+      }
     },
     "provisioningServiceName": "myFirstProvisioningService",
     "resourceGroupName": "myResourceGroup",
@@ -41,7 +48,7 @@
           "tier": "Standard"
         },
         "identity": {
-          "type": "SystemAssigned, UserAssigned",
+          "type": "SystemAssigned,UserAssigned",
           "userAssignedIdentities": {
             "/subscriptions/abcf2d55-764f-419f-974d-f77a55c2ce55/resourcegroups/my-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/my-mi-1": {},
             "/subscriptions/abcf2d55-764f-419f-974d-f77a55c2ce55/resourcegroups/my-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/my-mi-2": {}
@@ -75,7 +82,7 @@
           "tier": "Standard"
         },
         "identity": {
-          "type": "SystemAssigned, UserAssigned",
+          "type": "SystemAssigned,UserAssigned",
           "userAssignedIdentities": {
             "/subscriptions/abcf2d55-764f-419f-974d-f77a55c2ce55/resourcegroups/my-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/my-mi-1": {},
             "/subscriptions/abcf2d55-764f-419f-974d-f77a55c2ce55/resourcegroups/my-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/my-mi-2": {}
@@ -87,5 +94,5 @@
     }
   },
   "operationId": "IotDpsResource_CreateOrUpdate",
-  "title": "DPSCreateWithNamespace"
+  "title": "DPSCreateWithUserAssignedIdentities"
 }
