@@ -6,8 +6,8 @@ using Azure.ClientGenerator.Core;
 namespace Microsoft.Compute;
 
 @@clientName(Microsoft.Compute, "ComputeBulkActionsMgmtClient", "python");
-@@clientName(NetworkApiVersion.`2020-11-01`, "ENUM_2020_11_01", "python");
-@@clientName(NetworkApiVersion.`2022-11-01`, "ENUM_2022_11_01", "python");
+@@clientName(NetworkApiVersion.`2020-11-01`, "ENUM2020_11_01", "python");
+@@clientName(NetworkApiVersion.`2022-11-01`, "ENUM2022_11_01", "python");
 
 @@clientName(
   VirtualMachineBulkOperations.bulkDeallocate,
@@ -255,6 +255,7 @@ namespace Microsoft.Compute;
 @@clientName(ResourceOperationType, "ComputeBulkOperationKind", "csharp");
 @@clientName(ResourceOperationDetails, "ComputeBulkOperationDetails", "csharp");
 @@clientName(ResourceOperationDetails.deadline, "deadlineOn", "csharp");
+@@clientName(ResourceOperationDetails.deadlineType, "deadlineKind", "csharp");
 @@clientName(ResourceOperationError, "ComputeBulkOperationError", "csharp");
 
 @@clientName(
