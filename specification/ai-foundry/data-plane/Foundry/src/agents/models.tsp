@@ -936,6 +936,10 @@ namespace Azure.AI.Projects {
   }
 
   @doc("A category of senders allowed to prompt an Autopilot. Additional values may be returned in future responses.")
+  @extension(
+    "x-ms-foundry-meta",
+    #{ required_previews: #[AgentDefinitionOptInKeys.digital_worker_v1_preview] }
+  )
   union ReadAccessResponder {
     string,
 
@@ -1071,14 +1075,6 @@ namespace Azure.AI.Projects {
     protocol_configuration?: ProtocolConfiguration;
 
     @doc("The authorization schemes supported by the agent endpoint")
-    @extension(
-      "x-ms-foundry-meta",
-      #{
-        conditional_previews: #[
-          AgentDefinitionOptInKeys.digital_worker_v1_preview
-        ],
-      }
-    )
     authorization_schemes?: AgentEndpointAuthorizationScheme[];
 
     @doc("The Microsoft Agent Certification review status of the Microsoft 365 store title published for this agent. Server-populated and best-effort: it is absent when the status could not be determined, and an absent value must not be interpreted as the agent not being published. No value is terminal, because publishing a new version of an agent reuses the same store title and sends it back through review.")
