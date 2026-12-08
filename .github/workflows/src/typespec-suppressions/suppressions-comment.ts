@@ -10,7 +10,7 @@ import {
 } from "@azure-tools/github-core/comment";
 import type { Core, GitHub, WorkflowRuns } from "@azure-tools/github-core/github";
 import { removeLabelIfPresent } from "@azure-tools/github-core/label";
-import { CheckConclusion, CheckStatus, PER_PAGE_MAX } from "../../../shared/src/github.ts";
+import { CheckConclusion, CheckStatus } from "../../../shared/src/github.ts";
 import {
   TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
   TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
@@ -192,18 +192,10 @@ export async function downloadSuppressionsReport(
   owner: string,
   repo: string,
   runId: number,
-  listRunArtifacts?: (runId: number) => Promise<ReadonlyArray<RunArtifactMetadata>>,
+  listRunArtifacts: (runId: number) => Promise<ReadonlyArray<RunArtifactMetadata>>,
   options?: { minCreatedAtMs?: number },
 ): Promise<TypeSpecSuppressionsReport | undefined> {
-  const artifacts = listRunArtifacts
-    ? await listRunArtifacts(runId)
-    : ((await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
-        owner,
-        repo,
-        run_id: runId,
-        name: TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME,
-        per_page: PER_PAGE_MAX,
-      })) as RunArtifactMetadata[]);
+  const artifacts = await listRunArtifacts(runId);
 
   const artifact = pickLatestArtifact(
     artifacts,
