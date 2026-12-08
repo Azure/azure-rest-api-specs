@@ -1,0 +1,35 @@
+{
+  "parameters": {
+    "api-version": "2026-07-01",
+    "networkSecurityPerimeterName": "nsp1",
+    "resourceGroupName": "rg1",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000"
+  },
+  "title": "Get a primary Network Security Perimeter",
+  "responses": {
+    "200": {
+      "body": {
+        "name": "nsp1",
+        "type": "Microsoft.Network/networkSecurityPerimeters",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/nsp1",
+        "location": "eastus2",
+        "properties": {
+          "perimeterGuid": "00000000-0000-0000-0000-000000000002",
+          "provisioningState": "Succeeded",
+          "createMode": "Default",
+          "remotePerimeterId": ""
+        },
+        "systemData": {
+          "createdAt": "2024-02-07T18:07:36.3446713Z",
+          "createdBy": "user",
+          "createdByType": "User",
+          "lastModifiedAt": "2024-02-07T18:07:36.3446713Z",
+          "lastModifiedBy": "user",
+          "lastModifiedByType": "User"
+        },
+        "tags": {}
+      }
+    }
+  },
+  "operationId": "NetworkSecurityPerimeters_Get"
+}
