@@ -1,6 +1,8 @@
 # Bounded Judgment Classification
 
-The deterministic scripts identify review units, facts, and candidates. The Agent interprets them; it does not discover additional changes.
+The deterministic scripts identify review units, facts, candidates, and
+unclassified source hunks. The Agent interprets them; it does not discover
+additional changes.
 
 ## Evidence boundaries
 
@@ -11,6 +13,31 @@ The deterministic scripts identify review units, facts, and candidates. The Agen
 | Downstream | TCGC SDK-surface candidate facts and changed customization decorators                                                    | Approve only when language-neutral generated public/runtime SDK behavior can break existing SDK users; otherwise reject. |
 
 REST and downstream decisions are independent. A REST-compatible change can still break generated SDK users. Never use TCGC to classify REST compatibility or AutoRest to infer SDK surface.
+
+Known candidate rule IDs are classification aids, not an exhaustive whitelist.
+If a mapped declaration or operation changes but no known candidate is emitted,
+the coordinator keeps the hunk `unknown` and supplies its complete bounded
+evidence for inference. Do not force it into an inaccurate known rule. If the
+evidence is incomplete or unsupported, return a blocker/not-assessed result
+rather than a no-impact decision.
+
+TCGC `usage` is a bitmask, not a count. Use the supplied decoded flag names and
+the explicit `input`/`output` booleans when judging directionality. Preserve the
+raw value and any `unknownBits`; do not infer a meaning for unknown bits.
+
+Downstream method/model candidates are supplied only after deterministic
+identity resolution. Exact cross-language definition identity and explicit
+`@renamedFrom` lineage are admissible; names, routes, shapes, property overlap,
+and contextual proximity are not. Preserve identity blockers rather than
+describing an unsupported rename or replacement.
+
+For a `new-api-version` comparison, assess substantive REST candidates as
+cross-version migration compatibility. Do not reject them merely because a
+version was added. Use the supplied previous-version and target-version
+projections and their source commits. Only proven API-version selector literal
+changes are excluded; request/response visibility is already reflected in the
+candidate facts. Missing or ambiguous contract evidence remains blocked rather
+than proving compatibility.
 
 ## Decision rules
 
@@ -41,6 +68,13 @@ Produce exactly one title and summary per semantic review unit. Do not return
 operation or source IDs; deterministic assembly restores the complete
 inventory. Describe version propagation explicitly when that is the unit's
 change kind.
+
+The coordinator-provided review-unit ID, normalized change facts, grouping
+diagnostics, and evidence provenance are immutable. Do not infer a new group
+from similar names, files, operations, or descriptions. Publication groups
+contain only `Versions` declaration facts; feature and contract facts remain
+normal review units even when they share a source file or hunk with publication
+evidence.
 
 For resource-oriented REST APIs, identify the affected resource and lifecycle
 role, not just the HTTP verb and route. Use supplied TypeSpec declarations,

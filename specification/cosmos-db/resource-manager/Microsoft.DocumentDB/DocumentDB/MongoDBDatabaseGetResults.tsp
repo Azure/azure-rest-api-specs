@@ -43,7 +43,7 @@ model MongoDBDatabaseGetResults
   identity?: ManagedServiceIdentity;
 }
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface MongoDBDatabaseGetResultsOperationGroup {
   /**
    * Gets the MongoDB databases under an existing Azure Cosmos DB database account with the provided name.
@@ -89,6 +89,8 @@ interface MongoDBDatabaseGetResultsOperationGroup {
    * Merges the partitions of a MongoDB database
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   @action("partitionMerge")
   mongoDBDatabasePartitionMerge is ArmResourceActionAsyncBase<

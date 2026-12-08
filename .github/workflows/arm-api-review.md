@@ -2,27 +2,31 @@
 description: >
   Automatically review Azure REST API specification pull requests for
   conformance to ARM RPC rules and Azure REST API Guidelines. Triggers
-  automatically on PR open, synchronize, label, and ready-for-review events;
+  for each newly ready head after Summarize Checks establishes WaitForARMFeedback, or when that label is
+  explicitly added; re-reviews when ARMChangesRequested is removed;
   on demand via the /arm-review comment command.
 run-name: "ARM API Review #${{ github.event.pull_request.number || github.event.issue.number || github.event.inputs.pr_number }} (${{ github.event_name }})"
 timeout-minutes: 30
-# Concurrency is evaluated before the job-level `if` gate. Give unrelated
-# comments and non-queue label events run-scoped groups so they cannot cancel
-# an active review for the same PR before being skipped.
+# Concurrency is evaluated before the job-level `if` gate. Real review requests
+# share one group per PR; unrelated comments and label events get run-scoped
+# groups so they cannot replace a queued review for the same PR before being
+# skipped. cancel-in-progress is false so a newer request waits instead of
+# killing an active review, which would waste the AI run and leave partial
+# output and a stale Pending/Error status. A finished older review is harmless
+# because its result is bound to its own head SHA.
 concurrency:
-  group: "gh-aw-${{ github.workflow }}-${{ ((github.event_name == 'issue_comment' && (github.event.comment.body != '/arm-review' || github.event.issue.pull_request == null)) || (github.event_name == 'pull_request_target' && github.event.action == 'labeled' && github.event.label.name != 'WaitForARMFeedback')) && github.run_id || github.event.issue.number || github.event.pull_request.number || github.event.inputs.pr_number || github.run_id }}"
-  cancel-in-progress: true
+  group: "gh-aw-${{ github.workflow }}-${{ ((github.event_name == 'issue_comment' && (github.event.comment.body != '/arm-review' || github.event.issue.pull_request == null)) || (github.event_name == 'pull_request_target' && !((github.event.action == 'labeled' && github.event.label.name == 'WaitForARMFeedback') || (github.event.action == 'unlabeled' && github.event.label.name == 'ARMChangesRequested')))) && github.run_id || github.event.issue.number || github.event.pull_request.number || github.event.inputs.pr_number || github.run_id }}"
+  cancel-in-progress: false
 on:
   # Fork PRs ARE supported (`forks: ["*"]`), matching every other PR workflow in
   # this repo (see data-plane-api-review.md). This is safe because the agent
   # never checks out untrusted PR head code (`checkout: false` below) and reads
   # spec files only through the read-only GitHub MCP toolset; its only write
-  # channel is gh-aw `safe-outputs`. The `roles` gate below still restricts who
-  # can *trigger* the workflow to write-access users, so externally-authored
-  # fork PRs are reviewed only after a maintainer applies the label or runs
-  # `/arm-review`.
+  # channel is gh-aw `safe-outputs`. The `roles` gate below restricts manual
+  # triggers to write-access users; trusted repository automation can dispatch
+  # a review after adding WaitForARMFeedback.
   pull_request_target:
-    types: [opened, synchronize, reopened, labeled, ready_for_review]
+    types: [labeled, unlabeled]
     forks: ["*"]
   issue_comment:
     types: [created]
@@ -31,6 +35,14 @@ on:
       pr_number:
         description: "PR number to review"
         required: true
+        type: string
+      head_sha:
+        description: "Expected PR head SHA for an automated queue-label handoff"
+        required: false
+        type: string
+      reservation_url:
+        description: "Queued semantic-status URL from the automatic per-head review dispatcher"
+        required: false
         type: string
   permissions:
     pull-requests: read
@@ -41,6 +53,8 @@ on:
       uses: actions/github-script@v9
       env:
         TARGET_PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || github.event.inputs.pr_number }}
+        EXPECTED_HEAD_SHA: ${{ github.event.inputs.head_sha }}
+        RESERVATION_URL: ${{ github.event.inputs.reservation_url }}
       with:
         script: |
           const value = process.env.TARGET_PR_NUMBER ?? "";
@@ -63,6 +77,51 @@ on:
           });
           if (!/^[0-9a-f]{40}$/i.test(pull.head.sha)) {
             throw new Error(`Invalid pull request head SHA: ${JSON.stringify(pull.head.sha)}`);
+          }
+          const expectedHeadSha = process.env.EXPECTED_HEAD_SHA ?? "";
+          if (expectedHeadSha) {
+            if (!/^[0-9a-f]{40}$/i.test(expectedHeadSha)) {
+              throw new Error("Invalid expected PR head SHA");
+            }
+            if (
+              pull.head.sha !== expectedHeadSha ||
+              pull.state !== "open" ||
+              pull.draft ||
+              !pull.labels.some(label => label.name === "ARMInitialReviewRequested") ||
+              !pull.labels.some(label => label.name === "ARMReview") ||
+              !pull.labels.some(label => label.name === "WaitForARMFeedback") ||
+              pull.labels.some(label => [
+                "NotReadyForARMReview", "ARMChangesRequested", "ARMManualSignoffRequired",
+                "ARMSignedOff", "skip-arm-review"
+              ].includes(label.name))
+            ) {
+              throw new Error("Automated ARM review request is no longer current");
+            }
+            // A manual review may have taken ownership while this automatic request was queued.
+            const reservationUrl = process.env.RESERVATION_URL ?? "";
+            if (!reservationUrl.startsWith(
+              `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/`
+            )) {
+              throw new Error("Missing or invalid automatic review reservation URL");
+            }
+            for (let page = 1; ; page++) {
+              const { data } = await github.rest.repos.getCombinedStatusForRef({
+                ...context.repo,
+                ref: expectedHeadSha,
+                per_page: 100,
+                page,
+              });
+              const semantic = data.statuses.find(status => status.context === "ARM Semantic Review");
+              if (semantic) {
+                if (semantic.state !== "pending" || semantic.target_url !== reservationUrl) {
+                  throw new Error("Automatic ARM review no longer owns the queued reservation");
+                }
+                break;
+              }
+              if (data.statuses.length === 0 || page * 100 >= data.total_count) {
+                throw new Error("Automatic ARM review reservation is missing");
+              }
+            }
           }
           const runAttempt = process.env.GITHUB_RUN_ATTEMPT ?? "";
           if (!/^[1-9]\d*$/.test(runAttempt)) {
@@ -115,9 +174,9 @@ on:
   # the workflow; a maintainer must apply the `WaitForARMFeedback` label or run
   # `/arm-review`. This replaces the former hand-rolled collaborator check.
   roles: [admin, maintainer, write]
-  # summarize-checks applies WaitForARMFeedback using GITHUB_TOKEN. Bots do not
-  # have repository roles, so this explicit grant is required for that trusted
-  # label transition to start the reviewer. The exact command gate below keeps
+  # Summarize Checks dispatches each newly ready head with GITHUB_TOKEN after readiness reconciliation.
+  # Bots do not have repository roles, so this explicit grant permits that
+  # trusted handoff. The exact command gate below keeps
   # unrelated github-actions comments from activating the agent.
   bots: ["github-actions[bot]"]
   # Comment-triggered runs attach to the default branch and are not reliably
@@ -142,11 +201,11 @@ jobs:
   # keeps a failure here from blocking gh-aw's own failure reporting.
   conclusion:
     permissions:
+      actions: write
       contents: read
       statuses: write
     pre-steps:
       - uses: actions/checkout@v7
-        if: needs.record_arm_semantic_review.result != 'success'
         continue-on-error: true
         with:
           persist-credentials: false
@@ -163,6 +222,14 @@ jobs:
             const { finalizeUnpublishedArmSemanticReview } =
               await import('${{ github.workspace }}/.github/workflows/src/arm-auto-signoff/arm-semantic-review-workflow.ts');
             return await finalizeUnpublishedArmSemanticReview({ github, context, core });
+      - name: Dispatch Universal ARM signoff
+        if: always() && github.event_name == 'workflow_dispatch'
+        uses: actions/github-script@v9.0.0
+        with:
+          script: |
+            const { dispatchUniversalSignoff } =
+              await import('${{ github.workspace }}/.github/workflows/src/arm-auto-signoff/arm-signoff-dispatch.ts');
+            await dispatchUniversalSignoff({ github, context, core });
 # Gate at the trigger level so the expensive agent job never starts for
 # ineligible events. Label / draft / comment gating that used to live in a
 # custom github-script step is expressed here declaratively; the remaining
@@ -171,16 +238,11 @@ jobs:
 if: >
   github.event_name == 'workflow_dispatch' ||
   (github.event_name == 'pull_request_target' &&
-   (github.event.action == 'opened' ||
-    github.event.action == 'synchronize' ||
-    github.event.action == 'reopened' ||
-    github.event.action == 'ready_for_review') &&
    github.event.pull_request.draft == false &&
-   contains(github.event.pull_request.labels.*.name, 'WaitForARMFeedback')) ||
-  (github.event_name == 'pull_request_target' &&
-   github.event.action == 'labeled' &&
-   github.event.pull_request.draft == false &&
-   github.event.label.name == 'WaitForARMFeedback') ||
+   ((github.event.action == 'labeled' &&
+     github.event.label.name == 'WaitForARMFeedback') ||
+    (github.event.action == 'unlabeled' &&
+     github.event.label.name == 'ARMChangesRequested'))) ||
   (github.event_name == 'issue_comment' &&
    github.event.action == 'created' &&
    github.event.issue.pull_request != null &&
@@ -255,9 +317,9 @@ imports:
   - ../skills/azure-api-review/references/lro-final-state-via.md
   - ../skills/azure-api-review/references/typespec-openapi-extensions.md
 safe-outputs:
-  # Framework-owned status comments do not consume this budget. Reserve slots
-  # for the review summary / "no issues found", overflow themes, an actionable
-  # diagnostic, and one run-failure notification.
+  # Framework-owned status comments do not consume this budget. The run summary
+  # belongs in the review body; reserve top-level comments for a consolidated
+  # clarification, an actionable diagnostic, and one run-failure notification.
   add-comment:
     max: 4
     target: "${{ github.event.pull_request.number || github.event.issue.number || github.event.inputs.pr_number }}"
@@ -271,6 +333,7 @@ safe-outputs:
     target: "${{ github.event.pull_request.number || github.event.issue.number || github.event.inputs.pr_number }}"
   submit-pull-request-review:
     max: 1
+    allowed-events: [COMMENT]
     footer: "if-body"
     target: "${{ github.event.pull_request.number || github.event.issue.number || github.event.inputs.pr_number }}"
   # Autonomous mode: reply to and resolve trusted workflow-owned threads
@@ -506,20 +569,25 @@ already guaranteed, before this agent starts, that:
   or is the explicitly allowlisted `github-actions[bot]` repository automation.
   This replaces any manual collaborator check. Do **not** re-verify
   permissions.
-- The event is eligible: an automated `opened` / `synchronize` / `reopened` run
-  only reaches the agent when the PR is not a draft and already carries the
-  `WaitForARMFeedback` label; `ready_for_review` follows the same label gate; a
-  `labeled` run only fires when that exact label is added to a non-draft PR; an
+- The event is eligible: a `labeled` run only fires when `WaitForARMFeedback`
+  is added to a non-draft PR; an `unlabeled` run only fires when
+  `ARMChangesRequested` is removed from a non-draft PR. This removal is an
+  explicit re-review request and does not require `WaitForARMFeedback`;
+  Summarize Checks reconciles the queue labels independently. An
   `issue_comment` run only fires for a PR comment whose body is exactly
   `/arm-review`;
-  `workflow_dispatch` is always eligible.
+  `workflow_dispatch` supports explicit runs and the trusted Summarize Checks
+  initial-review handoff after it reconciles the queue label. Automated handoffs validate the
+  expected head SHA, live queue label, request marker, and pending reservation before
+  starting. Explicit requests can re-review the same SHA. PR opens, pushes, and
+  ready-for-review events do not directly trigger this workflow.
 - Fork PRs **are** supported (`forks: ["*"]`). They are reviewed safely because
   the agent never checks out untrusted PR head code (`checkout: false`), reads
   spec files only through the read-only GitHub MCP toolset
   (`min-integrity: approved`), and writes only through gh-aw `safe-outputs`. The
-  `roles` gate still requires a write-access user to trigger the review (via the
-  `WaitForARMFeedback` label or `/arm-review`), so a fork PR is not
-  auto-reviewed on the strength of its author alone.
+  `roles` gate requires either a write-access user (via the
+  `WaitForARMFeedback` label, removal of `ARMChangesRequested`, or `/arm-review`) or the allowlisted repository
+  automation's dispatch after the queue label is added.
 
 ## Trigger Validation
 
@@ -537,7 +605,7 @@ read-only `github` toolset. If any check fails, act as directed and stop.
    If the PR carries `skip-arm-review`, call `noop` and stop (opt-out).
    From the same response, capture the exact label names matching
    `BreakingChange-Approved-*`, `Versioning-Approved-*`,
-   `Approved-Suppression`, or `Approved-TypeSpecSuppression`. This is the
+   `Approved-Suppression`, or `typespec-suppressions-approved`. This is the
    approval-label inventory for the review; record `none` when it is empty.
 3. **`specification/` scope** — call `pull_request_read(method: "get_files")` and
    paginate the file list. **Check whether it was truncated before deciding
@@ -557,8 +625,8 @@ read-only `github` toolset. If any check fails, act as directed and stop.
 
    When truncated, record `files-truncated: true` plus the authoritative total
    (`changed_files`, or `unknown` when it is 0) and carry both into step 4 and
-   the Step 8 disclosure. Never present the returned entry count as the size of
-   the pull request.
+   the Step 6 review-body disclosure. Never present the returned entry count as
+   the size of the pull request.
 
    Now apply the scope decision:
    - If **no** changed file path starts with `specification/` **and**
@@ -573,22 +641,31 @@ read-only `github` toolset. If any check fails, act as directed and stop.
    - Otherwise continue to step 4.
 
 4. **Size cap → scoped review**: count the changed files whose path starts with
-   `specification/`, and their added+deleted lines. If the PR is over the cap
+   `specification/`, excluding any path with an `examples` directory segment,
+   and their added+deleted lines. This excludes both TypeSpec source examples
+   (`specification/<service>/<project>/examples/**`) and compiled Swagger examples
+   (`specification/<service>/resource-manager/**/examples/**`) from both limits.
+   For a renamed or moved file, count it once with its added+deleted lines if
+   either its old or new path is a non-example `specification/` path.
+   If the PR is over the cap
    (more than **50** spec files, or more than **5,000** changed spec lines),
    **default to a scoped review** rather than skipping the PR or taking the
    full-scope `Size-cap override`: review the highest-risk subset that fits
    within the cap, and disclose the scope. This check never stops the run.
 
-   Select the subset in this priority order, stopping once the cap is reached:
+   Select the subset in this priority order, stopping once the non-example cap is reached:
    1. Files in API version directories added by this PR (new `stable/**` or
       `preview/**` folders).
    2. Changed `resource-manager/**/*.json` and `**/*.tsp` files.
    3. Changed `**/readme.md` and `**/tspconfig.yaml` configuration files.
-   4. Changed `**/examples/**/*.json` files (lowest risk; drop these first).
+
+   Examples remain in review scope without consuming either limit. Review them
+   alongside the selected specifications; do not mark a review scoped solely
+   because of example file or line counts.
 
    Review the selected files exactly as a normal run would, and disclose the
-   scoping in the Step 8 summary so the assigned human API reviewer knows which
-   files the automated review did not cover. Do not post a separate
+   scoping in the Step 6 review body so the assigned human API reviewer knows
+   which files the automated review did not cover. Do not post a separate
    "review skipped" notice.
 
    When step 3 recorded `files-truncated: true`, the subset is being selected
@@ -596,9 +673,9 @@ read-only `github` toolset. If any check fails, act as directed and stop.
    order above can only rank what the API actually returned, so entire services
    past the truncation point are invisible to this run and cannot be considered.
    Record the covered path range — the first and last `specification/<service>`
-   directories present in the returned list — and carry it into the Step 8
-   disclosure so the human reviewer can see that coverage stopped at a point in
-   path order rather than being spread across the pull request.
+   directories present in the returned list — and carry it into the Step 6
+   review-body disclosure so the human reviewer can see that coverage stopped at
+   a point in path order rather than being spread across the pull request.
 
 Only when checks 1–3 pass should you proceed to the Review Workflow below.
 Check 4 sets the review scope; it never stops the review.
@@ -706,7 +783,7 @@ the artifacts in the Critic input; do not add them to the public summary.
   re-derive the sensitive-data-flow view in summary form.
 - If derivation fails, retry once with a smaller, per-namespace scope. If the
   retry also fails, set `Graphs: false; graph-mode: derivation-failed`, disclose
-  the failure and omitted risk classes in the review summary, and do not
+  the failure and omitted risk classes in the review body, and do not
   represent the structural review as complete.
 - On the fast path, set `Graphs: false; graph-mode: fast-path` without a failure
   disclosure because graph derivation was intentionally out of scope.
@@ -785,20 +862,22 @@ workflow runs in **autonomous mode**, so apply the Action column below (the
 reconciliation acts directly, without human confirmation):
 
 Line movement does not make a finding new, but it does select the action. Choose
-exactly one action with this precedence: contradiction, shifted inline anchor,
-other actionable coverage, then no coverage.
+exactly one action with this precedence: contradiction, verified addressed
+approval exception with unchanged scope, active shifted inline anchor, other
+actionable coverage, then no coverage.
 
-| Scenario                                                                | Action token            | Behavior                                                                                                               |
-| ----------------------------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| New guidance contradicts an existing inline thread                      | `CLARIFY-CONFLICT`      | Reply with the prior position, current evidence/guidance, and why it changed; resolve only superseded agent guidance   |
-| New guidance contradicts top-level comment(s) or review body            | `CLARIFY-CONFLICT`      | Post one consolidated top-level clarification linking every contradicted item; do not post separate duplicate findings |
-| Same finding, line shifted, trusted workflow-owned inline thread        | `RESOLVE-AND-REPOST`    | Resolve the stale trusted thread and post one replacement at the current line                                          |
-| Same finding, line shifted, any other inline thread                     | `REPLY-LINE-SHIFT`      | Reply with the current line; do not resolve the thread                                                                 |
-| Same semantic finding, actionable coverage, no shifted inline anchor    | `SKIP-COVERED`          | Do not post; record the existing URL                                                                                   |
-| Violation already fixed, trusted workflow-owned inline thread           | `THANK-AND-RESOLVE`     | Queue the fix reply and thread resolution                                                                              |
-| Violation already fixed, any other inline thread                        | `PROPOSE-HUMAN-RESOLVE` | Never auto-resolve; autonomous mode leaves it untouched                                                                |
-| Candidate excluded by the 20-comment limit                              | `OVERFLOW-NOT-POSTED`   | Do not post; disclose only the aggregate count and themes                                                              |
-| No actionable prior coverage or contradiction on any discussion surface | `POST-NEW`              | Post one new finding                                                                                                   |
+| Scenario                                                                                  | Action token            | Behavior                                                                                                                  |
+| ----------------------------------------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| New guidance contradicts an existing inline thread                                        | `CLARIFY-CONFLICT`      | Reply with the prior position, current evidence/guidance, and why it changed; resolve only superseded agent guidance      |
+| New guidance contradicts top-level comment(s) or review body                              | `CLARIFY-CONFLICT`      | Post one consolidated top-level clarification linking every contradicted item; do not post separate duplicate findings    |
+| Verified addressed approval exception, unchanged scope, even if its inline anchor shifted | `SKIP-COVERED`          | Keep historical coverage and the resolved thread unchanged; no repost, line-shift reply, or repeated confirmation request |
+| Same active finding, line shifted, trusted workflow-owned inline thread                   | `RESOLVE-AND-REPOST`    | Resolve the stale trusted thread and post one replacement at the current line                                             |
+| Same active finding, line shifted, any other inline thread                                | `REPLY-LINE-SHIFT`      | Reply with the current line; do not resolve the thread                                                                    |
+| Same semantic finding, actionable coverage, no shifted inline anchor                      | `SKIP-COVERED`          | Do not post; record the existing URL                                                                                      |
+| Violation already fixed, trusted workflow-owned inline thread                             | `THANK-AND-RESOLVE`     | Queue the fix reply and thread resolution                                                                                 |
+| Violation already fixed, any other inline thread                                          | `PROPOSE-HUMAN-RESOLVE` | Never auto-resolve; autonomous mode leaves it untouched                                                                   |
+| Candidate excluded by the 20-comment limit                                                | `OVERFLOW-NOT-POSTED`   | Do not post; disclose only the aggregate count and themes                                                                 |
+| No actionable prior coverage or contradiction on any discussion surface                   | `POST-NEW`              | Post one new finding                                                                                                      |
 
 **Resolution rules (autonomous mode):**
 
@@ -825,9 +904,14 @@ other actionable coverage, then no coverage.
   50-inline comment budget in Step 6.
 
 Pass the complete inventory counts, pagination status, semantic match anchors,
-and every `CLARIFY-CONFLICT` entry to the Critic. If any discussion surface
-cannot be fetched completely, call `report_incomplete` and stop; do not default
-all candidates to new findings.
+every `CLARIFY-CONFLICT` entry, and the active-finding evidence required by the
+shared [addressed-exception rules](../skills/azure-api-review/references/reviewer-posted-parity.md#active-findings-and-addressed-approval-exceptions)
+to the Critic. For covered Blocking findings, include author replies and their
+URLs, current approval labels, resolution state, and the reason the finding is
+still active or addressed at this head. `SKIP-COVERED` controls duplicate
+posting, not the active Blocking count. If any discussion surface cannot be
+fetched completely, call `report_incomplete` and stop; do not default all
+candidates to new findings.
 
 ### Step 5.6: Mandatory Critic Review
 
@@ -881,14 +965,19 @@ Immediately before queuing the first safe output, call `pull_request_read(method
 verify that `head.sha` still equals the pinned session SHA. If it changed, do
 not post or mutate threads; follow the Step 5.6 restart path. Then post each
 finding as a `create-pull-request-review-comment` (inline) or `add-comment`
-(PR-level for summary), and call `submit-pull-request-review`.
+(PR-level only for a consolidated clarification), and call
+`submit-pull-request-review`.
+
+Always submit with `event: COMMENT`, including clean reviews. Never submit
+`APPROVE` or `REQUEST_CHANGES`; the semantic status and Step 7 labels carry
+the ARM review decision.
 
 The `submit-pull-request-review` body is **REQUIRED and MUST be non-empty**. The
 safe-output schema does not enforce this, so an empty body is accepted and
-published silently. This review body is the only surface that renders the
-Critic-verification disclosure, so submitting it empty defeats that disclosure
-entirely. Never submit a review whose body is empty, whitespace-only, or a
-placeholder.
+published silently. This review body is the **single** public header and summary
+for the run and the only surface that renders the Critic-verification
+disclosure. Never submit a review whose body is empty, whitespace-only, or a
+placeholder. Never duplicate it with a separate top-level summary comment.
 
 Use this body for `submit-pull-request-review`:
 
@@ -897,11 +986,27 @@ Use this body for `submit-pull-request-review`:
 ```text
 ## ARM API Review
 
-Posting findings from the ARM API Reviewer agent (<verification-status>, N iteration(s), <outcome>) against commit `<full-40-char-session-sha>`. See inline comments for findings <range-or-list>.
+Reviewed PR #N at head SHA `<full-40-char-session-sha>` | Triggered by: <event>
+
+Critic verification: <verification-status> (N iteration(s), <outcome>).
+
+<critic-unavailable caution block -- include ONLY when critic-mode is unavailable; omit entirely otherwise>
+
+<scoped-review disclosure line -- include when a scoped review ran OR the file list was truncated; omit this line entirely otherwise>
 
 Approval labels observed: `<exact-label-1>`, `<exact-label-2>`.
 
 <overflow disclosure -- include only when candidates were excluded by the 20-comment limit; omit otherwise>
+
+| Category | Count |
+|---|---|
+| 🔴 Blocking | N |
+| 🟠 Warning | N |
+| 🔵 Suggestion | N |
+
+<one-sentence summary of key themes, or "No issues found.">
+
+<findings on unchanged files -- include only when a finding cannot be anchored to the PR diff; omit otherwise>
 
 _posted-by: arm-api-reviewer-agent | rule: summary | category: summary | severity: <highest-posted-severity-or-suggestion> | classification: <new-if-any-new-finding-else-existing> | critic: pass|warn|unknown | head-sha: <full-40-char-session-sha>_
 ```
@@ -916,16 +1021,12 @@ returned a verdict that was folded into the posting set. When all Critic
 dispatch attempts failed, use `Critic unavailable; reviewer self-check only`.
 Never describe an unavailable-Critic review as verified.
 
-`<range-or-list>` must enumerate only findings that were actually queued as
-inline comments. Findings routed to the summary because their file is not in
-the PR diff are excluded from that range; when no inline comment was queued at
-all, replace the sentence with `All findings are reported in the summary
-comment.` A range that names a finding the reader cannot find inline is a
-defect.
-
 If any individual placeholder above cannot be resolved, still submit a non-empty
 body: substitute `unknown` for that one value and keep every other line intact.
 Dropping the body is never an acceptable fallback for a missing field.
+
+The detailed rules for the Critic caution, scoped-review disclosure, and summary
+block order appear after Step 7. Apply them to this review body.
 
 **Inline comment limit: 20 per session.**
 
@@ -973,23 +1074,32 @@ Replies (`reply-to-pull-request-review-comment`) and thread resolutions
 (`resolve-pull-request-review-thread`) from Step 5.5 have their own budgets and
 do **not** count toward the 20.
 
-**Inline comments must target a file in the PR diff.** The publisher can only
-attach an inline comment to a file that the PR actually changed; a comment whose
-`path` is absent from the diff is **silently dropped with a warning**, and the
-run still reports zero failures. A finding about an unchanged file -- a
-`readme.md` whose AutoRest tag was never wired up, a `main.tsp` that should have
-gained a version member, a shared `types.json` -- is legitimate and must still
-be reported, but it cannot be reported inline.
+**Inline comments require a valid PR-diff line anchor.** A changed filename
+alone is not sufficient. Before queuing any
+`create-pull-request-review-comment`, verify against the diff for the pinned
+base/head SHAs that the path and every specified line or range are valid on
+the configured `RIGHT` side of a diff hunk. Added lines and unchanged context
+lines within that hunk may be valid anchors; an unchanged line outside the
+hunks is not, even when another part of the same file changed. Do not use a
+deleted-only `LEFT` line as a `RIGHT` anchor.
 
-Before queuing any `create-pull-request-review-comment`, confirm its `path`
-appears in the PR's changed-file list. If it does not:
+A finding about an unchanged file or an unchanged line outside a modified
+file's hunks remains legitimate. If its anchor is absent or cannot be verified
+(for example, because the patch is missing or truncated):
 
 1. Do **not** queue the inline comment.
-2. Report the finding in the Step 8 summary instead, under a
-   **`Findings on unchanged files`** subsection, naming the file and the rule ID
-   and carrying the same severity.
+2. Include the full, unchanged canonical finding body in the review body,
+   under a **`Findings on unchanged files`** subsection. Preserve its evidence,
+   file and rule citations, severity, classification, suggested fix, and
+   telemetry marker; a summary theme alone does not satisfy this requirement.
+   This subsection also holds findings on lines without valid anchors inside
+   modified files. Retain the actual file and line citation; never substitute
+   a nearby changed line just to obtain an anchor.
 3. Count it in the summary's category table exactly as if it had been posted
    inline, so the counts stay truthful.
+
+Do not rely on the publisher's 422 recovery to preserve canonical findings:
+its unanchored-comment fallback can replace them with shortened excerpts.
 
 Never describe a dropped finding as though it were posted: the review body must
 not reference an inline finding number that was not published.
@@ -1053,11 +1163,15 @@ comment. Never prefix a bare finding number with `#`.
 For breaking-change findings, use `BreakingChange-Approved-*` for cross-version
 breaks and `Versioning-Approved-*` for same-version or published-version
 exceptions. For suppression findings, use `Approved-Suppression` for OpenAPI
-suppression flows and `Approved-TypeSpecSuppression` for TypeSpec suppression
+suppression flows and `typespec-suppressions-approved` for TypeSpec suppression
 flows. The `Approval context` paragraph must name an observed matching label or
 state that no matching label was observed. A label does not remove or downgrade
 the finding; it changes the remaining author action when the approval covers
-that specific finding.
+that specific finding. On re-review, an exception meeting the shared
+addressed-exception criteria remains historical coverage at its original
+severity, not an active blocker. Do not repeat a confirmation request that the
+author already answered for this change. Resolution or a broad label alone
+does not establish an addressed exception.
 
 **Severity guidance:**
 
@@ -1077,7 +1191,6 @@ standalone finding, review summary, and consolidated top-level clarification:
 | -------------- | ------------------------------------ | --------------------- |
 | Inline finding | `create-pull-request-review-comment` | the finding's rule ID |
 | Review body    | `submit-pull-request-review`         | `summary`             |
-| Step 8 summary | `add-comment`                        | `summary`             |
 
 Reply-only reconciliation messages stay inside an existing thread and do not
 need a finding marker.
@@ -1123,10 +1236,10 @@ posted-by: arm-api-reviewer-agent
 <!-- markdownlint-enable MD013 -->
 
 All seven fields are **required on every finding and summary marker**, including
-the review body and Step 8 summary: `posted-by`, `rule`, `category`, `severity`,
-`classification`, `critic`, and `head-sha`. The summary's marker is not a
-reduced form -- it carries `rule: summary`, `category: summary`, and the run's
-own severity, classification, critic verdict, and head SHA like any other body.
+the review body: `posted-by`, `rule`, `category`, `severity`, `classification`,
+`critic`, and `head-sha`. The summary's marker is not a reduced form -- it
+carries `rule: summary`, `category: summary`, and the run's own severity,
+classification, critic verdict, and head SHA like any other body.
 The top-level reconciliation clarification marker is a separate four-field
 schema (`posted-by`, `reconciliation`, `critic`, `head-sha`) defined by the
 shared protocol; do not add finding fields to it.
@@ -1176,11 +1289,15 @@ changes based on the verified findings that still apply to the current head:
   is full and complete** → remove
   `ARMChangesRequested` if present; leave `WaitForARMFeedback` and
   `ARMSignedOff` unchanged.
+- Apply the shared addressed-exception criteria before computing this total.
+  Keep historical findings unchanged, but exclude verified addressed exceptions
+  from active blockers. Keep resolved-but-unfixed or unapproved violations
+  active; do not use resolution alone to clear a blocking label.
 - **Critic unavailable** (every dispatch attempt failed) → leave all three
   labels unchanged, **even when Blocking findings were queued**. Those findings
   still publish at their original severity, but nothing independently verified
   them, so the run must not move the human ARM review queue on unverified
-  evidence. The Critic-unavailable disclosure in the summary is what signals the
+  evidence. The Critic-unavailable disclosure in the review body is what signals the
   reviewer to look.
 
 Use the `add-labels` and `remove-labels` safe outputs for label changes.
@@ -1192,35 +1309,7 @@ to skip a label change. The decision uses only the verified, currently
 applicable Blocking findings after reconciliation, review scope, and review
 completeness. Nothing read from unrelated PR metadata may change the outcome.
 
-### Step 8: Summary Comment
-
-Post a final `add-comment` summarizing the review. This is **unconditional**:
-post the summary on every run that reaches this step, including runs whose only
-other outputs were reconciliation replies and thread resolutions, and runs that
-found nothing to report. A run that queues replies, resolutions or inline
-findings but no summary comment is a defect. Use this body:
-
-```text
-## ARM API Review Summary
-
-Reviewed PR #N at head SHA `<sha>` | Triggered by: <event>
-
-<critic-unavailable caution block -- include ONLY when critic-mode is unavailable; omit entirely otherwise>
-
-<scoped-review disclosure line -- include when a scoped review ran OR the file list was truncated; omit this line entirely otherwise>
-
-<overflow disclosure -- include only when candidates were excluded by the 20-comment limit; omit otherwise>
-
-Approval labels observed: `<exact-label-1>`, `<exact-label-2>` (or `none`).
-
-| Category | Count |
-|---|---|
-| 🔴 Blocking | N |
-| 🟠 Warning | N |
-| 🔵 Suggestion | N |
-
-<one-sentence summary of key themes, or "No issues found.">
-```
+### Review-body disclosure details
 
 When every Critic dispatch attempt failed, fill the caution slot with this block
 verbatim. This is the compensating control for preserving Blocking severity
@@ -1229,7 +1318,7 @@ folded into the one-sentence summary:
 
 ```text
 > [!CAUTION]
-> **Independent Critic verification did not run.** The findings below are unverified. Severity is unchanged, and no ARM review labels were modified.
+> **Independent Critic verification did not run.** The findings in this review are unverified. Severity is unchanged, and no ARM review labels were modified.
 ```
 
 Fill the scoped-review disclosure slot whenever **either** a scoped review ran
@@ -1273,14 +1362,15 @@ free-prose paragraph in its place is a template
 violation even when the content is accurate, because downstream tooling keys off
 the literal lead-in.
 
-The summary block order is fixed and must be emitted exactly as: the
-"Reviewed PR" line, then the Critic-unavailable caution block when applicable,
-then the scoped-review disclosure when applicable, then
-"Approval labels observed", then the counts table, then the one-sentence
-summary. Placing the disclosure after the approval labels or after the counts
-table is a template violation even when its content is correct.
+The review-body block order is fixed and must be emitted exactly as: the
+"Reviewed PR" line, the "Critic verification" line, the Critic-unavailable
+caution block when applicable, the scoped-review disclosure when applicable,
+"Approval labels observed", the overflow disclosure when applicable, the counts
+table, the one-sentence summary, then findings on unchanged files when
+applicable. Placing the scope disclosure after the approval labels or after the
+counts table is a template violation even when its content is correct.
 
-Always end the summary with the standard footer marker -- a single italic
+Always end the review body with the standard footer marker -- a single italic
 plain-text line, never an HTML comment:
 
 <!-- markdownlint-disable MD013 -->
@@ -1291,13 +1381,14 @@ _posted-by: arm-api-reviewer-agent | rule: summary | category: summary | severit
 
 <!-- markdownlint-enable MD013 -->
 
-If no reviewable issues were found, post a brief "No issues found" summary
-rather than calling `noop`. This confirms the review ran and found the PR
-compliant.
+If no reviewable issues were found, submit the same review body with `No issues
+found.` rather than calling `noop` or posting a top-level comment. This confirms
+the review ran and found the PR compliant without creating redundant timeline
+noise.
 
-### Step 9: Record Semantic Result
+### Step 8: Record Semantic Result
 
-Call `record_arm_semantic_review` exactly once after queuing the summary:
+Call `record_arm_semantic_review` exactly once after queuing the review body:
 
 - `scope`: `full` or `scoped`, as recorded during Trigger Validation;
 - `completeness`: `complete` or `incomplete`;
@@ -1306,7 +1397,7 @@ Call `record_arm_semantic_review` exactly once after queuing the summary:
   `stale-sha`, or `discussion-data-unavailable`;
 - `blocking_count`: the number of verified Blocking findings that remain
   applicable after reconciliation. Include an unresolved finding classified as
-  `SKIP-COVERED`; do not count fixed, resolved, Critic-dropped, or
+  `SKIP-COVERED`; do not count fixed, verified addressed exceptions, Critic-dropped, or
   overflow-only candidates.
 
 Use `blocking_count: "0"` after a clean re-review. Do not claim `full` or
@@ -1316,7 +1407,7 @@ Trusted workflow artifacts attach the pull request, head SHA, and run attempt;
 never reproduce those correlation values in this model-generated result. The
 trusted `record_arm_semantic_review` job validates the item and publishes the
 head-bound status inside this reviewer run. Universal Auto-Signoff consumes the
-status only after the entire reviewer workflow completes.
+status after trusted result publication or finalization.
 
 The final status is:
 

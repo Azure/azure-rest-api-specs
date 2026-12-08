@@ -38,6 +38,7 @@ export interface ReleasePlanData extends Record<string, unknown> {
 
 export interface SdkInfo {
   Language?: string;
+  IsProvisioning?: boolean;
   GenerationPipelineUrl?: string;
   SdkPullRequestUrl?: string;
   PackageName?: string;
@@ -108,6 +109,9 @@ export interface EnsureReleasePlanResult {
 
 export interface CommitProjectInfoResult {
   projectInfo: TypeSpecProjectInfo | null;
+  changedFiles: PullRequestChangedFile[];
+  multipleProjectPaths?: string[];
+  projectError?: { tspProjectPath: string; message: string };
   prNumber?: number;
   hasNewApiVersionLabel: boolean;
   skipReleasePlanAutomation?: boolean;
@@ -149,7 +153,11 @@ export interface OctokitLike {
         repo: string;
         commit_sha: string;
       }) => Promise<{
-        data: Array<{ number: number }>;
+        data: Array<{
+          number: number;
+          merged_at?: string | null;
+          merge_commit_sha?: string | null;
+        }>;
       }>;
       getCommit: (params: { owner: string; repo: string; ref: string }) => Promise<{
         data: {

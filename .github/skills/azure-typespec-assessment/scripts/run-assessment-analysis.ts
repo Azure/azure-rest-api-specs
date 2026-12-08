@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ensureSkillDependencies } from "./skill-dependencies.ts";
+import { hasUnavailableHeadBaseline } from "./comparison-execution.ts";
 
 await ensureSkillDependencies();
 
@@ -95,7 +96,8 @@ type InputAccounting = {
     semanticReviewUnits: number;
     restCandidates: number;
     downstreamCandidates: number;
-    downstreamRootCauses: number;
+    sourceReviewDeclarations: number;
+    sourceReviewRequests: number;
     complianceSearchRequests: number;
     inferenceRequests: number;
   };
@@ -103,6 +105,7 @@ type InputAccounting = {
 };
 type AnalysisModelInput = {
   schemaVersion: number;
+  pipelineVersion: 2;
   context: Record<string, unknown>;
   artifactReferences: AssessmentModelInput["artifactReferences"];
   evidenceSets: Record<string, import("./runtime-types.ts").EvidenceSet & Record<string, unknown>>;
@@ -111,7 +114,6 @@ type AnalysisModelInput = {
   informationalSemanticIntentIds: string[];
   restCandidates: AssessmentModelInput["restCandidates"];
   downstreamCandidates: AssessmentModelInput["downstreamCandidates"];
-  downstreamRootCauses: import("./runtime-types.ts").DownstreamRootCause[];
   complianceSearchRequests: AssessmentModelInput["complianceSearchRequests"];
   inferenceRequests: AssessmentModelInput["inferenceRequests"];
   blockers: unknown[];
@@ -331,6 +333,7 @@ function compactSdkFact(fact: AssessmentFact) {
     name: fact.name,
     access: fact.access,
     usage: fact.usage,
+    usageDetails: fact.usageDetails,
     reachable: fact.reachable,
     parameters: fact.parameters?.map((parameter) => ({
       position: parameter.position,
@@ -441,20 +444,6 @@ function candidateReferencedFactIds(analysis: { candidates?: AssessmentCandidate
   return new Set(
     (analysis.candidates ?? []).flatMap((candidate) => candidate.evidenceFactIds ?? []),
   );
-}
-
-function downstreamReferencedFactIds(downstream: DownstreamAnalysis) {
-  const ids = candidateReferencedFactIds(downstream);
-  for (const rootCause of downstream.rootCauses ?? []) {
-    for (const id of [
-      ...(rootCause.methodFactIds ?? []),
-      ...(rootCause.typeFactIds ?? []),
-      ...(rootCause.referenceEvidence ?? []).flatMap((edge) => [edge.fromFactId, edge.toFactId]),
-    ]) {
-      if (id) ids.add(id);
-    }
-  }
-  return ids;
 }
 
 function semanticSourceExcerpts(
@@ -1019,6 +1008,7 @@ function deterministicCoverage({
   rest,
   downstream,
   complianceRequest,
+  manifest,
 }: {
   unit: InternalSemanticUnit;
   sourceChanges: Record<string, SourceChange>;
@@ -1026,7 +1016,13 @@ function deterministicCoverage({
   rest: BreakingAnalysis;
   downstream: DownstreamAnalysis;
   complianceRequest?: ComplianceSearchRequest;
+  manifest: PreparationManifest;
 }): DeterministicCoverage {
+  const projectIds = new Set(unit.projectIds ?? [unit.projectId]);
+  const unavailableBaseline = manifest.projects.some(
+    (project) =>
+      projectIds.has(project.id) && hasUnavailableHeadBaseline(project.artifactComparison),
+  );
   const declarationsByHunk = declarationHunkIds(unit, sourceChanges);
   const operationsByHunk = operationHunkIds(unit);
 
@@ -1071,6 +1067,15 @@ function deterministicCoverage({
     const restCandidateIds = [...new Set(restByHunk.get(hunkId) ?? [])].sort();
     const downstreamCandidateIds = [...new Set(downstreamByHunk.get(hunkId) ?? [])].sort();
     const source = sourceForHunk(unit, sourceChanges, hunkId);
+    if (unavailableBaseline) {
+      return {
+        hunkId,
+        status: "blocked",
+        reason: "baseline-api-version-unavailable-in-head",
+        restCandidateIds,
+        downstreamCandidateIds,
+      };
+    }
     if (rest.status === "blocked" || downstream.status === "blocked") {
       return {
         hunkId,
@@ -1273,7 +1278,8 @@ function accountInput(
         semanticReviewUnits: input.semanticReviewUnits.length,
         restCandidates: input.restCandidates.length,
         downstreamCandidates: input.downstreamCandidates.length,
-        downstreamRootCauses: input.downstreamRootCauses.length,
+        sourceReviewDeclarations: 0,
+        sourceReviewRequests: 0,
         complianceSearchRequests: input.complianceSearchRequests.length,
         inferenceRequests: input.inferenceRequests.length,
       },
@@ -1339,6 +1345,7 @@ export function buildModelInput({
     assessedSemanticUnits.map((unit) => [
       unit.id,
       deterministicCoverage({
+        manifest,
         unit,
         sourceChanges,
         semantic,
@@ -1352,6 +1359,7 @@ export function buildModelInput({
     informationalSemanticUnits.map((unit) => [
       unit.id,
       deterministicCoverage({
+        manifest,
         unit,
         sourceChanges,
         semantic,
@@ -1388,16 +1396,9 @@ export function buildModelInput({
             retainedDownstreamCandidateIds.has(candidate.id),
         )
       : [];
-  const retainedRootCauseIds = new Set(
-    retainedDownstreamCandidates.flatMap((candidate) => candidate.rootCauseIds ?? []),
-  );
-  const retainedDownstreamRootCauses = (downstream.rootCauses ?? []).filter((rootCause) =>
-    retainedRootCauseIds.has(rootCause.id),
-  );
   const retainedDownstream = {
     ...downstream,
     candidates: retainedDownstreamCandidates,
-    rootCauses: retainedDownstreamRootCauses,
   };
 
   const evidenceSets: Record<
@@ -1424,7 +1425,8 @@ export function buildModelInput({
   const retainedFactIds = new Set([
     ...retainedInferenceFactIds,
     ...retainedRestCandidates.flatMap((candidate) => candidate.evidenceFactIds ?? []),
-    ...downstreamReferencedFactIds(retainedDownstream),
+    ...candidateReferencedFactIds(retainedDownstream),
+    ...downstream.blockers.flatMap((blocker) => blocker.evidenceFactIds ?? []),
   ]);
 
   const compactCandidate = (candidate: AssessmentCandidate, artifact: string) => {
@@ -1470,8 +1472,22 @@ export function buildModelInput({
     querySummary: compactQuerySummary(request.queryProfile),
   }));
 
+  const compactRestCandidates =
+    rest.status === "ready"
+      ? retainedRestCandidates.map((candidate) =>
+          compactCandidate(candidate, ARTIFACT_REFERENCES.restCandidates),
+        )
+      : [];
+  const compactDownstreamCandidates =
+    downstream.status === "ready"
+      ? retainedDownstreamCandidates.map((candidate) =>
+          compactCandidate(candidate, ARTIFACT_REFERENCES.downstreamCandidates),
+        )
+      : [];
+
   const input: AnalysisModelInput = {
     schemaVersion: 1,
+    pipelineVersion: 2,
     context: {
       sourceComparison: {
         baseCommit: manifest.comparison.mergeBaseCommit,
@@ -1506,19 +1522,8 @@ export function buildModelInput({
     facts: referencedFacts(semantic, rest, downstream, retainedFactIds),
     semanticReviewUnits,
     informationalSemanticIntentIds: informationalSemanticUnits.map((unit) => unit.id),
-    restCandidates:
-      rest.status === "ready"
-        ? retainedRestCandidates.map((candidate) =>
-            compactCandidate(candidate, ARTIFACT_REFERENCES.restCandidates),
-          )
-        : [],
-    downstreamCandidates:
-      downstream.status === "ready"
-        ? retainedDownstreamCandidates.map((candidate) =>
-            compactCandidate(candidate, ARTIFACT_REFERENCES.downstreamCandidates),
-          )
-        : [],
-    downstreamRootCauses: downstream.status === "ready" ? retainedDownstreamRootCauses : [],
+    restCandidates: compactRestCandidates,
+    downstreamCandidates: compactDownstreamCandidates,
     complianceSearchRequests,
     inferenceRequests,
     blockers: [
@@ -1569,16 +1574,29 @@ export function blockedAssessment(
       }),
     })),
     confidence: "low",
-    safety: { scope: "rest-and-downstream-only", status: "not-assessed" },
+    safety: {
+      scope: "rest-and-downstream-only",
+      status: "not-assessed",
+      verdict: "unknown",
+      coverage: "blocked",
+    },
     dimensions: {
       semantic: {
         status: "not-assessed",
         items: [],
         blockers: semantic.blockers,
       },
-      rest: { status: "not-assessed", findings: [], blockers: rest.blockers },
+      rest: {
+        status: "not-assessed",
+        verdict: "unknown",
+        coverage: "blocked",
+        findings: [],
+        blockers: rest.blockers,
+      },
       downstream: {
         status: "not-assessed",
+        verdict: "unknown",
+        coverage: "blocked",
         findings: [],
         blockers: downstream.blockers,
       },
@@ -1781,7 +1799,7 @@ export async function runAssessmentAnalysis(options: AssessmentAnalysisOptions) 
       ),
     }),
   });
-  writeJson(path.join(output, "model-input.json"), modelInput);
+  fs.writeFileSync(path.join(output, "model-input.json"), JSON.stringify(modelInput));
   const workspace = buildAgentWorkspace({ work: output });
   return {
     status: "awaiting-agent-judgment",

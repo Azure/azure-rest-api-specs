@@ -5,6 +5,65 @@ using Azure.ClientGenerator.Core;
 using Azure.Core;
 using Microsoft.DataProtection;
 
+// Go
+@@clientName(DppCrossTenantVaultMappings, "DPPCrossTenantVaultMappings", "go");
+@@clientName(
+  DppCrossTenantVaultMappingStatus,
+  "DPPCrossTenantVaultMappingStatus",
+  "go"
+);
+@@clientName(
+  BackupInstancesFromDppCrossTenantVault,
+  "BackupInstancesFromDPPCrossTenantVault",
+  "go"
+);
+@@clientName(
+  BackupInstanceFromDppCrossTenantVault,
+  "BackupInstanceFromDPPCrossTenantVault",
+  "go"
+);
+@@clientName(
+  RestoresFromDppCrossTenantVault,
+  "RestoresFromDPPCrossTenantVault",
+  "go"
+);
+@@clientName(
+  ValidateRestoreFromDppCrossTenantVault,
+  "ValidateRestoreFromDPPCrossTenantVault",
+  "go"
+);
+@@clientName(
+  RestorableTimeRangesFromDppCrossTenantVault,
+  "RestorableTimeRangesFromDPPCrossTenantVault",
+  "go"
+);
+@@clientName(
+  RecoveryPointsFromDppCrossTenantVault,
+  "RecoveryPointsFromDPPCrossTenantVault",
+  "go"
+);
+@@clientName(
+  RecoveryPointFromDppCrossTenantVault,
+  "RecoveryPointFromDPPCrossTenantVault",
+  "go"
+);
+@@clientName(
+  BackupJobsFromDppCrossTenantVault,
+  "BackupJobsFromDPPCrossTenantVault",
+  "go"
+);
+@@clientName(JobFromDppCrossTenantVault, "JobFromDPPCrossTenantVault", "go");
+@@clientName(
+  BackupInstanceOperationStatusFromDppCrossTenantVault,
+  "BackupInstanceOperationStatusFromDPPCrossTenantVault",
+  "go"
+);
+@@clientName(
+  BackupInstanceOperationResultFromDppCrossTenantVault,
+  "BackupInstanceOperationResultFromDPPCrossTenantVault",
+  "go"
+);
+
 // Fix property name changes (ID -> Id)
 @@clientName(DatasourceSet.resourceID, "resourceId", "java");
 @@clientName(Datasource.resourceID, "resourceId", "java");
@@ -1071,5 +1130,60 @@ model BackupFindRestorableTimeRangesResponse
 @@clientName(
   BackupInstanceOperationStatusFromDppCrossTenantVault.get,
   "GetOperationStatus",
+  "csharp"
+);
+
+@@clientName(
+  DppCrossTenantVaultMappingStatus.check,
+  "CheckCrossTenantVaultMappingStatus",
+  "csharp"
+);
+@@clientName(
+  RestorableTimeRangesFromDppCrossTenantVault.find,
+  "FindRestorableTimeRanges",
+  "csharp"
+);
+@@clientName(
+  RestoresFromDppCrossTenantVault.trigger,
+  "TriggerRestore",
+  "csharp"
+);
+@@clientName(
+  ValidateRestoreFromDppCrossTenantVault.trigger,
+  "ValidateRestore",
+  "csharp"
+);
+
+// Name each proxy route independently of its shared source-vault response model.
+@@clientOption(
+  BackupInstanceFromDppCrossTenantVault.get,
+  "resource-name",
+  "CrossTenantBackupInstance",
+  "csharp"
+);
+@@clientOption(
+  JobFromDppCrossTenantVault.get,
+  "resource-name",
+  "CrossTenantBackupJob",
+  "csharp"
+);
+@@clientOption(
+  RecoveryPointFromDppCrossTenantVault.get,
+  "resource-name",
+  "CrossTenantBackupRecoveryPoint",
+  "csharp"
+);
+
+@@alternateType(Error, Azure.ResourceManager.CommonTypes.ErrorDetail, "csharp");
+@@clientDoc(
+  OperationResource,
+  "The status of a Data Protection operation.",
+  DocumentationMode.replace,
+  "csharp"
+);
+@@clientDoc(
+  OperationResource.properties,
+  "Additional information about the operation, including the backup job identifier.",
+  DocumentationMode.replace,
   "csharp"
 );
