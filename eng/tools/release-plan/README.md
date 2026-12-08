@@ -96,6 +96,13 @@ This command accepts the same options as `update-sdk-details`. It retrieves the
 current plan and generates eligible SDKs for .NET, Java, JavaScript, Python,
 and Go through `azsdk spec-workflow generate-sdk`.
 
+The .NET provisioning SDK is also generated when the current plan's `SDKInfo`
+contains a .NET entry with `IsProvisioning: true` and a non-empty `PackageName`.
+This call passes `--is-provisioning` and uses the provisioning entry's own
+exclusion, release, and PR statuses, independently of the regular SDK. JavaScript
+provisioning SDKs are not generated automatically. The installed `azsdk` CLI
+must support provisioning entries and this flag.
+
 Automatic generation is limited to management-plane plans. Languages with
 release exclusion status `Requested`, `Approved`, or `MissingEmitterConfig` are
 skipped, case-insensitively. For existing plans, released SDKs and SDKs whose PRs
@@ -159,7 +166,7 @@ otherwise `GA`. SDK release type is independently `beta` for that suffix and
 
 ### Plan creation and comments
 
-PRs labeled `FolderMigrationV2` or `Skip-ReleasePlan-Automation` are skipped before
+PRs labeled `FolderMigrationV2` or `skip-releaseplan-automation` are skipped before
 changed files are fetched. Otherwise, the tool looks for an existing plan by PR
 and API release type, then by project path, API version, and API release type.
 Creation is allowed only when the PR has `new-api-version` or a `tspconfig.yaml`

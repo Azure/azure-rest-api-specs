@@ -16,19 +16,26 @@ on: # zizmor: ignore[dangerous-triggers] Fork PR updates require this; only base
         type: string
   workflow_run:
     workflows:
-      - "Breaking Change(Cross-Version) - Set Status"
+      - "Breaking Change(Cross-Version) - Analyze Code"
+      - "\\[TEST-IGNORE\\] Breaking Change(Cross-Version) - Analyze Code"
       - "Contributor Readiness"
       - "Package Name Approval - Set Status"
       - "Package Name Approval - Validate Labels"
       - "Protected Files"
       - "SDK Validation Status"
       - "Summarize PR Impact"
-      - "Swagger Avocado - Set Status"
-      - "Swagger BreakingChange - Set Status"
-      - "Swagger LintDiff - Set Status"
-      - "Swagger ModelValidation - Set Status"
-      - "Swagger SemanticValidation - Set Status"
-      - "TypeSpec Suppressions - Set Status"
+      - "Swagger Avocado - Analyze Code"
+      - "\\[TEST-IGNORE\\] Swagger Avocado - Analyze Code"
+      - "Swagger BreakingChange - Analyze Code"
+      - "\\[TEST-IGNORE\\] Swagger BreakingChange - Analyze Code"
+      - "Swagger LintDiff - Analyze Code"
+      - "\\[TEST-IGNORE\\] Swagger LintDiff - Analyze Code"
+      - "Swagger ModelValidation - Analyze Code"
+      - "\\[TEST-IGNORE\\] Swagger ModelValidation - Analyze Code"
+      - "Swagger SemanticValidation - Analyze Code"
+      - "\\[TEST-IGNORE\\] Swagger SemanticValidation - Analyze Code"
+      - "TypeSpec Suppressions - Analyze Code"
+      - "\\[TEST-IGNORE\\] TypeSpec Suppressions - Analyze Code"
       - "TypeSpec Validation"
       - "Spec Change Policies"
       - "Update Labels"
@@ -52,7 +59,47 @@ permissions:
   contents: read # for actions/checkout
 
 jobs:
+  resolve-pr:
+    name: "Resolve PR Target"
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request_target' && github.event.pull_request.state == 'open') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'skipped')
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      issues: read
+      pull-requests: read
+    outputs:
+      issue_number: ${{ steps.resolve.outputs.issue_number }}
+      head_sha: ${{ steps.resolve.outputs.head_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+
+      - id: resolve
+        name: Resolve PR number and head SHA
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { resolveSummarizeChecksTarget } =
+              await import('${{ github.workspace }}/.github/workflows/src/summarize-checks/resolve-target.ts');
+            await resolveSummarizeChecksTarget({ github, context, core });
+
   run-summarize-checks:
+    needs: resolve-pr
+    # Serialize per resolved PR number so default-branch workflow_run triggers (whose raw
+    # workflow_run.head_sha is `main`) never collide across unrelated PRs, and concurrent events
+    # on the same PR cannot race on sticky comments, labels, or commit statuses. Each surviving
+    # run reconciles PR feedback and all monitored statuses for the head SHA.
+    concurrency:
+      group: summarize-checks-pr-${{ needs.resolve-pr.outputs.issue_number || github.run_id }}
+      cancel-in-progress: false
     permissions:
       actions: read
       contents: read
@@ -64,12 +111,11 @@ jobs:
       issue_number: ${{ steps.summarize-checks.outputs.issue_number }}
       head_sha: ${{ steps.summarize-checks.outputs.head_sha }}
       arm_review_ready: ${{ steps.summarize-checks.outputs.arm_review_ready }}
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'pull_request_target' && github.event.pull_request.state == 'open') ||
-      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'skipped')
+      arm_signoff_recheck_needed: ${{ steps.summarize-checks.outputs.arm_signoff_recheck_needed }}
+    if: needs.resolve-pr.outputs.issue_number != ''
     name: "Summarize Checks"
     runs-on: ubuntu-slim
+    timeout-minutes: 10
 
     steps:
       # *** IMPORTANT ***
@@ -102,6 +148,9 @@ jobs:
       - id: summarize-checks
         name: Summarize Checks
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          RESOLVED_ISSUE_NUMBER: ${{ needs.resolve-pr.outputs.issue_number }}
+          RESOLVED_HEAD_SHA: ${{ needs.resolve-pr.outputs.head_sha }}
         with:
           script: |
             const { default: summarizeChecks } =
@@ -142,7 +191,7 @@ jobs:
     permissions:
       actions: write
       contents: read
-      pull-requests: write # reserve the PR-level initial-review marker
+      pull-requests: write # maintain the legacy reviewer activation marker
       statuses: write
     concurrency:
       group: arm-initial-review-dispatch-${{ needs.run-summarize-checks.outputs.issue_number }}
@@ -153,7 +202,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             .github
-      - name: Dispatch initial ARM review
+      - name: Dispatch ARM review for a ready head
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           ARM_REVIEW_PR_NUMBER: ${{ needs.run-summarize-checks.outputs.issue_number }}
@@ -163,3 +212,36 @@ jobs:
             const { default: dispatchInitialArmReview } =
               await import('${{ github.workspace }}/.github/workflows/src/arm-auto-signoff/arm-review-dispatch.ts');
             await dispatchInitialArmReview({ github, context, core });
+
+  dispatch-arm-signoff:
+    needs: run-summarize-checks
+    # Run whenever status sync flagged an ARM signoff recheck, even if a later check status or
+    # summary step in run-summarize-checks failed after ARM statuses were already published.
+    if: >-
+      !cancelled() &&
+      needs.run-summarize-checks.outputs.arm_signoff_recheck_needed == 'true' &&
+      needs.run-summarize-checks.outputs.issue_number != '' &&
+      needs.run-summarize-checks.outputs.head_sha != ''
+    runs-on: ubuntu-slim
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+      - name: Dispatch ARM Universal Auto SignOff after status change
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          PR_NUMBER: ${{ needs.run-summarize-checks.outputs.issue_number }}
+          HEAD_SHA: ${{ needs.run-summarize-checks.outputs.head_sha }}
+        with:
+          script: |
+            const { dispatchUniversalSignoffForPr } =
+              await import('${{ github.workspace }}/.github/workflows/src/arm-auto-signoff/arm-signoff-dispatch.ts');
+            await dispatchUniversalSignoffForPr(
+              { github, context, core },
+              { prNumber: process.env.PR_NUMBER, headSha: process.env.HEAD_SHA },
+            );
