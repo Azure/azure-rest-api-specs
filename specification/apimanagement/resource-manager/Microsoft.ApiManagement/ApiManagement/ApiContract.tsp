@@ -54,7 +54,8 @@ interface ApiContractOps
         @maxLength(80)
         @pattern("^[^*#&+:<>?]+$")
         apiId: string,
-      }
+      },
+      ResourceName = "Api"
     > {}
 
 @armResourceOperations
