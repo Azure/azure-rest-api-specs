@@ -127,7 +127,7 @@ describe("validate-approval", () => {
   });
 
   describe("labeled - per-language approval", () => {
-    it("approves the language across both project tables and updates the overall result", async () => {
+    it("approves the language across both project tables without adding a summary", async () => {
       context.payload = createPRLabeledPayload({
         action: "labeled",
         labelName: "package-name-java-approved",
@@ -151,7 +151,6 @@ describe("validate-approval", () => {
               "| java | `azure-ai-a` | — | — | ⏳ Pending | reviewer |",
               "### Project: B",
               "| java | `azure-ai-b` | — | — | ⏳ Pending | reviewer |",
-              "**Overall:** ⏳ Pending",
               "<!-- package-name-review-bot -->",
             ].join("\n"),
           },
@@ -177,7 +176,7 @@ describe("validate-approval", () => {
       );
       expect(github.rest.issues.updateComment).toHaveBeenCalledWith(
         expect.objectContaining({
-          body: expect.stringContaining("**Overall:** ✅ Approved") as unknown,
+          body: expect.not.stringContaining("**Overall:**") as unknown,
         }),
       );
     });

@@ -9,6 +9,7 @@ import {
   type TypeSpecMetadata,
 } from "../../../shared/src/typespec-metadata.ts";
 import detectNamespaces from "../../src/package-name-approval/detect-namespaces.ts";
+import { PackageNameResultsSchema } from "../../src/package-name-approval/project-reviews.ts";
 import {
   loadFormatRules,
   validateAllNamespaces,
@@ -81,10 +82,10 @@ function metadata(
   };
 }
 
-function writtenResults(): unknown {
+function writtenResults() {
   const data = vi.mocked(writeFile).mock.lastCall?.[1];
   if (typeof data !== "string") throw new Error("Expected a JSON result artifact");
-  return JSON.parse(data);
+  return PackageNameResultsSchema.parse(JSON.parse(data));
 }
 
 describe("detect-namespaces", () => {
@@ -105,7 +106,7 @@ describe("detect-namespaces", () => {
 
   afterEach(() => vi.unstubAllEnvs());
 
-  it("preserves the management-plane result artifact and language normalization", async () => {
+  it("publishes a single project using the same contract as multiple projects", async () => {
     vi.mocked(generateTypeSpecMetadata).mockResolvedValue(
       metadata({
         csharp: [
@@ -136,17 +137,19 @@ describe("detect-namespaces", () => {
       java: "com.azure.resourcemanager.compute",
     };
     expect(writtenResults()).toEqual({
-      typespecPath: "specification/compute/Compute.Management",
-      typespecPaths: ["specification/compute/Compute.Management"],
-      namespacesFound: packageNames,
-      namespaces,
-      allConfiguredPackageNames: packageNames,
-      allConfiguredNamespaces: namespaces,
-      formatResults: [],
-      isMgmt: true,
-      isDataPlane: false,
+      projects: [
+        {
+          typespecPath: "specification/compute/Compute.Management",
+          namespacesFound: packageNames,
+          namespaces,
+          allConfiguredPackageNames: packageNames,
+          allConfiguredNamespaces: namespaces,
+          formatResults: [],
+          isMgmt: true,
+          isDataPlane: false,
+        },
+      ],
       prNumber: 42,
-      action: "opened",
     });
     expect(core.setOutput).toHaveBeenCalledWith("results", "true");
     expect(core.setOutput).toHaveBeenCalledWith(
@@ -165,7 +168,7 @@ describe("detect-namespaces", () => {
       ),
     );
     await detectNamespaces(args());
-    expect(writtenResults()).toMatchObject({ isMgmt: false, isDataPlane: true });
+    expect(writtenResults().projects).toMatchObject([{ isMgmt: false, isDataPlane: true }]);
     expect(validateAllNamespaces).not.toHaveBeenCalled();
   });
 
@@ -221,11 +224,13 @@ describe("detect-namespaces", () => {
         }),
       );
     await detectNamespaces(args());
-    expect(writtenResults()).toMatchObject({
-      namespacesFound: { typescript: "@azure/arm-compute-v2" },
-      namespaces: { typescript: "Azure.Compute" },
-      allConfiguredPackageNames: { dotnet: "Azure.Compute", typescript: "@azure/arm-compute-v2" },
-    });
+    expect(writtenResults().projects).toMatchObject([
+      {
+        namespacesFound: { typescript: "@azure/arm-compute-v2" },
+        namespaces: { typescript: "Azure.Compute" },
+        allConfiguredPackageNames: { dotnet: "Azure.Compute", typescript: "@azure/arm-compute-v2" },
+      },
+    ]);
     expect(core.info).toHaveBeenCalledWith(
       expect.stringContaining("Package name unchanged for dotnet"),
     );
@@ -245,11 +250,6 @@ describe("detect-namespaces", () => {
       .mockResolvedValueOnce(metadata({ python: [{ packageName: "azure-mgmt-storage" }] }));
     await detectNamespaces(args());
     expect(writtenResults()).toMatchObject({
-      typespecPath: null,
-      typespecPaths: [
-        "specification/compute/Compute.Management",
-        "specification/storage/Storage.Management",
-      ],
       projects: [
         {
           typespecPath: "specification/compute/Compute.Management",
@@ -299,14 +299,15 @@ describe("detect-namespaces", () => {
       .mockResolvedValueOnce(unchanged)
       .mockResolvedValueOnce(unchanged);
     await detectNamespaces(args());
-    expect(writtenResults()).toMatchObject({
-      typespecPath: "specification/compute/Compute.Management",
-      typespecPaths: ["specification/compute/Compute.Management"],
-      namespacesFound: { dotnet: "Azure.ResourceManager.Compute" },
-      allConfiguredPackageNames: {
-        dotnet: "Azure.ResourceManager.Compute",
+    expect(writtenResults().projects).toMatchObject([
+      {
+        typespecPath: "specification/compute/Compute.Management",
+        namespacesFound: { dotnet: "Azure.ResourceManager.Compute" },
+        allConfiguredPackageNames: {
+          dotnet: "Azure.ResourceManager.Compute",
+        },
       },
-    });
+    ]);
   });
 
   it("retains both Foundry .NET proposals from the #47581 layout", async () => {
@@ -370,10 +371,9 @@ describe("detect-namespaces", () => {
       (path) => !String(path).includes("Storage.Management"),
     );
     await detectNamespaces(args());
-    expect(writtenResults()).toMatchObject({
-      typespecPath: "specification/compute/Compute.Management",
-      typespecPaths: ["specification/compute/Compute.Management"],
-    });
+    expect(writtenResults().projects.map((project) => project.typespecPath)).toEqual([
+      "specification/compute/Compute.Management",
+    ]);
     expect(generateTypeSpecMetadata).toHaveBeenCalledTimes(1);
   });
 
@@ -412,7 +412,9 @@ describe("detect-namespaces", () => {
       metadata({ "http-client-csharp": [{ packageName: "Azure.Compute" }] }),
     );
     await detectNamespaces(args());
-    expect(writtenResults()).toMatchObject({ namespacesFound: { dotnet: "Azure.Compute" } });
+    expect(writtenResults().projects).toMatchObject([
+      { namespacesFound: { dotnet: "Azure.Compute" } },
+    ]);
   });
 
   it("uses the old path for a renamed base project", async () => {
@@ -435,9 +437,8 @@ describe("detect-namespaces", () => {
       .mockResolvedValueOnce(metadata())
       .mockResolvedValueOnce(metadata({ csharp: [{ packageName: "Azure.Compute" }] }));
     await detectNamespaces(args());
-    expect(writtenResults()).toMatchObject({
-      typespecPath: "specification/compute/Compute.Management",
-      typespecPaths: ["specification/compute/Compute.Management"],
-    });
+    expect(writtenResults().projects.map((project) => project.typespecPath)).toEqual([
+      "specification/compute/Compute.Management",
+    ]);
   });
 });

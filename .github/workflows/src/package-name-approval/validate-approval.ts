@@ -232,10 +232,6 @@ async function handleLabeled({
     const langsToReconcile = new Set(approvedLangs.map((l) => l.toLowerCase()));
 
     for (let i = 0; i < lines.length; i++) {
-      if (lines[i].startsWith("**Overall:**")) {
-        lines[i] = `**Overall:** ${pendingLabels.length === 0 ? "✅ Approved" : "⏳ Pending"}`;
-        continue;
-      }
       const cells = lines[i].split("|");
       // Table rows have format: "" | Language | Package | Namespace | Format | Status | Approvers | ""
       if (cells.length < 7) continue;

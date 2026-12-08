@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+// Artifact text is rendered into Markdown and later read back as approval evidence.
+// Reject characters that could create extra table rows or project markers.
 const ReviewTextSchema = z
   .string()
   .min(1)
@@ -28,14 +30,41 @@ export const ProjectNamespaceResultSchema = z.object({
   isDataPlane: z.boolean(),
 });
 
+// PR-wide approval labels cannot represent different plane policies in one review.
+export const PackageNameResultsSchema = z
+  .object({
+    projects: z.array(ProjectNamespaceResultSchema).min(1),
+    prNumber: z.number().int().positive(),
+  })
+  .superRefine(({ projects }, ctx) => {
+    if (
+      new Set(projects.map((project) => project.typespecPath)).size !== projects.length ||
+      projects.some(
+        (project) =>
+          project.isMgmt !== projects[0].isMgmt ||
+          project.isMgmt === project.isDataPlane ||
+          Object.keys(project.namespacesFound).length === 0,
+      )
+    ) {
+      ctx.addIssue({ code: "custom", message: "Invalid or mixed-plane package-name projects" });
+    }
+  });
+
 export type ProjectNamespaceResult = z.infer<typeof ProjectNamespaceResultSchema>;
+/** The namespace field holds the displayed package name; null means not yet configured. */
 export type ReviewRow = { namespace: string | null; status: string };
 export type ProjectReviewTable = Map<string, ReviewRow>;
 
+/** Keep table identity independent of its heading, position, or proposed package names. */
 export function projectReviewMarker(path: string): string {
   return `<!-- package-name-project:${encodeURIComponent(path)} -->`;
 }
 
+/**
+ * Read the six-column review tables by project marker, rejecting duplicate identities.
+ * Unmarked rows cannot establish which project was approved, so they are not reused.
+ * The caller must verify that the comment belongs to the workflow bot.
+ */
 export function parseProjectReviewTables(body: string): Map<string, ProjectReviewTable> {
   const projects = new Map<string, ProjectReviewTable>();
   let table: ProjectReviewTable | undefined;
@@ -62,6 +91,10 @@ export function parseProjectReviewTables(body: string): Map<string, ProjectRevie
   return projects;
 }
 
+/**
+ * Compute approval preservation and resets for one project without changing GitHub state.
+ * The caller must supply previous rows for this exact project path, not matching names.
+ */
 export function reviewProject(
   project: ProjectNamespaceResult,
   tier1: string[],
@@ -74,6 +107,8 @@ export function reviewProject(
 } {
   const languages = [...new Set([...tier1, ...Object.keys(project.namespacesFound)])];
   const preservedApprovals: ProjectReviewTable = new Map();
+  // Renaming an existing package requires the project's languages to reconfirm alignment.
+  // Configuring a previously unnamed language requires only that language's new approval.
   const changedExistingName = languages.some((language) => {
     const prior = previous?.get(language)?.namespace;
     const current =

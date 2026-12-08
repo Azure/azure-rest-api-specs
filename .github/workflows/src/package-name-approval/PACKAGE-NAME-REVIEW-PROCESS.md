@@ -54,6 +54,8 @@ A `package-name-<lang>-approved` label approves that language across **all proje
 
 Approvals are retained by project path and package name. Adding or renaming a project requires review for that project; it does not inherit another project's approvals. Removing a project drops its table. Merge remains blocked until every required language is approved for every remaining project. Management-plane and data-plane proposals must be split into separate PRs.
 
+If analysis reports outdated results, update the PR branch from `main` to generate fresh analysis. Rerunning the old workflow run uses its original code and may produce the same outdated results. Existing review comments without project identifiers require fresh approval once; the bot cannot safely assign their approvals to a project.
+
 ### Status Check
 
 A required status check (`Package Name Approval`) blocks merge until all Tier 1 pending package names are approved. The check:

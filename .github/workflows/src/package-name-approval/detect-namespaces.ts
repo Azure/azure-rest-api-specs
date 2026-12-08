@@ -5,7 +5,7 @@ import { getChangedFilesStatuses, tspconfig } from "../../../shared/src/changed-
 import { generateTypeSpecMetadata } from "../../../shared/src/typespec-metadata.ts";
 import type { Core, GitHubScriptArgs, WebhookEvent } from "@azure-tools/github-core/github";
 import { loadFormatRules, validateAllNamespaces } from "./validate-format.ts";
-import type { ProjectNamespaceResult } from "./project-reviews.ts";
+import { PackageNameResultsSchema, type ProjectNamespaceResult } from "./project-reviews.ts";
 
 // ---------------------------------------------------------------------------
 // Metadata emitter language key mapping
@@ -257,20 +257,10 @@ export default async function detectNamespaces({ context, core }: GitHubScriptAr
     }
   }
 
-  const typespecPaths = projects.map((project) => project.typespecPath);
-  const singleProject = projects.length === 1 ? projects[0] : undefined;
-  const results = {
-    ...(singleProject ?? {
-      schemaVersion: 2,
-      projects,
-      isMgmt: projects[0].isMgmt,
-      isDataPlane: projects[0].isDataPlane,
-    }),
-    typespecPath: typespecPaths.length === 1 ? typespecPaths[0] : null,
-    typespecPaths,
+  const results = PackageNameResultsSchema.parse({
+    projects,
     prNumber: payload.pull_request.number,
-    action: payload.action,
-  };
+  });
 
   const runnerTemp = process.env.RUNNER_TEMP;
   if (!runnerTemp) {
