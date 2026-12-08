@@ -46,6 +46,9 @@
       "name": "ClusterMeshProfiles"
     },
     {
+      "name": "AppNetProfiles"
+    },
+    {
       "name": "Fleets"
     },
     {
@@ -488,6 +491,397 @@
         "x-ms-examples": {
           "Deletes a Fleet resource asynchronously with a long running operation.": {
             "$ref": "./examples/Fleets_Delete.json"
+          }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "location"
+        },
+        "x-ms-long-running-operation": true
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/appNetProfiles": {
+      "get": {
+        "operationId": "AppNetProfiles_ListByFleet",
+        "tags": [
+          "AppNetProfiles"
+        ],
+        "description": "List AppNetProfile resources by Fleet",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "fleetName",
+            "in": "path",
+            "description": "The name of the Fleet resource.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/AppNetProfileListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "List AppNet profiles in a Fleet with pagination.": {
+            "$ref": "./examples/AppNetProfiles_ListByFleet.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/appNetProfiles/{appNetProfileName}": {
+      "get": {
+        "operationId": "AppNetProfiles_Get",
+        "tags": [
+          "AppNetProfiles"
+        ],
+        "description": "Get a AppNetProfile",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "fleetName",
+            "in": "path",
+            "description": "The name of the Fleet resource.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+          },
+          {
+            "name": "appNetProfileName",
+            "in": "path",
+            "description": "The name of the AppNetProfile",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/AppNetProfile"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Get an AppNet profile after an operation succeeds.": {
+            "$ref": "./examples/AppNetProfiles_Get.json"
+          },
+          "Get an AppNet profile while membership apply is in progress.": {
+            "$ref": "./examples/AppNetProfiles_Get_Applying.json"
+          },
+          "Get the last operation error of an AppNet profile.": {
+            "$ref": "./examples/AppNetProfiles_Get_Failed.json"
+          }
+        }
+      },
+      "put": {
+        "operationId": "AppNetProfiles_CreateOrUpdate",
+        "tags": [
+          "AppNetProfiles"
+        ],
+        "description": "Create a AppNetProfile",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "The request should only proceed if an entity matches this string.",
+            "required": false,
+            "type": "string",
+            "x-ms-client-name": "ifMatch"
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "description": "The request should only proceed if no entity matches this string.",
+            "required": false,
+            "type": "string",
+            "x-ms-client-name": "ifNoneMatch"
+          },
+          {
+            "name": "fleetName",
+            "in": "path",
+            "description": "The name of the Fleet resource.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+          },
+          {
+            "name": "appNetProfileName",
+            "in": "path",
+            "description": "The name of the AppNetProfile",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$"
+          },
+          {
+            "name": "resource",
+            "in": "body",
+            "description": "Resource create parameters.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AppNetProfile"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'AppNetProfile' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/AppNetProfile"
+            }
+          },
+          "201": {
+            "description": "Resource 'AppNetProfile' create operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/AppNetProfile"
+            },
+            "headers": {
+              "Azure-AsyncOperation": {
+                "type": "string",
+                "description": "A link to the status monitor"
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Create an AppNet profile and its backing AppNet without applying membership.": {
+            "$ref": "./examples/AppNetProfiles_CreateOrUpdate.json"
+          },
+          "Create an empty profile or clear the desired selector without changing applied membership.": {
+            "$ref": "./examples/AppNetProfiles_CreateOrUpdate_EmptySelection.json"
+          }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "azure-async-operation"
+        },
+        "x-ms-long-running-operation": true
+      },
+      "delete": {
+        "operationId": "AppNetProfiles_Delete",
+        "tags": [
+          "AppNetProfiles"
+        ],
+        "description": "Deletes an AppNet profile and its associated AppNet resource. Deletion is blocked while\nAppNet members remain. Select no members and apply the selector before deleting the profile.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "The request should only proceed if an entity matches this string.",
+            "required": false,
+            "type": "string",
+            "x-ms-client-name": "ifMatch"
+          },
+          {
+            "name": "fleetName",
+            "in": "path",
+            "description": "The name of the Fleet resource.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+          },
+          {
+            "name": "appNetProfileName",
+            "in": "path",
+            "description": "The name of the AppNetProfile",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Resource deletion accepted.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The Location header contains the URL where the status of the long running operation can be checked."
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
+            }
+          },
+          "204": {
+            "description": "Resource does not exist."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Delete the AppNet profile and its backing resources without deleting AKS clusters.": {
+            "$ref": "./examples/AppNetProfiles_Delete.json"
+          }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "location"
+        },
+        "x-ms-long-running-operation": true
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/appNetProfiles/{appNetProfileName}/apply": {
+      "post": {
+        "operationId": "AppNetProfiles_Apply",
+        "tags": [
+          "AppNetProfiles"
+        ],
+        "description": "Applies the member selector to update AppNet membership and returns the AppNet profile\nwhen the operation completes.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "The request should only proceed if an entity matches this string.",
+            "required": false,
+            "type": "string",
+            "x-ms-client-name": "ifMatch"
+          },
+          {
+            "name": "fleetName",
+            "in": "path",
+            "description": "The name of the Fleet resource.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+          },
+          {
+            "name": "appNetProfileName",
+            "in": "path",
+            "description": "The name of the AppNetProfile",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/AppNetProfile"
+            }
+          },
+          "202": {
+            "description": "Resource operation accepted.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The Location header contains the URL where the status of the long running operation can be checked."
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Apply an empty selection to remove all backing members.": {
+            "$ref": "./examples/AppNetProfiles_Apply_EmptySelection.json"
+          },
+          "Apply the desired selector and return the completed AppNet profile.": {
+            "$ref": "./examples/AppNetProfiles_Apply.json"
           }
         },
         "x-ms-long-running-operation-options": {
@@ -3644,6 +4038,149 @@
       "required": [
         "namespaceSelector"
       ]
+    },
+    "AppNetProfile": {
+      "type": "object",
+      "description": "An AppNet profile configures application networking for selected Fleet members.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/AppNetProfileProperties",
+          "description": "The resource-specific properties for this resource."
+        },
+        "eTag": {
+          "type": "string",
+          "description": "If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields.",
+          "readOnly": true
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "AppNetProfileListResult": {
+      "type": "object",
+      "description": "The response of a AppNetProfile list operation.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The AppNetProfile items on this page",
+          "items": {
+            "$ref": "#/definitions/AppNetProfile"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "AppNetProfileProperties": {
+      "type": "object",
+      "description": "The properties of an AppNet profile.",
+      "properties": {
+        "provisioningState": {
+          "$ref": "#/definitions/AppNetProfileProvisioningState",
+          "description": "The status of the last operation on the AppNet profile.",
+          "readOnly": true
+        },
+        "memberSelector": {
+          "$ref": "#/definitions/MemberSelector",
+          "description": "Selects Fleet members using key/value label expressions with the `=` operator.\nAn omitted selector or an empty `byLabel` selects no members.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        },
+        "status": {
+          "$ref": "#/definitions/AppNetProfileStatus",
+          "description": "The associated AppNet resource and details of the last profile operation.\nThis status does not report network connectivity or health.",
+          "readOnly": true
+        }
+      }
+    },
+    "AppNetProfileProvisioningState": {
+      "type": "string",
+      "description": "The provisioning state of the AppNet profile resource.",
+      "enum": [
+        "Succeeded",
+        "Failed",
+        "Canceled",
+        "Creating",
+        "Applying",
+        "Deleting"
+      ],
+      "x-ms-enum": {
+        "name": "AppNetProfileProvisioningState",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Succeeded",
+            "value": "Succeeded",
+            "description": "Resource has been created."
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "Resource creation failed."
+          },
+          {
+            "name": "Canceled",
+            "value": "Canceled",
+            "description": "Resource creation was canceled."
+          },
+          {
+            "name": "Creating",
+            "value": "Creating",
+            "description": "The AppNet profile and its associated AppNet resource are being created."
+          },
+          {
+            "name": "Applying",
+            "value": "Applying",
+            "description": "The AppNet profile is being applied to the selected Fleet members."
+          },
+          {
+            "name": "Deleting",
+            "value": "Deleting",
+            "description": "The AppNet profile and its associated empty AppNet resource are being deleted."
+          }
+        ]
+      },
+      "readOnly": true
+    },
+    "AppNetProfileStatus": {
+      "type": "object",
+      "description": "The associated AppNet resource and details of the last profile operation.",
+      "properties": {
+        "appNetResourceId": {
+          "type": "string",
+          "format": "arm-id",
+          "description": "The resource ID of the AppNet managed by this profile. This value does not indicate whether\nprovisioning or membership changes have completed. You cannot specify or replace this resource.",
+          "readOnly": true,
+          "x-ms-arm-id-details": {
+            "allowedResources": [
+              {
+                "type": "Microsoft.AppLink/appLinks"
+              }
+            ]
+          }
+        },
+        "lastOperationId": {
+          "type": "string",
+          "description": "The ID of the last operation on the AppNet profile.",
+          "readOnly": true
+        },
+        "lastOperationError": {
+          "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorDetail",
+          "description": "The error from the last operation on the AppNet profile.",
+          "readOnly": true
+        }
+      }
     },
     "AutoUpgradeLastTriggerStatus": {
       "type": "string",
