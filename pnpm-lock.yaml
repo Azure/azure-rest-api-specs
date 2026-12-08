@@ -173,9 +173,6 @@ catalogs:
     '@apidevtools/json-schema-ref-parser':
       specifier: ^16.1.1
       version: 16.1.1
-    '@autorest/openapi-to-typespec':
-      specifier: 0.11.14
-      version: 0.11.14
     '@azure-tools/openai-typespec':
       specifier: 1.36.0
       version: 1.36.0
@@ -358,7 +355,7 @@ catalogs:
       version: 4.80.1
     minimatch:
       specifier: ^11.0.9
-      version: 11.0.9
+      version: 11.0.10
     oav:
       specifier: 4.0.4
       version: 4.0.4
@@ -425,9 +422,6 @@ importers:
 
   .:
     devDependencies:
-      '@autorest/openapi-to-typespec':
-        specifier: 'catalog:'
-        version: 0.11.14
       '@azure-tools/lint-diff':
         specifier: workspace:*
         version: link:eng/tools/lint-diff
@@ -596,15 +590,12 @@ importers:
       debug:
         specifier: 'catalog:'
         version: 4.4.3
-      fflate:
-        specifier: 'catalog:'
-        version: 0.8.3
       marked:
         specifier: 'catalog:'
         version: 18.3.0
       minimatch:
         specifier: 'catalog:'
-        version: 11.0.9
+        version: 11.0.10
       pathe:
         specifier: 'catalog:'
         version: 2.0.3
@@ -663,6 +654,9 @@ importers:
       '@vitest/utils':
         specifier: 'catalog:'
         version: 5.1.2
+      fflate:
+        specifier: 'catalog:'
+        version: 0.8.3
       semver:
         specifier: 'catalog:'
         version: 7.8.6
@@ -748,6 +742,46 @@ importers:
       marked:
         specifier: 'catalog:'
         version: 18.3.0
+
+  .github/packages/github-sdk-validation-dotnet-review:
+    dependencies:
+      '@azure-tools/github-core':
+        specifier: workspace:*
+        version: link:../github-core
+      '@azure-tools/specs-shared':
+        specifier: workspace:*
+        version: link:../../shared
+      fflate:
+        specifier: 'catalog:'
+        version: 0.8.3
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@actions/core':
+        specifier: 'catalog:'
+        version: 3.0.1
+      '@actions/github':
+        specifier: 'catalog:'
+        version: 9.1.1
+      '@octokit/endpoint':
+        specifier: 'catalog:'
+        version: 11.0.6
+      '@octokit/openapi-webhooks-types':
+        specifier: 'catalog:'
+        version: 12.2.0
+      '@octokit/plugin-rest-endpoint-methods':
+        specifier: 'catalog:'
+        version: 18.0.0(@octokit/core@7.0.8)
+      '@octokit/request-error':
+        specifier: 'catalog:'
+        version: 7.1.2
+      '@octokit/types':
+        specifier: 'catalog:'
+        version: 18.0.0
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
 
   .github/shared:
     dependencies:
@@ -1066,7 +1100,7 @@ importers:
     dependencies:
       minimatch:
         specifier: 'catalog:'
-        version: 11.0.9
+        version: 11.0.10
       yaml:
         specifier: 'catalog:'
         version: 2.9.1
@@ -1271,35 +1305,12 @@ packages:
     peerDependencies:
       openapi-types: '>=7'
 
-  '@autorest/codemodel@4.20.1':
-    resolution: {integrity: sha512-MdI4G0EdQ8yOxGzgT1rCOXxXkCrUQLjVykOvdAyByIgHbnpRop1UzUQuuKmXO8gQPSy7xwYhnfVSgETbHIJZgg==}
-    engines: {node: '>=12.0.0'}
-
-  '@autorest/extension-base@3.6.1':
-    resolution: {integrity: sha512-FWfO6LM3p+R1dW87wnGdJsCpZw67/h1hj09LsQuY0ywKBKv9lrLAW6AlVPrFyvUUIaCMMgd01U6TifCz/FRG9g==}
-    engines: {node: '>=12.0.0'}
-
-  '@autorest/openapi-to-typespec@0.11.14':
-    resolution: {integrity: sha512-Sk+PMUlNm1Gp3+1bbRkWA53rmY1AAF1lnKnSalDhAztBGgz9aFRVljaOtKUES9lOWStu0Xpla6v0lI+Ul0tMzA==}
-
   '@autorest/schemas@1.3.6':
     resolution: {integrity: sha512-kuditGLKhfEjHQxb1aCfs/j2hJL2y8eYEB94smxDd7Qp9beR+oYWwAM/y6PzgkAfk6OrRb3hZ+/NaZTXdoKU5A==}
 
   '@azure-tools/async-io@3.0.254':
     resolution: {integrity: sha512-X1C7XdyCuo50ch9FzKtTvmK18FgDxxf1Bbt3cSoknQqeDaRegHSSCO+zByq2YA4NvUzKXeZ1engh29IDxZXgpQ==}
     engines: {node: '>=10.12.0'}
-
-  '@azure-tools/codegen@2.10.1':
-    resolution: {integrity: sha512-fZfREKjQnBTscjObgK4LuyZNFaofoCNQDNz0jl1i8fYNwCM5EOF9BXwtEtobuEyCpPUNDxQ/KKO65eWzirqk4w==}
-    engines: {node: '>=12.0.0'}
-
-  '@azure-tools/json@1.3.1':
-    resolution: {integrity: sha512-0f4kQ6c513ycuk0Z29Nm09D/3dQHrHkduUW8wsFR1QTQ5uqgdYaDWg5I4cZbA8OkOIrJG73TzB/3G0liVCQ+Fw==}
-    engines: {node: '>=12.0.0'}
-
-  '@azure-tools/jsonschema@1.3.1':
-    resolution: {integrity: sha512-P4KnJzZJjCATcn3nRcF5MPja2wrPdP48Us643+0eqGtNBL4O20CFVEm6WFeFeR8JhvNCsZfeayHiE6VOspe1rg==}
-    engines: {node: '>=12.0.0'}
 
   '@azure-tools/openai-typespec@1.36.0':
     resolution: {integrity: sha512-Uv1d0BpgLJNqsuMZXqblcX0x6OBSezS2Eod2x+fdpkoF1tJeDqIGC1w9DUlBKgwBJ1EVQB7r1IOGMcy1ZRqwlw==}
@@ -1309,10 +1320,6 @@ packages:
 
   '@azure-tools/openapi-tools-common@1.2.2':
     resolution: {integrity: sha512-r6oBkNsND1sA+ZjHlE1vTf2hUj4RUnbD9KG9uksEKnLVC6oOD5WuJYCO5y4xDzWWuR0x+9gImovQqXAE7ZXYfg==}
-
-  '@azure-tools/openapi@3.6.1':
-    resolution: {integrity: sha512-vkIu0CUg09bzxqrlrNHdoOPu9AFhObp0FqG40M2WaF2dcVgLalsUc+wK5s4LpftlZAxcBmzVHna22JhI5/0X9g==}
-    engines: {node: '>=12.0.0'}
 
   '@azure-tools/spec-gen-sdk@0.9.11':
     resolution: {integrity: sha512-k6TnYDBU9T3ZSyAoFNrvnJdp7Z3kdO6hsPJJVrpQkbgOm7eP9LhAv6grJ1u0VwdZmNcA78ESKqUwDWshaTcnew==}
@@ -2910,9 +2917,6 @@ packages:
       '@typespec/compiler': ^1.18.0
       '@typespec/http': ^1.18.0
 
-  '@typespec/prettier-plugin-typespec@1.18.0':
-    resolution: {integrity: sha512-ZPVoTECVfh+3PA1F+EcWMlG8rK8TL/lm77O3kXeJsYUt4AhN9moXiI+dJmPB3AvWGnKNSIUCz6qZFbTRtc/45Q==}
-
   '@typespec/rest@0.88.0':
     resolution: {integrity: sha512-xWJ+bZ5AEe+PGrzyjqBamaBqpgdCHDygJIPX9HP9NAFfwPoompuMV1WqohDEkH7htFs06vECWQ+UeX8cU5bcwg==}
     engines: {node: '>=22.0.0'}
@@ -3163,9 +3167,6 @@ packages:
   chalk@5.6.2:
     resolution: {integrity: sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA==}
     engines: {node: ^12.17.0 || ^14.13 || >=16.0.0}
-
-  change-case-all@2.1.0:
-    resolution: {integrity: sha512-v6b0WWWkZUMHVuYk82l+WROgkUm4qEN2w5hKRNWtEOYwWqUGoi8C6xH0l1RLF1EoWqDFK6MFclmN3od6ws3/uw==}
 
   change-case@5.4.4:
     resolution: {integrity: sha512-HRQyTk2/YPEkt9TnUPbOpr64Uw3KOicFWPVBb+xiHvd6eBx/qPr9xqfBFDT8P2vWsvvz4jbEkfDe71W3VyNu2w==}
@@ -3963,6 +3964,10 @@ packages:
     engines: {node: '>=4.0.0'}
     hasBin: true
 
+  minimatch@11.0.10:
+    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
+    engines: {node: 20 || >=22}
+
   minimatch@11.0.9:
     resolution: {integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==}
     engines: {node: 20 || >=22}
@@ -4188,11 +4193,6 @@ packages:
     engines: {node: '>=14'}
     hasBin: true
 
-  prettier@3.5.3:
-    resolution: {integrity: sha512-QQtaxnoDJeAkDvDKWCLiwIXkTgRhwYDEQCghU9Z6q03iyek/rxRh/2lC3HB7P8sWT2xC/y5JDctPLBIGzHKbhw==}
-    engines: {node: '>=14'}
-    hasBin: true
-
   pretty-ms@9.3.1:
     resolution: {integrity: sha512-HzMy3Geq23nVALD/M2LliU+F+M+gVNsvkQWWqeBZ8HDiCgzo6YPJ/Omrmtq24EFrIsk0a3EkQGEd7bDOo+IhGA==}
     engines: {node: '>=18'}
@@ -4346,9 +4346,6 @@ packages:
     resolution: {integrity: sha512-i5uvt8C3ikiWeNZSVZNWcfZPItFQOsYTUAOkcUPGd8DqDy1uOUikjt5dG+uRlwyvR108Fb9DOd4GvXfT0N2/uQ==}
     engines: {node: '>= 12'}
 
-  sponge-case@2.0.3:
-    resolution: {integrity: sha512-i4h9ZGRfxV6Xw3mpZSFOfbXjf0cQcYmssGWutgNIfFZ2VM+YIWfD71N/kjjwK6X/AAHzBr+rciEcn/L34S8TGw==}
-
   sprintf-js@1.0.3:
     resolution: {integrity: sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g==}
 
@@ -4416,9 +4413,6 @@ packages:
     resolution: {integrity: sha512-u+PFV+VKiAKKzJqnCvveNya3N+pR/8jUZs/ek6jRfE41fpSCNdFY61L7NYmSgB6I9TTFM50ywoPXRKgw2k3wKw==}
     engines: {node: '>=14.18.0'}
 
-  swap-case@3.0.3:
-    resolution: {integrity: sha512-6p4op8wE9CQv7uDFzulI6YXUw4lD9n4oQierdbFThEKVWVQcbQcUjdP27W8XE7V4QnWmnq9jueSHceyyQnqQVA==}
-
   tagged-tag@1.0.0:
     resolution: {integrity: sha512-yEFYrVhod+hdNyx7g5Bnkkb0G6si8HJurOoOEgC8B/O0uXLHlaey/65KRv6cuWBNhBgHKAROVpc7QyYqE5gFng==}
     engines: {node: '>=20'}
@@ -4464,9 +4458,6 @@ packages:
   tinyrainbow@3.2.0:
     resolution: {integrity: sha512-LgO3D9yZJjApUiuUfl9iFAwrtaX4+lok3wJIqttGoKCHlWUqHqbQpnxCf82L8FjgKsh4iGo78hqJwgL8F6To2A==}
     engines: {node: '>=14.0.0'}
-
-  title-case@3.0.3:
-    resolution: {integrity: sha512-e1zGYRvbffpcHIrnuqT0Dh+gEJtDaxDSoG4JAIpq4oDFyooziLBIiYQv0GBT4FUAnUop5uZ1hiIAj7oAF6sOCA==}
 
   toposort@2.0.2:
     resolution: {integrity: sha512-0a5EOkAUp8D4moMi2W8ZF8jcga7BgZd91O/yabJCFY8az+XSzeGyTKs0Aoo897iV1Nj6guFq8orWDS96z91oGg==}
@@ -4911,45 +4902,12 @@ snapshots:
       call-me-maybe: 1.0.2
       openapi-types: 12.1.3
 
-  '@autorest/codemodel@4.20.1':
-    dependencies:
-      '@azure-tools/codegen': 2.10.1
-      js-yaml: 4.3.2
-
-  '@autorest/extension-base@3.6.1':
-    dependencies:
-      '@azure-tools/codegen': 2.10.1
-      js-yaml: 4.3.2
-      vscode-jsonrpc: 3.6.2
-
-  '@autorest/openapi-to-typespec@0.11.14':
-    dependencies:
-      '@autorest/codemodel': 4.20.1
-      '@autorest/extension-base': 3.6.1
-      '@azure-tools/codegen': 2.10.1
-      '@azure-tools/openapi': 3.6.1
-      '@typespec/prettier-plugin-typespec': 1.18.0
-      change-case-all: 2.1.0
-      lodash: 4.18.1
-      pluralize: 8.0.0
-      prettier: 3.5.3
-
   '@autorest/schemas@1.3.6': {}
 
   '@azure-tools/async-io@3.0.254':
     dependencies:
       '@azure-tools/tasks': 3.0.255
       proper-lockfile: 2.0.1
-
-  '@azure-tools/codegen@2.10.1':
-    dependencies:
-      '@azure-tools/async-io': 3.0.254
-      js-yaml: 4.3.2
-      semver: 7.8.6
-
-  '@azure-tools/json@1.3.1': {}
-
-  '@azure-tools/jsonschema@1.3.1': {}
 
   '@azure-tools/openai-typespec@1.36.0(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@26.6.11))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@26.6.11))))(@typespec/openapi@1.18.0(@typespec/compiler@1.18.0(@types/node@26.6.11))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@26.6.11))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@26.6.11)))))':
     dependencies:
@@ -4968,11 +4926,6 @@ snapshots:
       tslib: 2.9.1
     transitivePeerDependencies:
       - encoding
-
-  '@azure-tools/openapi@3.6.1':
-    dependencies:
-      '@azure-tools/json': 1.3.1
-      '@azure-tools/jsonschema': 1.3.1
 
   '@azure-tools/spec-gen-sdk@0.9.11':
     dependencies:
@@ -6523,10 +6476,6 @@ snapshots:
       '@typespec/compiler': 1.18.0(@types/node@26.6.11)
       '@typespec/http': 1.18.0(@typespec/compiler@1.18.0(@types/node@26.6.11))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@26.6.11)))
 
-  '@typespec/prettier-plugin-typespec@1.18.0':
-    dependencies:
-      prettier: 3.10.1
-
   '@typespec/rest@0.88.0(@typespec/compiler@1.18.0(@types/node@26.6.11))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@26.6.11))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@26.6.11))))':
     dependencies:
       '@typespec/compiler': 1.18.0(@types/node@26.6.11)
@@ -6748,13 +6697,6 @@ snapshots:
   chai@6.3.0: {}
 
   chalk@5.6.2: {}
-
-  change-case-all@2.1.0:
-    dependencies:
-      change-case: 5.4.4
-      sponge-case: 2.0.3
-      swap-case: 3.0.3
-      title-case: 3.0.3
 
   change-case@5.4.4: {}
 
@@ -7213,7 +7155,7 @@ snapshots:
 
   glob@14.0.6:
     dependencies:
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       minipass: 7.1.3
       path-scurry: 3.0.3
 
@@ -7619,6 +7561,11 @@ snapshots:
 
   mime@2.6.0: {}
 
+  minimatch@11.0.10:
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.0
+      brace-expansion: 5.1.2
+
   minimatch@11.0.9:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
@@ -7855,8 +7802,6 @@ snapshots:
 
   prettier@3.10.1: {}
 
-  prettier@3.5.3: {}
-
   pretty-ms@9.3.1:
     dependencies:
       parse-ms: 4.0.0
@@ -8051,8 +7996,6 @@ snapshots:
 
   source-map@0.7.6: {}
 
-  sponge-case@2.0.3: {}
-
   sprintf-js@1.0.3: {}
 
   stack-trace@0.0.10: {}
@@ -8155,8 +8098,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  swap-case@3.0.3: {}
-
   tagged-tag@1.0.0: {}
 
   tar@7.5.24:
@@ -8194,10 +8135,6 @@ snapshots:
   tinypool@2.2.0: {}
 
   tinyrainbow@3.2.0: {}
-
-  title-case@3.0.3:
-    dependencies:
-      tslib: 2.9.1
 
   toposort@2.0.2: {}
 
