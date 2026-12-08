@@ -7,6 +7,9 @@ import {
 
 export const ARM_QUOTA_RECOVERY_ARTIFACT = "arm-review-quota-recovery";
 const REVIEW_WORKFLOW = "arm-api-review.lock.yml";
+const DISCOVERY_PAGE_SIZE = 20;
+const MAX_DISCOVERY_PAGES = 2;
+const MIN_DISCOVERY_QUOTA = 100;
 
 export type ArmQuotaRecoveryRecord = {
   version: 1;
@@ -17,7 +20,7 @@ export type ArmQuotaRecoveryRecord = {
   reservationUrl: string;
   sourceRunId: number;
   sourceRunAttempt: number;
-  recoveryAttempt: 0;
+  recoveryAttempt: 0 | 1;
   observedAt: number;
   resetAt: number;
 };
@@ -48,7 +51,7 @@ export function parseArmQuotaRecoveryRecord(value: unknown): ArmQuotaRecoveryRec
     typeof value.reservationUrl !== "string" ||
     !isPositiveInteger(value.sourceRunId) ||
     !isPositiveInteger(value.sourceRunAttempt) ||
-    value.recoveryAttempt !== 0 ||
+    (value.recoveryAttempt !== 0 && value.recoveryAttempt !== 1) ||
     !isPositiveInteger(value.observedAt) ||
     !isPositiveInteger(value.resetAt) ||
     value.resetAt <= value.observedAt ||
@@ -109,35 +112,43 @@ export async function findArmQuotaRecoveryRuns(
   now = Date.now(),
 ): Promise<number[]> {
   const { data: quota } = await github.rest.rateLimit.get();
-  if (quota.resources.core.remaining < 100) {
+  if (quota.resources.core.remaining < MIN_DISCOVERY_QUOTA) {
     core.info("ARM quota recovery deferred: fewer than 100 core requests remain");
     return [];
   }
-  const { data } = await github.rest.actions.listWorkflowRuns({
-    ...context.repo,
-    workflow_id: REVIEW_WORKFLOW,
-    event: "workflow_dispatch",
-    status: "failure",
-    created: `>=${new Date(now - 6 * 60 * 60_000).toISOString()}`,
-    per_page: 20,
-  });
+  const maxPages = Math.min(
+    MAX_DISCOVERY_PAGES,
+    Math.floor(quota.resources.core.remaining / MIN_DISCOVERY_QUOTA),
+  );
   const candidates: number[] = [];
-  for (const run of data.workflow_runs) {
-    if (
-      run.actor?.login !== "github-actions[bot]" ||
-      run.triggering_actor?.login !== "github-actions[bot]"
-    )
-      continue;
-    const { data: artifacts } = await github.rest.actions.listWorkflowRunArtifacts({
+  for (let page = 1; page <= maxPages; page++) {
+    const { data } = await github.rest.actions.listWorkflowRuns({
       ...context.repo,
-      run_id: run.id,
-      per_page: 100,
+      workflow_id: REVIEW_WORKFLOW,
+      event: "workflow_dispatch",
+      status: "failure",
+      created: `>=${new Date(now - 6 * 60 * 60_000).toISOString()}`,
+      per_page: DISCOVERY_PAGE_SIZE,
+      page,
     });
-    const evidence = artifacts.artifacts.filter(
-      (artifact) => artifact.name === ARM_QUOTA_RECOVERY_ARTIFACT && !artifact.expired,
-    );
-    if (evidence.length === 1) candidates.push(run.id);
-    if (candidates.length === 5) break;
+    for (const run of data.workflow_runs) {
+      if (
+        run.actor?.login !== "github-actions[bot]" ||
+        run.triggering_actor?.login !== "github-actions[bot]"
+      )
+        continue;
+      const { data: artifacts } = await github.rest.actions.listWorkflowRunArtifacts({
+        ...context.repo,
+        run_id: run.id,
+        per_page: 100,
+      });
+      const evidence = artifacts.artifacts.filter(
+        (artifact) => artifact.name === ARM_QUOTA_RECOVERY_ARTIFACT && !artifact.expired,
+      );
+      if (evidence.length === 1) candidates.push(run.id);
+      if (candidates.length === 5) return candidates;
+    }
+    if (data.workflow_runs.length < DISCOVERY_PAGE_SIZE) break;
   }
   return candidates;
 }
@@ -232,17 +243,32 @@ export async function recoverArmQuotaReview(
   }
   const { data: current } = await getPull();
   if (!isReady(current) || !(await ownsReservation())) return finish(false);
+  if (record.recoveryAttempt === 1) {
+    await github.rest.repos.createCommitStatus({
+      owner,
+      repo,
+      sha: record.headSha,
+      context: ARM_SEMANTIC_REVIEW_STATUS,
+      state: "error",
+      description:
+        "Review incomplete: automatic quota retry failed at startup; retry with /arm-review",
+      target_url:
+        `${context.serverUrl}/${repository}/actions/runs/${record.sourceRunId}` +
+        `/attempts/${record.sourceRunAttempt}`,
+    });
+    return finish(false);
+  }
   const sourceUrl = `${context.serverUrl}/${repository}/actions/runs/${context.runId}`;
-  await github.rest.repos.createCommitStatus({
-    owner,
-    repo,
-    sha: record.headSha,
-    context: ARM_SEMANTIC_REVIEW_STATUS,
-    state: "pending",
-    description: "ARM API semantic review is queued after quota reset",
-    target_url: sourceUrl,
-  });
   try {
+    await github.rest.repos.createCommitStatus({
+      owner,
+      repo,
+      sha: record.headSha,
+      context: ARM_SEMANTIC_REVIEW_STATUS,
+      state: "pending",
+      description: "ARM API semantic review is queued after quota reset",
+      target_url: sourceUrl,
+    });
     await github.rest.actions.createWorkflowDispatch({
       owner,
       repo,
@@ -268,14 +294,13 @@ export async function recoverArmQuotaReview(
           context: ARM_SEMANTIC_REVIEW_STATUS,
           state: "error",
           target_url: sourceUrl,
-          description:
-            "Review incomplete: quota recovery dispatch failed; inspect run before retry",
+          description: "Review incomplete: quota recovery handoff failed; inspect run before retry",
         });
       }
     } catch (cleanupError) {
       throw new AggregateError(
         [error, cleanupError],
-        "ARM quota recovery dispatch and cleanup both failed",
+        "ARM quota recovery handoff and cleanup both failed",
         { cause: cleanupError },
       );
     }

@@ -350,10 +350,11 @@ describe("ARM API review workflow", () => {
       expect(harness.setOutput).not.toHaveBeenCalled();
     });
 
-    it("captures confirmed quota evidence before an automatic review starts", async () => {
+    it.each([0, 1])("captures confirmed startup quota evidence for attempt %i", async (attempt) => {
       const harness = createResolverHarness(resolverScript, {
         value: "44499",
         expectedHeadSha: fullGitSha,
+        quotaRecoveryAttempt: String(attempt),
       });
       const reset = Math.floor(Date.now() / 1000) + 1800;
       const error = {
@@ -381,7 +382,7 @@ describe("ARM API review workflow", () => {
           sourceRunId: 456,
           sourceRunAttempt: 1,
           reservationUrl: "https://github.com/Azure/azure-rest-api-specs/actions/runs/123",
-          recoveryAttempt: 0,
+          recoveryAttempt: attempt,
           resetAt: reset * 1000,
         }),
       );
@@ -390,11 +391,10 @@ describe("ARM API review workflow", () => {
 
     it.each([
       { actor: "maintainer" },
-      { quotaRecoveryAttempt: "1" },
       { expectedHeadSha: "" },
       { eventName: "issue_comment", payload: { issue: { pull_request: {} } } },
     ])(
-      "does not queue automatic recovery for an explicit or repeated request: %j",
+      "does not capture automatic quota evidence for an explicit or unpinned request: %j",
       async (change) => {
         const harness = createResolverHarness(resolverScript, {
           value: "44499",

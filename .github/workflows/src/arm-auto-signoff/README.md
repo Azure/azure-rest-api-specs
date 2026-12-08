@@ -153,10 +153,15 @@ set the repository variable `ARM_QUOTA_RECOVERY_ENABLED` to `true`. A manual run
 run; disabling that preview still requires the repository variable before any recovery writes.
 
 Recovery waits until the server-provided reset time plus one minute, requires at least 100 core
-requests remaining before discovery, and considers at most 20 recent failures and five evidence
-records per run. It validates the original bot-owned workflow run, current PR/head/readiness, and
+requests remaining before discovery, and considers at most two pages of 20 recent failures and five
+evidence records per run. The second page requires at least 200 requests remaining at discovery
+start; discovery stops early after five candidates or a short page. It validates the original
+bot-owned workflow run, current PR/head/readiness, and
 exact queued reservation twice before one handoff. The recovered request carries a counter that
-prevents another automatic quota recovery. Evidence expires after six hours. Handled temporary
+prevents another automatic review dispatch. If that retry's initial PR lookup also exhausts quota,
+it preserves cleanup-only evidence. After reset plus the safety margin, recovery can mark only the
+still-owned queued status incomplete; it never dispatches another review for that evidence.
+Evidence expires after six hours. Handled temporary
 quota artifacts are logged and retired so they cannot starve the discovery batch; unrelated review
 artifacts are untouched. Dry runs and not-yet-due records retain their evidence.
 

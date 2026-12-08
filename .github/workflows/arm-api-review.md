@@ -97,7 +97,6 @@ on:
             if (
               context.eventName === "workflow_dispatch" &&
               context.actor === "github-actions[bot]" &&
-              recoveryAttempt === "0" &&
               process.env.EXPECTED_HEAD_SHA
             ) {
               const { createArmQuotaRecoveryRecord } = await import(
@@ -110,7 +109,7 @@ on:
                 reservationUrl: process.env.RESERVATION_URL ?? "",
                 sourceRunId: context.runId,
                 sourceRunAttempt: Number(process.env.GITHUB_RUN_ATTEMPT),
-                recoveryAttempt: 0,
+                recoveryAttempt: Number(recoveryAttempt),
               });
               if (record) core.setOutput("quota_recovery", JSON.stringify(record));
             }
