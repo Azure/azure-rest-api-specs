@@ -139,14 +139,17 @@ describe("status-check", () => {
     github.rest.pulls.get.mockResolvedValue({
       data: { labels: [{ name: "other-label" }], head: { sha: "abc123" } },
     });
-    github.rest.repos.listCommitStatusesForRef.mockResolvedValue({
-      data: [
-        {
-          context: "Package Name Approval",
-          state: "success",
-          description: "No package name review required",
-        },
-      ],
+    github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
+      data: {
+        statuses: [
+          {
+            context: "Package Name Approval",
+            state: "success",
+            description: "No package name review required",
+          },
+        ],
+        total_count: 1,
+      },
     });
 
     await statusCheck(args());

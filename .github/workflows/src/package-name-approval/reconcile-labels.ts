@@ -1,6 +1,5 @@
-import type { Context, Core, GitHub } from "@azure-tools/github-core/github";
+import type { Core, GitHub } from "@azure-tools/github-core/github";
 import { PER_PAGE_MAX } from "../../../shared/src/github.ts";
-import { createApproversConfig } from "./approvers.ts";
 import {
   ALLOWED_BOT_LOGINS,
   evaluatePackageNameAuthorization,
@@ -8,39 +7,20 @@ import {
   type PackageNamePolicy,
 } from "./policy.ts";
 import { setPackageNameStatus } from "./status-check.ts";
-import { getAllApprovers, validateLabelChange } from "./validate-approval.ts";
+import { validateLabelChange } from "./validate-approval.ts";
 
 const PREFIX = "package-name-";
 
-type LabelChange = { action: "labeled" | "unlabeled"; actor: string | undefined };
+type LabelChange = { label: string; action: "labeled" | "unlabeled"; actor: string };
 
-/**
- * Whether the triggering event can change package-name labels on a PR that may no longer carry
- * any, so reconciliation must read the label history even without a package-name label present.
- */
-export function isPackageNameLabelTrigger(context: Context): boolean {
-  if (context.eventName !== "pull_request_target") return false;
-  const { action, label } = context.payload as { action?: string; label?: { name?: string } };
-  if (action === "reopened") return true;
-  return (
-    (action === "labeled" || action === "unlabeled") && (label?.name?.startsWith(PREFIX) ?? false)
-  );
-}
+type PullRequestTarget = {
+  github: GitHub;
+  owner: string;
+  repo: string;
+  issueNumber: number;
+};
 
-function isPending(label: string): boolean {
-  return label.startsWith(PREFIX) && label.endsWith("-pending");
-}
-
-function hasApprovalWork(label: string, labels: string[]): boolean {
-  const anyPending = labels.some(isPending);
-  const reviewRequired = labels.includes("package-name-review-required");
-  if (label === "package-name-approved-all") return anyPending || reviewRequired;
-  const lang = /^package-name-(\w+)-approved$/.exec(label)?.[1];
-  if (!lang) return false;
-  return labels.includes(`package-name-${lang}-pending`) || (!anyPending && reviewRequired);
-}
-
-async function listLabels(github: GitHub, owner: string, repo: string, issueNumber: number) {
+async function listLabels({ github, owner, repo, issueNumber }: PullRequestTarget) {
   const labels = await github.paginate(github.rest.issues.listLabelsOnIssue, {
     owner,
     repo,
@@ -50,154 +30,85 @@ async function listLabels(github: GitHub, owner: string, repo: string, issueNumb
   return labels.map((label) => label.name);
 }
 
-function partitionLabelChanges(latest: Map<string, LabelChange>, currentLabels: string[]) {
-  const inconsistent: string[] = [];
-  const unattributed: string[] = [];
-  const removals: [string, LabelChange][] = [];
-  const additions: [string, LabelChange][] = [];
+/**
+ * Returns the latest labeled/unlabeled event for each package-name label. Throws if that history
+ * disagrees with the current labels or lacks an actor, so no decision is made on stale data.
+ */
+async function getLatestLabelChanges(
+  { github, owner, repo, issueNumber }: PullRequestTarget,
+  currentLabels: string[],
+): Promise<LabelChange[]> {
+  const events = await github.paginate(github.rest.issues.listEvents, {
+    owner,
+    repo,
+    issue_number: issueNumber,
+    per_page: PER_PAGE_MAX,
+  });
 
-  for (const [label, change] of latest) {
-    if ((change.action === "labeled") !== currentLabels.includes(label)) {
-      inconsistent.push(label);
-      continue;
+  // Events are chronological, so later changes overwrite earlier ones.
+  const latest = new Map<string, { action: LabelChange["action"]; actor?: string }>();
+  for (const event of events) {
+    if (event.event !== "labeled" && event.event !== "unlabeled") continue;
+    const label = "label" in event ? event.label?.name : undefined;
+    if (label?.startsWith(PREFIX)) {
+      latest.set(label, { action: event.event, actor: event.actor?.login });
     }
-    if (!change.actor) {
-      unattributed.push(label);
-      continue;
-    }
-    if (ALLOWED_BOT_LOGINS.includes(change.actor)) continue;
-    (change.action === "unlabeled" ? removals : additions).push([label, change]);
   }
 
-  return { inconsistent, unattributed, removals, additions };
+  const changes: LabelChange[] = [];
+  const problems: string[] = [];
+  for (const [label, { action, actor }] of latest) {
+    if ((action === "labeled") !== currentLabels.includes(label)) {
+      problems.push(`label history does not match current labels for ${label}`);
+    } else if (!actor) {
+      problems.push(`actor is unavailable for ${label}`);
+    } else {
+      changes.push({ label, action, actor });
+    }
+  }
+  if (problems.length > 0) {
+    throw new Error(
+      `Package-name reconciliation failed on PR #${issueNumber}: ${problems.join("; ")}.`,
+    );
+  }
+  return changes;
 }
 
-async function restoreUnauthorizedRemovals({
-  github,
-  core,
-  owner,
-  repo,
-  issueNumber,
-  currentLabels,
-  removals,
-  packageNamePolicy,
-}: {
-  github: GitHub;
-  core: Core;
-  owner: string;
-  repo: string;
-  issueNumber: number;
-  currentLabels: string[];
-  removals: [string, LabelChange][];
-  packageNamePolicy: PackageNamePolicy;
-}): Promise<{ labels: string[]; changed: boolean }> {
-  const approvers = new Set(
-    getAllApprovers(createApproversConfig(packageNamePolicy)).map((user) => user.toLowerCase()),
+/** Whether an approval label still has pending work for its language, or for all languages. */
+function hasApprovalWork(label: string, labels: string[]): boolean {
+  const anyPending = labels.some((name) => name.startsWith(PREFIX) && name.endsWith("-pending"));
+  const reviewRequired = labels.includes("package-name-review-required");
+  if (label === "package-name-approved-all") return anyPending || reviewRequired;
+  const lang = /^package-name-(\w+)-approved$/.exec(label)?.[1];
+  if (!lang) return false;
+  return labels.includes(`package-name-${lang}-pending`) || (!anyPending && reviewRequired);
+}
+
+/** An authorized approval that was already applied needs no further work on later runs. */
+function isSettledApproval(
+  policy: PackageNamePolicy,
+  { label, actor }: LabelChange,
+  labels: string[],
+): boolean {
+  const { status } = evaluatePackageNameAuthorization({
+    policy,
+    labelName: label,
+    actor,
+    plane: labels.includes("resource-manager") ? "management-plane" : "data-plane",
+  });
+  return (
+    (status === "authorized" || status === "plane-unprotected") && !hasApprovalWork(label, labels)
   );
-  let labels = currentLabels;
-  let changed = false;
-
-  for (const [targetLabel, change] of removals) {
-    const { actor } = change;
-    if (!actor) continue;
-    if (targetLabel !== "package-name-review-required" && !isPending(targetLabel)) continue;
-    if (approvers.has(actor.toLowerCase())) continue;
-
-    await validateLabelChange({
-      github,
-      core,
-      owner,
-      repo,
-      prNumber: issueNumber,
-      action: "unlabeled",
-      targetLabel,
-      actor,
-      labels,
-      packageNamePolicy,
-    });
-    changed = true;
-  }
-
-  if (changed) {
-    labels = await listLabels(github, owner, repo, issueNumber);
-  }
-  return { labels, changed };
-}
-
-async function validateApprovalAdditions({
-  github,
-  core,
-  owner,
-  repo,
-  issueNumber,
-  currentLabels,
-  additions,
-  packageNamePolicy,
-}: {
-  github: GitHub;
-  core: Core;
-  owner: string;
-  repo: string;
-  issueNumber: number;
-  currentLabels: string[];
-  additions: [string, LabelChange][];
-  packageNamePolicy: PackageNamePolicy;
-}): Promise<{ labels: string[]; changed: boolean }> {
-  let labels = currentLabels;
-  let changed = false;
-
-  for (const [targetLabel, change] of additions) {
-    const { actor } = change;
-    if (!actor) continue;
-    const isMgmt = labels.includes("resource-manager");
-    // validateLabelChange skips approvals until review is required and the plane is known.
-    if (
-      !labels.includes(targetLabel) ||
-      !labels.includes("package-name-review-required") ||
-      (!isMgmt && !labels.includes("data-plane"))
-    ) {
-      continue;
-    }
-
-    const authorization = evaluatePackageNameAuthorization({
-      policy: packageNamePolicy,
-      labelName: targetLabel,
-      actor,
-      plane: isMgmt ? "management-plane" : "data-plane",
-    });
-    const authorized =
-      authorization.status === "authorized" || authorization.status === "plane-unprotected";
-    if (authorized && !hasApprovalWork(targetLabel, labels)) continue;
-
-    await validateLabelChange({
-      github,
-      core,
-      owner,
-      repo,
-      prNumber: issueNumber,
-      action: "labeled",
-      targetLabel,
-      actor,
-      labels,
-      packageNamePolicy,
-    });
-    labels = await listLabels(github, owner, repo, issueNumber);
-    changed = true;
-  }
-
-  return { labels, changed };
 }
 
 /**
- * Enforces package-name approval policy from the PR's authoritative label history instead of
- * the triggering payload, so it holds for any trigger, for runs replaced under the per-PR
- * concurrency group, and for changes made while the PR was closed.
+ * Enforces package-name approval policy from the PR's label history instead of the triggering
+ * event, so it holds for any trigger and for runs replaced under the per-PR concurrency group.
  *
- * For each package-name label, the latest labeled/unlabeled issue event decides: changes by a
- * trusted bot stand, and others are validated against the approver policy. Removals are
- * restored before approvals are evaluated, so an unauthorized pending-label removal cannot be
- * consumed by an approval. If the event history disagrees with the current labels, no status
- * is published and an error is returned so the run can be retried.
+ * For each package-name label, the latest labeled/unlabeled event decides: changes by a trusted
+ * bot stand, and others are validated against the approver policy. Removals are handled before
+ * approvals, so an unauthorized pending-label removal is restored before an approval can consume
+ * it. The existing "Package Name Approval" status for the head is then corrected if needed.
  */
 export async function reconcilePackageNameLabels({
   github,
@@ -207,96 +118,53 @@ export async function reconcilePackageNameLabels({
   issueNumber,
   headSha,
   currentLabels,
-  triggeredByLabelEvent,
-  publishStatus = true,
-}: {
-  github: GitHub;
+}: PullRequestTarget & {
   core: Core;
-  owner: string;
-  repo: string;
-  issueNumber: number;
   headSha: string;
   currentLabels: string[];
-  triggeredByLabelEvent: boolean;
-  publishStatus?: boolean;
-}): Promise<{ labels: string[]; errors: Error[] }> {
-  const events = await github.paginate(github.rest.issues.listEvents, {
-    owner,
-    repo,
-    issue_number: issueNumber,
-    per_page: PER_PAGE_MAX,
-  });
-
-  // Events are chronological, so later changes overwrite earlier ones.
-  const latest = new Map<string, LabelChange>();
-  for (const event of events) {
-    if (event.event !== "labeled" && event.event !== "unlabeled") continue;
-    const label = "label" in event ? event.label?.name : undefined;
-    if (label?.startsWith(PREFIX)) {
-      latest.set(label, { action: event.event, actor: event.actor?.login });
-    }
+}): Promise<string[]> {
+  const target = { github, owner, repo, issueNumber };
+  const history = await getLatestLabelChanges(target, currentLabels);
+  if (history.length === 0 && !currentLabels.some((label) => label.startsWith(PREFIX))) {
+    return currentLabels;
   }
 
-  if (
-    !triggeredByLabelEvent &&
-    latest.size === 0 &&
-    !currentLabels.some((label) => label.startsWith(PREFIX))
-  ) {
-    return { labels: currentLabels, errors: [] };
-  }
-
-  const { inconsistent, unattributed, removals, additions } = partitionLabelChanges(
-    latest,
-    currentLabels,
-  );
-  if (inconsistent.length > 0 || unattributed.length > 0) {
-    const problems = [
-      inconsistent.length > 0
-        ? `label history does not match current labels for ${inconsistent.join(", ")}`
-        : undefined,
-      unattributed.length > 0 ? `actor is unavailable for ${unattributed.join(", ")}` : undefined,
-    ].filter((problem) => problem !== undefined);
-    return {
-      labels: currentLabels,
-      errors: [
-        new Error(
-          `Package-name reconciliation failed on PR #${issueNumber}: ${problems.join("; ")}.`,
-        ),
-      ],
-    };
-  }
+  const changes = history.filter(({ actor }) => !ALLOWED_BOT_LOGINS.includes(actor));
+  const ordered = [
+    ...changes.filter(({ action }) => action === "unlabeled"),
+    ...changes.filter(({ action }) => action === "labeled"),
+  ];
 
   const packageNamePolicy = await loadPackageNamePolicy();
   let labels = currentLabels;
-  let changed = false;
-  const removalResult = await restoreUnauthorizedRemovals({
-    github,
-    core,
-    owner,
-    repo,
-    issueNumber,
-    currentLabels: labels,
-    removals,
-    packageNamePolicy,
-  });
-  labels = removalResult.labels;
-  changed ||= removalResult.changed;
-
-  const additionResult = await validateApprovalAdditions({
-    github,
-    core,
-    owner,
-    repo,
-    issueNumber,
-    currentLabels: labels,
-    additions,
-    packageNamePolicy,
-  });
-  labels = additionResult.labels;
-  changed ||= additionResult.changed;
-
-  if (publishStatus && (changed || triggeredByLabelEvent || removals.length > 0)) {
-    await setPackageNameStatus({ github, core, owner, repo, issueNumber, headSha, labels });
+  for (const change of ordered) {
+    if (change.action === "labeled" && isSettledApproval(packageNamePolicy, change, labels)) {
+      continue;
+    }
+    const changed = await validateLabelChange({
+      github,
+      core,
+      owner,
+      repo,
+      prNumber: issueNumber,
+      action: change.action,
+      targetLabel: change.label,
+      actor: change.actor,
+      labels,
+      packageNamePolicy,
+    });
+    if (changed) labels = await listLabels(target);
   }
-  return { labels, errors: [] };
+
+  await setPackageNameStatus({
+    github,
+    core,
+    owner,
+    repo,
+    issueNumber,
+    headSha,
+    labels,
+    updateExistingOnly: true,
+  });
+  return labels;
 }

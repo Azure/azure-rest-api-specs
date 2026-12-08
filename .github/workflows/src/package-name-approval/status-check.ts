@@ -1,7 +1,10 @@
 import type { Core, GitHub, GitHubScriptArgs } from "@azure-tools/github-core/github";
+import { getLatestCommitStatuses } from "@azure-tools/github-core/commit-statuses";
 import { extractInputs } from "@azure-tools/github-core/context";
 import { PER_PAGE_MAX } from "../../../shared/src/github.ts";
 import { ANALYSIS_REQUIRED_MARKER, getReviewComment } from "./project-reviews.ts";
+
+const STATUS_CONTEXT = "Package Name Approval";
 
 type PackageNameStatus = {
   state: "success" | "pending";
@@ -21,7 +24,7 @@ async function writeStatus({ github, owner, repo, headSha }: StatusTarget, statu
     repo,
     sha: headSha,
     ...status,
-    context: "Package Name Approval",
+    context: STATUS_CONTEXT,
   });
 }
 
@@ -89,6 +92,8 @@ function getLabelStatus(core: Core, labels: string[]): PackageNameStatus {
 /**
  * Report the "Package Name Approval" commit status derived from the PR's package-name labels.
  * Outdated or invalid analysis keeps the status pending regardless of labels.
+ * With `updateExistingOnly`, only a status that already exists on the commit is corrected, so a
+ * caller running before namespace detection cannot create the first status for a new head.
  */
 export async function setPackageNameStatus({
   github,
@@ -98,11 +103,20 @@ export async function setPackageNameStatus({
   issueNumber,
   headSha,
   labels,
+  updateExistingOnly = false,
 }: StatusTarget & {
   core: Core;
   issueNumber: number;
   labels: string[];
+  updateExistingOnly?: boolean;
 }) {
+  const statuses = await getLatestCommitStatuses(github, owner, repo, headSha);
+  const currentStatus = statuses.find((item) => item.context === STATUS_CONTEXT);
+  if (!currentStatus && updateExistingOnly) {
+    core.info(`No ${STATUS_CONTEXT} status on ${headSha} yet; namespace detection will set it.`);
+    return;
+  }
+
   const comments = await github.paginate(github.rest.issues.listComments, {
     owner,
     repo,
@@ -121,17 +135,9 @@ export async function setPackageNameStatus({
     status = getLabelStatus(core, labels);
   }
 
-  const { data: statuses } = await github.rest.repos.listCommitStatusesForRef({
-    owner,
-    repo,
-    ref: headSha,
-    per_page: PER_PAGE_MAX,
-  });
-  const currentStatus = statuses.find((item) => item.context === "Package Name Approval");
   if (currentStatus?.state === status.state && currentStatus.description === status.description) {
-    core.info(`Package Name Approval status is already ${status.state}: ${status.description}`);
+    core.info(`${STATUS_CONTEXT} status is already ${status.state}: ${status.description}`);
     return;
   }
-
   await writeStatus({ github, owner, repo, headSha }, status);
 }

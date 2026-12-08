@@ -1,19 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import {
-  createMockContext,
-  createMockCore,
-  createMockGithub,
-} from "@azure-tools/github-core/test/mocks";
+import { createMockCore, createMockGithub } from "@azure-tools/github-core/test/mocks";
 
 vi.mock("node:fs/promises", () => ({ readFile: vi.fn() }));
 vi.mock("yaml", () => ({ parse: vi.fn() }));
 
 import { readFile } from "node:fs/promises";
 import { parse } from "yaml";
-import {
-  isPackageNameLabelTrigger,
-  reconcilePackageNameLabels,
-} from "../../src/package-name-approval/reconcile-labels.ts";
+import { reconcilePackageNameLabels } from "../../src/package-name-approval/reconcile-labels.ts";
 
 const protectedLabelsYaml = {
   "global-approvers": ["global-admin1"],
@@ -59,7 +52,16 @@ describe("reconcilePackageNameLabels", () => {
     github.rest.issues.listEvents.mockResolvedValue({ data: events });
   }
 
-  function run(triggeredByLabelEvent = false, publishStatus = true) {
+  function setExistingStatus(state: string, description: string) {
+    github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
+      data: {
+        statuses: [{ context: "Package Name Approval", state, description }],
+        total_count: 1,
+      },
+    });
+  }
+
+  function run() {
     return reconcilePackageNameLabels({
       github,
       core,
@@ -68,8 +70,6 @@ describe("reconcilePackageNameLabels", () => {
       issueNumber: 42,
       headSha: "a".repeat(40),
       currentLabels: [...labels],
-      triggeredByLabelEvent,
-      publishStatus,
     });
   }
 
@@ -85,6 +85,7 @@ describe("reconcilePackageNameLabels", () => {
     vi.mocked(parse).mockReturnValue(protectedLabelsYaml);
     github = createMockGithub();
     core = createMockCore();
+    setExistingStatus("pending", "Package name review in progress");
     const names = () => [...labels].map((name) => ({ name }));
     github.rest.issues.addLabels.mockImplementation(({ labels: added }: { labels: string[] }) => {
       added.forEach((label) => labels.add(label));
@@ -100,35 +101,15 @@ describe("reconcilePackageNameLabels", () => {
     github.rest.pulls.get.mockImplementation(() => Promise.resolve({ data: { labels: names() } }));
   });
 
-  it("skips policy work when the PR has no package-name label history", async () => {
+  it("skips policy and status work when the PR has no package-name labels or history", async () => {
     setup(["data-plane"], []);
 
-    const result = await run();
-
-    expect(result).toEqual({ labels: ["data-plane"], errors: [] });
-    expect(github.rest.issues.listEvents).toHaveBeenCalledOnce();
+    await expect(run()).resolves.toEqual(["data-plane"]);
     expect(readFile).not.toHaveBeenCalled();
+    expect(github.rest.repos.getCombinedStatusForRef).not.toHaveBeenCalled();
   });
 
-  it("restores unauthorized removals after a package-label run is replaced", async () => {
-    setup(
-      [],
-      [
-        labeled("package-name-review-required", bot),
-        labeled("package-name-java-pending", bot),
-        unlabeled("package-name-review-required", "stranger"),
-        unlabeled("package-name-java-pending", "stranger"),
-      ],
-    );
-
-    await run();
-
-    expect(labels.has("package-name-review-required")).toBe(true);
-    expect(labels.has("package-name-java-pending")).toBe(true);
-    expect(lastStatus()).toMatchObject({ state: "pending", description: "Pending: java" });
-  });
-
-  it("removes an approval applied by an unauthorized user, whatever the trigger", async () => {
+  it("removes an approval applied by an unauthorized user", async () => {
     setup(
       [
         "data-plane",
@@ -145,9 +126,8 @@ describe("reconcilePackageNameLabels", () => {
 
     const result = await run();
 
-    expect(labels.has("package-name-java-approved")).toBe(false);
+    expect(result).not.toContain("package-name-java-approved");
     expect(labels.has("package-name-java-pending")).toBe(true);
-    expect(result.labels).not.toContain("package-name-java-approved");
     expect(lastStatus()).toMatchObject({ state: "pending", description: "Pending: java" });
   });
 
@@ -176,37 +156,58 @@ describe("reconcilePackageNameLabels", () => {
     expect(lastStatus()).toMatchObject({ state: "pending", description: "Pending: python" });
   });
 
-  it("restores review-required removed while closed once a reopen triggers reconciliation", async () => {
+  it("restores every package-name label an unauthorized user removed, whatever the trigger", async () => {
     setup(
       ["data-plane"],
       [
         labeled("package-name-review-required", bot),
         labeled("package-name-java-pending", bot),
-        unlabeled("package-name-java-pending", "stranger"),
         unlabeled("package-name-review-required", "stranger"),
+        unlabeled("package-name-java-pending", "stranger"),
       ],
     );
 
-    await run(true);
+    await run();
 
     expect(labels.has("package-name-review-required")).toBe(true);
     expect(labels.has("package-name-java-pending")).toBe(true);
-    expect(lastStatus()).toMatchObject({ state: "pending" });
+    expect(lastStatus()).toMatchObject({ state: "pending", description: "Pending: java" });
   });
 
-  it("enforces closed-PR label changes without publishing a status", async () => {
+  it("corrects the status after an authorized removal, whatever the trigger", async () => {
     setup(
-      ["data-plane", "package-name-review-required"],
+      ["data-plane", "package-name-java-pending"],
       [
         labeled("package-name-review-required", bot),
         labeled("package-name-java-pending", bot),
-        unlabeled("package-name-java-pending", "stranger"),
+        unlabeled("package-name-review-required", "java-approver"),
       ],
     );
 
-    await run(true, false);
+    await run();
 
-    expect(labels.has("package-name-java-pending")).toBe(true);
+    expect(labels.has("package-name-review-required")).toBe(false);
+    expect(lastStatus()).toMatchObject({
+      state: "success",
+      description: "No package name review required",
+    });
+  });
+
+  it("does not create the first status on a head that namespace detection has not evaluated", async () => {
+    setup(
+      ["data-plane", "package-name-java-pending"],
+      [
+        labeled("package-name-review-required", bot),
+        labeled("package-name-java-pending", bot),
+        unlabeled("package-name-review-required", "java-approver"),
+      ],
+    );
+    github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
+      data: { statuses: [], total_count: 0 },
+    });
+
+    await run();
+
     expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
   });
 
@@ -226,6 +227,7 @@ describe("reconcilePackageNameLabels", () => {
         unlabeled("package-name-java-pending", bot),
       ],
     );
+    setExistingStatus("pending", "Pending: python");
 
     await run();
 
@@ -235,40 +237,13 @@ describe("reconcilePackageNameLabels", () => {
     expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
   });
 
-  it("updates status after an authorized removal when the label run was replaced", async () => {
-    setup(
-      ["data-plane", "package-name-java-pending"],
-      [
-        labeled("package-name-review-required", bot),
-        labeled("package-name-java-pending", bot),
-        unlabeled("package-name-review-required", "java-approver"),
-      ],
-    );
-
-    await run();
-
-    expect(labels.has("package-name-review-required")).toBe(false);
-    expect(lastStatus()).toMatchObject({
-      state: "success",
-      description: "No package name review required",
-    });
-  });
-
-  it("fails closed without publishing a status when history and labels disagree", async () => {
+  it("fails closed without changes when history and labels disagree", async () => {
     setup(
       ["data-plane", "package-name-review-required", "package-name-java-approved"],
-      [labeled("package-name-review-required", bot)],
+      [labeled("package-name-review-required", bot), unlabeled("package-name-java-approved", "x")],
     );
-    github.rest.issues.listEvents.mockResolvedValue({
-      data: [
-        labeled("package-name-review-required", bot),
-        unlabeled("package-name-java-approved", "x"),
-      ],
-    });
 
-    const result = await run(true);
-
-    expect(result.errors[0]?.message).toContain("package-name-java-approved");
+    await expect(run()).rejects.toThrow("package-name-java-approved");
     expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
     expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
   });
@@ -279,32 +254,7 @@ describe("reconcilePackageNameLabels", () => {
       [{ ...labeled("package-name-review-required", bot), actor: undefined }],
     );
 
-    const result = await run(true);
-
-    expect(result.errors[0]?.message).toContain("actor is unavailable");
+    await expect(run()).rejects.toThrow("actor is unavailable");
     expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
-  });
-});
-
-describe("isPackageNameLabelTrigger", () => {
-  it.each([
-    [
-      "pull_request_target",
-      { action: "labeled", label: { name: "package-name-java-approved" } },
-      true,
-    ],
-    [
-      "pull_request_target",
-      { action: "unlabeled", label: { name: "package-name-review-required" } },
-      true,
-    ],
-    ["pull_request_target", { action: "reopened" }, true],
-    ["pull_request_target", { action: "labeled", label: { name: "data-plane" } }, false],
-    ["workflow_run", { action: "completed" }, false],
-  ])("%s %j -> %s", (eventName, payload, expected) => {
-    const context = createMockContext();
-    context.eventName = eventName;
-    context.payload = payload;
-    expect(isPackageNameLabelTrigger(context)).toBe(expected);
   });
 });
