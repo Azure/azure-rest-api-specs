@@ -7982,6 +7982,42 @@
         "value"
       ]
     },
+    "MajorVersionUpgradePrecheckPolicyStatus": {
+      "type": "string",
+      "description": "The outcome of an individual major version upgrade precheck policy. Only Failed blocks the upgrade. This is an extensible set of values; clients must tolerate additional values in future responses.",
+      "enum": [
+        "Passed",
+        "Information",
+        "Warning",
+        "Failed"
+      ],
+      "x-ms-enum": {
+        "name": "MajorVersionUpgradePrecheckPolicyStatus",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Passed",
+            "value": "Passed",
+            "description": "The check passed without a finding. The passed property is true."
+          },
+          {
+            "name": "Information",
+            "value": "Information",
+            "description": "The customer should know about expected upgrade behavior. The passed property is true and the upgrade can proceed."
+          },
+          {
+            "name": "Warning",
+            "value": "Warning",
+            "description": "The check identified a risk the customer should review. The passed property is true and the upgrade can proceed."
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "The check identified a blocker the customer must resolve before upgrading. The passed property is false."
+          }
+        ]
+      }
+    },
     "MajorVersionUpgradePrecheckResource": {
       "type": "object",
       "description": "Major version upgrade precheck resource for a PostgreSQL flexible server.",
@@ -9508,6 +9544,29 @@
         "policyDescription": {
           "type": "string",
           "description": "Description of what the policy validates."
+        },
+        "status": {
+          "$ref": "#/definitions/MajorVersionUpgradePrecheckPolicyStatus",
+          "description": "The outcome of this policy validation, populated for every policy. Only Failed blocks the upgrade and corresponds to passed being false; Passed, Information, and Warning correspond to passed being true. Failed policies use errorCode and errorMessage to describe the blocker. Both errorCode and errorMessage are omitted when passed is true.",
+          "readOnly": true
+        },
+        "message": {
+          "type": "string",
+          "description": "Customer-visible information about an Information or Warning finding. Omitted for Passed and Failed policies; Failed policies use errorMessage instead.",
+          "readOnly": true
+        },
+        "affectedResources": {
+          "type": "array",
+          "description": "Names of servers, databases, or database objects affected by the policy finding, when applicable.",
+          "items": {
+            "type": "string"
+          },
+          "readOnly": true
+        },
+        "recommendedAction": {
+          "type": "string",
+          "description": "Guidance describing what the customer can do about the policy finding, when applicable.",
+          "readOnly": true
         }
       }
     },

@@ -68,6 +68,44 @@ model PolicyDetail {
 
   @doc("Description of what the policy validates.")
   policyDescription?: string;
+
+  @doc("The outcome of this policy validation, populated for every policy. Only Failed blocks the upgrade and corresponds to passed being false; Passed, Information, and Warning correspond to passed being true. Failed policies use errorCode and errorMessage to describe the blocker. Both errorCode and errorMessage are omitted when passed is true.")
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
+  status?: MajorVersionUpgradePrecheckPolicyStatus;
+
+  @doc("Customer-visible information about an Information or Warning finding. Omitted for Passed and Failed policies; Failed policies use errorMessage instead.")
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
+  message?: string;
+
+  @doc("Names of servers, databases, or database objects affected by the policy finding, when applicable.")
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
+  affectedResources?: string[];
+
+  @doc("Guidance describing what the customer can do about the policy finding, when applicable.")
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
+  recommendedAction?: string;
+}
+
+@doc("The outcome of an individual major version upgrade precheck policy. Only Failed blocks the upgrade. This is an extensible set of values; clients must tolerate additional values in future responses.")
+@added(Versions.v2027_01_01)
+union MajorVersionUpgradePrecheckPolicyStatus {
+  string,
+
+  @doc("The check passed without a finding. The passed property is true.")
+  Passed: "Passed",
+
+  @doc("The customer should know about expected upgrade behavior. The passed property is true and the upgrade can proceed.")
+  Information: "Information",
+
+  @doc("The check identified a risk the customer should review. The passed property is true and the upgrade can proceed.")
+  Warning: "Warning",
+
+  @doc("The check identified a blocker the customer must resolve before upgrading. The passed property is false.")
+  Failed: "Failed",
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "Major Version Upgrade Precheck are read-only resources that do not have a provisioning lifecycle."
