@@ -2526,6 +2526,11 @@ model JitNetworkAccessPolicyCreate {
   "ScanEndedOn",
   "csharp"
 );
+@@clientName(
+  DefenderForStorageAPI.DefenderForStorageSettings.cancelMalwareScan,
+  "Cancel",
+  "csharp"
+);
 
 @@clientName(
   SecurityConnectorsAPI.InstallationMethod,
@@ -2585,5 +2590,15 @@ model JitNetworkAccessPolicyCreate {
 @@clientName(
   SecurityConnectorsAPI.DefenderCspmGcpOfferingCiemDiscovery.enableAuditLogIngestion,
   "IsAuditLogIngestionEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.AwsCloudTrailConfiguration.cloudTrailResourceSets,
+  "ResourceSets",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.DefenderCspmGcpOfferingCiem.gcpAuditLogIngestion,
+  "AuditLogIngestion",
   "csharp"
 );
