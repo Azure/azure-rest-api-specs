@@ -85,6 +85,7 @@ interface Rules {
   /**
    * Lists all of the existing delivery rules within a rule set.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Rules.listByRuleSet; renaming it would change the client API."
   @list
   listByRuleSet is ArmResourceListByParent<Rule>;
 }

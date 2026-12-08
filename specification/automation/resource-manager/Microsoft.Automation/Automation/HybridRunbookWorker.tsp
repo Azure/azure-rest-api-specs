@@ -67,6 +67,7 @@ interface HybridRunbookWorkers {
   /**
    * Retrieve a list of hybrid runbook workers.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method HybridRunbookWorkers.listByHybridRunbookWorkerGroup; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/hybridrunbookworkeroperations")
   listByHybridRunbookWorkerGroup is ArmResourceListByParent<

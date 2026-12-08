@@ -118,6 +118,7 @@ interface ResourceGroups {
   /**
    * Get all the resources for a resource group.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Resources.listByResourceGroup; renaming it would change the client API."
   @tag("ResourceGroups")
   @list
   @get

@@ -92,6 +92,7 @@ interface CapacityReservations {
   /**
    * Lists all of the capacity reservations in the specified capacity reservation group. Use the nextLink property in the response to get the next page of capacity reservations.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method CapacityReservations.listByCapacityReservationGroup; renaming it would change the client API."
   @tag("CapacityReservation")
   listByCapacityReservationGroup is ComputeResourceListByParent<
     CapacityReservation,

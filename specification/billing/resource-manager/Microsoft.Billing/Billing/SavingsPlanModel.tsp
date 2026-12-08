@@ -74,6 +74,7 @@ interface SavingsPlanModels {
   /**
    * List savings plans in an order by billing account.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method SavingsPlans.listBySavingsPlanOrder; renaming it would change the client API."
   @tag("Savings plan")
   listBySavingsPlanOrder is ArmResourceListByParent<
     SavingsPlanModel,

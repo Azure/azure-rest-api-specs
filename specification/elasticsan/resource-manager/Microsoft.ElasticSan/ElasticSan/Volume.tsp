@@ -88,6 +88,7 @@ interface Volumes {
   /**
    * List Volumes in a VolumeGroup.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Volumes.listByVolumeGroup; renaming it would change the client API."
   listByVolumeGroup is ArmResourceListByParent<
     Volume,
     Parameters = {

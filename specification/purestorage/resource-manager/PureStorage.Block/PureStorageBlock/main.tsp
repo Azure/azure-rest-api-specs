@@ -1421,6 +1421,7 @@ interface Volumes {
   >;
   @doc("Delete a volume")
   delete is ArmResourceDeleteWithoutOkAsync<Volume>;
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Volumes.listByVolumeGroup; renaming it would change the client API."
   @doc("List volumes by volume group")
   listByVolumeGroup is ArmResourceListByParent<Volume>;
 
