@@ -147,6 +147,8 @@ The model proposes; trusted code validates and publishes. Any doubt ends as "not
 
 ## Failure recovery
 
+Reviewer quota helpers live in `../arm-review/`; semantic status and signoff policy remain here.
+
 `ARM Review Quota Recovery` can recover one confirmed primary-quota denial from the initial PR
 lookup of an automatically dispatched review. Scheduled recovery is disabled unless maintainers
 set the repository variable `ARM_QUOTA_RECOVERY_ENABLED` to `true`. A manual run defaults to a dry

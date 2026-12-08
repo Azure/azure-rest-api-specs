@@ -100,7 +100,7 @@ on:
               process.env.EXPECTED_HEAD_SHA
             ) {
               const { createArmQuotaRecoveryRecord } = await import(
-                `${process.env.GITHUB_WORKSPACE}/.github/workflows/src/arm-auto-signoff/arm-review-quota-recovery.ts`
+                `${process.env.GITHUB_WORKSPACE}/.github/workflows/src/arm-review/arm-review-quota-recovery.ts`
               );
               const record = createArmQuotaRecoveryRecord(error, {
                 repository: `${context.repo.owner}/${context.repo.repo}`,

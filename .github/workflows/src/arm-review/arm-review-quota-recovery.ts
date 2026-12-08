@@ -3,7 +3,7 @@ import type { GitHubScriptArgs } from "../../../packages/github-core/src/github.
 import {
   ARM_SEMANTIC_REVIEW_STATUS,
   getLatestSemanticReviewStatus,
-} from "./arm-semantic-review.ts";
+} from "../arm-auto-signoff/arm-semantic-review.ts";
 
 export const ARM_QUOTA_RECOVERY_ARTIFACT = "arm-review-quota-recovery";
 const REVIEW_WORKFLOW = "arm-api-review.lock.yml";
@@ -11,6 +11,7 @@ const DISCOVERY_PAGE_SIZE = 20;
 const MAX_DISCOVERY_PAGES = 2;
 const MIN_DISCOVERY_QUOTA = 100;
 
+/** Trusted startup-quota evidence: attempt 0 permits one handoff; attempt 1 permits cleanup only. */
 export type ArmQuotaRecoveryRecord = {
   version: 1;
   stage: "resolve-target";
@@ -38,6 +39,12 @@ function isPositiveInteger(value: unknown): value is number {
   return typeof value === "number" && Number.isSafeInteger(value) && value > 0;
 }
 
+/**
+ * Validates startup evidence, including repository-bound reservation URLs and reset-time bounds.
+ * @param value Untrusted artifact content to validate.
+ * @returns The validated record; attempt 1 never authorizes another review dispatch.
+ * @throws If the record is malformed, unsupported, or outside the reset-time bounds.
+ */
 export function parseArmQuotaRecoveryRecord(value: unknown): ArmQuotaRecoveryRecord {
   if (
     !isRecord(value) ||
@@ -75,6 +82,13 @@ export function parseArmQuotaRecoveryRecord(value: unknown): ArmQuotaRecoveryRec
   return value as ArmQuotaRecoveryRecord;
 }
 
+/**
+ * Captures a proven primary-core quota denial from the initial PR lookup.
+ * @param error GitHub API failure carrying structured quota headers.
+ * @param identity Trusted dispatch correlation, including the recovery counter.
+ * @param observedAt Observation time in epoch milliseconds.
+ * @returns Validated evidence, or undefined for unrelated failures or invalid correlation.
+ */
 export function createArmQuotaRecoveryRecord(
   error: unknown,
   identity: RecoveryIdentity,
@@ -103,10 +117,17 @@ export function createArmQuotaRecoveryRecord(
   }
 }
 
+/** Reports whether reset plus the safety margin has passed and the six-hour evidence window remains. */
 export function isArmQuotaRecoveryDue(record: ArmQuotaRecoveryRecord, now = Date.now()) {
   return now >= record.resetAt + 60_000 && now <= record.observedAt + 6 * 60 * 60_000;
 }
 
+/**
+ * Finds at most five bot-owned failures with quota evidence in a quota-bounded two-page scan.
+ * @param now Current time in epoch milliseconds, used to restrict discovery to the last six hours.
+ * @returns Failed reviewer run IDs whose evidence still requires validation by the consumer.
+ * @throws If GitHub cannot supply quota, workflow-run, or artifact metadata.
+ */
 export async function findArmQuotaRecoveryRuns(
   { github, context, core }: GitHubScriptArgs,
   now = Date.now(),
@@ -153,6 +174,15 @@ export async function findArmQuotaRecoveryRuns(
   return candidates;
 }
 
+/**
+ * Validates source, head, readiness, and reservation ownership before retrying or cleaning up.
+ * @param value Untrusted startup-quota evidence to validate.
+ * @param sourceRunId Failed reviewer run from which the evidence was downloaded.
+ * @param dryRun When true, perform eligibility reads without any writes or dispatches.
+ * @param now Current time in epoch milliseconds, used for reset and expiry checks.
+ * @returns True only after dispatching attempt 1; terminal cleanup and skipped work return false.
+ * @throws For invalid evidence or failed GitHub operations; failed cleanup preserves both errors.
+ */
 export async function recoverArmQuotaReview(
   { github, context, core }: GitHubScriptArgs,
   value: unknown,

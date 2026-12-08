@@ -7,7 +7,7 @@ import {
   isArmQuotaRecoveryDue,
   parseArmQuotaRecoveryRecord,
   recoverArmQuotaReview,
-} from "../../src/arm-auto-signoff/arm-review-quota-recovery.ts";
+} from "../../src/arm-review/arm-review-quota-recovery.ts";
 
 const now = Date.parse("2026-11-30T12:00:00Z");
 const identity = {

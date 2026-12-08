@@ -41,7 +41,7 @@ jobs:
         with:
           script: |
             const { findArmQuotaRecoveryRuns } = await import(
-              `${process.env.GITHUB_WORKSPACE}/.github/workflows/src/arm-auto-signoff/arm-review-quota-recovery.ts`
+              `${process.env.GITHUB_WORKSPACE}/.github/workflows/src/arm-review/arm-review-quota-recovery.ts`
             );
             const runs = await findArmQuotaRecoveryRuns({ github, context, core });
             core.setOutput("runs", JSON.stringify(runs));
@@ -83,7 +83,7 @@ jobs:
           script: |
             const { readFile } = await import("node:fs/promises");
             const { recoverArmQuotaReview } = await import(
-              `${process.env.GITHUB_WORKSPACE}/.github/workflows/src/arm-auto-signoff/arm-review-quota-recovery.ts`
+              `${process.env.GITHUB_WORKSPACE}/.github/workflows/src/arm-review/arm-review-quota-recovery.ts`
             );
             const record = JSON.parse(await readFile(
               `${process.env.RUNNER_TEMP}/arm-review-quota-recovery/arm-review-quota-recovery.json`, "utf8"
