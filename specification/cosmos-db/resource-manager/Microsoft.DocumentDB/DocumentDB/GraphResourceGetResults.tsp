@@ -16,6 +16,7 @@ namespace Microsoft.DocumentDB;
 /**
  * An Azure Cosmos DB Graph resource.
  */
+@added(Versions.v2026_09_01_preview)
 @removed(Versions.v2026_07_15)
 @parentResource(DatabaseAccountGetResults)
 @added(Versions.v2026_04_01_preview)
@@ -44,9 +45,10 @@ model GraphResourceGetResults
   identity?: ManagedServiceIdentity;
 }
 
+@added(Versions.v2026_09_01_preview)
 @removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface GraphResources {
   /**
    * Gets the Graph resource under an existing Azure Cosmos DB database account with the provided name.

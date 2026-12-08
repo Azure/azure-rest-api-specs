@@ -40,7 +40,7 @@ model GremlinGraphGetResults
   identity?: ManagedServiceIdentity;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface GremlinGraphGetResultsOperationGroup {
   /**
    * Gets the Gremlin graph under an existing Azure Cosmos DB database account.
