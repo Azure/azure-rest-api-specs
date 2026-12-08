@@ -183,8 +183,8 @@ Starting in 2024, suppressions can also be specified in a YAML file at
   reason: <string>
 ```
 
-- **`tool`**: The CI check being suppressed (e.g., `TypeSpecRequirement`,
-  `LintDiff`, `BreakingChange`).
+- **`tool`**: The CI check being suppressed (e.g., `LintDiff`,
+  `BreakingChange`). `TypeSpecRequirement` cannot be suppressed.
 - **`path`**: A glob pattern scoping the suppression. **MUST** be
   narrow and version-scoped (e.g., `stable/2025-01-01/**`). Broad
   patterns like `data-plane/**` are not acceptable.
