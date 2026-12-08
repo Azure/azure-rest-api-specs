@@ -2933,12 +2933,6 @@ union NspLinkStatus {
    * Disconnected
    */
   Disconnected: "Disconnected",
-
-  /**
-   * A service-managed link reference reserved for a future geo-linked perimeter. Returned only for link references.
-   */
-  @added(Versions.v2026_07_01)
-  Dormant: "Dormant",
 }
 
 /**
