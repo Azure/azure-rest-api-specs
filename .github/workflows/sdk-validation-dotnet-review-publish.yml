@@ -28,85 +28,44 @@ jobs:
       should-publish: ${{ steps.resolve-context.outputs.should-publish || 'false' }}
       validated-result-available: ${{ steps.find-context.outputs.validated-result-available || 'false' }}
     steps:
-      - name: Find current-attempt review artifacts
-        id: find-context
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        with:
-          script: |
-            const response = await github.rest.actions.listWorkflowRunArtifacts({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              run_id: context.payload.workflow_run.id,
-              per_page: 100,
-            });
-            const runAttempt = context.payload.workflow_run.run_attempt;
-            if (!Number.isSafeInteger(runAttempt) || runAttempt < 1) {
-              throw new Error(`Invalid workflow run attempt: ${JSON.stringify(runAttempt)}`);
-            }
-            const attemptSuffix = `-attempt-${runAttempt}`;
-            const unexpiredArtifacts = response.data.artifacts.filter(
-              (artifact) => !artifact.expired,
-            );
-            const currentAttemptArtifacts = unexpiredArtifacts.filter(
-              (artifact) => artifact.name.endsWith(attemptSuffix),
-            );
-            const workflowRunId = context.payload.workflow_run.id;
-            const contextArtifacts = unexpiredArtifacts
-              .map((artifact) => ({
-                artifact,
-                match: artifact.name.match(
-                  /^sdk-review-publication-context-(\d+)-attempt-(\d+)$/,
-                ),
-              }))
-              .filter(
-                ({ match }) =>
-                  match !== null &&
-                  Number(match[1]) === workflowRunId &&
-                  Number(match[2]) <= runAttempt,
-              )
-              .sort((left, right) => Number(right.match[2]) - Number(left.match[2]));
-            const selectedContextAttempt = contextArtifacts[0]?.match[2];
-            const selectedContextArtifacts = contextArtifacts.filter(
-              ({ match }) => match[2] === selectedContextAttempt,
-            );
-            const resultArtifacts = currentAttemptArtifacts.filter(
-              (artifact) => artifact.name.startsWith("sdk-review-result-workflow-"),
-            );
-            const trustedContextArtifacts = currentAttemptArtifacts.filter(
-              (artifact) => artifact.name.startsWith("sdk-review-trusted-context-"),
-            );
-            if (selectedContextArtifacts.length > 1) {
-              throw new Error(`Expected at most one publication context for attempt ${selectedContextAttempt}, found ${selectedContextArtifacts.length}`);
-            }
-            if (resultArtifacts.length > 1) {
-              throw new Error(`Expected at most one validated result, found ${resultArtifacts.length}`);
-            }
-            if (trustedContextArtifacts.length > 1) {
-              throw new Error(`Expected at most one trusted review context, found ${trustedContextArtifacts.length}`);
-            }
-            core.setOutput("artifact-name", selectedContextArtifacts[0]?.artifact.name ?? "");
-            core.setOutput("result-artifact-name", resultArtifacts[0]?.name ?? "");
-            core.setOutput(
-              "trusted-context-artifact-name",
-              trustedContextArtifacts[0]?.name ?? "",
-            );
-            const validatedResultAvailable =
-              context.payload.workflow_run.conclusion === "success" &&
-              resultArtifacts.length === 1 &&
-              trustedContextArtifacts.length === 1;
-            core.setOutput(
-              "validated-result-available",
-              validatedResultAvailable ? "true" : "false",
-            );
-
       - name: Checkout trusted publisher
-        if: steps.find-context.outputs.artifact-name != ''
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           sparse-checkout: |
             .github
             eng
           persist-credentials: false
+
+      - name: Find current-attempt review artifacts
+        id: find-context
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { selectSdkReviewArtifacts } = await import(
+              '${{ github.workspace }}/.github/workflows/src/sdk-validation-dotnet-review-publish-artifacts.ts'
+            );
+            const response = await github.rest.actions.listWorkflowRunArtifacts({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              run_id: context.payload.workflow_run.id,
+              per_page: 100,
+            });
+            const selection = selectSdkReviewArtifacts({
+              artifacts: response.data.artifacts,
+              workflowConclusion: context.payload.workflow_run.conclusion,
+              workflowRunAttempt: context.payload.workflow_run.run_attempt,
+              workflowRunId: context.payload.workflow_run.id,
+            });
+            core.setOutput("artifact-name", selection.publicationContextArtifactName);
+            core.setOutput("result-artifact-name", selection.resultArtifactName);
+            core.setOutput(
+              "trusted-context-artifact-name",
+              selection.trustedContextArtifactName,
+            );
+            core.setOutput(
+              "validated-result-available",
+              selection.validatedResultAvailable ? "true" : "false",
+            );
 
       - name: Install dependencies for github-script actions
         if: steps.find-context.outputs.artifact-name != ''
@@ -194,6 +153,8 @@ jobs:
           RESULT_ROOT_PATH: ${{ runner.temp }}/sdk-review-results
           TRUSTED_CONTEXT_ROOT_PATH: ${{ runner.temp }}/sdk-review-trusted-context
           REVIEW_WORKFLOW_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          REVIEW_WORKFLOW_RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          REVIEW_WORKFLOW_RUN_NUMBER: ${{ github.event.workflow_run.run_number }}
           VALIDATED_RESULT_AVAILABLE: ${{ needs.resolve.outputs.validated-result-available }}
           REVIEW_WORKFLOW_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }}
         with:
@@ -208,6 +169,8 @@ jobs:
               resultRootPath: process.env.RESULT_ROOT_PATH,
               trustedContextRootPath: process.env.TRUSTED_CONTEXT_ROOT_PATH,
               workflowConclusion: process.env.REVIEW_WORKFLOW_CONCLUSION,
+              workflowRunAttempt: Number(process.env.REVIEW_WORKFLOW_RUN_ATTEMPT),
+              workflowRunNumber: Number(process.env.REVIEW_WORKFLOW_RUN_NUMBER),
               validatedResultAvailable: process.env.VALIDATED_RESULT_AVAILABLE === 'true',
               workflowRunUrl: process.env.REVIEW_WORKFLOW_URL,
             });

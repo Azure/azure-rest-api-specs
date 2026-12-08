@@ -1,9 +1,13 @@
 import { mkdtemp, mkdir, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import {
+  createMockContext,
+  createMockCore,
+  createMockGithub,
+} from "@azure-tools/github-core/test/mocks";
 import { afterEach, describe, expect, it } from "vitest";
 import { publishSdkReviewResult } from "../src/sdk-validation-dotnet-review-publisher.ts";
-import { createMockContext, createMockCore, createMockGithub } from "./mocks.ts";
 
 const HEAD_SHA = "1".repeat(40);
 const SKILL_REVISION = "2".repeat(40);
@@ -14,6 +18,8 @@ const SPEC_MERGE_BASE_SHA = "1".repeat(40);
 const SPEC_BASE_REF = "main";
 const SPEC_FILE = "specification/widget/Widget.Management/models.tsp";
 const temporaryDirectories: string[] = [];
+const WORKFLOW_RUN_ATTEMPT = 1;
+const WORKFLOW_RUN_NUMBER = 10;
 
 async function writeJson(filePath: string, value: unknown): Promise<void> {
   await mkdir(path.dirname(filePath), { recursive: true });
@@ -45,7 +51,7 @@ async function createFixture(): Promise<{
         baselineCommitSha: BASELINE_SHA,
         packages: [
           {
-            packageName: "Azure.Widget",
+            packageName: "Azure.ResourceManager.Widget",
             changedFiles: ["sdk/widget/Azure.Widget/src/Generated/Widget.cs"],
           },
         ],
@@ -60,7 +66,7 @@ async function createFixture(): Promise<{
     reviews: [
       {
         baselineCommitSha: BASELINE_SHA,
-        packages: ["Azure.Widget"],
+        packages: ["Azure.ResourceManager.Widget"],
         findings: [
           {
             severity: "high",
@@ -181,6 +187,8 @@ describe("publishSdkReviewResult", () => {
       ...fixture,
       validatedResultAvailable: true,
       workflowConclusion: "success",
+      workflowRunAttempt: WORKFLOW_RUN_ATTEMPT,
+      workflowRunNumber: WORKFLOW_RUN_NUMBER,
       workflowRunUrl: "https://github.com/owner/repo/actions/runs/1",
     });
 
@@ -204,6 +212,8 @@ describe("publishSdkReviewResult", () => {
       ...fixture,
       validatedResultAvailable: true,
       workflowConclusion: "success",
+      workflowRunAttempt: WORKFLOW_RUN_ATTEMPT,
+      workflowRunNumber: WORKFLOW_RUN_NUMBER,
       workflowRunUrl: "https://github.com/owner/repo/actions/runs/1",
     });
 
@@ -230,6 +240,8 @@ describe("publishSdkReviewResult", () => {
       ...fixture,
       validatedResultAvailable: true,
       workflowConclusion: "success",
+      workflowRunAttempt: WORKFLOW_RUN_ATTEMPT,
+      workflowRunNumber: WORKFLOW_RUN_NUMBER,
       workflowRunUrl: "https://github.com/owner/repo/actions/runs/1",
     });
 
@@ -255,6 +267,8 @@ describe("publishSdkReviewResult", () => {
       ...fixture,
       validatedResultAvailable: true,
       workflowConclusion: "success",
+      workflowRunAttempt: WORKFLOW_RUN_ATTEMPT,
+      workflowRunNumber: WORKFLOW_RUN_NUMBER,
       workflowRunUrl: "https://github.com/owner/repo/actions/runs/1",
     });
 
@@ -282,6 +296,8 @@ describe("publishSdkReviewResult", () => {
       resultRootPath: path.join(fixture.resultRootPath, "missing"),
       validatedResultAvailable: false,
       workflowConclusion: "failure",
+      workflowRunAttempt: WORKFLOW_RUN_ATTEMPT,
+      workflowRunNumber: WORKFLOW_RUN_NUMBER,
       workflowRunUrl: "https://github.com/owner/repo/actions/runs/1",
     });
 
@@ -311,6 +327,8 @@ describe("publishSdkReviewResult", () => {
       resultRootPath: path.join(fixture.resultRootPath, "missing"),
       validatedResultAvailable: false,
       workflowConclusion: "success",
+      workflowRunAttempt: WORKFLOW_RUN_ATTEMPT,
+      workflowRunNumber: WORKFLOW_RUN_NUMBER,
       workflowRunUrl: "https://github.com/owner/repo/actions/runs/1",
     });
 
@@ -336,6 +354,8 @@ describe("publishSdkReviewResult", () => {
       ...fixture,
       validatedResultAvailable: true,
       workflowConclusion: "success",
+      workflowRunAttempt: WORKFLOW_RUN_ATTEMPT,
+      workflowRunNumber: WORKFLOW_RUN_NUMBER,
       workflowRunUrl: "https://github.com/owner/repo/actions/runs/1",
     });
 
@@ -346,7 +366,10 @@ describe("publishSdkReviewResult", () => {
     };
     expect(summaryComment.issue_number).toBe(42);
     expect(summaryComment.body).toContain("The generated model lacks service context.");
-    expect(summaryComment.body).toContain("View complete validated workflow results");
+    expect(summaryComment.body).toContain("View validated workflow results");
+    expect(summaryComment.body).toContain(
+      "<!-- generated-dotnet-sdk-review-generation run-number=10 run-attempt=1 -->",
+    );
   });
 
   it("rejects results for a different source than the trusted publication context", async () => {
@@ -376,6 +399,8 @@ describe("publishSdkReviewResult", () => {
         ...fixture,
         validatedResultAvailable: true,
         workflowConclusion: "success",
+        workflowRunAttempt: WORKFLOW_RUN_ATTEMPT,
+        workflowRunNumber: WORKFLOW_RUN_NUMBER,
         workflowRunUrl: "https://github.com/owner/repo/actions/runs/1",
       }),
     ).rejects.toThrow("trusted publication context");
@@ -419,11 +444,129 @@ describe("publishSdkReviewResult", () => {
         ...fixture,
         validatedResultAvailable: true,
         workflowConclusion: "success",
+        workflowRunAttempt: WORKFLOW_RUN_ATTEMPT,
+        workflowRunNumber: WORKFLOW_RUN_NUMBER,
         workflowRunUrl: "https://github.com/owner/repo/actions/runs/1",
       }),
     ).rejects.toThrow("is not changed by the spec PR");
 
     expect(github.rest.pulls.get).not.toHaveBeenCalled();
     expect(github.rest.pulls.createReviewComment).not.toHaveBeenCalled();
+  });
+
+  it("does not publish sdk-repository findings to spec authors", async () => {
+    const fixture = await createFixture();
+    const remediationResultPath = path.join(
+      fixture.resultRootPath,
+      "typespec-remediation-result.json",
+    );
+    const remediationResult = JSON.parse(
+      await (await import("node:fs/promises")).readFile(remediationResultPath, "utf8"),
+    ) as {
+      findings: Array<{ remediation: { target: string; suggestion: string } }>;
+    };
+    remediationResult.findings[0].remediation.target = "sdk-repository";
+    remediationResult.findings[0].remediation.suggestion = "Update the SDK changelog.";
+    await writeJson(remediationResultPath, remediationResult);
+    const github = createMockGithub();
+    github.rest.pulls.get.mockResolvedValue({
+      data: {
+        state: "open",
+        head: { sha: HEAD_SHA },
+        base: { ref: SPEC_BASE_REF, sha: SPEC_BASE_TIP_SHA },
+      },
+    });
+
+    await publishSdkReviewResult({
+      githubScript: { github, context: createMockContext(), core: createMockCore() },
+      ...fixture,
+      validatedResultAvailable: true,
+      workflowConclusion: "success",
+      workflowRunAttempt: WORKFLOW_RUN_ATTEMPT,
+      workflowRunNumber: WORKFLOW_RUN_NUMBER,
+      workflowRunUrl: "https://github.com/owner/repo/actions/runs/1",
+    });
+
+    const comment = github.rest.issues.createComment.mock.calls[0]?.[0] as unknown as {
+      body: string;
+    };
+    expect(comment.body).toContain("This run produced no validated findings");
+    expect(comment.body).not.toContain("Update the SDK changelog");
+  });
+
+  it("does not let an older run overwrite a newer same-head result", async () => {
+    const fixture = await createFixture();
+    const github = createMockGithub();
+    github.rest.pulls.get.mockResolvedValue({
+      data: {
+        state: "open",
+        head: { sha: HEAD_SHA },
+        base: { ref: SPEC_BASE_REF, sha: SPEC_BASE_TIP_SHA },
+      },
+    });
+    github.rest.issues.listComments.mockResolvedValue({
+      data: [
+        {
+          id: 7,
+          body: [
+            "newer result",
+            "<!-- generated-dotnet-sdk-review-generation run-number=11 run-attempt=1 -->",
+            "<!-- generated-dotnet-sdk-review-summary -->",
+          ].join("\n"),
+          user: { login: "github-actions[bot]", type: "Bot" },
+        },
+      ],
+    });
+
+    await publishSdkReviewResult({
+      githubScript: { github, context: createMockContext(), core: createMockCore() },
+      ...fixture,
+      validatedResultAvailable: true,
+      workflowConclusion: "success",
+      workflowRunAttempt: 2,
+      workflowRunNumber: 10,
+      workflowRunUrl: "https://github.com/owner/repo/actions/runs/1",
+    });
+
+    expect(github.rest.issues.createComment).not.toHaveBeenCalled();
+    expect(github.rest.issues.updateComment).not.toHaveBeenCalled();
+  });
+
+  it("does not let an earlier attempt overwrite a later attempt", async () => {
+    const fixture = await createFixture();
+    const github = createMockGithub();
+    github.rest.pulls.get.mockResolvedValue({
+      data: {
+        state: "open",
+        head: { sha: HEAD_SHA },
+        base: { ref: SPEC_BASE_REF, sha: SPEC_BASE_TIP_SHA },
+      },
+    });
+    github.rest.issues.listComments.mockResolvedValue({
+      data: [
+        {
+          id: 7,
+          body: [
+            "newer attempt",
+            "<!-- generated-dotnet-sdk-review-generation run-number=10 run-attempt=2 -->",
+            "<!-- generated-dotnet-sdk-review-summary -->",
+          ].join("\n"),
+          user: { login: "github-actions[bot]", type: "Bot" },
+        },
+      ],
+    });
+
+    await publishSdkReviewResult({
+      githubScript: { github, context: createMockContext(), core: createMockCore() },
+      ...fixture,
+      validatedResultAvailable: true,
+      workflowConclusion: "success",
+      workflowRunAttempt: 1,
+      workflowRunNumber: 10,
+      workflowRunUrl: "https://github.com/owner/repo/actions/runs/1",
+    });
+
+    expect(github.rest.issues.createComment).not.toHaveBeenCalled();
+    expect(github.rest.issues.updateComment).not.toHaveBeenCalled();
   });
 });

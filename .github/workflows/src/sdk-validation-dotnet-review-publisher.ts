@@ -1,17 +1,18 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import type { GitHubScriptArgs } from "./github.ts";
+import type { GitHubScriptArgs } from "@azure-tools/github-core/github";
+import {
+  requireSdkReviewPublicationContext,
+  type SdkReviewPublicationContext,
+} from "../../packages/github-sdk-validation-dotnet-review/src/sdk-validation-dotnet-review-publication-context.ts";
 import {
   buildSdkReviewFailureSummary,
   buildSdkReviewStaleComparisonSummary,
   buildSdkReviewSummary,
   publishSdkReviewSummary,
   type PublishableRemediationFinding,
+  type SdkReviewGeneration,
 } from "./sdk-validation-dotnet-review-comments.ts";
-import {
-  requireSdkReviewPublicationContext,
-  type SdkReviewPublicationContext,
-} from "./sdk-validation-dotnet-review-publication-context.ts";
 import { validateSdkReviewResult } from "./sdk-validation-dotnet-review-result.ts";
 import { validateTypeSpecRemediationResult } from "./sdk-validation-typespec-remediation-result.ts";
 
@@ -73,6 +74,8 @@ export async function publishSdkReviewResult(params: {
   trustedContextRootPath: string;
   validatedResultAvailable: boolean;
   workflowConclusion: string;
+  workflowRunAttempt: number;
+  workflowRunNumber: number;
   workflowRunUrl: string;
 }): Promise<void> {
   const {
@@ -82,11 +85,17 @@ export async function publishSdkReviewResult(params: {
     trustedContextRootPath,
     validatedResultAvailable,
     workflowConclusion,
+    workflowRunAttempt,
+    workflowRunNumber,
     workflowRunUrl,
   } = params;
   const { github, context, core } = githubScript;
   const publicationContext = await readSdkReviewPublicationContext(publicationContextPath);
   const { specPrNumber, specHeadSha, specBaseRef, specMergeBaseSha } = publicationContext.source;
+  const generation: SdkReviewGeneration = {
+    runNumber: workflowRunNumber,
+    runAttempt: workflowRunAttempt,
+  };
   let remediationResult: RemediationResult | undefined;
   if (workflowConclusion === "success" && validatedResultAvailable) {
     const reviewContextPath = path.join(
@@ -139,6 +148,7 @@ export async function publishSdkReviewResult(params: {
       githubScript,
       specPrNumber,
       buildSdkReviewStaleComparisonSummary(specHeadSha, workflowRunUrl),
+      generation,
     );
     return;
   }
@@ -152,6 +162,7 @@ export async function publishSdkReviewResult(params: {
       githubScript,
       specPrNumber,
       buildSdkReviewStaleComparisonSummary(specHeadSha, workflowRunUrl),
+      generation,
     );
     return;
   }
@@ -160,6 +171,7 @@ export async function publishSdkReviewResult(params: {
       githubScript,
       specPrNumber,
       buildSdkReviewFailureSummary(specHeadSha, workflowRunUrl),
+      generation,
     );
     return;
   }
@@ -168,10 +180,13 @@ export async function publishSdkReviewResult(params: {
     githubScript,
     specPrNumber,
     buildSdkReviewSummary({
-      findings: remediationResult.findings,
+      findings: remediationResult.findings.filter(
+        (finding) => finding.remediation.target !== "sdk-repository",
+      ),
       headSha: specHeadSha,
       repositoryUrl: `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}`,
       workflowRunUrl,
     }),
+    generation,
   );
 }

@@ -64,7 +64,7 @@ describe("buildSdkReviewSummary", () => {
     expect(summary).toContain(
       `TypeSpec: [\`${SPEC_FILE}:1\`](${REPOSITORY_URL}/blob/${HEAD_SHA}/${SPEC_FILE}#L1)`,
     );
-    expect(summary).toContain(`[View complete validated workflow results](${WORKFLOW_URL})`);
+    expect(summary).toContain(`[View validated workflow results](${WORKFLOW_URL})`);
   });
 
   it("preserves copyable TypeSpec decorator syntax", () => {
@@ -77,5 +77,18 @@ describe("buildSdkReviewSummary", () => {
 
     expect(summary).toContain("&#64;&#64;clientName");
     expect(summary).not.toContain("\u200B");
+  });
+
+  it("does not claim complete review coverage", () => {
+    const summary = buildSdkReviewSummary({
+      findings: [],
+      headSha: HEAD_SHA,
+      repositoryUrl: REPOSITORY_URL,
+      workflowRunUrl: WORKFLOW_URL,
+    });
+
+    expect(summary).toContain("This run produced no validated findings");
+    expect(summary).not.toContain("All validated findings");
+    expect(summary).not.toContain("No high-confidence generated SDK defects");
   });
 });

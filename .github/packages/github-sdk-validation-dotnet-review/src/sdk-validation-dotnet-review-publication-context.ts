@@ -1,4 +1,4 @@
-import { isFullGitSha } from "../../shared/src/git.ts";
+import { isFullGitSha } from "../../../shared/src/git.ts";
 
 export const SDK_REVIEW_PUBLICATION_CONTEXT_FILE_NAME =
   "sdk-review-publication-context.json" as const;

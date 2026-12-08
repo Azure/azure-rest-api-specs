@@ -1,10 +1,20 @@
+import {
+  commentOrUpdate,
+  createIssueCommentsCache,
+  parseExistingComments,
+} from "@azure-tools/github-core/comment";
+import type { GitHubScriptArgs } from "@azure-tools/github-core/github";
 import { escapeMarkdown, inlineCode, link } from "../../shared/src/markdown.ts";
-import { commentOrUpdate } from "./comment.ts";
-import type { GitHubScriptArgs } from "./github.ts";
 
 export const SDK_REVIEW_SUMMARY_MARKER = "generated-dotnet-sdk-review-summary";
+export const SDK_REVIEW_GENERATION_MARKER = "generated-dotnet-sdk-review-generation";
 export const MAX_SUMMARY_FINDINGS = 100;
 export const MAX_SUMMARY_BODY_LENGTH = 60_000;
+
+export type SdkReviewGeneration = {
+  runNumber: number;
+  runAttempt: number;
+};
 
 type SourceLocation = {
   file: string;
@@ -28,6 +38,46 @@ export type PublishableRemediationFinding = {
     sourceLocation?: SourceLocation;
   };
 };
+
+function requirePositiveSafeInteger(value: number, label: string): void {
+  if (!Number.isSafeInteger(value) || value < 1) {
+    throw new Error(`Invalid ${label}: ${JSON.stringify(value)}`);
+  }
+}
+
+function requireSdkReviewGeneration(generation: SdkReviewGeneration): void {
+  requirePositiveSafeInteger(generation.runNumber, "workflow run number");
+  requirePositiveSafeInteger(generation.runAttempt, "workflow run attempt");
+}
+
+function compareSdkReviewGenerations(
+  left: SdkReviewGeneration,
+  right: SdkReviewGeneration,
+): number {
+  return left.runNumber - right.runNumber || left.runAttempt - right.runAttempt;
+}
+
+function buildSdkReviewGenerationMarker(generation: SdkReviewGeneration): string {
+  return `<!-- ${SDK_REVIEW_GENERATION_MARKER} run-number=${generation.runNumber} run-attempt=${generation.runAttempt} -->`;
+}
+
+function parseSdkReviewGeneration(body: string | undefined): SdkReviewGeneration | undefined {
+  if (!body?.includes(SDK_REVIEW_GENERATION_MARKER)) {
+    return undefined;
+  }
+  const match = body.match(
+    /<!-- generated-dotnet-sdk-review-generation run-number=(\d+) run-attempt=(\d+) -->/,
+  );
+  if (!match) {
+    throw new Error("Existing generated SDK review comment has an invalid generation marker");
+  }
+  const generation = {
+    runNumber: Number(match[1]),
+    runAttempt: Number(match[2]),
+  };
+  requireSdkReviewGeneration(generation);
+  return generation;
+}
 
 function truncate(value: string, maximumLength: number): string {
   if (value.length <= maximumLength) {
@@ -75,7 +125,7 @@ export function buildSdkReviewSummary(params: {
     return [
       "## Generated .NET SDK review",
       "",
-      `No high-confidence generated SDK defects were found for commit ${inlineCode(headSha)}.`,
+      `This run produced no validated findings for commit ${inlineCode(headSha)}.`,
       "",
       link("View validated workflow results", workflowRunUrl),
     ].join("\n");
@@ -84,7 +134,7 @@ export function buildSdkReviewSummary(params: {
   const lines = [
     "## Generated .NET SDK review",
     "",
-    `Reviewed commit ${inlineCode(headSha)}. All validated findings are listed below.`,
+    `Reviewed commit ${inlineCode(headSha)}. Validated findings produced by this run are listed below.`,
     "",
   ];
   let displayedFindingCount = 0;
@@ -102,7 +152,7 @@ export function buildSdkReviewSummary(params: {
       `${findings.length - displayedFindingCount} additional findings were omitted from this comment.`,
     );
   }
-  lines.push("", link("View complete validated workflow results", workflowRunUrl));
+  lines.push("", link("View validated workflow results", workflowRunUrl));
   return lines.join("\n");
 }
 
@@ -133,15 +183,36 @@ export async function publishSdkReviewSummary(
   { github, context, core }: GitHubScriptArgs,
   pullNumber: number,
   body: string,
-): Promise<void> {
+  generation: SdkReviewGeneration,
+): Promise<boolean> {
+  requireSdkReviewGeneration(generation);
+  const commentsCache = createIssueCommentsCache(
+    github,
+    context.repo.owner,
+    context.repo.repo,
+    pullNumber,
+  );
+  const comments = (await commentsCache.get()).filter(
+    (comment) => comment.user?.login === "github-actions[bot]",
+  );
+  const [, existingBody] = parseExistingComments(comments, SDK_REVIEW_SUMMARY_MARKER);
+  const existingGeneration = parseSdkReviewGeneration(existingBody);
+  if (existingGeneration && compareSdkReviewGenerations(existingGeneration, generation) > 0) {
+    core.info(
+      `Skipping generated SDK review generation ${generation.runNumber}.${generation.runAttempt} because ${existingGeneration.runNumber}.${existingGeneration.runAttempt} is already published.`,
+    );
+    return false;
+  }
   await commentOrUpdate(
     github,
     core,
     context.repo.owner,
     context.repo.repo,
     pullNumber,
-    body,
+    `${body}\n${buildSdkReviewGenerationMarker(generation)}`,
     SDK_REVIEW_SUMMARY_MARKER,
     "github-actions[bot]",
+    { commentsCache },
   );
+  return true;
 }
