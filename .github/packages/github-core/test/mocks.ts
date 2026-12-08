@@ -59,6 +59,7 @@ function createMockGithubImpl() {
       },
       pulls: {
         get: vi.fn(),
+        list: vi.fn().mockResolvedValue({ data: [] }),
         listFiles: vi.fn().mockResolvedValue({ data: [] }),
       },
       repos: {

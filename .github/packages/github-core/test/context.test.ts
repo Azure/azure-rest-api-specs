@@ -449,11 +449,13 @@ describe("extractInputs", () => {
           workflow_run: {
             event: "pull_request",
             head_repository: {
+              id: 5678,
               name: "TestRepoName",
               owner: {
                 login: "TestRepoOwnerLoginFork",
               },
             },
+            head_branch: "topic",
             head_sha: "abc123",
             id: 456,
             repository: {
@@ -477,6 +479,7 @@ describe("extractInputs", () => {
               base: {
                 repo: { id: 1234 },
               },
+              head: { ref: "topic", repo: { id: 5678 } },
               number: 123,
             },
             // Ensure PRs to other repos are excluded
@@ -484,6 +487,7 @@ describe("extractInputs", () => {
               base: {
                 repo: { id: 4567 },
               },
+              head: { ref: "topic", repo: { id: 5678 } },
               number: 1,
             },
             // Multiple PRs to triggering repo still causes an error (TODO: #33418)
@@ -491,6 +495,7 @@ describe("extractInputs", () => {
               base: {
                 repo: { id: 1234 },
               },
+              head: { ref: "topic", repo: { id: 5678 } },
               number: 124,
             },
           ].slice(0, numPullRequests),
@@ -498,10 +503,6 @@ describe("extractInputs", () => {
       });
 
       if (numPullRequests === 0) {
-        github.rest.search.issuesAndPullRequests.mockResolvedValue({
-          data: { total_count: 0, items: [] },
-        });
-
         await expect(extractInputs(github, context, createMockCore())).resolves.toEqual({
           owner: "TestRepoOwnerLogin",
           repo: "TestRepoName",
@@ -510,8 +511,14 @@ describe("extractInputs", () => {
           run_id: 456,
         });
 
-        github.rest.search.issuesAndPullRequests.mockResolvedValue({
-          data: { total_count: 1, items: [{ number: 789 }] },
+        github.rest.pulls.list.mockResolvedValue({
+          data: [
+            {
+              number: 789,
+              base: { repo: { id: 1234 } },
+              head: { ref: "topic", repo: { id: 5678 }, sha: "abc123" },
+            },
+          ],
         });
 
         await expect(extractInputs(github, context, createMockCore())).resolves.toEqual({
@@ -522,7 +529,13 @@ describe("extractInputs", () => {
           run_id: 456,
         });
 
-        expect(github.rest.search.issuesAndPullRequests).toHaveBeenCalled();
+        expect(github.rest.pulls.list).toHaveBeenCalledWith({
+          owner: "TestRepoOwnerLogin",
+          repo: "TestRepoName",
+          state: "open",
+          head: "TestRepoOwnerLoginFork:topic",
+          per_page: PER_PAGE_MAX,
+        });
 
         // Simulate REST API throwing error, which should be handled, log a warning, and then
         // treat like any other scenario with no pull requests.
@@ -676,6 +689,109 @@ describe("extractInputs", () => {
 
     await expect(extractInputs(github, context, createMockCore())).rejects.toThrow(
       "Unexpected number of pull requests matching the triggering workflow head",
+    );
+  });
+
+  it("uses only payload candidates matching the source identity when commit lookup fails", async () => {
+    const github = createMockGithub();
+    const context = {
+      eventName: "workflow_run",
+      payload: {
+        action: "completed",
+        workflow_run: {
+          event: "pull_request",
+          head_sha: "abc123",
+          head_branch: "topic",
+          head_repository: {
+            id: 5678,
+            name: "TestRepoName",
+            owner: { login: "TestRepoOwnerLoginFork" },
+          },
+          id: 456,
+          repository: {
+            id: 1234,
+            name: "TestRepoName",
+            owner: { login: "TestRepoOwnerLogin" },
+          },
+          pull_requests: [{ number: 123 }, { number: 124 }],
+        },
+      },
+    };
+    github.rest.repos.listPullRequestsAssociatedWithCommit.mockRejectedValue(
+      new Error("commit lookup failed"),
+    );
+    github.rest.pulls.list.mockResolvedValue({
+      data: [
+        { number: 999, base: { repo: { id: 1234 } }, head: { ref: "topic", repo: { id: 5678 } } },
+        { number: 124, base: { repo: { id: 1234 } }, head: { ref: "topic", repo: { id: 9999 } } },
+        { number: 123, base: { repo: { id: 1234 } }, head: { ref: "topic", repo: { id: 5678 } } },
+      ],
+    });
+
+    await expect(extractInputs(github, context, createMockCore())).resolves.toMatchObject({
+      issue_number: 123,
+    });
+    expect(github.rest.search.issuesAndPullRequests).not.toHaveBeenCalled();
+  });
+
+  it("fails closed when the fallback source branch matches multiple PRs or lacks identity", async () => {
+    const github = createMockGithub();
+    const context = {
+      eventName: "workflow_run",
+      payload: {
+        action: "completed",
+        workflow_run: {
+          event: "pull_request",
+          head_sha: "abc123",
+          head_branch: "topic",
+          head_repository: {
+            id: 5678,
+            name: "TestRepoName",
+            owner: { login: "TestRepoOwnerLoginFork" },
+          },
+          id: 456,
+          repository: {
+            id: 1234,
+            name: "TestRepoName",
+            owner: { login: "TestRepoOwnerLogin" },
+          },
+          pull_requests: [],
+        },
+      },
+    };
+    github.rest.pulls.list.mockResolvedValue({
+      data: [
+        {
+          number: 123,
+          base: { repo: { id: 1234 } },
+          head: { ref: "topic", repo: { id: 5678 }, sha: "abc123" },
+        },
+        {
+          number: 124,
+          base: { repo: { id: 1234 } },
+          head: { ref: "topic", repo: { id: 5678 }, sha: "abc123" },
+        },
+      ],
+    });
+
+    await expect(extractInputs(github, context, createMockCore())).rejects.toThrow(
+      "Unexpected number of pull requests matching the triggering workflow head",
+    );
+    github.rest.pulls.list.mockResolvedValue({
+      data: [
+        {
+          number: 125,
+          base: { repo: { id: 1234 } },
+          head: { ref: "topic", repo: { id: 5678 }, sha: "different-head" },
+        },
+      ],
+    });
+    await expect(extractInputs(github, context, createMockCore())).resolves.toMatchObject({
+      issue_number: NaN,
+    });
+    context.payload.workflow_run.head_branch = "";
+    await expect(extractInputs(github, context, createMockCore())).rejects.toThrow(
+      "without the workflow head repository ID and branch",
     );
   });
 

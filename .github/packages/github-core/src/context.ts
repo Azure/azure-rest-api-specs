@@ -4,7 +4,6 @@ import { PER_PAGE_MAX } from "../../../shared/src/github.ts";
 import { CoreLogger } from "./core-logger.ts";
 import type { Context, Core, GitHub, WebhookEvent } from "./github.ts";
 import { createLogHook, createRateLimitHook } from "./github.ts";
-import { getIssueNumber } from "./issues.ts";
 
 export type PullRequest =
   RestEndpointMethodTypes["repos"]["listPullRequestsAssociatedWithCommit"]["response"]["data"][number];
@@ -198,8 +197,11 @@ export async function extractInputs(
             // supposed to be guaranteed unique and never change (repos can be renamed or change owners).
             (pr) => pr.base.repo.id === payload.workflow_run.repository.id,
           );
-          pullRequests = associatedPullRequests.filter((pr) =>
-            matchesWorkflowRunHead(pr, payload.workflow_run),
+          pullRequests = associatedPullRequests.filter(
+            (pr) =>
+              matchesWorkflowRunHead(pr, payload.workflow_run) &&
+              (!eventPullRequests?.length ||
+                eventPullRequests.some((eventPr) => eventPr.number === pr.number)),
           );
         } catch (error) {
           // Short message always
@@ -226,9 +228,40 @@ export async function extractInputs(
           // 2. If a PR was just merged, the API may return empty for a brief window (#33416).
           // 3. The API may fail occasionally for no known reason (#33417).
           //
-          // In any case, the solution is to fall back to the (lower-rate-limit) search API.
-          // The search API is confirmed to work in case #1, but has not been tested in #2 or #3.
-          issue_number = (await getIssueNumber(github, head_sha, coreLogger)).issueNumber;
+          // Look up open PRs by source branch in the target repository. Without a payload PR
+          // for a pull_request run, also require the original SHA to avoid matching a reused branch.
+          const headBranch = payload.workflow_run.head_branch;
+          const headRepositoryId = payload.workflow_run.head_repository?.id;
+          if (!headBranch || headRepositoryId == null) {
+            throw new Error(
+              `Cannot identify a PR for commit '${head_sha}' without the workflow head repository ID and branch.`,
+            );
+          }
+          const candidates = (
+            await github.paginate(github.rest.pulls.list, {
+              ...getRepositoryInfo(payload.workflow_run.repository),
+              state: "open",
+              head: `${head_owner}:${headBranch}`,
+              per_page: PER_PAGE_MAX,
+            })
+          ).filter(
+            (pr) =>
+              pr.base.repo.id === payload.workflow_run.repository.id &&
+              matchesWorkflowRunHead(pr, payload.workflow_run) &&
+              (!eventPullRequests?.length ||
+                eventPullRequests.some((eventPr) => eventPr.number === pr.number)) &&
+              (payload.workflow_run.event !== "pull_request" ||
+                !!eventPullRequests?.length ||
+                pr.head.sha === head_sha),
+          );
+          if (candidates.length > 1) {
+            throw new Error(
+              `Unexpected number of pull requests matching the triggering workflow head for commit ` +
+                `'${head_sha}'. Expected: '1'. Actual: '${candidates.length}'. PRs:\n` +
+                candidates.map((pr) => pr.html_url).join("\n"),
+            );
+          }
+          issue_number = candidates[0]?.number ?? NaN;
         } else if (pullRequests.length === 1) {
           issue_number = pullRequests[0].number;
         } else {
@@ -241,7 +274,7 @@ export async function extractInputs(
         }
         if (!issue_number) {
           core.info(
-            `Could not find PR for ${head_sha} in ${head_owner}:${head_repo} from either the "commits" or "search" REST APIs`,
+            `Could not find PR for ${head_sha} in ${head_owner}:${head_repo} from the commit or source branch lookups`,
           );
         }
       }
