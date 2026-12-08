@@ -25080,7 +25080,17 @@
           "content": {
             "multipart/form-data": {
               "schema": {
-                "$ref": "#/components/schemas/OpenAI.CreateContainerFileBody"
+                "type": "object",
+                "properties": {
+                  "file_id": {
+                    "type": "string",
+                    "description": "Name of the file to create."
+                  },
+                  "file": {
+                    "description": "The File object (not file name) to be uploaded."
+                  }
+                },
+                "required": []
               }
             },
             "application/json": {
