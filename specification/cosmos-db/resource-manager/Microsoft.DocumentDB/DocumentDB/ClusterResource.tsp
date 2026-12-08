@@ -162,15 +162,22 @@ interface ClusterResources {
   /**
    * Get details about a specified command that was run asynchronously.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-private-usage" "Legacy ARM operation metadata is required to preserve this existing GET action route."
   @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
-  @get
-  getCommandAsync is ArmResourceRead<
+  @TypeSpec.Rest.Private.actionSegment("")
+  @Azure.ResourceManager.Private.legacyResourceOperation(
     ClusterResource,
-    BaseParameters = Azure.ResourceManager.Foundations.DefaultBaseParameters<ClusterResource>,
-    Response = ArmResponse<CommandPublicResource>,
-    Parameters = {
+    "action"
+  )
+  @autoRoute
+  @get
+  getCommandAsync is Azure.ResourceManager.Foundations.ArmReadOperation<
+    ResourceInstanceParameters<
+      ClusterResource,
+      Azure.ResourceManager.Foundations.DefaultBaseParameters<ClusterResource>
+    > & {
       /**
        * Managed Cassandra cluster command id.
        */
@@ -181,7 +188,8 @@ interface ClusterResources {
       @segment("commands")
       commandId: string;
     },
-    Error = CloudError
+    ArmResponse<CommandPublicResource>,
+    CloudError
   >;
 
   /**
@@ -203,15 +211,22 @@ interface ClusterResources {
   /**
    * Get the properties of an individual backup of this cluster that is available to restore.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-private-usage" "Legacy ARM operation metadata is required to preserve this existing GET action route."
   @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
-  @get
-  getBackup is ArmResourceRead<
+  @TypeSpec.Rest.Private.actionSegment("")
+  @Azure.ResourceManager.Private.legacyResourceOperation(
     ClusterResource,
-    BaseParameters = Azure.ResourceManager.Foundations.DefaultBaseParameters<ClusterResource>,
-    Response = ArmResponse<BackupResource>,
-    Parameters = {
+    "action"
+  )
+  @autoRoute
+  @get
+  getBackup is Azure.ResourceManager.Foundations.ArmReadOperation<
+    ResourceInstanceParameters<
+      ClusterResource,
+      Azure.ResourceManager.Foundations.DefaultBaseParameters<ClusterResource>
+    > & {
       /**
        * Id of a restorable backup of a Cassandra cluster.
        */
@@ -222,7 +237,8 @@ interface ClusterResources {
       @segment("backups")
       backupId: string;
     },
-    Error = CloudError
+    ArmResponse<BackupResource>,
+    CloudError
   >;
 
   /**
@@ -259,17 +275,6 @@ interface ClusterResources {
     Error = CloudError
   >;
 }
-
-@@armResourceRead(
-  ClusterResources.getCommandAsync,
-  ClusterResource,
-  "CassandraClusterCommand"
-);
-@@armResourceRead(
-  ClusterResources.getBackup,
-  ClusterResource,
-  "CassandraClusterBackup"
-);
 
 @@maxLength(ClusterResource.name, 100);
 @@minLength(ClusterResource.name, 1);
