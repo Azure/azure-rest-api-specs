@@ -34,11 +34,36 @@ Set-StrictMode -Version 3
 
 $languageName = $SdkRepoName.replace('azure-sdk-for-', '')
 
+function Test-IsProvisioningEmitter() {
+    # Prefer the shared helper from eng/common once it is synced from azure-sdk-tools.
+    if (Get-Command Test-IsProvisioningTypeSpecEmitter -ErrorAction SilentlyContinue) {
+        return Test-IsProvisioningTypeSpecEmitter
+    }
+
+    # Azure DevOps exposes the TypeSpecEmitter pipeline variable as TYPESPECEMITTER, and Linux env names are case-sensitive.
+    $emitterEntry = [Environment]::GetEnvironmentVariables().GetEnumerator() |
+        Where-Object { $_.Key -ieq "TypeSpecEmitter" } |
+        Select-Object -First 1
+    if (!$emitterEntry) {
+        return $false
+    }
+
+    $provisioningEmitters = @(
+        "@azure-typespec/http-client-csharp-provisioning",
+        "@azure-tools/typespec-ts-provisioning"
+    )
+    return $provisioningEmitters -contains "$($emitterEntry.Value)".Trim()
+}
+
 if ([string]::IsNullOrWhiteSpace($Status)) {
     $devopsFieldLanguage = Get-LanguageDevOpsName -LanguageShort $languageName
     if (!$devopsFieldLanguage) {
         Write-Host "Unsupported language to update release plan, language [$languageName]"
         return
+    }
+    if (Test-IsProvisioningEmitter) {
+        Write-Host "Provisioning SDK emitter detected. Updating provisioning generation status for language [$languageName]."
+        $devopsFieldLanguage = "$($devopsFieldLanguage)Provisioning"
     }
     Write-Host "SDK pull request was not updated. Setting only the generation status in release plan [$ReleasePlanWorkItemId] for language [$languageName]"
     UpdateWorkItem -id $ReleasePlanWorkItemId -fields @("`"GenerationStatusFor$($devopsFieldLanguage)=Completed`"") | Out-Null
