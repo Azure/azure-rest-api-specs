@@ -162,15 +162,10 @@ interface ClusterResources {
   /**
    * Get details about a specified command that was run asynchronously.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-private-usage" "Legacy ARM operation metadata is required to preserve this existing GET action route."
+  @armResourceAction(ClusterResource)
   @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
-  @TypeSpec.Rest.Private.actionSegment("")
-  @Azure.ResourceManager.Private.legacyResourceOperation(
-    ClusterResource,
-    "action"
-  )
   @autoRoute
   @get
   getCommandAsync is Azure.ResourceManager.Foundations.ArmReadOperation<
@@ -211,15 +206,10 @@ interface ClusterResources {
   /**
    * Get the properties of an individual backup of this cluster that is available to restore.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-private-usage" "Legacy ARM operation metadata is required to preserve this existing GET action route."
+  @armResourceAction(ClusterResource)
   @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
-  @TypeSpec.Rest.Private.actionSegment("")
-  @Azure.ResourceManager.Private.legacyResourceOperation(
-    ClusterResource,
-    "action"
-  )
   @autoRoute
   @get
   getBackup is Azure.ResourceManager.Foundations.ArmReadOperation<
@@ -275,6 +265,11 @@ interface ClusterResources {
     Error = CloudError
   >;
 }
+
+#suppress "@azure-tools/typespec-azure-core/no-private-usage" "The action segment is already included in the existing GET route."
+@@TypeSpec.Rest.Private.actionSegment(ClusterResources.getCommandAsync, "");
+#suppress "@azure-tools/typespec-azure-core/no-private-usage" "The action segment is already included in the existing GET route."
+@@TypeSpec.Rest.Private.actionSegment(ClusterResources.getBackup, "");
 
 @@maxLength(ClusterResource.name, 100);
 @@minLength(ClusterResource.name, 1);
