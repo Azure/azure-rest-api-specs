@@ -32,6 +32,10 @@ interface AgentInvocations {
 
   /**
    * Creates an invocation for the specified agent version.
+   * External agents do not support Foundry-managed sessions. Requests that supply the
+   * `agent_session_id` query parameter or the `x-agent-session-id` or `x-ms-session-id`
+   * header are rejected with HTTP 400 before the outbound call. The `x-agent-session-id`
+   * response header is not returned for external agents.
    */
   @summary("Create an agent invocation")
   @post
@@ -41,7 +45,7 @@ interface AgentInvocations {
       /** The name of the agent. */
       @path agent_name: string;
 
-      /** Optional session ID returned by the session CRUD APIs to reuse an existing sandbox. If not provided, a new session ID will be auto-generated. */
+      /** Optional hosted-agent session ID returned by the session CRUD APIs to reuse an existing sandbox. If not provided for a hosted agent, a new session ID is auto-generated. Not supported for external agents. */
       @query agent_session_id?: string;
 
       /** The content type of the request body. */
@@ -56,8 +60,8 @@ interface AgentInvocations {
       /** Unique identifier for this invocation. */
       @header("x-agent-invocation-id") invocationId: string;
 
-      /** Session ID for this invocation. Returns the provided session ID or an auto-generated one if not provided in the request. */
-      @header("x-agent-session-id") agentSessionId: string;
+      /** Session ID for a hosted agent invocation: the provided ID or an auto-generated one. Not returned for external agents. */
+      @header("x-agent-session-id") agentSessionId?: string;
 
       /** The content type of the response body. */
       @header contentType: string;

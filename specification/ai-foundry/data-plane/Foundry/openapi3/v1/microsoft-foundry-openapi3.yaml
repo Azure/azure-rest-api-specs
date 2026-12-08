@@ -2026,7 +2026,12 @@ paths:
     post:
       operationId: AgentInvocations_createAgentInvocation
       summary: Create an agent invocation
-      description: Creates an invocation for the specified agent version.
+      description: |-
+        Creates an invocation for the specified agent version.
+        External agents do not support Foundry-managed sessions. Requests that supply the
+        `agent_session_id` query parameter or the `x-agent-session-id` or `x-ms-session-id`
+        header are rejected with HTTP 400 before the outbound call. The `x-agent-session-id`
+        response header is not returned for external agents.
       parameters:
         - name: agent_name
           in: path
@@ -2037,7 +2042,7 @@ paths:
         - name: agent_session_id
           in: query
           required: false
-          description: Optional session ID returned by the session CRUD APIs to reuse an existing sandbox. If not provided, a new session ID will be auto-generated.
+          description: Optional hosted-agent session ID returned by the session CRUD APIs to reuse an existing sandbox. If not provided for a hosted agent, a new session ID is auto-generated. Not supported for external agents.
           schema:
             type: string
           explode: false
@@ -2064,8 +2069,8 @@ paths:
               schema:
                 type: string
             x-agent-session-id:
-              required: true
-              description: Session ID for this invocation. Returns the provided session ID or an auto-generated one if not provided in the request.
+              required: false
+              description: 'Session ID for a hosted agent invocation: the provided ID or an auto-generated one. Not returned for external agents.'
               schema:
                 type: string
           content:
@@ -2324,6 +2329,10 @@ paths:
       description: |-
         Creates a response using the specified agent.
         Streaming is not supported for external agents in Phase 1.
+        External agents do not support Foundry-managed sessions. Requests that supply the
+        `agent_session_id` query parameter or the `x-agent-session-id` or `x-ms-session-id`
+        header are rejected with HTTP 400 before the outbound call. The `x-agent-session-id`
+        response header is not returned for external agents.
       parameters:
         - name: x-ms-user-identity
           in: header
@@ -46076,7 +46085,8 @@ components:
         Foundry records the agent definition to light up observability experiences (traces, evaluations)
         over customer-emitted OpenTelemetry data. When `invocation` is provided, Foundry can also call the agent's
         endpoint, for example to run evaluations against it. Declared `protocol_versions` select the hosted-agent
-        ingress contracts exposed by Foundry. Foundry never hosts the external runtime.
+        ingress contracts exposed by Foundry. External agents do not use Foundry-managed sessions, and Foundry
+        never hosts the external runtime.
     ExternalAgentInvocationConfiguration:
       type: object
       required:

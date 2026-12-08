@@ -3074,7 +3074,7 @@
       "post": {
         "operationId": "AgentInvocations_createAgentInvocation",
         "summary": "Create an agent invocation",
-        "description": "Creates an invocation for the specified agent version.",
+        "description": "Creates an invocation for the specified agent version.\nExternal agents do not support Foundry-managed sessions. Requests that supply the\n`agent_session_id` query parameter or the `x-agent-session-id` or `x-ms-session-id`\nheader are rejected with HTTP 400 before the outbound call. The `x-agent-session-id`\nresponse header is not returned for external agents.",
         "parameters": [
           {
             "name": "agent_name",
@@ -3089,7 +3089,7 @@
             "name": "agent_session_id",
             "in": "query",
             "required": false,
-            "description": "Optional session ID returned by the session CRUD APIs to reuse an existing sandbox. If not provided, a new session ID will be auto-generated.",
+            "description": "Optional hosted-agent session ID returned by the session CRUD APIs to reuse an existing sandbox. If not provided for a hosted agent, a new session ID is auto-generated. Not supported for external agents.",
             "schema": {
               "type": "string"
             },
@@ -3127,8 +3127,8 @@
                 }
               },
               "x-agent-session-id": {
-                "required": true,
-                "description": "Session ID for this invocation. Returns the provided session ID or an auto-generated one if not provided in the request.",
+                "required": false,
+                "description": "Session ID for a hosted agent invocation: the provided ID or an auto-generated one. Not returned for external agents.",
                 "schema": {
                   "type": "string"
                 }
@@ -3508,7 +3508,7 @@
       "post": {
         "operationId": "createAgentResponse",
         "summary": "Create an agent response",
-        "description": "Creates a response using the specified agent.\nStreaming is not supported for external agents in Phase 1.",
+        "description": "Creates a response using the specified agent.\nStreaming is not supported for external agents in Phase 1.\nExternal agents do not support Foundry-managed sessions. Requests that supply the\n`agent_session_id` query parameter or the `x-agent-session-id` or `x-ms-session-id`\nheader are rejected with HTTP 400 before the outbound call. The `x-agent-session-id`\nresponse header is not returned for external agents.",
         "parameters": [
           {
             "name": "x-ms-user-identity",
@@ -47460,7 +47460,7 @@
             "$ref": "#/components/schemas/AgentDefinition"
           }
         ],
-        "description": "The external agent definition. Represents a third-party agent hosted outside Foundry (for example, on GCP or AWS).\nFoundry records the agent definition to light up observability experiences (traces, evaluations)\nover customer-emitted OpenTelemetry data. When `invocation` is provided, Foundry can also call the agent's\nendpoint, for example to run evaluations against it. Declared `protocol_versions` select the hosted-agent\ningress contracts exposed by Foundry. Foundry never hosts the external runtime."
+        "description": "The external agent definition. Represents a third-party agent hosted outside Foundry (for example, on GCP or AWS).\nFoundry records the agent definition to light up observability experiences (traces, evaluations)\nover customer-emitted OpenTelemetry data. When `invocation` is provided, Foundry can also call the agent's\nendpoint, for example to run evaluations against it. Declared `protocol_versions` select the hosted-agent\ningress contracts exposed by Foundry. External agents do not use Foundry-managed sessions, and Foundry\nnever hosts the external runtime."
       },
       "ExternalAgentInvocationConfiguration": {
         "type": "object",

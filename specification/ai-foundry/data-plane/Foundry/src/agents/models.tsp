@@ -664,7 +664,8 @@ namespace Azure.AI.Projects {
     Foundry records the agent definition to light up observability experiences (traces, evaluations)
     over customer-emitted OpenTelemetry data. When `invocation` is provided, Foundry can also call the agent's
     endpoint, for example to run evaluations against it. Declared `protocol_versions` select the hosted-agent
-    ingress contracts exposed by Foundry. Foundry never hosts the external runtime.
+    ingress contracts exposed by Foundry. External agents do not use Foundry-managed sessions, and Foundry
+    never hosts the external runtime.
     """)
   model ExternalAgentDefinition extends AgentDefinition {
     kind: AgentKind.external;

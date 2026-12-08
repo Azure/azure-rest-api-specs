@@ -14,6 +14,10 @@ interface AgentResponses {
   /**
    * Creates a response using the specified agent.
    * Streaming is not supported for external agents in Phase 1.
+   * External agents do not support Foundry-managed sessions. Requests that supply the
+   * `agent_session_id` query parameter or the `x-agent-session-id` or `x-ms-session-id`
+   * header are rejected with HTTP 400 before the outbound call. The `x-agent-session-id`
+   * response header is not returned for external agents.
    */
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Intentionally combining response schemas for documentation support."
   @summary("Create an agent response")
