@@ -36,21 +36,24 @@ describe("findLatestWorkflowRun", () => {
       [
         {
           id: 1,
+          workflow_id: 1,
+          run_number: 1,
           name: "Swagger Avocado - Analyze Code",
           created_at: "2026-01-01T00:00:00Z",
-          updated_at: "2026-01-01T00:00:00Z",
         },
         {
           id: 2,
+          workflow_id: 1,
+          run_number: 2,
           name: "[TEST-IGNORE] Swagger Avocado - Analyze Code",
           created_at: "2026-01-02T00:00:00Z",
-          updated_at: "2026-01-02T00:00:00Z",
         },
         {
           id: 3,
+          workflow_id: 2,
+          run_number: 1,
           name: "Unrelated Workflow",
           created_at: "2026-01-03T00:00:00Z",
-          updated_at: "2026-01-03T00:00:00Z",
         },
       ],
       "Swagger Avocado - Analyze Code",
@@ -63,16 +66,17 @@ describe("findLatestWorkflowRun", () => {
       [
         {
           id: 1,
+          workflow_id: 1,
+          run_number: 1,
           name: "Swagger LintDiff - Analyze Code",
           created_at: "2026-01-01T00:00:00Z",
-          updated_at: "2026-01-03T00:00:00Z",
-          run_attempt: 2,
         },
         {
           id: 2,
+          workflow_id: 1,
+          run_number: 2,
           name: "Swagger LintDiff - Analyze Code",
           created_at: "2026-01-02T00:00:00Z",
-          updated_at: "2026-01-02T00:00:00Z",
         },
       ],
       "Swagger LintDiff - Analyze Code",
@@ -81,16 +85,20 @@ describe("findLatestWorkflowRun", () => {
     expect(latest?.id).toBe(2);
   });
 
-  it("returns no run when matching runs have an ambiguous creation time", () => {
+  it("leaves a tie between different workflows unresolved", () => {
     const latest = findLatestWorkflowRun(
       [
         {
           id: 1,
+          workflow_id: 1,
+          run_number: 4,
           name: "Swagger LintDiff - Analyze Code",
           created_at: "2026-01-01T00:00:00Z",
         },
         {
           id: 2,
+          workflow_id: 2,
+          run_number: 9,
           name: "Swagger LintDiff - Analyze Code",
           created_at: "2026-01-01T00:00:00Z",
         },
@@ -297,41 +305,41 @@ describe("syncMonitoredStatuses", () => {
     },
   );
 
-  it("keeps status pending when matching runs cannot be ordered", async () => {
+  it("uses the later run number when same-workflow runs share a creation time", async () => {
     const result = await sync({
       target_url: "https://test.com/set_status_url",
       checks: [AVOCADO_CHECK],
       workflowRuns: [
         {
           id: 42,
+          workflow_id: 1,
+          run_number: 42,
           name: "Swagger Avocado - Analyze Code",
           status: CheckStatus.COMPLETED,
           conclusion: CheckConclusion.SUCCESS,
           created_at: "2026-01-01T00:00:00Z",
-          updated_at: "2026-01-01T00:00:00Z",
           html_url: "https://test.com/run-42",
         },
         {
           id: 43,
+          workflow_id: 1,
+          run_number: 43,
           name: "Swagger Avocado - Analyze Code",
           status: CheckStatus.COMPLETED,
           conclusion: CheckConclusion.FAILURE,
           created_at: "2026-01-01T00:00:00Z",
-          updated_at: "2026-01-02T00:00:00Z",
           html_url: "https://test.com/run-43",
         },
       ],
+      artifactsByRun: { 43: ["job-summary"] },
     });
 
-    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({
-        state: CommitStatusState.PENDING,
+        state: CommitStatusState.FAILURE,
         context: "Swagger Avocado",
-        target_url: "https://test.com/set_status_url",
+        target_url: "https://test.com/run-43",
       }),
-    );
-    expect(core.info).toHaveBeenCalledWith(
-      "Could not identify a unique latest run for 'Swagger Avocado - Analyze Code'; keeping its status pending.",
     );
     expect(result).toEqual({ armSignoffRecheckNeeded: true, errors: [] });
   });

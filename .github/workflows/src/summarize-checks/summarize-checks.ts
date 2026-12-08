@@ -636,7 +636,26 @@ export async function summarizeChecksImpl(
           throw error;
         }
 
-        const refreshedLabels = await getExistingLabels(github, owner, repo, issue_number);
+        const refreshedPr = (
+          await github.rest.pulls.get({ owner, repo, pull_number: issue_number })
+        ).data;
+        if (refreshedPr.state !== undefined && refreshedPr.state !== "open") {
+          core.info(`Skipping summary for closed PR #${issue_number} (${refreshedPr.state}).`);
+          return;
+        }
+        if (
+          refreshedPr.head.sha !== pr.head.sha ||
+          (refreshedPr.draft ?? false) !== (pr.draft ?? false) ||
+          refreshedPr.base.ref !== pr.base.ref ||
+          refreshedPr.base.repo.id !== pr.base.repo.id
+        ) {
+          core.info(
+            `Skipping summary for PR #${issue_number}; its state changed during label update.`,
+          );
+          return;
+        }
+
+        const refreshedLabels = getLabelNames(refreshedPr);
         if (refreshedLabels.includes(label)) {
           throw error;
         }
@@ -645,9 +664,9 @@ export async function summarizeChecksImpl(
             "recalculating pending label changes.",
         );
         labelNames = refreshedLabels;
+        labelContext = updateLabels(labelNames, impactAssessment, reviewContext);
       }
       processedRemovals.add(label);
-      labelContext = updateLabels(labelNames, impactAssessment, reviewContext);
     }
 
     if (labelContext.toAdd.size > 0) {
@@ -782,21 +801,6 @@ export async function updateCommitStatus(
 
 function getLabelNames(pr: PullRequestSnapshot): string[] {
   return pr.labels.map((label) => (typeof label === "string" ? label : label.name));
-}
-
-async function getExistingLabels(
-  github: GitHub,
-  owner: string,
-  repo: string,
-  issue_number: number,
-): Promise<string[]> {
-  const labels = await github.paginate(github.rest.issues.listLabelsOnIssue, {
-    owner,
-    repo,
-    issue_number,
-    per_page: PER_PAGE_MAX,
-  });
-  return labels.map((label) => label.name);
 }
 
 // #endregion

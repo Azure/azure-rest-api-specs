@@ -21,6 +21,24 @@ export type CheckRunData = import("../../src/summarize-checks/summarize-checks.t
 
 const mockCore = createMockCore();
 const WORKFLOW_URL = "http://github.com/a/fake/workflowrun/url";
+const workflowRunHeadIdentity = {
+  head_branch: "main",
+  head_repository: {
+    id: 1234,
+    name: "azure-rest-api-specs",
+    owner: { login: "Azure" },
+  },
+};
+const workflowRunRepository = {
+  id: 1234,
+  name: "azure-rest-api-specs",
+  owner: { login: "Azure" },
+};
+const workflowRunPullRequest = {
+  number: 123,
+  base: { repo: { id: 1234 } },
+  head: { ref: "main", repo: { id: 1234 } },
+};
 
 describe("private fork pull requests", () => {
   async function summarizeSource(isPrivate: boolean, isFork: boolean) {
@@ -251,36 +269,63 @@ describe("ARM review label handoff", () => {
       expect(core.setOutput).not.toHaveBeenCalledWith("arm_review_ready", true);
     });
 
-    it("reconciles labels when a concurrent update already removed one", async () => {
+    it("replans labels after another update removed the label and signed off", async () => {
       const currentLabels = ["ARMReview", "NotReadyForARMReview"];
-      const { github, core, run } = createSummary(currentLabels);
-      github.rest.issues.listLabelsOnIssue.mockResolvedValueOnce({
-        data: [{ name: "ARMReview" }],
-      });
+      const { github, run } = createSummary(currentLabels);
+      github.rest.pulls.get
+        .mockResolvedValueOnce({
+          data: {
+            state: "open",
+            head: { sha: fullGitSha },
+            base: { ref: "main", repo: { id: 1, private: false } },
+            draft: false,
+            labels: currentLabels.map((name) => ({ name })),
+          },
+        })
+        .mockResolvedValueOnce({
+          data: {
+            state: "open",
+            head: { sha: fullGitSha },
+            base: { ref: "main", repo: { id: 1, private: false } },
+            draft: false,
+            labels: [{ name: "ARMReview" }, { name: "ARMSignedOff" }],
+          },
+        });
       github.rest.issues.removeLabel.mockRejectedValueOnce(
         Object.assign(new Error("Label not found"), { status: 404 }),
       );
 
       await run();
 
-      expect(github.rest.issues.listLabelsOnIssue).toHaveBeenCalledTimes(1);
-      expect(github.rest.issues.addLabels.mock.calls[0][0]).toHaveProperty(
-        "labels",
-        expect.arrayContaining(["WaitForARMFeedback"]),
-      );
-      expect(github.rest.issues.createComment).toHaveBeenCalledTimes(1);
-      expect(github.rest.repos.createCommitStatus).toHaveBeenCalled();
-      expect(core.warning).toHaveBeenCalledWith(
-        "Label 'NotReadyForARMReview' was already absent from Azure/azure-rest-api-specs#123; recalculating pending label changes.",
-      );
+      expect(github.rest.pulls.get).toHaveBeenCalledTimes(2);
+      const addLabelsCalls = github.rest.issues.addLabels.mock.calls as Array<
+        [{ labels: string[] }]
+      >;
+      expect(addLabelsCalls.flatMap(([{ labels }]) => labels)).not.toContain("WaitForARMFeedback");
     });
 
     it("preserves a label-removal 404 when a fresh read still shows the label", async () => {
       const currentLabels = ["ARMReview", "NotReadyForARMReview"];
       const { github, run } = createSummary(currentLabels);
-      github.rest.issues.listLabelsOnIssue
-        .mockResolvedValueOnce({ data: currentLabels.map((name) => ({ name })) })
-        .mockResolvedValueOnce({ data: currentLabels.map((name) => ({ name })) });
+      github.rest.pulls.get
+        .mockResolvedValueOnce({
+          data: {
+            state: "open",
+            head: { sha: fullGitSha },
+            base: { ref: "main", repo: { id: 1, private: false } },
+            draft: false,
+            labels: currentLabels.map((name) => ({ name })),
+          },
+        })
+        .mockResolvedValueOnce({
+          data: {
+            state: "open",
+            head: { sha: fullGitSha },
+            base: { ref: "main", repo: { id: 1, private: false } },
+            draft: false,
+            labels: currentLabels.map((name) => ({ name })),
+          },
+        });
       github.rest.issues.removeLabel.mockRejectedValueOnce(
         Object.assign(new Error("Label not found"), { status: 404 }),
       );
@@ -288,6 +333,39 @@ describe("ARM review label handoff", () => {
       await expect(run()).rejects.toThrow("Label not found");
       expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
       expect(github.rest.issues.createComment).not.toHaveBeenCalled();
+    });
+
+    it("skips stale summary writes when the PR changes during label recovery", async () => {
+      const currentLabels = ["ARMReview", "NotReadyForARMReview"];
+      const { github, run } = createSummary(currentLabels);
+      github.rest.pulls.get
+        .mockResolvedValueOnce({
+          data: {
+            state: "open",
+            head: { sha: fullGitSha },
+            base: { ref: "main", repo: { id: 1, private: false } },
+            draft: false,
+            labels: currentLabels.map((name) => ({ name })),
+          },
+        })
+        .mockResolvedValueOnce({
+          data: {
+            state: "open",
+            head: { sha: fullGitSha },
+            base: { ref: "main", repo: { id: 1, private: false } },
+            draft: true,
+            labels: [{ name: "ARMReview" }],
+          },
+        });
+      github.rest.issues.removeLabel.mockRejectedValueOnce(
+        Object.assign(new Error("Label not found"), { status: 404 }),
+      );
+
+      await run();
+
+      expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+      expect(github.rest.issues.createComment).not.toHaveBeenCalled();
+      expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
     });
 
     it("uses live PR state instead of the draft and branch snapshot in a legacy artifact", async () => {
@@ -497,7 +575,9 @@ describe("ARM review label handoff", () => {
               event: "pull_request",
               head_sha: fullGitSha,
               conclusion: "success",
-              repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+              ...workflowRunHeadIdentity,
+              repository: workflowRunRepository,
+              pull_requests: [workflowRunPullRequest],
             },
           },
         } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
@@ -537,8 +617,9 @@ describe("ARM review label handoff", () => {
             event: "pull_request",
             head_sha: fullGitSha,
             conclusion: "success",
-            pull_requests: [{ number: 123 }],
-            repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+            ...workflowRunHeadIdentity,
+            pull_requests: [workflowRunPullRequest],
+            repository: workflowRunRepository,
           },
         },
       } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
@@ -569,8 +650,9 @@ describe("ARM review label handoff", () => {
             event: "pull_request",
             head_sha: fullGitSha,
             conclusion: "success",
-            pull_requests: [{ number: 123 }],
-            repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+            ...workflowRunHeadIdentity,
+            pull_requests: [workflowRunPullRequest],
+            repository: workflowRunRepository,
           },
         },
       } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
@@ -666,8 +748,9 @@ describe("ARM review label handoff", () => {
             event: "pull_request",
             head_sha: fullGitSha,
             conclusion: "success",
-            pull_requests: [{ number: 123 }],
-            repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+            ...workflowRunHeadIdentity,
+            pull_requests: [workflowRunPullRequest],
+            repository: workflowRunRepository,
           },
         },
       } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
@@ -694,8 +777,9 @@ describe("ARM review label handoff", () => {
             event: "pull_request",
             head_sha: fullGitSha,
             conclusion: "success",
-            pull_requests: [{ number: 123 }],
-            repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+            ...workflowRunHeadIdentity,
+            pull_requests: [workflowRunPullRequest],
+            repository: workflowRunRepository,
           },
         },
       } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
@@ -806,8 +890,9 @@ describe("ARM review label handoff", () => {
             event: "pull_request",
             head_sha: fullGitSha,
             conclusion: "cancelled",
-            pull_requests: [{ number: 123 }],
-            repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+            ...workflowRunHeadIdentity,
+            pull_requests: [workflowRunPullRequest],
+            repository: workflowRunRepository,
           },
         },
       } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
@@ -898,8 +983,9 @@ describe("ARM review label handoff", () => {
             event: "pull_request",
             head_sha: fullGitSha,
             conclusion: "success",
-            pull_requests: [{ number: 123 }],
-            repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+            ...workflowRunHeadIdentity,
+            pull_requests: [workflowRunPullRequest],
+            repository: workflowRunRepository,
           },
         },
       } as unknown as Parameters<typeof summarizeChecks>[0]["context"];

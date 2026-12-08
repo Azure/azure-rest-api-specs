@@ -100,13 +100,17 @@ export function matchesWorkflowName(
 }
 
 /**
- * Returns the uniquely newest workflow run matching `expectedWorkflowName` by event creation time.
+ * Returns the newest matching run by creation time, using run number to break same-workflow ties.
  * Completion and rerun updates do not make an older workflow run newer.
  */
-export function findLatestWorkflowRun<T extends { name?: string | null; created_at: string }>(
-  workflowRuns: readonly T[],
-  expectedWorkflowName: string,
-): T | undefined {
+export function findLatestWorkflowRun<
+  T extends {
+    name?: string | null;
+    created_at: string;
+    workflow_id: number;
+    run_number: number;
+  },
+>(workflowRuns: readonly T[], expectedWorkflowName: string): T | undefined {
   const matchingRuns = workflowRuns.filter((wf) =>
     matchesWorkflowName(wf.name, expectedWorkflowName),
   );
@@ -115,16 +119,22 @@ export function findLatestWorkflowRun<T extends { name?: string | null; created_
     return matchingRuns[0];
   }
 
-  const creationTimes = matchingRuns.map((run) => Date.parse(run.created_at));
-  if (creationTimes.some((time) => Number.isNaN(time))) {
-    return undefined;
-  }
-
-  const latestCreationTime = Math.max(...creationTimes);
+  const latestCreationTime = Math.max(...matchingRuns.map((run) => Date.parse(run.created_at)));
   const latestRuns = matchingRuns.filter(
     (run) => Date.parse(run.created_at) === latestCreationTime,
   );
-  return latestRuns.length === 1 ? latestRuns[0] : undefined;
+  if (latestRuns.length === 1) {
+    return latestRuns[0];
+  }
+
+  const workflowId = latestRuns[0]?.workflow_id;
+  if (workflowId === undefined || latestRuns.some((run) => run.workflow_id !== workflowId)) {
+    return undefined;
+  }
+
+  const latestRunNumber = Math.max(...latestRuns.map((run) => run.run_number));
+  const newestRuns = latestRuns.filter((run) => run.run_number === latestRunNumber);
+  return newestRuns.length === 1 ? newestRuns[0] : undefined;
 }
 
 /**
