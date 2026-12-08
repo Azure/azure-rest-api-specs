@@ -67,68 +67,35 @@ model NamespaceMigrationProperties {
 }
 
 /**
- * The replication lag of a namespace migration for a single target.
+ * The replication lag details for a namespace migration.
  */
 @added(Versions.v2026_09_01_preview)
-model NamespaceMigrationReplicationLag {
+model NamespaceMigrationReplicationLags {
   /**
-   * Fully qualified resource ID of the replication lag.
+   * The replication lag properties.
    */
-  @visibility(Lifecycle.Read)
-  id?: string;
-
-  /**
-   * The name of the migration target the replication lag is reported for.
-   */
-  @visibility(Lifecycle.Read)
-  name?: string;
-
-  /**
-   * The type of the resource.
-   */
-  @visibility(Lifecycle.Read)
-  type?: string;
-
-  /**
-   * The properties of the replication lag.
-   */
-  @visibility(Lifecycle.Read)
-  properties?: NamespaceMigrationReplicationLagProperties;
+  properties?: ReplicationLagProperties;
 }
 
 /**
- * The properties of the replication lag of a namespace migration for a single target.
+ * The properties describing replication lag during a namespace migration.
  */
 @added(Versions.v2026_09_01_preview)
-model NamespaceMigrationReplicationLagProperties {
+model ReplicationLagProperties {
   /**
-   * The descriptions of the counters reported in the replication lag.
+   * The descriptions of the counters reported in the replication lags.
    */
   @visibility(Lifecycle.Read)
   @identifiers(#["name"])
   counterDescriptions?: ReplicationLagCounter[];
 
   /**
-   * The counter values aggregated at the target level.
-   */
-  @visibility(Lifecycle.Read)
-  @identifiers(#["counterName"])
-  values?: ReplicaLagValue[];
-
-  /**
-   * Further breakdowns of the replication lag for the target.
+   * The replication lag information, broken down by target.
    */
   @visibility(Lifecycle.Read)
   @identifiers(#["name"])
-  breakdowns?: ReplicaLagInfo[];
+  replicationLags?: ReplicaLagInfo[];
 }
-
-/**
- * The replication lags of a namespace migration.
- */
-@added(Versions.v2026_09_01_preview)
-model NamespaceMigrationReplicationLagListResult
-  is Azure.Core.Page<NamespaceMigrationReplicationLag>;
 
 @added(Versions.v2026_09_01_preview)
 @armResourceOperations
@@ -175,7 +142,7 @@ interface NamespaceMigrations {
   getSkuMigrationReplicationLags is ArmResourceActionSync<
     EHNamespace,
     void,
-    NamespaceMigrationReplicationLagListResult,
+    NamespaceMigrationReplicationLags,
     Error = ErrorResponse
   >;
 }

@@ -4964,7 +4964,7 @@
           "200": {
             "description": "Azure operation completed successfully.",
             "schema": {
-              "$ref": "#/definitions/NamespaceMigrationReplicationLagListResult"
+              "$ref": "#/definitions/NamespaceMigrationReplicationLags"
             }
           },
           "default": {
@@ -8182,92 +8182,6 @@
         }
       }
     },
-    "NamespaceMigrationReplicationLag": {
-      "type": "object",
-      "description": "The replication lag of a namespace migration for a single target.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Fully qualified resource ID of the replication lag.",
-          "readOnly": true
-        },
-        "name": {
-          "type": "string",
-          "description": "The name of the migration target the replication lag is reported for.",
-          "readOnly": true
-        },
-        "type": {
-          "type": "string",
-          "description": "The type of the resource.",
-          "readOnly": true
-        },
-        "properties": {
-          "$ref": "#/definitions/NamespaceMigrationReplicationLagProperties",
-          "description": "The properties of the replication lag.",
-          "readOnly": true
-        }
-      }
-    },
-    "NamespaceMigrationReplicationLagListResult": {
-      "type": "object",
-      "description": "The response of a NamespaceMigrationReplicationLag list operation.",
-      "properties": {
-        "value": {
-          "type": "array",
-          "description": "The NamespaceMigrationReplicationLag items on this page",
-          "items": {
-            "$ref": "#/definitions/NamespaceMigrationReplicationLag"
-          }
-        },
-        "nextLink": {
-          "type": "string",
-          "format": "uri",
-          "description": "The link to the next page of items"
-        }
-      },
-      "required": [
-        "value"
-      ]
-    },
-    "NamespaceMigrationReplicationLagProperties": {
-      "type": "object",
-      "description": "The properties of the replication lag of a namespace migration for a single target.",
-      "properties": {
-        "counterDescriptions": {
-          "type": "array",
-          "readOnly": true,
-          "description": "The descriptions of the counters reported in the replication lag.",
-          "items": {
-            "$ref": "#/definitions/ReplicationLagCounter"
-          },
-          "x-ms-identifiers": [
-            "name"
-          ]
-        },
-        "values": {
-          "type": "array",
-          "readOnly": true,
-          "description": "The counter values aggregated at the target level.",
-          "items": {
-            "$ref": "#/definitions/ReplicaLagValue"
-          },
-          "x-ms-identifiers": [
-            "counterName"
-          ]
-        },
-        "breakdowns": {
-          "type": "array",
-          "readOnly": true,
-          "description": "Further breakdowns of the replication lag for the target.",
-          "items": {
-            "$ref": "#/definitions/ReplicaLagInfo"
-          },
-          "x-ms-identifiers": [
-            "name"
-          ]
-        }
-      }
-    },
     "ReplicationLagCounter": {
       "type": "object",
       "description": "A description of a replication lag counter.",
@@ -8398,6 +8312,45 @@
         "migration": {
           "$ref": "#/definitions/NamespaceMigrationDetails",
           "description": "The migration settings."
+        }
+      }
+    },
+    "NamespaceMigrationReplicationLags": {
+      "type": "object",
+      "description": "The replication lag details for a namespace migration.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/ReplicationLagProperties",
+          "description": "The replication lag properties.",
+          "x-ms-client-flatten": true
+        }
+      }
+    },
+    "ReplicationLagProperties": {
+      "type": "object",
+      "description": "The properties describing replication lag during a namespace migration.",
+      "properties": {
+        "counterDescriptions": {
+          "type": "array",
+          "readOnly": true,
+          "description": "The descriptions of the counters reported in the replication lags.",
+          "items": {
+            "$ref": "#/definitions/ReplicationLagCounter"
+          },
+          "x-ms-identifiers": [
+            "name"
+          ]
+        },
+        "replicationLags": {
+          "type": "array",
+          "readOnly": true,
+          "description": "The replication lag information, broken down by target.",
+          "items": {
+            "$ref": "#/definitions/ReplicaLagInfo"
+          },
+          "x-ms-identifiers": [
+            "name"
+          ]
         }
       }
     },

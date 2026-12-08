@@ -8,19 +8,17 @@
   "responses": {
     "200": {
       "body": {
-        "value": [
-          {
-            "id": "/subscriptions/SampleSubscription/resourceGroups/ResurceGroupSample/providers/Microsoft.EventHub/namespaces/sdk-Namespace-8980/migrations/sku/replicationLags/eastus",
-            "name": "eastus",
-            "type": "Microsoft.EventHub/namespaces/migrations/replicationLags",
-            "properties": {
-              "counterDescriptions": [
-                {
-                  "name": "ReplicationLag",
-                  "aggregationType": "Max",
-                  "description": "Maximum replication lag across replicas"
-                }
-              ],
+        "properties": {
+          "counterDescriptions": [
+            {
+              "name": "ReplicationLag",
+              "aggregationType": "Max",
+              "description": "Maximum replication lag across replicas"
+            }
+          ],
+          "replicationLags": [
+            {
+              "name": "eastus",
               "values": [
                 {
                   "counterName": "ReplicationLag",
@@ -39,8 +37,8 @@
                 }
               ]
             }
-          }
-        ]
+          ]
+        }
       }
     }
   },
