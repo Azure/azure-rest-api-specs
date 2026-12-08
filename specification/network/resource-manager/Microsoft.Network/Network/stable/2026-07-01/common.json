@@ -6349,6 +6349,30 @@
         ]
       }
     },
+    "NspCreateMode": {
+      "type": "string",
+      "description": "The creation mode of a network security perimeter.",
+      "enum": [
+        "Default",
+        "GeoLinkedPerimeter"
+      ],
+      "x-ms-enum": {
+        "name": "NspCreateMode",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Default",
+            "value": "Default",
+            "description": "Creates an independent network security perimeter."
+          },
+          {
+            "name": "GeoLinkedPerimeter",
+            "value": "GeoLinkedPerimeter",
+            "description": "Creates a network security perimeter linked to a source perimeter in another region."
+          }
+        ]
+      }
+    },
     "NspLinkProvisioningState": {
       "type": "string",
       "description": "The current provisioning state of NSP Link/LinkReference.",
@@ -6410,7 +6434,8 @@
         "Approved",
         "Pending",
         "Rejected",
-        "Disconnected"
+        "Disconnected",
+        "Dormant"
       ],
       "x-ms-enum": {
         "name": "NspLinkStatus",
@@ -6435,6 +6460,11 @@
             "name": "Disconnected",
             "value": "Disconnected",
             "description": "Disconnected"
+          },
+          {
+            "name": "Dormant",
+            "value": "Dormant",
+            "description": "A service-managed link reference reserved for a future geo-linked perimeter. Returned only for link references."
           }
         ]
       }

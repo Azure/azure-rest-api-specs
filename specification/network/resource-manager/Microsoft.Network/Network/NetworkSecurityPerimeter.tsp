@@ -2,6 +2,7 @@ import "@azure-tools/typespec-azure-core";
 import "@azure-tools/typespec-azure-resource-manager";
 import "@typespec/openapi";
 import "@typespec/rest";
+import "@typespec/versioning";
 import "./models.tsp";
 import "./shared-models.tsp";
 
@@ -9,6 +10,7 @@ using TypeSpec.Rest;
 using Azure.ResourceManager;
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
+using TypeSpec.Versioning;
 
 namespace Microsoft.Network;
 /**
@@ -41,8 +43,46 @@ interface NetworkSecurityPerimeters {
   /**
    * Creates or updates a Network Security Perimeter.
    */
-  createOrUpdate is ArmResourceCreateOrReplaceSync<
+  @removed(Versions.v2026_07_01)
+  @renamedFrom(Versions.v2026_07_01, "createOrUpdate")
+  @sharedRoute
+  createOrUpdateSync is ArmResourceCreateOrReplaceSync<
     NetworkSecurityPerimeter,
+    Error = CloudError
+  >;
+
+  /**
+   * Creates or updates a Network Security Perimeter.
+   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "The service returns 202 Accepted while initializing a network security perimeter for geo-linking."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "The service includes the network security perimeter in its 202 Accepted response."
+  @added(Versions.v2026_07_01)
+  @sharedRoute
+  @Azure.Core.useFinalStateVia("azure-async-operation")
+  createOrUpdate is ArmResourceCreateOrReplaceAsync<
+    NetworkSecurityPerimeter,
+    Response =
+      | ArmResourceUpdatedResponse<NetworkSecurityPerimeter>
+      | ArmResourceCreatedSyncResponse<NetworkSecurityPerimeter>
+      | {
+          ...ArmAcceptedLroResponse<
+            "Network security perimeter creation accepted.",
+            ArmAsyncOperationHeader<FinalResult = NetworkSecurityPerimeter> &
+              Azure.Core.Foundations.RetryAfterHeader
+          >;
+
+          /**
+           * The URL where the status of the long-running operation can be checked.
+           */
+          @header("Location")
+          location?: string;
+
+          /**
+           * The network security perimeter being created.
+           */
+          @bodyRoot
+          body: NetworkSecurityPerimeter;
+        },
     Error = CloudError
   >;
 
@@ -134,6 +174,10 @@ interface NetworkSecurityPerimeters {
 @@doc(
   NetworkSecurityPerimeter.properties,
   "The network security perimeter properties"
+);
+@@doc(
+  NetworkSecurityPerimeters.createOrUpdateSync::parameters.resource,
+  "Parameter supplied to create or update the network security perimeter."
 );
 @@doc(
   NetworkSecurityPerimeters.createOrUpdate::parameters.resource,

@@ -411,6 +411,27 @@
               "$ref": "#/definitions/NetworkSecurityPerimeter"
             }
           },
+          "202": {
+            "description": "The request has been accepted for processing, but processing has not yet completed.",
+            "schema": {
+              "$ref": "#/definitions/NetworkSecurityPerimeter"
+            },
+            "headers": {
+              "Azure-AsyncOperation": {
+                "type": "string",
+                "description": "A link to the status monitor"
+              },
+              "Location": {
+                "type": "string",
+                "description": "The URL where the status of the long-running operation can be checked."
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
+            }
+          },
           "default": {
             "description": "An unexpected error response.",
             "schema": {
@@ -419,10 +440,18 @@
           }
         },
         "x-ms-examples": {
+          "Create a geo-linked Network Security Perimeter": {
+            "$ref": "./examples/NetworkSecurityPerimeterPutGeoLinked.json"
+          },
           "Put Network Security Perimeter": {
             "$ref": "./examples/NetworkSecurityPerimeterPut.json"
           }
-        }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "azure-async-operation",
+          "final-state-schema": "#/definitions/NetworkSecurityPerimeter"
+        },
+        "x-ms-long-running-operation": true
       },
       "patch": {
         "operationId": "NetworkSecurityPerimeters_Patch",
@@ -2268,6 +2297,22 @@
           "type": "string",
           "description": "perimeter guid of the network security perimeter.",
           "readOnly": true
+        },
+        "createMode": {
+          "$ref": "./common.json#/definitions/NspCreateMode",
+          "description": "The perimeter creation mode. When omitted, an independent perimeter is created. This property cannot be changed after creation.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        },
+        "remotePerimeterId": {
+          "type": "string",
+          "description": "The resource ID of the source network security perimeter in another region. Required when createMode is GeoLinkedPerimeter and empty for an independent perimeter. The source can itself be a geo-linked perimeter. This property cannot be changed after creation.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
         }
       }
     },

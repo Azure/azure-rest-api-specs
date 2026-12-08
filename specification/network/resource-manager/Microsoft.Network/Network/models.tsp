@@ -2933,6 +2933,12 @@ union NspLinkStatus {
    * Disconnected
    */
   Disconnected: "Disconnected",
+
+  /**
+   * A service-managed link reference reserved for a future geo-linked perimeter. Returned only for link references.
+   */
+  @added(Versions.v2026_07_01)
+  Dormant: "Dormant",
 }
 
 /**
@@ -16441,6 +16447,24 @@ model ContainerNetworkInterfaceIpConfigurationPropertiesFormat {
 }
 
 /**
+ * The creation mode of a network security perimeter.
+ */
+@added(Versions.v2026_07_01)
+union NspCreateMode {
+  string,
+
+  /**
+   * Creates an independent network security perimeter.
+   */
+  Default: "Default",
+
+  /**
+   * Creates a network security perimeter linked to a source perimeter in another region.
+   */
+  GeoLinkedPerimeter: "GeoLinkedPerimeter",
+}
+
+/**
  * Properties of network security perimeter.
  */
 @featureFile(Features.networkSecurityPerimeter)
@@ -16456,6 +16480,20 @@ model NetworkSecurityPerimeterProperties {
    */
   @visibility(Lifecycle.Read)
   perimeterGuid?: string;
+
+  /**
+   * The perimeter creation mode. When omitted, an independent perimeter is created. This property cannot be changed after creation.
+   */
+  @added(Versions.v2026_07_01)
+  @visibility(Lifecycle.Read, Lifecycle.Create)
+  createMode?: NspCreateMode;
+
+  /**
+   * The resource ID of the source network security perimeter in another region. Required when createMode is GeoLinkedPerimeter and empty for an independent perimeter. The source can itself be a geo-linked perimeter. This property cannot be changed after creation.
+   */
+  @added(Versions.v2026_07_01)
+  @visibility(Lifecycle.Read, Lifecycle.Create)
+  remotePerimeterId?: string;
 }
 
 /**
