@@ -4736,65 +4736,9 @@
         }
       }
     },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/{migrationName}": {
-      "get": {
-        "operationId": "NamespaceMigrations_Get",
-        "tags": [
-          "NamespaceMigrations"
-        ],
-        "description": "Gets the current status of a namespace migration.",
-        "parameters": [
-          {
-            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
-          },
-          {
-            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
-          },
-          {
-            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ResourceGroupNameParameter"
-          },
-          {
-            "name": "namespaceName",
-            "in": "path",
-            "description": "The Namespace name",
-            "required": true,
-            "type": "string",
-            "minLength": 6,
-            "maxLength": 50,
-            "pattern": "^[a-zA-Z][a-zA-Z0-9-]{6,50}[a-zA-Z0-9]$"
-          },
-          {
-            "name": "migrationName",
-            "in": "path",
-            "required": true,
-            "type": "string",
-            "description": "The migration resource name. Must be 'sku'.",
-            "default": "sku",
-            "pattern": "^sku$"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Azure operation completed successfully.",
-            "schema": {
-              "$ref": "#/definitions/NamespaceMigration"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/ErrorResponse"
-            }
-          }
-        },
-        "x-ms-examples": {
-          "NamespaceMigrationsGet": {
-            "$ref": "./examples/NameSpaces/NamespaceMigrationsGet.json"
-          }
-        }
-      },
-      "put": {
-        "operationId": "NamespaceMigrations_CreateOrUpdate",
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/triggerSkuMigration": {
+      "post": {
+        "operationId": "NamespaceMigrations_TriggerSkuMigration",
         "tags": [
           "NamespaceMigrations"
         ],
@@ -4820,53 +4764,16 @@
             "pattern": "^[a-zA-Z][a-zA-Z0-9-]{6,50}[a-zA-Z0-9]$"
           },
           {
-            "name": "migrationName",
-            "in": "path",
-            "required": true,
-            "type": "string",
-            "description": "The migration resource name. Must be 'sku'.",
-            "default": "sku",
-            "pattern": "^sku$"
-          },
-          {
             "name": "parameters",
             "in": "body",
             "description": "Parameters that describe the target SKU and locations for the namespace migration.",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/NamespaceMigration"
+              "$ref": "#/definitions/NamespaceMigrationConfiguration"
             }
           }
         ],
         "responses": {
-          "200": {
-            "description": "Resource 'NamespaceMigration' update operation succeeded",
-            "schema": {
-              "$ref": "#/definitions/NamespaceMigration"
-            }
-          },
-          "201": {
-            "description": "Resource 'NamespaceMigration' create operation succeeded",
-            "schema": {
-              "$ref": "#/definitions/NamespaceMigration"
-            },
-            "headers": {
-              "Azure-AsyncOperation": {
-                "type": "string",
-                "format": "uri",
-                "description": "A link to the status monitor"
-              },
-              "Location": {
-                "type": "string",
-                "description": "The Location header contains the URL where the status of the long running operation can be checked."
-              },
-              "Retry-After": {
-                "type": "integer",
-                "format": "int32",
-                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
-              }
-            }
-          },
           "202": {
             "description": "Resource operation accepted.",
             "headers": {
@@ -4886,6 +4793,9 @@
               }
             }
           },
+          "204": {
+            "description": "There is no content to send for this request, but the headers may be useful. "
+          },
           "default": {
             "description": "An unexpected error response.",
             "schema": {
@@ -4894,18 +4804,19 @@
           }
         },
         "x-ms-examples": {
-          "NamespaceMigrationsCreateOrUpdate": {
-            "$ref": "./examples/NameSpaces/NamespaceMigrationsCreateOrUpdate.json"
+          "NamespaceMigrationsTriggerSkuMigration": {
+            "$ref": "./examples/NameSpaces/NamespaceMigrationsTriggerSkuMigration.json"
           }
         },
         "x-ms-long-running-operation-options": {
-          "final-state-via": "azure-async-operation",
-          "final-state-schema": "#/definitions/NamespaceMigration"
+          "final-state-via": "azure-async-operation"
         },
         "x-ms-long-running-operation": true
-      },
-      "delete": {
-        "operationId": "NamespaceMigrations_Delete",
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/terminateSkuMigration": {
+      "post": {
+        "operationId": "NamespaceMigrations_TerminateSkuMigration",
         "tags": [
           "NamespaceMigrations"
         ],
@@ -4929,20 +4840,11 @@
             "minLength": 6,
             "maxLength": 50,
             "pattern": "^[a-zA-Z][a-zA-Z0-9-]{6,50}[a-zA-Z0-9]$"
-          },
-          {
-            "name": "migrationName",
-            "in": "path",
-            "required": true,
-            "type": "string",
-            "description": "The migration resource name. Must be 'sku'.",
-            "default": "sku",
-            "pattern": "^sku$"
           }
         ],
         "responses": {
           "202": {
-            "description": "Resource deletion accepted.",
+            "description": "Resource operation accepted.",
             "headers": {
               "Azure-AsyncOperation": {
                 "type": "string",
@@ -4961,7 +4863,7 @@
             }
           },
           "204": {
-            "description": "Resource does not exist."
+            "description": "There is no content to send for this request, but the headers may be useful. "
           },
           "default": {
             "description": "An unexpected error response.",
@@ -4971,21 +4873,70 @@
           }
         },
         "x-ms-examples": {
-          "NamespaceMigrationsDelete": {
-            "$ref": "./examples/NameSpaces/NamespaceMigrationsDelete.json"
+          "NamespaceMigrationsTerminateSkuMigration": {
+            "$ref": "./examples/NameSpaces/NamespaceMigrationsTerminateSkuMigration.json"
           }
         },
         "x-ms-long-running-operation-options": {
-          "final-state-via": "location"
+          "final-state-via": "azure-async-operation"
         },
         "x-ms-long-running-operation": true
       }
     },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/{migrationName}/replicationLags": {
-      "get": {
-        "operationId": "NamespaceMigrationReplicationLags_List",
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/getSkuMigrationStatus": {
+      "post": {
+        "operationId": "NamespaceMigrations_GetSkuMigrationStatus",
         "tags": [
-          "NamespaceMigrationReplicationLags"
+          "NamespaceMigrations"
+        ],
+        "description": "Gets the current status of a namespace migration.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "namespaceName",
+            "in": "path",
+            "description": "The Namespace name",
+            "required": true,
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 50,
+            "pattern": "^[a-zA-Z][a-zA-Z0-9-]{6,50}[a-zA-Z0-9]$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/NamespaceMigrationStatus"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "NamespaceMigrationsGetSkuMigrationStatus": {
+            "$ref": "./examples/NameSpaces/NamespaceMigrationsGetSkuMigrationStatus.json"
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/getSkuMigrationReplicationLags": {
+      "post": {
+        "operationId": "NamespaceMigrations_GetSkuMigrationReplicationLags",
+        "tags": [
+          "NamespaceMigrations"
         ],
         "description": "Lists the replication lags for an in-progress namespace migration.",
         "parameters": [
@@ -5007,15 +4958,6 @@
             "minLength": 6,
             "maxLength": 50,
             "pattern": "^[a-zA-Z][a-zA-Z0-9-]{6,50}[a-zA-Z0-9]$"
-          },
-          {
-            "name": "migrationName",
-            "in": "path",
-            "required": true,
-            "type": "string",
-            "description": "The migration resource name. Must be 'sku'.",
-            "default": "sku",
-            "pattern": "^sku$"
           }
         ],
         "responses": {
@@ -5033,79 +4975,8 @@
           }
         },
         "x-ms-examples": {
-          "NamespaceMigrationReplicationLagsList": {
-            "$ref": "./examples/NameSpaces/NamespaceMigrationReplicationLagsList.json"
-          }
-        },
-        "x-ms-pageable": {
-          "nextLinkName": "nextLink"
-        }
-      }
-    },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/migrations/{migrationName}/replicationLags/{replicationLagName}": {
-      "get": {
-        "operationId": "NamespaceMigrationReplicationLags_Get",
-        "tags": [
-          "NamespaceMigrationReplicationLags"
-        ],
-        "description": "Gets the replication lag of a namespace migration for a single target.",
-        "parameters": [
-          {
-            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
-          },
-          {
-            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
-          },
-          {
-            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ResourceGroupNameParameter"
-          },
-          {
-            "name": "namespaceName",
-            "in": "path",
-            "description": "The Namespace name",
-            "required": true,
-            "type": "string",
-            "minLength": 6,
-            "maxLength": 50,
-            "pattern": "^[a-zA-Z][a-zA-Z0-9-]{6,50}[a-zA-Z0-9]$"
-          },
-          {
-            "name": "migrationName",
-            "in": "path",
-            "required": true,
-            "type": "string",
-            "description": "The migration resource name. Must be 'sku'.",
-            "default": "sku",
-            "pattern": "^sku$"
-          },
-          {
-            "name": "replicationLagName",
-            "in": "path",
-            "required": true,
-            "type": "string",
-            "description": "The name of the migration target the replication lag is reported for.",
-            "minLength": 1,
-            "maxLength": 128,
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Azure operation completed successfully.",
-            "schema": {
-              "$ref": "#/definitions/NamespaceMigrationReplicationLag"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/ErrorResponse"
-            }
-          }
-        },
-        "x-ms-examples": {
-          "NamespaceMigrationReplicationLagsGet": {
-            "$ref": "./examples/NameSpaces/NamespaceMigrationReplicationLagsGet.json"
+          "NamespaceMigrationsGetSkuMigrationReplicationLags": {
+            "$ref": "./examples/NameSpaces/NamespaceMigrationsGetSkuMigrationReplicationLags.json"
           }
         }
       }
@@ -8275,14 +8146,24 @@
         ]
       }
     },
-    "NamespaceMigration": {
+    "NamespaceMigrationStatus": {
       "type": "object",
-      "description": "The migration of an Event Hubs namespace to a new SKU.",
+      "description": "The status of the SKU migration of an Event Hubs namespace.",
       "properties": {
-        "properties": {
-          "$ref": "#/definitions/NamespaceMigrationProperties",
-          "description": "The properties of the namespace migration.",
-          "x-ms-client-flatten": true
+        "id": {
+          "type": "string",
+          "description": "Fully qualified resource ID of the migration.",
+          "readOnly": true
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the migration.",
+          "readOnly": true
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of the resource.",
+          "readOnly": true
         },
         "location": {
           "type": "string",
@@ -8293,29 +8174,39 @@
           "$ref": "#/definitions/Sku",
           "description": "The target SKU of the migration.",
           "readOnly": true
+        },
+        "properties": {
+          "$ref": "#/definitions/NamespaceMigrationProperties",
+          "description": "The properties of the namespace migration.",
+          "readOnly": true
         }
-      },
-      "allOf": [
-        {
-          "$ref": "../../../../../../common-types/resource-management/v3/types.json#/definitions/ProxyResource"
-        }
-      ]
+      }
     },
     "NamespaceMigrationReplicationLag": {
       "type": "object",
       "description": "The replication lag of a namespace migration for a single target.",
       "properties": {
+        "id": {
+          "type": "string",
+          "description": "Fully qualified resource ID of the replication lag.",
+          "readOnly": true
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the migration target the replication lag is reported for.",
+          "readOnly": true
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of the resource.",
+          "readOnly": true
+        },
         "properties": {
           "$ref": "#/definitions/NamespaceMigrationReplicationLagProperties",
           "description": "The properties of the replication lag.",
-          "x-ms-client-flatten": true
+          "readOnly": true
         }
-      },
-      "allOf": [
-        {
-          "$ref": "../../../../../../common-types/resource-management/v3/types.json#/definitions/ProxyResource"
-        }
-      ]
+      }
     },
     "NamespaceMigrationReplicationLagListResult": {
       "type": "object",
@@ -8512,28 +8403,11 @@
     },
     "NamespaceMigrationDetails": {
       "type": "object",
-      "description": "The migration settings and status details of a namespace.",
+      "description": "The migration status details of a namespace.",
       "properties": {
-        "targetSku": {
-          "$ref": "#/definitions/MigrationTargetSku",
-          "description": "The target SKU of the migration.",
-          "x-ms-mutability": [
-            "create",
-            "read"
-          ]
-        },
-        "targetCapacity": {
-          "type": "integer",
-          "format": "int32",
-          "description": "The target capacity of the migration. When omitted, Standard to Premium defaults to 1 processing unit, Premium to Dedicated defaults to 1 throughput unit, and Standard to Dedicated preserves the existing throughput units. For Premium targets the value must be one of 1, 2, 4, 6, 8, 10, 12, or 16 processing units.",
-          "x-ms-mutability": [
-            "create",
-            "read"
-          ]
-        },
         "locations": {
           "type": "array",
-          "description": "The list of target locations for the migration. Dedicated locations must also specify clusterArmId.",
+          "description": "The list of target locations for the migration.",
           "items": {
             "$ref": "#/definitions/NamespaceMigrationLocation"
           },
@@ -8564,6 +8438,69 @@
           "$ref": "#/definitions/ReplicaState",
           "description": "The state of the replica in the target location.",
           "readOnly": true
+        }
+      }
+    },
+    "NamespaceMigrationConfiguration": {
+      "type": "object",
+      "description": "Configuration used to trigger a migration of a namespace to a new SKU across one or more target locations.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/NamespaceMigrationConfigurationProperties",
+          "description": "The migration configuration properties.",
+          "x-ms-client-flatten": true
+        }
+      }
+    },
+    "NamespaceMigrationConfigurationProperties": {
+      "type": "object",
+      "description": "The properties of a namespace migration configuration.",
+      "properties": {
+        "migration": {
+          "$ref": "#/definitions/NamespaceMigrationConfigurationDetails",
+          "description": "The migration settings."
+        }
+      }
+    },
+    "NamespaceMigrationConfigurationDetails": {
+      "type": "object",
+      "description": "The migration settings describing the target SKU, capacity and locations.",
+      "properties": {
+        "targetSku": {
+          "$ref": "#/definitions/MigrationTargetSku",
+          "description": "The target SKU of the migration."
+        },
+        "targetCapacity": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The target capacity of the migration. When omitted, Standard to Premium defaults to 1 processing unit, Premium to Dedicated defaults to 1 throughput unit, and Standard to Dedicated preserves the existing throughput units. For Premium targets the value must be one of 1, 2, 4, 6, 8, 10, 12, or 16 processing units."
+        },
+        "locations": {
+          "type": "array",
+          "description": "The list of target locations for the migration. Dedicated locations must also specify clusterArmId.",
+          "items": {
+            "$ref": "#/definitions/NamespaceMigrationLocationInput"
+          },
+          "x-ms-identifiers": [
+            "locationName"
+          ]
+        }
+      },
+      "required": [
+        "targetSku"
+      ]
+    },
+    "NamespaceMigrationLocationInput": {
+      "type": "object",
+      "description": "A target location for a namespace migration.",
+      "properties": {
+        "locationName": {
+          "type": "string",
+          "description": "The name of the target location."
+        },
+        "clusterArmId": {
+          "type": "string",
+          "description": "The ARM ID of the dedicated cluster in the target location. Required when migrating to a Dedicated SKU."
         }
       }
     }

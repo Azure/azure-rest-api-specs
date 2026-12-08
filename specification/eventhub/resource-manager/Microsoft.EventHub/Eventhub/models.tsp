@@ -1969,24 +1969,72 @@ model OperationListResult is Azure.Core.Page<Operation>;
 @@visibility(OperationListResult.value, Lifecycle.Read);
 
 /**
- * The migration settings and status details of a namespace.
+ * Configuration used to trigger a migration of a namespace to a new SKU across one or more target locations.
  */
 @added(Versions.v2026_09_01_preview)
-model NamespaceMigrationDetails {
+model NamespaceMigrationConfiguration {
+  /**
+   * The migration configuration properties.
+   */
+  properties?: NamespaceMigrationConfigurationProperties;
+}
+
+/**
+ * The properties of a namespace migration configuration.
+ */
+@added(Versions.v2026_09_01_preview)
+model NamespaceMigrationConfigurationProperties {
+  /**
+   * The migration settings.
+   */
+  migration?: NamespaceMigrationConfigurationDetails;
+}
+
+/**
+ * The migration settings describing the target SKU, capacity and locations.
+ */
+@added(Versions.v2026_09_01_preview)
+model NamespaceMigrationConfigurationDetails {
   /**
    * The target SKU of the migration.
    */
-  @visibility(Lifecycle.Create, Lifecycle.Read)
-  targetSku?: MigrationTargetSku;
+  targetSku: MigrationTargetSku;
 
   /**
    * The target capacity of the migration. When omitted, Standard to Premium defaults to 1 processing unit, Premium to Dedicated defaults to 1 throughput unit, and Standard to Dedicated preserves the existing throughput units. For Premium targets the value must be one of 1, 2, 4, 6, 8, 10, 12, or 16 processing units.
    */
-  @visibility(Lifecycle.Create, Lifecycle.Read)
   targetCapacity?: int32;
 
   /**
    * The list of target locations for the migration. Dedicated locations must also specify clusterArmId.
+   */
+  @identifiers(#["locationName"])
+  locations?: NamespaceMigrationLocationInput[];
+}
+
+/**
+ * A target location for a namespace migration.
+ */
+@added(Versions.v2026_09_01_preview)
+model NamespaceMigrationLocationInput {
+  /**
+   * The name of the target location.
+   */
+  locationName?: string;
+
+  /**
+   * The ARM ID of the dedicated cluster in the target location. Required when migrating to a Dedicated SKU.
+   */
+  clusterArmId?: string;
+}
+
+/**
+ * The migration status details of a namespace.
+ */
+@added(Versions.v2026_09_01_preview)
+model NamespaceMigrationDetails {
+  /**
+   * The list of target locations for the migration.
    */
   @identifiers(#["locationName"])
   locations?: NamespaceMigrationLocation[];

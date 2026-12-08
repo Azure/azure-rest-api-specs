@@ -9,27 +9,36 @@ using TypeSpec.Rest;
 using Azure.ResourceManager;
 using TypeSpec.Http;
 using TypeSpec.Versioning;
+using Azure.ClientGenerator.Core;
 
 namespace Microsoft.EventHub;
 
 /**
- * The migration of an Event Hubs namespace to a new SKU.
+ * The status of the SKU migration of an Event Hubs namespace.
  */
 @added(Versions.v2026_09_01_preview)
-@parentResource(EHNamespace)
-model NamespaceMigration
-  is Azure.ResourceManager.ProxyResource<NamespaceMigrationProperties> {
-  ...ResourceNameParameter<
-    Resource = NamespaceMigration,
-    KeyName = "migrationName",
-    SegmentName = "migrations",
-    NamePattern = "^sku$"
-  >;
+model NamespaceMigrationStatus {
+  /**
+   * Fully qualified resource ID of the migration.
+   */
+  @visibility(Lifecycle.Read)
+  id?: string;
+
+  /**
+   * The name of the migration.
+   */
+  @visibility(Lifecycle.Read)
+  name?: string;
+
+  /**
+   * The type of the resource.
+   */
+  @visibility(Lifecycle.Read)
+  type?: string;
 
   /**
    * The geo-location where the resource lives
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "The service returns location on the migration status response, and it is required to match the existing namespace contract."
   @visibility(Lifecycle.Read)
   location?: string;
 
@@ -38,12 +47,17 @@ model NamespaceMigration
    */
   @visibility(Lifecycle.Read)
   sku?: Sku;
+
+  /**
+   * The properties of the namespace migration.
+   */
+  @visibility(Lifecycle.Read)
+  properties?: NamespaceMigrationProperties;
 }
 
 /**
  * The properties of a namespace migration.
  */
-#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "The service does not expose a provisioning state for this proxy resource."
 @added(Versions.v2026_09_01_preview)
 model NamespaceMigrationProperties {
   /**
@@ -56,21 +70,35 @@ model NamespaceMigrationProperties {
  * The replication lag of a namespace migration for a single target.
  */
 @added(Versions.v2026_09_01_preview)
-@parentResource(NamespaceMigration)
-model NamespaceMigrationReplicationLag
-  is Azure.ResourceManager.ProxyResource<NamespaceMigrationReplicationLagProperties> {
-  ...ResourceNameParameter<
-    Resource = NamespaceMigrationReplicationLag,
-    KeyName = "replicationLagName",
-    SegmentName = "replicationLags",
-    NamePattern = "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
-  >;
+model NamespaceMigrationReplicationLag {
+  /**
+   * Fully qualified resource ID of the replication lag.
+   */
+  @visibility(Lifecycle.Read)
+  id?: string;
+
+  /**
+   * The name of the migration target the replication lag is reported for.
+   */
+  @visibility(Lifecycle.Read)
+  name?: string;
+
+  /**
+   * The type of the resource.
+   */
+  @visibility(Lifecycle.Read)
+  type?: string;
+
+  /**
+   * The properties of the replication lag.
+   */
+  @visibility(Lifecycle.Read)
+  properties?: NamespaceMigrationReplicationLagProperties;
 }
 
 /**
  * The properties of the replication lag of a namespace migration for a single target.
  */
-#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "The service does not expose a provisioning state for this read-only proxy resource."
 @added(Versions.v2026_09_01_preview)
 model NamespaceMigrationReplicationLagProperties {
   /**
@@ -95,19 +123,23 @@ model NamespaceMigrationReplicationLagProperties {
   breakdowns?: ReplicaLagInfo[];
 }
 
+/**
+ * The replication lags of a namespace migration.
+ */
+@added(Versions.v2026_09_01_preview)
+model NamespaceMigrationReplicationLagListResult
+  is Azure.Core.Page<NamespaceMigrationReplicationLag>;
+
 @added(Versions.v2026_09_01_preview)
 @armResourceOperations
 interface NamespaceMigrations {
   /**
-   * Gets the current status of a namespace migration.
-   */
-  get is ArmResourceRead<NamespaceMigration, Error = ErrorResponse>;
-
-  /**
    * Triggers a migration of the namespace to a new SKU across the specified target locations.
    */
-  createOrUpdate is ArmResourceCreateOrReplaceAsync<
-    NamespaceMigration,
+  @action("triggerSkuMigration")
+  triggerSkuMigration is ArmResourceActionNoResponseContentAsync<
+    EHNamespace,
+    NamespaceMigrationConfiguration,
     LroHeaders = ArmCombinedLroHeaders &
       Azure.Core.Foundations.RetryAfterHeader,
     Error = ErrorResponse
@@ -116,36 +148,41 @@ interface NamespaceMigrations {
   /**
    * Terminates an in-progress namespace migration.
    */
-  delete is ArmResourceDeleteWithoutOkAsync<
-    NamespaceMigration,
+  @action("terminateSkuMigration")
+  terminateSkuMigration is ArmResourceActionNoResponseContentAsync<
+    EHNamespace,
+    void,
     LroHeaders = ArmCombinedLroHeaders &
       Azure.Core.Foundations.RetryAfterHeader,
     Error = ErrorResponse
   >;
-}
-
-@added(Versions.v2026_09_01_preview)
-@armResourceOperations
-interface NamespaceMigrationReplicationLags {
-  /**
-   * Gets the replication lag of a namespace migration for a single target.
-   */
-  get is ArmResourceRead<NamespaceMigrationReplicationLag, Error = ErrorResponse>;
 
   /**
-   * Lists the replication lags for an in-progress namespace migration.
+   * Gets the current status of the SKU migration of the namespace.
    */
-  list is ArmResourceListByParent<
-    NamespaceMigrationReplicationLag,
+  @action("getSkuMigrationStatus")
+  getSkuMigrationStatus is ArmResourceActionSync<
+    EHNamespace,
+    void,
+    NamespaceMigrationStatus,
+    Error = ErrorResponse
+  >;
+
+  /**
+   * Gets the replication lags of the SKU migration of the namespace.
+   */
+  @action("getSkuMigrationReplicationLags")
+  getSkuMigrationReplicationLags is ArmResourceActionSync<
+    EHNamespace,
+    void,
+    NamespaceMigrationReplicationLagListResult,
     Error = ErrorResponse
   >;
 }
 
-@@doc(NamespaceMigration.name, "The migration resource name. Must be 'sku'.");
-@@doc(NamespaceMigration.properties, "The properties of the namespace migration.");
-@@doc(NamespaceMigrationReplicationLag.name,
-  "The name of the migration target the replication lag is reported for."
+@@doc(NamespaceMigrations.triggerSkuMigration::parameters.body,
+  "Parameters that describe the target SKU and locations for the namespace migration."
 );
-@@doc(NamespaceMigrationReplicationLag.properties,
-  "The properties of the replication lag."
+@@clientName(NamespaceMigrations.triggerSkuMigration::parameters.body,
+  "parameters"
 );
