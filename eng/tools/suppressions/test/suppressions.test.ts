@@ -1,4 +1,6 @@
-import { expect, test } from "vitest";
+import { resolve } from "node:path";
+import process from "node:process";
+import { expect, test, vi } from "vitest";
 import { type Suppression, getSuppressionsFromYaml } from "../src/suppressions.ts";
 import { resolve } from "node:path";
 
@@ -27,6 +29,149 @@ test("opt-in source locations retain the matching entry's original YAML position
   expect(
     getSuppressionsFromYaml("TestTool", "foo.json", "suppressions.yaml", yaml)[0],
   ).not.toHaveProperty("source");
+});
+
+test("source locations are opt-in and retain positions after filtering", () => {
+  const yaml = `# Existing exemptions
+- tool: OtherTool
+  path: foo.json
+  reason: unrelated
+
+- tool: TestTool
+  path: bar.json
+  reason: wrong path
+
+- tool: TestTool
+  path: foo.json
+  if: enabled
+  reason: selected
+
+- tool: TestTool
+  path: foo.json
+  if: "false"
+  reason: disabled
+
+- tool: TestTool
+  paths: [foo.json, bar.json]
+  reason: selected-too
+`.replaceAll("\n", "\r\n");
+  const context = { enabled: true };
+  const withoutSource = getSuppressionsFromYaml(
+    "TestTool",
+    "foo.json",
+    "suppressions.yaml",
+    yaml,
+    context,
+  );
+  const withSource = getSuppressionsFromYaml(
+    "TestTool",
+    "foo.json",
+    "suppressions.yaml",
+    yaml,
+    context,
+    { includeSource: true },
+  );
+
+  expect(withoutSource.map((suppression) => suppression.reason)).toEqual([
+    "selected",
+    "selected-too",
+  ]);
+  expect(withoutSource.every((suppression) => !Object.hasOwn(suppression, "source"))).toBe(true);
+  expect(
+    getSuppressionsFromYaml("TestTool", "foo.json", "suppressions.yaml", yaml, context, {
+      includeSource: false,
+    }),
+  ).toStrictEqual(withoutSource);
+  expect(withSource).toStrictEqual([
+    {
+      ...withoutSource[0],
+      source: { path: resolve("suppressions.yaml"), line: 10, column: 3 },
+    },
+    {
+      ...withoutSource[1],
+      source: { path: resolve("suppressions.yaml"), line: 20, column: 3 },
+    },
+  ]);
+});
+
+test("source locations distinguish YAML aliases and flow-style entries", () => {
+  const yaml = `- &shared
+  tool: TestTool
+  path: foo.json
+  reason: anchored
+- *shared
+- { tool: TestTool, path: foo.json, reason: inline }
+`;
+  const suppressions = getSuppressionsFromYaml(
+    "TestTool",
+    "foo.json",
+    "suppressions.yaml",
+    yaml,
+    {},
+    { includeSource: true },
+  );
+
+  expect(suppressions.map(({ reason, source }) => ({ reason, source }))).toEqual([
+    {
+      reason: "anchored",
+      source: { path: resolve("suppressions.yaml"), line: 2, column: 3 },
+    },
+    {
+      reason: "anchored",
+      source: { path: resolve("suppressions.yaml"), line: 5, column: 3 },
+    },
+    {
+      reason: "inline",
+      source: { path: resolve("suppressions.yaml"), line: 6, column: 3 },
+    },
+  ]);
+});
+
+test.each([
+  ["malformed YAML", "- tool: [", "Flow sequence"],
+  ["invalid suppression", "- tool: TestTool\n  path: foo.json", "reason"],
+])("source locations preserve errors for %s", (_description, yaml, message) => {
+  for (const includeSource of [false, true]) {
+    expect(() =>
+      getSuppressionsFromYaml(
+        "TestTool",
+        "foo.json",
+        "suppressions.yaml",
+        yaml,
+        {},
+        {
+          includeSource,
+        },
+      ),
+    ).toThrow(message);
+  }
+});
+
+test("source locations preserve YAML warnings", () => {
+  const emitWarning = vi.spyOn(process, "emitWarning").mockImplementation(() => undefined);
+  try {
+    const yaml = `- !custom
+  tool: TestTool
+  path: foo.json
+  reason: tagged
+`;
+    const [suppression] = getSuppressionsFromYaml(
+      "TestTool",
+      "foo.json",
+      "suppressions.yaml",
+      yaml,
+      {},
+      { includeSource: true },
+    );
+    expect(suppression).toMatchObject({
+      reason: "tagged",
+      source: { path: resolve("suppressions.yaml") },
+    });
+    expect(emitWarning).toHaveBeenCalledOnce();
+    expect(emitWarning.mock.calls[0][0]).toMatchObject({ name: "YAMLWarning" });
+  } finally {
+    emitWarning.mockRestore();
+  }
 });
 
 test("empty suppressions.yaml", () => {

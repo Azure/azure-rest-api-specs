@@ -366,7 +366,7 @@ by other validations in this repo):
 
 | Check name | Purpose |
 |------------|---------|
-| `TypeSpec Suppressions - Analyze Code` | Computes the impacted TypeSpec folders, runs the analyzer, writes the markdown summary + a JSON report artifact (`typespec-suppressions-report`), and emits inline `::warning` annotations anchored to each suppression on the PR diff. |
+| `TypeSpec Suppressions - Analyze Code` | Computes the impacted TypeSpec folders, runs the analyzer, writes the markdown summary + a JSON report artifact (`typespec-suppressions-report.json`), and emits inline `::warning` annotations anchored to each suppression on the PR diff. |
 | `Summarize Checks` | Reports the `TypeSpec Suppressions` check status and review comment; approval is granted by applying the `typespec-suppressions-approved` label. |
 | `TypeSpec Suppressions - Test` | Runs the analyzer tool's own test suite. |
 
@@ -377,7 +377,7 @@ by other validations in this repo):
   justification.
 - **Inline `::warning` annotations** appear on the PR diff at each suppression's
   source location.
-- The full structured report is uploaded as the `typespec-suppressions-report`
+- The full structured report is uploaded as the `typespec-suppressions-report.json`
   build artifact.
 
 ### What to do
@@ -396,10 +396,13 @@ suppression, prefer fixing the underlying issue:
    string explaining why the rule cannot be satisfied; suppressions with no
    justification are flagged.
 3. **If the suppression is legitimate and requires approval**, ask the
-   appropriate reviewer (ARM spec PRs: only the ARM reviewer can apply the
-   label) to apply the `typespec-suppressions-approved` label. The
-   `TypeSpec Suppressions` check remains blocking until the suppression is
-   resolved or the label is applied.
+   suppressions as part of the ARM review for management-plane (ARM) PRs. For
+   data-plane PRs, ask a data-plane API reviewer
+   (`azure-data-plane-api-reviewers`) to review them. The reviewer can apply the
+   `typespec-suppressions-approved` label after reviewing every justification.
+   The [protected-label policy](../.github/protected-labels.yml) lists all
+   authorized teams and users. The `TypeSpec Suppressions` check remains
+   blocking until the suppression is resolved or the label is applied.
 
 ### Reproduce locally
 
