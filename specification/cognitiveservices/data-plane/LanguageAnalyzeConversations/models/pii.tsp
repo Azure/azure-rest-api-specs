@@ -197,7 +197,7 @@ union ConversationPiiCategoriesExclude {
   /** Address category */
   Address: "Address",
 
-  /** Credit card category */
+  /** Credit card category, including debit card detections. */
   CreditCard: "CreditCard",
 
   /** Email category */
