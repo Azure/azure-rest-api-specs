@@ -431,12 +431,8 @@ model ResourceStateError {
   errorCodeBeforeSemanticCodes: string;
 
   /**
-   * A Chaos-authored code describing this resource error cause, not a provider-native code or permission classification. The initial vocabulary is:
-   * - TargetResourceNotFound: the directly targeted resource was positively determined not to exist. Absence of an expanded member does not establish absence of its parent target.
-   * - NoMatchingTargetInstances: the action's selection was positively determined to contain no matching target instances. Missing or incomplete selection evidence does not establish this condition.
-   * - TargetStateNotEligible: the selected target's recorded state does not permit the requested fault. The error message explains the state; this code alone does not establish whether retry or recovery is safe.
-   * - UnclassifiedResourceError: recorded cause facts are unknown, incomplete, legacy or unmapped. This resource-only error fallback replaces the legacy -1 sentinel; it is not success or a permission classification.
-   * Clients must tolerate unknown future string values. A code does not establish authorization, successful execution or cleanup.
+   * A Chaos-authored resource error code. This API version returns `UnclassifiedResourceError` instead of the legacy `"-1"` sentinel. Use `errorMessage` for available details about the failure.
+   * Clients must tolerate unknown future string values. This code is not a provider-native code or permission classification and does not establish authorization, successful execution, or cleanup.
    */
   @added(Versions.v2026_12_01)
   @visibility(Lifecycle.Read)

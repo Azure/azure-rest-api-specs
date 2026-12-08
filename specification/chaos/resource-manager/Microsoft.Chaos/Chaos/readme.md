@@ -6,20 +6,13 @@ This is the AutoRest configuration file for chaos.
 
 ## Scenario error causes in 2026-12-01
 
-The `2026-12-01` contract adds semantic resource-error codes and optional, read-only authored-Action association to the errors used by validation results and scenario runs. The `2026-11-01` and earlier contracts retain their existing fields, descriptions, collection identifiers and error-code representations.
+The `2026-12-01` contract uses a neutral resource-error code and adds optional, read-only authored-Action association to the errors used by validation results and scenario runs. The `2026-11-01` and earlier contracts retain their existing fields, descriptions, collection identifiers and error-code representations.
 
 ### Resource-error codes
 
-`ResourceStateError.errorCode` remains a string on the wire and uses an extensible Chaos-authored vocabulary. It is not a provider-native code, a permission classification or authorization to change the target.
+`ResourceStateError.errorCode` remains a required, read-only string on the wire. This version returns `UnclassifiedResourceError` instead of the legacy `"-1"` sentinel or a provider-native code. Use `errorMessage` for available details about the failure. Clients must tolerate unknown future string values.
 
-| Code | Meaning |
-|---|---|
-| `TargetResourceNotFound` | The directly targeted resource was positively determined not to exist. A missing expanded member does not prove that its parent target is absent. |
-| `NoMatchingTargetInstances` | The action's selection was positively determined to contain no matching target instances. Missing selection evidence is not an empty selection. |
-| `TargetStateNotEligible` | The target's recorded state does not permit the requested fault. The message explains the state; the code alone promises no safe retry or recovery outcome. |
-| `UnclassifiedResourceError` | Recorded facts are unknown, incomplete, legacy or unmapped. This resource-only fallback replaces the legacy `"-1"` sentinel in this version. |
-
-Clients must tolerate unknown future string values. Native provider codes must not be copied into this catalogue or classified by matching message text. Code selection is separate from Action-association completeness: a retained error can have known Actions but an unclassified cause, or a known cause without complete Action evidence.
+The code is not a permission classification and does not establish authorization, successful execution, or cleanup. A resource error can have a complete Action association even when its cause is unclassified.
 
 ### Authored-Action association
 
@@ -39,7 +32,7 @@ The illustrative GET/LIST results use a frozen definition whose authored Action 
 
 The same error models apply to `ValidationProperties.validationErrors` and `ScenarioRunProperties.executionErrors`. The initial validation POST remains bodyless `202`; these additions do not introduce a validation GET, new route, response status or polling pattern. Per-Action errors, warnings, failure suppression and all other existing features remain available.
 
-This section defines the versioned contract, not deployed implementation or release acceptance. Backend fact capture/classification, Gateway projection, SDK/Portal consumption and rollout need their own implementation and validation. Generating models does not by itself replace runtime `"-1"` values or prove complete association.
+This section defines the versioned contract, not deployed implementation or release acceptance. Gateway projection, Action-association evidence, SDK and Portal consumption, and rollout require their own implementation and validation. Generating models does not by itself replace runtime `"-1"` values or prove complete association.
 
 ## Conditional PUT in 2026-11-01
 

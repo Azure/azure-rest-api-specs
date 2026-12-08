@@ -82,7 +82,7 @@
                 "resource": [
                   {
                     "resourceId": "/subscriptions/6b052e15-03d3-4f17-b2e1-be7f07588291/resourceGroups/exampleRG/providers/Microsoft.Compute/virtualMachines/exampleVM1",
-                    "errorCode": "TargetStateNotEligible",
+                    "errorCode": "UnclassifiedResourceError",
                     "errorMessage": "The shutdown action rejected the target's current power state.",
                     "remediationUri": "https://aka.ms/azure-chaos-studio",
                     "actionAssociation": {
@@ -127,7 +127,7 @@
                   },
                   {
                     "resourceId": "/subscriptions/6b052e15-03d3-4f17-b2e1-be7f07588291/resourceGroups/exampleRG/providers/Microsoft.Compute/virtualMachines/exampleMissingVm",
-                    "errorCode": "TargetResourceNotFound",
+                    "errorCode": "UnclassifiedResourceError",
                     "errorMessage": "The virtual machine targeted by the action no longer exists.",
                     "remediationUri": "https://aka.ms/azure-chaos-studio",
                     "actionAssociation": {
@@ -142,7 +142,7 @@
                   },
                   {
                     "resourceId": "/subscriptions/6b052e15-03d3-4f17-b2e1-be7f07588291/resourceGroups/exampleRG/providers/Microsoft.Compute/virtualMachineScaleSets/exampleEmptyVmss",
-                    "errorCode": "NoMatchingTargetInstances",
+                    "errorCode": "UnclassifiedResourceError",
                     "errorMessage": "No instances in the scale set match the action's target selection.",
                     "remediationUri": "https://aka.ms/azure-chaos-studio",
                     "actionAssociation": {
