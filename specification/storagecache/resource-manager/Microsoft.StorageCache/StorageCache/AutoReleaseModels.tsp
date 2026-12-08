@@ -346,6 +346,14 @@ model AutoReleaseJobStatus {
   @visibility(Lifecycle.Read)
   state?: AutoReleaseJobState;
 
+  /** Server-defined status code for the AutoRelease job. */
+  @visibility(Lifecycle.Read)
+  statusCode?: string;
+
+  /** Server-defined status message for the AutoRelease job. */
+  @visibility(Lifecycle.Read)
+  statusMessage?: string;
+
   /** Latest maximum per-OST fullness, from 0 through 100, or -1 when unknown. */
   @visibility(Lifecycle.Read)
   @minValue(-1)
