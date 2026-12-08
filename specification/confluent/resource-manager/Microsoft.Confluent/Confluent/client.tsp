@@ -335,14 +335,12 @@ using Microsoft.Confluent;
 );
 
 @@clientName(MonitorResource, "ConfluentMonitor", "csharp");
-@@clientName(MonitorResources, "ConfluentMonitor", "csharp");
 @@clientName(
   MonitorResourceUpdateParameters,
   "ConfluentMonitorPatch",
   "csharp"
 );
 @@clientName(MonitorTagRule, "ConfluentMonitorTagRule", "csharp");
-@@clientName(MonitorTagRules, "ConfluentMonitorTagRule", "csharp");
 @@clientName(
   MonitorTagRuleProperties,
   "ConfluentMonitorTagRuleProperties",
@@ -353,7 +351,6 @@ using Microsoft.Confluent;
 @@clientName(LogRules, "ConfluentLogRules", "csharp");
 @@clientName(MonitoringStatus, "ConfluentMonitorStatus", "csharp");
 @@clientName(MonitorProperties, "ConfluentMonitorProperties", "csharp");
-@@clientName(MonitorProperties.dictionary, "AdditionalProperties", "csharp");
 @@clientName(LogRules.sendAadLogs, "IsAadLogSendingEnabled", "csharp");
 @@clientName(
   LogRules.sendSubscriptionLogs,
