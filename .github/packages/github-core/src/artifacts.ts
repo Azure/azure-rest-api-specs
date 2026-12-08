@@ -1,6 +1,16 @@
 import type { Core } from "./github.ts";
 import { fetchWithRetry } from "./retries.ts";
 
+/** Subset of GitHub Actions workflow-run artifact metadata shared across workflow helpers. */
+export type RunArtifactMetadata = {
+  id?: number;
+  name: string;
+  size_in_bytes?: number;
+  created_at?: string | null;
+  updated_at?: string | null;
+  expired?: boolean;
+};
+
 export type ArtifactResource = {
   downloadUrl?: string;
 };
@@ -123,7 +133,7 @@ async function readResponseTextWithLimit(response: Response, maxBytes?: number):
   return new TextDecoder().decode(await readResponseBytesWithLimit(response, maxBytes));
 }
 
-async function readResponseBytesWithLimit(
+export async function readResponseBytesWithLimit(
   response: Response,
   maxBytes?: number,
 ): Promise<Uint8Array> {

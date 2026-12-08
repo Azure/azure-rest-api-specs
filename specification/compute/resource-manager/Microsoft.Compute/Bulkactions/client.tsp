@@ -255,6 +255,7 @@ namespace Microsoft.Compute;
 @@clientName(ResourceOperationType, "ComputeBulkOperationKind", "csharp");
 @@clientName(ResourceOperationDetails, "ComputeBulkOperationDetails", "csharp");
 @@clientName(ResourceOperationDetails.deadline, "deadlineOn", "csharp");
+@@clientName(ResourceOperationDetails.deadlineType, "deadlineKind", "csharp");
 @@clientName(ResourceOperationError, "ComputeBulkOperationError", "csharp");
 
 @@clientName(
