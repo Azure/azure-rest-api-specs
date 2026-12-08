@@ -12,6 +12,7 @@ vi.mock("@azure-tools/github-core/context", () => ({
 
 import { extractInputs } from "@azure-tools/github-core/context";
 import statusCheck from "../../src/package-name-approval/status-check.ts";
+import { ANALYSIS_REQUIRED_MARKER } from "../../src/package-name-approval/project-reviews.ts";
 
 describe("status-check", () => {
   let github: ReturnType<typeof createMockGithub>;
@@ -64,6 +65,59 @@ describe("status-check", () => {
     });
     await statusCheck(args());
     expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
+    expect(github.rest.issues.listComments).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [],
+    ["package-name-approved"],
+    ["package-name-review-required", "package-name-approved", "package-name-java-approved"],
+  ])("keeps analysis-required state pending regardless of labels (%j)", async (...labels) => {
+    github.rest.pulls.get.mockResolvedValue({
+      data: { labels: labels.map((name) => ({ name })), head: { sha: "abc123" } },
+    });
+    github.rest.issues.listComments.mockResolvedValue({
+      data: [
+        {
+          id: 1,
+          user: { login: "github-actions[bot]" },
+          body: `${ANALYSIS_REQUIRED_MARKER}\n<!-- package-name-review-bot -->`,
+        },
+      ],
+    });
+    await statusCheck(args());
+    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ state: "pending", sha: "abc123" }),
+    );
+  });
+
+  it("uses only the latest workflow review for analysis state", async () => {
+    github.rest.pulls.get.mockResolvedValue({
+      data: { labels: [], head: { sha: "abc123" } },
+    });
+    github.rest.issues.listComments.mockResolvedValue({
+      data: [
+        {
+          id: 1,
+          user: { login: "github-actions[bot]" },
+          body: `${ANALYSIS_REQUIRED_MARKER}\n<!-- package-name-review-bot -->`,
+        },
+        {
+          id: 2,
+          user: { login: "github-actions[bot]" },
+          body: "Fresh review\n<!-- package-name-review-bot -->",
+        },
+        {
+          id: 3,
+          user: { login: "other-bot[bot]" },
+          body: `${ANALYSIS_REQUIRED_MARKER}\n<!-- package-name-review-bot -->`,
+        },
+      ],
+    });
+    await statusCheck(args());
+    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ state: "success" }),
+    );
   });
 
   it.each(["failure", "cancelled"])(

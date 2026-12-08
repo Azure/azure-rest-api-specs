@@ -1,5 +1,7 @@
 import type { GitHubScriptArgs } from "@azure-tools/github-core/github";
 import { extractInputs } from "@azure-tools/github-core/context";
+import { PER_PAGE_MAX } from "../../../shared/src/github.ts";
+import { ANALYSIS_REQUIRED_MARKER, getReviewComment } from "./project-reviews.ts";
 
 /**
  * Verify package name approval status and report as a commit status on the PR.
@@ -32,6 +34,26 @@ export default async function statusCheck({ github, context, core }: GitHubScrip
       });
       return;
     }
+  }
+
+  const comments = await github.paginate(github.rest.issues.listComments, {
+    owner,
+    repo,
+    issue_number,
+    per_page: PER_PAGE_MAX,
+  });
+  const { body } = getReviewComment(comments);
+  if (body?.split("\n").includes(ANALYSIS_REQUIRED_MARKER)) {
+    core.warning("Fresh package-name analysis is required; labels cannot approve outdated results");
+    await github.rest.repos.createCommitStatus({
+      owner,
+      repo,
+      sha: pr.head.sha,
+      state: "pending",
+      context: "Package Name Approval",
+      description: "Package-name results invalid or outdated; update branch from main",
+    });
+    return;
   }
 
   if (!labels.includes("package-name-review-required")) {

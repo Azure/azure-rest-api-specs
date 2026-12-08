@@ -4,7 +4,7 @@ import { join } from "node:path";
 import type { z } from "zod";
 import { execFile } from "../../../shared/src/exec.ts";
 import { PER_PAGE_MAX } from "../../../shared/src/github.ts";
-import { commentOrUpdate, parseExistingComments } from "@azure-tools/github-core/comment";
+import { commentOrUpdate, createIssueCommentsCache } from "@azure-tools/github-core/comment";
 import { extractInputs } from "@azure-tools/github-core/context";
 import type { Core, GitHub, GitHubScriptArgs } from "@azure-tools/github-core/github";
 import { loadApproversConfig } from "./approvers.ts";
@@ -14,14 +14,15 @@ import { removeLabelIfPresent } from "@azure-tools/github-core/label";
 import {
   FormatValidationResultSchema,
   PackageNameResultsSchema,
+  ANALYSIS_REQUIRED_MARKER,
+  REVIEW_COMMENT_AUTHOR,
+  getReviewComment,
   parseProjectReviewTables,
   projectReviewMarker,
   reviewProject,
   type ProjectNamespaceResult,
   type ReviewRow,
 } from "./project-reviews.ts";
-
-const REVIEW_COMMENT_AUTHOR = "github-actions[bot]";
 
 async function downloadNamespaceResults(
   github: GitHub,
@@ -278,16 +279,8 @@ async function postProjectResults({
   approversConfig: import("./approvers.ts").ApproversConfig;
   baseRef: string;
 }): Promise<void> {
-  const comments = await github.paginate(github.rest.issues.listComments, {
-    owner,
-    repo,
-    issue_number: issueNumber,
-    per_page: PER_PAGE_MAX,
-  });
-  const [, existingBody] = parseExistingComments(
-    comments.filter((comment) => comment.user?.login === REVIEW_COMMENT_AUTHOR),
-    "package-name-review-bot",
-  );
+  const commentsCache = createIssueCommentsCache(github, owner, repo, issueNumber);
+  const { body: existingBody } = getReviewComment(await commentsCache.get());
   const previous = parseProjectReviewTables(existingBody ?? "");
   if (previous.size === 0 && existingBody) {
     core.info("Previous review has no project identifiers; requiring fresh project approvals");
@@ -378,6 +371,7 @@ async function postProjectResults({
     body,
     "package-name-review-bot",
     REVIEW_COMMENT_AUTHOR,
+    { commentsCache },
   );
   if (resets.length > 0) {
     await github.rest.issues.createComment({
@@ -460,12 +454,8 @@ export default async function postResults({ github, context, core }: GitHubScrip
         issue_number,
         per_page: PER_PAGE_MAX,
       });
-      const botComment = comments.find(
-        (comment: { user?: { type?: string } | null; body?: string }) =>
-          comment.user?.type === "Bot" &&
-          (comment.body?.includes("<!-- package-name-review-bot -->") ?? false),
-      );
-      if (botComment) {
+      const botComment = getReviewComment(comments);
+      if (botComment.id !== undefined) {
         await github.rest.issues.deleteComment({ owner, repo, comment_id: botComment.id });
       }
     }
@@ -499,6 +489,30 @@ export default async function postResults({ github, context, core }: GitHubScrip
       context: "Package Name Approval",
       description: "Package-name results invalid or outdated; update branch from main",
     });
+    // A commit status alone can be overwritten by later label events. Persist the block
+    // in the review comment until current-head analysis replaces it or confirms a revert.
+    await commentOrUpdate(
+      github,
+      core,
+      owner,
+      repo,
+      issue_number,
+      renderMarkdownDoc([
+        "## Package Name Review Required",
+        "Package-name analysis is invalid or outdated. Update the PR branch from main to run fresh analysis before approving package names.",
+        ANALYSIS_REQUIRED_MARKER,
+      ]),
+      "package-name-review-bot",
+      REVIEW_COMMENT_AUTHOR,
+    );
+    if (!pr.labels.some((label) => label.name === "package-name-review-required")) {
+      await github.rest.issues.addLabels({
+        owner,
+        repo,
+        issue_number,
+        labels: ["package-name-review-required"],
+      });
+    }
     throw new Error(
       "Invalid or outdated package-name results. Update the PR branch from main to run fresh package-name analysis.",
       { cause: error },

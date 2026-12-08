@@ -56,6 +56,8 @@ Approvals are retained by project path and package name. Adding or renaming a pr
 
 If analysis reports outdated results, update the PR branch from `main` to generate fresh analysis. Rerunning the old workflow run uses its original code and may produce the same outdated results. Existing review comments without project identifiers require fresh approval once; the bot cannot safely assign their approvals to a project.
 
+Invalid or outdated results replace the review tables with an analysis-required notice. Approval labels cannot clear this block. Fresh analysis for the current PR head must regenerate the project tables or confirm that package-name configuration was reverted.
+
 ### Status Check
 
 A required status check (`Package Name Approval`) blocks merge until all Tier 1 pending package names are approved. The check:

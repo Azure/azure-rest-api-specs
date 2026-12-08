@@ -1,4 +1,17 @@
 import { z } from "zod";
+import { parseExistingComments, type IssueComment } from "@azure-tools/github-core/comment";
+
+export const REVIEW_COMMENT_AUTHOR = "github-actions[bot]";
+export const ANALYSIS_REQUIRED_MARKER = "<!-- package-name-analysis-required -->";
+
+/** Only the workflow's latest review comment can carry persisted review state. */
+export function getReviewComment(comments: IssueComment[]) {
+  const [id, body] = parseExistingComments(
+    comments.filter((comment) => comment.user?.login === REVIEW_COMMENT_AUTHOR),
+    "package-name-review-bot",
+  );
+  return { id, body };
+}
 
 // Artifact text is rendered into Markdown and later read back as approval evidence.
 // Reject characters that could create extra table rows or project markers.

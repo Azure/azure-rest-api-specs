@@ -10,12 +10,18 @@ import {
   loadApproversConfig,
 } from "../../src/package-name-approval/approvers.ts";
 import { execFile } from "../../../shared/src/exec.ts";
-import { commentOrUpdate, parseExistingComments } from "@azure-tools/github-core/comment";
+import {
+  commentOrUpdate,
+  parseExistingComments,
+  type IssueComment,
+} from "@azure-tools/github-core/comment";
 import {
   parseProjectReviewTables,
   projectReviewMarker,
   type ProjectNamespaceResult,
+  ANALYSIS_REQUIRED_MARKER,
 } from "../../src/package-name-approval/project-reviews.ts";
+import statusCheck from "../../src/package-name-approval/status-check.ts";
 import { extractInputs } from "@azure-tools/github-core/context";
 import {
   createMockContext,
@@ -28,7 +34,8 @@ vi.mock("node:fs/promises", () => ({
   unlink: vi.fn(),
 }));
 vi.mock("../../../shared/src/exec.ts", () => ({ execFile: vi.fn() }));
-vi.mock("@azure-tools/github-core/comment", () => ({
+vi.mock("@azure-tools/github-core/comment", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@azure-tools/github-core/comment")>()),
   commentOrUpdate: vi.fn(),
   parseExistingComments: vi.fn(),
 }));
@@ -232,7 +239,12 @@ describe("post-results", () => {
       expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
         expect.objectContaining({ sha: "head-sha", state: "pending" }),
       );
-      expectNoReviewMutations();
+      expect(publishedBody()).toContain(ANALYSIS_REQUIRED_MARKER);
+      expect(github.rest.issues.addLabels).toHaveBeenCalledWith(
+        expect.objectContaining({ labels: ["package-name-review-required"] }),
+      );
+      expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+      expect(loadApproversConfig).not.toHaveBeenCalled();
     });
 
     it.each([
@@ -251,7 +263,12 @@ describe("post-results", () => {
       expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
         expect.objectContaining({ state: "pending" }),
       );
-      expectNoReviewMutations();
+      expect(publishedBody()).toContain(ANALYSIS_REQUIRED_MARKER);
+      expect(github.rest.issues.addLabels).toHaveBeenCalledWith(
+        expect.objectContaining({ labels: ["package-name-review-required"] }),
+      );
+      expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+      expect(loadApproversConfig).not.toHaveBeenCalled();
     });
 
     it.each([
@@ -271,7 +288,54 @@ describe("post-results", () => {
     ])("rejects artifact text that could forge approval rows", async (unsafeProject) => {
       setArtifact([unsafeProject, second]);
       await expect(postResults({ github, context, core })).rejects.toThrow();
-      expectNoReviewMutations();
+      expect(publishedBody()).toContain(ANALYSIS_REQUIRED_MARKER);
+      expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+      expect(loadApproversConfig).not.toHaveBeenCalled();
+    });
+
+    it("keeps rejected legacy analysis blocked through label events until fresh analysis", async () => {
+      const actual = await vi.importActual<typeof import("@azure-tools/github-core/comment")>(
+        "@azure-tools/github-core/comment",
+      );
+      vi.mocked(parseExistingComments).mockImplementation(actual.parseExistingComments);
+      vi.mocked(commentOrUpdate)
+        .mockImplementationOnce(actual.commentOrUpdate)
+        .mockImplementationOnce(actual.commentOrUpdate);
+      const comments: IssueComment[] = [
+        {
+          id: 1,
+          user: { login: "github-actions[bot]" },
+          body: "| dotnet | `Azure.AI.FineTuning` | — | — | ✅ Approved | reviewer |\n<!-- package-name-review-bot -->",
+        },
+      ];
+      github.rest.issues.listComments.mockResolvedValue({ data: comments });
+      github.rest.issues.updateComment.mockImplementation(({ body }: { body: string }) => {
+        comments[0].body = body;
+        return Promise.resolve();
+      });
+      vi.mocked(execFile).mockResolvedValue({
+        stdout: JSON.stringify({ ...first, prNumber: 42 }),
+        stderr: "",
+      });
+
+      await expect(postResults({ github, context, core })).rejects.toThrow("Invalid or outdated");
+      expect(comments[0].body).toContain(ANALYSIS_REQUIRED_MARKER);
+      // The live PR fixture still has only old approved labels, not review-required.
+      context.eventName = "pull_request_target";
+      github.rest.repos.createCommitStatus.mockClear();
+      await statusCheck({ github, context, core });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({ state: "pending", sha: "head-sha" }),
+      );
+
+      setArtifact([first, second]);
+      github.rest.issues.listComments.mockClear();
+      await postResults({ github, context, core });
+      expect(comments[0].body).not.toContain(ANALYSIS_REQUIRED_MARKER);
+      const tables = parseProjectReviewTables(comments[0].body ?? "");
+      expect(tables.get(firstPath)?.get("dotnet")?.status).toContain("Pending");
+      expect(tables.get(secondPath)?.get("dotnet")?.status).toContain("Pending");
+      expect(github.rest.issues.listComments).toHaveBeenCalledTimes(1);
     });
 
     it("keeps an existing project's approvals when a new project is added", async () => {
@@ -380,6 +444,24 @@ describe("post-results", () => {
     });
 
     it("clears stale review labels after successful analysis finds no proposals", async () => {
+      const actual = await vi.importActual<typeof import("@azure-tools/github-core/comment")>(
+        "@azure-tools/github-core/comment",
+      );
+      vi.mocked(parseExistingComments).mockImplementation(actual.parseExistingComments);
+      github.rest.issues.listComments.mockResolvedValue({
+        data: [
+          {
+            id: 3,
+            user: { login: "other-bot[bot]", type: "Bot" },
+            body: `${ANALYSIS_REQUIRED_MARKER}\n<!-- package-name-review-bot -->`,
+          },
+          {
+            id: 4,
+            user: { login: "github-actions[bot]", type: "Bot" },
+            body: `${ANALYSIS_REQUIRED_MARKER}\n<!-- package-name-review-bot -->`,
+          },
+        ],
+      });
       github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({ data: { artifacts: [] } });
       github.rest.pulls.get.mockResolvedValue({
         data: {
@@ -396,6 +478,9 @@ describe("post-results", () => {
       );
       expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
         expect.objectContaining({ state: "success" }),
+      );
+      expect(github.rest.issues.deleteComment).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({ comment_id: 4 }),
       );
       expect(loadApproversConfig).not.toHaveBeenCalled();
     });
