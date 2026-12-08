@@ -161,10 +161,7 @@ safe-outputs:
               } = await import(
                 "${{ github.workspace }}/.github/workflows/src/sdk-validation-dotnet-review-result.ts"
               );
-              const {
-                parseTypeSpecRemediationSafeOutput,
-                validateTypeSpecRemediationResult,
-              } = await import(
+              const { validateTypeSpecRemediationResult } = await import(
                 "${{ github.workspace }}/.github/workflows/src/sdk-validation-typespec-remediation-result.ts"
               );
               const root = process.env.SDK_REVIEW_RESULT_ROOT;
@@ -174,8 +171,7 @@ safe-outputs:
                 readFile(process.env.GH_AW_AGENT_OUTPUT, "utf8"),
               ]);
               const output = JSON.parse(outputText);
-              const result = parseSdkReviewSafeOutput(output);
-              const remediationResult = parseTypeSpecRemediationSafeOutput(output);
+              const { result, remediationResult } = parseSdkReviewSafeOutput(output);
               const validatedReport = validateSdkReviewResult(
                 JSON.parse(contextText),
                 result,

@@ -1,4 +1,5 @@
 import { escapeMarkdown, inlineCode } from "../../shared/src/markdown.ts";
+import { getChangedLinesFromUnifiedDiff } from "../../shared/src/unified-diff.ts";
 
 type ReviewContext = {
   source: { specPrNumber: number; specHeadSha: string };
@@ -46,7 +47,6 @@ type NormalizedFinding = {
   };
 };
 
-const MAX_COMBINED_SAFE_OUTPUT_BYTES = 64 * 1024;
 const MANAGEMENT_PACKAGE_PREFIX = "Azure.ResourceManager.";
 
 const REMEDIATION_TARGETS = ["client.tsp", "sdk-repository", "duplicate", "manual-investigation"];
@@ -61,22 +61,6 @@ function requireString(value: unknown, fieldName: string): string {
     throw new Error(`TypeSpec remediation result has an invalid ${fieldName}`);
   }
   return value;
-}
-
-function getChangedRightSideLines(patch: string): Set<number> {
-  const changedLines = new Set<number>();
-  let newLine = 0;
-  for (const line of patch.split(/\r?\n/)) {
-    const hunk = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/.exec(line);
-    if (hunk) {
-      newLine = Number.parseInt(hunk[1], 10);
-    } else if (newLine > 0 && line.startsWith("+") && !line.startsWith("+++")) {
-      changedLines.add(newLine++);
-    } else if (newLine > 0 && !line.startsWith("-") && !line.startsWith("\\ ")) {
-      newLine++;
-    }
-  }
-  return changedLines;
 }
 
 function validateSourceLocation(
@@ -102,7 +86,7 @@ function validateSourceLocation(
   if (line > contextFile.content.split(/\r?\n/).length) {
     throw new Error(`${findingLabel} sourceLocation.line is outside the TypeSpec file`);
   }
-  if (!getChangedRightSideLines(contextFile.patch).has(line)) {
+  if (!getChangedLinesFromUnifiedDiff(contextFile.patch, "current").has(line)) {
     throw new Error(`${findingLabel} sourceLocation.line is not changed by the spec PR`);
   }
   return { file, line };
@@ -142,36 +126,6 @@ function buildRemediationMarkdown(
     );
   }
   return lines.join("\n");
-}
-
-export function parseTypeSpecRemediationSafeOutput(outputValue: unknown): unknown {
-  if (!isRecord(outputValue) || !Array.isArray(outputValue.items)) {
-    throw new Error("Invalid TypeSpec remediation safe output");
-  }
-  const calls = outputValue.items.filter(
-    (item) => isRecord(item) && item.type === "publish_sdk_review",
-  );
-  if (
-    calls.length !== 1 ||
-    !isRecord(calls[0]) ||
-    typeof calls[0].result !== "string" ||
-    typeof calls[0].remediation_result !== "string"
-  ) {
-    throw new Error("Expected exactly one complete TypeSpec remediation safe output");
-  }
-  const combinedBytes = new TextEncoder().encode(
-    calls[0].result + calls[0].remediation_result,
-  ).byteLength;
-  if (combinedBytes > MAX_COMBINED_SAFE_OUTPUT_BYTES) {
-    throw new Error(
-      `Combined SDK review safe output exceeds ${MAX_COMBINED_SAFE_OUTPUT_BYTES} bytes`,
-    );
-  }
-  try {
-    return JSON.parse(calls[0].remediation_result);
-  } catch (error) {
-    throw new Error("TypeSpec remediation safe output must be valid JSON", { cause: error });
-  }
 }
 
 /**

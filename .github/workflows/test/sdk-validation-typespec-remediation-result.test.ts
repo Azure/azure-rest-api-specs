@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  parseTypeSpecRemediationSafeOutput,
-  validateTypeSpecRemediationResult,
-} from "../src/sdk-validation-typespec-remediation-result.ts";
+import { validateTypeSpecRemediationResult } from "../src/sdk-validation-typespec-remediation-result.ts";
 
 const HEAD_SHA = "1".repeat(40);
 const SKILL_REVISION = "2".repeat(40);
@@ -135,53 +132,6 @@ describe("validateTypeSpecRemediationResult", () => {
       "Suggestion: Ping &#64;owners &lt;script&gt; &#124; use &#96;code&#96;",
     );
     expect(report).not.toContain("<script>");
-  });
-
-  describe("parseTypeSpecRemediationSafeOutput", () => {
-    it("extracts one bounded remediation result", () => {
-      const remediationResult = createResult();
-      expect(
-        parseTypeSpecRemediationSafeOutput({
-          items: [
-            {
-              type: "publish_sdk_review",
-              result: JSON.stringify(rawReviewResult),
-              remediation_result: JSON.stringify(remediationResult),
-            },
-          ],
-        }),
-      ).toEqual(remediationResult);
-    });
-
-    it("rejects incomplete, malformed, and oversized output", () => {
-      expect(() =>
-        parseTypeSpecRemediationSafeOutput({
-          items: [{ type: "publish_sdk_review", result: "{}" }],
-        }),
-      ).toThrow("exactly one complete");
-      expect(() =>
-        parseTypeSpecRemediationSafeOutput({
-          items: [
-            {
-              type: "publish_sdk_review",
-              result: "{}",
-              remediation_result: "{",
-            },
-          ],
-        }),
-      ).toThrow("valid JSON");
-      expect(() =>
-        parseTypeSpecRemediationSafeOutput({
-          items: [
-            {
-              type: "publish_sdk_review",
-              result: `"${"x".repeat(64 * 1024)}"`,
-              remediation_result: "{}",
-            },
-          ],
-        }),
-      ).toThrow("exceeds");
-    });
   });
 
   it("requires one classification for every SDK finding", () => {
@@ -319,5 +269,25 @@ describe("validateTypeSpecRemediationResult", () => {
     expect(() =>
       validateTypeSpecRemediationResult(reviewContext, rawReviewResult, typeSpecContext, result),
     ).toThrow("is not changed by the spec PR");
+  });
+
+  it("accepts changed source lines beginning with diff markers", () => {
+    const result = createResult();
+    result.findings[0].remediation.sourceLocation.line = 2;
+    const context = {
+      ...typeSpecContext,
+      files: [
+        {
+          path: SPEC_FILE,
+          roles: ["changed"],
+          content: 'const example = """\n++value\n""";\n',
+          patch: '@@ -1,2 +1,3 @@\n const example = """\n+++value\n """;',
+        },
+      ],
+    };
+
+    expect(() =>
+      validateTypeSpecRemediationResult(reviewContext, rawReviewResult, context, result),
+    ).not.toThrow();
   });
 });
