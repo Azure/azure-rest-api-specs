@@ -892,6 +892,11 @@ using Microsoft.DesktopVirtualization;
   "ShouldDeleteOriginalVm",
   "csharp"
 );
+@@clientName(
+  ShortcutsExtension.putShortcutOnDesktop,
+  "ShouldPutShortcutOnDesktop",
+  "csharp"
+);
 
 @@alternateType(
   ActiveSessionHostConfigurationProperties.vmLocation,
