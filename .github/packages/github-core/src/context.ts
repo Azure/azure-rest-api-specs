@@ -12,6 +12,18 @@ export type PullRequest =
 export type RestEndpointMethodTypes =
   import("@octokit/plugin-rest-endpoint-methods").RestEndpointMethodTypes;
 
+function matchesWorkflowRunHead(
+  pullRequest: PullRequest,
+  workflowRun: WebhookEvent<"workflow-run">["workflow_run"],
+): boolean {
+  const headRepositoryId = workflowRun.head_repository?.id;
+  const headBranch = workflowRun.head_branch;
+  return (
+    (headRepositoryId == null || pullRequest.head.repo?.id === headRepositoryId) &&
+    (!headBranch || pullRequest.head.ref === headBranch)
+  );
+}
+
 /**
  * Extracts inputs from context based on event name and properties.
  * run_id is only defined for "workflow_run:completed" events.
@@ -149,30 +161,30 @@ export async function extractInputs(
       // For pull_request_target, the workflow runs from the base branch, so its artifacts are trusted and
       // override the SHA and are checked against the PR number below.
 
-      const pullRequest = payload.workflow_run.pull_requests?.find((pr) => pr !== null);
+      const eventPullRequests = payload.workflow_run.pull_requests?.filter((pr) => pr !== null);
+      const pullRequest = eventPullRequests?.length === 1 ? eventPullRequests[0] : undefined;
       if (pullRequest) {
-        // TODO: Only include PRs to the same repo as the triggering workflow (existing filter below)
-        // TODO: Throw if more than one open PR to our repo
-
         // For non-fork PRs, we should be able to extract the PR number from the payload, which avoids an
         // unnecessary API call.  The listPullRequestsAssociatedWithCommit() API also seems to return
         // empty for non-fork PRs.  This should be the same for pull_request and pull_request_target.
         issue_number = pullRequest.number;
       } else {
-        // For fork PRs, we must call an API in the head repository to get the PR number in the base repository
+        // If the event payload does not uniquely identify a PR, query the head repository for
+        // associated PRs and narrow them using the trusted workflow head metadata.
 
         // Owner and repo for the PR head (at least one should differ from base for fork PRs)
         const { owner: head_owner, repo: head_repo } = getRepositoryInfo(
           payload.workflow_run.head_repository,
         );
 
+        let associatedPullRequests: PullRequest[] = [];
         let pullRequests: PullRequest[] = [];
 
         try {
           core.info(
             `listPullRequestsAssociatedWithCommit(${head_owner}, ${head_repo}, ${head_sha})`,
           );
-          pullRequests = (
+          associatedPullRequests = (
             await github.paginate(github.rest.repos.listPullRequestsAssociatedWithCommit, {
               owner: head_owner,
               repo: head_repo,
@@ -186,6 +198,9 @@ export async function extractInputs(
             // supposed to be guaranteed unique and never change (repos can be renamed or change owners).
             (pr) => pr.base.repo.id === payload.workflow_run.repository.id,
           );
+          pullRequests = associatedPullRequests.filter((pr) =>
+            matchesWorkflowRunHead(pr, payload.workflow_run),
+          );
         } catch (error) {
           // Short message always
           core.info(`Error: ${error instanceof Error ? error.message : "unknown"}`);
@@ -195,6 +210,14 @@ export async function extractInputs(
         }
 
         if (pullRequests.length === 0) {
+          if (associatedPullRequests.length > 0) {
+            throw new Error(
+              `No pull requests associated with commit '${head_sha}' match the triggering ` +
+                `workflow head repository and branch. PRs:\n` +
+                associatedPullRequests.map((pr) => pr.html_url).join("\n"),
+            );
+          }
+
           // There are three cases where the "commits" REST API called above can return
           // empty, even if there is an open PR from the commit:
           //
@@ -210,7 +233,8 @@ export async function extractInputs(
           issue_number = pullRequests[0].number;
         } else {
           throw new Error(
-            `Unexpected number of pull requests associated with commit '${head_sha}'. ` +
+            `Unexpected number of pull requests matching the triggering workflow head for commit ` +
+              `'${head_sha}'. ` +
               `Expected: '1'. Actual: '${pullRequests.length}'. PRs:\n` +
               pullRequests.map((pr) => pr.html_url).join("\n"),
           );

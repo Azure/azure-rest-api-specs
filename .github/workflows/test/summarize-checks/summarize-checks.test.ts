@@ -252,6 +252,45 @@ describe("ARM review label handoff", () => {
       expect(core.setOutput).not.toHaveBeenCalledWith("arm_review_ready", true);
     });
 
+    it("reconciles labels when a concurrent update already removed one", async () => {
+      const currentLabels = ["ARMReview", "NotReadyForARMReview"];
+      const { github, core, run } = createSummary(currentLabels);
+      github.rest.issues.listLabelsOnIssue.mockResolvedValueOnce({
+        data: [{ name: "ARMReview" }],
+      });
+      github.rest.issues.removeLabel.mockRejectedValueOnce(
+        Object.assign(new Error("Label not found"), { status: 404 }),
+      );
+
+      await run();
+
+      expect(github.rest.issues.listLabelsOnIssue).toHaveBeenCalledTimes(1);
+      expect(github.rest.issues.addLabels.mock.calls[0][0]).toHaveProperty(
+        "labels",
+        expect.arrayContaining(["WaitForARMFeedback"]),
+      );
+      expect(github.rest.issues.createComment).toHaveBeenCalledTimes(1);
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalled();
+      expect(core.warning).toHaveBeenCalledWith(
+        "Label 'NotReadyForARMReview' was already absent from Azure/azure-rest-api-specs#123; recalculating pending label changes.",
+      );
+    });
+
+    it("preserves a label-removal 404 when a fresh read still shows the label", async () => {
+      const currentLabels = ["ARMReview", "NotReadyForARMReview"];
+      const { github, run } = createSummary(currentLabels);
+      github.rest.issues.listLabelsOnIssue
+        .mockResolvedValueOnce({ data: currentLabels.map((name) => ({ name })) })
+        .mockResolvedValueOnce({ data: currentLabels.map((name) => ({ name })) });
+      github.rest.issues.removeLabel.mockRejectedValueOnce(
+        Object.assign(new Error("Label not found"), { status: 404 }),
+      );
+
+      await expect(run()).rejects.toThrow("Label not found");
+      expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+      expect(github.rest.issues.createComment).not.toHaveBeenCalled();
+    });
+
     it("uses live PR state instead of the draft and branch snapshot in a legacy artifact", async () => {
       const { github, core, run } = createSummary();
       github.rest.pulls.get.mockResolvedValue({

@@ -578,6 +578,107 @@ describe("extractInputs", () => {
     },
   );
 
+  it("uses the triggering head repository and branch to disambiguate associated PRs", async () => {
+    const github = createMockGithub();
+    const context = {
+      eventName: "workflow_run",
+      payload: {
+        action: "completed",
+        workflow_run: {
+          event: "pull_request",
+          head_sha: "abc123",
+          head_branch: "topic",
+          head_repository: {
+            id: 5678,
+            name: "TestRepoName",
+            owner: { login: "TestRepoOwnerLoginFork" },
+          },
+          id: 456,
+          repository: {
+            id: 1234,
+            name: "TestRepoName",
+            owner: { login: "TestRepoOwnerLogin" },
+          },
+          pull_requests: [],
+        },
+      },
+    };
+    github.rest.repos.listPullRequestsAssociatedWithCommit.mockResolvedValue({
+      data: [
+        {
+          number: 123,
+          html_url: "https://github.com/TestRepoOwnerLogin/TestRepoName/pull/123",
+          base: { repo: { id: 1234 } },
+          head: { ref: "topic", repo: { id: 5678 } },
+        },
+        {
+          number: 124,
+          html_url: "https://github.com/TestRepoOwnerLogin/TestRepoName/pull/124",
+          base: { repo: { id: 1234 } },
+          head: { ref: "other-topic", repo: { id: 5678 } },
+        },
+        {
+          number: 125,
+          html_url: "https://github.com/Other/TestRepoName/pull/125",
+          base: { repo: { id: 9999 } },
+          head: { ref: "topic", repo: { id: 5678 } },
+        },
+      ],
+    });
+
+    await expect(extractInputs(github, context, createMockCore())).resolves.toMatchObject({
+      issue_number: 123,
+      head_sha: "abc123",
+    });
+  });
+
+  it("keeps failing closed when multiple associated PRs match the triggering head", async () => {
+    const github = createMockGithub();
+    const context = {
+      eventName: "workflow_run",
+      payload: {
+        action: "completed",
+        workflow_run: {
+          event: "pull_request",
+          head_sha: "abc123",
+          head_branch: "topic",
+          head_repository: {
+            id: 5678,
+            name: "TestRepoName",
+            owner: { login: "TestRepoOwnerLoginFork" },
+          },
+          id: 456,
+          repository: {
+            id: 1234,
+            name: "TestRepoName",
+            owner: { login: "TestRepoOwnerLogin" },
+          },
+          pull_requests: [],
+        },
+      },
+    };
+    github.rest.repos.listPullRequestsAssociatedWithCommit.mockResolvedValue({
+      data: [
+        {
+          number: 123,
+          html_url: "https://github.com/TestRepoOwnerLogin/TestRepoName/pull/123",
+          base: { repo: { id: 1234 } },
+          head: { ref: "topic", repo: { id: 5678 } },
+        },
+        {
+          number: 124,
+          html_url: "https://github.com/TestRepoOwnerLogin/TestRepoName/pull/124",
+          base: { repo: { id: 1234 } },
+          head: { ref: "topic", repo: { id: 5678 } },
+        },
+      ],
+    });
+
+    await expect(extractInputs(github, context, createMockCore())).rejects.toThrow(
+      "Unexpected number of pull requests matching the triggering workflow head",
+    );
+  });
+
   it("workflow_run:completed:workflow_run", async () => {
     const github = createMockGithub();
     github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({

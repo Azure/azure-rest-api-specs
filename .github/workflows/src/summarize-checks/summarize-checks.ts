@@ -649,7 +649,7 @@ export async function summarizeChecksImpl(
       );
     }
 
-    const labelContext = updateLabels(labelNames, impactAssessment, reviewContext);
+    let labelContext = updateLabels(labelNames, impactAssessment, reviewContext);
 
     core.info(
       `Summarize checks label actions against ${owner}/${repo}#${issue_number}: \n` +
@@ -658,14 +658,45 @@ export async function summarizeChecksImpl(
         `Adding labels [${Array.from(labelContext.toAdd).join(", ")}]`,
     );
 
-    for (const label of labelContext.toRemove) {
+    const processedRemovals = new Set<string>();
+    while (true) {
+      const label = [...labelContext.toRemove].find(
+        (candidate) => !processedRemovals.has(candidate),
+      );
+      if (!label) {
+        break;
+      }
+
       core.info(`Removing label: ${label} from ${owner}/${repo}#${issue_number}.`);
-      await github.rest.issues.removeLabel({
-        owner: owner,
-        repo: repo,
-        issue_number: issue_number,
-        name: label,
-      });
+      try {
+        await github.rest.issues.removeLabel({
+          owner: owner,
+          repo: repo,
+          issue_number: issue_number,
+          name: label,
+        });
+        labelNames = labelNames.filter((name) => name !== label);
+      } catch (error) {
+        const status =
+          error instanceof Error && "status" in error && typeof error.status === "number"
+            ? error.status
+            : undefined;
+        if (status !== 404) {
+          throw error;
+        }
+
+        const refreshedLabels = await getExistingLabels(github, owner, repo, issue_number);
+        if (refreshedLabels.includes(label)) {
+          throw error;
+        }
+        core.warning(
+          `Label '${label}' was already absent from ${owner}/${repo}#${issue_number}; ` +
+            "recalculating pending label changes.",
+        );
+        labelNames = refreshedLabels;
+      }
+      processedRemovals.add(label);
+      labelContext = updateLabels(labelNames, impactAssessment, reviewContext);
     }
 
     if (labelContext.toAdd.size > 0) {
@@ -680,8 +711,6 @@ export async function summarizeChecksImpl(
       });
     }
 
-    // adjust labelNames based on labelsToAdd/labelsToRemove
-    labelNames = labelNames.filter((name) => !labelContext.toRemove.has(name));
     for (const label of labelContext.toAdd) {
       if (!labelNames.includes(label)) {
         labelNames.push(label);
