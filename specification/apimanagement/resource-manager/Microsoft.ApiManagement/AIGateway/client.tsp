@@ -40,3 +40,29 @@ using Azure.ClientGenerator.Core;
   "baseUri",
   "csharp"
 );
+@@clientName(Microsoft.ApiManagement.AiGatewayResource, "AIGateway", "csharp");
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayProperties,
+  "AIGatewayProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayProvisioningState,
+  "AIGatewayProvisioningState",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayUpdateParameters,
+  "AIGatewayPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewaySkuUpdate,
+  "AIGatewaySkuPatch",
+  "csharp"
+);
+@@alternateType(
+  Azure.ResourceManager.EntityTagProperty.eTag,
+  Azure.Core.eTag,
+  "csharp"
+);
