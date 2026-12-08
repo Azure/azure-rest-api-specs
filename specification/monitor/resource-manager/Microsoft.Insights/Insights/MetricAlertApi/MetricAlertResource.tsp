@@ -144,6 +144,7 @@ interface MetricAlertResources {
   /**
    * Retrieve an alert rule status.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "This legacy list registration returns metric alert status items, not metric alert resources."
   @tag("MetricAlertsStatus")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/metricAlerts/{ruleName}/status/{statusName}")
   listByName is MetricAlertResourcesOps.ListSinglePage<
