@@ -16,7 +16,6 @@ tags:
   - name: Agent Telephony
   - name: TelephonyCampaigns
   - name: Agent Session Computes
-  - name: Agent Responses
   - name: AgentServer Task Storage
   - name: EvaluationSuiteGenerationJobs
   - name: Responses Root
@@ -2029,12 +2028,7 @@ paths:
     post:
       operationId: AgentInvocations_createAgentInvocation
       summary: Create an agent invocation
-      description: |-
-        Creates an invocation for the specified agent version.
-        External agents do not support Foundry-managed sessions. Requests that supply the
-        `agent_session_id` query parameter or the `x-agent-session-id` or `x-ms-session-id`
-        header are rejected with HTTP 400 before the outbound call. The `x-agent-session-id`
-        response header is not returned for external agents.
+      description: Creates an invocation for the specified agent version.
       parameters:
         - name: agent_name
           in: path
@@ -2045,7 +2039,7 @@ paths:
         - name: agent_session_id
           in: query
           required: false
-          description: Optional hosted-agent session ID returned by the session CRUD APIs to reuse an existing sandbox. If not provided for a hosted agent, a new session ID is auto-generated. Not supported for external agents.
+          description: Optional session ID returned by the session CRUD APIs to reuse an existing sandbox. If not provided, a new session ID will be auto-generated.
           schema:
             type: string
           explode: false
@@ -2072,8 +2066,8 @@ paths:
               schema:
                 type: string
             x-agent-session-id:
-              required: false
-              description: 'Session ID for a hosted agent invocation: the provided ID or an auto-generated one. Not returned for external agents.'
+              required: true
+              description: Session ID for this invocation. Returns the provided session ID or an auto-generated one if not provided in the request.
               schema:
                 type: string
           content:
@@ -2325,474 +2319,6 @@ paths:
                 $ref: '#/components/schemas/ApiErrorResponse'
       tags:
         - Agent Invocations WebSocket
-  /agents/{agent_name}/endpoint/protocols/openai/v1/responses:
-    post:
-      operationId: createAgentResponse
-      summary: Create an agent response
-      description: |-
-        Creates a response using the specified agent.
-        Streaming is not supported for external agents in Phase 1.
-        External agents do not support Foundry-managed sessions. Requests that supply the
-        `agent_session_id` query parameter or the `x-agent-session-id` or `x-ms-session-id`
-        header are rejected with HTTP 400 before the outbound call. The `x-agent-session-id`
-        response header is not returned for external agents.
-      parameters:
-        - name: x-ms-user-identity
-          in: header
-          required: false
-          description: Opaque per-user identity string used to scope endpoint-scoped data to a specific end user. The caller must have the `agents/endpoints/UserIdentityImpersonation/action` RBAC permission.
-          schema:
-            type: string
-        - name: x-ms-session-id
-          in: header
-          required: false
-          description: An opaque, application-owned conversation identifier. The value is not returned in the response and must not contain secrets or personally identifiable information.
-          schema:
-            type: string
-          x-ms-foundry-meta:
-            conditional_previews:
-              - ModelRouterControls=V1Preview
-        - name: agent_name
-          in: path
-          required: true
-          description: The name of the agent.
-          schema:
-            type: string
-      responses:
-        '200':
-          description: The request has succeeded.
-          headers:
-            x-agent-session-id:
-              required: false
-              description: Session ID for this request. Only present for hosted agent responses. Returns the provided session ID or an auto-generated one if not provided in the request.
-              schema:
-                type: string
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  metadata:
-                    anyOf:
-                      - $ref: '#/components/schemas/OpenAI.Metadata'
-                      - type: 'null'
-                  top_logprobs:
-                    anyOf:
-                      - $ref: '#/components/schemas/OpenAI.integer'
-                      - type: 'null'
-                  temperature:
-                    anyOf:
-                      - $ref: '#/components/schemas/OpenAI.numeric'
-                      - type: 'null'
-                    default: 1
-                  top_p:
-                    anyOf:
-                      - $ref: '#/components/schemas/OpenAI.numeric'
-                      - type: 'null'
-                    default: 1
-                  user:
-                    anyOf:
-                      - type: string
-                      - type: 'null'
-                    description: |-
-                      This field is being replaced by `safety_identifier` and `prompt_cache_key`. Use `prompt_cache_key` instead to maintain caching optimizations.
-                        A stable identifier for your end-users.
-                        Used to boost cache hit rates by better bucketing similar requests and  to help OpenAI detect and prevent abuse. [Learn more](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers).
-                    deprecated: true
-                  safety_identifier:
-                    anyOf:
-                      - type: string
-                      - type: 'null'
-                  prompt_cache_key:
-                    anyOf:
-                      - type: string
-                      - type: 'null'
-                  prompt_cache_retention:
-                    anyOf:
-                      - type: string
-                        enum:
-                          - in_memory
-                          - 24h
-                      - type: 'null'
-                    deprecated: true
-                  previous_response_id:
-                    anyOf:
-                      - type: string
-                      - type: 'null'
-                  model:
-                    type: string
-                    description: The model deployment to use for the creation of this response.
-                  background:
-                    anyOf:
-                      - type: boolean
-                      - type: 'null'
-                  max_tool_calls:
-                    anyOf:
-                      - $ref: '#/components/schemas/OpenAI.integer'
-                      - type: 'null'
-                  text:
-                    $ref: '#/components/schemas/OpenAI.ResponseTextParam'
-                  tools:
-                    $ref: '#/components/schemas/OpenAI.ToolsArray'
-                  tool_choice:
-                    oneOf:
-                      - $ref: '#/components/schemas/OpenAI.ToolChoiceOptions'
-                      - $ref: '#/components/schemas/OpenAI.ToolChoiceParam'
-                  prompt:
-                    $ref: '#/components/schemas/OpenAI.Prompt'
-                  image:
-                    $ref: '#/components/schemas/OpenAI.ResolvedImageOptions'
-                  service_tier:
-                    $ref: '#/components/schemas/OpenAI.ServiceTierResponses'
-                  truncation:
-                    anyOf:
-                      - type: string
-                        enum:
-                          - auto
-                          - disabled
-                      - type: 'null'
-                    default: disabled
-                  id:
-                    type: string
-                    description: Unique identifier for this Response.
-                  object:
-                    type: string
-                    enum:
-                      - response
-                    description: The object type of this resource - always set to `response`.
-                  status:
-                    type: string
-                    enum:
-                      - completed
-                      - failed
-                      - in_progress
-                      - cancelled
-                      - queued
-                      - incomplete
-                    description: |-
-                      The status of the response generation. One of `completed`, `failed`,
-                        `in_progress`, `cancelled`, `queued`, or `incomplete`.
-                  access_programs:
-                    anyOf:
-                      - $ref: '#/components/schemas/OpenAI.AccessProgramsBody'
-                      - type: 'null'
-                  created_at:
-                    type: integer
-                    format: unixtime
-                    description: Unix timestamp (in seconds) of when this Response was created.
-                  completed_at:
-                    anyOf:
-                      - type: integer
-                        format: unixtime
-                      - type: 'null'
-                  error:
-                    anyOf:
-                      - $ref: '#/components/schemas/OpenAI.ResponseError'
-                      - type: 'null'
-                  incomplete_details:
-                    anyOf:
-                      - $ref: '#/components/schemas/OpenAI.ResponseIncompleteDetails'
-                      - type: 'null'
-                  input_transformations:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/OpenAI.ReasoningInputTransformation'
-                    description: Reasoning inputs withheld from the model, in input order.
-                  output:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/OpenAI.OutputItem'
-                    description: |-
-                      An array of content items generated by the model.
-                        - The length and order of items in the `output` array is dependent
-                        on the model's response.
-                        - Rather than accessing the first item in the `output` array and
-                        assuming it's an `assistant` message with the content generated by
-                        the model, you might consider using the `output_text` property where
-                        supported in SDKs.
-                  reasoning:
-                    anyOf:
-                      - $ref: '#/components/schemas/OpenAI.Reasoning'
-                      - type: 'null'
-                  instructions:
-                    anyOf:
-                      - type: string
-                      - type: array
-                        items:
-                          $ref: '#/components/schemas/OpenAI.InputItem'
-                      - type: 'null'
-                  output_text:
-                    anyOf:
-                      - type: string
-                      - type: 'null'
-                  usage:
-                    anyOf:
-                      - $ref: '#/components/schemas/OpenAI.ResponseUsage'
-                      - type: 'null'
-                  tool_usage:
-                    $ref: '#/components/schemas/OpenAI.ResponseToolUsage'
-                    description: |-
-                      Usage reported by hosted tools, separate from base model `usage`. The field
-                        can be omitted when tool usage is unavailable. When present, tool families
-                        with no recorded usage have zero counts.
-                        `image_gen` sums available token counts across image generation calls.
-                        Calls with missing or incomplete usage records may be skipped. Output
-                        token details and cached input counts can be omitted. An omitted cache
-                        count means cache usage is unknown.
-                        `web_search.num_requests` counts billable searches. Discounted searches
-                        and actions such as opening a page are excluded. Use billing records to
-                        reconcile final charges.
-                  prompt_cache_options:
-                    $ref: '#/components/schemas/OpenAI.PromptCacheOptions'
-                  prompt_cache_diagnostics:
-                    $ref: '#/components/schemas/OpenAI.PromptCacheDiagnostics'
-                  moderation:
-                    anyOf:
-                      - $ref: '#/components/schemas/OpenAI.Moderation'
-                      - type: 'null'
-                  parallel_tool_calls:
-                    type: boolean
-                    description: Whether to allow the model to run tool calls in parallel.
-                    default: true
-                  conversation:
-                    anyOf:
-                      - $ref: '#/components/schemas/OpenAI.ResponseConversation'
-                      - type: 'null'
-                  max_output_tokens:
-                    anyOf:
-                      - $ref: '#/components/schemas/OpenAI.integer'
-                      - type: 'null'
-                  agent:
-                    $ref: '#/components/schemas/AgentId'
-                    description: |-
-                      (Deprecated) Use agent_reference instead.
-                      The agent used for this response
-                  agent_session_id:
-                    type: string
-                    description: |-
-                      The session identifier for this response. Currently only relevant for hosted agents.
-                      Always returned for hosted agents — either the caller-provided value, the auto-derived value,
-                      or an auto-generated UUID. Use for session-scoped operations and to maintain sandbox
-                      affinity in follow-up calls.
-                  agent_reference:
-                    anyOf:
-                      - $ref: '#/components/schemas/AgentReference'
-                      - type: 'null'
-                    description: The agent used for this response
-                  model_selection_details:
-                    $ref: '#/components/schemas/ModelSelectionDetails'
-                    description: Model selection metadata providing visibility into routing decisions. Present when the request was handled by Model Router.
-                    x-ms-foundry-meta:
-                      conditional_previews:
-                        - ModelRouterControls=V1Preview
-                  content_filters:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/ContentFilterResult'
-                    description: The content filter evaluation results.
-                required:
-                  - id
-                  - object
-                  - access_programs
-                  - created_at
-                  - error
-                  - incomplete_details
-                  - output
-                  - instructions
-                  - parallel_tool_calls
-                  - agent_reference
-            text/event-stream:
-              schema:
-                $ref: '#/components/schemas/OpenAI.CreateResponseStreamingResponse'
-        4XX:
-          description: Client error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiErrorResponse'
-        5XX:
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiErrorResponse'
-      tags:
-        - Agent Responses
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                metadata:
-                  anyOf:
-                    - $ref: '#/components/schemas/OpenAI.Metadata'
-                    - type: 'null'
-                top_logprobs:
-                  anyOf:
-                    - $ref: '#/components/schemas/OpenAI.integer'
-                    - type: 'null'
-                temperature:
-                  anyOf:
-                    - $ref: '#/components/schemas/OpenAI.numeric'
-                    - type: 'null'
-                  default: 1
-                top_p:
-                  anyOf:
-                    - $ref: '#/components/schemas/OpenAI.numeric'
-                    - type: 'null'
-                  default: 1
-                user:
-                  anyOf:
-                    - type: string
-                    - type: 'null'
-                  description: |-
-                    This field is being replaced by `safety_identifier` and `prompt_cache_key`. Use `prompt_cache_key` instead to maintain caching optimizations.
-                      A stable identifier for your end-users.
-                      Used to boost cache hit rates by better bucketing similar requests and  to help OpenAI detect and prevent abuse. [Learn more](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers).
-                  deprecated: true
-                safety_identifier:
-                  anyOf:
-                    - type: string
-                    - type: 'null'
-                prompt_cache_key:
-                  anyOf:
-                    - type: string
-                    - type: 'null'
-                prompt_cache_retention:
-                  anyOf:
-                    - type: string
-                      enum:
-                        - in_memory
-                        - 24h
-                    - type: 'null'
-                  deprecated: true
-                previous_response_id:
-                  anyOf:
-                    - type: string
-                    - type: 'null'
-                model:
-                  type: string
-                  description: The model deployment to use for the creation of this response.
-                background:
-                  anyOf:
-                    - type: boolean
-                    - type: 'null'
-                max_tool_calls:
-                  anyOf:
-                    - $ref: '#/components/schemas/OpenAI.integer'
-                    - type: 'null'
-                text:
-                  $ref: '#/components/schemas/OpenAI.ResponseTextParam'
-                tools:
-                  $ref: '#/components/schemas/OpenAI.ToolsArray'
-                tool_choice:
-                  oneOf:
-                    - $ref: '#/components/schemas/OpenAI.ToolChoiceOptions'
-                    - $ref: '#/components/schemas/OpenAI.ToolChoiceParam'
-                prompt:
-                  $ref: '#/components/schemas/OpenAI.Prompt'
-                access_programs:
-                  $ref: '#/components/schemas/OpenAI.AccessProgramsParam'
-                image:
-                  $ref: '#/components/schemas/OpenAI.ImageOptionsParam'
-                prompt_cache_options:
-                  $ref: '#/components/schemas/OpenAI.ResponsePromptCacheOptionsParam'
-                service_tier:
-                  $ref: '#/components/schemas/OpenAI.ServiceTierResponses'
-                truncation:
-                  anyOf:
-                    - type: string
-                      enum:
-                        - auto
-                        - disabled
-                    - type: 'null'
-                  deprecated: true
-                  default: disabled
-                reasoning:
-                  anyOf:
-                    - $ref: '#/components/schemas/OpenAI.Reasoning'
-                    - type: 'null'
-                input:
-                  $ref: '#/components/schemas/OpenAI.InputParam'
-                include:
-                  anyOf:
-                    - type: array
-                      items:
-                        $ref: '#/components/schemas/OpenAI.IncludeEnum'
-                    - type: 'null'
-                parallel_tool_calls:
-                  anyOf:
-                    - type: boolean
-                    - type: 'null'
-                  default: true
-                store:
-                  anyOf:
-                    - type: boolean
-                    - type: 'null'
-                  default: true
-                instructions:
-                  anyOf:
-                    - type: string
-                    - type: 'null'
-                moderation:
-                  anyOf:
-                    - $ref: '#/components/schemas/OpenAI.ModerationParam'
-                    - type: 'null'
-                stream:
-                  anyOf:
-                    - type: boolean
-                    - type: 'null'
-                stream_options:
-                  anyOf:
-                    - $ref: '#/components/schemas/OpenAI.ResponseStreamOptions'
-                    - type: 'null'
-                conversation:
-                  anyOf:
-                    - $ref: '#/components/schemas/OpenAI.ConversationParam'
-                    - type: 'null'
-                context_management:
-                  anyOf:
-                    - type: array
-                      items:
-                        $ref: '#/components/schemas/OpenAI.ContextManagementParam'
-                    - type: 'null'
-                  description: Context management configuration for this request.
-                max_output_tokens:
-                  anyOf:
-                    - $ref: '#/components/schemas/OpenAI.integer'
-                    - type: 'null'
-                agent:
-                  $ref: '#/components/schemas/AgentReference'
-                  description: |-
-                    (Deprecated) Use agent_reference instead.
-                    The agent to use for generating the response.
-                agent_session_id:
-                  type: string
-                  description: |-
-                    Optional session identifier for sandbox affinity. Currently only relevant for hosted agents.
-                    When provided, the request is routed to the same sandbox. When omitted, auto-derived from
-                    conversation_id/prev_response_id or a new UUID is generated.
-                agent_reference:
-                  $ref: '#/components/schemas/AgentReference'
-                  description: The agent to use for generating the response.
-                structured_inputs:
-                  type: object
-                  additionalProperties: {}
-                  description: The structured inputs to the response that can participate in prompt template substitution or tool argument bindings.
-                user_security_context:
-                  $ref: '#/components/schemas/AzureUserSecurityContext'
-                  description: User security context contains several parameters that describe the application itself, and the end user that interacts with the application. These fields assist your security operations teams to investigate and mitigate security incidents by providing a comprehensive approach to protecting your AI applications. [Learn more](https://aka.ms/TP4AI/Documentation/EndUserContext) about protecting AI applications using Microsoft Defender for Cloud.
-                routing_config:
-                  $ref: '#/components/schemas/RoutingConfiguration'
-                  description: |-
-                    Per-request configuration for Model Router inference calls.
-                    Supported on Model Router endpoints (deployed or instant if supported).
-                    Returns a 400 (Bad Request) error when the target is not a Model Router endpoint.
-                  x-ms-foundry-meta:
-                    conditional_previews:
-                      - ModelRouterControls=V1Preview
   /agents/{agent_name}/endpoint/protocols/voice:
     get:
       operationId: VoiceAgentWebSocket_connectVoiceAgent
@@ -65052,7 +64578,6 @@ components:
       discriminator:
         propertyName: type
         mapping:
-          message: '#/components/schemas/OpenAI.EasyInputMessage'
           item_reference: '#/components/schemas/OpenAI.ItemReferenceParam'
           output_message: '#/components/schemas/OpenAI.InputItemOutputMessage'
           file_search_call: '#/components/schemas/OpenAI.InputItemFileSearchToolCall'
@@ -65081,6 +64606,7 @@ components:
           mcp_call: '#/components/schemas/OpenAI.InputItemMcpToolCall'
           custom_tool_call_output: '#/components/schemas/OpenAI.InputItemCustomToolCallOutput'
           custom_tool_call: '#/components/schemas/OpenAI.InputItemCustomToolCall'
+          message: '#/components/schemas/OpenAI.EasyInputMessage'
       description: |-
         An item representing part of the context for the response to be
         generated by the model. Can contain text, images, and audio inputs,
@@ -75383,8 +74909,8 @@ components:
       discriminator:
         propertyName: type
         mapping:
-          moderation_result: '#/components/schemas/OpenAI.ModerationResultBody'
           error: '#/components/schemas/OpenAI.ModerationErrorBody'
+          moderation_result: '#/components/schemas/OpenAI.ModerationResultBody'
       description: Moderation results or an error for a response moderation check.
     OpenAI.ModerationEntryType:
       anyOf:
@@ -85895,64 +85421,64 @@ components:
       discriminator:
         propertyName: type
         mapping:
+          response.audio.done: '#/components/schemas/OpenAI.ResponseAudioDoneEvent'
           response.audio.transcript.delta: '#/components/schemas/OpenAI.ResponseAudioTranscriptDeltaEvent'
+          response.audio.transcript.done: '#/components/schemas/OpenAI.ResponseAudioTranscriptDoneEvent'
           response.code_interpreter_call_code.delta: '#/components/schemas/OpenAI.ResponseCodeInterpreterCallCodeDeltaEvent'
+          response.code_interpreter_call_code.done: '#/components/schemas/OpenAI.ResponseCodeInterpreterCallCodeDoneEvent'
+          response.code_interpreter_call.completed: '#/components/schemas/OpenAI.ResponseCodeInterpreterCallCompletedEvent'
           response.code_interpreter_call.in_progress: '#/components/schemas/OpenAI.ResponseCodeInterpreterCallInProgressEvent'
           response.code_interpreter_call.interpreting: '#/components/schemas/OpenAI.ResponseCodeInterpreterCallInterpretingEvent'
+          response.compaction.compacting: '#/components/schemas/OpenAI.ResponseCompactionCompactingStreamingEvent'
+          response.completed: '#/components/schemas/OpenAI.ResponseCompletedEvent'
           response.content_part.added: '#/components/schemas/OpenAI.ResponseContentPartAddedEvent'
+          response.content_part.done: '#/components/schemas/OpenAI.ResponseContentPartDoneEvent'
           response.created: '#/components/schemas/OpenAI.ResponseCreatedEvent'
+          response.custom_tool_call_input.delta: '#/components/schemas/OpenAI.ResponseCustomToolCallInputDeltaEvent'
+          response.custom_tool_call_input.done: '#/components/schemas/OpenAI.ResponseCustomToolCallInputDoneEvent'
           error: '#/components/schemas/OpenAI.ResponseErrorEvent'
+          response.failed: '#/components/schemas/OpenAI.ResponseFailedEvent'
+          response.file_search_call.completed: '#/components/schemas/OpenAI.ResponseFileSearchCallCompletedEvent'
           response.file_search_call.in_progress: '#/components/schemas/OpenAI.ResponseFileSearchCallInProgressEvent'
           response.file_search_call.searching: '#/components/schemas/OpenAI.ResponseFileSearchCallSearchingEvent'
           response.function_call_arguments.delta: '#/components/schemas/OpenAI.ResponseFunctionCallArgumentsDeltaEvent'
-          response.in_progress: '#/components/schemas/OpenAI.ResponseInProgressEvent'
-          response.failed: '#/components/schemas/OpenAI.ResponseFailedEvent'
-          response.incomplete: '#/components/schemas/OpenAI.ResponseIncompleteEvent'
-          response.output_item.added: '#/components/schemas/OpenAI.ResponseOutputItemAddedEvent'
-          response.reasoning_summary_part.added: '#/components/schemas/OpenAI.ResponseReasoningSummaryPartAddedEvent'
-          response.reasoning_summary_text.delta: '#/components/schemas/OpenAI.ResponseReasoningSummaryTextDeltaEvent'
-          response.reasoning_text.delta: '#/components/schemas/OpenAI.ResponseReasoningTextDeltaEvent'
-          response.refusal.delta: '#/components/schemas/OpenAI.ResponseRefusalDeltaEvent'
-          response.output_text.delta: '#/components/schemas/OpenAI.ResponseTextDeltaEvent'
-          response.web_search_call.in_progress: '#/components/schemas/OpenAI.ResponseWebSearchCallInProgressEvent'
-          response.web_search_call.searching: '#/components/schemas/OpenAI.ResponseWebSearchCallSearchingEvent'
+          response.function_call_arguments.done: '#/components/schemas/OpenAI.ResponseFunctionCallArgumentsDoneEvent'
+          response.image_generation_call.completed: '#/components/schemas/OpenAI.ResponseImageGenCallCompletedEvent'
           response.image_generation_call.generating: '#/components/schemas/OpenAI.ResponseImageGenCallGeneratingEvent'
           response.image_generation_call.in_progress: '#/components/schemas/OpenAI.ResponseImageGenCallInProgressEvent'
           response.image_generation_call.partial_image: '#/components/schemas/OpenAI.ResponseImageGenCallPartialImageEvent'
+          response.in_progress: '#/components/schemas/OpenAI.ResponseInProgressEvent'
+          response.incomplete: '#/components/schemas/OpenAI.ResponseIncompleteEvent'
           response.mcp_call_arguments.delta: '#/components/schemas/OpenAI.ResponseMCPCallArgumentsDeltaEvent'
-          response.mcp_call.failed: '#/components/schemas/OpenAI.ResponseMCPCallFailedEvent'
-          response.mcp_call.in_progress: '#/components/schemas/OpenAI.ResponseMCPCallInProgressEvent'
-          response.mcp_list_tools.failed: '#/components/schemas/OpenAI.ResponseMCPListToolsFailedEvent'
-          response.mcp_list_tools.in_progress: '#/components/schemas/OpenAI.ResponseMCPListToolsInProgressEvent'
-          response.output_text.annotation.added: '#/components/schemas/OpenAI.ResponseOutputTextAnnotationAddedEvent'
-          response.queued: '#/components/schemas/OpenAI.ResponseQueuedEvent'
-          response.custom_tool_call_input.delta: '#/components/schemas/OpenAI.ResponseCustomToolCallInputDeltaEvent'
-          response.audio.done: '#/components/schemas/OpenAI.ResponseAudioDoneEvent'
-          response.audio.transcript.done: '#/components/schemas/OpenAI.ResponseAudioTranscriptDoneEvent'
-          response.code_interpreter_call_code.done: '#/components/schemas/OpenAI.ResponseCodeInterpreterCallCodeDoneEvent'
-          response.code_interpreter_call.completed: '#/components/schemas/OpenAI.ResponseCodeInterpreterCallCompletedEvent'
-          response.completed: '#/components/schemas/OpenAI.ResponseCompletedEvent'
-          response.content_part.done: '#/components/schemas/OpenAI.ResponseContentPartDoneEvent'
-          response.file_search_call.completed: '#/components/schemas/OpenAI.ResponseFileSearchCallCompletedEvent'
-          response.function_call_arguments.done: '#/components/schemas/OpenAI.ResponseFunctionCallArgumentsDoneEvent'
-          response.output_item.done: '#/components/schemas/OpenAI.ResponseOutputItemDoneEvent'
-          response.reasoning_summary_part.done: '#/components/schemas/OpenAI.ResponseReasoningSummaryPartDoneEvent'
-          response.reasoning_summary_text.done: '#/components/schemas/OpenAI.ResponseReasoningSummaryTextDoneEvent'
-          response.reasoning_text.done: '#/components/schemas/OpenAI.ResponseReasoningTextDoneEvent'
-          response.refusal.done: '#/components/schemas/OpenAI.ResponseRefusalDoneEvent'
-          response.output_text.done: '#/components/schemas/OpenAI.ResponseTextDoneEvent'
-          response.web_search_call.completed: '#/components/schemas/OpenAI.ResponseWebSearchCallCompletedEvent'
-          response.image_generation_call.completed: '#/components/schemas/OpenAI.ResponseImageGenCallCompletedEvent'
           response.mcp_call_arguments.done: '#/components/schemas/OpenAI.ResponseMCPCallArgumentsDoneEvent'
           response.mcp_call.completed: '#/components/schemas/OpenAI.ResponseMCPCallCompletedEvent'
+          response.mcp_call.failed: '#/components/schemas/OpenAI.ResponseMCPCallFailedEvent'
+          response.mcp_call.in_progress: '#/components/schemas/OpenAI.ResponseMCPCallInProgressEvent'
           response.mcp_list_tools.completed: '#/components/schemas/OpenAI.ResponseMCPListToolsCompletedEvent'
-          response.custom_tool_call_input.done: '#/components/schemas/OpenAI.ResponseCustomToolCallInputDoneEvent'
-          response.compaction.compacting: '#/components/schemas/OpenAI.ResponseCompactionCompactingStreamingEvent'
+          response.mcp_list_tools.failed: '#/components/schemas/OpenAI.ResponseMCPListToolsFailedEvent'
+          response.mcp_list_tools.in_progress: '#/components/schemas/OpenAI.ResponseMCPListToolsInProgressEvent'
+          response.output_item.added: '#/components/schemas/OpenAI.ResponseOutputItemAddedEvent'
+          response.output_item.done: '#/components/schemas/OpenAI.ResponseOutputItemDoneEvent'
+          response.output_text.annotation.added: '#/components/schemas/OpenAI.ResponseOutputTextAnnotationAddedEvent'
+          response.queued: '#/components/schemas/OpenAI.ResponseQueuedEvent'
+          response.reasoning_summary_part.added: '#/components/schemas/OpenAI.ResponseReasoningSummaryPartAddedEvent'
+          response.reasoning_summary_part.done: '#/components/schemas/OpenAI.ResponseReasoningSummaryPartDoneEvent'
+          response.reasoning_summary_text.delta: '#/components/schemas/OpenAI.ResponseReasoningSummaryTextDeltaEvent'
+          response.reasoning_summary_text.done: '#/components/schemas/OpenAI.ResponseReasoningSummaryTextDoneEvent'
+          response.reasoning_text.delta: '#/components/schemas/OpenAI.ResponseReasoningTextDeltaEvent'
+          response.reasoning_text.done: '#/components/schemas/OpenAI.ResponseReasoningTextDoneEvent'
+          response.refusal.delta: '#/components/schemas/OpenAI.ResponseRefusalDeltaEvent'
+          response.refusal.done: '#/components/schemas/OpenAI.ResponseRefusalDoneEvent'
           response.shell_call_command.added: '#/components/schemas/OpenAI.ResponseShellCallCommandAddedStreamingEvent'
           response.shell_call_command.delta: '#/components/schemas/OpenAI.ResponseShellCallCommandDeltaStreamingEvent'
           response.shell_call_command.done: '#/components/schemas/OpenAI.ResponseShellCallCommandDoneStreamingEvent'
           response.shell_call_output_content.delta: '#/components/schemas/OpenAI.ResponseShellCallOutputContentDeltaStreamingEvent'
           response.shell_call_output_content.done: '#/components/schemas/OpenAI.ResponseShellCallOutputContentDoneStreamingEvent'
+          response.output_text.delta: '#/components/schemas/OpenAI.ResponseTextDeltaEvent'
+          response.output_text.done: '#/components/schemas/OpenAI.ResponseTextDoneEvent'
+          response.web_search_call.completed: '#/components/schemas/OpenAI.ResponseWebSearchCallCompletedEvent'
+          response.web_search_call.in_progress: '#/components/schemas/OpenAI.ResponseWebSearchCallInProgressEvent'
+          response.web_search_call.searching: '#/components/schemas/OpenAI.ResponseWebSearchCallSearchingEvent'
           response.audio.delta: '#/components/schemas/OpenAI.ResponseAudioDeltaEvent'
       description: Event emitted while a response is streamed.
     OpenAI.ResponseStreamEventType:
