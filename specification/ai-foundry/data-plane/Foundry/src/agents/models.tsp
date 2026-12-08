@@ -704,8 +704,8 @@ namespace Azure.AI.Projects {
 
     @doc("""
       The JSON Schema for the request body accepted by the external endpoint when `protocol_versions` declares
-      the `invocations` protocol. Required when `invocations` is declared. The schema is also exposed through
-      the agent's Invocations OpenAPI discovery route.
+      the `invocations` protocol. Required when `invocations` is declared. This schema is used to validate
+      external invocation request bodies; external agents do not expose the hosted-agent OpenAPI discovery route.
       """)
     request_body_schema?: Record<unknown>;
   }
