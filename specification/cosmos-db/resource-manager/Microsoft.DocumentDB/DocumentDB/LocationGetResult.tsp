@@ -24,7 +24,7 @@ model LocationGetResult
   >;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface LocationGetResults {
   /**
    * Get the properties of an existing Cosmos DB location

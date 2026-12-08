@@ -42,7 +42,7 @@ model SqlDatabaseGetResults
   identity?: ManagedServiceIdentity;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface SqlResources {
   /**
    * Gets the SQL database under an existing Azure Cosmos DB database account with the provided name.

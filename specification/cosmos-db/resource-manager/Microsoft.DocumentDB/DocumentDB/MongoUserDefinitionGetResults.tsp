@@ -25,7 +25,7 @@ model MongoUserDefinitionGetResults
   >;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface MongoUserDefinitionGetResultsOperationGroup {
   /**
    * Retrieves the properties of an existing Azure Cosmos DB Mongo User Definition with the given Id.

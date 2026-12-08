@@ -40,7 +40,7 @@ model TableGetResults
   identity?: ManagedServiceIdentity;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface TableGetResultsOperationGroup {
   /**
    * Gets the Tables under an existing Azure Cosmos DB database account with the provided name.
