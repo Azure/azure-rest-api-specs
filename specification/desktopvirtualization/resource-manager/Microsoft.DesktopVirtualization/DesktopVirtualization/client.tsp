@@ -733,6 +733,7 @@ using Microsoft.DesktopVirtualization;
 );
 @@clientName(CanaryPolicy, "DesktopVirtualizationCanaryPolicy", "csharp");
 @@clientName(DeploymentScope, "DesktopVirtualizationDeploymentScope", "csharp");
+@@alternateType(ReadOnlyDeploymentScope, DeploymentScope, "csharp");
 @@clientName(
   CreateDeleteProperties,
   "DesktopVirtualizationCreateDeleteProperties",
