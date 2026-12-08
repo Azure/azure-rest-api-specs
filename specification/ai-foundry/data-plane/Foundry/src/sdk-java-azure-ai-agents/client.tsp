@@ -1647,6 +1647,20 @@ union RealtimeConversationItemObject {
   },
   "java"
 );
+@@alternateType(
+  OpenAI.CacheWriteTokensDetails,
+  {
+    identity: "com.openai.models.responses.ResponseUsage.InputTokensDetails.CacheWriteTokensDetails",
+  },
+  "java"
+);
+@@alternateType(
+  OpenAI.SvgParam,
+  {
+    identity: "com.openai.models.responses.Tool.ImageGeneration.Svg",
+  },
+  "java"
+);
 
 // Reuse standalone Responses and Realtime models from openai-java. Models that participate in the
 // RealtimeClientEvent, RealtimeServerEvent, RealtimeConversationItem, or other discriminator hierarchies remain
@@ -2323,6 +2337,19 @@ union ImageGenToolSizeExpandable {
   "java"
 );
 @@alternateType(OpenAI.ImageGenTool.size, ImageGenToolSizeExpandable, "java");
+
+@alternateType(
+  {
+    identity: "com.openai.models.responses.Tool.ImageGeneration.Complexity",
+  },
+  "java"
+)
+model ImageGenToolComplexityExternal {}
+@@alternateType(
+  OpenAI.ImageGenTool.complexity,
+  ImageGenToolComplexityExternal,
+  "java"
+);
 
 // InputFidelity
 union InputFidelityExpandable {
