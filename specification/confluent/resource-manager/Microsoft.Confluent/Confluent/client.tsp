@@ -334,14 +334,26 @@ using Microsoft.Confluent;
   "csharp"
 );
 
-@@clientName(MonitorResource, "Monitor", "csharp");
-@@clientName(MonitorResources, "Monitor", "csharp");
-@@clientName(MonitorResourceUpdateParameters, "MonitorPatch", "csharp");
+@@clientName(MonitorResource, "ConfluentMonitor", "csharp");
+@@clientName(MonitorResources, "ConfluentMonitor", "csharp");
+@@clientName(
+  MonitorResourceUpdateParameters,
+  "ConfluentMonitorPatch",
+  "csharp"
+);
+@@clientName(MonitorTagRule, "ConfluentMonitorTagRule", "csharp");
+@@clientName(MonitorTagRules, "ConfluentMonitorTagRule", "csharp");
+@@clientName(
+  MonitorTagRuleProperties,
+  "ConfluentMonitorTagRuleProperties",
+  "csharp"
+);
 @@clientName(TagAction, "ConfluentLogFilterAction", "csharp");
 @@clientName(FilteringTag, "ConfluentLogFilteringTag", "csharp");
 @@clientName(LogRules, "ConfluentLogRules", "csharp");
 @@clientName(MonitoringStatus, "ConfluentMonitorStatus", "csharp");
 @@clientName(MonitorProperties, "ConfluentMonitorProperties", "csharp");
+@@clientName(MonitorProperties.dictionary, "AdditionalProperties", "csharp");
 @@clientName(LogRules.sendAadLogs, "IsAadLogSendingEnabled", "csharp");
 @@clientName(
   LogRules.sendSubscriptionLogs,
