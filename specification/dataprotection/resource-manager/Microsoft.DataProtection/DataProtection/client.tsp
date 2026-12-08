@@ -1156,18 +1156,21 @@ model BackupFindRestorableTimeRangesResponse
 );
 
 // Name each proxy route independently of its shared source-vault response model.
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Temporarily disambiguate C# proxy resources that share source-vault response models."
 @@clientOption(
   BackupInstanceFromDppCrossTenantVault.get,
   "resource-name",
   "CrossTenantBackupInstance",
   "csharp"
 );
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Temporarily disambiguate C# proxy resources that share source-vault response models."
 @@clientOption(
   JobFromDppCrossTenantVault.get,
   "resource-name",
   "CrossTenantBackupJob",
   "csharp"
 );
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Temporarily disambiguate C# proxy resources that share source-vault response models."
 @@clientOption(
   RecoveryPointFromDppCrossTenantVault.get,
   "resource-name",
