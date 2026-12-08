@@ -938,7 +938,9 @@ namespace Azure.AI.Projects {
   @doc("A category of senders allowed to prompt an Autopilot. Additional values may be returned in future responses.")
   @extension(
     "x-ms-foundry-meta",
-    #{ required_previews: #[AgentDefinitionOptInKeys.digital_worker_v1_preview] }
+    #{
+      required_previews: #[AgentDefinitionOptInKeys.digital_worker_v1_preview],
+    }
   )
   union ReadAccessResponder {
     string,
