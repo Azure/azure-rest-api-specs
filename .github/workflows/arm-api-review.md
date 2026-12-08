@@ -322,6 +322,19 @@ steps:
           runId: process.env.ARM_REVIEW_RUN_ID ?? "",
           runAttempt: process.env.ARM_REVIEW_RUN_ATTEMPT ?? "",
         });
+  - name: Restrict ARM review tool to COMMENT
+    uses: actions/github-script@v9.0.0
+    with:
+      script: |
+        const { prepareArmReviewTools } = await import(
+          `${process.env.GITHUB_WORKSPACE}/.github/workflows/src/arm-api-review-tools.ts`
+        );
+        const outputPath = `${process.env.RUNNER_TEMP}/arm-review-safe-output-tools.json`;
+        await prepareArmReviewTools(
+          `${process.env.RUNNER_TEMP}/gh-aw/actions/safe_outputs_tools.json`,
+          outputPath,
+        );
+        core.exportVariable("GH_AW_SAFE_OUTPUTS_TOOLS_SOURCE_PATH", outputPath);
 tools:
   github:
     # Read-only toolsets only; `safe-outputs` below is the ONLY write channel.
