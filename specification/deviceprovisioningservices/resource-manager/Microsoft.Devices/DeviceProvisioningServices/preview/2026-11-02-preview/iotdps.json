@@ -259,9 +259,6 @@
           "DPSGet": {
             "$ref": "./examples/DPSGet.json"
           },
-          "DPSGetS2": {
-            "$ref": "./examples/DPSGetS2.json"
-          },
           "DPSGetWithUserAssignedNamespaceIdentity": {
             "$ref": "./examples/DPSGet_UserAssignedNamespaceIdentity.json"
           },
@@ -337,9 +334,6 @@
         "x-ms-examples": {
           "DPSCreate": {
             "$ref": "./examples/DPSCreate.json"
-          },
-          "DPSCreateS2": {
-            "$ref": "./examples/DPSCreateS2.json"
           },
           "DPSCreateWithIotHub": {
             "$ref": "./examples/DPSCreateWithIotHub.json"
@@ -2047,6 +2041,7 @@
         "deviceRegistryNamespaces": {
           "type": "array",
           "description": "The Device Registry namespaces linked to the provisioning service.",
+          "maxItems": 1,
           "items": {
             "$ref": "#/definitions/DeviceRegistryNamespaceDescription"
           },
@@ -2100,8 +2095,7 @@
       "type": "string",
       "description": "Sku name.",
       "enum": [
-        "S1",
-        "S2"
+        "S1"
       ],
       "x-ms-enum": {
         "name": "IotDpsSku",
@@ -2110,11 +2104,6 @@
           {
             "name": "S1",
             "value": "S1"
-          },
-          {
-            "name": "S2",
-            "value": "S2",
-            "description": "The S2 SKU."
           }
         ]
       }

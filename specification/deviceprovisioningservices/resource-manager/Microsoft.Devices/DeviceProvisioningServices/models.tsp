@@ -215,7 +215,7 @@ union IotDpsSku {
   /**
    * The S2 SKU.
    */
-  @added(Versions.v2026_11_02_preview)
+  @added(Versions.v2027_03_01_preview)
   S2: "S2",
 }
 
@@ -395,8 +395,8 @@ model IotDpsPropertiesDescription {
   @added(Versions.v2026_06_01_preview)
   @removed(Versions.v2026_08_31)
   @added(Versions.v2026_11_01)
-  @removed(Versions.v2026_11_02_preview)
-  @renamedFrom(Versions.v2026_11_02_preview, "deviceRegistryNamespaces")
+  @removed(Versions.v2027_03_01_preview)
+  @renamedFrom(Versions.v2027_03_01_preview, "deviceRegistryNamespaces")
   @maxItems(1)
   @identifiers(#["namespaceUuid"])
   oldDeviceRegistryNamespaces?: DeviceRegistryNamespaceDescription[];
@@ -405,7 +405,7 @@ model IotDpsPropertiesDescription {
    * The Device Registry namespaces linked to the provisioning service.
    */
   @visibility(Lifecycle.Read)
-  @added(Versions.v2026_11_02_preview)
+  @added(Versions.v2027_03_01_preview)
   @identifiers(#["namespaceUuid"])
   deviceRegistryNamespaces?: DeviceRegistryNamespaceDescription[];
 
