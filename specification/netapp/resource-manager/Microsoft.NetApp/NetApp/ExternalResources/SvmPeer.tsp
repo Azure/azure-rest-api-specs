@@ -16,6 +16,8 @@ namespace Microsoft.NetApp;
 @added(Versions.v2026_08_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 @parentResource(ClusterPeer)
 model SvmPeer is Azure.ResourceManager.ProxyResource<SvmPeerProperties> {
   ...ResourceNameParameter<
@@ -32,6 +34,8 @@ model SvmPeer is Azure.ResourceManager.ProxyResource<SvmPeerProperties> {
 @added(Versions.v2026_08_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 model SvmPeerProperties {
   /**
    * Azure lifecycle management
@@ -100,11 +104,15 @@ model SvmPeerProperties {
 @added(Versions.v2026_08_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 model SvmPeerList is Azure.Core.Page<SvmPeer>;
 
 @added(Versions.v2026_08_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 @armResourceOperations
 interface SvmPeers {
   /**
