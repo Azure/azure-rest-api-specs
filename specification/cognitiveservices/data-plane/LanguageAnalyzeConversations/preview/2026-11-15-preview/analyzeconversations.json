@@ -182,9 +182,6 @@
           },
           "SuccessfulConversationSummarySubmit": {
             "$ref": "./examples/SuccessfulConversationSummarySubmit.json"
-          },
-          "SuccessfulCustomConversationSummarizationTaskSubmit": {
-            "$ref": "./examples/SuccessfulCustomConversationSummarizationTaskSubmit.json"
           }
         },
         "x-ms-long-running-operation": true
@@ -259,9 +256,6 @@
           },
           "SuccessfulConversationSummarizationTaskStatusRequest": {
             "$ref": "./examples/SuccessfulConversationSummarizationTaskStatusRequest.json"
-          },
-          "SuccessfulCustomConversationSummarizationTaskResult": {
-            "$ref": "./examples/SuccessfulCustomConversationSummarizationTaskResult.json"
           }
         }
       }
@@ -568,8 +562,7 @@
       "description": "Enumeration of supported analysis tasks on a collection of conversations.",
       "enum": [
         "ConversationalSummarizationTask",
-        "ConversationalPIITask",
-        "CustomConversationalSummarizationTask"
+        "ConversationalPIITask"
       ],
       "x-ms-enum": {
         "name": "AnalyzeConversationLROTaskKind",
@@ -584,11 +577,6 @@
             "name": "ConversationalPIITask",
             "value": "ConversationalPIITask",
             "description": "Conversational PII Task"
-          },
-          {
-            "name": "CustomConversationalSummarizationTask",
-            "value": "CustomConversationalSummarizationTask",
-            "description": "Custom Conversational Summarization Task"
           }
         ]
       }
@@ -636,8 +624,7 @@
       "description": "Enumeration of results for supported conversation analysis Results.",
       "enum": [
         "conversationalSummarizationResults",
-        "conversationalPIIResults",
-        "customConversationalSummarizationResults"
+        "conversationalPIIResults"
       ],
       "x-ms-enum": {
         "name": "AnalyzeConversationResultsKind",
@@ -652,11 +639,6 @@
             "name": "ConversationalPIIResults",
             "value": "conversationalPIIResults",
             "description": "Conversational PII Results"
-          },
-          {
-            "name": "CustomConversationalSummarizationResults",
-            "value": "customConversationalSummarizationResults",
-            "description": "Custom Conversational Summarization Results"
           }
         ]
       }
@@ -775,41 +757,6 @@
           }
         ]
       }
-    },
-    "AnalyzeCustomConversationSummarizationResult": {
-      "type": "object",
-      "description": "Result for the custom summarization task on the conversation.",
-      "properties": {
-        "results": {
-          "$ref": "#/definitions/CustomSummaryResult",
-          "description": "Custom Summary Result"
-        }
-      },
-      "required": [
-        "results"
-      ],
-      "allOf": [
-        {
-          "$ref": "#/definitions/AnalyzeConversationJobResult"
-        }
-      ],
-      "x-ms-discriminator-value": "customConversationalSummarizationResults"
-    },
-    "AnalyzeCustomConversationSummarizationTask": {
-      "type": "object",
-      "description": "Task definition for custom conversational summarization.",
-      "properties": {
-        "parameters": {
-          "$ref": "#/definitions/CustomConversationSummarizationTaskParameters",
-          "description": "parameters"
-        }
-      },
-      "allOf": [
-        {
-          "$ref": "#/definitions/AnalyzeConversationLROTask"
-        }
-      ],
-      "x-ms-discriminator-value": "CustomConversationalSummarizationTask"
     },
     "AnswerSpan": {
       "type": "object",
@@ -2719,115 +2666,6 @@
         }
       ],
       "x-ms-discriminator-value": "CurrencyResolution"
-    },
-    "CustomConversationSummarizationTaskParameters": {
-      "type": "object",
-      "description": "Supported parameters for a custom conversation summarization task.",
-      "properties": {
-        "loggingOptOut": {
-          "type": "boolean",
-          "description": "logging opt out",
-          "default": false
-        },
-        "projectName": {
-          "type": "string",
-          "description": "This field indicates the project name for the model."
-        },
-        "deploymentName": {
-          "type": "string",
-          "description": "This field indicates the deployment name for the model."
-        },
-        "sentenceCount": {
-          "type": "integer",
-          "format": "int32",
-          "description": "It controls the approximate number of sentences in the output summaries."
-        },
-        "stringIndexType": {
-          "type": "string",
-          "description": "String index type",
-          "default": "TextElements_v8",
-          "enum": [
-            "TextElements_v8",
-            "UnicodeCodePoint",
-            "Utf16CodeUnit"
-          ],
-          "x-ms-enum": {
-            "name": "StringIndexType",
-            "modelAsString": true,
-            "values": [
-              {
-                "name": "TextElements_v8",
-                "value": "TextElements_v8",
-                "description": "Returned offset and length values will correspond to TextElements (Graphemes and Grapheme clusters) confirming to the Unicode 8.0.0 standard. Use this option if your application is written in .Net Framework or .Net Core and you will be using StringInfo."
-              },
-              {
-                "name": "UnicodeCodePoint",
-                "value": "UnicodeCodePoint",
-                "description": "Returned offset and length values will correspond to Unicode code points. Use this option if your application is written in a language that support Unicode, for example Python."
-              },
-              {
-                "name": "Utf16CodeUnit",
-                "value": "Utf16CodeUnit",
-                "description": "Returned offset and length values will correspond to UTF-16 code units. Use this option if your application is written in a language that support Unicode, for example Java, JavaScript."
-              }
-            ]
-          }
-        },
-        "summaryLength": {
-          "$ref": "#/definitions/SummaryLengthBucket",
-          "description": "Controls the approximate length of the output summaries. Recommended to use summaryLength over sentenceCount"
-        },
-        "summaryAspects": {
-          "type": "array",
-          "description": "Array of Summary Aspects",
-          "items": {
-            "$ref": "#/definitions/SummaryAspect"
-          }
-        }
-      },
-      "required": [
-        "projectName",
-        "deploymentName",
-        "summaryAspects"
-      ]
-    },
-    "CustomSummaryResult": {
-      "type": "object",
-      "description": "Custom Summary Results",
-      "properties": {
-        "conversations": {
-          "type": "array",
-          "description": "array of conversations",
-          "items": {
-            "$ref": "#/definitions/ConversationsSummaryResult"
-          }
-        },
-        "errors": {
-          "type": "array",
-          "description": "Errors by document id.",
-          "items": {
-            "$ref": "#/definitions/DocumentError"
-          }
-        },
-        "statistics": {
-          "$ref": "#/definitions/RequestStatistics",
-          "description": "if showStats=true was specified in the request this field will contain information about the request payload."
-        },
-        "projectName": {
-          "type": "string",
-          "description": "This field indicates the project name for the model."
-        },
-        "deploymentName": {
-          "type": "string",
-          "description": "This field indicates the deployment name for the model."
-        }
-      },
-      "required": [
-        "conversations",
-        "errors",
-        "projectName",
-        "deploymentName"
-      ]
     },
     "DateTimeResolution": {
       "type": "object",
