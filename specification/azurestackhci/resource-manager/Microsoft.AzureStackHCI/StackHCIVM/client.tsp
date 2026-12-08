@@ -749,6 +749,31 @@ using Microsoft.AzureStackHCI;
   "HciVmGalleryImageDownloadStatus",
   "csharp"
 );
+@@clientName(DiskCreateOption, "HciVmDiskCreateOption", "csharp");
+@@clientName(Snapshot, "HciVmSnapshot", "csharp");
+@@clientName(SnapshotProperties, "HciVmSnapshotProperties", "csharp");
+@@clientName(SnapshotProperties.timeCreated, "CreatedOn", "csharp");
+@@clientName(SnapshotStatus, "HciVmSnapshotStatus", "csharp");
+@@clientName(
+  SnapshotStatusProvisioningStatus,
+  "HciVmSnapshotProvisioningStatus",
+  "csharp"
+);
+@@clientName(InboundRule, "HciVmInboundRule", "csharp");
+@@clientName(InboundRuleProperties, "HciVmInboundRuleProperties", "csharp");
+@@clientName(InboundRuleStatus, "HciVmInboundRuleStatus", "csharp");
+@@clientName(
+  InboundRuleStatusProvisioningStatus,
+  "HciVmInboundRuleProvisioningStatus",
+  "csharp"
+);
+@@clientName(OperationStepResult, "HciVmInstanceOperationStepResult", "csharp");
+@@clientName(PowerOffVirtualMachineOptions, "HciVmPowerOffContent", "csharp");
+@@clientName(
+  PowerOffVirtualMachineOptions.skipShutdown,
+  "ShouldSkipShutdown",
+  "csharp"
+);
 
 // Java
 @@clientName(Update, "HciUpdate", "java");
