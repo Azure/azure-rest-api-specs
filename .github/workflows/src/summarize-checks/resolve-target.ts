@@ -11,6 +11,26 @@ export type ResolvedSummarizeTarget = {
 };
 
 /**
+ * Extracts the PR number and head SHA targeted by the triggering event, without validation.
+ * `workflow_dispatch` events (from Update Labels) carry the target in their inputs.
+ */
+export async function extractSummarizeChecksTarget({
+  github,
+  context,
+  core,
+}: GitHubScriptArgs): Promise<ResolvedSummarizeTarget> {
+  const { owner, repo, issue_number, head_sha } = await extractInputs(github, context, core);
+  if (context.eventName === "workflow_dispatch") {
+    return {
+      owner,
+      repo,
+      ...parseSignoffDispatchInputs((context.payload as WebhookEvent<"workflow-dispatch">).inputs),
+    };
+  }
+  return { owner, repo, issue_number, head_sha };
+}
+
+/**
  * Resolves the target PR number and head SHA in a lightweight, read-only, zero-dependency
  * pre-job so `run-summarize-checks` can lock concurrency by PR number rather than raw
  * `workflow_run.head_sha` (which is `main` for default-branch workflows like Update Labels).
@@ -23,15 +43,11 @@ export async function resolveSummarizeChecksTarget({
   context,
   core,
 }: GitHubScriptArgs): Promise<ResolvedSummarizeTarget | undefined> {
-  const extracted = await extractInputs(github, context, core);
-  const { owner, repo } = extracted;
-  let { issue_number, head_sha } = extracted;
-
-  if (context.eventName === "workflow_dispatch") {
-    ({ issue_number, head_sha } = parseSignoffDispatchInputs(
-      (context.payload as WebhookEvent<"workflow-dispatch">).inputs,
-    ));
-  }
+  const { owner, repo, issue_number, head_sha } = await extractSummarizeChecksTarget({
+    github,
+    context,
+    core,
+  });
 
   let target: ResolvedSummarizeTarget | undefined;
   if (!Number.isSafeInteger(issue_number) || issue_number <= 0) {
