@@ -7984,7 +7984,7 @@
     },
     "MajorVersionUpgradePrecheckPolicyStatus": {
       "type": "string",
-      "description": "The outcome of an individual major version upgrade precheck policy. Only Failed blocks the upgrade. This is an extensible set of values; clients must tolerate additional values in future responses.",
+      "description": "The outcome of an individual major version upgrade precheck policy. Only Failed blocks the upgrade.",
       "enum": [
         "Passed",
         "Information",
@@ -8003,17 +8003,17 @@
           {
             "name": "Information",
             "value": "Information",
-            "description": "The customer should know about expected upgrade behavior. The passed property is true and the upgrade can proceed."
+            "description": "The information about expected upgrade behavior. The passed property is true and the upgrade can proceed."
           },
           {
             "name": "Warning",
             "value": "Warning",
-            "description": "The check identified a risk the customer should review. The passed property is true and the upgrade can proceed."
+            "description": "The check identified a risk that should be reviewed. The passed property is true and the upgrade can proceed."
           },
           {
             "name": "Failed",
             "value": "Failed",
-            "description": "The check identified a blocker the customer must resolve before upgrading. The passed property is false."
+            "description": "The check identified a blocker that must be resolved before upgrading. The passed property is false."
           }
         ]
       }
@@ -9547,17 +9547,17 @@
         },
         "status": {
           "$ref": "#/definitions/MajorVersionUpgradePrecheckPolicyStatus",
-          "description": "The outcome of this policy validation, populated for every policy. Only Failed blocks the upgrade and corresponds to passed being false; Passed, Information, and Warning correspond to passed being true. Failed policies use errorCode and errorMessage to describe the blocker. Both errorCode and errorMessage are omitted when passed is true.",
+          "description": "The outcome of this policy validation. Failed policies use errorCode and errorMessage to describe the blocker.",
           "readOnly": true
         },
         "message": {
           "type": "string",
-          "description": "Customer-visible information about an Information or Warning finding. Omitted for Passed and Failed policies; Failed policies use errorMessage instead.",
+          "description": "The information if a policy has an Information or Warning status.",
           "readOnly": true
         },
         "affectedResources": {
           "type": "array",
-          "description": "Names of servers, databases, or database objects affected by the policy finding, when applicable.",
+          "description": "Names of resources affected by the policy finding.",
           "items": {
             "type": "string"
           },
@@ -9565,7 +9565,7 @@
         },
         "recommendedAction": {
           "type": "string",
-          "description": "Guidance describing what the customer can do about the policy finding, when applicable.",
+          "description": "Guidance describing what can be done about the policy finding.",
           "readOnly": true
         }
       }
