@@ -384,9 +384,10 @@ model EffectiveConfiguration {
 @doc("Properties of a plan-scoped recovery configuration profile.")
 model RecoveryConfigProfileProperties {
   @added(Versions.v2026_11_30_preview)
+  @madeOptional(Versions.v2026_12_31_preview)
   @visibility(Lifecycle.Read)
   @doc("The workload type configured by this profile. This response-only value is populated by the service from workloadConfig.workloadType.")
-  workloadType: WorkloadType;
+  workloadType?: WorkloadType;
 
   @added(Versions.v2026_11_30_preview)
   @doc("The subscription and location targeted by this profile.")
