@@ -16,6 +16,14 @@ namespace Azure.AI.Projects;
 // ---------------------------------------------------------------------------
 
 @doc("Who a credential rule acts as.")
+@extension(
+  "x-ms-foundry-meta",
+  #{
+    required_previews: #[
+      AgentDefinitionOptInKeys.egress_credential_rules_v1_preview
+    ],
+  }
+)
 union CredentialRuleIdentity {
   string,
 
@@ -27,6 +35,14 @@ union CredentialRuleIdentity {
 }
 
 @doc("How a credential is delivered to code in the hosted agent sandbox.")
+@extension(
+  "x-ms-foundry-meta",
+  #{
+    required_previews: #[
+      AgentDefinitionOptInKeys.egress_credential_rules_v1_preview
+    ],
+  }
+)
 union CredentialRuleMode {
   string,
 
@@ -41,6 +57,14 @@ union CredentialRuleMode {
 }
 
 @doc("The egress settings of a hosted agent version.")
+@extension(
+  "x-ms-foundry-meta",
+  #{
+    required_previews: #[
+      AgentDefinitionOptInKeys.egress_credential_rules_v1_preview
+    ],
+  }
+)
 model EgressPolicy {
   @doc("""
     Unordered rules that say which credential Foundry may attach to which outbound destination. When omitted or
@@ -52,6 +76,14 @@ model EgressPolicy {
 }
 
 @doc("The source of the credential that a credential rule delivers.")
+@extension(
+  "x-ms-foundry-meta",
+  #{
+    required_previews: #[
+      AgentDefinitionOptInKeys.egress_credential_rules_v1_preview
+    ],
+  }
+)
 union CredentialRuleType {
   string,
 
@@ -66,6 +98,14 @@ union CredentialRuleType {
 }
 
 @doc("A rule that binds one credential source to the destinations where egress may use it.")
+@extension(
+  "x-ms-foundry-meta",
+  #{
+    required_previews: #[
+      AgentDefinitionOptInKeys.egress_credential_rules_v1_preview
+    ],
+  }
+)
 @discriminator("type")
 model CredentialRule {
   @doc("A unique name for the rule within the agent version.")
@@ -77,6 +117,14 @@ model CredentialRule {
 }
 
 @doc("A credential rule for one Entra resource.")
+@extension(
+  "x-ms-foundry-meta",
+  #{
+    required_previews: #[
+      AgentDefinitionOptInKeys.egress_credential_rules_v1_preview
+    ],
+  }
+)
 model EntraCredentialRule extends CredentialRule {
   type: CredentialRuleType.entra;
 
@@ -101,6 +149,14 @@ model EntraCredentialRule extends CredentialRule {
 }
 
 @doc("A credential rule for every non-platform Entra resource without an `entra` rule of its own.")
+@extension(
+  "x-ms-foundry-meta",
+  #{
+    required_previews: #[
+      AgentDefinitionOptInKeys.egress_credential_rules_v1_preview
+    ],
+  }
+)
 model EntraWildcardCredentialRule extends CredentialRule {
   type: CredentialRuleType.entra_wildcard;
 
@@ -122,6 +178,14 @@ model EntraWildcardCredentialRule extends CredentialRule {
 }
 
 @doc("A credential rule for an egress-enabled project connection.")
+@extension(
+  "x-ms-foundry-meta",
+  #{
+    required_previews: #[
+      AgentDefinitionOptInKeys.egress_credential_rules_v1_preview
+    ],
+  }
+)
 model ConnectionCredentialRule extends CredentialRule {
   type: CredentialRuleType.connection;
 
@@ -141,6 +205,14 @@ model ConnectionCredentialRule extends CredentialRule {
 }
 
 @doc("Where a credential may be used and how it is written into the request.")
+@extension(
+  "x-ms-foundry-meta",
+  #{
+    required_previews: #[
+      AgentDefinitionOptInKeys.egress_credential_rules_v1_preview
+    ],
+  }
+)
 model CredentialDestination {
   @doc("The requests this destination covers.")
   @minItems(1)
@@ -158,6 +230,14 @@ model CredentialDestination {
 }
 
 @doc("A request pattern covered by a credential destination.")
+@extension(
+  "x-ms-foundry-meta",
+  #{
+    required_previews: #[
+      AgentDefinitionOptInKeys.egress_credential_rules_v1_preview
+    ],
+  }
+)
 model CredentialMatch {
   @doc("An exact host, `*.suffix` (subdomains only), or `*` (`entra_wildcard` rules only).")
   host: string;
@@ -170,6 +250,14 @@ model CredentialMatch {
 }
 
 @doc("How a credential is written into a header.")
+@extension(
+  "x-ms-foundry-meta",
+  #{
+    required_previews: #[
+      AgentDefinitionOptInKeys.egress_credential_rules_v1_preview
+    ],
+  }
+)
 union CredentialHeaderType {
   string,
 
@@ -181,6 +269,14 @@ union CredentialHeaderType {
 }
 
 @doc("A header that carries the credential.")
+@extension(
+  "x-ms-foundry-meta",
+  #{
+    required_previews: #[
+      AgentDefinitionOptInKeys.egress_credential_rules_v1_preview
+    ],
+  }
+)
 model CredentialHeader {
   @doc("The header name. Defaults to `Authorization`. Hop-by-hop, framing, `Host`, and `Proxy-Authorization` are not allowed.")
   name?: string = "Authorization";

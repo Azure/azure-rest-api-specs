@@ -36000,12 +36000,7 @@
             "items": {
               "$ref": "#/components/schemas/AgentEndpointAuthorizationScheme"
             },
-            "description": "The authorization schemes supported by the agent endpoint",
-            "x-ms-foundry-meta": {
-              "conditional_previews": [
-                "DigitalWorker=V1Preview"
-              ]
-            }
+            "description": "The authorization schemes supported by the agent endpoint"
           },
           "publish_approval_status": {
             "$ref": "#/components/schemas/PublishApprovalStatus",
@@ -36030,12 +36025,7 @@
             "items": {
               "$ref": "#/components/schemas/AgentEndpointAuthorizationScheme"
             },
-            "description": "The authorization schemes supported by the agent endpoint",
-            "x-ms-foundry-meta": {
-              "conditional_previews": [
-                "DigitalWorker=V1Preview"
-              ]
-            }
+            "description": "The authorization schemes supported by the agent endpoint"
           }
         }
       },
@@ -42129,7 +42119,12 @@
             "$ref": "#/components/schemas/CredentialRule"
           }
         ],
-        "description": "A credential rule for an egress-enabled project connection."
+        "description": "A credential rule for an egress-enabled project connection.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "EgressCredentialRules=V1Preview"
+          ]
+        }
       },
       "ConnectionType": {
         "anyOf": [
@@ -42845,7 +42840,12 @@
             "default": false
           }
         },
-        "description": "Where a credential may be used and how it is written into the request."
+        "description": "Where a credential may be used and how it is written into the request.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "EgressCredentialRules=V1Preview"
+          ]
+        }
       },
       "CredentialHeader": {
         "type": "object",
@@ -42864,7 +42864,12 @@
             "description": "For `raw`: a template with exactly one `{0}`, for example `token {0}`. Defaults to `{0}`."
           }
         },
-        "description": "A header that carries the credential."
+        "description": "A header that carries the credential.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "EgressCredentialRules=V1Preview"
+          ]
+        }
       },
       "CredentialHeaderType": {
         "anyOf": [
@@ -42879,7 +42884,12 @@
             ]
           }
         ],
-        "description": "How a credential is written into a header."
+        "description": "How a credential is written into a header.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "EgressCredentialRules=V1Preview"
+          ]
+        }
       },
       "CredentialMatch": {
         "type": "object",
@@ -42903,7 +42913,12 @@
             "description": "HTTP methods, compared case-insensitively. Omit to match every method."
           }
         },
-        "description": "A request pattern covered by a credential destination."
+        "description": "A request pattern covered by a credential destination.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "EgressCredentialRules=V1Preview"
+          ]
+        }
       },
       "CredentialRule": {
         "type": "object",
@@ -42930,7 +42945,12 @@
             "connection": "#/components/schemas/ConnectionCredentialRule"
           }
         },
-        "description": "A rule that binds one credential source to the destinations where egress may use it."
+        "description": "A rule that binds one credential source to the destinations where egress may use it.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "EgressCredentialRules=V1Preview"
+          ]
+        }
       },
       "CredentialRuleIdentity": {
         "anyOf": [
@@ -42945,7 +42965,12 @@
             ]
           }
         ],
-        "description": "Who a credential rule acts as."
+        "description": "Who a credential rule acts as.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "EgressCredentialRules=V1Preview"
+          ]
+        }
       },
       "CredentialRuleMode": {
         "anyOf": [
@@ -42960,7 +42985,12 @@
             ]
           }
         ],
-        "description": "How a credential is delivered to code in the hosted agent sandbox."
+        "description": "How a credential is delivered to code in the hosted agent sandbox.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "EgressCredentialRules=V1Preview"
+          ]
+        }
       },
       "CredentialRuleType": {
         "anyOf": [
@@ -42976,7 +43006,12 @@
             ]
           }
         ],
-        "description": "The source of the credential that a credential rule delivers."
+        "description": "The source of the credential that a credential rule delivers.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "EgressCredentialRules=V1Preview"
+          ]
+        }
       },
       "CredentialType": {
         "anyOf": [
@@ -44427,7 +44462,12 @@
             "description": "Unordered rules that say which credential Foundry may attach to which outbound destination. When omitted or\nempty, the version keeps today's behavior. When present, the sandbox token endpoint serves only resources covered\nby a rule or a platform audience. All rules together can declare at most 100 matches."
           }
         },
-        "description": "The egress settings of a hosted agent version."
+        "description": "The egress settings of a hosted agent version.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "EgressCredentialRules=V1Preview"
+          ]
+        }
       },
       "EndpointBasedEvaluatorDefinition": {
         "type": "object",
@@ -44450,6 +44490,11 @@
           "schema_version": {
             "$ref": "#/components/schemas/EndpointEvaluatorSchemaVersion",
             "description": "Version of the contract between the service and the evaluator endpoint. Optional on create; if omitted, the service uses `0.0.1`, so existing clients that do not send this property are unaffected. Stored evaluator versions keep the value they were created with. Registration rejects values the service does not support; the type stays extensible so responses can return newer versions. Version `0.0.2` requires `metrics` to contain exactly one metric, of type `ordinal` or `continuous`.",
+            "x-ms-foundry-meta": {
+              "required_previews": [
+                "Evaluations=V1Preview"
+              ]
+            },
             "default": "0.0.1"
           }
         },
@@ -44547,7 +44592,12 @@
             "$ref": "#/components/schemas/CredentialRule"
           }
         ],
-        "description": "A credential rule for one Entra resource."
+        "description": "A credential rule for one Entra resource.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "EgressCredentialRules=V1Preview"
+          ]
+        }
       },
       "EntraIDCredentials": {
         "type": "object",
@@ -44607,7 +44657,12 @@
             "$ref": "#/components/schemas/CredentialRule"
           }
         ],
-        "description": "A credential rule for every non-platform Entra resource without an `entra` rule of its own."
+        "description": "A credential rule for every non-platform Entra resource without an `entra` rule of its own.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "EgressCredentialRules=V1Preview"
+          ]
+        }
       },
       "Eval": {
         "type": "object",
@@ -104352,7 +104407,12 @@
             ]
           }
         ],
-        "description": "A category of senders allowed to prompt an Autopilot. Additional values may be returned in future responses."
+        "description": "A category of senders allowed to prompt an Autopilot. Additional values may be returned in future responses.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "DigitalWorker=V1Preview"
+          ]
+        }
       },
       "RecurrenceSchedule": {
         "type": "object",
