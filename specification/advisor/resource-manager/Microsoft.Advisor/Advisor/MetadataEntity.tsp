@@ -26,6 +26,7 @@ interface MetadataEntities {
   /**
    * Gets the metadata entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published metadata GET returns HTTP 404 for an unknown metadata name."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   get is ArmResourceRead<
     MetadataEntity,

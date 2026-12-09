@@ -93,6 +93,7 @@ interface RelayServiceConnectionEntities {
   /**
    * Description for Deletes a relay service connection by its name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This DELETE operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a relay service connection by its name.")
   deleteRelayServiceConnection is RelayServiceConnectionEntityOps.DeleteSync<
@@ -169,6 +170,7 @@ interface RelayServiceConnectionEntityOperationGroup {
   /**
    * Description for Deletes a relay service connection by its name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This DELETE operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a relay service connection by its name.")
   deleteRelayServiceConnectionSlot is RelayServiceConnectionEntityOperationGroupOps.DeleteSync<

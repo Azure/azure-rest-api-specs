@@ -34,6 +34,7 @@ interface CredentialResources {
   /**
    * Gets a credential.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published credential GET returns HTTP 304 for an unchanged resource in an If-None-Match request."
   @tag("credentials")
   get is ArmResourceRead<
     CredentialResource,

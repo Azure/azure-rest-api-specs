@@ -108,6 +108,7 @@ interface IotHubDescriptions {
   /**
    * Delete an IoT hub.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published IoT hub DELETE contract includes HTTP 404 after deletion completes."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "The published API returns the deleted resource in the body of the synchronous (200) delete response; retained to preserve backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "Delete response codes match the published API contract and are retained for backward compatibility."
   @summary("Delete an IoT hub")

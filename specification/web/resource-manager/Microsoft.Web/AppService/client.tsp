@@ -674,6 +674,7 @@ op webAppsDeletePrivateEndpointConnectionSlotCustomized(
   "!javascript,!autorest"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for SiteExtensionInfoOperationGroup.installSiteExtensionSlot retains its legacy 429 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -1096,6 +1097,7 @@ op webAppsCreateOrUpdateVnetConnectionSlotCustomized(
   webAppsCreateOrUpdateVnetConnectionSlotCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for BackupItemOperationGroup.deleteBackupSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -1208,6 +1210,7 @@ op webAppsDeleteDomainOwnershipIdentifierSlotCustomized(
   IdentifierOperationGroup.deleteDomainOwnershipIdentifierSlot,
   webAppsDeleteDomainOwnershipIdentifierSlotCustomized
 );
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for FunctionEnvelopeOperationGroup.deleteFunctionSecretSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
@@ -1240,6 +1243,7 @@ op webAppsDeleteFunctionSecretSlotCustomized(
   FunctionEnvelopeOperationGroup.deleteFunctionSecretSlot,
   webAppsDeleteFunctionSecretSlotCustomized
 );
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for WebApps.deleteHostSecretSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
@@ -1271,6 +1275,7 @@ op webAppsDeleteHostSecretSlotCustomized(
 ): NoContentResponse | ArmNotFoundResponse;
 
 @@override(WebApps.deleteHostSecretSlot, webAppsDeleteHostSecretSlotCustomized);
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for HybridConnectionSlotOperationGroup.deleteHybridConnectionSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
@@ -1303,6 +1308,7 @@ op webAppsDeleteHybridConnectionSlotCustomized(
   HybridConnectionSlotOperationGroup.deleteHybridConnectionSlot,
   webAppsDeleteHybridConnectionSlotCustomized
 );
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for FunctionEnvelopeOperationGroup.deleteInstanceFunctionSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
@@ -1331,6 +1337,7 @@ op webAppsDeleteInstanceFunctionSlotCustomized(
   FunctionEnvelopeOperationGroup.deleteInstanceFunctionSlot,
   webAppsDeleteInstanceFunctionSlotCustomized
 );
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for ProcessInfos.deleteInstanceProcess retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
@@ -1359,6 +1366,7 @@ op webAppsDeleteInstanceProcessCustomized(
   ProcessInfos.deleteInstanceProcess,
   webAppsDeleteInstanceProcessCustomized
 );
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for InstanceProcessSlotOperationGroup.deleteInstanceProcessSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
@@ -1419,6 +1427,7 @@ op webAppsDeletePremierAddOnSlotCustomized(
   PremierAddOnOperationGroup.deletePremierAddOnSlot,
   webAppsDeletePremierAddOnSlotCustomized
 );
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for ProcessSlotOperationGroup.deleteProcessSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
@@ -1447,6 +1456,7 @@ op webAppsDeleteProcessSlotCustomized(
   ProcessSlotOperationGroup.deleteProcessSlot,
   webAppsDeleteProcessSlotCustomized
 );
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for RelayServiceConnectionEntityOperationGroup.deleteRelayServiceConnectionSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
@@ -1475,6 +1485,7 @@ op webAppsDeleteRelayServiceConnectionSlotCustomized(
   RelayServiceConnectionEntityOperationGroup.deleteRelayServiceConnectionSlot,
   webAppsDeleteRelayServiceConnectionSlotCustomized
 );
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for SiteExtensionInfoOperationGroup.deleteSiteExtensionSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
@@ -1531,6 +1542,7 @@ op webAppsDeleteTriggeredWebJobSlotCustomized(
   TriggeredWebJobs.deleteTriggeredWebJobSlot,
   webAppsDeleteTriggeredWebJobSlotCustomized
 );
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for VnetInfoResourceOperationGroup.deleteVnetConnectionSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
@@ -1652,6 +1664,7 @@ op webAppsGetConfigurationSnapshotSlotCustomized(
   webAppsGetConfigurationSnapshotSlotCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for ContinuousWebJobOperationGroup.getContinuousWebJobSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -1852,6 +1865,7 @@ op webAppsGetInstanceProcessCustomized(
   webAppsGetInstanceProcessCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for ProcessInfos.getInstanceProcessDump retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -1892,6 +1906,7 @@ op webAppsGetInstanceProcessDumpCustomized(
   webAppsGetInstanceProcessDumpCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for InstanceProcessSlotOperationGroup.getInstanceProcessDumpSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -1936,6 +1951,7 @@ op webAppsGetInstanceProcessDumpSlotCustomized(
   webAppsGetInstanceProcessDumpSlotCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for ProcessModuleInfos.getInstanceProcessModule retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -1968,6 +1984,7 @@ op webAppsGetInstanceProcessModuleCustomized(
   webAppsGetInstanceProcessModuleCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for InstanceProcessModuleSlotOperationGroup.getInstanceProcessModuleSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -2004,6 +2021,7 @@ op webAppsGetInstanceProcessModuleSlotCustomized(
   webAppsGetInstanceProcessModuleSlotCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for InstanceProcessSlotOperationGroup.getInstanceProcessSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -2223,6 +2241,7 @@ op webAppsGetPrivateEndpointConnectionSlotCustomized(
   webAppsGetPrivateEndpointConnectionSlotCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for ProcessSlotOperationGroup.getProcessDumpSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -2263,6 +2282,7 @@ op webAppsGetProcessDumpSlotCustomized(
   webAppsGetProcessDumpSlotCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for ProcessModuleSlotOperationGroup.getProcessModuleSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -2295,6 +2315,7 @@ op webAppsGetProcessModuleSlotCustomized(
   webAppsGetProcessModuleSlotCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for ProcessSlotOperationGroup.getProcessSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -2383,6 +2404,7 @@ op webAppsGetSiteConnectionStringKeyVaultReferenceSlotCustomized(
   webAppsGetSiteConnectionStringKeyVaultReferenceSlotCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for SiteExtensionInfoOperationGroup.getSiteExtensionSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -2411,6 +2433,7 @@ op webAppsGetSiteExtensionSlotCustomized(
   webAppsGetSiteExtensionSlotCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for TriggeredJobHistories.getTriggeredWebJobHistorySlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -2443,6 +2466,7 @@ op webAppsGetTriggeredWebJobHistorySlotCustomized(
   webAppsGetTriggeredWebJobHistorySlotCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for TriggeredWebJobs.getTriggeredWebJobSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -2471,6 +2495,7 @@ op webAppsGetTriggeredWebJobSlotCustomized(
   webAppsGetTriggeredWebJobSlotCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for VnetGatewayOperationGroup.getVnetConnectionGatewaySlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -2680,6 +2705,7 @@ op webAppsListFunctionSecretsSlotCustomized(
   webAppsListFunctionSecretsSlotCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for NetworkFeaturesSlotOperationGroup.listNetworkFeaturesSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -2708,6 +2734,7 @@ op webAppsListNetworkFeaturesSlotCustomized(
   webAppsListNetworkFeaturesSlotCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for ProcessModuleInfos.listInstanceProcessModules retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -2736,6 +2763,7 @@ op webAppsListInstanceProcessModulesCustomized(
   webAppsListInstanceProcessModulesCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for InstanceProcessModuleSlotOperationGroup.listInstanceProcessModulesSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -2768,6 +2796,7 @@ op webAppsListInstanceProcessModulesSlotCustomized(
   webAppsListInstanceProcessModulesSlotCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for ProcessInfos.listInstanceProcessThreads retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -2799,6 +2828,7 @@ op webAppsListInstanceProcessThreadsCustomized(
   webAppsListInstanceProcessThreadsCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for InstanceProcessSlotOperationGroup.listInstanceProcessThreadsSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -2834,6 +2864,7 @@ op webAppsListInstanceProcessThreadsSlotCustomized(
   webAppsListInstanceProcessThreadsSlotCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for ProcessModuleSlotOperationGroup.listProcessModulesSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -2862,6 +2893,7 @@ op webAppsListProcessModulesSlotCustomized(
   webAppsListProcessModulesSlotCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for ProcessSlotOperationGroup.listProcessThreadsSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -2893,6 +2925,7 @@ op webAppsListProcessThreadsSlotCustomized(
   webAppsListProcessThreadsSlotCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for TriggeredJobHistories.listTriggeredWebJobHistorySlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -2956,6 +2989,7 @@ op webAppsRecoverSiteConfigurationSnapshotSlotCustomized(
   webAppsRecoverSiteConfigurationSnapshotSlotCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for TriggeredWebJobs.runTriggeredWebJobSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -2991,6 +3025,7 @@ op webAppsRunTriggeredWebJobSlotCustomized(
   webAppsRunTriggeredWebJobSlotCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for ContinuousWebJobOperationGroup.startContinuousWebJobSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -3026,6 +3061,7 @@ op webAppsStartContinuousWebJobSlotCustomized(
   webAppsStartContinuousWebJobSlotCustomized
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: The SDK override for ContinuousWebJobOperationGroup.stopContinuousWebJobSlot retains its legacy 404 response type."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"

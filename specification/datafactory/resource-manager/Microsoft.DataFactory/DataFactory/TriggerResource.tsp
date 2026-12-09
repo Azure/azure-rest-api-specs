@@ -61,6 +61,7 @@ interface TriggerResources {
   /**
    * Gets a trigger.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published trigger GET returns HTTP 304 for an unchanged resource in an If-None-Match request."
   @tag("trigger")
   get is ArmResourceRead<
     TriggerResource,

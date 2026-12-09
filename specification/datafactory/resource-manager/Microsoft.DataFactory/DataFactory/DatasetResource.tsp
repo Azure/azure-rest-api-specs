@@ -31,6 +31,7 @@ interface DatasetResources {
   /**
    * Gets a dataset.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published dataset GET returns HTTP 304 for an unchanged resource in an If-None-Match request."
   @tag("datasets")
   get is ArmResourceRead<
     DatasetResource,

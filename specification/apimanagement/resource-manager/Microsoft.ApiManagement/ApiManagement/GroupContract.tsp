@@ -319,6 +319,7 @@ interface GroupContracts {
   /**
    * Checks that user entity specified by identifier is associated with the group entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published group user HEAD check returns HTTP 404 when the association does not exist."
   @head
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}/users/{userId}")
   checkEntityExists is GroupUserOps.ActionSync<
@@ -569,6 +570,7 @@ interface WorkspaceGroup {
   /**
    * Checks that user entity specified by identifier is associated with the group entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published workspace group user HEAD check returns HTTP 404 when the association does not exist."
   @head
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}/users/{userId}")
   checkEntityExists is WorkspaceGroupUserOps.ActionSync<

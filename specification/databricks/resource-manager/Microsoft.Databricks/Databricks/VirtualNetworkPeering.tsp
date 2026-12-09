@@ -32,6 +32,7 @@ interface VirtualNetworkPeerings {
   /**
    * Gets the workspace vNet Peering.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published virtual network peering GET includes an HTTP 204 response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @tag("vNetPeering")
   @operationId("vNetPeering_Get")

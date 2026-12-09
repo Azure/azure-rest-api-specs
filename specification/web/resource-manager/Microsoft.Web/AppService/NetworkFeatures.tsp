@@ -62,6 +62,7 @@ interface NetworkFeaturesOperationGroup {
   /**
    * Description for Gets all network features used by the app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @summary("Gets all network features used by the app (or deployment slot, if specified).")
   listNetworkFeatures is NetworkFeaturesOperationGroupOps.Read<
     NetworkFeatures,
@@ -105,6 +106,7 @@ interface NetworkFeaturesSlotOperationGroup {
   /**
    * Description for Gets all network features used by the app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @summary("Gets all network features used by the app (or deployment slot, if specified).")
   listNetworkFeaturesSlot is NetworkFeaturesSlotOperationGroupOps.Read<
     NetworkFeatures,

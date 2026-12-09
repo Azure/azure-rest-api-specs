@@ -29,6 +29,7 @@ interface ApplicationsOperationGroup {
   /**
    * Gets the managed application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @route("/{+applicationId}")
   @get
   @tag("Applications")

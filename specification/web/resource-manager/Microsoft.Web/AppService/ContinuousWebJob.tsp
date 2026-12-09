@@ -62,6 +62,7 @@ interface ContinuousWebJobs {
   /**
    * Description for Gets a continuous web job by its ID for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @summary("Gets a continuous web job by its ID for an app, or a deployment slot.")
   getContinuousWebJob is ContinuousWebJobOps.Read<
     ContinuousWebJob,
@@ -91,6 +92,7 @@ interface ContinuousWebJobs {
   /**
    * Description for Start a continuous web job for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This POST operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Start a continuous web job for an app, or a deployment slot.")
   @action("start")
@@ -107,6 +109,7 @@ interface ContinuousWebJobs {
   /**
    * Description for Stop a continuous web job for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This POST operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Stop a continuous web job for an app, or a deployment slot.")
   @action("stop")
@@ -157,6 +160,7 @@ interface ContinuousWebJobOperationGroup {
   /**
    * Description for Gets a continuous web job by its ID for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   @summary("Gets a continuous web job by its ID for an app, or a deployment slot.")
   getContinuousWebJobSlot is ContinuousWebJobOperationGroupOps.Read<
     ContinuousWebJob,
@@ -186,6 +190,7 @@ interface ContinuousWebJobOperationGroup {
   /**
    * Description for Start a continuous web job for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This POST operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Start a continuous web job for an app, or a deployment slot.")
   @action("start")
@@ -202,6 +207,7 @@ interface ContinuousWebJobOperationGroup {
   /**
    * Description for Stop a continuous web job for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This POST operation retains its existing 404 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Stop a continuous web job for an app, or a deployment slot.")
   @action("stop")
