@@ -10230,6 +10230,20 @@ model HubIPAddresses {
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   privateIPAddress?: string;
+
+  /**
+   * Public IPv6 addresses associated with azure firewall. This field is optional.
+   */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @added(Versions.v2026_07_01)
+  publicIPv6s?: HubPublicIPAddresses;
+
+  /**
+   * Private IPv6 Address associated with azure firewall.
+   */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @added(Versions.v2026_07_01)
+  privateIPv6Address?: string;
 }
 
 /**

@@ -1527,6 +1527,14 @@
         "privateIPAddress": {
           "type": "string",
           "description": "Private IP Address associated with azure firewall."
+        },
+        "publicIPv6s": {
+          "$ref": "#/definitions/HubPublicIPAddresses",
+          "description": "Public IPv6 addresses associated with azure firewall. This field is optional."
+        },
+        "privateIPv6Address": {
+          "type": "string",
+          "description": "Private IPv6 Address associated with azure firewall."
         }
       }
     },
