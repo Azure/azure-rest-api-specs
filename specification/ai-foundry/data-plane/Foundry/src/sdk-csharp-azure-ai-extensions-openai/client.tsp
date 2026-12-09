@@ -562,7 +562,15 @@ namespace Azure.AI.Projects {
     },
     "csharp"
   );
-
+  @@alternateType(
+    OpenAI.ComputerAction,
+    {
+      identity: "OpenAI.Responses.ComputerCallAction",
+      package: "OpenAI",
+      minVersion: "2.15.0",
+    },
+    "csharp"
+  );
   // And now drop classes that aren't referenced, and aren't pruned.
   @@alternateType(
     OpenAI.InputTextContent,
@@ -698,7 +706,6 @@ namespace Azure.AI.Projects {
     },
     "csharp"
   );
-
   //@@alternateType(OpenAI.CompactResource, { identity: "System.Object" }, "csharp");
 
   // --------------------------------------------------------------------------------
