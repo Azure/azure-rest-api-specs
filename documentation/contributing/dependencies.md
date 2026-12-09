@@ -8,6 +8,8 @@ The root [pnpm-workspace.yaml](https://github.com/Azure/azure-rest-api-specs/blo
 
 Repository workspaces share the root [pnpm-lock.yaml](https://github.com/Azure/azure-rest-api-specs/blob/main/pnpm-lock.yaml). When changing dependencies, update the appropriate `package.json` or catalog entry, run `pnpm install` from the repository root, and commit the updated lockfile with the dependency changes. Do not add per-workspace lockfiles. Independent projects outside the workspace, such as `eng/common/tsp-client` and `eng/common/spelling`, retain their own dependency-management instructions.
 
+Run `pnpm check:workspace` after resolving lockfile merges. Each `snapshots` entry must have matching `packages` metadata in the same YAML document; peer and patch suffixes can share a package's metadata. Frozen installs alone do not catch stale snapshots, which can break dependency update tools. If validation reports one, regenerate the lockfile with `pnpm install` and remove any stale snapshots left by the merge.
+
 ## `@typespec/*`
 - Owner: TypeSpec
 - Repo: https://github.com/microsoft/typespec

@@ -19,6 +19,30 @@ interface WorkspaceConfig {
 
 interface Lockfile {
   packages?: Record<string, { resolution?: { tarball?: string; gitHosted?: boolean } }>;
+  snapshots?: Record<string, unknown>;
+}
+
+function hasPackageMetadata(
+  snapshot: string,
+  packages: NonNullable<Lockfile["packages"]>,
+): boolean {
+  let end = snapshot.length;
+  while (!Object.hasOwn(packages, snapshot.slice(0, end))) {
+    if (snapshot[end - 1] !== ")") {
+      return false;
+    }
+    // Strip one balanced suffix, including nested peers, patch hashes and peer graph hashes.
+    let depth = 0;
+    do {
+      const character = snapshot[--end];
+      if (character === ")") depth++;
+      if (character === "(") depth--;
+    } while (end > 0 && depth > 0);
+    if (depth !== 0) {
+      return false;
+    }
+  }
+  return true;
 }
 
 export function checkCatalogUsage(repoRoot: string): { errors: string[]; warnings: string[] } {
@@ -90,7 +114,15 @@ export function checkLockfile(repoRoot: string): string[] {
       throw document.errors[0];
     }
     const lockfile = document.toJS() as Lockfile;
-    for (const [name, { resolution }] of Object.entries(lockfile.packages ?? {})) {
+    const packages = lockfile.packages ?? {};
+    for (const snapshot of Object.keys(lockfile.snapshots ?? {})) {
+      if (!hasPackageMetadata(snapshot, packages)) {
+        errors.push(
+          `pnpm-lock.yaml: snapshot "${snapshot}" has no matching packages entry. Regenerate the lockfile with pnpm install and remove stale snapshots left by lockfile merges.`,
+        );
+      }
+    }
+    for (const [name, { resolution }] of Object.entries(packages)) {
       // Git-hosted dependencies need their tarball URL; registry packages should be integrity-only.
       if (resolution?.tarball !== undefined && resolution.gitHosted !== true) {
         errors.push(
