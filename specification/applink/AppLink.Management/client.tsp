@@ -70,8 +70,4 @@ namespace Microsoft.AppLink;
 
 @@clientName(ClusterType.AKS, "Aks", "csharp");
 
-@@clientName(
-  ConnectivityProfile.controlPlaneFqdn,
-  "ControlPlaneFQDN",
-  "go"
-);
+@@clientName(ConnectivityProfile.controlPlaneFqdn, "ControlPlaneFQDN", "go");
