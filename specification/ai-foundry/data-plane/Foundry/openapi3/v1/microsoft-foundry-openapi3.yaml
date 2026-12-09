@@ -91435,6 +91435,10 @@ components:
           format: int32
           minimum: 0
           description: The provider subcode associated with the event.
+        provider_message:
+          type: string
+          maxLength: 2048
+          description: The provider message associated with the event, such as the reason a call transfer failed.
       description: A bounded durable observation in the lifecycle of one telephony call.
     TelephonyCallLifecycleEventName:
       anyOf:
