@@ -445,7 +445,49 @@ describe("publishSdkReviewResult", () => {
     expect(github.rest.pulls.createReviewComment).not.toHaveBeenCalled();
   });
 
-  it("does not publish sdk-repository findings to spec authors", async () => {
+  it.each(["sdk-repository", "duplicate"])(
+    "does not publish %s findings to spec authors",
+    async (target) => {
+      const fixture = await createFixture();
+      const remediationResultPath = path.join(
+        fixture.resultRootPath,
+        "typespec-remediation-result.json",
+      );
+      const remediationResult = JSON.parse(
+        await (await import("node:fs/promises")).readFile(remediationResultPath, "utf8"),
+      ) as {
+        findings: Array<{ remediation: { target: string; suggestion: string } }>;
+      };
+      remediationResult.findings[0].remediation.target = target;
+      remediationResult.findings[0].remediation.suggestion = "Do not publish this finding.";
+      await writeJson(remediationResultPath, remediationResult);
+      const github = createMockGithub();
+      github.rest.pulls.get.mockResolvedValue({
+        data: {
+          state: "open",
+          head: { sha: HEAD_SHA },
+          base: { ref: SPEC_BASE_REF, sha: SPEC_BASE_TIP_SHA },
+        },
+      });
+
+      await publishSdkReviewResult({
+        githubScript: { github, context: createMockContext(), core: createMockCore() },
+        ...fixture,
+        validatedResultAvailable: true,
+        workflowRunAttempt: WORKFLOW_RUN_ATTEMPT,
+        workflowRunNumber: WORKFLOW_RUN_NUMBER,
+        workflowRunUrl: "https://github.com/owner/repo/actions/runs/1",
+      });
+
+      const comment = github.rest.issues.createComment.mock.calls[0]?.[0] as unknown as {
+        body: string;
+      };
+      expect(comment.body).toContain("This run produced no validated findings");
+      expect(comment.body).not.toContain("Do not publish this finding");
+    },
+  );
+
+  it("does not publish findings without a changed-line source location", async () => {
     const fixture = await createFixture();
     const remediationResultPath = path.join(
       fixture.resultRootPath,
@@ -454,10 +496,15 @@ describe("publishSdkReviewResult", () => {
     const remediationResult = JSON.parse(
       await (await import("node:fs/promises")).readFile(remediationResultPath, "utf8"),
     ) as {
-      findings: Array<{ remediation: { target: string; suggestion: string } }>;
+      findings: Array<{
+        remediation: {
+          sourceLocation?: { file: string; line: number };
+          suggestion: string;
+        };
+      }>;
     };
-    remediationResult.findings[0].remediation.target = "sdk-repository";
-    remediationResult.findings[0].remediation.suggestion = "Update the SDK changelog.";
+    delete remediationResult.findings[0].remediation.sourceLocation;
+    remediationResult.findings[0].remediation.suggestion = "Do not publish this finding.";
     await writeJson(remediationResultPath, remediationResult);
     const github = createMockGithub();
     github.rest.pulls.get.mockResolvedValue({
@@ -481,7 +528,7 @@ describe("publishSdkReviewResult", () => {
       body: string;
     };
     expect(comment.body).toContain("This run produced no validated findings");
-    expect(comment.body).not.toContain("Update the SDK changelog");
+    expect(comment.body).not.toContain("Do not publish this finding");
   });
 
   it("does not let an older run overwrite a newer same-head result", async () => {

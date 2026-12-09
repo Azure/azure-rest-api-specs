@@ -179,7 +179,9 @@ export async function publishSdkReviewResult(params: {
     specPrNumber,
     buildSdkReviewSummary({
       findings: remediationResult.findings.filter(
-        (finding) => finding.remediation.target !== "sdk-repository",
+        (finding) =>
+          finding.remediation.target === "client.tsp" &&
+          finding.remediation.sourceLocation !== undefined,
       ),
       headSha: specHeadSha,
       repositoryUrl: `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}`,
