@@ -275,6 +275,7 @@ model EndpointBasedEvaluatorDefinition extends EvaluatorDefinition {
   connection_name: string;
 
   @doc("Version of the contract between the service and the evaluator endpoint. Optional on create; if omitted, the service uses `0.0.1`, so existing clients that do not send this property are unaffected. Stored evaluator versions keep the value they were created with. Registration rejects values the service does not support; the type stays extensible so responses can return newer versions. Version `0.0.2` requires `metrics` to contain exactly one metric, of type `ordinal` or `continuous`.")
+  @extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
   schema_version?: EndpointEvaluatorSchemaVersion = EndpointEvaluatorSchemaVersion.v0_0_1;
 }
 
