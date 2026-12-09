@@ -1,0 +1,82 @@
+{
+  "title": "ModelSources_CreateOrUpdate_ContainerRegistry",
+  "operationId": "ModelSources_CreateOrUpdate",
+  "parameters": {
+    "api-version": "2027-01-02-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "rgaimanagers",
+    "If-Match": "\"00000000-0000-0000-0000-000000000000\"",
+    "If-None-Match": "*",
+    "aiManagerName": "aimanager1",
+    "modelSourceName": "acr",
+    "resource": {
+      "properties": {
+        "sourceType": "ContainerRegistry",
+        "description": "Azure Container Registry hosting LoRA adapter images",
+        "credential": {
+          "managedIdentity": {
+            "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/testrg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/mytestidentity"
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "properties": {
+          "provisioningState": "Succeeded",
+          "sourceType": "ContainerRegistry",
+          "description": "Azure Container Registry hosting LoRA adapter images",
+          "credential": {
+            "managedIdentity": {
+              "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/testrg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/mytestidentity"
+            }
+          }
+        },
+        "eTag": "\"00000000-0000-0000-0000-000000000000\"",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/acr",
+        "name": "acr",
+        "type": "Microsoft.ContainerService/aiManagers/modelSources",
+        "systemData": {
+          "createdBy": "user@example.com",
+          "createdByType": "User",
+          "createdAt": "2024-01-01T00:00:00.000Z",
+          "lastModifiedBy": "user@example.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2024-01-01T00:00:00.000Z"
+        }
+      }
+    },
+    "201": {
+      "headers": {
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.ContainerService/locations/eastus/operationStatuses/00000000-0000-0000-0000-000000000000?api-version=2027-01-02-preview",
+        "Retry-After": 10
+      },
+      "body": {
+        "properties": {
+          "provisioningState": "Creating",
+          "sourceType": "ContainerRegistry",
+          "description": "Azure Container Registry hosting LoRA adapter images",
+          "credential": {
+            "managedIdentity": {
+              "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/testrg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/mytestidentity"
+            }
+          }
+        },
+        "eTag": "\"00000000-0000-0000-0000-000000000000\"",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/acr",
+        "name": "acr",
+        "type": "Microsoft.ContainerService/aiManagers/modelSources",
+        "systemData": {
+          "createdBy": "user@example.com",
+          "createdByType": "User",
+          "createdAt": "2024-01-01T00:00:00.000Z",
+          "lastModifiedBy": "user@example.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2024-01-01T00:00:00.000Z"
+        }
+      }
+    }
+  }
+}
