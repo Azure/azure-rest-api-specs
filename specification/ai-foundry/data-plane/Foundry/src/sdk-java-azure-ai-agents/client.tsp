@@ -658,6 +658,7 @@ using Azure.AI.Projects;
 );
 @@clientName(TelephonyCallRecord.duration_ms, "duration", "java");
 @@clientName(TelephonyCallSummary.duration_ms, "duration", "java");
+@@clientName(OpenAI.ImageGenTool.frame_duration_ms, "frameDuration", "java");
 @@clientName(
   VoiceAgentAzureSemanticVadEnTurnDetection.idle_timeout_ms,
   "idleTimeout",
@@ -1526,6 +1527,11 @@ union RealtimeConversationItemObject {
 );
 @@alternateType(
   OpenAI.RealtimeTurnDetectionServerVad.prefix_padding_ms,
+  FoundryDurationMilliseconds,
+  "java"
+);
+@@alternateType(
+  OpenAI.ImageGenTool.frame_duration_ms,
   FoundryDurationMilliseconds,
   "java"
 );
