@@ -742,7 +742,6 @@ model EntityHealthAnalysisResult {
 @doc("Health analysis for an entity over the requested lookback windows.")
 model EntityHealthAnalysisQueryResult {
   @doc("The analysis results, in the same order as the requested lookbacks.")
-  @pageItems
   value: EntityHealthAnalysisResult[];
 }
 
@@ -1055,9 +1054,8 @@ interface EntityHealthStateHistory {
 interface EntityHealthAnalysis {
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "This operation computes bounded multi-window health-analysis results on the /healthAnalysis subpath rather than reading or listing a resource, and the resource lifecycle templates do not represent its request and response contract."
   @doc("Calculate health-state durations and evaluate the entity's configured Health Objective over one or more lookback windows.")
-  @list
   @get
-  list is Operation<
+  getHealthAnalysis is Operation<
     Azure.Core.Foundations.ItemKeysOf<EntityDiagnosticSnapshot> & {
       @doc("End of the requested analysis window (UTC); defaults to now when omitted. Must be no more than 30 days in the past.")
       @query

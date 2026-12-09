@@ -324,7 +324,7 @@
     },
     "/api/entities/{entityName}/healthAnalysis": {
       "get": {
-        "operationId": "EntityHealthAnalysis_List",
+        "operationId": "EntityHealthAnalysis_GetHealthAnalysis",
         "description": "Calculate health-state durations and evaluate the entity's configured Health Objective over one or more lookback windows.",
         "parameters": [
           {
@@ -394,8 +394,8 @@
           }
         },
         "x-ms-examples": {
-          "List entity health analysis results": {
-            "$ref": "./examples/EntityHealthAnalysis_List.json"
+          "Get entity health analysis": {
+            "$ref": "./examples/EntityHealthAnalysis_GetHealthAnalysis.json"
           }
         }
       }

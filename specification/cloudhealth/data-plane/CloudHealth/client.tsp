@@ -35,7 +35,7 @@ model ClientParameters {
 
 @@clientName(
   Microsoft.CloudHealth.HealthIntelligence.DataPlane,
-  "CloudHealthClient",
+  "CloudHealthDataPlaneClient",
   "csharp"
 );
 
@@ -58,7 +58,7 @@ model ClientParameters {
 );
 
 @@clientLocation(
-  Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysis.list,
+  Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysis.getHealthAnalysis,
   Microsoft.CloudHealth.HealthIntelligence.DataPlane,
   "csharp"
 );
@@ -112,7 +112,7 @@ model ClientParameters {
 );
 
 @@clientName(
-  Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysis.list,
+  Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysis.getHealthAnalysis,
   "GetHealthAnalysis",
   "csharp"
 );
@@ -172,9 +172,9 @@ model ClientParameters {
 
 #suppress "experimental-feature" "Parameter replacement preserves the original operation's HTTP metadata."
 @@override(
-  Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysis.list,
+  Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysis.getHealthAnalysis,
   replaceParameter(
-    Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysis.list,
+    Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysis.getHealthAnalysis,
     "lookbacks",
     ClientParameters.lookbacks
   ),
