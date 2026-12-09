@@ -42073,9 +42073,30 @@
           "expires_at": {
             "$ref": "#/components/schemas/FoundryTimestamp",
             "description": "When `url` expires. Present only with `url`."
+          },
+          "account": {
+            "$ref": "#/components/schemas/ConnectionAuthorizationAccount",
+            "description": "The provider account the user authorized with, for example the GitHub user. Present only when `status` is `authorized` and the provider account is known; clients must not rely on it."
           }
         },
         "description": "The calling user's authorization of one project connection for one agent."
+      },
+      "ConnectionAuthorizationAccount": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The stable provider subject, for example the GitHub user id or the OIDC `sub`."
+          },
+          "username": {
+            "type": "string",
+            "description": "The provider handle, for example the GitHub login. It can change."
+          }
+        },
+        "description": "A provider account. Compare accounts by `id`, not `username`."
       },
       "ConnectionAuthorizationStatus": {
         "anyOf": [
