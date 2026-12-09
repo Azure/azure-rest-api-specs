@@ -161,6 +161,8 @@ using Microsoft.DataProtection;
 @@scope(BackupVaultResources.operationStatusBackupVaultContextGet, "!csharp");
 @@scope(OperationStatusOperationGroup.get, "!csharp");
 @@scope(OperationResultOperationGroup.get, "!csharp");
+@@scope(BackupInstanceOperationResultFromDppCrossTenantVault.get, "!csharp");
+@@scope(BackupInstanceOperationStatusFromDppCrossTenantVault.get, "!csharp");
 
 @@clientName(
   AbsoluteDeleteOption,
@@ -1095,11 +1097,6 @@ model BackupFindRestorableTimeRangesResponse
   "CrossTenantVaultMappingStatusResult",
   "csharp"
 );
-@@clientName(
-  CrossTenantOperationResultAcceptedResponse,
-  "CrossTenantOperationResultAcceptedResult",
-  "csharp"
-);
 
 // CSharp SDK: cross-tenant restore request models — satisfy csharp-model-suffix (Request -> Content)
 @@clientName(
@@ -1120,21 +1117,6 @@ model BackupFindRestorableTimeRangesResponse
 @@clientName(
   CrossTenantVaultMappingRemoveRequest.properties,
   "ResourceGuardOperations",
-  "csharp"
-);
-@@clientName(
-  OperationResource,
-  "DataProtectionOperationStatusResult",
-  "csharp"
-);
-@@clientName(
-  BackupInstanceOperationResultFromDppCrossTenantVault.get,
-  "GetOperationResult",
-  "csharp"
-);
-@@clientName(
-  BackupInstanceOperationStatusFromDppCrossTenantVault.get,
-  "GetOperationStatus",
   "csharp"
 );
 
@@ -1160,6 +1142,11 @@ model BackupFindRestorableTimeRangesResponse
 );
 
 // Name each proxy route independently of its shared source-vault response model.
+@@clientName(
+  CrossTenantBackupInstanceResource,
+  "CrossTenantBackupInstanceData",
+  "csharp"
+);
 #suppress "@azure-tools/typespec-client-generator-core/client-option" "Temporarily disambiguate C# proxy resources that share source-vault response models."
 @@clientOption(
   BackupInstanceFromDppCrossTenantVault.get,
@@ -1183,15 +1170,3 @@ model BackupFindRestorableTimeRangesResponse
 );
 
 @@alternateType(Error, Azure.ResourceManager.CommonTypes.ErrorDetail, "csharp");
-@@clientDoc(
-  OperationResource,
-  "The status of a Data Protection operation.",
-  DocumentationMode.replace,
-  "csharp"
-);
-@@clientDoc(
-  OperationResource.properties,
-  "Additional information about the operation, including the backup job identifier.",
-  DocumentationMode.replace,
-  "csharp"
-);
