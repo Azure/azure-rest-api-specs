@@ -11,6 +11,7 @@ options:
     output-file: "{version-status}/{version}/iotdps.json"
     examples-dir: "{project-root}/examples"
   "@azure-tools/typespec-python":
+    api-version: "2026-11-02-preview"
     service-dir: "sdk/iothub"
     emitter-output-dir: "{output-dir}/{service-dir}/azure-mgmt-iothubprovisioningservices"
     namespace: "azure.mgmt.iothubprovisioningservices"
@@ -18,17 +19,20 @@ options:
     generate-sample: true
     flavor: "azure"
   "@azure-tools/typespec-java":
+    api-version: "2026-11-02-preview"
     emitter-output-dir: "{output-dir}/{service-dir}/azure-resourcemanager-deviceprovisioningservices"
     namespace: "com.azure.resourcemanager.deviceprovisioningservices"
     service-name: "IotDps"
     flavor: azure
   "@azure-tools/typespec-ts":
+    api-version: "2026-11-02-preview"
     emitter-output-dir: "{output-dir}/{service-dir}/arm-deviceprovisioningservices"
     flavor: azure
     experimental-extensible-enums: true
     package-details:
       name: "@azure/arm-deviceprovisioningservices"
   "@azure-tools/typespec-go":
+    api-version: "2026-11-02-preview"
     service-dir: "sdk/resourcemanager/deviceprovisioningservices"
     emitter-output-dir: "{output-dir}/{service-dir}/armdeviceprovisioningservices"
     module: "github.com/Azure/azure-sdk-for-go/{service-dir}/armdeviceprovisioningservices"
@@ -39,6 +43,7 @@ options:
     head-as-boolean: true
     inject-spans: true
   "@azure-typespec/http-client-csharp-mgmt":
+    api-version: "2026-11-02-preview"
     namespace: "Azure.ResourceManager.DeviceProvisioningServices"
     emitter-output-dir: "{output-dir}/{service-dir}/{namespace}"
 linter:
