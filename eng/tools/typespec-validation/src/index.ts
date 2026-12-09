@@ -67,26 +67,11 @@ export async function runRules(
       if (ruleSuppressions.length > 0) {
         let unused = false;
         if (options.checkUnusedSuppressions) {
-          let assessment: Promise<boolean> | undefined;
           for (const entry of ruleSuppressions) {
-            const diagnostic = await auditUnusedSuppression(
-              entry,
-              rule.name,
-              folder,
-              folder,
-              (project) => {
-                assessment ??= rule
-                  .execute(project, logger, { ...options, fix: false })
-                  .then(
-                    (result) =>
-                      result.success &&
-                      result.skipped === undefined &&
-                      result.suppressed === undefined &&
-                      !result.diagnostics?.length,
-                  );
-                return assessment;
-              },
-            );
+            const diagnostic = await auditUnusedSuppression(entry, rule.name, folder, async () => {
+              const r = await rule.execute(folder, logger, { ...options, fix: false });
+              return r.success && !r.skipped && !r.suppressed && !r.diagnostics?.length;
+            });
             if (diagnostic) {
               diagnostics.push(diagnostic);
               unused ||= diagnostic.severity === "error";
@@ -406,9 +391,7 @@ export async function main({ fix: defaultFix }: RuleExecutionOptions = {}) {
   }
   logger.debug(`Running TypeSpecValidation on folder: ${absolutePath}`);
 
-  const suppressions: Suppression[] = await getSuppressions(absolutePath, {
-    includeSource: values["check-unused-suppressions"],
-  });
+  const suppressions: Suppression[] = await getSuppressions(absolutePath);
 
   // Suppressions for the whole tool must have no rules or sub-rules
   const toolSuppressions = suppressions.filter((s) => !s.rules?.length && !s.subRules?.length);
@@ -435,7 +418,7 @@ export async function main({ fix: defaultFix }: RuleExecutionOptions = {}) {
 
   const result = await runRules(rules, absolutePath, suppressions, logger, {
     fix,
-    ...(values["check-unused-suppressions"] ? { checkUnusedSuppressions: true } : {}),
+    checkUnusedSuppressions: values["check-unused-suppressions"],
   });
 
   if (!result.success) {

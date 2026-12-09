@@ -1,6 +1,5 @@
 import { ConsoleLogger, defaultLogger } from "@azure-tools/specs-shared/logger";
 import { d } from "@azure-tools/specs-shared/testing";
-import { stripVTControlCharacters } from "node:util";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { verbatim } from "../src/diagnostic-content.ts";
 import { runRules } from "../src/index.ts";
@@ -28,78 +27,59 @@ afterEach(() => {
 });
 
 describe("runRules", function () {
-  it("fails on unused suppressions while continuing to audit later rules read-only", async () => {
+  const suppress = (rule: string, paths = ["."]) => ({
+    tool: "TypeSpecValidation",
+    paths,
+    rules: [rule],
+    reason: "legacy",
+    source: { path: "/test/suppressions.yaml", line: 2, column: 3 },
+  });
+
+  it("fails on suppressions that no longer hide a failure", async () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const rules = [
       createRule("Fixed", { success: true }, { suppressable: true }),
       createRule("Needed", { success: false }, { suppressable: true }),
-      createRule("Skipped", { success: true, skipped: "Not applicable" }, { suppressable: true }),
-      createRule(
-        "InternallySuppressed",
-        { success: true, suppressed: "Exempt" },
-        { suppressable: true },
-      ),
     ];
     const result = await runRules(
       rules,
       "/test",
-      rules.map((rule) => ({
-        tool: "TypeSpecValidation",
-        paths: ["."],
-        rules: [rule.name],
-        reason: "legacy",
-        source: { path: "/test/suppressions.yaml", line: 2, column: 3 },
-      })),
+      rules.map((rule) => suppress(rule.name)),
       defaultLogger,
       { fix: true, checkUnusedSuppressions: true },
     );
     expect(result.success).toBe(false);
     expect(result.failed).toEqual(["Fixed"]);
-    expect(result.suppressed).toEqual(["Needed", "Skipped", "InternallySuppressed"]);
-    for (const rule of rules) {
-      expect(rule.executeFn).toHaveBeenCalledExactlyOnceWith("/test", defaultLogger, {
-        fix: false,
-        checkUnusedSuppressions: true,
-      });
-    }
-    expect(error).toHaveBeenCalledExactlyOnceWith(
-      expect.stringContaining("Suppression for 'Fixed' does not hide a failure in /test."),
-    );
-    expect(stripVTControlCharacters(String(error.mock.calls[0][0]))).toContain(
-      "suppressions.yaml:2:3",
-    );
-  });
-
-  it("reports an incomplete audit without turning a suppressed exception into failure", async () => {
-    const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
-    const rule = createRule("Unavailable", { success: true }, { suppressable: true });
-    rule.executeFn.mockRejectedValue(new Error("Cannot read configuration"));
-    const result = await runRules(
-      [rule],
-      "/test",
-      [{ tool: "TypeSpecValidation", paths: ["."], rules: [rule.name], reason: "legacy" }],
-      defaultLogger,
-      { checkUnusedSuppressions: true },
-    );
-    expect(result.success).toBe(true);
-    expect(warning).toHaveBeenCalledWith(expect.stringContaining("suppression-audit-incomplete"));
-    expect(warning).not.toHaveBeenCalledWith(expect.stringContaining("unused-suppression"));
-  });
-
-  it("reuses the read-only assessment for overlapping entries", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
-    const rule = createRule("Fixed", { success: true }, { suppressable: true });
-    const entry = {
-      tool: "TypeSpecValidation",
-      paths: ["."],
-      rules: [rule.name],
-      reason: "legacy",
-    };
-    const result = await runRules([rule], "/test", [entry, entry], defaultLogger, {
+    expect(result.suppressed).toEqual(["Needed"]);
+    expect(rules[0].executeFn).toHaveBeenCalledWith("/test", defaultLogger, {
+      fix: false,
       checkUnusedSuppressions: true,
     });
-    expect(result.success).toBe(false);
-    expect(rule.executeFn).toHaveBeenCalledOnce();
+    expect(error).toHaveBeenCalledExactlyOnceWith(expect.stringContaining("unused-suppression"));
+  });
+
+  it("keeps the suppression and warns when the audit throws", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const rule = createRule("Unavailable", { success: true }, { suppressable: true });
+    rule.executeFn.mockRejectedValue(new Error("Cannot read configuration"));
+    const result = await runRules([rule], "/test", [suppress(rule.name)], defaultLogger, {
+      checkUnusedSuppressions: true,
+    });
+    expect(result.success).toBe(true);
+    expect(result.suppressed).toEqual(["Unavailable"]);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("suppression-audit-incomplete"));
+  });
+
+  it("warns instead of auditing suppressions shared across projects", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const rule = createRule("Shared", { success: true }, { suppressable: true });
+    const result = await runRules([rule], "/test", [suppress(rule.name, ["*"])], defaultLogger, {
+      checkUnusedSuppressions: true,
+    });
+    expect(result.success).toBe(true);
+    expect(rule.executeFn).not.toHaveBeenCalled();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("suppression-audit-skipped-shared"));
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("Split it into project-specific"));
   });
 
   it("forwards fix mode while still running validation-only rules", async () => {

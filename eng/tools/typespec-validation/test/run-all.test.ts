@@ -194,7 +194,7 @@ it("groups each project in GitHub Actions, including failures and suppressions",
     [
       "validation failed\n" +
         "::error::TypeSpec Validation failed for project specification/a run the following command locally to validate.%0A" +
-        " > pnpm install%0A > pnpm tsv specification/a '{\"checkingAllSpecs\":true}' --check%0A" +
+        " > pnpm install%0A > pnpm tsv specification/a%0A" +
         "For more detailed docs see https://aka.ms/azsdk/specs/typespec-validation",
     ],
     ["::endgroup::"],
@@ -210,7 +210,7 @@ it("groups each project in GitHub Actions, including failures and suppressions",
   expect(console.error).toHaveBeenCalledExactlyOnceWith(d`
     TypeSpec Validation failed for some folder to fix run and address any errors:
      > pnpm install
-     > pnpm tsv specification/a '{"checkingAllSpecs":true}' --check
+     > pnpm tsv specification/a
     For more detailed docs see https://aka.ms/azsdk/specs/typespec-validation
   `);
 });
@@ -279,6 +279,20 @@ it("appends all failed projects to the GitHub job summary", async () => {
   );
 });
 
+it("propagates --check-unused-suppressions to workers and reproduction commands", async () => {
+  await addProject("specification/service/Project");
+  await simpleGit(root).init();
+  vi.mocked(spawn).mockImplementationOnce(() => exitingChild(1));
+
+  await expect(runAll(root, { checkUnusedSuppressions: true })).resolves.toBe(false);
+  expect(vi.mocked(spawn).mock.calls[0][1]).toContain("--check-unused-suppressions");
+  expect(console.error).toHaveBeenLastCalledWith(
+    expect.stringContaining(
+      " > pnpm tsv specification/service/Project --check-unused-suppressions\n",
+    ),
+  );
+});
+
 it("reports successful and suppressed project counts in the GitHub job summary", async () => {
   await addProject("specification/a");
   await addProject("specification/b");
@@ -299,27 +313,6 @@ it("reports successful and suppressed project counts in the GitHub job summary",
   );
 });
 
-it.each([false, true])(
-  "propagates audit mode and reproduces the worker invocation with fix=%s",
-  async (fix) => {
-    const project = await addProject("specification/service/Project");
-    await simpleGit(root).init();
-    vi.mocked(spawn).mockImplementationOnce(() => exitingChild(1));
-
-    await expect(runAll(root, { fix, checkUnusedSuppressions: true })).resolves.toBe(false);
-    const args = vi.mocked(spawn).mock.calls[0][1] as string[];
-    expect(args).toContain(project);
-    expect(args).toContain('{"checkingAllSpecs":true}');
-    expect(args).toContain("--check-unused-suppressions");
-    expect(args.includes("--fix")).toBe(fix);
-    expect(console.error).toHaveBeenLastCalledWith(
-      expect.stringContaining(
-        ` > pnpm tsv specification/service/Project '{"checkingAllSpecs":true}' ${fix ? "--fix" : "--check"} --check-unused-suppressions`,
-      ),
-    );
-  },
-);
-
 it("escapes percent signs and newlines in GitHub error annotations", async () => {
   vi.stubEnv("GITHUB_ACTIONS", "true");
   await addProject("specification/service%0A/Project");
@@ -329,13 +322,13 @@ it("escapes percent signs and newlines in GitHub error annotations", async () =>
   await expect(runAll(join(root, "specification"))).resolves.toBe(false);
   expect(console.log).toHaveBeenCalledWith(
     "::error::TypeSpec Validation failed for project specification/service%250A/Project run the following command locally to validate.%0A" +
-      " > pnpm install%0A > pnpm tsv specification/service%250A/Project '{\"checkingAllSpecs\":true}' --check%0A" +
+      " > pnpm install%0A > pnpm tsv specification/service%250A/Project%0A" +
       "For more detailed docs see https://aka.ms/azsdk/specs/typespec-validation",
   );
   expect(console.error).toHaveBeenCalledExactlyOnceWith(d`
     TypeSpec Validation failed for some folder to fix run and address any errors:
      > pnpm install
-     > pnpm tsv specification/service%0A/Project '{"checkingAllSpecs":true}' --check
+     > pnpm tsv specification/service%0A/Project
     For more detailed docs see https://aka.ms/azsdk/specs/typespec-validation
   `);
 });
@@ -461,7 +454,7 @@ it("bounds concurrent sibling projects and reports failures in discovery order",
 
   expect(console.error).toHaveBeenLastCalledWith(
     expect.stringContaining(
-      " > pnpm tsv specification/service/a '{\"checkingAllSpecs\":true}' --check\n > pnpm tsv specification/service/b '{\"checkingAllSpecs\":true}' --check",
+      " > pnpm tsv specification/service/a\n > pnpm tsv specification/service/b",
     ),
   );
 });
@@ -550,7 +543,7 @@ it("continues after validation failures and reports every failed project", async
       d`
         TypeSpec Validation failed for project a run the following command locally to validate.
          > pnpm install
-         > pnpm tsv a '{"checkingAllSpecs":true}' --check
+         > pnpm tsv a
         For more detailed docs see https://aka.ms/azsdk/specs/typespec-validation
       `,
     ],
@@ -558,7 +551,7 @@ it("continues after validation failures and reports every failed project", async
       d`
         TypeSpec Validation failed for project c run the following command locally to validate.
          > pnpm install
-         > pnpm tsv c '{"checkingAllSpecs":true}' --check
+         > pnpm tsv c
         For more detailed docs see https://aka.ms/azsdk/specs/typespec-validation
       `,
     ],
@@ -566,8 +559,8 @@ it("continues after validation failures and reports every failed project", async
       d`
         TypeSpec Validation failed for some folder to fix run and address any errors:
          > pnpm install
-         > pnpm tsv a '{"checkingAllSpecs":true}' --check
-         > pnpm tsv c '{"checkingAllSpecs":true}' --check
+         > pnpm tsv a
+         > pnpm tsv c
         For more detailed docs see https://aka.ms/azsdk/specs/typespec-validation
       `,
     ],

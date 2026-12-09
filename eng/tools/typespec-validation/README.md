@@ -97,7 +97,7 @@ Use `--check-unused-suppressions` to fail on supported project-specific
 `suppressions.yaml` exemptions that no longer hide a failure:
 
 ```sh
-pnpm tsv specification/<service>/<project> --check --check-unused-suppressions
+pnpm tsv specification/<service>/<project> --check-unused-suppressions
 pnpm tsv --all --check-unused-suppressions
 pnpm tsv --changed --check-unused-suppressions
 ```
@@ -118,13 +118,11 @@ evaluated project folder or `tspconfig.yaml`, respectively, are audited.
 
 SDK sub-rule patterns are assessed separately. A wildcard is reported only when
 all applicable matching validators pass and at least one is applicable;
-definitively inapplicable validators do not block the finding. Overlapping
-entries and patterns reuse the same assessment rather than rerunning validators.
+definitively inapplicable validators do not block the finding.
 Unused-suppression findings do not prevent later rules from running, but ordinary
 validation failures still stop project validation.
 
-Batch failure instructions preserve the suppression context, check/fix mode, and
-`--check-unused-suppressions` flag so the command reproduces the failed invocation.
+Batch failure instructions include `--check-unused-suppressions` when it was set.
 
 This audit does not assess whole-tool exemptions, whole-SDK-config exemptions,
 `MustUseV2` or `ExtraSwagger` sub-rules, file-specific `DisallowedFileTypes`

@@ -985,9 +985,7 @@ export class SdkTspConfigValidationRule implements Rule {
     { checkUnusedSuppressions = false }: RuleExecutionOptions,
   ): Promise<RuleResult> {
     const tspConfigPath = join(folder, "tspconfig.yaml");
-    const suppressions = checkUnusedSuppressions
-      ? await getSuppressions(tspConfigPath, { includeSource: true })
-      : await getSuppressions(tspConfigPath);
+    const suppressions = await getSuppressions(tspConfigPath);
 
     const shouldSuppressEntireRule = suppressions.some(
       (s) => s.rules?.includes(this.name) === true && (!s.subRules || s.subRules.length === 0),
@@ -1030,7 +1028,6 @@ export class SdkTspConfigValidationRule implements Rule {
     }
 
     if (checkUnusedSuppressions) {
-      const assessments = new Map<TspconfigSubRuleBase, Promise<RuleResult>>();
       for (const suppression of suppressions.filter((s) => s.rules?.includes(this.name))) {
         for (const pattern of suppression.subRules ?? []) {
           const matchingRules = [...this.requiredRules, ...this.optionalRules].filter((rule) =>
@@ -1040,34 +1037,23 @@ export class SdkTspConfigValidationRule implements Rule {
           const diagnostic = await auditUnusedSuppression(
             suppression,
             `${this.name}/${pattern}`,
-            folder,
             tspConfigPath,
-            async (project) => {
+            async () => {
               const results = await Promise.all(
-                matchingRules.map((rule) => {
-                  let result = assessments.get(rule);
-                  if (!result) {
-                    result =
-                      rule instanceof TspconfigEmitterOptionsSubRuleBase &&
-                      this.optionalRules.includes(rule)
-                        ? this.executeOptionalSubRule(rule, project)
-                        : rule.execute(project);
-                    assessments.set(rule, result);
-                  }
-                  return result;
-                }),
+                matchingRules.map((rule) =>
+                  this.optionalRules.includes(rule as TspconfigEmitterOptionsSubRuleBase)
+                    ? this.executeOptionalSubRule(
+                        rule as TspconfigEmitterOptionsSubRuleBase,
+                        folder,
+                      )
+                    : rule.execute(folder),
+                ),
               );
-              if (
-                results.some(
-                  (result) =>
-                    !result.success ||
-                    result.suppressed !== undefined ||
-                    result.diagnostics?.length,
-                )
-              ) {
-                return false;
-              }
-              return results.some((result) => result.skipped === undefined) ? true : undefined;
+              // Inapplicable validators don't block a wildcard, but at least one must apply.
+              return (
+                results.every((r) => r.success && !r.suppressed && !r.diagnostics?.length) &&
+                results.some((r) => !r.skipped)
+              );
             },
           );
           if (diagnostic) auditDiagnostics.push(diagnostic);

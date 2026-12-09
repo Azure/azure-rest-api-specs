@@ -198,7 +198,7 @@ async function runProjects(
         failedProjects.add(name);
         const message =
           `TypeSpec Validation failed for project ${name} run the following command locally to validate.\n` +
-          getFailureInstructions([name], context, options);
+          getFailureInstructions([name], options);
         if (githubActions) {
           const escaped = message
             .replaceAll("%", "%25")
@@ -249,7 +249,7 @@ async function runProjects(
   if (failed.length > 0) {
     console.error(
       "TypeSpec Validation failed for some folder to fix run and address any errors:\n" +
-        getFailureInstructions(failed, context, options),
+        getFailureInstructions(failed, options),
     );
   }
   if (options.summaryFile) {
@@ -313,19 +313,11 @@ function printProjectGroup(
   if (githubActions) console.log("::endgroup::");
 }
 
-function getFailureInstructions(
-  projects: string[],
-  context: RunContext,
-  options: RunOptions,
-): string {
-  const flags = [
-    options.fix ? "--fix" : "--check",
-    ...(options.checkUnusedSuppressions ? ["--check-unused-suppressions"] : []),
-  ].join(" ");
-  const contextArgument = JSON.stringify(context).replaceAll("'", "'\\''");
+function getFailureInstructions(projects: string[], options: RunOptions): string {
+  const flags = options.checkUnusedSuppressions ? " --check-unused-suppressions" : "";
   return [
     " > pnpm install",
-    ...projects.map((project) => ` > pnpm tsv ${project} '${contextArgument}' ${flags}`),
+    ...projects.map((project) => ` > pnpm tsv ${project}${flags}`),
     "For more detailed docs see https://aka.ms/azsdk/specs/typespec-validation",
   ].join("\n");
 }
