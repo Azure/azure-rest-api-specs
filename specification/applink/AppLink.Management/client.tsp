@@ -7,16 +7,14 @@ namespace Microsoft.AppLink;
 
 @@clientName(Microsoft.AppLink, "AppNetworkMgmtClient", "python");
 
-@@clientName(
-  AvailableVersionProperties.selfManagedVersions,
+@@clientName(AvailableVersionProperties.selfManagedVersions,
   "selfManagedVersionDetail",
   "csharp"
 );
 
 @@clientName(ProvisioningState, "AppLinkProvisioningState", "csharp");
 @@clientName(ClusterType, "AppLinkClusterType", "csharp");
-@@clientName(
-  EastWestGatewayVisibility,
+@@clientName(EastWestGatewayVisibility,
   "AppLinkEastWestGatewayVisibility",
   "csharp"
 );
@@ -24,43 +22,36 @@ namespace Microsoft.AppLink;
 @@clientName(UpgradeReleaseChannel, "AppLinkUpgradeReleaseChannel", "csharp");
 @@clientName(ConnectivityProfile, "AppLinkConnectivityProfile", "csharp");
 @@clientName(UpgradeProfile, "AppLinkUpgradeProfile", "csharp");
-@@clientName(
-  ConnectivityProfileUpdate,
+@@clientName(ConnectivityProfileUpdate,
   "AppLinkConnectivityProfilePatch",
   "csharp"
 );
-@@clientName(
-  UpgradeProfileUpdate,
+@@clientName(UpgradeProfileUpdate,
   "AppLinkMemberUpgradeProfilePatch",
   "csharp"
 );
-@@clientName(
-  ManagedServiceIdentityUpdate,
+@@clientName(ManagedServiceIdentityUpdate,
   "AppNetworkManagedServiceIdentityPatch",
   "csharp"
 );
 @@clientName(ReleaseChannelInfo, "AppLinkReleaseChannelInfo", "csharp");
 @@clientName(VersionInfo, "AppLinkVersionInfo", "csharp");
 @@clientName(AvailableVersion, "AppLinkAvailableVersion", "csharp");
-@@clientName(
-  AvailableVersionProperties,
+@@clientName(AvailableVersionProperties,
   "AppLinkAvailableVersionProperties",
   "csharp"
 );
 @@clientName(UpgradeHistory, "AppLinkUpgradeHistory", "csharp");
-@@clientName(
-  UpgradeHistoryProperties,
+@@clientName(UpgradeHistoryProperties,
   "AppLinkUpgradeHistoryProperties",
   "csharp"
 );
 
-@@clientName(
-  AvailableVersions.listByLocation,
+@@clientName(AvailableVersions.listByLocation,
   "GetAppLinkAvailableVersionsByLocation",
   "csharp"
 );
-@@clientName(
-  UpgradeHistories.listByAppLinkMember,
+@@clientName(UpgradeHistories.listByAppLinkMember,
   "GetAppLinkUpgradeHistories",
   "csharp"
 );
@@ -69,3 +60,5 @@ namespace Microsoft.AppLink;
 @@clientName(UpgradeHistoryProperties.endTimestamp, "endOn", "csharp");
 
 @@clientName(ClusterType.AKS, "Aks", "csharp");
+
+@@alternateType(MetricsProfile.metricsEndpoint, url, "csharp");
