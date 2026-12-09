@@ -18,7 +18,6 @@ namespace Azure.AI.ProjectsInternal {
     insights_v1_preview: "Insights=V1Preview",
     memory_stores_v1_preview: "MemoryStores=V1Preview",
     routines_v2_preview: "Routines=V2Preview",
-    skills_v1_preview: "Skills=V1Preview",
     data_generation_jobs_v1_preview: "DataGenerationJobs=V1Preview",
     models_v1_preview: "Models=V1Preview",
     model_router_controls_v1_preview: "ModelRouterControls=V1Preview",
