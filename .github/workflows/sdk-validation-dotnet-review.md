@@ -282,7 +282,10 @@ update, label, approve, or otherwise mutate any GitHub pull request.
    surrounding package source, project files, and repository configuration when
    the canonical skill requires context.
 5. Report only reproducible, high-confidence defects. Do not invent an SDK PR or
-   assume prior SDK review discussion exists.
+   assume prior SDK review discussion exists. Drop findings that depend on
+   unperformed compilation or overload-resolution checks. This workflow has no
+   `dotnet` or NuGet access, so do not report those behaviors from source
+   inspection alone.
 6. Prepare the SDK review result using this shape:
 
 ```json
