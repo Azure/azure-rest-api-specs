@@ -119,10 +119,6 @@ namespace Azure.AI.FineTuning.Sessions;
   "Opts in to the V2 preview of routines."
 );
 @@doc(
-  Azure.AI.Projects.FoundryFeaturesOptInKeys.skills_v1_preview,
-  "Opts in to the V1 preview of reusable skills."
-);
-@@doc(
   Azure.AI.Projects.FoundryFeaturesOptInKeys.data_generation_jobs_v1_preview,
   "Opts in to the V1 preview of data generation jobs."
 );
