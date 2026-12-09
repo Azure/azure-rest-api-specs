@@ -381,6 +381,17 @@ namespace Customizations {
     "WebPubSubChatRoomMember",
     "csharp"
   );
+  @@clientName(WebPubSubChat.ChatTopic, "WebPubSubChatTopic", "csharp");
+  @@clientName(
+    WebPubSubChat.ChatTopicState,
+    "WebPubSubChatTopicState",
+    "csharp"
+  );
+  @@clientName(
+    WebPubSubChat.ChatPermission,
+    "WebPubSubChatPermission",
+    "csharp"
+  );
   @@clientName(WebPubSubChat.ChatUser, "WebPubSubChatUser", "csharp");
   @@clientName(WebPubSubChat.HumanChatUser, "WebPubSubHumanChatUser", "csharp");
   @@clientName(WebPubSubChat.ChatUserKind, "WebPubSubChatUserKind", "csharp");
@@ -389,6 +400,24 @@ namespace Customizations {
     "WebPubSubChatMessageContent",
     "csharp"
   );
+  @@clientName(
+    WebPubSubChat.ChatRoom.defaultConversation,
+    "DefaultConversationId",
+    "csharp"
+  );
+  @@clientName(
+    WebPubSubChat.ChatUserRoom.defaultConversation,
+    "DefaultConversationId",
+    "csharp"
+  );
+  @@clientName(WebPubSubChat.ChatConversation.etag, "ETag", "csharp");
+  @@clientName(WebPubSubChat.ChatMessage.etag, "ETag", "csharp");
+  @@clientName(WebPubSubChat.ChatRole.etag, "ETag", "csharp");
+  @@clientName(WebPubSubChat.ChatRoom.etag, "ETag", "csharp");
+  @@clientName(WebPubSubChat.ChatTopic.etag, "ETag", "csharp");
+  @@clientName(WebPubSubChat.ChatRoomMember.etag, "ETag", "csharp");
+  @@clientName(WebPubSubChat.ChatUser.etag, "ETag", "csharp");
+  @@clientName(WebPubSubChat.ChatUserRoom.etag, "ETag", "csharp");
   @@clientName(
     Azure.Core.MaxPageSizeQueryParameter.maxpagesize,
     "maxPageSize",
@@ -496,4 +525,5 @@ namespace Customizations {
     ClientCustomizations.HumanChatUserCreateOrReplace,
     "javascript"
   );
+  @@alternateType(WebPubSubChat.ChatUserRoom, WebPubSubChat.ChatRoom, "csharp");
 }
