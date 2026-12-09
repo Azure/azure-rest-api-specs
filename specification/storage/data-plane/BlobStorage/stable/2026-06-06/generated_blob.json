@@ -81,11 +81,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "snapshot",
@@ -569,7 +569,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -942,7 +942,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -1021,11 +1021,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -1429,7 +1429,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -1490,11 +1490,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "snapshot",
@@ -1661,7 +1661,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -1718,11 +1718,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "snapshot",
@@ -2252,7 +2252,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -2333,11 +2333,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -2575,7 +2575,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -2642,11 +2642,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "x-ms-copy-source",
@@ -2984,7 +2984,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -3063,11 +3063,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "Content-Length",
@@ -3105,7 +3105,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -3164,11 +3164,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -3260,7 +3260,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -3322,11 +3322,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "blockid",
@@ -3495,7 +3495,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -3562,11 +3562,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "blockid",
@@ -3826,7 +3826,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -3889,11 +3889,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -4311,7 +4311,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -4378,11 +4378,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "snapshot",
@@ -4490,7 +4490,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -4549,11 +4549,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -4617,7 +4617,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -4676,11 +4676,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -4772,7 +4772,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -4831,11 +4831,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -4971,7 +4971,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -5030,11 +5030,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -5083,7 +5083,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -5142,11 +5142,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -5279,7 +5279,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -5338,11 +5338,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -5462,7 +5462,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -5521,11 +5521,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -5638,7 +5638,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -5697,11 +5697,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -5820,7 +5820,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -5879,11 +5879,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -5990,7 +5990,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -6049,11 +6049,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -6164,7 +6164,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -6223,11 +6223,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "x-ms-lease-duration",
@@ -6323,7 +6323,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -6382,11 +6382,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -6475,7 +6475,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -6534,11 +6534,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "x-ms-lease-id",
@@ -6633,7 +6633,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -6692,11 +6692,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "x-ms-lease-id",
@@ -6779,7 +6779,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -6838,11 +6838,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "x-ms-lease-id",
@@ -6929,7 +6929,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -6988,11 +6988,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -7053,7 +7053,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -7112,11 +7112,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "prefix",
@@ -7213,7 +7213,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -7272,11 +7272,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -7431,7 +7431,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -7501,11 +7501,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "Content-Length",
@@ -7770,7 +7770,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -7837,11 +7837,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "Content-Length",
@@ -8055,7 +8055,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -8114,11 +8114,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "x-ms-copy-source",
@@ -8474,7 +8474,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -8537,11 +8537,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "snapshot",
@@ -8673,7 +8673,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -8732,11 +8732,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "snapshot",
@@ -8883,7 +8883,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -8942,11 +8942,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -9093,7 +9093,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -9152,11 +9152,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -9309,7 +9309,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -9368,11 +9368,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -9514,7 +9514,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -9577,11 +9577,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "snapshot",
@@ -9974,7 +9974,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -10264,7 +10264,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -10327,11 +10327,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -10429,7 +10429,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -10488,11 +10488,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -10639,7 +10639,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -10710,11 +10710,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -10816,7 +10816,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -10875,11 +10875,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -10998,7 +10998,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -11057,11 +11057,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "snapshot",
@@ -11272,7 +11272,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -11303,7 +11303,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -11362,11 +11362,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -11400,7 +11400,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -11459,11 +11459,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -11543,7 +11543,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -11662,11 +11662,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -11746,7 +11746,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -11865,11 +11865,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -11964,7 +11964,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -12023,11 +12023,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -12087,7 +12087,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -12146,11 +12146,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -12339,7 +12339,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -12398,11 +12398,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -12480,7 +12480,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -12539,11 +12539,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -12649,7 +12649,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -12724,11 +12724,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "Content-Length",
@@ -12761,7 +12761,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -12820,11 +12820,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -12916,7 +12916,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -12975,11 +12975,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "prefix",
@@ -13125,7 +13125,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -13184,11 +13184,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "delimiter",
@@ -13341,7 +13341,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -13400,11 +13400,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -13472,7 +13472,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -13531,11 +13531,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "x-ms-source-container-name",
@@ -13585,7 +13585,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -13644,11 +13644,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "x-ms-deleted-container-name",
@@ -13698,7 +13698,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -13757,11 +13757,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -13804,7 +13804,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -13863,11 +13863,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -13904,7 +13904,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -13963,11 +13963,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -14004,7 +14004,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -14063,11 +14063,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -14113,7 +14113,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -14172,11 +14172,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "timeout",
@@ -14613,7 +14613,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -14676,11 +14676,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "x-ms-meta",
@@ -14973,7 +14973,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -15043,11 +15043,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "x-ms-meta",
@@ -15506,7 +15506,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
@@ -15577,11 +15577,11 @@
           {
             "name": "x-ms-request-priority",
             "in": "header",
-            "description": "Specifies the requested priority from 0 through 7. Integers outside this range\ndo not cause the request to fail; the service uses priority 3 instead.",
+            "description": "Specifies the default request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.\nIntegers outside this range do not cause the request to fail; the service uses\npriority 3 instead.",
             "required": false,
             "type": "integer",
             "format": "int32",
-            "x-ms-client-name": "requestPriority"
+            "x-ms-client-name": "defaultRequestPriority"
           },
           {
             "name": "x-ms-meta",
@@ -16113,7 +16113,7 @@
               "x-ms-request-priority": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Reports the effective request priority from 0 through 7.",
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the\nhighest priority, 3 is the default priority, and 7 is the lowest priority.",
                 "minimum": 0,
                 "maximum": 7
               },
