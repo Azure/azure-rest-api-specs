@@ -18,8 +18,6 @@ namespace Microsoft.Management;
 // to keep the historical SDK name; hide the page envelope from the public API.
 @@clientName(ServiceGroups, "ServiceGroupsOperationGroup", "csharp");
 @@clientName(ProvisioningState, "ServiceGroupProvisioningState", "csharp");
-@@clientName(ListAncestorsRequest, "ListAncestorsContent", "csharp");
-@@clientName(ListAncestorsResponse, "ListAncestorsResult", "csharp");
 @@clientName(ListDescendantsRequest, "ListDescendantsContent", "csharp");
 @@clientName(ListDescendantsResponse, "ListDescendantsResult", "csharp");
 @@clientName(ListMembersRequest, "ListMembersContent", "csharp");
