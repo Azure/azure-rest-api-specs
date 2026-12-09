@@ -9,7 +9,7 @@ import {
 } from "./extract.ts";
 import { normalizeRepoPath, toRepoRelativePath } from "./path-utils.ts";
 import { enrichSuppressionChanges, enrichSuppressionRecords } from "./rule-metadata.ts";
-import { createRevisionHost, findNewUnusedSuppressions } from "./usage.ts";
+import { findUnusedSuppressions } from "./usage.ts";
 import type {
   AnalyzeSuppressionsDirectoriesOptions,
   AnalyzeSuppressionsOptions,
@@ -441,11 +441,11 @@ export async function analyzeTypeSpecSuppressions(
 
   const enrichedNewSuppressions = await enrichSuppressionRecords(newSuppressions);
   const enrichedChangedSuppressions = await enrichSuppressionChanges(changedSuppressions);
-  const unusedSuppressions = await findNewUnusedSuppressions(
-    repoRoot,
-    enrichedNewSuppressions,
-    createRevisionHost(repoRoot, options.headRevision),
-  );
+  const unusedCandidates = [
+    ...enrichedNewSuppressions,
+    ...enrichedChangedSuppressions.map((change) => change.after),
+  ].sort(compareSuppressions);
+  const unusedSuppressions = await findUnusedSuppressions(repoRoot, unusedCandidates);
 
   const checkRules = normalizeCheckRules(options.checkRules);
   const checkedSuppressions = buildCheckedSuppressions(
@@ -533,7 +533,11 @@ export async function analyzeTypeSpecSuppressionsFromDirectories(
 
   const enrichedNewSuppressions = await enrichSuppressionRecords(newSuppressions);
   const enrichedChangedSuppressions = await enrichSuppressionChanges(changedSuppressions);
-  const unusedSuppressions = await findNewUnusedSuppressions(headRoot, enrichedNewSuppressions);
+  const unusedCandidates = [
+    ...enrichedNewSuppressions,
+    ...enrichedChangedSuppressions.map((change) => change.after),
+  ].sort(compareSuppressions);
+  const unusedSuppressions = await findUnusedSuppressions(headRoot, unusedCandidates);
 
   const checkRules = normalizeCheckRules(options.checkRules);
   const checkedSuppressions = buildCheckedSuppressions(

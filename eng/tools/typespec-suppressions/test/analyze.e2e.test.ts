@@ -99,7 +99,7 @@ describe("analyzeTypeSpecSuppressions", { timeout: 30_000 }, () => {
     );
   });
 
-  it("reports unused client.tsp additions without flagging skipped emitter suppressions", async () => {
+  it("reports every unused client.tsp addition, including emitter suppressions", async () => {
     const root = await mkdtemp(path.join(os.tmpdir(), "typespec-suppressions-"));
     tempRepos.push(root);
     const baseRoot = path.join(root, "base");
@@ -128,11 +128,14 @@ union EmitterSpecific {}
       headRoot,
       specPaths: [specPath],
     });
-    expect(report.unusedSuppressions.map((record) => record.anchorPath)).toEqual(["model:Added"]);
+    expect(report.unusedSuppressions.map((record) => record.anchorPath)).toEqual([
+      "union:EmitterSpecific",
+      "model:Added",
+    ]);
     expect(report.newSuppressions).toHaveLength(2);
   });
 
-  it("reports only newly added unmatched directives using head revision sources and imports", async () => {
+  it("reports unused added and changed directives from checked-out head sources", async () => {
     const repoRoot = await initTempRepo();
     tempRepos.push(repoRoot);
     const specPath = "specification/demo/Demo";
@@ -182,10 +185,6 @@ model Existing {}
     git(repoRoot, ["add", "."]);
     git(repoRoot, ["commit", "-m", "head"]);
     const headRevision = git(repoRoot, ["rev-parse", "HEAD"]);
-    // Neither the checkout revision nor untracked files may affect usage at the requested head.
-    git(repoRoot, ["switch", "--detach", baseRevision]);
-    await writeFile(path.join(specFolder, "models.tsp"), "invalid working tree content");
-
     const report = await analyzeTypeSpecSuppressions({
       cwd: repoRoot,
       baseRevision,
@@ -196,6 +195,35 @@ model Existing {}
     expect(report.unusedSuppressions.map((record) => record.anchorPath)).toEqual(["model:Unused"]);
     expect(report.checkedSuppressions?.requiresApproval).toBe(false);
     expect(report.newSuppressions).toHaveLength(3);
+  });
+
+  it("reports changed inline suppressions when the compiler marks them unused", async () => {
+    const root = await mkdtemp(path.join(os.tmpdir(), "typespec-suppressions-"));
+    tempRepos.push(root);
+    const baseRoot = path.join(root, "base");
+    const headRoot = path.join(root, "head");
+    const specPath = "specification/demo/Demo";
+    for (const directory of [baseRoot, headRoot]) {
+      await mkdir(path.join(directory, specPath), { recursive: true });
+      await writeFile(path.join(directory, specPath, "tspconfig.yaml"), "{}\n");
+    }
+    await writeFile(
+      path.join(baseRoot, specPath, "main.tsp"),
+      '#suppress "deprecated" "base reason"\nmodel Widget {}\n',
+    );
+    await writeFile(
+      path.join(headRoot, specPath, "main.tsp"),
+      '#suppress "deprecated" "updated reason"\nmodel Widget {}\n',
+    );
+
+    const report = await analyzeTypeSpecSuppressionsFromDirectories({
+      baseRoot,
+      headRoot,
+      specPaths: [specPath],
+    });
+
+    expect(report.changedSuppressions).toHaveLength(1);
+    expect(report.unusedSuppressions).toEqual([report.changedSuppressions[0].after]);
   });
 
   it.each(["diagnostic", "exception"])(

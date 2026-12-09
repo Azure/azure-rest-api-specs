@@ -107,11 +107,9 @@ export function renderMarkdownSummary(params: {
 
   if (unusedSuppressions.length > 0) {
     lines.push(
-      `## New unused suppressions (${unusedSuppressions.length})`,
+      `## Unused new or changed suppressions (${unusedSuppressions.length})`,
       "",
-      "No diagnostic matched these directives during a successful no-emit compilation. " +
-        "Check whether they can be removed. Disabled rules, unavailable libraries, and skipped " +
-        "emitters can also leave suppressions unmatched; this is not proof they are unnecessary.",
+      "No diagnostic matched these directives during a successful no-emit compilation.",
       "",
       renderSuppressionTable(unusedSuppressions),
       "",

@@ -137,7 +137,7 @@ describe("emitSuppressionAnnotations", () => {
     });
     expect(logSpy).toHaveBeenCalledTimes(2);
     for (const [annotation] of logSpy.mock.calls) {
-      expect(annotation).toContain("title=⚠️ New Unused Suppression");
+      expect(annotation).toContain("title=⚠️ Unused Suppression");
     }
   });
 
@@ -155,7 +155,7 @@ describe("emitSuppressionAnnotations", () => {
     expect(logSpy.mock.calls[0][0]).toContain("::error ");
     expect(logSpy.mock.calls[0][0]).toContain("title=❌ Missing Justification");
     expect(logSpy.mock.calls[1][0]).toContain("::warning ");
-    expect(logSpy.mock.calls[1][0]).toContain("title=⚠️ New Unused Suppression");
+    expect(logSpy.mock.calls[1][0]).toContain("title=⚠️ Unused Suppression");
   });
 
   it("emits one annotation per new and changed suppression, anchored to the head location", () => {

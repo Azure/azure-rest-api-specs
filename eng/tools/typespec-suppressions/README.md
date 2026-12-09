@@ -35,10 +35,10 @@ This tool:
 
 5. **Gates approval** by setting `requiresApproval: true` when new or changed suppressions exist, and optionally exits with code 1 via `--fail-on-approval`.
 
-6. **Surfaces unused additions** in JSON (`unusedSuppressions`), Markdown, and inline
-   annotations, including rules outside the approval subset. Only newly added inline
-   directives are included; config disables, changed justifications, and existing
-   suppressions are not classified as unused. This information does not change approval gating.
+6. **Surfaces unused additions and changes** in JSON (`unusedSuppressions`), Markdown, and inline
+   annotations, including rules outside the approval subset. Only new or changed inline
+   directives are included; config disables and unchanged suppressions are not classified as
+   unused. This information does not change approval gating.
 
 ## Usage
 
@@ -140,20 +140,15 @@ the `anchorPath`, without a custom AST traversal.
 
 ### Suppression Usage
 
-Projects with newly added inline suppressions are compiled without emitters, using
-their configuration and installed dependencies. For git analysis, tracked sources
-and configuration are read from the requested head revision, not the working tree;
-JavaScript libraries are loaded from the checkout and installed dependencies.
-The compiler's `getSuppressions` API identifies directives with no observed diagnostic
-match. Only additions present in the compiled program are reported. Projects with
-only `client.tsp` use it as their entry point. Suppressions for configured emitters
-are excluded because those emitters do not run during usage analysis.
+Projects with new or changed inline suppressions are compiled without emitters, using
+their configuration and installed dependencies. For git analysis, run the tool from
+the requested head checkout; the compiler uses the checked-out sources and configuration.
+The compiler's `getSuppressions` API identifies directives whose `used` value is false.
+Only new or changed directives present in the compiled program are reported. Projects
+with only `client.tsp` use it as their entry point.
 
-Unused means **unmatched in this compilation**, not necessarily safe to remove:
-disabled rules, unavailable diagnostic libraries, and skipped emitters can leave
-directives unmatched. If configuration resolution or compilation fails, the tool
-logs the errors and skips usage classification for that project while retaining
-the suppression diff and approval result.
+If configuration resolution or compilation fails, the tool logs the errors and skips
+usage classification for that project while retaining the suppression diff and approval result.
 
 ### Config Suppression Extraction
 
@@ -210,7 +205,7 @@ interface SuppressionReport {
   newSuppressions: SuppressionRecord[];
   removedSuppressions: SuppressionRecord[];
   changedSuppressions: SuppressionChange[];
-  unusedSuppressions: SuppressionRecord[]; // newly added inline directives with no observed match
+  unusedSuppressions: SuppressionRecord[]; // new or changed inline directives with used: false
   // Present only in checked-only mode (--check-rules-file provided), scoped to checkRules:
   checkedSuppressions?: {
     checkRules: string[];

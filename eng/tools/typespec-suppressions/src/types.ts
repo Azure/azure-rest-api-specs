@@ -74,7 +74,7 @@ export interface SuppressionReport {
   removedSuppressions: SuppressionRecord[];
   changedSuppressions: SuppressionChange[];
   checkedSuppressions?: CheckedSuppressions;
-  /** Newly added inline suppressions with no observed match in a successful no-emit compilation. */
+  /** New or changed inline suppressions with no match in a successful no-emit compilation. */
   unusedSuppressions: SuppressionRecord[];
 }
 

@@ -36,10 +36,8 @@ const SUPPRESSION_ANNOTATION_CATEGORIES: Record<
   "unused-suppression": {
     level: "warning",
     icon: "⚠️",
-    title: "New Unused Suppression",
-    body:
-      "No diagnostic matched this new suppression during no-emit compilation. Check whether it " +
-      "can be removed; disabled rules, unavailable libraries, and skipped emitters can also leave it unmatched.",
+    title: "Unused Suppression",
+    body: "No diagnostic matched this suppression during no-emit compilation.",
   },
   "missing-justification": {
     level: "error",
@@ -69,7 +67,7 @@ const SUPPRESSION_ANNOTATION_CATEGORIES: Record<
 };
 
 /**
- * Checked suppressions require justification; advisory-only unused additions remain warnings.
+ * Checked suppressions require justification; unused suppressions remain warnings.
  */
 export function classifySuppression(
   suppression: SuppressionRecord,
@@ -132,7 +130,7 @@ export function formatSuppressionAnnotation(
  * changed suppressions, so they surface as inline comments on the pull request diff. New
  * suppressions are classified with origin `"new"`; changed suppressions are anchored to
  * their head-side (`after`) location and classified with origin `"changed"`.
- * Unused additions outside that subset are advisory warnings.
+ * Unused new or changed suppressions are advisory warnings.
  */
 export function emitSuppressionAnnotations(reported: {
   newSuppressions: SuppressionRecord[];

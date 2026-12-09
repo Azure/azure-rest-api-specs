@@ -27,7 +27,7 @@ describe("renderMarkdownSummary", () => {
       unusedSuppressions: [makeRecord()],
     });
 
-    expect(markdown).toContain("## New unused suppressions (1)");
+    expect(markdown).toContain("## Unused new or changed suppressions (1)");
     expect(markdown).toContain("main.tsp#L42");
     expect(markdown).not.toContain("No new or changed");
     expect(markdown).not.toContain("requiring approval");
