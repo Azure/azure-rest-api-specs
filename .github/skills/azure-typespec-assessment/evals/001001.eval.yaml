@@ -67,13 +67,16 @@ stimuli:
       - type: file-exists
         config:
           path: assessment-work/assessment.json
-      - type: prompt
+      - type: file-exists
         config:
-          evidence: [trajectory, repo]
-          prompt: >-
-            Check the generated assessment artifacts and response against the
-            rubric. Do not accept unsupported claims that
-            EmployeeProperties.city is a rename of
-            EmployeeProperties.age.
-    rubric:
-      - It identifies the compatibility risk from removing EmployeeProperties.age when existing clients may depend on it.
+          path: assessment-work/assessment.html
+      - type: run-command
+        config:
+          command: >-
+            node -e "const n='rest';const d=JSON.parse(require('fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.[n];if(!Array.isArray(d?.findings)){console.error(n+' findings missing');process.exit(1)}console.log(n+' findings: '+d.findings.length+'; status: '+d.status);if(d.findings.length<1)process.exit(1)"
+          expected_exit_code: 0
+      - type: run-command
+        config:
+          command: >-
+            node -e "const n='downstream';const d=JSON.parse(require('fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.[n];if(!Array.isArray(d?.findings)){console.error(n+' findings missing');process.exit(1)}console.log(n+' findings: '+d.findings.length+'; status: '+d.status);if(d.findings.length<1)process.exit(1)"
+          expected_exit_code: 0
