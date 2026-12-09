@@ -94,8 +94,11 @@ model ModelDeploymentProperties {
     and replicas may be restarted. If any adapter fails to load, the operation
     fails and `provisioningState` is `Failed`; the model keeps serving and the
     failure details are reported in `status.loraAdapters`. Adapter names must
-    be unique within the deployment; this is validated by the service, and a
-    request with duplicate names is rejected with HTTP 400 (Bad Request).
+    be unique across all model deployments in the AI Manager namespace; this
+    is validated by the service. A request with duplicate names is rejected
+    with HTTP 400 (Bad Request), and a request that uses a name already used by
+    an adapter of another deployment in the namespace is rejected with HTTP
+    409 (Conflict).
     """)
   loraAdapters?: LoraAdapter[];
 
@@ -187,7 +190,7 @@ model ModelDeploymentStatus {
 model LoraAdapter {
   @maxLength(31)
   @pattern("^[a-z0-9]([-a-z0-9]*[a-z0-9])?$")
-  @doc("The adapter name. Must be unique within the deployment.")
+  @doc("The adapter name. Must be unique across all model deployments in the AI Manager namespace.")
   name: string;
 
   @doc("An OCI image that contains the adapter files in its `/data` directory.")

@@ -2947,7 +2947,7 @@
       "properties": {
         "name": {
           "type": "string",
-          "description": "The adapter name. Must be unique within the deployment.",
+          "description": "The adapter name. Must be unique across all model deployments in the AI Manager namespace.",
           "maxLength": 31,
           "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
         },
@@ -3279,7 +3279,7 @@
         },
         "loraAdapters": {
           "type": "array",
-          "description": "LoRA adapters served together with the model of this deployment. Mutable:\nadapters are matched by `name`, so adding an entry loads a new adapter,\nremoving an entry unloads it, and changing the source of an existing entry\nupgrades it. While changes are applied `provisioningState` is `Updating`,\nand replicas may be restarted. If any adapter fails to load, the operation\nfails and `provisioningState` is `Failed`; the model keeps serving and the\nfailure details are reported in `status.loraAdapters`. Adapter names must\nbe unique within the deployment; this is validated by the service, and a\nrequest with duplicate names is rejected with HTTP 400 (Bad Request).",
+          "description": "LoRA adapters served together with the model of this deployment. Mutable:\nadapters are matched by `name`, so adding an entry loads a new adapter,\nremoving an entry unloads it, and changing the source of an existing entry\nupgrades it. While changes are applied `provisioningState` is `Updating`,\nand replicas may be restarted. If any adapter fails to load, the operation\nfails and `provisioningState` is `Failed`; the model keeps serving and the\nfailure details are reported in `status.loraAdapters`. Adapter names must\nbe unique across all model deployments in the AI Manager namespace; this\nis validated by the service. A request with duplicate names is rejected\nwith HTTP 400 (Bad Request), and a request that uses a name already used by\nan adapter of another deployment in the namespace is rejected with HTTP\n409 (Conflict).",
           "maxItems": 10,
           "items": {
             "$ref": "#/definitions/LoraAdapter"
