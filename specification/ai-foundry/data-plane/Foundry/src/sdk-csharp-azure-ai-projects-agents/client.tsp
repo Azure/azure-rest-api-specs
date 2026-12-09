@@ -1631,6 +1631,8 @@ namespace Azure.AI.Projects {
   @@access(AgentTelephony.getTelephonyCall, Access.internal);
   @@access(AgentTelephony.transferTelephonyCall, Access.internal);
   @@access(AgentTelephony.endTelephonyCall, Access.internal);
+  @@access(AgentTelephony.acceptTelephonyCall, Access.internal);
+  @@access(AgentTelephony.rejectTelephonyCall, Access.internal);
   @@access(AgentTelephony.getTelephonyTransferTargets, Access.internal);
   @@access(AgentTelephony.replaceTelephonyTransferTargets, Access.internal);
   @@access(AgentTelephony.createTelephonyCallJob, Access.internal);

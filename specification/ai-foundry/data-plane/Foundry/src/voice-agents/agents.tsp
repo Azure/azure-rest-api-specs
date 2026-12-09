@@ -134,7 +134,7 @@ model VoiceAgentBaseDefinition extends AgentDefinition {
 @doc("Telephony settings for a voice agent.")
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentTelephonyConfig {
-  @doc("Optional policy that decides whether each inbound call is answered before any media session is created. When omitted, inbound calls are answered as before.")
+  @doc("Optional policy applied to each inbound call before it is answered. When omitted, inbound calls are answered as before.")
   inbound_call_policy?: VoiceAgentInboundCallPolicy;
 }
 
@@ -143,11 +143,23 @@ model VoiceAgentTelephonyConfig {
 union VoiceAgentInboundCallPolicyType {
   string,
 
-  @doc("Synchronously calls a customer HTTPS endpoint and enforces the accept or decline decision it returns.")
-  webhook: "webhook",
+  @doc("Publishes an incoming-call event through an Event Grid connection.")
+  event_grid: "event_grid",
 }
 
-@doc("A policy that decides whether an inbound call is answered.")
+@doc("How an inbound call policy affects answering.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+union VoiceAgentInboundCallPolicyMode {
+  string,
+
+  @doc("Waits up to 5 seconds for the customer to accept or reject the call; otherwise the call is rejected.")
+  decide: "decide",
+
+  @doc("Publishes the event without waiting and answers the call as usual.")
+  notify: "notify",
+}
+
+@doc("A policy applied to each inbound call before it is answered.")
 @discriminator("type")
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentInboundCallPolicy {
@@ -156,21 +168,21 @@ model VoiceAgentInboundCallPolicy {
 }
 
 @doc("""
-  An inbound call policy that sends a signed request to a customer webhook for each inbound call and answers or declines
-  the call based on the response.
+  An inbound call policy that publishes an incoming-call event through an Event Grid connection. In `decide` mode, the
+  customer accepts or rejects the call with the `:accept` or `:reject` telephony call action.
   """)
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
-model VoiceAgentWebhookInboundCallPolicy extends VoiceAgentInboundCallPolicy {
-  @doc("The inbound call policy type. Always `webhook`.")
-  type: VoiceAgentInboundCallPolicyType.webhook;
+model VoiceAgentEventGridInboundCallPolicy extends VoiceAgentInboundCallPolicy {
+  @doc("The inbound call policy type. Always `event_grid`.")
+  type: VoiceAgentInboundCallPolicyType.event_grid;
 
-  @doc("""
-    The name of a Foundry connection in the same project with category `InboundCallWebhook`. The connection stores the
-    HTTPS endpoint and the signing secret; the agent exposes only the connection name, never the secret.
-    """)
+  @doc("The name of an Event Grid connection in the same project.")
   @minLength(1)
-  @example("support-call-admission")
+  @example("call-events")
   connection_name: string;
+
+  @doc("Whether to wait for a decision. Defaults to `decide`.")
+  mode?: VoiceAgentInboundCallPolicyMode = VoiceAgentInboundCallPolicyMode.decide;
 }
 
 @doc("Voice protocol; realtime includes cascaded models.")

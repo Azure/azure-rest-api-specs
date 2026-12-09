@@ -699,6 +699,8 @@ namespace JavaScriptToolCompatibility {
 @@clientName(AgentTelephony.getTelephonyCall, "getCall");
 @@clientName(AgentTelephony.transferTelephonyCall, "transferCall");
 @@clientName(AgentTelephony.endTelephonyCall, "endCall");
+@@clientName(AgentTelephony.acceptTelephonyCall, "acceptCall");
+@@clientName(AgentTelephony.rejectTelephonyCall, "rejectCall");
 @@clientName(AgentTelephony.getTelephonyTransferTargets, "getTransferTargets");
 @@clientName(
   AgentTelephony.replaceTelephonyTransferTargets,

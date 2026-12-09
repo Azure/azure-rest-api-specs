@@ -576,9 +576,6 @@ namespace Azure.AI.Projects {
 
     @doc("Session Initiation Protocol. SIP is in preview and requires the `VoiceAgents=V1Preview` opt-in.")
     sip: "sip",
-
-    @doc("Genesys Cloud through the Genesys Audio Connector (AudioHook).")
-    genesys: "genesys",
   }
 
   @doc("A named destination to which the voice agent may transfer a call.")
@@ -1345,6 +1342,13 @@ namespace Azure.AI.Projects {
   model TelephonyCallTransferRequest {
     @doc("The name of a transfer target configured for the voice agent.")
     target: TelephonyTransferTargetName;
+  }
+
+  @doc("Options for accepting a pending inbound call.")
+  @clientName("TelephonyCallAcceptContent", "csharp")
+  model TelephonyCallAcceptRequest {
+    @doc("Values for the structured inputs declared by the voice agent, applied to this call. They override values supplied by the telephony provider for the same keys.")
+    structured_inputs?: Record<unknown>;
   }
 
   @doc("The telephony transfer targets configured for one voice agent.")
