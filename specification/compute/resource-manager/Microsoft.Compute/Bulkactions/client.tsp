@@ -415,7 +415,7 @@ namespace Microsoft.Compute;
 );
 @@clientName(SecurityProfile.encryptionAtHost, "IsEncryptionAtHost", "csharp");
 @@clientName(UefiSettings.secureBootEnabled, "IsSecureBootEnabled", "csharp");
-@@clientName(UefiSettings.vTpmEnabled, "IsVTpmEnabled", "csharp");
+@@clientName(UefiSettings.vTpmEnabled, "IsVirtualTpmEnabled", "csharp");
 @@clientName(
   VirtualMachineNetworkInterfaceConfigurationProperties.primary,
   "IsPrimary",
@@ -503,5 +503,76 @@ namespace Microsoft.Compute;
 @@clientName(
   BulkCreate.getAsyncOperationStatus,
   "getBulkCreateAsyncOperationStatus",
+  "csharp"
+);
+
+@@clientName(CachingTypes, "CachingType", "csharp");
+@@clientName(DiskControllerTypes, "DiskControllerType", "csharp");
+@@clientName(DiskCreateOptionTypes, "DiskCreateOptionType", "csharp");
+@@clientName(DiskDeleteOptionTypes, "DiskDeleteOptionType", "csharp");
+@@clientName(DiskDetachOptionTypes, "DiskDetachOptionType", "csharp");
+@@clientName(DomainNameLabelScopeTypes, "DomainNameLabelScopeType", "csharp");
+@@clientName(IPVersions, "IPVersion", "csharp");
+@@clientName(OperatingSystemTypes, "OperatingSystemType", "csharp");
+@@clientName(ProtocolTypes, "ProtocolType", "csharp");
+@@clientName(SecurityEncryptionTypes, "SecurityEncryptionType", "csharp");
+@@clientName(SecurityTypes, "SecurityType", "csharp");
+@@clientName(SettingNames, "SettingName", "csharp");
+@@clientName(StorageAccountTypes, "StorageAccountType", "csharp");
+
+@@clientName(
+  StorageAccountTypes.Premium_LRS,
+  Azure.ClientGenerator.Core.exact("PremiumLrs"),
+  "csharp"
+);
+@@clientName(
+  StorageAccountTypes.PremiumV2_LRS,
+  Azure.ClientGenerator.Core.exact("PremiumV2Lrs"),
+  "csharp"
+);
+@@clientName(
+  StorageAccountTypes.Premium_ZRS,
+  Azure.ClientGenerator.Core.exact("PremiumZrs"),
+  "csharp"
+);
+@@clientName(
+  StorageAccountTypes.Standard_LRS,
+  Azure.ClientGenerator.Core.exact("StandardLrs"),
+  "csharp"
+);
+@@clientName(
+  StorageAccountTypes.StandardSSD_LRS,
+  Azure.ClientGenerator.Core.exact("StandardSsdLrs"),
+  "csharp"
+);
+@@clientName(
+  StorageAccountTypes.StandardSSD_ZRS,
+  Azure.ClientGenerator.Core.exact("StandardSsdZrs"),
+  "csharp"
+);
+@@clientName(
+  StorageAccountTypes.UltraSSD_LRS,
+  Azure.ClientGenerator.Core.exact("UltraSsdLrs"),
+  "csharp"
+);
+@@clientName(
+  DiskControllerTypes.SCSI,
+  Azure.ClientGenerator.Core.exact("Scsi"),
+  "csharp"
+);
+@@clientName(
+  SecurityEncryptionTypes.NonPersistedTPM,
+  Azure.ClientGenerator.Core.exact("NonPersistedTpm"),
+  "csharp"
+);
+
+@@clientName(
+  BulkCreate.virtualMachinesGetOperationStatus,
+  "GetVirtualMachineOperationStatuses",
+  "csharp"
+);
+@@clientName(
+  BulkCreateCustom.virtualMachinesGetOperationStatus,
+  "GetVirtualMachineOperationStatuses",
   "csharp"
 );
