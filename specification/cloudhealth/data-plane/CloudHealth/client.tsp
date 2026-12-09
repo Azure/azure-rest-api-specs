@@ -1,25 +1,7 @@
 import "./main.tsp";
 import "@azure-tools/typespec-client-generator-core";
-import "@typespec/http";
 
 using Azure.ClientGenerator.Core;
-
-namespace CloudHealthClientCustomizations;
-
-/** C# method parameters whose client projections differ from the service contract. */
-model ClientParameters {
-  @doc("Lookback periods measured back from `endAt`. Each must be a unique, positive fixed ISO 8601 duration whose window starts within the last 30 days.")
-  @TypeSpec.Http.query
-  @minItems(1)
-  @maxItems(10)
-  @alternateType(duration[], "csharp")
-  lookbacks: string[];
-
-  @doc("Health report payload. Must not exceed 32 KiB (32768 bytes).")
-  @TypeSpec.Http.body
-  @clientName("healthReport", "csharp")
-  body: Microsoft.CloudHealth.HealthIntelligence.DataPlane.HealthReportPayload;
-}
 
 @@clientName(
   Microsoft.CloudHealth.HealthIntelligence.DataPlane.Model,
@@ -159,25 +141,33 @@ model ClientParameters {
   "csharp"
 );
 
-#suppress "experimental-feature" "Parameter replacement preserves the original operation's HTTP metadata."
-@@override(
-  Microsoft.CloudHealth.HealthIntelligence.DataPlane.HealthReportIngestion.ingestHealthReport,
-  replaceParameter(
-    Microsoft.CloudHealth.HealthIntelligence.DataPlane.HealthReportIngestion.ingestHealthReport,
-    "body",
-    ClientParameters.body
-  ),
+@@clientName(
+  Microsoft.CloudHealth.HealthIntelligence.DataPlane.HealthState,
+  "CloudHealthState",
   "csharp"
 );
 
-#suppress "experimental-feature" "Parameter replacement preserves the original operation's HTTP metadata."
-@@override(
-  Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysis.getHealthAnalysis,
-  replaceParameter(
-    Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysis.getHealthAnalysis,
-    "lookbacks",
-    ClientParameters.lookbacks
-  ),
+@@clientName(
+  Microsoft.CloudHealth.HealthIntelligence.DataPlane.AggregationType,
+  "CloudHealthAggregationType",
+  "csharp"
+);
+
+@@clientName(
+  Microsoft.CloudHealth.HealthIntelligence.DataPlane.AggregationUnit,
+  "CloudHealthAggregationUnit",
+  "csharp"
+);
+
+@@clientName(
+  Microsoft.CloudHealth.HealthIntelligence.DataPlane.DataAnnotation,
+  "CloudHealthAnnotation",
+  "csharp"
+);
+
+@@clientName(
+  Microsoft.CloudHealth.HealthIntelligence.DataPlane.ThresholdRule,
+  "HealthReportThresholdRule",
   "csharp"
 );
 
@@ -206,8 +196,14 @@ model ClientParameters {
 );
 
 @@clientName(
+  Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityDiagnosticAggregationConfiguration.ignoreUnknown,
+  "ShouldIgnoreUnknown",
+  "csharp"
+);
+
+@@clientName(
   Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthObjectiveAnalysis.timestamp,
-  "ObjectiveAnalysisTimestamp",
+  "ObjectiveResolvedOn",
   "csharp"
 );
 
