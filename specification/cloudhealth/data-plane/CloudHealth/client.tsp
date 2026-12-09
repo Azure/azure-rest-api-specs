@@ -3,7 +3,6 @@ import "@azure-tools/typespec-client-generator-core";
 import "@typespec/http";
 
 using Azure.ClientGenerator.Core;
-using Azure.ClientGenerator.Core.Legacy;
 
 namespace CloudHealthClientCustomizations;
 
@@ -59,7 +58,7 @@ model ClientParameters {
 );
 
 @@clientLocation(
-  Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysis.getHealthAnalysis,
+  Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysis.list,
   Microsoft.CloudHealth.HealthIntelligence.DataPlane,
   "csharp"
 );
@@ -113,7 +112,7 @@ model ClientParameters {
 );
 
 @@clientName(
-  Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysis.getHealthAnalysis,
+  Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysis.list,
   "GetHealthAnalysis",
   "csharp"
 );
@@ -173,19 +172,12 @@ model ClientParameters {
 
 #suppress "experimental-feature" "Parameter replacement preserves the original operation's HTTP metadata."
 @@override(
-  Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysis.getHealthAnalysis,
+  Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysis.list,
   replaceParameter(
-    Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysis.getHealthAnalysis,
+    Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysis.list,
     "lookbacks",
     ClientParameters.lookbacks
   ),
-  "csharp"
-);
-
-// Expose the bounded analysis results as one C# page without changing other SDKs.
-#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Standard paging decorators have no language scope."
-@@markAsPageable(
-  Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysis.getHealthAnalysis,
   "csharp"
 );
 
