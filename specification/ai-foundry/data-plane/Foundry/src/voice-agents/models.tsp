@@ -576,6 +576,9 @@ namespace Azure.AI.Projects {
 
     @doc("Session Initiation Protocol. SIP is in preview and requires the `VoiceAgents=V1Preview` opt-in.")
     sip: "sip",
+
+    @doc("Genesys Cloud through the Genesys Audio Connector (AudioHook).")
+    genesys: "genesys",
   }
 
   @doc("A named destination to which the voice agent may transfer a call.")
