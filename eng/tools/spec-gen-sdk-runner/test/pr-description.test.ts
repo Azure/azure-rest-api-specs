@@ -22,7 +22,7 @@ function runPowerShell(script: string, env: Record<string, string>) {
   const result = spawnSync(pwsh, ["-NoLogo", "-NoProfile", "-NonInteractive", "-Command", script], {
     encoding: "utf8",
     env: { ...process.env, ...env },
-    timeout: 20000,
+    timeout: 60000,
   });
   if (result.error) {
     throw result.error;

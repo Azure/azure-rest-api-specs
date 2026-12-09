@@ -1346,6 +1346,12 @@ model FirewallDeploymentProperties {
   firewallMode?: FirewallMode;
 
   /**
+   * AI Gateway configuration. Required when firewallMode is AIRSM; must be absent for CNGFW firewalls.
+   */
+  @added(Versions.v2026_11_27_preview)
+  aigwConfig?: AiGatewayConfig;
+
+  /**
    * Associated Rulestack
    */
   associatedRulestack?: RulestackDetails;
@@ -1940,6 +1946,12 @@ model FirewallResourceUpdateProperties {
    * Marketplace details
    */
   marketplaceDetails?: MarketplaceDetails;
+
+  /**
+   * AI Gateway configuration updates for an AIRSM firewall.
+   */
+  @added(Versions.v2026_11_27_preview)
+  aigwConfig?: AiGatewayConfigUpdate;
 }
 
 /**
@@ -2664,4 +2676,97 @@ model StrataCloudManagerInstance {
    * properties.strataCloudManagerConfig.cloudManagerName on the firewall create payload.
    */
   cloudManagerTenantName: string;
+}
+
+/**
+ * AI Gateway configuration for an AIRSM firewall. If the port is omitted
+ * from a create or replace request, the service uses its default.
+ */
+@added(Versions.v2026_11_27_preview)
+model AiGatewayConfig {
+  /**
+   * AI Gateway name.
+   */
+  @minLength(2)
+  @maxLength(64)
+  @pattern("^(?![-_])(?!.*[-_]{2})(?!.*[-_]$)[a-zA-Z0-9][a-zA-Z0-9-]{1,63}$")
+  name: string;
+
+  /**
+   * Prefix of the AI Gateway fully qualified domain name.
+   */
+  @minLength(2)
+  @maxLength(64)
+  @pattern("^(?![-_])(?!.*[-_]{2})(?!.*[-_]$)[a-zA-Z0-9][a-zA-Z0-9-]{1,63}$")
+  fqdnPrefix: string;
+
+  /**
+   * Public IP address the AI Gateway is exposed on.
+   */
+  publicIp: IPAddress;
+
+  /**
+   * Port the AI Gateway listens on.
+   */
+  @minValue(1)
+  @maxValue(65534)
+  port?: int32;
+}
+
+/**
+ * AI Gateway configuration properties to update.
+ */
+@added(Versions.v2026_11_27_preview)
+model AiGatewayConfigUpdate {
+  ...OptionalProperties<AiGatewayConfig>;
+}
+
+/**
+ * Destination type for AI Gateway logs.
+ */
+@added(Versions.v2026_11_27_preview)
+union AiGatewayLogTargetType {
+  string,
+
+  /**
+   * Logs are written to an Azure Storage account blob container.
+   */
+  StorageAccount: "STORAGE_ACCOUNT",
+}
+
+/**
+ * Storage account destination for AI Gateway logs.
+ */
+@added(Versions.v2026_11_27_preview)
+model AiGatewayLogStorageAccount {
+  /**
+   * Resource ID of the storage account.
+   */
+  armId: Azure.Core.armResourceIdentifier<[
+    {
+      type: "Microsoft.Storage/storageAccounts";
+    }
+  ]>;
+
+  /**
+   * Name of the blob container the logs are written to.
+   */
+  containerName: string;
+}
+
+/**
+ * AI Gateway log settings for an AIRSM firewall.
+ */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "Synchronous proxy resource: operation outcomes are returned directly; the resource has no ongoing provisioning lifecycle."
+@added(Versions.v2026_11_27_preview)
+model AiGatewayLogSettingsProperties {
+  /**
+   * Log destination type.
+   */
+  targetType: AiGatewayLogTargetType;
+
+  /**
+   * Storage account destination for the logs.
+   */
+  storageAccount: AiGatewayLogStorageAccount;
 }

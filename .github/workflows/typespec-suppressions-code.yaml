@@ -125,7 +125,7 @@ jobs:
             "${annotations_flag[@]}" \
             "${spec_folders[@]}"
 
-      # Used by other workflows like set-status
+      # Used by Summarize Checks
       - name: Set job-summary artifact
         if: ${{ always() && steps.typespec-suppressions-analysis.outputs.summary }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -139,6 +139,7 @@ jobs:
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: typespec-suppressions-report
+          name: typespec-suppressions-report.json
           path: typespec-suppressions-report.json
+          archive: false
           if-no-files-found: ignore

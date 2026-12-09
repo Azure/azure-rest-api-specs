@@ -1,0 +1,44 @@
+import "@azure-tools/typespec-azure-core";
+import "@azure-tools/typespec-azure-resource-manager";
+import "@typespec/rest";
+import "@typespec/versioning";
+import "./models.tsp";
+import "./FirewallResource.tsp";
+
+using TypeSpec.Rest;
+using TypeSpec.Versioning;
+using Azure.ResourceManager;
+
+namespace PaloAltoNetworks.Cloudngfw;
+
+@doc("AI Gateway log settings on an AIRSM firewall (singleton — the name is always 'default'). The firewall must be in AIRSM mode and have a user-assigned managed identity. Synchronous child resource — create or update waits for the partner to apply the settings; failures are returned as an error response.")
+@singleton("default")
+@parentResource(FirewallResource)
+@added(Versions.v2026_11_27_preview)
+model AiGatewayLogSettingsResource is Azure.ResourceManager.ProxyResource<
+  AiGatewayLogSettingsProperties,
+  false
+> {
+  ...ResourceNameParameter<
+    Resource = AiGatewayLogSettingsResource,
+    KeyName = "aiGatewayLogSettingsName",
+    SegmentName = "aiGatewayLogSettings",
+    NamePattern = ""
+  >;
+}
+
+@added(Versions.v2026_11_27_preview)
+@armResourceOperations
+interface AiGatewayLogSettingsResources {
+  @doc("Get the AI Gateway log settings for a firewall. Returns 200 OK when settings exist, or 404 when no settings exist.")
+  get is ArmResourceRead<AiGatewayLogSettingsResource>;
+
+  @doc("Create or update the AI Gateway log settings for a firewall. SYNC — waits for the partner to apply the settings, then returns 201 on create or 200 on update. Failures are returned as an error response.")
+  createOrUpdate is ArmResourceCreateOrReplaceSync<AiGatewayLogSettingsResource>;
+
+  @doc("Delete the AI Gateway log settings for a firewall. SYNC — returns 200 on success or 204 when nothing is configured.")
+  delete is ArmResourceDeleteSync<AiGatewayLogSettingsResource>;
+
+  @doc("List the AI Gateway log settings under a firewall. The resource is a singleton (name is fixed to 'default'), so the response contains at most one entry.")
+  listByFirewall is ArmResourceListByParent<AiGatewayLogSettingsResource>;
+}
