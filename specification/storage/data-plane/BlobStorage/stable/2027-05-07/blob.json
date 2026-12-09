@@ -3341,6 +3341,31 @@
                 "type": "string",
                 "description": "The underlying tier of a smart tier blob. Only returned if the blob is in Smart tier."
               },
+              "x-ms-turbo-status": {
+                "x-ms-client-name": "TurboStatus",
+                "type": "string",
+                "enum": [
+                  "pending"
+                ],
+                "x-ms-enum": {
+                  "name": "TurboStatus",
+                  "modelAsString": true
+                },
+                "description": "Indicates whether migration to Turbo storage is pending. Omitted after migration to SSD storage completes."
+              },
+              "x-ms-tier-managed-by": {
+                "x-ms-client-name": "TierManagedBy",
+                "type": "string",
+                "enum": [
+                  "system",
+                  "user"
+                ],
+                "x-ms-enum": {
+                  "name": "TierManagedBy",
+                  "modelAsString": true
+                },
+                "description": "Indicates whether Turbo was implicitly assigned on ingestion or explicitly selected by the user, independently of migration completion."
+              },
               "x-ms-download-hint": {
                 "x-ms-client-name": "DownloadHint",
                 "type": "string",
@@ -3660,6 +3685,31 @@
                 "x-ms-client-name": "SmartAccessTier",
                 "type": "string",
                 "description": "The underlying tier of a smart tier blob. Only returned if the blob is in Smart tier."
+              },
+              "x-ms-turbo-status": {
+                "x-ms-client-name": "TurboStatus",
+                "type": "string",
+                "enum": [
+                  "pending"
+                ],
+                "x-ms-enum": {
+                  "name": "TurboStatus",
+                  "modelAsString": true
+                },
+                "description": "Indicates whether migration to Turbo storage is pending. Omitted after migration to SSD storage completes."
+              },
+              "x-ms-tier-managed-by": {
+                "x-ms-client-name": "TierManagedBy",
+                "type": "string",
+                "enum": [
+                  "system",
+                  "user"
+                ],
+                "x-ms-enum": {
+                  "name": "TierManagedBy",
+                  "modelAsString": true
+                },
+                "description": "Indicates whether Turbo was implicitly assigned on ingestion or explicitly selected by the user, independently of migration completion."
               },
               "x-ms-download-hint": {
                 "x-ms-client-name": "DownloadHint",
@@ -3990,6 +4040,31 @@
                 "x-ms-client-name": "SmartAccessTier",
                 "type": "string",
                 "description": "The underlying tier of a smart tier blob. Only returned if the blob is in Smart tier."
+              },
+              "x-ms-turbo-status": {
+                "x-ms-client-name": "TurboStatus",
+                "type": "string",
+                "enum": [
+                  "pending"
+                ],
+                "x-ms-enum": {
+                  "name": "TurboStatus",
+                  "modelAsString": true
+                },
+                "description": "Indicates whether migration to Turbo storage is pending. Omitted after migration to SSD storage completes."
+              },
+              "x-ms-tier-managed-by": {
+                "x-ms-client-name": "TierManagedBy",
+                "type": "string",
+                "enum": [
+                  "system",
+                  "user"
+                ],
+                "x-ms-enum": {
+                  "name": "TierManagedBy",
+                  "modelAsString": true
+                },
+                "description": "Indicates whether Turbo was implicitly assigned on ingestion or explicitly selected by the user, independently of migration completion."
               },
               "x-ms-version-id": {
                 "x-ms-client-name": "VersionId",
@@ -11158,7 +11233,8 @@
         "Archive",
         "Premium",
         "Cold",
-        "Smart"
+        "Smart",
+        "Turbo"
       ],
       "x-ms-enum": {
         "name": "AccessTier",
@@ -11177,6 +11253,29 @@
         "name": "ArchiveStatus",
         "modelAsString": true
       }
+    },
+    "TurboStatus": {
+      "type": "string",
+      "enum": [
+        "pending"
+      ],
+      "x-ms-enum": {
+        "name": "TurboStatus",
+        "modelAsString": true
+      },
+      "description": "Indicates whether migration to Turbo storage is pending."
+    },
+    "TierManagedBy": {
+      "type": "string",
+      "enum": [
+        "system",
+        "user"
+      ],
+      "x-ms-enum": {
+        "name": "TierManagedBy",
+        "modelAsString": true
+      },
+      "description": "Indicates whether Turbo was implicitly assigned on ingestion or explicitly selected by the user, independently of migration completion."
     },
     "BlobItemInternal": {
       "xml": {
@@ -11338,6 +11437,12 @@
         },
         "ArchiveStatus": {
           "$ref": "#/definitions/ArchiveStatus"
+        },
+        "TurboStatus": {
+          "$ref": "#/definitions/TurboStatus"
+        },
+        "TierManagedBy": {
+          "$ref": "#/definitions/TierManagedBy"
         },
         "SmartAccessTier": {
           "$ref": "#/definitions/AccessTier"
@@ -12882,7 +12987,8 @@
         "Cool",
         "Archive",
         "Cold",
-        "Smart"
+        "Smart",
+        "Turbo"
       ],
       "x-ms-enum": {
         "name": "AccessTier",
@@ -12913,7 +13019,8 @@
         "Cool",
         "Archive",
         "Cold",
-        "Smart"
+        "Smart",
+        "Turbo"
       ],
       "x-ms-enum": {
         "name": "AccessTier",
