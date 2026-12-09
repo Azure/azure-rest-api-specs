@@ -1,0 +1,3357 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-08T06:21:11.397Z",
+  "title": "TypeSpec assessment: specification/widget/resource-manager/Microsoft.Widget/Widget",
+  "repository": {
+    "root": "C:\\Users\\v-xinnitong\\AppData\\Local\\Temp\\vally-eval-SJNlmN",
+    "remoteUrl": ""
+  },
+  "comparison": {
+    "baseRef": "origin/main",
+    "baseCommit": "d8515bd78e97a449e8208ae449922843eae2dca2",
+    "headCommit": "19e0381ed06b73b47d96c24e2024074cb1a615ac",
+    "workingTree": {
+      "staged": false,
+      "unstaged": false,
+      "untracked": false
+    }
+  },
+  "artifactComparisons": [
+    {
+      "projectId": "project-f10abd2e7581",
+      "mode": "existing-api-version",
+      "baseline": {
+        "sourceRevision": "base",
+        "commit": "d8515bd78e97a449e8208ae449922843eae2dca2",
+        "apiVersion": "2023-09-15-preview",
+        "reason": "affected-existing-version"
+      },
+      "target": {
+        "sourceRevision": "current",
+        "commit": "19e0381ed06b73b47d96c24e2024074cb1a615ac",
+        "apiVersion": "2023-09-15-preview",
+        "reason": "affected-existing-version"
+      },
+      "base": "2023-09-15-preview",
+      "current": "2023-09-15-preview",
+      "baseReason": "affected-existing-version",
+      "currentReason": "latest-version",
+      "addedCurrentVersions": [],
+      "available": {
+        "base": [
+          "2023-09-15-preview"
+        ],
+        "current": [
+          "2023-09-15-preview"
+        ]
+      }
+    }
+  ],
+  "confidence": "medium",
+  "safety": {
+    "scope": "rest-and-downstream-only",
+    "status": "passed",
+    "verdict": "passed",
+    "coverage": "complete"
+  },
+  "dimensions": {
+    "semantic": {
+      "status": "assessed",
+      "items": [
+        {
+          "id": "semantic-34df9236b5912b3e",
+          "projectId": "project-f10abd2e7581",
+          "action": "modify",
+          "changeKind": "modify",
+          "sourceChangeIds": [
+            "source-a1c81c5bf2737fb0"
+          ],
+          "hunkIds": [
+            "hunk-433f0196c5caf4e0"
+          ],
+          "declarationIds": [
+            "declaration-0e24c1a3673b2dc1",
+            "declaration-1037d78981dce474",
+            "declaration-23dd192437f4ee4a",
+            "declaration-8294bfa7009030b1",
+            "declaration-acb6a6ad872eef33"
+          ],
+          "declarationNames": [
+            "EmployeeDiagnostics",
+            "EmployeeDiagnostics.enabled",
+            "EmployeeProperties",
+            "EmployeeProperties.diagnostics"
+          ],
+          "ownedOperationIds": [
+            "Employees_Create",
+            "Employees_Get",
+            "Employees_ListByResourceGroup",
+            "Employees_Update"
+          ],
+          "operations": [
+            {
+              "operationId": "Employees_Create",
+              "beforeFactId": "operation-d3fdaa508dca42ef",
+              "afterFactId": "operation-cc14eda4a8105a7f",
+              "restChanged": true,
+              "matchBasis": "compiler-reference",
+              "sourceChangeIds": [
+                "source-a1c81c5bf2737fb0"
+              ],
+              "hunkIds": [
+                "hunk-433f0196c5caf4e0"
+              ],
+              "declarationIds": [
+                "declaration-0e24c1a3673b2dc1",
+                "declaration-1037d78981dce474",
+                "declaration-23dd192437f4ee4a",
+                "declaration-8294bfa7009030b1",
+                "declaration-acb6a6ad872eef33"
+              ],
+              "projectId": "project-f10abd2e7581",
+              "apiVersion": "2023-09-15-preview",
+              "method": "put",
+              "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Widget/employees/{employeeName}",
+              "changedAspects": [
+                "request",
+                "responses"
+              ],
+              "before": {
+                "id": "operation-d3fdaa508dca42ef",
+                "projectId": "project-f10abd2e7581",
+                "comparisonRole": "baseline",
+                "sourceRevision": "base",
+                "sourceCommit": "d8515bd78e97a449e8208ae449922843eae2dca2",
+                "apiVersion": "2023-09-15-preview",
+                "operationId": "Employees_Create",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Widget/employees/{employeeName}",
+                "method": "put",
+                "routeSource": "paths",
+                "parameters": [
+                  {
+                    "name": "employeeName",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                      "kind": "scalar",
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "name": "ApiVersionParameter",
+                    "in": "unresolved",
+                    "required": false
+                  },
+                  {
+                    "name": "ResourceGroupNameParameter",
+                    "in": "unresolved",
+                    "required": false
+                  },
+                  {
+                    "name": "SubscriptionIdParameter",
+                    "in": "unresolved",
+                    "required": false
+                  }
+                ],
+                "request": {
+                  "kind": "body",
+                  "name": "resource",
+                  "required": true,
+                  "schema": {
+                    "kind": "intersection",
+                    "reference": "preview/2023-09-15-preview/widget.json#/definitions/Employee",
+                    "references": [
+                      "preview/2023-09-15-preview/widget.json#/definitions/Employee"
+                    ],
+                    "properties": [
+                      {
+                        "name": "properties",
+                        "required": false,
+                        "schema": {
+                          "kind": "object",
+                          "reference": "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties",
+                          "references": [
+                            "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties"
+                          ],
+                          "properties": [
+                            {
+                              "name": "age",
+                              "required": false,
+                              "schema": {
+                                "kind": "scalar",
+                                "type": "integer",
+                                "format": "int32"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                "responses": [
+                  {
+                    "status": "200",
+                    "schema": {
+                      "kind": "intersection",
+                      "reference": "preview/2023-09-15-preview/widget.json#/definitions/Employee",
+                      "references": [
+                        "preview/2023-09-15-preview/widget.json#/definitions/Employee"
+                      ],
+                      "properties": [
+                        {
+                          "name": "properties",
+                          "required": false,
+                          "schema": {
+                            "kind": "object",
+                            "reference": "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties",
+                            "references": [
+                              "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties"
+                            ],
+                            "properties": [
+                              {
+                                "name": "age",
+                                "required": false,
+                                "schema": {
+                                  "kind": "scalar",
+                                  "type": "integer",
+                                  "format": "int32"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "headers": []
+                  },
+                  {
+                    "status": "201",
+                    "schema": {
+                      "kind": "intersection",
+                      "reference": "preview/2023-09-15-preview/widget.json#/definitions/Employee",
+                      "references": [
+                        "preview/2023-09-15-preview/widget.json#/definitions/Employee"
+                      ],
+                      "properties": [
+                        {
+                          "name": "properties",
+                          "required": false,
+                          "schema": {
+                            "kind": "object",
+                            "reference": "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties",
+                            "references": [
+                              "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties"
+                            ],
+                            "properties": [
+                              {
+                                "name": "age",
+                                "required": false,
+                                "schema": {
+                                  "kind": "scalar",
+                                  "type": "integer",
+                                  "format": "int32"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "headers": []
+                  },
+                  {
+                    "status": "default",
+                    "schema": {
+                      "kind": "reference",
+                      "ref": "specification/widget/resource-manager/common-types/resource-management/v3/types.json#/definitions/ErrorResponse",
+                      "unresolved": true
+                    },
+                    "headers": []
+                  }
+                ],
+                "consumes": [
+                  "application/json"
+                ],
+                "produces": [
+                  "application/json"
+                ]
+              },
+              "after": {
+                "id": "operation-cc14eda4a8105a7f",
+                "projectId": "project-f10abd2e7581",
+                "comparisonRole": "target",
+                "sourceRevision": "current",
+                "sourceCommit": "19e0381ed06b73b47d96c24e2024074cb1a615ac",
+                "apiVersion": "2023-09-15-preview",
+                "operationId": "Employees_Create",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Widget/employees/{employeeName}",
+                "method": "put",
+                "routeSource": "paths",
+                "parameters": [
+                  {
+                    "name": "employeeName",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                      "kind": "scalar",
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "name": "ApiVersionParameter",
+                    "in": "unresolved",
+                    "required": false
+                  },
+                  {
+                    "name": "ResourceGroupNameParameter",
+                    "in": "unresolved",
+                    "required": false
+                  },
+                  {
+                    "name": "SubscriptionIdParameter",
+                    "in": "unresolved",
+                    "required": false
+                  }
+                ],
+                "request": {
+                  "kind": "body",
+                  "name": "resource",
+                  "required": true,
+                  "schema": {
+                    "kind": "intersection",
+                    "reference": "preview/2023-09-15-preview/widget.json#/definitions/Employee",
+                    "references": [
+                      "preview/2023-09-15-preview/widget.json#/definitions/Employee"
+                    ],
+                    "properties": [
+                      {
+                        "name": "properties",
+                        "required": false,
+                        "schema": {
+                          "kind": "object",
+                          "reference": "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties",
+                          "references": [
+                            "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties"
+                          ],
+                          "properties": [
+                            {
+                              "name": "age",
+                              "required": false,
+                              "schema": {
+                                "kind": "scalar",
+                                "type": "integer",
+                                "format": "int32"
+                              }
+                            },
+                            {
+                              "name": "diagnostics",
+                              "required": false,
+                              "schema": {
+                                "kind": "object",
+                                "reference": "preview/2023-09-15-preview/widget.json#/definitions/EmployeeDiagnostics",
+                                "references": [
+                                  "preview/2023-09-15-preview/widget.json#/definitions/EmployeeDiagnostics"
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                "responses": [
+                  {
+                    "status": "200",
+                    "schema": {
+                      "kind": "intersection",
+                      "reference": "preview/2023-09-15-preview/widget.json#/definitions/Employee",
+                      "references": [
+                        "preview/2023-09-15-preview/widget.json#/definitions/Employee"
+                      ],
+                      "properties": [
+                        {
+                          "name": "properties",
+                          "required": false,
+                          "schema": {
+                            "kind": "object",
+                            "reference": "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties",
+                            "references": [
+                              "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties"
+                            ],
+                            "properties": [
+                              {
+                                "name": "age",
+                                "required": false,
+                                "schema": {
+                                  "kind": "scalar",
+                                  "type": "integer",
+                                  "format": "int32"
+                                }
+                              },
+                              {
+                                "name": "diagnostics",
+                                "required": false,
+                                "schema": {
+                                  "kind": "object",
+                                  "reference": "preview/2023-09-15-preview/widget.json#/definitions/EmployeeDiagnostics",
+                                  "references": [
+                                    "preview/2023-09-15-preview/widget.json#/definitions/EmployeeDiagnostics"
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "headers": []
+                  },
+                  {
+                    "status": "201",
+                    "schema": {
+                      "kind": "intersection",
+                      "reference": "preview/2023-09-15-preview/widget.json#/definitions/Employee",
+                      "references": [
+                        "preview/2023-09-15-preview/widget.json#/definitions/Employee"
+                      ],
+                      "properties": [
+                        {
+                          "name": "properties",
+                          "required": false,
+                          "schema": {
+                            "kind": "object",
+                            "reference": "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties",
+                            "references": [
+                              "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties"
+                            ],
+                            "properties": [
+                              {
+                                "name": "age",
+                                "required": false,
+                                "schema": {
+                                  "kind": "scalar",
+                                  "type": "integer",
+                                  "format": "int32"
+                                }
+                              },
+                              {
+                                "name": "diagnostics",
+                                "required": false,
+                                "schema": {
+                                  "kind": "object",
+                                  "reference": "preview/2023-09-15-preview/widget.json#/definitions/EmployeeDiagnostics",
+                                  "references": [
+                                    "preview/2023-09-15-preview/widget.json#/definitions/EmployeeDiagnostics"
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "headers": []
+                  },
+                  {
+                    "status": "default",
+                    "schema": {
+                      "kind": "reference",
+                      "ref": "specification/widget/resource-manager/common-types/resource-management/v3/types.json#/definitions/ErrorResponse",
+                      "unresolved": true
+                    },
+                    "headers": []
+                  }
+                ],
+                "consumes": [
+                  "application/json"
+                ],
+                "produces": [
+                  "application/json"
+                ]
+              },
+              "outcome": "REST contract changed: request, responses.",
+              "sources": [
+                {
+                  "id": "source-a1c81c5bf2737fb0",
+                  "path": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                  "status": "modified",
+                  "origins": [
+                    "committed"
+                  ],
+                  "hunks": [
+                    {
+                      "id": "hunk-433f0196c5caf4e0",
+                      "base": {
+                        "startLine": 14,
+                        "endLine": 19
+                      },
+                      "current": {
+                        "startLine": 14,
+                        "endLine": 25
+                      },
+                      "lines": [
+                        " model EmployeeProperties {",
+                        "   /** Age of the employee. */",
+                        "   age?: int32;",
+                        "+  /** Optional diagnostics settings for the employee. */",
+                        "+  diagnostics?: EmployeeDiagnostics;",
+                        "+}",
+                        "+",
+                        "+model EmployeeDiagnostics {",
+                        "+  enabled?: boolean;",
+                        " }",
+                        " ",
+                        " @armResourceOperations",
+                        ""
+                      ]
+                    }
+                  ],
+                  "declarations": [
+                    {
+                      "id": "declaration-8294bfa7009030b1",
+                      "kind": "model",
+                      "qualifiedName": "EmployeeProperties",
+                      "decorators": [],
+                      "versionedMembers": [],
+                      "hunkIds": [
+                        "hunk-433f0196c5caf4e0"
+                      ],
+                      "source": {
+                        "revision": "base",
+                        "startLine": 13,
+                        "endLine": 17
+                      },
+                      "compilerEvidence": {
+                        "kind": "semantic-type",
+                        "compilerTypeKind": "Model",
+                        "sourceFile": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                        "position": {
+                          "start": 291,
+                          "end": 402
+                        },
+                        "referencedNames": [
+                          "EmployeeProperties.age",
+                          "int32"
+                        ]
+                      },
+                      "documentationPresent": true,
+                      "sourceSnippet": {
+                        "startLine": 13,
+                        "endLine": 17,
+                        "lines": [
+                          "/** Properties of an employee. */",
+                          "model EmployeeProperties {",
+                          "  /** Age of the employee. */",
+                          "  age?: int32;",
+                          "}"
+                        ],
+                        "truncated": false
+                      }
+                    },
+                    {
+                      "id": "declaration-0e24c1a3673b2dc1",
+                      "kind": "model",
+                      "qualifiedName": "EmployeeProperties",
+                      "decorators": [],
+                      "versionedMembers": [],
+                      "hunkIds": [
+                        "hunk-433f0196c5caf4e0"
+                      ],
+                      "source": {
+                        "revision": "current",
+                        "startLine": 13,
+                        "endLine": 19
+                      },
+                      "compilerEvidence": {
+                        "kind": "semantic-type",
+                        "compilerTypeKind": "Model",
+                        "sourceFile": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                        "position": {
+                          "start": 291,
+                          "end": 498
+                        },
+                        "referencedNames": [
+                          "EmployeeDiagnostics",
+                          "EmployeeDiagnostics.enabled",
+                          "EmployeeProperties.age",
+                          "EmployeeProperties.diagnostics",
+                          "boolean",
+                          "int32"
+                        ]
+                      },
+                      "documentationPresent": true,
+                      "sourceSnippet": {
+                        "startLine": 13,
+                        "endLine": 19,
+                        "lines": [
+                          "/** Properties of an employee. */",
+                          "model EmployeeProperties {",
+                          "  /** Age of the employee. */",
+                          "  age?: int32;",
+                          "  /** Optional diagnostics settings for the employee. */",
+                          "  diagnostics?: EmployeeDiagnostics;",
+                          "}"
+                        ],
+                        "truncated": false
+                      }
+                    },
+                    {
+                      "id": "declaration-acb6a6ad872eef33",
+                      "kind": "property",
+                      "qualifiedName": "EmployeeProperties.diagnostics",
+                      "decorators": [],
+                      "versionedMembers": [],
+                      "hunkIds": [
+                        "hunk-433f0196c5caf4e0"
+                      ],
+                      "source": {
+                        "revision": "current",
+                        "startLine": 17,
+                        "endLine": 18
+                      },
+                      "compilerEvidence": {
+                        "kind": "semantic-type",
+                        "compilerTypeKind": "ModelProperty",
+                        "sourceFile": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                        "position": {
+                          "start": 403,
+                          "end": 494
+                        },
+                        "referencedNames": [
+                          "EmployeeDiagnostics",
+                          "EmployeeDiagnostics.enabled",
+                          "boolean"
+                        ]
+                      },
+                      "documentationPresent": true,
+                      "sourceSnippet": {
+                        "startLine": 13,
+                        "endLine": 18,
+                        "lines": [
+                          "/** Properties of an employee. */",
+                          "model EmployeeProperties {",
+                          "  /** Age of the employee. */",
+                          "  age?: int32;",
+                          "  /** Optional diagnostics settings for the employee. */",
+                          "  diagnostics?: EmployeeDiagnostics;"
+                        ],
+                        "truncated": false
+                      }
+                    },
+                    {
+                      "id": "declaration-23dd192437f4ee4a",
+                      "kind": "model",
+                      "qualifiedName": "EmployeeDiagnostics",
+                      "decorators": [],
+                      "versionedMembers": [],
+                      "hunkIds": [
+                        "hunk-433f0196c5caf4e0"
+                      ],
+                      "source": {
+                        "revision": "current",
+                        "startLine": 21,
+                        "endLine": 23
+                      },
+                      "compilerEvidence": {
+                        "kind": "semantic-type",
+                        "compilerTypeKind": "Model",
+                        "sourceFile": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                        "position": {
+                          "start": 502,
+                          "end": 554
+                        },
+                        "referencedNames": [
+                          "EmployeeDiagnostics.enabled",
+                          "boolean"
+                        ]
+                      },
+                      "documentationPresent": false,
+                      "sourceSnippet": {
+                        "startLine": 21,
+                        "endLine": 23,
+                        "lines": [
+                          "model EmployeeDiagnostics {",
+                          "  enabled?: boolean;",
+                          "}"
+                        ],
+                        "truncated": false
+                      }
+                    },
+                    {
+                      "id": "declaration-1037d78981dce474",
+                      "kind": "property",
+                      "qualifiedName": "EmployeeDiagnostics.enabled",
+                      "decorators": [],
+                      "versionedMembers": [],
+                      "hunkIds": [
+                        "hunk-433f0196c5caf4e0"
+                      ],
+                      "source": {
+                        "revision": "current",
+                        "startLine": 22,
+                        "endLine": 22
+                      },
+                      "compilerEvidence": {
+                        "kind": "semantic-type",
+                        "compilerTypeKind": "ModelProperty",
+                        "sourceFile": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                        "position": {
+                          "start": 533,
+                          "end": 550
+                        },
+                        "referencedNames": [
+                          "boolean"
+                        ]
+                      },
+                      "documentationPresent": false,
+                      "sourceSnippet": {
+                        "startLine": 21,
+                        "endLine": 22,
+                        "lines": [
+                          "model EmployeeDiagnostics {",
+                          "  enabled?: boolean;"
+                        ],
+                        "truncated": false
+                      }
+                    }
+                  ],
+                  "documentEvidence": {
+                    "schemaVersion": 4,
+                    "status": "ready",
+                    "blockers": [],
+                    "declarations": [
+                      {
+                        "declarationId": "declaration-0e24c1a3673b2dc1",
+                        "qualifiedName": "EmployeeProperties",
+                        "kind": "model",
+                        "newDeclaration": false,
+                        "documentationPresent": true,
+                        "source": {
+                          "revision": "current",
+                          "startLine": 13,
+                          "endLine": 19
+                        }
+                      },
+                      {
+                        "declarationId": "declaration-acb6a6ad872eef33",
+                        "qualifiedName": "EmployeeProperties.diagnostics",
+                        "kind": "property",
+                        "newDeclaration": true,
+                        "documentationPresent": true,
+                        "source": {
+                          "revision": "current",
+                          "startLine": 17,
+                          "endLine": 18
+                        }
+                      },
+                      {
+                        "declarationId": "declaration-23dd192437f4ee4a",
+                        "qualifiedName": "EmployeeDiagnostics",
+                        "kind": "model",
+                        "newDeclaration": true,
+                        "documentationPresent": false,
+                        "source": {
+                          "revision": "current",
+                          "startLine": 21,
+                          "endLine": 23
+                        }
+                      },
+                      {
+                        "declarationId": "declaration-1037d78981dce474",
+                        "qualifiedName": "EmployeeDiagnostics.enabled",
+                        "kind": "property",
+                        "newDeclaration": true,
+                        "documentationPresent": false,
+                        "source": {
+                          "revision": "current",
+                          "startLine": 22,
+                          "endLine": 22
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "operationId": "Employees_Get",
+              "beforeFactId": "operation-3a1fe9bdf0b70bcb",
+              "afterFactId": "operation-0d27eb54dcb0cfa9",
+              "restChanged": true,
+              "matchBasis": "compiler-reference",
+              "sourceChangeIds": [
+                "source-a1c81c5bf2737fb0"
+              ],
+              "hunkIds": [
+                "hunk-433f0196c5caf4e0"
+              ],
+              "declarationIds": [
+                "declaration-0e24c1a3673b2dc1",
+                "declaration-1037d78981dce474",
+                "declaration-23dd192437f4ee4a",
+                "declaration-8294bfa7009030b1",
+                "declaration-acb6a6ad872eef33"
+              ],
+              "projectId": "project-f10abd2e7581",
+              "apiVersion": "2023-09-15-preview",
+              "method": "get",
+              "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Widget/employees/{employeeName}",
+              "changedAspects": [
+                "responses"
+              ],
+              "before": {
+                "id": "operation-3a1fe9bdf0b70bcb",
+                "projectId": "project-f10abd2e7581",
+                "comparisonRole": "baseline",
+                "sourceRevision": "base",
+                "sourceCommit": "d8515bd78e97a449e8208ae449922843eae2dca2",
+                "apiVersion": "2023-09-15-preview",
+                "operationId": "Employees_Get",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Widget/employees/{employeeName}",
+                "method": "get",
+                "routeSource": "paths",
+                "parameters": [
+                  {
+                    "name": "employeeName",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                      "kind": "scalar",
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "name": "ApiVersionParameter",
+                    "in": "unresolved",
+                    "required": false
+                  },
+                  {
+                    "name": "ResourceGroupNameParameter",
+                    "in": "unresolved",
+                    "required": false
+                  },
+                  {
+                    "name": "SubscriptionIdParameter",
+                    "in": "unresolved",
+                    "required": false
+                  }
+                ],
+                "responses": [
+                  {
+                    "status": "200",
+                    "schema": {
+                      "kind": "intersection",
+                      "reference": "preview/2023-09-15-preview/widget.json#/definitions/Employee",
+                      "references": [
+                        "preview/2023-09-15-preview/widget.json#/definitions/Employee"
+                      ],
+                      "properties": [
+                        {
+                          "name": "properties",
+                          "required": false,
+                          "schema": {
+                            "kind": "object",
+                            "reference": "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties",
+                            "references": [
+                              "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties"
+                            ],
+                            "properties": [
+                              {
+                                "name": "age",
+                                "required": false,
+                                "schema": {
+                                  "kind": "scalar",
+                                  "type": "integer",
+                                  "format": "int32"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "headers": []
+                  },
+                  {
+                    "status": "default",
+                    "schema": {
+                      "kind": "reference",
+                      "ref": "specification/widget/resource-manager/common-types/resource-management/v3/types.json#/definitions/ErrorResponse",
+                      "unresolved": true
+                    },
+                    "headers": []
+                  }
+                ],
+                "consumes": [
+                  "application/json"
+                ],
+                "produces": [
+                  "application/json"
+                ]
+              },
+              "after": {
+                "id": "operation-0d27eb54dcb0cfa9",
+                "projectId": "project-f10abd2e7581",
+                "comparisonRole": "target",
+                "sourceRevision": "current",
+                "sourceCommit": "19e0381ed06b73b47d96c24e2024074cb1a615ac",
+                "apiVersion": "2023-09-15-preview",
+                "operationId": "Employees_Get",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Widget/employees/{employeeName}",
+                "method": "get",
+                "routeSource": "paths",
+                "parameters": [
+                  {
+                    "name": "employeeName",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                      "kind": "scalar",
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "name": "ApiVersionParameter",
+                    "in": "unresolved",
+                    "required": false
+                  },
+                  {
+                    "name": "ResourceGroupNameParameter",
+                    "in": "unresolved",
+                    "required": false
+                  },
+                  {
+                    "name": "SubscriptionIdParameter",
+                    "in": "unresolved",
+                    "required": false
+                  }
+                ],
+                "responses": [
+                  {
+                    "status": "200",
+                    "schema": {
+                      "kind": "intersection",
+                      "reference": "preview/2023-09-15-preview/widget.json#/definitions/Employee",
+                      "references": [
+                        "preview/2023-09-15-preview/widget.json#/definitions/Employee"
+                      ],
+                      "properties": [
+                        {
+                          "name": "properties",
+                          "required": false,
+                          "schema": {
+                            "kind": "object",
+                            "reference": "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties",
+                            "references": [
+                              "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties"
+                            ],
+                            "properties": [
+                              {
+                                "name": "age",
+                                "required": false,
+                                "schema": {
+                                  "kind": "scalar",
+                                  "type": "integer",
+                                  "format": "int32"
+                                }
+                              },
+                              {
+                                "name": "diagnostics",
+                                "required": false,
+                                "schema": {
+                                  "kind": "object",
+                                  "reference": "preview/2023-09-15-preview/widget.json#/definitions/EmployeeDiagnostics",
+                                  "references": [
+                                    "preview/2023-09-15-preview/widget.json#/definitions/EmployeeDiagnostics"
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "headers": []
+                  },
+                  {
+                    "status": "default",
+                    "schema": {
+                      "kind": "reference",
+                      "ref": "specification/widget/resource-manager/common-types/resource-management/v3/types.json#/definitions/ErrorResponse",
+                      "unresolved": true
+                    },
+                    "headers": []
+                  }
+                ],
+                "consumes": [
+                  "application/json"
+                ],
+                "produces": [
+                  "application/json"
+                ]
+              },
+              "outcome": "REST contract changed: responses.",
+              "sources": [
+                {
+                  "id": "source-a1c81c5bf2737fb0",
+                  "path": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                  "status": "modified",
+                  "origins": [
+                    "committed"
+                  ],
+                  "hunks": [
+                    {
+                      "id": "hunk-433f0196c5caf4e0",
+                      "base": {
+                        "startLine": 14,
+                        "endLine": 19
+                      },
+                      "current": {
+                        "startLine": 14,
+                        "endLine": 25
+                      },
+                      "lines": [
+                        " model EmployeeProperties {",
+                        "   /** Age of the employee. */",
+                        "   age?: int32;",
+                        "+  /** Optional diagnostics settings for the employee. */",
+                        "+  diagnostics?: EmployeeDiagnostics;",
+                        "+}",
+                        "+",
+                        "+model EmployeeDiagnostics {",
+                        "+  enabled?: boolean;",
+                        " }",
+                        " ",
+                        " @armResourceOperations",
+                        ""
+                      ]
+                    }
+                  ],
+                  "declarations": [
+                    {
+                      "id": "declaration-8294bfa7009030b1",
+                      "kind": "model",
+                      "qualifiedName": "EmployeeProperties",
+                      "decorators": [],
+                      "versionedMembers": [],
+                      "hunkIds": [
+                        "hunk-433f0196c5caf4e0"
+                      ],
+                      "source": {
+                        "revision": "base",
+                        "startLine": 13,
+                        "endLine": 17
+                      },
+                      "compilerEvidence": {
+                        "kind": "semantic-type",
+                        "compilerTypeKind": "Model",
+                        "sourceFile": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                        "position": {
+                          "start": 291,
+                          "end": 402
+                        },
+                        "referencedNames": [
+                          "EmployeeProperties.age",
+                          "int32"
+                        ]
+                      },
+                      "documentationPresent": true,
+                      "sourceSnippet": {
+                        "startLine": 13,
+                        "endLine": 17,
+                        "lines": [
+                          "/** Properties of an employee. */",
+                          "model EmployeeProperties {",
+                          "  /** Age of the employee. */",
+                          "  age?: int32;",
+                          "}"
+                        ],
+                        "truncated": false
+                      }
+                    },
+                    {
+                      "id": "declaration-0e24c1a3673b2dc1",
+                      "kind": "model",
+                      "qualifiedName": "EmployeeProperties",
+                      "decorators": [],
+                      "versionedMembers": [],
+                      "hunkIds": [
+                        "hunk-433f0196c5caf4e0"
+                      ],
+                      "source": {
+                        "revision": "current",
+                        "startLine": 13,
+                        "endLine": 19
+                      },
+                      "compilerEvidence": {
+                        "kind": "semantic-type",
+                        "compilerTypeKind": "Model",
+                        "sourceFile": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                        "position": {
+                          "start": 291,
+                          "end": 498
+                        },
+                        "referencedNames": [
+                          "EmployeeDiagnostics",
+                          "EmployeeDiagnostics.enabled",
+                          "EmployeeProperties.age",
+                          "EmployeeProperties.diagnostics",
+                          "boolean",
+                          "int32"
+                        ]
+                      },
+                      "documentationPresent": true,
+                      "sourceSnippet": {
+                        "startLine": 13,
+                        "endLine": 19,
+                        "lines": [
+                          "/** Properties of an employee. */",
+                          "model EmployeeProperties {",
+                          "  /** Age of the employee. */",
+                          "  age?: int32;",
+                          "  /** Optional diagnostics settings for the employee. */",
+                          "  diagnostics?: EmployeeDiagnostics;",
+                          "}"
+                        ],
+                        "truncated": false
+                      }
+                    },
+                    {
+                      "id": "declaration-acb6a6ad872eef33",
+                      "kind": "property",
+                      "qualifiedName": "EmployeeProperties.diagnostics",
+                      "decorators": [],
+                      "versionedMembers": [],
+                      "hunkIds": [
+                        "hunk-433f0196c5caf4e0"
+                      ],
+                      "source": {
+                        "revision": "current",
+                        "startLine": 17,
+                        "endLine": 18
+                      },
+                      "compilerEvidence": {
+                        "kind": "semantic-type",
+                        "compilerTypeKind": "ModelProperty",
+                        "sourceFile": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                        "position": {
+                          "start": 403,
+                          "end": 494
+                        },
+                        "referencedNames": [
+                          "EmployeeDiagnostics",
+                          "EmployeeDiagnostics.enabled",
+                          "boolean"
+                        ]
+                      },
+                      "documentationPresent": true,
+                      "sourceSnippet": {
+                        "startLine": 13,
+                        "endLine": 18,
+                        "lines": [
+                          "/** Properties of an employee. */",
+                          "model EmployeeProperties {",
+                          "  /** Age of the employee. */",
+                          "  age?: int32;",
+                          "  /** Optional diagnostics settings for the employee. */",
+                          "  diagnostics?: EmployeeDiagnostics;"
+                        ],
+                        "truncated": false
+                      }
+                    },
+                    {
+                      "id": "declaration-23dd192437f4ee4a",
+                      "kind": "model",
+                      "qualifiedName": "EmployeeDiagnostics",
+                      "decorators": [],
+                      "versionedMembers": [],
+                      "hunkIds": [
+                        "hunk-433f0196c5caf4e0"
+                      ],
+                      "source": {
+                        "revision": "current",
+                        "startLine": 21,
+                        "endLine": 23
+                      },
+                      "compilerEvidence": {
+                        "kind": "semantic-type",
+                        "compilerTypeKind": "Model",
+                        "sourceFile": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                        "position": {
+                          "start": 502,
+                          "end": 554
+                        },
+                        "referencedNames": [
+                          "EmployeeDiagnostics.enabled",
+                          "boolean"
+                        ]
+                      },
+                      "documentationPresent": false,
+                      "sourceSnippet": {
+                        "startLine": 21,
+                        "endLine": 23,
+                        "lines": [
+                          "model EmployeeDiagnostics {",
+                          "  enabled?: boolean;",
+                          "}"
+                        ],
+                        "truncated": false
+                      }
+                    },
+                    {
+                      "id": "declaration-1037d78981dce474",
+                      "kind": "property",
+                      "qualifiedName": "EmployeeDiagnostics.enabled",
+                      "decorators": [],
+                      "versionedMembers": [],
+                      "hunkIds": [
+                        "hunk-433f0196c5caf4e0"
+                      ],
+                      "source": {
+                        "revision": "current",
+                        "startLine": 22,
+                        "endLine": 22
+                      },
+                      "compilerEvidence": {
+                        "kind": "semantic-type",
+                        "compilerTypeKind": "ModelProperty",
+                        "sourceFile": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                        "position": {
+                          "start": 533,
+                          "end": 550
+                        },
+                        "referencedNames": [
+                          "boolean"
+                        ]
+                      },
+                      "documentationPresent": false,
+                      "sourceSnippet": {
+                        "startLine": 21,
+                        "endLine": 22,
+                        "lines": [
+                          "model EmployeeDiagnostics {",
+                          "  enabled?: boolean;"
+                        ],
+                        "truncated": false
+                      }
+                    }
+                  ],
+                  "documentEvidence": {
+                    "schemaVersion": 4,
+                    "status": "ready",
+                    "blockers": [],
+                    "declarations": [
+                      {
+                        "declarationId": "declaration-0e24c1a3673b2dc1",
+                        "qualifiedName": "EmployeeProperties",
+                        "kind": "model",
+                        "newDeclaration": false,
+                        "documentationPresent": true,
+                        "source": {
+                          "revision": "current",
+                          "startLine": 13,
+                          "endLine": 19
+                        }
+                      },
+                      {
+                        "declarationId": "declaration-acb6a6ad872eef33",
+                        "qualifiedName": "EmployeeProperties.diagnostics",
+                        "kind": "property",
+                        "newDeclaration": true,
+                        "documentationPresent": true,
+                        "source": {
+                          "revision": "current",
+                          "startLine": 17,
+                          "endLine": 18
+                        }
+                      },
+                      {
+                        "declarationId": "declaration-23dd192437f4ee4a",
+                        "qualifiedName": "EmployeeDiagnostics",
+                        "kind": "model",
+                        "newDeclaration": true,
+                        "documentationPresent": false,
+                        "source": {
+                          "revision": "current",
+                          "startLine": 21,
+                          "endLine": 23
+                        }
+                      },
+                      {
+                        "declarationId": "declaration-1037d78981dce474",
+                        "qualifiedName": "EmployeeDiagnostics.enabled",
+                        "kind": "property",
+                        "newDeclaration": true,
+                        "documentationPresent": false,
+                        "source": {
+                          "revision": "current",
+                          "startLine": 22,
+                          "endLine": 22
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "operationId": "Employees_Update",
+              "beforeFactId": "operation-0e01e957b5635d5c",
+              "afterFactId": "operation-49a99c8bbfe586aa",
+              "restChanged": true,
+              "matchBasis": "compiler-reference",
+              "sourceChangeIds": [
+                "source-a1c81c5bf2737fb0"
+              ],
+              "hunkIds": [
+                "hunk-433f0196c5caf4e0"
+              ],
+              "declarationIds": [
+                "declaration-0e24c1a3673b2dc1",
+                "declaration-1037d78981dce474",
+                "declaration-23dd192437f4ee4a",
+                "declaration-8294bfa7009030b1",
+                "declaration-acb6a6ad872eef33"
+              ],
+              "projectId": "project-f10abd2e7581",
+              "apiVersion": "2023-09-15-preview",
+              "method": "patch",
+              "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Widget/employees/{employeeName}",
+              "changedAspects": [
+                "request",
+                "responses"
+              ],
+              "before": {
+                "id": "operation-0e01e957b5635d5c",
+                "projectId": "project-f10abd2e7581",
+                "comparisonRole": "baseline",
+                "sourceRevision": "base",
+                "sourceCommit": "d8515bd78e97a449e8208ae449922843eae2dca2",
+                "apiVersion": "2023-09-15-preview",
+                "operationId": "Employees_Update",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Widget/employees/{employeeName}",
+                "method": "patch",
+                "routeSource": "paths",
+                "parameters": [
+                  {
+                    "name": "employeeName",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                      "kind": "scalar",
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "name": "ApiVersionParameter",
+                    "in": "unresolved",
+                    "required": false
+                  },
+                  {
+                    "name": "ResourceGroupNameParameter",
+                    "in": "unresolved",
+                    "required": false
+                  },
+                  {
+                    "name": "SubscriptionIdParameter",
+                    "in": "unresolved",
+                    "required": false
+                  }
+                ],
+                "request": {
+                  "kind": "body",
+                  "name": "properties",
+                  "required": true,
+                  "schema": {
+                    "kind": "intersection",
+                    "reference": "preview/2023-09-15-preview/widget.json#/definitions/Employee",
+                    "references": [
+                      "preview/2023-09-15-preview/widget.json#/definitions/Employee"
+                    ],
+                    "properties": [
+                      {
+                        "name": "properties",
+                        "required": false,
+                        "schema": {
+                          "kind": "object",
+                          "reference": "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties",
+                          "references": [
+                            "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties"
+                          ],
+                          "properties": [
+                            {
+                              "name": "age",
+                              "required": false,
+                              "schema": {
+                                "kind": "scalar",
+                                "type": "integer",
+                                "format": "int32"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                "responses": [
+                  {
+                    "status": "200",
+                    "schema": {
+                      "kind": "intersection",
+                      "reference": "preview/2023-09-15-preview/widget.json#/definitions/Employee",
+                      "references": [
+                        "preview/2023-09-15-preview/widget.json#/definitions/Employee"
+                      ],
+                      "properties": [
+                        {
+                          "name": "properties",
+                          "required": false,
+                          "schema": {
+                            "kind": "object",
+                            "reference": "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties",
+                            "references": [
+                              "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties"
+                            ],
+                            "properties": [
+                              {
+                                "name": "age",
+                                "required": false,
+                                "schema": {
+                                  "kind": "scalar",
+                                  "type": "integer",
+                                  "format": "int32"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "headers": []
+                  },
+                  {
+                    "status": "default",
+                    "schema": {
+                      "kind": "reference",
+                      "ref": "specification/widget/resource-manager/common-types/resource-management/v3/types.json#/definitions/ErrorResponse",
+                      "unresolved": true
+                    },
+                    "headers": []
+                  }
+                ],
+                "consumes": [
+                  "application/json"
+                ],
+                "produces": [
+                  "application/json"
+                ]
+              },
+              "after": {
+                "id": "operation-49a99c8bbfe586aa",
+                "projectId": "project-f10abd2e7581",
+                "comparisonRole": "target",
+                "sourceRevision": "current",
+                "sourceCommit": "19e0381ed06b73b47d96c24e2024074cb1a615ac",
+                "apiVersion": "2023-09-15-preview",
+                "operationId": "Employees_Update",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Widget/employees/{employeeName}",
+                "method": "patch",
+                "routeSource": "paths",
+                "parameters": [
+                  {
+                    "name": "employeeName",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                      "kind": "scalar",
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "name": "ApiVersionParameter",
+                    "in": "unresolved",
+                    "required": false
+                  },
+                  {
+                    "name": "ResourceGroupNameParameter",
+                    "in": "unresolved",
+                    "required": false
+                  },
+                  {
+                    "name": "SubscriptionIdParameter",
+                    "in": "unresolved",
+                    "required": false
+                  }
+                ],
+                "request": {
+                  "kind": "body",
+                  "name": "properties",
+                  "required": true,
+                  "schema": {
+                    "kind": "intersection",
+                    "reference": "preview/2023-09-15-preview/widget.json#/definitions/Employee",
+                    "references": [
+                      "preview/2023-09-15-preview/widget.json#/definitions/Employee"
+                    ],
+                    "properties": [
+                      {
+                        "name": "properties",
+                        "required": false,
+                        "schema": {
+                          "kind": "object",
+                          "reference": "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties",
+                          "references": [
+                            "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties"
+                          ],
+                          "properties": [
+                            {
+                              "name": "age",
+                              "required": false,
+                              "schema": {
+                                "kind": "scalar",
+                                "type": "integer",
+                                "format": "int32"
+                              }
+                            },
+                            {
+                              "name": "diagnostics",
+                              "required": false,
+                              "schema": {
+                                "kind": "object",
+                                "reference": "preview/2023-09-15-preview/widget.json#/definitions/EmployeeDiagnostics",
+                                "references": [
+                                  "preview/2023-09-15-preview/widget.json#/definitions/EmployeeDiagnostics"
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                "responses": [
+                  {
+                    "status": "200",
+                    "schema": {
+                      "kind": "intersection",
+                      "reference": "preview/2023-09-15-preview/widget.json#/definitions/Employee",
+                      "references": [
+                        "preview/2023-09-15-preview/widget.json#/definitions/Employee"
+                      ],
+                      "properties": [
+                        {
+                          "name": "properties",
+                          "required": false,
+                          "schema": {
+                            "kind": "object",
+                            "reference": "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties",
+                            "references": [
+                              "preview/2023-09-15-preview/widget.json#/definitions/EmployeeProperties"
+                            ],
+                            "properties": [
+                              {
+                                "name": "age",
+                                "required": false,
+                                "schema": {
+                                  "kind": "scalar",
+                                  "type": "integer",
+                                  "format": "int32"
+                                }
+                              },
+                              {
+                                "name": "diagnostics",
+                                "required": false,
+                                "schema": {
+                                  "kind": "object",
+                                  "reference": "preview/2023-09-15-preview/widget.json#/definitions/EmployeeDiagnostics",
+                                  "references": [
+                                    "preview/2023-09-15-preview/widget.json#/definitions/EmployeeDiagnostics"
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "headers": []
+                  },
+                  {
+                    "status": "default",
+                    "schema": {
+                      "kind": "reference",
+                      "ref": "specification/widget/resource-manager/common-types/resource-management/v3/types.json#/definitions/ErrorResponse",
+                      "unresolved": true
+                    },
+                    "headers": []
+                  }
+                ],
+                "consumes": [
+                  "application/json"
+                ],
+                "produces": [
+                  "application/json"
+                ]
+              },
+              "outcome": "REST contract changed: request, responses.",
+              "sources": [
+                {
+                  "id": "source-a1c81c5bf2737fb0",
+                  "path": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                  "status": "modified",
+                  "origins": [
+                    "committed"
+                  ],
+                  "hunks": [
+                    {
+                      "id": "hunk-433f0196c5caf4e0",
+                      "base": {
+                        "startLine": 14,
+                        "endLine": 19
+                      },
+                      "current": {
+                        "startLine": 14,
+                        "endLine": 25
+                      },
+                      "lines": [
+                        " model EmployeeProperties {",
+                        "   /** Age of the employee. */",
+                        "   age?: int32;",
+                        "+  /** Optional diagnostics settings for the employee. */",
+                        "+  diagnostics?: EmployeeDiagnostics;",
+                        "+}",
+                        "+",
+                        "+model EmployeeDiagnostics {",
+                        "+  enabled?: boolean;",
+                        " }",
+                        " ",
+                        " @armResourceOperations",
+                        ""
+                      ]
+                    }
+                  ],
+                  "declarations": [
+                    {
+                      "id": "declaration-8294bfa7009030b1",
+                      "kind": "model",
+                      "qualifiedName": "EmployeeProperties",
+                      "decorators": [],
+                      "versionedMembers": [],
+                      "hunkIds": [
+                        "hunk-433f0196c5caf4e0"
+                      ],
+                      "source": {
+                        "revision": "base",
+                        "startLine": 13,
+                        "endLine": 17
+                      },
+                      "compilerEvidence": {
+                        "kind": "semantic-type",
+                        "compilerTypeKind": "Model",
+                        "sourceFile": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                        "position": {
+                          "start": 291,
+                          "end": 402
+                        },
+                        "referencedNames": [
+                          "EmployeeProperties.age",
+                          "int32"
+                        ]
+                      },
+                      "documentationPresent": true,
+                      "sourceSnippet": {
+                        "startLine": 13,
+                        "endLine": 17,
+                        "lines": [
+                          "/** Properties of an employee. */",
+                          "model EmployeeProperties {",
+                          "  /** Age of the employee. */",
+                          "  age?: int32;",
+                          "}"
+                        ],
+                        "truncated": false
+                      }
+                    },
+                    {
+                      "id": "declaration-0e24c1a3673b2dc1",
+                      "kind": "model",
+                      "qualifiedName": "EmployeeProperties",
+                      "decorators": [],
+                      "versionedMembers": [],
+                      "hunkIds": [
+                        "hunk-433f0196c5caf4e0"
+                      ],
+                      "source": {
+                        "revision": "current",
+                        "startLine": 13,
+                        "endLine": 19
+                      },
+                      "compilerEvidence": {
+                        "kind": "semantic-type",
+                        "compilerTypeKind": "Model",
+                        "sourceFile": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                        "position": {
+                          "start": 291,
+                          "end": 498
+                        },
+                        "referencedNames": [
+                          "EmployeeDiagnostics",
+                          "EmployeeDiagnostics.enabled",
+                          "EmployeeProperties.age",
+                          "EmployeeProperties.diagnostics",
+                          "boolean",
+                          "int32"
+                        ]
+                      },
+                      "documentationPresent": true,
+                      "sourceSnippet": {
+                        "startLine": 13,
+                        "endLine": 19,
+                        "lines": [
+                          "/** Properties of an employee. */",
+                          "model EmployeeProperties {",
+                          "  /** Age of the employee. */",
+                          "  age?: int32;",
+                          "  /** Optional diagnostics settings for the employee. */",
+                          "  diagnostics?: EmployeeDiagnostics;",
+                          "}"
+                        ],
+                        "truncated": false
+                      }
+                    },
+                    {
+                      "id": "declaration-acb6a6ad872eef33",
+                      "kind": "property",
+                      "qualifiedName": "EmployeeProperties.diagnostics",
+                      "decorators": [],
+                      "versionedMembers": [],
+                      "hunkIds": [
+                        "hunk-433f0196c5caf4e0"
+                      ],
+                      "source": {
+                        "revision": "current",
+                        "startLine": 17,
+                        "endLine": 18
+                      },
+                      "compilerEvidence": {
+                        "kind": "semantic-type",
+                        "compilerTypeKind": "ModelProperty",
+                        "sourceFile": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                        "position": {
+                          "start": 403,
+                          "end": 494
+                        },
+                        "referencedNames": [
+                          "EmployeeDiagnostics",
+                          "EmployeeDiagnostics.enabled",
+                          "boolean"
+                        ]
+                      },
+                      "documentationPresent": true,
+                      "sourceSnippet": {
+                        "startLine": 13,
+                        "endLine": 18,
+                        "lines": [
+                          "/** Properties of an employee. */",
+                          "model EmployeeProperties {",
+                          "  /** Age of the employee. */",
+                          "  age?: int32;",
+                          "  /** Optional diagnostics settings for the employee. */",
+                          "  diagnostics?: EmployeeDiagnostics;"
+                        ],
+                        "truncated": false
+                      }
+                    },
+                    {
+                      "id": "declaration-23dd192437f4ee4a",
+                      "kind": "model",
+                      "qualifiedName": "EmployeeDiagnostics",
+                      "decorators": [],
+                      "versionedMembers": [],
+                      "hunkIds": [
+                        "hunk-433f0196c5caf4e0"
+                      ],
+                      "source": {
+                        "revision": "current",
+                        "startLine": 21,
+                        "endLine": 23
+                      },
+                      "compilerEvidence": {
+                        "kind": "semantic-type",
+                        "compilerTypeKind": "Model",
+                        "sourceFile": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                        "position": {
+                          "start": 502,
+                          "end": 554
+                        },
+                        "referencedNames": [
+                          "EmployeeDiagnostics.enabled",
+                          "boolean"
+                        ]
+                      },
+                      "documentationPresent": false,
+                      "sourceSnippet": {
+                        "startLine": 21,
+                        "endLine": 23,
+                        "lines": [
+                          "model EmployeeDiagnostics {",
+                          "  enabled?: boolean;",
+                          "}"
+                        ],
+                        "truncated": false
+                      }
+                    },
+                    {
+                      "id": "declaration-1037d78981dce474",
+                      "kind": "property",
+                      "qualifiedName": "EmployeeDiagnostics.enabled",
+                      "decorators": [],
+                      "versionedMembers": [],
+                      "hunkIds": [
+                        "hunk-433f0196c5caf4e0"
+                      ],
+                      "source": {
+                        "revision": "current",
+                        "startLine": 22,
+                        "endLine": 22
+                      },
+                      "compilerEvidence": {
+                        "kind": "semantic-type",
+                        "compilerTypeKind": "ModelProperty",
+                        "sourceFile": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                        "position": {
+                          "start": 533,
+                          "end": 550
+                        },
+                        "referencedNames": [
+                          "boolean"
+                        ]
+                      },
+                      "documentationPresent": false,
+                      "sourceSnippet": {
+                        "startLine": 21,
+                        "endLine": 22,
+                        "lines": [
+                          "model EmployeeDiagnostics {",
+                          "  enabled?: boolean;"
+                        ],
+                        "truncated": false
+                      }
+                    }
+                  ],
+                  "documentEvidence": {
+                    "schemaVersion": 4,
+                    "status": "ready",
+                    "blockers": [],
+                    "declarations": [
+                      {
+                        "declarationId": "declaration-0e24c1a3673b2dc1",
+                        "qualifiedName": "EmployeeProperties",
+                        "kind": "model",
+                        "newDeclaration": false,
+                        "documentationPresent": true,
+                        "source": {
+                          "revision": "current",
+                          "startLine": 13,
+                          "endLine": 19
+                        }
+                      },
+                      {
+                        "declarationId": "declaration-acb6a6ad872eef33",
+                        "qualifiedName": "EmployeeProperties.diagnostics",
+                        "kind": "property",
+                        "newDeclaration": true,
+                        "documentationPresent": true,
+                        "source": {
+                          "revision": "current",
+                          "startLine": 17,
+                          "endLine": 18
+                        }
+                      },
+                      {
+                        "declarationId": "declaration-23dd192437f4ee4a",
+                        "qualifiedName": "EmployeeDiagnostics",
+                        "kind": "model",
+                        "newDeclaration": true,
+                        "documentationPresent": false,
+                        "source": {
+                          "revision": "current",
+                          "startLine": 21,
+                          "endLine": 23
+                        }
+                      },
+                      {
+                        "declarationId": "declaration-1037d78981dce474",
+                        "qualifiedName": "EmployeeDiagnostics.enabled",
+                        "kind": "property",
+                        "newDeclaration": true,
+                        "documentationPresent": false,
+                        "source": {
+                          "revision": "current",
+                          "startLine": 22,
+                          "endLine": 22
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "operationIds": [
+            "operation-0d27eb54dcb0cfa9",
+            "operation-49a99c8bbfe586aa",
+            "operation-cc14eda4a8105a7f"
+          ],
+          "beforeFactIds": [
+            "operation-0e01e957b5635d5c",
+            "operation-3a1fe9bdf0b70bcb",
+            "operation-d3fdaa508dca42ef"
+          ],
+          "afterFactIds": [
+            "operation-0d27eb54dcb0cfa9",
+            "operation-49a99c8bbfe586aa",
+            "operation-cc14eda4a8105a7f"
+          ],
+          "changedAspects": [
+            "request",
+            "responses"
+          ],
+          "classificationVersion": 3,
+          "changeFacts": [
+            {
+              "id": "semantic-change-001e903bb118199d",
+              "sourceChangeId": "source-a1c81c5bf2737fb0",
+              "hunkIds": [
+                "hunk-433f0196c5caf4e0"
+              ],
+              "declarationIds": [
+                "declaration-0e24c1a3673b2dc1",
+                "declaration-8294bfa7009030b1"
+              ],
+              "beforeDeclarationIds": [
+                "declaration-8294bfa7009030b1"
+              ],
+              "afterDeclarationIds": [
+                "declaration-0e24c1a3673b2dc1"
+              ],
+              "changeType": "type",
+              "declarationKind": "model",
+              "qualifiedName": "EmployeeProperties",
+              "action": "modify",
+              "facets": [
+                "optionality",
+                "property-contract"
+              ],
+              "evidenceRef": {
+                "artifact": "source/source-index.json",
+                "sourceChangeId": "source-a1c81c5bf2737fb0",
+                "hunkIds": [
+                  "hunk-433f0196c5caf4e0"
+                ],
+                "declarationIds": [
+                  "declaration-0e24c1a3673b2dc1",
+                  "declaration-8294bfa7009030b1"
+                ]
+              }
+            },
+            {
+              "id": "semantic-change-0a8eb2f541e018c6",
+              "sourceChangeId": "source-a1c81c5bf2737fb0",
+              "hunkIds": [
+                "hunk-433f0196c5caf4e0"
+              ],
+              "declarationIds": [
+                "declaration-23dd192437f4ee4a"
+              ],
+              "beforeDeclarationIds": [],
+              "afterDeclarationIds": [
+                "declaration-23dd192437f4ee4a"
+              ],
+              "changeType": "type",
+              "declarationKind": "model",
+              "qualifiedName": "EmployeeDiagnostics",
+              "action": "add",
+              "facets": [
+                "optionality",
+                "property-contract"
+              ],
+              "evidenceRef": {
+                "artifact": "source/source-index.json",
+                "sourceChangeId": "source-a1c81c5bf2737fb0",
+                "hunkIds": [
+                  "hunk-433f0196c5caf4e0"
+                ],
+                "declarationIds": [
+                  "declaration-23dd192437f4ee4a"
+                ]
+              }
+            },
+            {
+              "id": "semantic-change-236c1faf7818c5f5",
+              "sourceChangeId": "source-a1c81c5bf2737fb0",
+              "hunkIds": [
+                "hunk-433f0196c5caf4e0"
+              ],
+              "declarationIds": [
+                "declaration-acb6a6ad872eef33"
+              ],
+              "beforeDeclarationIds": [],
+              "afterDeclarationIds": [
+                "declaration-acb6a6ad872eef33"
+              ],
+              "changeType": "type",
+              "declarationKind": "property",
+              "qualifiedName": "EmployeeProperties.diagnostics",
+              "action": "add",
+              "facets": [
+                "optionality",
+                "property-contract"
+              ],
+              "evidenceRef": {
+                "artifact": "source/source-index.json",
+                "sourceChangeId": "source-a1c81c5bf2737fb0",
+                "hunkIds": [
+                  "hunk-433f0196c5caf4e0"
+                ],
+                "declarationIds": [
+                  "declaration-acb6a6ad872eef33"
+                ]
+              }
+            },
+            {
+              "id": "semantic-change-af03e97377a1d6c5",
+              "sourceChangeId": "source-a1c81c5bf2737fb0",
+              "hunkIds": [
+                "hunk-433f0196c5caf4e0"
+              ],
+              "declarationIds": [
+                "declaration-1037d78981dce474"
+              ],
+              "beforeDeclarationIds": [],
+              "afterDeclarationIds": [
+                "declaration-1037d78981dce474"
+              ],
+              "changeType": "type",
+              "declarationKind": "property",
+              "qualifiedName": "EmployeeDiagnostics.enabled",
+              "action": "add",
+              "facets": [
+                "optionality",
+                "property-contract"
+              ],
+              "evidenceRef": {
+                "artifact": "source/source-index.json",
+                "sourceChangeId": "source-a1c81c5bf2737fb0",
+                "hunkIds": [
+                  "hunk-433f0196c5caf4e0"
+                ],
+                "declarationIds": [
+                  "declaration-1037d78981dce474"
+                ]
+              }
+            }
+          ],
+          "changeTypes": [
+            "type"
+          ],
+          "intentType": "normal",
+          "title": "Add optional employee diagnostics settings",
+          "summary": "EmployeeProperties gains an optional diagnostics object, EmployeeDiagnostics, with an optional enabled boolean. The change is associated with Employees_Create, Employees_Get, and Employees_Update for the existing preview API version; the supplied evidence does not establish additional resource lifecycle semantics.",
+          "informational": false,
+          "deterministicCoverage": {
+            "restCandidateIds": [],
+            "downstreamCandidateIds": [],
+            "complianceSearchRequestIds": [
+              "compliance-search-e2290c14a1212fbb"
+            ],
+            "relatedOperationIds": [
+              "Employees_Create",
+              "Employees_Get",
+              "Employees_Update"
+            ],
+            "coveredHunkIds": [
+              "hunk-433f0196c5caf4e0"
+            ],
+            "uncoveredHunkIds": [],
+            "classifications": [
+              {
+                "hunkId": "hunk-433f0196c5caf4e0",
+                "status": "no-impact",
+                "reason": "declaration-mapped-and-contracts-compared",
+                "restCandidateIds": [],
+                "downstreamCandidateIds": []
+              }
+            ],
+            "gaps": []
+          },
+          "inferenceRequired": false,
+          "sources": [
+            {
+              "id": "source-a1c81c5bf2737fb0",
+              "path": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+              "status": "modified",
+              "origins": [
+                "committed"
+              ],
+              "hunks": [
+                {
+                  "id": "hunk-433f0196c5caf4e0",
+                  "base": {
+                    "startLine": 14,
+                    "endLine": 19
+                  },
+                  "current": {
+                    "startLine": 14,
+                    "endLine": 25
+                  },
+                  "lines": [
+                    " model EmployeeProperties {",
+                    "   /** Age of the employee. */",
+                    "   age?: int32;",
+                    "+  /** Optional diagnostics settings for the employee. */",
+                    "+  diagnostics?: EmployeeDiagnostics;",
+                    "+}",
+                    "+",
+                    "+model EmployeeDiagnostics {",
+                    "+  enabled?: boolean;",
+                    " }",
+                    " ",
+                    " @armResourceOperations",
+                    ""
+                  ]
+                }
+              ],
+              "declarations": [
+                {
+                  "id": "declaration-8294bfa7009030b1",
+                  "kind": "model",
+                  "qualifiedName": "EmployeeProperties",
+                  "decorators": [],
+                  "versionedMembers": [],
+                  "hunkIds": [
+                    "hunk-433f0196c5caf4e0"
+                  ],
+                  "source": {
+                    "revision": "base",
+                    "startLine": 13,
+                    "endLine": 17
+                  },
+                  "compilerEvidence": {
+                    "kind": "semantic-type",
+                    "compilerTypeKind": "Model",
+                    "sourceFile": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                    "position": {
+                      "start": 291,
+                      "end": 402
+                    },
+                    "referencedNames": [
+                      "EmployeeProperties.age",
+                      "int32"
+                    ]
+                  },
+                  "documentationPresent": true,
+                  "sourceSnippet": {
+                    "startLine": 13,
+                    "endLine": 17,
+                    "lines": [
+                      "/** Properties of an employee. */",
+                      "model EmployeeProperties {",
+                      "  /** Age of the employee. */",
+                      "  age?: int32;",
+                      "}"
+                    ],
+                    "truncated": false
+                  }
+                },
+                {
+                  "id": "declaration-0e24c1a3673b2dc1",
+                  "kind": "model",
+                  "qualifiedName": "EmployeeProperties",
+                  "decorators": [],
+                  "versionedMembers": [],
+                  "hunkIds": [
+                    "hunk-433f0196c5caf4e0"
+                  ],
+                  "source": {
+                    "revision": "current",
+                    "startLine": 13,
+                    "endLine": 19
+                  },
+                  "compilerEvidence": {
+                    "kind": "semantic-type",
+                    "compilerTypeKind": "Model",
+                    "sourceFile": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                    "position": {
+                      "start": 291,
+                      "end": 498
+                    },
+                    "referencedNames": [
+                      "EmployeeDiagnostics",
+                      "EmployeeDiagnostics.enabled",
+                      "EmployeeProperties.age",
+                      "EmployeeProperties.diagnostics",
+                      "boolean",
+                      "int32"
+                    ]
+                  },
+                  "documentationPresent": true,
+                  "sourceSnippet": {
+                    "startLine": 13,
+                    "endLine": 19,
+                    "lines": [
+                      "/** Properties of an employee. */",
+                      "model EmployeeProperties {",
+                      "  /** Age of the employee. */",
+                      "  age?: int32;",
+                      "  /** Optional diagnostics settings for the employee. */",
+                      "  diagnostics?: EmployeeDiagnostics;",
+                      "}"
+                    ],
+                    "truncated": false
+                  }
+                },
+                {
+                  "id": "declaration-acb6a6ad872eef33",
+                  "kind": "property",
+                  "qualifiedName": "EmployeeProperties.diagnostics",
+                  "decorators": [],
+                  "versionedMembers": [],
+                  "hunkIds": [
+                    "hunk-433f0196c5caf4e0"
+                  ],
+                  "source": {
+                    "revision": "current",
+                    "startLine": 17,
+                    "endLine": 18
+                  },
+                  "compilerEvidence": {
+                    "kind": "semantic-type",
+                    "compilerTypeKind": "ModelProperty",
+                    "sourceFile": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                    "position": {
+                      "start": 403,
+                      "end": 494
+                    },
+                    "referencedNames": [
+                      "EmployeeDiagnostics",
+                      "EmployeeDiagnostics.enabled",
+                      "boolean"
+                    ]
+                  },
+                  "documentationPresent": true,
+                  "sourceSnippet": {
+                    "startLine": 13,
+                    "endLine": 18,
+                    "lines": [
+                      "/** Properties of an employee. */",
+                      "model EmployeeProperties {",
+                      "  /** Age of the employee. */",
+                      "  age?: int32;",
+                      "  /** Optional diagnostics settings for the employee. */",
+                      "  diagnostics?: EmployeeDiagnostics;"
+                    ],
+                    "truncated": false
+                  }
+                },
+                {
+                  "id": "declaration-23dd192437f4ee4a",
+                  "kind": "model",
+                  "qualifiedName": "EmployeeDiagnostics",
+                  "decorators": [],
+                  "versionedMembers": [],
+                  "hunkIds": [
+                    "hunk-433f0196c5caf4e0"
+                  ],
+                  "source": {
+                    "revision": "current",
+                    "startLine": 21,
+                    "endLine": 23
+                  },
+                  "compilerEvidence": {
+                    "kind": "semantic-type",
+                    "compilerTypeKind": "Model",
+                    "sourceFile": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                    "position": {
+                      "start": 502,
+                      "end": 554
+                    },
+                    "referencedNames": [
+                      "EmployeeDiagnostics.enabled",
+                      "boolean"
+                    ]
+                  },
+                  "documentationPresent": false,
+                  "sourceSnippet": {
+                    "startLine": 21,
+                    "endLine": 23,
+                    "lines": [
+                      "model EmployeeDiagnostics {",
+                      "  enabled?: boolean;",
+                      "}"
+                    ],
+                    "truncated": false
+                  }
+                },
+                {
+                  "id": "declaration-1037d78981dce474",
+                  "kind": "property",
+                  "qualifiedName": "EmployeeDiagnostics.enabled",
+                  "decorators": [],
+                  "versionedMembers": [],
+                  "hunkIds": [
+                    "hunk-433f0196c5caf4e0"
+                  ],
+                  "source": {
+                    "revision": "current",
+                    "startLine": 22,
+                    "endLine": 22
+                  },
+                  "compilerEvidence": {
+                    "kind": "semantic-type",
+                    "compilerTypeKind": "ModelProperty",
+                    "sourceFile": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+                    "position": {
+                      "start": 533,
+                      "end": 550
+                    },
+                    "referencedNames": [
+                      "boolean"
+                    ]
+                  },
+                  "documentationPresent": false,
+                  "sourceSnippet": {
+                    "startLine": 21,
+                    "endLine": 22,
+                    "lines": [
+                      "model EmployeeDiagnostics {",
+                      "  enabled?: boolean;"
+                    ],
+                    "truncated": false
+                  }
+                }
+              ],
+              "documentEvidence": {
+                "schemaVersion": 4,
+                "status": "ready",
+                "blockers": [],
+                "declarations": [
+                  {
+                    "declarationId": "declaration-0e24c1a3673b2dc1",
+                    "qualifiedName": "EmployeeProperties",
+                    "kind": "model",
+                    "newDeclaration": false,
+                    "documentationPresent": true,
+                    "source": {
+                      "revision": "current",
+                      "startLine": 13,
+                      "endLine": 19
+                    }
+                  },
+                  {
+                    "declarationId": "declaration-acb6a6ad872eef33",
+                    "qualifiedName": "EmployeeProperties.diagnostics",
+                    "kind": "property",
+                    "newDeclaration": true,
+                    "documentationPresent": true,
+                    "source": {
+                      "revision": "current",
+                      "startLine": 17,
+                      "endLine": 18
+                    }
+                  },
+                  {
+                    "declarationId": "declaration-23dd192437f4ee4a",
+                    "qualifiedName": "EmployeeDiagnostics",
+                    "kind": "model",
+                    "newDeclaration": true,
+                    "documentationPresent": false,
+                    "source": {
+                      "revision": "current",
+                      "startLine": 21,
+                      "endLine": 23
+                    }
+                  },
+                  {
+                    "declarationId": "declaration-1037d78981dce474",
+                    "qualifiedName": "EmployeeDiagnostics.enabled",
+                    "kind": "property",
+                    "newDeclaration": true,
+                    "documentationPresent": false,
+                    "source": {
+                      "revision": "current",
+                      "startLine": 22,
+                      "endLine": 22
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "relatedFindings": {
+            "rest": [],
+            "downstream": [],
+            "typeImpact": []
+          }
+        }
+      ],
+      "sourceHunkIds": [
+        "hunk-433f0196c5caf4e0"
+      ],
+      "blockers": []
+    },
+    "rest": {
+      "status": "passed",
+      "verdict": "passed",
+      "coverage": "complete",
+      "findings": [],
+      "rejectedCandidateCount": 0,
+      "blockers": []
+    },
+    "downstream": {
+      "status": "passed",
+      "verdict": "passed",
+      "coverage": "complete",
+      "findings": [],
+      "methodGroups": [],
+      "typeImpacts": [],
+      "rootCauses": [],
+      "rejectedCandidateCount": 0,
+      "blockers": []
+    },
+    "compliance": {
+      "status": "passed",
+      "summary": "All Semantic intents were assessed; no applicable guidance was found for one or more intents.",
+      "coverage": {
+        "semanticIntentCount": 1,
+        "assessedIntentCount": 1,
+        "selectedDocumentCount": 4,
+        "unassessedIntentIds": []
+      },
+      "sharedSearch": {
+        "catalogRanking": [
+          {
+            "rank": 1,
+            "catalogOrder": 20,
+            "title": "ARM common types",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/howtos/arm/add-common-types/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 3,
+              "servicePlane": 2,
+              "changeContext": 0,
+              "total": 5
+            },
+            "selectionRationale": "Models category and ARM plane match; common-type applicability requires checking."
+          },
+          {
+            "rank": 2,
+            "catalogOrder": 1,
+            "title": "Evolving APIs",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/howtos/versioning/06-evolving-apis/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 3,
+              "servicePlane": 0,
+              "changeContext": 1,
+              "total": 4
+            },
+            "selectionRationale": "Existing versioned API property change matches evolution guidance."
+          },
+          {
+            "rank": 3,
+            "catalogOrder": 21,
+            "title": "Models",
+            "canonicalUrl": "https://typespec.io/docs/language-basics/models/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 3,
+              "servicePlane": 0,
+              "changeContext": 0,
+              "total": 3
+            },
+            "selectionRationale": "The changed constructs are model properties."
+          },
+          {
+            "rank": 4,
+            "catalogOrder": 22,
+            "title": "Enums",
+            "canonicalUrl": "https://typespec.io/docs/language-basics/enums/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 3,
+              "servicePlane": 0,
+              "changeContext": 0,
+              "total": 3
+            },
+            "selectionRationale": "The catalog groups enums with models, though no enum changes."
+          },
+          {
+            "rank": 5,
+            "catalogOrder": 23,
+            "title": "Scalars",
+            "canonicalUrl": "https://typespec.io/docs/language-basics/scalars/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 3,
+              "servicePlane": 0,
+              "changeContext": 0,
+              "total": 3
+            },
+            "selectionRationale": "The catalog groups scalars with models, though no scalar definition changes."
+          },
+          {
+            "rank": 6,
+            "catalogOrder": 7,
+            "title": "ARM resource types and modeling",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/howtos/arm/resource-type/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 2,
+              "changeContext": 0,
+              "total": 2
+            },
+            "selectionRationale": "ARM guidance applies to the service plane, but no resource type is added."
+          },
+          {
+            "rank": 7,
+            "catalogOrder": 8,
+            "title": "Specific extension resource sample",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/samples/resource-manager/resource-types/specific-extension/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 2,
+              "changeContext": 0,
+              "total": 2
+            },
+            "selectionRationale": "ARM sample matches the plane but no extension resource change is shown."
+          },
+          {
+            "rank": 8,
+            "catalogOrder": 9,
+            "title": "Private endpoints",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/howtos/arm/private-endpoints/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 2,
+              "changeContext": 0,
+              "total": 2
+            },
+            "selectionRationale": "ARM guidance matches the plane but not the change."
+          },
+          {
+            "rank": 9,
+            "catalogOrder": 10,
+            "title": "Private links",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/howtos/arm/private-links/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 2,
+              "changeContext": 0,
+              "total": 2
+            },
+            "selectionRationale": "ARM guidance matches the plane but not the change."
+          },
+          {
+            "rank": 10,
+            "catalogOrder": 11,
+            "title": "Network security perimeter",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/howtos/arm/network-security-perimeter/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 2,
+              "changeContext": 0,
+              "total": 2
+            },
+            "selectionRationale": "ARM guidance matches the plane but not the change."
+          },
+          {
+            "rank": 11,
+            "catalogOrder": 12,
+            "title": "ARM resource operations",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/howtos/arm/resource-operations/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 2,
+              "changeContext": 0,
+              "total": 2
+            },
+            "selectionRationale": "ARM operations guidance matches the plane but no operation template changes."
+          },
+          {
+            "rank": 12,
+            "catalogOrder": 13,
+            "title": "Azure.ResourceManager interface reference",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/reference/interfaces/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 2,
+              "changeContext": 0,
+              "total": 2
+            },
+            "selectionRationale": "ARM interface reference matches the plane but no interface change is shown."
+          },
+          {
+            "rank": 13,
+            "catalogOrder": 15,
+            "title": "Azure.ResourceManager decorators",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/reference/decorators/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 2,
+              "changeContext": 0,
+              "total": 2
+            },
+            "selectionRationale": "ARM decorators match the plane but none are changed."
+          },
+          {
+            "rank": 14,
+            "catalogOrder": 16,
+            "title": "ARM long-running operations",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/howtos/arm/long-running-operations/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 2,
+              "changeContext": 0,
+              "total": 2
+            },
+            "selectionRationale": "ARM LRO guidance matches the plane but no LRO change is shown."
+          },
+          {
+            "rank": 15,
+            "catalogOrder": 18,
+            "title": "Azure.ResourceManager data types",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/reference/data-types/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 2,
+              "changeContext": 0,
+              "total": 2
+            },
+            "selectionRationale": "ARM data types match the plane but no paging change is shown."
+          },
+          {
+            "rank": 16,
+            "catalogOrder": 27,
+            "title": "Change provider namespace",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/howtos/arm/change-provider-namespace/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 2,
+              "changeContext": 0,
+              "total": 2
+            },
+            "selectionRationale": "ARM provider guidance matches the plane but not the property change."
+          },
+          {
+            "rank": 17,
+            "catalogOrder": 28,
+            "title": "Azure Portal default experiences",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/howtos/azure-portal/default-experiences/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 2,
+              "changeContext": 0,
+              "total": 2
+            },
+            "selectionRationale": "ARM portal guidance matches the plane but not the property change."
+          },
+          {
+            "rank": 18,
+            "catalogOrder": 2,
+            "title": "Versioning overview",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/howtos/versioning/01-about-versioning/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 0,
+              "changeContext": 1,
+              "total": 1
+            },
+            "selectionRationale": "Existing preview API gives versioning context."
+          },
+          {
+            "rank": 19,
+            "catalogOrder": 3,
+            "title": "Add preview after preview",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/howtos/versioning/02-preview-after-preview/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 0,
+              "changeContext": 1,
+              "total": 1
+            },
+            "selectionRationale": "Preview context matches, but no new version is shown."
+          },
+          {
+            "rank": 20,
+            "catalogOrder": 4,
+            "title": "Add stable after preview",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/howtos/versioning/03-stable-after-preview/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 0,
+              "changeContext": 0,
+              "total": 0
+            },
+            "selectionRationale": "No stable promotion is shown."
+          },
+          {
+            "rank": 21,
+            "catalogOrder": 5,
+            "title": "Add preview after stable",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/howtos/versioning/04-preview-after-stable/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 0,
+              "changeContext": 0,
+              "total": 0
+            },
+            "selectionRationale": "No preview after stable is shown."
+          },
+          {
+            "rank": 22,
+            "catalogOrder": 6,
+            "title": "Add stable after stable",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/howtos/versioning/05-stable-after-stable/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 0,
+              "changeContext": 0,
+              "total": 0
+            },
+            "selectionRationale": "No stable version transition is shown."
+          },
+          {
+            "rank": 23,
+            "catalogOrder": 14,
+            "title": "TypeSpec.Rest decorators",
+            "canonicalUrl": "https://typespec.io/docs/libraries/rest/reference/decorators/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 0,
+              "changeContext": 0,
+              "total": 0
+            },
+            "selectionRationale": "No REST resource decorator is changed."
+          },
+          {
+            "rank": 24,
+            "catalogOrder": 17,
+            "title": "Azure.Core long-running operations",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/howtos/azure-core/long-running-operations/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 0,
+              "changeContext": 0,
+              "total": 0
+            },
+            "selectionRationale": "No Azure.Core LRO change is shown."
+          },
+          {
+            "rank": 25,
+            "catalogOrder": 19,
+            "title": "TypeSpec pagination",
+            "canonicalUrl": "https://typespec.io/docs/standard-library/pagination/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 0,
+              "changeContext": 0,
+              "total": 0
+            },
+            "selectionRationale": "Data-plane paging does not match the change."
+          },
+          {
+            "rank": 26,
+            "catalogOrder": 24,
+            "title": "Decorators",
+            "canonicalUrl": "https://typespec.io/docs/language-basics/decorators/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 0,
+              "changeContext": 0,
+              "total": 0
+            },
+            "selectionRationale": "No decorator change is shown."
+          },
+          {
+            "rank": 27,
+            "catalogOrder": 25,
+            "title": "Built-in decorators",
+            "canonicalUrl": "https://typespec.io/docs/standard-library/built-in-decorators/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 0,
+              "changeContext": 0,
+              "total": 0
+            },
+            "selectionRationale": "No built-in decorator change is shown."
+          },
+          {
+            "rank": 28,
+            "catalogOrder": 26,
+            "title": "OpenAPI decorators",
+            "canonicalUrl": "https://typespec.io/docs/libraries/openapi/reference/decorators/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 0,
+              "changeContext": 0,
+              "total": 0
+            },
+            "selectionRationale": "No OpenAPI decorator change is shown."
+          },
+          {
+            "rank": 29,
+            "catalogOrder": 29,
+            "title": "Content negotiation",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/howtos/azure-core/content-negotiation/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 0,
+              "changeContext": 0,
+              "total": 0
+            },
+            "selectionRationale": "No content-negotiation change is shown."
+          },
+          {
+            "rank": 30,
+            "catalogOrder": 30,
+            "title": "Directives",
+            "canonicalUrl": "https://typespec.io/docs/language-basics/directives/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 0,
+              "changeContext": 0,
+              "total": 0
+            },
+            "selectionRationale": "No suppression directive is shown."
+          },
+          {
+            "rank": 31,
+            "catalogOrder": 31,
+            "title": "Azure Core `no-openapi` rule",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-openapi/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 0,
+              "servicePlane": 0,
+              "changeContext": 0,
+              "total": 0
+            },
+            "selectionRationale": "No OpenAPI decorator or suppression is shown."
+          }
+        ],
+        "documents": [
+          {
+            "rank": 1,
+            "catalogOrder": 20,
+            "title": "ARM common types",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/howtos/arm/add-common-types/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 3,
+              "servicePlane": 2,
+              "changeContext": 0,
+              "total": 5
+            },
+            "selectionRationale": "Models category and ARM plane match; common-type applicability requires checking.",
+            "guidance": [],
+            "noRelevantGuidance": true,
+            "retrievedAt": "2026-12-08T06:20:37.3525290Z",
+            "contentHash": "sha256:c41fd3a9caa683fe7ecf06b8602650db2ef030770ba30a94fb1aee281bc36411"
+          },
+          {
+            "rank": 2,
+            "catalogOrder": 1,
+            "title": "Evolving APIs",
+            "canonicalUrl": "https://azure.github.io/typespec-azure/docs/howtos/versioning/06-evolving-apis/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 3,
+              "servicePlane": 0,
+              "changeContext": 1,
+              "total": 4
+            },
+            "selectionRationale": "Existing versioned API property change matches evolution guidance.",
+            "guidance": [],
+            "noRelevantGuidance": true,
+            "retrievedAt": "2026-12-08T06:20:37.6447093Z",
+            "contentHash": "sha256:1e88f7f0c2af263fad102e005a5dde8f1860729502c1dfe26ae307f6f8819684"
+          },
+          {
+            "rank": 3,
+            "catalogOrder": 21,
+            "title": "Models",
+            "canonicalUrl": "https://typespec.io/docs/language-basics/models/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 3,
+              "servicePlane": 0,
+              "changeContext": 0,
+              "total": 3
+            },
+            "selectionRationale": "The changed constructs are model properties.",
+            "guidance": [],
+            "noRelevantGuidance": true,
+            "retrievedAt": "2026-12-08T06:20:38.0388199Z",
+            "contentHash": "sha256:dbe9403801745181a9ca280652aea10bf3b09dcbf57ec33be2dacc969affa798"
+          },
+          {
+            "rank": 4,
+            "catalogOrder": 22,
+            "title": "Enums",
+            "canonicalUrl": "https://typespec.io/docs/language-basics/enums/",
+            "score": {
+              "exactSymbol": 0,
+              "patternCategory": 3,
+              "servicePlane": 0,
+              "changeContext": 0,
+              "total": 3
+            },
+            "selectionRationale": "The catalog groups enums with models, though no enum changes.",
+            "guidance": [],
+            "noRelevantGuidance": true,
+            "retrievedAt": "2026-12-08T06:20:38.4151445Z",
+            "contentHash": "sha256:322ba3b10a132174d6ce812c6f2247bbe193bfc3a240dd75d2c4209c88056193"
+          }
+        ]
+      },
+      "intentAssessments": [
+        {
+          "semanticIntentId": "semantic-34df9236b5912b3e",
+          "reviewUnitId": "semantic-34df9236b5912b3e",
+          "applicableGuidance": [],
+          "sourceChangeIds": [
+            "source-a1c81c5bf2737fb0"
+          ],
+          "hunkIds": [
+            "hunk-433f0196c5caf4e0"
+          ],
+          "declarationIds": [
+            "declaration-0e24c1a3673b2dc1",
+            "declaration-1037d78981dce474",
+            "declaration-23dd192437f4ee4a",
+            "declaration-acb6a6ad872eef33"
+          ],
+          "decision": "no-applicable-guidance",
+          "actual": "The existing preview version adds an optional diagnostics property with an optional boolean enabled member.",
+          "rationale": "The fetched model documentation explains optional-property syntax, while the evolution examples describe additions in a later version. The supplied change adds an optional property to the existing preview version, with no later version or common-type change shown; the fetched documents do not establish a governing requirement for this case.",
+          "gap": "The fetched model documentation explains optional-property syntax, while the evolution examples describe additions in a later version. The supplied change adds an optional property to the existing preview version, with no later version or common-type change shown; the fetched documents do not establish a governing requirement for this case.",
+          "sourceLinks": [
+            {
+              "path": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+              "startLine": 17,
+              "endLine": 18
+            },
+            {
+              "path": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+              "startLine": 21,
+              "endLine": 23
+            },
+            {
+              "path": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+              "startLine": 22,
+              "endLine": 22
+            }
+          ],
+          "codeSnippets": [
+            {
+              "path": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+              "hunkId": "hunk-433f0196c5caf4e0",
+              "lines": [
+                "+  /** Optional diagnostics settings for the employee. */",
+                "+  diagnostics?: EmployeeDiagnostics;",
+                "+}",
+                "+",
+                "+model EmployeeDiagnostics {",
+                "+  enabled?: boolean;"
+              ]
+            }
+          ],
+          "blockers": []
+        }
+      ],
+      "findings": [],
+      "retrievalFailures": [],
+      "blockers": []
+    },
+    "documentQuality": {
+      "assessmentVersion": 5,
+      "status": "failed",
+      "summary": "1 newly added operation, model, enum, or interface declaration(s) have no nonempty compiler-resolved documentation.",
+      "coverage": {
+        "semanticIntentCount": 1,
+        "assessedIntentCount": 1,
+        "declarationCount": 1,
+        "documentedDeclarationCount": 0,
+        "missingDeclarationCount": 1,
+        "unassessedIntentIds": [],
+        "notApplicableIntentIds": []
+      },
+      "intentAssessments": [
+        {
+          "reviewUnitId": "semantic-34df9236b5912b3e",
+          "status": "failed",
+          "declarations": [
+            {
+              "declarationId": "declaration-23dd192437f4ee4a",
+              "qualifiedName": "EmployeeDiagnostics",
+              "kind": "model",
+              "documentationPresent": false,
+              "source": {
+                "revision": "current",
+                "startLine": 21,
+                "endLine": 23
+              },
+              "sourceChangeId": "source-a1c81c5bf2737fb0"
+            }
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "id": "document-finding-b8c31b338a71fa29",
+          "reviewUnitId": "semantic-34df9236b5912b3e",
+          "declarationId": "declaration-23dd192437f4ee4a",
+          "title": "Missing documentation for EmployeeDiagnostics",
+          "expected": "Add a nonempty TypeSpec documentation description.",
+          "actual": "The TypeSpec compiler returned no nonempty documentation for this declaration.",
+          "rationale": "Documentation completeness checks presence only; documentation text is not compared with code.",
+          "semanticIntentIds": [
+            "semantic-34df9236b5912b3e"
+          ],
+          "sources": [
+            {
+              "id": "source-a1c81c5bf2737fb0",
+              "path": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+              "status": "modified",
+              "origins": [
+                "committed"
+              ]
+            }
+          ],
+          "codeSnippet": {
+            "path": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+            "startLine": 21,
+            "endLine": 23,
+            "lines": [
+              "model EmployeeDiagnostics {",
+              "  enabled?: boolean;",
+              "}"
+            ],
+            "truncated": false
+          },
+          "declaration": {
+            "declarationId": "declaration-23dd192437f4ee4a",
+            "qualifiedName": "EmployeeDiagnostics",
+            "kind": "model",
+            "documentationPresent": false,
+            "source": {
+              "revision": "current",
+              "startLine": 21,
+              "endLine": 23
+            },
+            "sourceChangeId": "source-a1c81c5bf2737fb0"
+          }
+        }
+      ],
+      "blockers": []
+    }
+  },
+  "changedFiles": [
+    {
+      "path": "specification/widget/resource-manager/Microsoft.Widget/Widget/employee.tsp",
+      "status": "modified",
+      "origin": "committed",
+      "origins": [
+        "committed"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "project-f10abd2e7581",
+      "path": "specification/widget/resource-manager/Microsoft.Widget/Widget",
+      "classification": "existing",
+      "sourceChangeIds": [
+        "source-a1c81c5bf2737fb0"
+      ],
+      "artifacts": {
+        "baseline": {
+          "comparisonRole": "baseline",
+          "sourceRevision": "base",
+          "sourceCommit": "d8515bd78e97a449e8208ae449922843eae2dca2",
+          "apiVersion": "2023-09-15-preview",
+          "autorest": {
+            "status": "succeeded",
+            "command": {
+              "executable": "node_modules\\.bin\\tsp.cmd",
+              "args": [
+                "compile",
+                "C:\\Users\\v-xinnitong\\AppData\\Local\\Temp\\vally-eval-SJNlmN\\assessment-work\\worktrees\\base\\specification\\widget\\resource-manager\\Microsoft.Widget\\Widget",
+                "--emit=@azure-tools/typespec-autorest",
+                "--option=@azure-tools/typespec-autorest.emitter-output-dir=C:\\Users\\v-xinnitong\\AppData\\Local\\Temp\\vally-eval-SJNlmN\\assessment-work\\projects\\project-f10abd2e7581\\baseline\\autorest",
+                "--warn-as-error",
+                "--option=@azure-tools/typespec-autorest.version=2023-09-15-preview"
+              ]
+            },
+            "exitCode": 0,
+            "durationMs": 3002,
+            "configPath": "worktrees\\base\\specification\\widget\\resource-manager\\Microsoft.Widget\\Widget\\tspconfig.yaml",
+            "configHash": "e50e4bb9aac72597c50051e12ca5c1ad636dcb7b26fff669f3c29f822b24f582",
+            "logPath": "logs\\project-f10abd2e7581-baseline-autorest.log",
+            "comparisonRole": "baseline",
+            "sourceRevision": "base",
+            "sourceCommit": "d8515bd78e97a449e8208ae449922843eae2dca2",
+            "selectedApiVersion": "2023-09-15-preview",
+            "format": "swagger-2.0",
+            "files": [
+              {
+                "path": "projects\\project-f10abd2e7581\\baseline\\autorest\\preview\\2023-09-15-preview\\widget.json",
+                "apiVersion": "2023-09-15-preview",
+                "documentRole": "feature",
+                "contentHash": "9b58a806889a3107d79c07bb2949ffdcb336222ecceb0d52218ff9d3f3f77074"
+              }
+            ]
+          },
+          "tcgc": {
+            "status": "succeeded",
+            "command": {
+              "executable": "node_modules\\.bin\\tsp.cmd",
+              "args": [
+                "compile",
+                "C:\\Users\\v-xinnitong\\AppData\\Local\\Temp\\vally-eval-SJNlmN\\assessment-work\\worktrees\\base\\specification\\widget\\resource-manager\\Microsoft.Widget\\Widget",
+                "--emit=C:\\Users\\v-xinnitong\\AppData\\Local\\Temp\\vally-eval-SJNlmN\\assessment-work\\inputs\\tcgc-provenance-emitter",
+                "--option=@azure-tools/assessment-tcgc-provenance.emitter-output-dir=C:\\Users\\v-xinnitong\\AppData\\Local\\Temp\\vally-eval-SJNlmN\\assessment-work\\projects\\project-f10abd2e7581\\baseline\\tcgc",
+                "--warn-as-error",
+                "--option=@azure-tools/assessment-tcgc-provenance.examples-dir=C:\\Users\\v-xinnitong\\AppData\\Local\\Temp\\vally-eval-SJNlmN\\assessment-work\\inputs\\empty-examples",
+                "--option=@azure-tools/assessment-tcgc-provenance.api-version=2023-09-15-preview"
+              ]
+            },
+            "exitCode": 0,
+            "durationMs": 2840,
+            "configPath": "worktrees\\base\\specification\\widget\\resource-manager\\Microsoft.Widget\\Widget\\tspconfig.yaml",
+            "configHash": "e50e4bb9aac72597c50051e12ca5c1ad636dcb7b26fff669f3c29f822b24f582",
+            "logPath": "logs\\project-f10abd2e7581-baseline-tcgc.log",
+            "comparisonRole": "baseline",
+            "sourceRevision": "base",
+            "sourceCommit": "d8515bd78e97a449e8208ae449922843eae2dca2",
+            "selectedApiVersion": "2023-09-15-preview",
+            "format": "tcgc-yaml",
+            "files": [
+              {
+                "path": "projects\\project-f10abd2e7581\\baseline\\tcgc\\tcgc-output.yaml",
+                "contentHash": "1423593f08ac43266d64762857d2ac8928f9a87e6a875cefc0136af1c2df0650"
+              }
+            ],
+            "provenanceFile": {
+              "path": "projects\\project-f10abd2e7581\\baseline\\tcgc\\tcgc-provenance.json",
+              "contentHash": "7ec4b7497062fe7c4969a2b3f90e45dd4409dbc384c0187178794f75e6d96476"
+            }
+          }
+        },
+        "target": {
+          "comparisonRole": "target",
+          "sourceRevision": "current",
+          "sourceCommit": "19e0381ed06b73b47d96c24e2024074cb1a615ac",
+          "apiVersion": "2023-09-15-preview",
+          "autorest": {
+            "status": "succeeded",
+            "command": {
+              "executable": "node_modules\\.bin\\tsp.cmd",
+              "args": [
+                "compile",
+                "C:\\Users\\v-xinnitong\\AppData\\Local\\Temp\\vally-eval-SJNlmN\\assessment-work\\worktrees\\current\\specification\\widget\\resource-manager\\Microsoft.Widget\\Widget",
+                "--emit=@azure-tools/typespec-autorest",
+                "--option=@azure-tools/typespec-autorest.emitter-output-dir=C:\\Users\\v-xinnitong\\AppData\\Local\\Temp\\vally-eval-SJNlmN\\assessment-work\\projects\\project-f10abd2e7581\\target\\autorest",
+                "--warn-as-error",
+                "--option=@azure-tools/typespec-autorest.version=2023-09-15-preview"
+              ]
+            },
+            "exitCode": 0,
+            "durationMs": 3019,
+            "configPath": "worktrees\\current\\specification\\widget\\resource-manager\\Microsoft.Widget\\Widget\\tspconfig.yaml",
+            "configHash": "e50e4bb9aac72597c50051e12ca5c1ad636dcb7b26fff669f3c29f822b24f582",
+            "logPath": "logs\\project-f10abd2e7581-target-autorest.log",
+            "comparisonRole": "target",
+            "sourceRevision": "current",
+            "sourceCommit": "19e0381ed06b73b47d96c24e2024074cb1a615ac",
+            "selectedApiVersion": "2023-09-15-preview",
+            "format": "swagger-2.0",
+            "files": [
+              {
+                "path": "projects\\project-f10abd2e7581\\target\\autorest\\preview\\2023-09-15-preview\\widget.json",
+                "apiVersion": "2023-09-15-preview",
+                "documentRole": "feature",
+                "contentHash": "9b2fe1115d659e7d84920c0ea526856ea3150511a8b70dd8918ed51741ac7f71"
+              }
+            ]
+          },
+          "tcgc": {
+            "status": "succeeded",
+            "command": {
+              "executable": "node_modules\\.bin\\tsp.cmd",
+              "args": [
+                "compile",
+                "C:\\Users\\v-xinnitong\\AppData\\Local\\Temp\\vally-eval-SJNlmN\\assessment-work\\worktrees\\current\\specification\\widget\\resource-manager\\Microsoft.Widget\\Widget",
+                "--emit=C:\\Users\\v-xinnitong\\AppData\\Local\\Temp\\vally-eval-SJNlmN\\assessment-work\\inputs\\tcgc-provenance-emitter",
+                "--option=@azure-tools/assessment-tcgc-provenance.emitter-output-dir=C:\\Users\\v-xinnitong\\AppData\\Local\\Temp\\vally-eval-SJNlmN\\assessment-work\\projects\\project-f10abd2e7581\\target\\tcgc",
+                "--warn-as-error",
+                "--option=@azure-tools/assessment-tcgc-provenance.examples-dir=C:\\Users\\v-xinnitong\\AppData\\Local\\Temp\\vally-eval-SJNlmN\\assessment-work\\inputs\\empty-examples",
+                "--option=@azure-tools/assessment-tcgc-provenance.api-version=2023-09-15-preview"
+              ]
+            },
+            "exitCode": 0,
+            "durationMs": 2796,
+            "configPath": "worktrees\\current\\specification\\widget\\resource-manager\\Microsoft.Widget\\Widget\\tspconfig.yaml",
+            "configHash": "e50e4bb9aac72597c50051e12ca5c1ad636dcb7b26fff669f3c29f822b24f582",
+            "logPath": "logs\\project-f10abd2e7581-target-tcgc.log",
+            "comparisonRole": "target",
+            "sourceRevision": "current",
+            "sourceCommit": "19e0381ed06b73b47d96c24e2024074cb1a615ac",
+            "selectedApiVersion": "2023-09-15-preview",
+            "format": "tcgc-yaml",
+            "files": [
+              {
+                "path": "projects\\project-f10abd2e7581\\target\\tcgc\\tcgc-output.yaml",
+                "contentHash": "1c2470b5bd09bf2da05455e857a99114d6587f8f9a73152f0c23a0a6ba739c95"
+              }
+            ],
+            "provenanceFile": {
+              "path": "projects\\project-f10abd2e7581\\target\\tcgc\\tcgc-provenance.json",
+              "contentHash": "7ec4b7497062fe7c4969a2b3f90e45dd4409dbc384c0187178794f75e6d96476"
+            }
+          }
+        }
+      },
+      "blockers": [],
+      "artifactComparison": {
+        "mode": "existing-api-version",
+        "baseline": {
+          "sourceRevision": "base",
+          "commit": "d8515bd78e97a449e8208ae449922843eae2dca2",
+          "apiVersion": "2023-09-15-preview",
+          "reason": "affected-existing-version"
+        },
+        "target": {
+          "sourceRevision": "current",
+          "commit": "19e0381ed06b73b47d96c24e2024074cb1a615ac",
+          "apiVersion": "2023-09-15-preview",
+          "reason": "affected-existing-version"
+        },
+        "base": "2023-09-15-preview",
+        "current": "2023-09-15-preview",
+        "baseReason": "affected-existing-version",
+        "currentReason": "latest-version",
+        "addedCurrentVersions": [],
+        "available": {
+          "base": [
+            "2023-09-15-preview"
+          ],
+          "current": [
+            "2023-09-15-preview"
+          ]
+        }
+      },
+      "apiVersions": {
+        "base": "2023-09-15-preview",
+        "current": "2023-09-15-preview",
+        "baseReason": "affected-existing-version",
+        "currentReason": "affected-existing-version",
+        "addedCurrentVersions": [],
+        "available": {
+          "base": [
+            "2023-09-15-preview"
+          ],
+          "current": [
+            "2023-09-15-preview"
+          ]
+        }
+      }
+    }
+  ],
+  "blockers": [],
+  "provenance": {
+    "modelInput": "model-input.json",
+    "documentQuality": "dimensions/document-quality-input.json",
+    "complianceSearchEvidence": "compliance-search-evidence.json",
+    "judgment": "assessment-judgment.json",
+    "preparationManifest": "preparation-manifest.json"
+  },
+  "inputAccounting": {
+    "budgetTier": "small",
+    "budgetBytes": 131072,
+    "bytes": 4798,
+    "estimatedTokens": 1200,
+    "retained": {
+      "evidenceSets": 2,
+      "facts": 0,
+      "semanticReviewUnits": 1,
+      "restCandidates": 0,
+      "downstreamCandidates": 0,
+      "downstreamRootCauses": 0,
+      "complianceSearchRequests": 1,
+      "inferenceRequests": 0
+    },
+    "omittedRedundant": {
+      "rawEmitterArtifacts": true,
+      "compilerLogs": true,
+      "unchangedInventories": true,
+      "unreferencedFacts": true,
+      "unreferencedDeterministicFacts": true,
+      "sourceChanges": true,
+      "repeatedDeclarationIds": true,
+      "repeatedReviewUnitEvidence": true
+    },
+    "compliance": {
+      "catalogEntriesScored": 31,
+      "documentsFetched": 4,
+      "documentBytesFetched": 1500947,
+      "guidanceExcerptsRetained": 0,
+      "guidanceExcerptBytesRetained": 0
+    }
+  },
+  "timings": {
+    "metadataMs": 0,
+    "fetchMs": 0,
+    "scopeDiscoveryMs": 0,
+    "setupExcludingFetchMs": 5781,
+    "comparisonMs": 1081,
+    "changeDiscoveryMs": 1486,
+    "workspacePreparationMs": 3211,
+    "projectDiscoveryMs": 3,
+    "totalMs": 69467,
+    "semanticAnalysisMs": 26,
+    "restAnalysisMs": 9,
+    "downstreamAnalysisMs": 125,
+    "documentQualityAnalysisMs": 1
+  }
+}

@@ -36,8 +36,8 @@ stimuli:
         - assessment-work/assessment.html
     agent_environment:
       files:
-        - src: fixtures/001001-property-change/setup.js
-          dest: eval-fixture/setup.js
+        - src: fixtures/001001-property-change/setup.ts
+          dest: eval-fixture/setup.ts
         - src: fixtures/001001-property-change/.gitignore
           dest: eval-fixture/.gitignore
         - src: fixtures/001001-property-change/package.json
@@ -51,7 +51,7 @@ stimuli:
         - src: fixtures/001001-property-change/head
           dest: eval-fixture/head
       commands:
-        - node eval-fixture/setup.js --baseline-message "Widget fixture baseline for property compatibility" --head-message "Remove employee age and add city" --label "property-change fixture"
+        - node eval-fixture/setup.ts --baseline-message "Widget fixture baseline for property compatibility" --head-message "Remove employee age and add city" --label "property-change fixture"
       env:
         PNPM_CONFIG_REGISTRY: "https://packagefeedproxy.microsoft.io/npm/"
 

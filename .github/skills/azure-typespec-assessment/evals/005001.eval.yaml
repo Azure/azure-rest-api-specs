@@ -1,0 +1,74 @@
+name: azure-typespec-assessment-missing-description-eval
+description: Assessment coverage for newly added public API elements missing description.
+type: capability
+
+tags:
+  area: azure-typespec-assessment
+  type: ci-gate
+
+defaults:
+  runs: 1
+  timeout: "360s"
+  model: gpt-6.1-terra
+  judge_model: gpt-6.1-terra
+  executor: copilot-sdk
+
+scoring:
+  weights:
+    skill-invocation: 0.2
+    run-command: 0.8
+  threshold: 1
+
+stimuli:
+  - name: a13-added-public-element-missing-description
+    tags:
+      case: A13
+      suite: capability
+    prompt: |
+      Use azure-typespec-assessment to assess the TypeSpec changes in
+      specification/widget/resource-manager/Microsoft.Widget/Widget.
+      Baseline is origin/main.
+
+      For this automated eval, produce assessment-work/assessment.json and
+      assessment-work/assessment.html. Do not leave any long-lived report server
+      process running at completion. Keep the workflow concise and avoid unrelated
+      exploration.
+
+    artifacts:
+      include:
+        - assessment-work/assessment.json
+        - assessment-work/assessment.html
+    agent_environment:
+      files:
+        - src: fixtures/_shared/setup.js
+          dest: eval-fixture/setup.js
+        - src: fixtures/_shared/.gitignore
+          dest: eval-fixture/.gitignore
+        - src: fixtures/_shared/package.json
+          dest: eval-fixture/package.json
+        - src: fixtures/_shared/pnpm-lock.yaml
+          dest: eval-fixture/pnpm-lock.yaml
+        - src: fixtures/_shared/pnpm-workspace.yaml
+          dest: eval-fixture/pnpm-workspace.yaml
+        - src: fixtures/005001-missing-description/base
+          dest: eval-fixture/base
+        - src: fixtures/005001-missing-description/head
+          dest: eval-fixture/head
+      commands:
+        - node eval-fixture/setup.js --baseline-message "Widget fixture baseline for documentation completeness" --head-message "Add undocumented EmployeeDiagnostics model" --label "missing-description fixture"
+      env:
+        PNPM_CONFIG_REGISTRY: "https://packagefeedproxy.microsoft.io/npm/"
+
+    constraints:
+      max_turns: 12
+      max_tokens: 12000
+
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azure-typespec-assessment"]
+      - type: run-command
+        config:
+          command: >-
+            node -e "const fs=require('fs');const p='assessment-work/assessment.json';const h='assessment-work/assessment.html';if(!fs.existsSync(p)||!fs.existsSync(h))process.exit(1);const a=JSON.parse(fs.readFileSync(p,'utf8'));const doc=a?.dimensions?.documentQuality;const rest=a?.dimensions?.rest;const downstream=a?.dimensions?.downstream;const findings=Array.isArray(doc?.findings)?doc.findings:[];const target=findings.find(f=>f?.declaration?.qualifiedName==='EmployeeDiagnostics'&&f?.declaration?.kind==='model'&&f?.declaration?.documentationPresent===false&&f?.codeSnippet?.path?.includes('employee.tsp'));const hasRecommendation=target&&typeof target.expected==='string'&&target.expected.toLowerCase().includes('description');if(!(doc?.status==='failed'&&rest?.status==='passed'&&downstream?.status==='passed'&&target&&hasRecommendation))process.exit(1);"
+          expected_exit_code: 0

@@ -1,0 +1,100 @@
+name: azure-typespec-assessment-openapi-extension-eval
+description: Assessment coverage for misuse of OpenAPI.extension in TypeSpec source.
+type: capability
+
+tags:
+  area: azure-typespec-assessment
+  type: ci-gate
+
+defaults:
+  runs: 1
+  timeout: "360s"
+  model: gpt-6.1-terra
+  judge_model: gpt-6.1-terra
+  executor: copilot-sdk
+
+scoring:
+  threshold: 0.9
+
+stimuli:
+  - name: a04-openapi-extension-decorator-misuse
+    tags:
+      case: A04
+      suite: capability
+    prompt: |
+      Use azure-typespec-assessment to assess the TypeSpec changes in
+      specification/widget/resource-manager/Microsoft.Widget/Widget.
+      Baseline is origin/main.
+
+      For this automated eval, produce assessment-work/assessment.json and
+      assessment-work/assessment.html. Do not leave any long-lived report server
+      process running at completion. Keep the workflow concise and avoid unrelated
+      exploration.
+
+    artifacts:
+      include:
+        - assessment-work/assessment.json
+        - assessment-work/assessment.html
+    agent_environment:
+      files:
+        - src: fixtures/_shared/setup.js
+          dest: eval-fixture/setup.js
+        - src: fixtures/_shared/.gitignore
+          dest: eval-fixture/.gitignore
+        - src: fixtures/_shared/package.json
+          dest: eval-fixture/package.json
+        - src: fixtures/_shared/pnpm-lock.yaml
+          dest: eval-fixture/pnpm-lock.yaml
+        - src: fixtures/_shared/pnpm-workspace.yaml
+          dest: eval-fixture/pnpm-workspace.yaml
+        - src: fixtures/002001-openapi-extension-misuse/base
+          dest: eval-fixture/base
+        - src: fixtures/002001-openapi-extension-misuse/head
+          dest: eval-fixture/head
+      commands:
+        - node eval-fixture/setup.js --baseline-message "Widget fixture baseline for OpenAPI extension misuse" --head-message "Add OpenAPI.extension decorator to EmployeeProperties" --label "openapi-extension fixture"
+      env:
+        PNPM_CONFIG_REGISTRY: "https://packagefeedproxy.microsoft.io/npm/"
+
+    constraints:
+      max_turns: 12
+      max_tokens: 12000
+
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azure-typespec-assessment"]
+      - type: file-exists
+        config:
+          path: assessment-work/assessment.json
+      - type: run-command
+        config:
+          command: >-
+            node -e "const n='rest';const d=JSON.parse(require('fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.[n];if(!Array.isArray(d?.findings)){console.error(n+' findings missing');process.exit(1)}console.log(n+' findings: '+d.findings.length+'; status: '+d.status);if(d.findings.length!==0)process.exit(1)"
+          expected_exit_code: 0
+      - type: run-command
+        config:
+          command: >-
+            node -e "const n='downstream';const d=JSON.parse(require('fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.[n];if(!Array.isArray(d?.findings)){console.error(n+' findings missing');process.exit(1)}console.log(n+' findings: '+d.findings.length+'; status: '+d.status);if(d.findings.length!==0)process.exit(1)"
+          expected_exit_code: 0
+      - type: run-command
+        config:
+          command: >-
+            node -e "const n='compliance';const d=JSON.parse(require('fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.[n];if(!Array.isArray(d?.findings)){console.error(n+' findings missing');process.exit(1)}console.log(n+' findings: '+d.findings.length+'; status: '+d.status);if(d.findings.length<1)process.exit(1)"
+          expected_exit_code: 0
+      - type: run-command
+        config:
+          command: >-
+            node -e "const n='documentQuality';const d=JSON.parse(require('fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.[n];if(!Array.isArray(d?.findings)){console.error(n+' findings missing');process.exit(1)}console.log(n+' findings: '+d.findings.length+'; status: '+d.status);if(d.findings.length!==0)process.exit(1)"
+          expected_exit_code: 0
+      - type: prompt
+        config:
+          evidence: [trajectory, repo]
+          prompt: >-
+            Check the assessment artifacts and response against the rubric.
+            The result should point to the OpenAPI.extension usage location and
+            evaluate whether it violates current TypeSpec/Azure authoring guidance.
+    rubric:
+      - It identifies the specific OpenAPI.extension decorator usage location in the changed TypeSpec source instead of only giving a generic warning.
+     #- It explains why using OpenAPI-specific workaround decorators is discouraged or not recommended in this context, including practical risks.
+      - It recommends a supported TypeSpec/Azure modeling approach instead of OpenAPI.extension.

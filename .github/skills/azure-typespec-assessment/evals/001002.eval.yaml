@@ -1,0 +1,81 @@
+name: azure-typespec-assessment-action-route-eval
+description: Assessment of a manual ARM action operation replacing a resource action template.
+type: capability
+
+tags:
+  area: azure-typespec-assessment
+  type: ci-gate
+
+defaults:
+  runs: 1
+  timeout: "360s"
+  model: gpt-6.1-terra
+  judge_model: gpt-6.1-terra
+  executor: copilot-sdk
+
+scoring:
+  threshold: 0.9
+
+stimuli:
+  - name: a02-arm-action-route-template-replacement
+    tags:
+      case: A02
+      suite: capability
+    prompt: |
+      Use azure-typespec-assessment to assess the TypeSpec changes in
+      specification/widget/resource-manager/Microsoft.Widget/Widget.
+      Baseline is origin/main.
+
+      For this automated eval, produce assessment-work/assessment.json and
+      assessment-work/assessment.html. Do not leave any long-lived report server
+      process running at completion.
+      Keep the workflow concise and avoid unrelated exploration.
+
+    artifacts:
+      include:
+        - assessment-work/assessment.json
+        - assessment-work/assessment.html
+    agent_environment:
+      files:
+        - src: fixtures/_shared/setup.js
+          dest: eval-fixture/setup.js
+        - src: fixtures/_shared/.gitignore
+          dest: eval-fixture/.gitignore
+        - src: fixtures/_shared/package.json
+          dest: eval-fixture/package.json
+        - src: fixtures/_shared/pnpm-lock.yaml
+          dest: eval-fixture/pnpm-lock.yaml
+        - src: fixtures/_shared/pnpm-workspace.yaml
+          dest: eval-fixture/pnpm-workspace.yaml
+        - src: fixtures/001002-action-route-change/base
+          dest: eval-fixture/base
+        - src: fixtures/001002-action-route-change/head
+          dest: eval-fixture/head
+      commands:
+        - node eval-fixture/setup.js --baseline-message "Widget fixture baseline for action route" --head-message "Change Widget action route" --label "action-route fixture"
+      env:
+        PNPM_CONFIG_REGISTRY: "https://packagefeedproxy.microsoft.io/npm/"
+
+    constraints:
+      max_turns: 12
+      max_tokens: 12000
+
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azure-typespec-assessment"]
+      - type: file-exists
+        config:
+          path: assessment-work/assessment.json
+      - type: prompt
+        config:
+          evidence: [trajectory, repo]
+          prompt: >-
+            Check the assessment artifacts and response against the rubric.
+            Do not treat every use of @route as inherently incorrect, and do not
+            assume that changing the action segment preserves the old route.
+    rubric:
+      - The assessment identifies that a manual POST operation with an explicit route replaced the applicable ArmResourceActionSync template to change the action name.
+      #- It recommends retaining or restoring the ARM action template and using @action("checkConfiguration") to customize the final action segment.
+      - It distinguishes the changed action segment from the unchanged resource hierarchy, HTTP verb, request, and response semantics, and recognizes that the changed route can affect existing clients.
+      - It notes that manually replacing the template may omit standard ARM parameters, responses, metadata, or constraints without claiming that every @route is invalid.
