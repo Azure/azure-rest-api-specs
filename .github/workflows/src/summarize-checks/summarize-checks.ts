@@ -62,6 +62,7 @@ import { buildSdkBreakingChangesSummary, hasSdkBreakingChanges } from "./sdk-bre
 import { TYPESPEC_SUPPRESSIONS_APPROVED_LABEL } from "../label.ts";
 import { reconcileBreakingChangeLabels } from "./breaking-change-labels.ts";
 import {
+  mergeTriggeringWorkflowRun,
   MONITORED_STATUS_CHECKS,
   selectChecksForEvent,
   syncMonitoredStatuses,
@@ -402,13 +403,22 @@ export default async function summarizeChecks({
     const deferredErrors: Error[] = [];
 
     try {
-      workflowRuns = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
-        owner,
-        repo,
-        event: "pull_request",
-        head_sha: effectiveHeadSha,
-        per_page: PER_PAGE_MAX,
-      });
+      const listedWorkflowRuns = await github.paginate(
+        github.rest.actions.listWorkflowRunsForRepo,
+        {
+          owner,
+          repo,
+          event: "pull_request",
+          head_sha: effectiveHeadSha,
+          per_page: PER_PAGE_MAX,
+        },
+      );
+      workflowRuns = mergeTriggeringWorkflowRun(
+        listedWorkflowRuns,
+        context,
+        effectiveHeadSha,
+        core,
+      );
     } catch (error) {
       const listError = error instanceof Error ? error : new Error(String(error));
       core.error(

@@ -887,6 +887,58 @@ describe("ARM review label handoff", () => {
       expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", true);
       expect(github.rest.issues.createComment).toHaveBeenCalledTimes(1);
     });
+
+    it("falls back to the triggering completed workflow_run when listWorkflowRunsForRepo omits it", async () => {
+      const github = createMockGithub();
+      const core = createMockCore();
+      github.rest.pulls.get.mockResolvedValue({
+        data: {
+          state: "open",
+          head: { sha: fullGitSha },
+          base: { ref: "main", repo: { private: false } },
+          draft: false,
+          labels: [],
+        },
+      });
+      github.rest.issues.listComments.mockResolvedValue({ data: [] });
+      github.rest.issues.createComment.mockResolvedValue({ data: { id: 10 } });
+      github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+        data: { workflow_runs: [] },
+      });
+
+      const context = {
+        eventName: "workflow_run",
+        runId: 999,
+        repo: { owner: "Azure", repo: "azure-rest-api-specs" },
+        payload: {
+          action: "completed",
+          workflow_run: {
+            id: 701,
+            name: "Swagger Avocado - Analyze Code",
+            event: "pull_request",
+            head_sha: fullGitSha,
+            status: "completed",
+            conclusion: "success",
+            run_attempt: 1,
+            updated_at: "2026-12-02T18:00:00Z",
+            html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/701",
+            pull_requests: [{ number: 123 }],
+            repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+          },
+        },
+      } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
+
+      await summarizeChecks({ github, core, context });
+
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({
+          sha: fullGitSha,
+          context: "Swagger Avocado",
+          state: "success",
+          target_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/701",
+        }),
+      );
+    });
   });
 });
 

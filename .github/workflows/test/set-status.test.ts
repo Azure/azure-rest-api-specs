@@ -4,6 +4,7 @@ import { fullGitSha } from "../../shared/test/examples.ts";
 import {
   findLatestWorkflowRun,
   matchesWorkflowName,
+  mergeTriggeringWorkflowRun,
   MONITORED_STATUS_CHECKS,
   selectChecksForEvent,
   syncMonitoredStatuses,
@@ -504,5 +505,147 @@ describe("syncMonitoredStatuses", () => {
       context: "Swagger ModelValidation",
       target_url: "https://test.com/actions/runs/888/job/1002?pr=123",
     });
+  });
+});
+
+describe("mergeTriggeringWorkflowRun", () => {
+  type Runs = Parameters<typeof mergeTriggeringWorkflowRun>[0];
+
+  function createCompletedRunContext(overrides: Record<string, unknown> = {}) {
+    return Object.assign(createMockContext(), {
+      eventName: "workflow_run",
+      payload: {
+        action: "completed",
+        workflow_run: {
+          id: 456,
+          name: "Swagger Avocado - Analyze Code",
+          event: "pull_request",
+          head_sha: fullGitSha,
+          status: CheckStatus.COMPLETED,
+          conclusion: CheckConclusion.SUCCESS,
+          run_attempt: 1,
+          updated_at: "2026-12-02T18:00:00Z",
+          html_url: "https://test.com/actions/runs/456",
+          ...overrides,
+        },
+      },
+    });
+  }
+
+  it("appends the triggering completed pull_request run when the runs list omits it", () => {
+    const core = createMockCore();
+    const merged = mergeTriggeringWorkflowRun([], createCompletedRunContext(), fullGitSha, core);
+
+    expect(merged).toHaveLength(1);
+    expect(merged[0]).toMatchObject({
+      id: 456,
+      status: CheckStatus.COMPLETED,
+      conclusion: CheckConclusion.SUCCESS,
+    });
+  });
+
+  it("ignores non-matching events, non-pull_request runs, and stale head SHAs", () => {
+    const core = createMockCore();
+    const otherSha = "1".repeat(40);
+    const existing = [] as Runs;
+
+    expect(
+      mergeTriggeringWorkflowRun(
+        existing,
+        Object.assign(createMockContext(), { eventName: "pull_request_target", payload: {} }),
+        fullGitSha,
+        core,
+      ),
+    ).toBe(existing);
+
+    expect(
+      mergeTriggeringWorkflowRun(
+        existing,
+        createCompletedRunContext({ event: "workflow_dispatch" }),
+        fullGitSha,
+        core,
+      ),
+    ).toBe(existing);
+
+    expect(
+      mergeTriggeringWorkflowRun(
+        existing,
+        createCompletedRunContext({ head_sha: otherSha }),
+        fullGitSha,
+        core,
+      ),
+    ).toBe(existing);
+  });
+
+  it("replaces a stale listed entry for the same run but preserves a newer listed attempt", () => {
+    const core = createMockCore();
+
+    const replacedSameAttempt = mergeTriggeringWorkflowRun(
+      [
+        {
+          id: 456,
+          name: "Swagger Avocado - Analyze Code",
+          status: CheckStatus.IN_PROGRESS,
+          conclusion: null,
+          run_attempt: 1,
+          updated_at: "2026-12-02T17:59:00Z",
+          html_url: "https://test.com/actions/runs/456",
+        },
+      ] as Runs,
+      createCompletedRunContext({ run_attempt: 1 }),
+      fullGitSha,
+      core,
+    );
+    expect(replacedSameAttempt).toHaveLength(1);
+    expect(replacedSameAttempt[0]).toMatchObject({
+      id: 456,
+      status: CheckStatus.COMPLETED,
+      conclusion: CheckConclusion.SUCCESS,
+    });
+
+    const keptNewerAttempt = mergeTriggeringWorkflowRun(
+      [
+        {
+          id: 456,
+          name: "Swagger Avocado - Analyze Code",
+          status: CheckStatus.IN_PROGRESS,
+          conclusion: null,
+          run_attempt: 2,
+          updated_at: "2026-12-02T18:01:00Z",
+          html_url: "https://test.com/actions/runs/456",
+        },
+      ] as Runs,
+      createCompletedRunContext({ run_attempt: 1 }),
+      fullGitSha,
+      core,
+    );
+    expect(keptNewerAttempt).toHaveLength(1);
+    expect(keptNewerAttempt[0]).toMatchObject({
+      id: 456,
+      status: CheckStatus.IN_PROGRESS,
+      run_attempt: 2,
+    });
+  });
+
+  it("keeps distinct newer runs intact so findLatestWorkflowRun prefers them", () => {
+    const core = createMockCore();
+    const merged = mergeTriggeringWorkflowRun(
+      [
+        {
+          id: 457,
+          name: "Swagger Avocado - Analyze Code",
+          status: CheckStatus.IN_PROGRESS,
+          conclusion: null,
+          run_attempt: 1,
+          updated_at: "2026-12-02T18:01:00Z",
+          html_url: "https://test.com/actions/runs/457",
+        },
+      ] as Runs,
+      createCompletedRunContext(),
+      fullGitSha,
+      core,
+    );
+
+    expect(findLatestWorkflowRun(merged, "Swagger Avocado - Analyze Code")?.id).toBe(457);
   });
 });

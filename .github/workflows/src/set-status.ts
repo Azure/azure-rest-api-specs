@@ -114,6 +114,63 @@ export function findLatestWorkflowRun<T extends { name?: string | null; updated_
 }
 
 /**
+ * Merges the triggering `workflow_run:completed` payload into the listed `pull_request` workflow
+ * runs when GitHub's list API omits it or still reports an older/incomplete state for the same run.
+ * Keeps any listed entry that represents a newer rerun attempt.
+ */
+export function mergeTriggeringWorkflowRun(
+  workflowRuns: WorkflowRuns,
+  context: Pick<Context, "eventName" | "payload">,
+  headSha: string,
+  core: Core,
+): WorkflowRuns {
+  if (context.eventName !== "workflow_run" || context.payload.action !== "completed") {
+    return workflowRuns;
+  }
+
+  const triggeringRun = (context.payload as WebhookEvent<"workflow-run", "completed">).workflow_run;
+  if (
+    !triggeringRun ||
+    triggeringRun.event !== "pull_request" ||
+    triggeringRun.head_sha !== headSha ||
+    triggeringRun.status !== CheckStatus.COMPLETED
+  ) {
+    return workflowRuns;
+  }
+
+  // Webhook payloads include all fields consumed by status sync and feedback reconciliation,
+  // though Octokit's webhook and REST schemas differ on unrelated optional fields.
+  const runFromEvent = triggeringRun as unknown as WorkflowRuns[number];
+  const merged = [...workflowRuns];
+  const index = merged.findIndex((run) => run.id === runFromEvent.id);
+
+  if (index === -1) {
+    core.info(
+      `Using triggering workflow run ${runFromEvent.id} (attempt ${runFromEvent.run_attempt ?? "unknown"}) because it was omitted from the runs list.`,
+    );
+    merged.push(runFromEvent);
+    return merged;
+  }
+
+  const listedRun = merged[index];
+  const triggeringAttempt = runFromEvent.run_attempt;
+  const listedAttempt = listedRun.run_attempt;
+  if (
+    triggeringAttempt !== undefined &&
+    listedAttempt !== undefined &&
+    (triggeringAttempt > listedAttempt ||
+      (triggeringAttempt === listedAttempt && listedRun.status !== CheckStatus.COMPLETED))
+  ) {
+    core.info(
+      `Using triggering workflow run ${runFromEvent.id} (attempt ${triggeringAttempt}) because the listed run was stale.`,
+    );
+    merged[index] = runFromEvent;
+  }
+
+  return merged;
+}
+
+/**
  * Selects the monitored checks directly targeted by the triggering event (used to determine
  * retry-safe ARM signoff eligibility without creating dispatch cycles).
  */
