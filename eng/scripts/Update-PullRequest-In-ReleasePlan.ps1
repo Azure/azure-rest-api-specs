@@ -36,8 +36,8 @@ $languageName = $SdkRepoName.replace('azure-sdk-for-', '')
 
 function Test-IsProvisioningEmitter() {
     # Prefer the shared helper from eng/common once it is synced from azure-sdk-tools.
-    if (Get-Command Test-IsProvisioningTypeSpecEmitter -ErrorAction SilentlyContinue) {
-        return Test-IsProvisioningTypeSpecEmitter
+    if (Get-Command IsProvisioningTypeSpecEmitter -ErrorAction SilentlyContinue) {
+        return IsProvisioningTypeSpecEmitter
     }
 
     # Azure DevOps exposes the TypeSpecEmitter pipeline variable as TYPESPECEMITTER, and Linux env names are case-sensitive.
