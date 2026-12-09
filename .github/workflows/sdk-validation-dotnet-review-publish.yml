@@ -28,22 +28,11 @@ jobs:
       should-publish: ${{ steps.resolve-context.outputs.should-publish || 'false' }}
       validated-result-available: ${{ steps.find-context.outputs.validated-result-available || 'false' }}
     steps:
-      - name: Checkout trusted publisher
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          sparse-checkout: |
-            .github
-            eng
-          persist-credentials: false
-
-      - name: Find current-attempt review artifacts
-        id: find-context
+      - name: List review artifacts
+        id: list-artifacts
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
-            const { selectSdkReviewArtifacts } = await import(
-              '${{ github.workspace }}/.github/workflows/src/sdk-validation-dotnet-review-publish-artifacts.ts'
-            );
             const artifacts = await github.paginate(
               github.rest.actions.listWorkflowRunArtifacts,
               {
@@ -53,8 +42,49 @@ jobs:
                 per_page: 100,
               },
             );
+            const reviewArtifacts = artifacts
+              .filter((artifact) =>
+                [
+                  "sdk-review-publication-context-",
+                  "sdk-review-result-workflow-",
+                  "sdk-review-trusted-context-",
+                ].some((prefix) => artifact.name.startsWith(prefix)),
+              )
+              .map(({ expired, name }) => ({ expired, name }));
+            core.setOutput("artifacts", JSON.stringify(reviewArtifacts));
+            core.setOutput(
+              "has-publication-context",
+              reviewArtifacts.some(
+                (artifact) =>
+                  !artifact.expired &&
+                  artifact.name.startsWith("sdk-review-publication-context-"),
+              )
+                ? "true"
+                : "false",
+            );
+
+      - name: Checkout trusted publisher
+        if: steps.list-artifacts.outputs.has-publication-context == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            .github
+            eng
+          persist-credentials: false
+
+      - name: Find current-attempt review artifacts
+        if: steps.list-artifacts.outputs.has-publication-context == 'true'
+        id: find-context
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          REVIEW_ARTIFACTS: ${{ steps.list-artifacts.outputs.artifacts }}
+        with:
+          script: |
+            const { selectSdkReviewArtifacts } = await import(
+              '${{ github.workspace }}/.github/workflows/src/sdk-validation-dotnet-review-publish-artifacts.ts'
+            );
             const selection = selectSdkReviewArtifacts({
-              artifacts,
+              artifacts: JSON.parse(process.env.REVIEW_ARTIFACTS),
               workflowRunAttempt: context.payload.workflow_run.run_attempt,
               workflowRunId: context.payload.workflow_run.id,
             });
