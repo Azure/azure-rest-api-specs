@@ -46020,12 +46020,49 @@ components:
             Defaults to the top-level agent name when omitted. Provide an explicit value only for migration scenarios
             where the running external agent already emits a stable id that differs from the Foundry agent name.
             The resolved value is always echoed on read.
+        protocol_versions:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProtocolVersionRecord'
+          description: |-
+            The invocation protocols and versions exposed through the Foundry agent endpoint. Required when `invocation`
+            is configured. Use `responses` with version `v0.1.1` or `invocations` with version `2.0.0`.
+          examples:
+            - - protocol: invocations
+                version: 2.0.0
+        invocation:
+          $ref: '#/components/schemas/ExternalAgentInvocationConfiguration'
+          description: |-
+            Optional configuration that allows Foundry to invoke the external agent. When omitted, the agent is
+            registered for trace-based experiences only and Foundry never calls it.
       allOf:
         - $ref: '#/components/schemas/AgentDefinition'
       description: |-
         The external agent definition. Represents a third-party agent hosted outside Foundry (for example, on GCP or AWS).
-        Registration is metadata-only: Foundry records the agent definition to light up observability experiences (traces, evaluations)
-        over customer-emitted OpenTelemetry data.
+        Foundry records the agent definition to light up observability experiences (traces, evaluations)
+        over customer-emitted OpenTelemetry data. When `invocation` is provided, Foundry can also call the agent's
+        endpoint, for example to run evaluations against it. Declared `protocol_versions` select the hosted-agent
+        ingress contracts exposed by Foundry. External agents do not use Foundry-managed sessions, and Foundry
+        never hosts the external runtime.
+    ExternalAgentInvocationConfiguration:
+      type: object
+      required:
+        - connection_id
+      properties:
+        connection_id:
+          type: string
+          description: |-
+            The id (or name) of the Foundry project connection that holds the endpoint URL, additional headers,
+            and authentication settings. Credentials are never part of the agent definition. A connection can be
+            shared by multiple external agents.
+        request_body_schema:
+          type: object
+          additionalProperties: {}
+          description: |-
+            The JSON Schema for the request body accepted by the external endpoint when `protocol_versions` declares
+            the `invocations` protocol. Required when `invocations` is declared. The schema is also exposed through
+            the agent's Invocations OpenAPI discovery route.
+      description: Configuration that allows Foundry to invoke an external agent endpoint.
     FabricDataAgentToolCall:
       type: object
       required:
