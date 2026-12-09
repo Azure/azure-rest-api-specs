@@ -2583,6 +2583,7 @@ paths:
             messages are exchanged peer-to-peer over the WebRTC data channel.
           schema:
             $ref: '#/components/schemas/VoiceAgentTransport'
+            default: websocket
           explode: false
         - name: store
           in: query
@@ -3632,14 +3633,6 @@ paths:
       summary: List Live voice agent conversations
       description: Lists stored Live conversations for this agent, including sessions stored via an override.
       parameters:
-        - name: Foundry-Features
-          in: header
-          required: true
-          description: A feature flag opt-in required when using preview operations or modifying persisted preview resources.
-          schema:
-            type: string
-            enum:
-              - VoiceAgents=V1Preview
         - name: agent_name
           in: path
           required: true
@@ -3733,23 +3726,12 @@ paths:
                 $ref: '#/components/schemas/ApiErrorResponse'
       tags:
         - Agent Live Conversations
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
   /agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}:
     get:
       operationId: AgentEndpointLiveConversations_getLiveAgentConversation
       summary: Get a Live voice agent conversation
       description: Gets a stored Live conversation; fetch items separately. Returns 404 if absent or not stored.
       parameters:
-        - name: Foundry-Features
-          in: header
-          required: true
-          description: A feature flag opt-in required when using preview operations or modifying persisted preview resources.
-          schema:
-            type: string
-            enum:
-              - VoiceAgents=V1Preview
         - name: agent_name
           in: path
           required: true
@@ -3790,22 +3772,11 @@ paths:
                 $ref: '#/components/schemas/ApiErrorResponse'
       tags:
         - Agent Live Conversations
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     delete:
       operationId: AgentEndpointLiveConversations_deleteLiveAgentConversation
       summary: Delete a Live voice agent conversation
       description: Deletes the stored conversation and its items/audio, without closing the Live session.
       parameters:
-        - name: Foundry-Features
-          in: header
-          required: true
-          description: A feature flag opt-in required when using preview operations or modifying persisted preview resources.
-          schema:
-            type: string
-            enum:
-              - VoiceAgents=V1Preview
         - name: agent_name
           in: path
           required: true
@@ -3842,23 +3813,12 @@ paths:
                 $ref: '#/components/schemas/ApiErrorResponse'
       tags:
         - Agent Live Conversations
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
   /agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/audio:
     get:
       operationId: AgentEndpointLiveConversations_getLiveAgentConversationAudio
       summary: Get a Live conversation's merged recording metadata
       description: Gets merged stereo recording metadata (user left, assistant right). BYOS uses unsigned blob_uri. Returns 404 for no audio, or 409 recording_not_ready/recording_unavailable for pending/failed finalization; pending responses may include Retry-After.
       parameters:
-        - name: Foundry-Features
-          in: header
-          required: true
-          description: A feature flag opt-in required when using preview operations or modifying persisted preview resources.
-          schema:
-            type: string
-            enum:
-              - VoiceAgents=V1Preview
         - name: agent_name
           in: path
           required: true
@@ -3899,23 +3859,12 @@ paths:
                 $ref: '#/components/schemas/ApiErrorResponse'
       tags:
         - Agent Live Conversations
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
   /agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/audio/content:
     get:
       operationId: AgentEndpointLiveConversations_getLiveAgentConversationAudioContent
       summary: Stream a Live conversation's merged recording
       description: Streams the merged stereo WAV. BYOS returns 409; use blob_uri. Returns 404 for no audio, or 409 recording_not_ready/recording_unavailable for pending/failed finalization.
       parameters:
-        - name: Foundry-Features
-          in: header
-          required: true
-          description: A feature flag opt-in required when using preview operations or modifying persisted preview resources.
-          schema:
-            type: string
-            enum:
-              - VoiceAgents=V1Preview
         - name: agent_name
           in: path
           required: true
@@ -3956,23 +3905,12 @@ paths:
                 $ref: '#/components/schemas/ApiErrorResponse'
       tags:
         - Agent Live Conversations
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
   /agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/items:
     get:
       operationId: AgentEndpointLiveConversations_listLiveAgentConversationItems
       summary: List items in a Live voice agent conversation
       description: Lists stored speech and delegation items in order; cursors use item IDs. Returns 404 if the conversation is absent or not stored.
       parameters:
-        - name: Foundry-Features
-          in: header
-          required: true
-          description: A feature flag opt-in required when using preview operations or modifying persisted preview resources.
-          schema:
-            type: string
-            enum:
-              - VoiceAgents=V1Preview
         - name: agent_name
           in: path
           required: true
@@ -4072,23 +4010,12 @@ paths:
                 $ref: '#/components/schemas/ApiErrorResponse'
       tags:
         - Agent Live Conversations
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
   /agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/items/{item_id}:
     get:
       operationId: AgentEndpointLiveConversations_getLiveAgentConversationItem
       summary: Get a Live voice agent conversation item
       description: Gets a stored item by ID. Returns 404 if the item or conversation is absent.
       parameters:
-        - name: Foundry-Features
-          in: header
-          required: true
-          description: A feature flag opt-in required when using preview operations or modifying persisted preview resources.
-          schema:
-            type: string
-            enum:
-              - VoiceAgents=V1Preview
         - name: agent_name
           in: path
           required: true
@@ -4135,23 +4062,12 @@ paths:
                 $ref: '#/components/schemas/ApiErrorResponse'
       tags:
         - Agent Live Conversations
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
   /agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/items/{item_id}/audio:
     get:
       operationId: AgentEndpointLiveConversations_getLiveAgentConversationAudioItem
       summary: Get a Live conversation item's audio metadata
       description: Gets captured speech-audio metadata. BYOS uses unsigned blob_uri. Returns 404 for missing audio, conversations not stored, or delegation items.
       parameters:
-        - name: Foundry-Features
-          in: header
-          required: true
-          description: A feature flag opt-in required when using preview operations or modifying persisted preview resources.
-          schema:
-            type: string
-            enum:
-              - VoiceAgents=V1Preview
         - name: agent_name
           in: path
           required: true
@@ -4198,23 +4114,12 @@ paths:
                 $ref: '#/components/schemas/ApiErrorResponse'
       tags:
         - Agent Live Conversations
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
   /agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/items/{item_id}/audio/content:
     get:
       operationId: AgentEndpointLiveConversations_getLiveAgentConversationAudioItemContent
       summary: Stream a Live conversation item's audio
       description: Streams captured speech as WAV. BYOS returns 409; use blob_uri. Returns 404 for missing audio, conversations not stored, or delegation items.
       parameters:
-        - name: Foundry-Features
-          in: header
-          required: true
-          description: A feature flag opt-in required when using preview operations or modifying persisted preview resources.
-          schema:
-            type: string
-            enum:
-              - VoiceAgents=V1Preview
         - name: agent_name
           in: path
           required: true
@@ -4261,21 +4166,23 @@ paths:
                 $ref: '#/components/schemas/ApiErrorResponse'
       tags:
         - Agent Live Conversations
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
   /agents/{agent_name}/endpoint/protocols/voice/live/sessions:
     get:
       operationId: VoiceAgentLiveWebSocket_connectLiveVoiceAgent
       summary: Connect to a GPT Live voice agent
       description: |-
-        Opens a Live session. Foundry sends session.start; clients wait for session.started.
+        Opens a Live session from the agent definition; clients wait for session.started.
+        With transport=webrtc, clients first send rtc.call.sdp.create and receive rtc.call.sdp.created.
+        With an avatar, session.avatar.configured comes first (after rtc.call.sdp.created); clients answer with
+        session.avatar.connect before any other event, and session.started follows once the avatar is connected.
         Do not negotiate the realtime WebSocket subprotocol on this route.
         session.update changes backend settings, not the Foundry delegation target.
         Foundry translates validated [thinking]/[commentary] sections into session.thinking.append/
         session.commentary.append; permitted backend events use response.event.
         Credentials and private reasoning are not forwarded.
         response.item.create and response.create are Responses-delegation-only commands.
+        The `VoiceAgents=V1Preview` opt-in is required only when the agent's definition uses a preview feature: an
+        avatar, or input noise reduction or echo cancellation.
       parameters:
         - name: Foundry-Features
           in: header
@@ -4294,7 +4201,7 @@ paths:
         - name: foundry_features
           in: query
           required: false
-          description: Query alternative to the Foundry-Features opt-in header.
+          description: Query alternative to the Foundry-Features opt-in header, required when the agent uses a preview feature.
           schema:
             type: string
             enum:
@@ -4321,6 +4228,17 @@ paths:
           schema:
             type: boolean
           explode: false
+        - name: transport
+          in: query
+          required: false
+          description: |-
+            Selects how audio is exchanged. With `webrtc`, audio is WebRTC media and this WebSocket carries the SDP
+            exchange and all other Live events: send one `rtc.call.sdp.create` with an audio-only offer as the first
+            message, without a data channel. A failed negotiation sends an `error` with code `webrtc_negotiation_failed`.
+          schema:
+            $ref: '#/components/schemas/VoiceAgentTransport'
+            default: websocket
+          explode: false
         - name: api-version
           in: query
           required: true
@@ -4345,6 +4263,9 @@ paths:
                 $ref: '#/components/schemas/ApiErrorResponse'
       tags:
         - Voice Agent Live WebSocket
+      x-ms-foundry-meta:
+        conditional_previews:
+          - VoiceAgents=V1Preview
   /agents/{agent_name}/endpoint/protocols/voice_conversation_engine:
     get:
       operationId: AgentVoiceConversationEngine_connectEndpointVoiceConversationEngine
@@ -40353,6 +40274,25 @@ components:
       enum:
         - session.avatar.connect
         - rtc.call.sdp.create
+    Azure.AI.ProjectsInternal.VoiceAgentLiveClientEventTypeExtension:
+      type: string
+      enum:
+        - rtc.call.sdp.create
+        - session.avatar.connect
+      x-ms-foundry-meta:
+        conditional_previews:
+          - VoiceAgents=V1Preview
+    Azure.AI.ProjectsInternal.VoiceAgentLiveServerEventTypeExtension:
+      type: string
+      enum:
+        - rtc.call.sdp.created
+        - session.avatar.configured
+        - session.avatar.connecting
+        - session.avatar.switch_to_speaking
+        - session.avatar.switch_to_idle
+      x-ms-foundry-meta:
+        conditional_previews:
+          - VoiceAgents=V1Preview
     Azure.AI.ProjectsInternal.VoiceAgentServerEventTypeExtension:
       type: string
       enum:
@@ -65698,9 +65638,6 @@ components:
       x-oaiMeta:
         example:
           type: session.started
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveAllowedToolsChoiceParam:
       type: object
       required:
@@ -65737,9 +65674,6 @@ components:
           anyOf:
             - $ref: '#/components/schemas/OpenAI.LiveToolChoiceValueEnum'
             - type: 'null'
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveApplyPatchToolInputParam:
       type: object
       required:
@@ -65751,9 +65685,6 @@ components:
             - apply_patch
           x-stainless-const: true
           default: apply_patch
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveAudioFormat:
       type: object
       required:
@@ -65768,9 +65699,6 @@ components:
           audio/pcmu: '#/components/schemas/OpenAI.LiveSessionAudioFormatPCMUParam'
           audio/pcma: '#/components/schemas/OpenAI.LiveSessionAudioFormatPCMAParam'
       description: Audio encoding and sample rate for audio sent and received over a Live WebSocket connection. WebRTC and SIP negotiate their media format separately.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveAudioFormatType:
       anyOf:
         - type: string
@@ -65779,9 +65707,6 @@ components:
             - audio/pcm
             - audio/pcmu
             - audio/pcma
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveClientConfigParam:
       type: object
       required:
@@ -65791,9 +65716,6 @@ components:
           $ref: '#/components/schemas/OpenAI.LiveDataChannelConfigParam'
           description: Client and server event permissions for the WebRTC frontend data channel.
       description: Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session. Trusted sideband connections are unaffected.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveClientEvent:
       type: object
       required:
@@ -65804,6 +65726,7 @@ components:
       discriminator:
         propertyName: type
         mapping:
+          session.avatar.connect: '#/components/schemas/VoiceAgentLiveClientEventSessionAvatarConnect'
           session.start: '#/components/schemas/OpenAI.LiveSessionStartEvent'
           session.update: '#/components/schemas/OpenAI.LiveClientEventLiveSessionUpdateParam'
           session.input_audio.append: '#/components/schemas/OpenAI.LiveClientEventLiveInputAudioAppendEvent'
@@ -65819,10 +65742,8 @@ components:
           response.item.create: '#/components/schemas/OpenAI.LiveClientEventLiveResponseItemCreateParam'
           response.create: '#/components/schemas/OpenAI.LiveClientEventLiveResponseCreateParam'
           session.close: '#/components/schemas/OpenAI.LiveClientEventLiveSessionCloseParam'
+          rtc.call.sdp.create: '#/components/schemas/VoiceAgentLiveClientEventRtcCallSdpCreate'
       description: Client events for Live. Initialize a primary WebSocket with session.start and wait for session.started. WebRTC creation already starts the session. Audio append is primary WebSocket-only. See the [Live prompting guide](https://developers.openai.com/api/docs/guides/live-prompting) before writing frontend instructions and delegation policies.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveClientEventLiveCommentaryAppendParam:
       type: object
       required:
@@ -65857,9 +65778,6 @@ components:
           event_id: evt_commentary_001
           delegation_id: del_abc123
           content: There is an outdoor table for two at 7 PM. Ask whether to reserve it.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveClientEventLiveDecisionCreateParam:
       type: object
       required:
@@ -65883,9 +65801,6 @@ components:
         example:
           type: decision.create
           event_id: decision_1
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveClientEventLiveDecisionItemCreateParam:
       type: object
       required:
@@ -65917,9 +65832,6 @@ components:
             content:
               - type: input_text
                 text: Wikipedia is open.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveClientEventLiveDecisionItemDeleteParam:
       type: object
       required:
@@ -65947,9 +65859,6 @@ components:
           type: decision.item.delete
           event_id: remove_browser_1
           item_id: msg_browser_1
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveClientEventLiveInputAudioAppendEvent:
       type: object
       required:
@@ -65978,9 +65887,6 @@ components:
         example:
           type: session.input_audio.append
           audio: AACAAIAAAIAAAP9/AIAAgA==
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveClientEventLiveInputAudioMuteParam:
       type: object
       required:
@@ -66004,9 +65910,6 @@ components:
         example:
           type: session.input_audio.mute
           event_id: evt_mute_001
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveClientEventLiveInputAudioUnmuteParam:
       type: object
       required:
@@ -66030,9 +65933,6 @@ components:
         example:
           type: session.input_audio.unmute
           event_id: evt_unmute_001
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveClientEventLiveInstructionsAppendParam:
       type: object
       required:
@@ -66067,9 +65967,6 @@ components:
           event_id: evt_instructions_001
           delegation_id: null
           content: The caller prefers outdoor seating.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveClientEventLiveOutputAudioFixturePlayParam:
       type: object
       required:
@@ -66099,9 +65996,6 @@ components:
           type: session.output_audio.fixture.play
           event_id: evt_play_001
           audio: AAAAAA==
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveClientEventLiveResponseCreateParam:
       type: object
       required:
@@ -66125,9 +66019,6 @@ components:
         example:
           type: response.create
           event_id: evt_response_001
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveClientEventLiveResponseItemCreateParam:
       type: object
       required:
@@ -66161,9 +66052,6 @@ components:
             content:
               - type: input_text
                 text: Please check for a table for two at 7 PM.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveClientEventLiveSessionCloseParam:
       type: object
       required:
@@ -66187,9 +66075,6 @@ components:
         example:
           type: session.close
           event_id: evt_close_001
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveClientEventLiveSessionUpdateParam:
       type: object
       required:
@@ -66223,9 +66108,6 @@ components:
               responses:
                 instructions: Check restaurant availability. Ask before confirming a booking.
                 max_output_tokens: 1024
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveClientEventLiveThinkingAppendParam:
       type: object
       required:
@@ -66260,9 +66142,6 @@ components:
           event_id: evt_thinking_001
           delegation_id: del_abc123
           content: Checking availability for two guests at 7 PM.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveClientEventType:
       anyOf:
         - type: string
@@ -66283,9 +66162,7 @@ components:
             - response.item.create
             - response.create
             - session.close
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
+        - $ref: '#/components/schemas/Azure.AI.ProjectsInternal.VoiceAgentLiveClientEventTypeExtension'
     OpenAI.LiveCodeInterpreterToolInputParam:
       type: object
       required:
@@ -66297,9 +66174,6 @@ components:
             - code_interpreter
           x-stainless-const: true
           default: code_interpreter
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveComputerToolInputParam:
       type: object
       required:
@@ -66311,9 +66185,6 @@ components:
             - computer
           x-stainless-const: true
           default: computer
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveContainerMemoryLimit:
       type: string
       enum:
@@ -66321,9 +66192,6 @@ components:
         - 4g
         - 16g
         - 64g
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveContainerNetworkPolicyDisabledParam:
       type: object
       required:
@@ -66336,9 +66204,6 @@ components:
           description: Disable outbound network access. Always `disabled`.
           x-stainless-const: true
           default: disabled
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveContainerReferenceParam:
       type: object
       required:
@@ -66355,9 +66220,6 @@ components:
         container_id:
           type: string
           description: The ID of the referenced container.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveContextWindowUsage:
       type: object
       required:
@@ -66367,9 +66229,6 @@ components:
           $ref: '#/components/schemas/OpenAI.numeric'
           description: The latest active context token count divided by the Live model context limit. Can decrease after compaction and may lag between measured audio frames.
       description: The latest measured context-window usage of the Live model. This is separate from billing usage and delegated Responses token usage.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveCustomToolInputParam:
       type: object
       required:
@@ -66381,9 +66240,6 @@ components:
             - custom
           x-stainless-const: true
           default: custom
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveCustomVoiceParam:
       type: object
       required:
@@ -66393,9 +66249,6 @@ components:
           type: string
           minLength: 1
           maxLength: 128
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveDataChannelConfigParam:
       type: object
       properties:
@@ -66420,9 +66273,6 @@ components:
           description: Server events that may be sent to the frontend data channel. Use 'all' to allow every server event; an empty array allows none. Omission preserves the existing allow-all behavior. Responses events use an object with type 'response.event' and a response_event selector.
           default: all
       description: Control which Live events an untrusted WebRTC frontend can send and receive over its data channel. These restrictions do not apply to trusted sideband connections.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveDecisionChoiceParam:
       type: object
       required:
@@ -66480,9 +66330,6 @@ components:
         decision:
           $ref: '#/components/schemas/OpenAI.DecisionResponse'
           description: The native Decision API response, including its model, ordered answers, and token usage.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveDecisionCustomToolCallOutputParam:
       type: object
       required:
@@ -66659,9 +66506,6 @@ components:
           anyOf:
             - $ref: '#/components/schemas/OpenAI.LiveDetailEnum'
             - type: 'null'
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveDecisionInputItemParam:
       type: object
       required:
@@ -66678,9 +66522,6 @@ components:
           custom_tool_call: '#/components/schemas/OpenAI.LiveDecisionCustomToolCallParam'
           custom_tool_call_output: '#/components/schemas/OpenAI.LiveDecisionCustomToolCallOutputParam'
       x-oai-default-discriminator-value: message
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveDecisionInputItemParamMessage:
       type: object
       required:
@@ -66736,9 +66577,6 @@ components:
           type: string
           maxLength: 10485760
           description: The text input to the model.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveDecisionJsonObject:
       type: object
       additionalProperties: {}
@@ -66800,9 +66638,6 @@ components:
           maxItems: 64
           description: Native Decision API questions evaluated together, in order.
       description: Questions evaluated using the current transcript and the session's shared Decision items.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveDecisionScoreLevelParam:
       type: object
       required:
@@ -67009,9 +66844,6 @@ components:
           custom_tool_call: '#/components/schemas/OpenAI.LiveDecisionStoredCustomToolCallParam'
           custom_tool_call_output: '#/components/schemas/OpenAI.LiveDecisionStoredCustomToolCallOutputParam'
       x-oai-default-discriminator-value: message
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveDecisionStoredInputItemParamMessage:
       type: object
       required:
@@ -67054,9 +66886,6 @@ components:
         decisions:
           $ref: '#/components/schemas/OpenAI.LiveDecisionQuestionsInputParam'
           description: Questions evaluated using the current transcript and the session's shared Decision items.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveDecisionsDelegationUpdateParam:
       type: object
       required:
@@ -67076,9 +66905,6 @@ components:
           $ref: '#/components/schemas/OpenAI.LiveDecisionsSettingsUpdateParam'
       allOf:
         - $ref: '#/components/schemas/OpenAI.LiveSessionUpdateParamsDelegation'
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveDecisionsSettingsInputParam:
       type: object
       required:
@@ -67095,9 +66921,6 @@ components:
         model:
           type: string
           minLength: 1
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveDecisionsSettingsUpdateParam:
       type: object
       properties:
@@ -67111,9 +66934,6 @@ components:
           minItems: 1
           maxItems: 64
           description: Native Decision API questions evaluated together, in order.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveDelegationReasoningInputParam:
       type: object
       properties:
@@ -67126,9 +66946,6 @@ components:
             - $ref: '#/components/schemas/OpenAI.LiveReasoningSummary'
             - type: 'null'
       description: Reasoning options for Responses requests made on behalf of the Live session.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveDelegationTextInputParam:
       type: object
       properties:
@@ -67137,9 +66954,6 @@ components:
             - $ref: '#/components/schemas/OpenAI.LiveTextVerbosity'
             - type: 'null'
       description: Text generation options for the Live session’s Responses backend.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveDetailEnum:
       type: string
       enum:
@@ -67147,9 +66961,6 @@ components:
         - high
         - auto
         - original
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveFileSearchToolInputParam:
       type: object
       required:
@@ -67161,9 +66972,6 @@ components:
             - file_search
           x-stainless-const: true
           default: file_search
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveFunctionCallItemStatus:
       type: string
       enum:
@@ -67186,9 +66994,6 @@ components:
         name:
           type: string
           description: The name of the function tool to call.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveFunctionToolInputParam:
       type: object
       required:
@@ -67219,9 +67024,6 @@ components:
             - type: boolean
             - type: 'null'
       description: A function tool available to the Responses backend when the Live model delegates a task.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveHostedShellContainerAutoParam:
       type: object
       required:
@@ -67257,9 +67059,6 @@ components:
                   - $ref: '#/components/schemas/OpenAI.LiveSkillReferenceParam'
                   - $ref: '#/components/schemas/OpenAI.LiveInlineSkillParam'
             - type: 'null'
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveHostedShellNetworkPolicyAllowlistParam:
       type: object
       required:
@@ -67279,9 +67078,6 @@ components:
             type: string
           minItems: 1
           description: A list of allowed domains when type is `allowlist`.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveHostedShellToolInputParam:
       type: object
       required:
@@ -67300,9 +67096,6 @@ components:
             - $ref: '#/components/schemas/OpenAI.LiveLocalEnvironmentParam'
             - type: 'null'
       description: A Responses shell tool. Use a hosted container or return local shell results with response.item.create. Domain secrets are not supported.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveImageGenerationToolInputParam:
       type: object
       required:
@@ -67314,9 +67107,6 @@ components:
             - image_generation
           x-stainless-const: true
           default: image_generation
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveInitialAssistantMessageItemParam:
       type: object
       required:
@@ -67356,9 +67146,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/OpenAI.LiveInitialItem'
       description: An assistant message included in the initial text history of a Live session.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveInitialDeveloperMessageItemParam:
       type: object
       required:
@@ -67396,9 +67183,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/OpenAI.LiveInitialItem'
       description: A developer message included in the initial text history of a Live session.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveInitialInputTextContentPartParam:
       type: object
       required:
@@ -67415,9 +67199,6 @@ components:
           type: string
           description: The message text to include in the Live session’s initial conversation history.
       description: Text supplied in a developer or user message when starting a Live session.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveInitialItem:
       type: object
       required:
@@ -67432,9 +67213,6 @@ components:
           user: '#/components/schemas/OpenAI.LiveInitialUserMessageItemParam'
           assistant: '#/components/schemas/OpenAI.LiveInitialAssistantMessageItemParam'
       description: A developer, user, or assistant message supplied as text history before the Live session starts.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveInitialItemType:
       anyOf:
         - type: string
@@ -67443,17 +67221,11 @@ components:
             - developer
             - user
             - assistant
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveInitialMessageStatus:
       type: string
       enum:
         - incomplete
         - completed
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveInitialOutputTextContentPartParam:
       type: object
       required:
@@ -67471,9 +67243,6 @@ components:
           type: string
           description: The message text to include in the Live session’s initial conversation history.
       description: Assistant output text supplied as conversation history when starting a Live session.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveInitialSessionAudioOutputParam:
       type: object
       properties:
@@ -67523,9 +67292,6 @@ components:
             - $ref: '#/components/schemas/OpenAI.LiveCustomVoiceParam'
           description: The voice used for Live speech, as a built-in voice name or a custom voice object containing its ID. Defaults to `marin` and cannot change after startup.
       description: Settings for speech generated by the Live model. Choose the voice before starting the session.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveInitialSessionAudioParam:
       type: object
       properties:
@@ -67536,9 +67302,6 @@ components:
           $ref: '#/components/schemas/OpenAI.LiveInitialSessionAudioOutputParam'
           description: The voice used for speech generated by the Live model.
       description: Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP negotiate their media format. Voice and format are immutable after startup.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveInitialTextContentPartParam:
       type: object
       required:
@@ -67555,9 +67318,6 @@ components:
           type: string
           description: The message text to include in the Live session’s initial conversation history.
       description: Assistant text supplied as conversation history when starting a Live session.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveInitialUserMessageItemParam:
       type: object
       required:
@@ -67595,9 +67355,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/OpenAI.LiveInitialItem'
       description: A user message included in the initial text history of a Live session.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveInlineSkillParam:
       type: object
       required:
@@ -67622,9 +67379,6 @@ components:
         source:
           $ref: '#/components/schemas/OpenAI.LiveInlineSkillSourceParam'
           description: Inline skill payload
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveInlineSkillSourceParam:
       type: object
       required:
@@ -67652,9 +67406,6 @@ components:
           maxLength: 70254592
           description: Base64-encoded skill zip bundle.
       description: Inline skill payload
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveInputAudioAppend:
       type: object
       required:
@@ -67677,9 +67428,6 @@ components:
         example:
           type: session.input_audio.append
           audio: AACAAIAAAIAAAP9/AIAAgA==
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveLiveError:
       type: object
       required:
@@ -67703,9 +67451,6 @@ components:
           type: string
           description: The event_id of the client command that caused the error, when supplied.
       description: Details of an error encountered by the Live session, including the affected parameter or client command when available.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveLocalEnvironmentParam:
       type: object
       required:
@@ -67724,9 +67469,6 @@ components:
               items:
                 $ref: '#/components/schemas/OpenAI.LiveLocalSkillParam'
             - type: 'null'
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveLocalSkillParam:
       type: object
       required:
@@ -67743,9 +67485,6 @@ components:
         path:
           type: string
           description: The path to the directory containing the skill.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveMCPToolChoiceParam:
       type: object
       required:
@@ -67766,9 +67505,6 @@ components:
           anyOf:
             - type: string
             - type: 'null'
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveMCPToolInputParam:
       type: object
       required:
@@ -67780,9 +67516,6 @@ components:
             - mcp
           x-stainless-const: true
           default: mcp
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveNamespaceToolInputParam:
       type: object
       required:
@@ -67794,9 +67527,6 @@ components:
             - namespace
           x-stainless-const: true
           default: namespace
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveOutputAudioDelta:
       type: object
       required:
@@ -67827,9 +67557,6 @@ components:
           delta: AACAAIAAAIAAAP9/AIAAgA==
           start_ms: 1000
           end_ms: 1200
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveProgrammaticToolInputParam:
       type: object
       required:
@@ -67841,9 +67568,6 @@ components:
             - programmatic_tool_calling
           x-stainless-const: true
           default: programmatic_tool_calling
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveReasoningEffort:
       type: string
       enum:
@@ -67853,18 +67577,12 @@ components:
         - medium
         - high
         - xhigh
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveReasoningSummary:
       type: string
       enum:
         - concise
         - detailed
         - auto
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveResponsesDelegationSettingsInputParam:
       type: object
       required:
@@ -67933,9 +67651,6 @@ components:
             - type: boolean
             - type: 'null'
       description: Model, prompt, and tool settings for tasks delegated by the Live session to a Responses backend.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveResponsesDelegationSettingsUpdateInputParam:
       type: object
       properties:
@@ -68002,9 +67717,6 @@ components:
             - type: boolean
             - type: 'null'
       description: Updates to the Responses backend of an existing Live session. Omitted settings retain their current values.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveResponsesDelegationUpdateParam:
       type: object
       required:
@@ -68027,9 +67739,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/OpenAI.LiveSessionUpdateParamsDelegation'
       description: Update the Responses backend for an existing Live session without changing delegation ownership.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveResponsesServiceTier:
       type: string
       enum:
@@ -68039,9 +67748,6 @@ components:
         - flex
         - priority
         - ultrafast
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEvent:
       type: object
       required:
@@ -68052,6 +67758,10 @@ components:
       discriminator:
         propertyName: type
         mapping:
+          session.avatar.configured: '#/components/schemas/VoiceAgentLiveServerEventSessionAvatarConfigured'
+          session.avatar.connecting: '#/components/schemas/VoiceAgentLiveServerEventSessionAvatarConnecting'
+          session.avatar.switch_to_speaking: '#/components/schemas/VoiceAgentLiveServerEventSessionAvatarSwitchToSpeaking'
+          session.avatar.switch_to_idle: '#/components/schemas/VoiceAgentLiveServerEventSessionAvatarSwitchToIdle'
           session.input_audio.append: '#/components/schemas/OpenAI.LiveInputAudioAppend'
           session.output_audio.delta: '#/components/schemas/OpenAI.LiveOutputAudioDelta'
           session.started: '#/components/schemas/OpenAI.LiveServerEventLiveSessionStarted'
@@ -68079,10 +67789,8 @@ components:
           transport.ringing: '#/components/schemas/OpenAI.LiveServerEventLiveTransportRinging'
           transport.answered: '#/components/schemas/OpenAI.LiveServerEventLiveTransportAnswered'
           transport.failed: '#/components/schemas/OpenAI.LiveServerEventLiveTransportFailed'
+          rtc.call.sdp.created: '#/components/schemas/VoiceAgentLiveServerEventRtcCallSdpCreated'
       description: An event sent by the Live API on a primary WebSocket or sideband connection.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveCommentaryAppended:
       type: object
       required:
@@ -68120,9 +67828,6 @@ components:
           client_event_id: evt_commentary_001
           start_ms: 5200
           end_ms: 5400
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveDecisionEvent:
       type: object
       required:
@@ -68192,9 +67897,6 @@ components:
                 output_tokens_details:
                   reasoning_tokens: 0
                 total_tokens: 42
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveDecisionItemCreated:
       type: object
       required:
@@ -68231,9 +67933,6 @@ components:
             content:
               - type: input_text
                 text: Wikipedia is open.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveDecisionItemDeleted:
       type: object
       required:
@@ -68264,9 +67963,6 @@ components:
           event_id: evt_item_deleted_1
           client_event_id: remove_browser_1
           item_id: msg_browser_1
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveDelegationCreated:
       type: object
       required:
@@ -68306,9 +68002,6 @@ components:
             id: del_abc123
             type: delegation
             target: client
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveErrorEvent:
       type: object
       required:
@@ -68345,9 +68038,6 @@ components:
             message: "Unknown parameter: 'session.voice'."
             param: session.voice
             client_event_id: evt_invalid_001
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveInfoEvent:
       type: object
       required:
@@ -68384,9 +68074,6 @@ components:
           event_id: evt_info_001
           code: data_channel_permissions
           message: The frontend data channel is configured with restricted event permissions.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveInputAudioMuted:
       type: object
       required:
@@ -68414,9 +68101,6 @@ components:
           type: session.input_audio.muted
           event_id: evt_muted_001
           client_event_id: evt_mute_001
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveInputAudioUnmuted:
       type: object
       required:
@@ -68444,9 +68128,6 @@ components:
           type: session.input_audio.unmuted
           event_id: evt_unmuted_001
           client_event_id: evt_unmute_001
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveInputTranscriptDelta:
       type: object
       required:
@@ -68488,9 +68169,6 @@ components:
           delta: A table for two at seven, please.
           start_ms: 1600
           end_ms: 3400
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveInstructionsAppended:
       type: object
       required:
@@ -68528,9 +68206,6 @@ components:
           client_event_id: evt_instructions_001
           start_ms: 1200
           end_ms: 1400
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveOutputAudioFixturePlayed:
       type: object
       required:
@@ -68557,9 +68232,6 @@ components:
           type: session.output_audio.fixture.played
           event_id: evt_played_001
           client_event_id: evt_play_001
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveOutputAudioFixturePlaying:
       type: object
       required:
@@ -68586,9 +68258,6 @@ components:
           type: session.output_audio.fixture.playing
           event_id: evt_playing_001
           client_event_id: evt_play_001
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveOutputTranscriptDelta:
       type: object
       required:
@@ -68630,9 +68299,6 @@ components:
           delta: Would you like me to reserve that table?
           start_ms: 5400
           end_ms: 7200
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveResponseEvent:
       type: object
       required:
@@ -68677,9 +68343,6 @@ components:
             delta: An outdoor table is available at 7 PM.
             sequence_number: 3
             logprobs: []
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveSessionClosed:
       type: object
       required:
@@ -68743,9 +68406,6 @@ components:
               type: client
           usage:
             seconds: 45.8
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveSessionStarted:
       type: object
       required:
@@ -68794,9 +68454,6 @@ components:
                 voice: marin
             delegation:
               type: client
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveSessionUpdated:
       type: object
       required:
@@ -68847,9 +68504,6 @@ components:
                 instructions: Check restaurant availability. Ask before confirming a booking.
                 max_output_tokens: 1024
                 tools: []
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveSessionUsageUpdated:
       type: object
       required:
@@ -68887,9 +68541,6 @@ components:
             seconds: 32.5
           context_window:
             usage_ratio: 0.12
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveThinkingAppended:
       type: object
       required:
@@ -68927,9 +68578,6 @@ components:
           client_event_id: evt_thinking_001
           start_ms: 4600
           end_ms: 4800
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveTransportAnswered:
       type: object
       required:
@@ -68956,9 +68604,6 @@ components:
           type: transport.answered
           event_id: event_call_2
           session_id: live_u0_123
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveTransportDtmfReceived:
       type: object
       required:
@@ -68987,9 +68632,6 @@ components:
           type: transport.dtmf.received
           event_id: event_dtmf_1
           event: '5'
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveTransportDtmfSent:
       type: object
       required:
@@ -69021,9 +68663,6 @@ components:
           type: transport.dtmf.sent
           event_id: event_dtmf_2
           event: '#'
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveTransportFailed:
       type: object
       required:
@@ -69058,9 +68697,6 @@ components:
             code: provider_invite_failed
             message: provider rejected the call
             param: ''
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventLiveTransportRinging:
       type: object
       required:
@@ -69087,9 +68723,6 @@ components:
           type: transport.ringing
           event_id: event_call_1
           session_id: live_u0_123
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveServerEventType:
       anyOf:
         - type: string
@@ -69122,9 +68755,7 @@ components:
             - transport.ringing
             - transport.answered
             - transport.failed
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
+        - $ref: '#/components/schemas/Azure.AI.ProjectsInternal.VoiceAgentLiveServerEventTypeExtension'
     OpenAI.LiveSessionAudioFormatPCMAParam:
       type: object
       required:
@@ -69145,9 +68776,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/OpenAI.LiveAudioFormat'
       description: Raw, mono G.711 A-law audio for a Live WebSocket connection.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveSessionAudioFormatPCMParam:
       type: object
       required:
@@ -69169,9 +68797,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/OpenAI.LiveAudioFormat'
       description: Raw, mono 16-bit little-endian PCM audio for a Live WebSocket connection.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveSessionAudioFormatPCMUParam:
       type: object
       required:
@@ -69192,9 +68817,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/OpenAI.LiveAudioFormat'
       description: Raw, mono G.711 μ-law audio for a Live WebSocket connection.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveSessionCreateParams:
       type: object
       required:
@@ -69236,9 +68858,6 @@ components:
           $ref: '#/components/schemas/OpenAI.LiveClientConfigParam'
           description: Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session. Trusted sideband connections are unaffected.
       description: Initial configuration for a Live session, including its model, conversation instructions, audio, and delegated task handling.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveSessionCreateParamsDelegation:
       type: object
       required:
@@ -69363,9 +68982,6 @@ components:
                 voice: marin
             delegation:
               type: client
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveSessionUpdateParams:
       type: object
       properties:
@@ -69380,9 +68996,6 @@ components:
           maxItems: 2
           description: At most one Decisions trigger per transcript event type. Triggers run independently of delegation. On update, omit triggers to keep the current configuration, send a list to replace it, or send an empty list to disable triggers.
       description: Changes to an active Live session's delegation settings and transcript triggers.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveSessionUpdateParamsDelegation:
       type: object
       required:
@@ -69434,9 +69047,6 @@ components:
           $ref: '#/components/schemas/OpenAI.numeric'
           description: The cumulative Live audio duration in seconds. Do not sum this value across usage events.
       description: Cumulative audio duration for a Live session. Values are totals for the session, not increments to sum across usage events.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveSkillReferenceParam:
       type: object
       required:
@@ -69459,9 +69069,6 @@ components:
           anyOf:
             - type: string
             - type: 'null'
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveSpecificApplyPatchParam:
       type: object
       required:
@@ -69476,9 +69083,6 @@ components:
           default: apply_patch
       description: Forces the model to call the apply_patch tool when executing a tool call.
       title: Specific apply patch tool choice
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveSpecificCodeInterpreterParam:
       type: object
       required:
@@ -69491,9 +69095,6 @@ components:
           description: The tool to call. Always `code_interpreter`.
           x-stainless-const: true
           default: code_interpreter
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveSpecificComputerParam:
       type: object
       required:
@@ -69506,9 +69107,6 @@ components:
           description: The tool to call. Always `computer`.
           x-stainless-const: true
           default: computer
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveSpecificCustomToolParam:
       type: object
       required:
@@ -69525,9 +69123,6 @@ components:
         name:
           type: string
           description: The name of the custom tool to call.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveSpecificFileSearchParam:
       type: object
       required:
@@ -69540,9 +69135,6 @@ components:
           description: The tool to call. Always `file_search`.
           x-stainless-const: true
           default: file_search
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveSpecificFunctionShellParam:
       type: object
       required:
@@ -69557,9 +69149,6 @@ components:
           default: shell
       description: Forces the model to call the shell tool when a tool call is required.
       title: Specific shell tool choice
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveSpecificImageGenParam:
       type: object
       required:
@@ -69572,9 +69161,6 @@ components:
           description: The tool to call. Always `image_generation`.
           x-stainless-const: true
           default: image_generation
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveSpecificProgrammaticToolCallingParam:
       type: object
       required:
@@ -69587,9 +69173,6 @@ components:
           description: The tool to call. Always `programmatic_tool_calling`.
           x-stainless-const: true
           default: programmatic_tool_calling
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveSpecificWebSearchParam:
       type: object
       required:
@@ -69602,9 +69185,6 @@ components:
           description: The tool to call. Always `web_search`.
           x-stainless-const: true
           default: web_search
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveSpecificWebSearchPreviewParam:
       type: object
       required:
@@ -69617,36 +69197,24 @@ components:
           description: The tool to call. Always `web_search_preview`.
           x-stainless-const: true
           default: web_search_preview
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveTextVerbosity:
       type: string
       enum:
         - low
         - medium
         - high
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveToolChoiceEnum:
       type: string
       enum:
         - auto
         - none
         - required
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveToolChoiceValueEnum:
       type: string
       enum:
         - none
         - auto
         - required
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveToolSearchToolInputParam:
       type: object
       required:
@@ -69658,9 +69226,6 @@ components:
             - tool_search
           x-stainless-const: true
           default: tool_search
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveTransportCallError:
       type: object
       required:
@@ -69682,9 +69247,6 @@ components:
         param:
           type: string
           description: The parameter related to the error, if any. Empty when no parameter applies.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LiveWebSearchToolInputParam:
       type: object
       required:
@@ -69698,9 +69260,6 @@ components:
           x-stainless-const: true
           default: web_search
       description: A web search tool available to the Live session’s Responses backend.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.LocalEnvironmentResource:
       type: object
       required:
@@ -70634,9 +70193,6 @@ components:
           enum:
             - gpt-live-1
       description: The Live model. Required in the session configuration for every transport; do not pass it as a URL query parameter.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     OpenAI.Moderation:
       type: object
       required:
@@ -95078,6 +94634,41 @@ components:
       allOf:
         - $ref: '#/components/schemas/VoiceAgentSystemTool'
       description: Switches supported conversation language settings.
+    VoiceAgentLiveAudioConfig:
+      type: object
+      properties:
+        format:
+          $ref: '#/components/schemas/OpenAI.LiveAudioFormat'
+          description: Audio encoding and sample rate for audio sent and received over a Live WebSocket connection. WebRTC and SIP negotiate their media format separately.
+        output:
+          $ref: '#/components/schemas/OpenAI.LiveInitialSessionAudioOutputParam'
+          description: The voice used for speech generated by the Live model.
+        input:
+          $ref: '#/components/schemas/VoiceAgentLiveAudioInputConfig'
+          description: Input noise reduction and echo cancellation. They are in preview and require `VoiceAgents=V1Preview`.
+          x-ms-foundry-meta:
+            required_previews:
+              - VoiceAgents=V1Preview
+      description: 'Live audio settings: the native startup audio format and voice, plus input processing that the voice service applies.'
+    VoiceAgentLiveAudioInputConfig:
+      type: object
+      properties:
+        noise_reduction:
+          anyOf:
+            - $ref: '#/components/schemas/VoiceAgentNoiseReduction'
+            - type: 'null'
+          description: Input noise reduction. Live supports `azure_deep_noise_suppression`. Set to null to disable.
+        echo_cancellation:
+          anyOf:
+            - $ref: '#/components/schemas/VoiceAgentEchoCancellation'
+            - type: 'null'
+          description: |-
+            Server-side echo cancellation. Set to null to disable. A `transport=webrtc` call carries one audio channel, so it
+            uses the server reference even when `reference_source` is `client`.
+      description: Input processing for a Live voice agent, with the realtime voice-agent field types.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     VoiceAgentLiveClientDelegation:
       type: object
       required:
@@ -95095,9 +94686,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/VoiceAgentLiveDelegation'
       description: Delegates work to the application using native client delegation.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLiveClientDelegationConversationItem:
       type: object
       required:
@@ -95116,14 +94704,64 @@ components:
       allOf:
         - $ref: '#/components/schemas/VoiceAgentLiveDelegationConversationItem'
       description: Results supplied by the application for client delegation.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLiveClientEvent:
       $ref: '#/components/schemas/OpenAI.LiveClientEvent'
       description: A client event sent over a GPT Live voice-agent WebSocket.
       x-ms-foundry-meta:
+        conditional_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentLiveClientEventRtcCallSdpCreate:
+      type: object
+      required:
+        - type
+        - sdp_offer
+      properties:
+        type:
+          type: string
+          enum:
+            - rtc.call.sdp.create
+          description: The event type. Always `rtc.call.sdp.create`.
+        event_id:
+          type: string
+          description: An optional client-generated event identifier.
+        sdp_offer:
+          type: string
+          description: The complete SDP offer, sent after ICE gathering. It must contain audio and no data channel or video.
+      allOf:
+        - $ref: '#/components/schemas/OpenAI.LiveClientEvent'
+      description: |-
+        The `rtc.call.sdp.create` Live client event. With `transport=webrtc`, send it once, as the first message.
+        Foundry creates the session from the agent definition and uses only this offer.
+    VoiceAgentLiveClientEventSessionAvatarConnect:
+      type: object
+      required:
+        - type
+        - client_sdp
+      properties:
+        type:
+          type: string
+          enum:
+            - session.avatar.connect
+          description: The event type. Always `session.avatar.connect`.
+        event_id:
+          type: string
+          description: An optional client-generated event identifier.
+        client_sdp:
+          type: string
+          description: The client's SDP offer for avatar media negotiation.
+      allOf:
+        - $ref: '#/components/schemas/OpenAI.LiveClientEvent'
+      description: |-
+        The `session.avatar.connect` Live client event: the offer of the avatar's peer connection. For an agent with an
+        avatar, send it once, in answer to `session.avatar.configured` and before any other event.
+      x-ms-foundry-meta:
         required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentLiveClientEventTypeExtensions:
+      $ref: '#/components/schemas/Azure.AI.ProjectsInternal.VoiceAgentLiveClientEventTypeExtension'
+      description: Foundry members added to the native Live client-event discriminator.
+      x-ms-foundry-meta:
+        conditional_previews:
           - VoiceAgents=V1Preview
     VoiceAgentLiveConversation:
       type: object
@@ -95162,9 +94800,6 @@ components:
           $ref: '#/components/schemas/OpenAI.LiveSessionUsage'
           description: Cumulative Live audio usage, excluding delegated-model tokens. May be absent after abnormal close.
       description: A Live session persisted when effective store is true. Uses voice-conversation lifecycle and retention; items are retrieved separately.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLiveConversationItem:
       type: object
       required:
@@ -95184,9 +94819,6 @@ components:
           output: '#/components/schemas/VoiceAgentLiveOutputConversationItem'
           delegation: '#/components/schemas/VoiceAgentLiveDelegationConversationItem'
       description: A stored speech segment or delegation. Speech segments are not native turns or proof of playback; delegation results are separate from spoken transcripts.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLiveConversationItemType:
       anyOf:
         - type: string
@@ -95196,9 +94828,6 @@ components:
             - output
             - delegation
       description: The kind of a persisted Live conversation item.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLiveDefinition:
       type: object
       required:
@@ -95212,32 +94841,38 @@ components:
             - live
           description: Selects the Live protocol.
         model_type:
-          type: string
-          enum:
-            - self_deployed
-          description: Uses a Foundry model deployment.
+          $ref: '#/components/schemas/VoiceModelType'
+          description: |-
+            How the GPT Live model is served. `managed` uses a GPT Live model that the voice service hosts. `self_deployed`
+            uses the project's own GPT Live deployment.
         model:
           type: string
           minLength: 1
-          description: The GPT Live deployment name.
+          description: The managed GPT Live model name for `managed`, or the GPT Live deployment name for `self_deployed`.
         greeting:
           $ref: '#/components/schemas/VoiceAgentTemplateGreetingConfig'
           description: Template-only startup greeting, rendered with session structured inputs. Foundry-only; not sent in native Live settings.
         audio:
-          $ref: '#/components/schemas/OpenAI.LiveInitialSessionAudioParam'
-          description: Startup audio formats and output voice.
+          $ref: '#/components/schemas/VoiceAgentLiveAudioConfig'
+          description: Startup audio formats and output voice, plus input noise reduction and echo cancellation. With `transport=webrtc`, SDP negotiates the media format and `format` is not used.
         delegation:
           $ref: '#/components/schemas/VoiceAgentLiveDelegation'
-          description: Delegation settings. Omit for client mode. responses.model is a backend deployment name in the Live resource, not a model catalog ID.
+          description: |-
+            Delegation settings. Omit for client mode. For `self_deployed`, responses.model is a backend deployment name in the
+            Live resource, not a model catalog ID. For `managed`, responses.model is one of the managed model's Responses
+            delegation models.
+        avatar:
+          $ref: '#/components/schemas/VoiceAgentAvatarConfig'
+          description: Optional avatar configuration. The avatar is in preview and requires `VoiceAgents=V1Preview`.
+          x-ms-foundry-meta:
+            required_previews:
+              - VoiceAgents=V1Preview
       allOf:
         - $ref: '#/components/schemas/VoiceAgentBaseDefinition'
       description: |-
         The Live voice agent definition. Its configuration (model, instructions, audio, and delegation) drives a
-        managed speech-to-speech experience using a Foundry GPT Live deployment. Establish Live voice sessions through
+        managed speech-to-speech experience using a GPT Live model. Establish Live voice sessions through
         `GET /agents/{agent_name}/endpoint/protocols/voice/live/sessions`. Every create or update produces a new immutable version.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLiveDelegation:
       type: object
       required:
@@ -95253,9 +94888,6 @@ components:
           responses: '#/components/schemas/VoiceAgentLiveResponsesDelegation'
           foundry_managed_agent: '#/components/schemas/VoiceAgentLiveManagedAgentDelegation'
       description: Who handles delegated work for a Live voice agent.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLiveDelegationConversationItem:
       type: object
       required:
@@ -95285,9 +94917,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/VoiceAgentLiveConversationItem'
       description: A stored delegation using native fields with Foundry-specific targets. Its id is the native delegation ID.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLiveDelegationItem:
       type: object
       required:
@@ -95312,9 +94941,6 @@ components:
           $ref: '#/components/schemas/VoiceAgentLiveDelegationTarget'
           description: Where the work is handled. foundry_managed_agent sessions report foundry_managed_agent; GPT Live itself uses client.
       description: Live delegation trigger metadata reported to Foundry clients. This object contains metadata, not the task text.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLiveDelegationResultItem:
       type: object
       properties:
@@ -95325,9 +94951,6 @@ components:
           type: string
           description: Background context, not private reasoning or a request to speak.
       description: Persisted guidance accepted by Live. The service populates commentary, thinking, or both. Agent delegation section markers are removed before storage.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLiveDelegationStatus:
       anyOf:
         - type: string
@@ -95339,9 +94962,6 @@ components:
             - incomplete
             - cancelled
       description: Persisted delegation outcome, not speech or playback status.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLiveDelegationTarget:
       anyOf:
         - type: string
@@ -95351,9 +94971,6 @@ components:
             - client
             - foundry_managed_agent
       description: Delegation owner. Foundry agent targets use native client delegation upstream.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLiveDelegationType:
       type: string
       enum:
@@ -95361,9 +94978,6 @@ components:
         - responses
         - foundry_managed_agent
       description: Supported owners of work delegated by a Live voice agent.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLiveFoundryManagedAgentDelegationItem:
       type: object
       required:
@@ -95404,9 +95018,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/VoiceAgentLiveDelegationConversationItem'
       description: Stored prompt-agent delegation state and accepted results.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLiveInputConversationItem:
       type: object
       required:
@@ -95425,9 +95036,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/VoiceAgentLiveConversationItem'
       description: A stored user speech segment.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLiveManagedAgentDelegation:
       type: object
       required:
@@ -95448,9 +95056,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/VoiceAgentLiveDelegation'
       description: Delegates to a same-project prompt agent using native client delegation. Requires [thinking] and/or [commentary] output sections.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLiveOutputConversationItem:
       type: object
       required:
@@ -95469,9 +95074,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/VoiceAgentLiveConversationItem'
       description: A stored assistant speech segment.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLiveResponsesDelegation:
       type: object
       required:
@@ -95493,9 +95095,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/VoiceAgentLiveDelegation'
       description: Delegates work to a Responses backend using native Responses settings.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLiveResponsesDelegationConversationItem:
       type: object
       required:
@@ -95511,14 +95110,138 @@ components:
       allOf:
         - $ref: '#/components/schemas/VoiceAgentLiveDelegationConversationItem'
       description: Stored Responses delegation output, separate from Live speech.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLiveServerEvent:
       $ref: '#/components/schemas/OpenAI.LiveServerEvent'
       description: A server event received over a GPT Live voice-agent WebSocket.
       x-ms-foundry-meta:
+        conditional_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentLiveServerEventRtcCallSdpCreated:
+      type: object
+      required:
+        - type
+        - event_id
+        - sdp_answer
+      properties:
+        type:
+          type: string
+          enum:
+            - rtc.call.sdp.created
+          description: The event type. Always `rtc.call.sdp.created`.
+        event_id:
+          type: string
+          description: The server-generated event identifier.
+        sdp_answer:
+          type: string
+          description: The SDP answer. Apply it as the peer connection's remote description.
+        session_id:
+          type: string
+          description: The Live session ID, the same as `session.id` in the following `session.started`.
+      allOf:
+        - $ref: '#/components/schemas/OpenAI.LiveServerEvent'
+      description: 'The `rtc.call.sdp.created` Live server event: the SDP answer for a `transport=webrtc` session. `session.started` follows.'
+    VoiceAgentLiveServerEventSessionAvatarConfigured:
+      type: object
+      required:
+        - type
+        - event_id
+        - avatar
+      properties:
+        type:
+          type: string
+          enum:
+            - session.avatar.configured
+          description: The event type. Always `session.avatar.configured`.
+        event_id:
+          type: string
+          description: The server-generated event identifier.
+        avatar:
+          $ref: '#/components/schemas/VoiceAgentSessionAvatarConfig'
+          description: The session's avatar settings as the voice service applies them, including the ICE servers for the avatar's peer connection.
+      allOf:
+        - $ref: '#/components/schemas/OpenAI.LiveServerEvent'
+      description: |-
+        The `session.avatar.configured` Live server event, the first event of a session with an avatar (after
+        `rtc.call.sdp.created` with `transport=webrtc`). Answer it with `session.avatar.connect`; `session.avatar.connecting`
+        follows, and `session.started` once the avatar is connected.
+      x-ms-foundry-meta:
         required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentLiveServerEventSessionAvatarConnecting:
+      type: object
+      required:
+        - type
+        - event_id
+        - server_sdp
+      properties:
+        type:
+          type: string
+          enum:
+            - session.avatar.connecting
+          description: The event type. Always `session.avatar.connecting`.
+        event_id:
+          type: string
+          description: The server-generated event identifier.
+        server_sdp:
+          type: string
+          description: The server's SDP answer for avatar media negotiation.
+      allOf:
+        - $ref: '#/components/schemas/OpenAI.LiveServerEvent'
+      description: "The `session.avatar.connecting` Live server event: the answer for the avatar's peer connection."
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentLiveServerEventSessionAvatarSwitchToIdle:
+      type: object
+      required:
+        - type
+        - event_id
+      properties:
+        type:
+          type: string
+          enum:
+            - session.avatar.switch_to_idle
+          description: The event type. Always `session.avatar.switch_to_idle`.
+        event_id:
+          type: string
+          description: The server-generated event identifier.
+        turn_id:
+          type: string
+          description: The avatar's speaking turn.
+      allOf:
+        - $ref: '#/components/schemas/OpenAI.LiveServerEvent'
+      description: 'The `session.avatar.switch_to_idle` Live server event: the avatar stopped speaking.'
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentLiveServerEventSessionAvatarSwitchToSpeaking:
+      type: object
+      required:
+        - type
+        - event_id
+      properties:
+        type:
+          type: string
+          enum:
+            - session.avatar.switch_to_speaking
+          description: The event type. Always `session.avatar.switch_to_speaking`.
+        event_id:
+          type: string
+          description: The server-generated event identifier.
+        turn_id:
+          type: string
+          description: The avatar's speaking turn.
+      allOf:
+        - $ref: '#/components/schemas/OpenAI.LiveServerEvent'
+      description: 'The `session.avatar.switch_to_speaking` Live server event: the avatar started speaking.'
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentLiveServerEventTypeExtensions:
+      $ref: '#/components/schemas/Azure.AI.ProjectsInternal.VoiceAgentLiveServerEventTypeExtension'
+      description: Foundry members added to the native Live server-event discriminator.
+      x-ms-foundry-meta:
+        conditional_previews:
           - VoiceAgents=V1Preview
     VoiceAgentLiveSessionResource:
       type: object
@@ -95544,9 +95267,6 @@ components:
             $ref: '#/components/schemas/OpenAI.LiveInitialItem'
           maxItems: 128
           description: Ordered text-only history supplied before startup. Supports developer, user, and assistant messages with one text part each; at most 128 messages and a configured rendered-token limit (8,192 by default).
-        audio:
-          $ref: '#/components/schemas/OpenAI.LiveInitialSessionAudioParam'
-          description: Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP negotiate their media format. Voice and format are immutable after startup.
         triggers:
           type: array
           items:
@@ -95572,15 +95292,21 @@ components:
           description: The status of the session snapshot. Always `active`, including the final snapshot in session.closed; use the event type to determine that the session has closed.
           x-stainless-const: true
           default: active
+        audio:
+          $ref: '#/components/schemas/VoiceAgentLiveAudioConfig'
+          description: Startup audio settings, including the input noise reduction and echo cancellation that the voice service applies.
         delegation:
           anyOf:
             - $ref: '#/components/schemas/VoiceAgentLiveDelegation'
             - type: 'null'
           description: Delegation owner. foundry_managed_agent sessions report the pinned target, including the resolved agent_version.
+        avatar:
+          $ref: '#/components/schemas/VoiceAgentSessionAvatarConfig'
+          description: The session's avatar settings as the voice service applies them, when the agent has an avatar.
+          x-ms-foundry-meta:
+            required_previews:
+              - VoiceAgents=V1Preview
       description: Live session resource reported to Foundry clients. GPT Live runs native client delegation for foundry_managed_agent sessions; Foundry reports the effective owner.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLlmGeneratedGreetingConfig:
       type: object
       required:
@@ -97286,9 +97012,6 @@ components:
         - realtime
         - live
       description: Voice protocol; realtime includes cascaded models.
-      x-ms-foundry-meta:
-        conditional_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentSubagent:
       type: object
       required:

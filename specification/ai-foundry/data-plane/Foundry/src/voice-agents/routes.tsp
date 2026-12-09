@@ -11,10 +11,6 @@ using Azure.Core;
 
 namespace Azure.AI.Projects;
 
-const VoiceAgentConversationRequiredPreviews = #{
-  required_previews: #[AgentDefinitionOptInKeys.voice_agents_v1_preview],
-};
-
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Keeping for consistency with VoiceAudioItemResponse."
 @doc("""
   Metadata for a conversation item's generated audio. For bring-your-own-storage (BYOS), the response includes
@@ -83,7 +79,7 @@ interface VoiceAgentWebSocket {
        * then carries only SDP signaling (`rtc.call.sdp.create` / `rtc.call.sdp.created`) while media and JSON event
        * messages are exchanged peer-to-peer over the WebRTC data channel.
        */
-      @query transport?: VoiceAgentTransport;
+      @query transport?: VoiceAgentTransport = VoiceAgentTransport.websocket;
 
       /**
        * Whether to persist the conversation created by this WebSocket session. If omitted, the service honors the
@@ -112,7 +108,6 @@ interface VoiceAgentWebSocket {
 }
 
 /** A successful Live WebSocket upgrade. */
-@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentLiveWebSocketUpgradeResult {
   @statusCode
   status_code: 101;
@@ -123,26 +118,32 @@ model VoiceAgentLiveWebSocketUpgradeResult {
 @tag("Voice Agent Live WebSocket")
 interface VoiceAgentLiveWebSocket {
   /**
-   * Opens a Live session. Foundry sends session.start; clients wait for session.started.
+   * Opens a Live session from the agent definition; clients wait for session.started.
+   * With transport=webrtc, clients first send rtc.call.sdp.create and receive rtc.call.sdp.created.
+   * With an avatar, session.avatar.configured comes first (after rtc.call.sdp.created); clients answer with
+   * session.avatar.connect before any other event, and session.started follows once the avatar is connected.
    * Do not negotiate the realtime WebSocket subprotocol on this route.
    * session.update changes backend settings, not the Foundry delegation target.
    * Foundry translates validated [thinking]/[commentary] sections into session.thinking.append/
    * session.commentary.append; permitted backend events use response.event.
    * Credentials and private reasoning are not forwarded.
    * response.item.create and response.create are Responses-delegation-only commands.
+   * The `VoiceAgents=V1Preview` opt-in is required only when the agent's definition uses a preview feature: an
+   * avatar, or input noise reduction or echo cancellation.
    */
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "The successful WebSocket 101 upgrade has no HTTP entity body."
   @summary("Connect to a GPT Live voice agent")
   @get
   @sharedRoute
   @route("/agents/{agent_name}/endpoint/protocols/voice/live/sessions")
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   connectLiveVoiceAgent is FoundryDataPlanePreviewOperation<
     AgentDefinitionOptInKeys.voice_agents_v1_preview,
     {
       /** Live voice agent name in this project. */
       @path agent_name: string;
 
-      /** Query alternative to the Foundry-Features opt-in header. */
+      /** Query alternative to the Foundry-Features opt-in header, required when the agent uses a preview feature. */
       @query("foundry_features")
       foundry_features_query?: AgentDefinitionOptInKeys.voice_agents_v1_preview;
 
@@ -154,6 +155,13 @@ interface VoiceAgentLiveWebSocket {
 
       /** Overrides Foundry conversation and audio persistence for this session. */
       @query store?: boolean;
+
+      /**
+       * Selects how audio is exchanged. With `webrtc`, audio is WebRTC media and this WebSocket carries the SDP
+       * exchange and all other Live events: send one `rtc.call.sdp.create` with an audio-only offer as the first
+       * message, without a data channel. A failed negotiation sends an `error` with code `webrtc_negotiation_failed`.
+       */
+      @query transport?: VoiceAgentTransport = VoiceAgentTransport.websocket;
     },
     VoiceAgentLiveWebSocketUpgradeResult
   >;
@@ -493,16 +501,13 @@ interface AgentEndpointConversations {
 /** Read or delete stored Live conversations and captured audio; no item writes or native turn resources. */
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "The Live endpoint-scoped read-only conversation, item, and audio projection does not match a standard resource operation template."
 @tag("Agent Live Conversations")
-@extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
 interface AgentEndpointLiveConversations {
   /** Lists stored Live conversations for this agent, including sessions stored via an override. */
   @summary("List Live voice agent conversations")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations")
   @list
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  listLiveAgentConversations is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  listLiveAgentConversations is FoundryDataPlaneOperation<
     {
       /** The name of the Live voice agent. */
       @path agent_name: string;
@@ -516,9 +521,7 @@ interface AgentEndpointLiveConversations {
   @summary("Get a Live voice agent conversation")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}")
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  getLiveAgentConversation is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  getLiveAgentConversation is FoundryDataPlaneOperation<
     {
       /** The name of the Live voice agent. */
       @path agent_name: string;
@@ -533,9 +536,7 @@ interface AgentEndpointLiveConversations {
   @summary("Delete a Live voice agent conversation")
   @delete
   @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}")
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  deleteLiveAgentConversation is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  deleteLiveAgentConversation is FoundryDataPlaneOperation<
     {
       /** The name of the Live voice agent. */
       @path agent_name: string;
@@ -551,9 +552,7 @@ interface AgentEndpointLiveConversations {
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/items")
   @list
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  listLiveAgentConversationItems is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  listLiveAgentConversationItems is FoundryDataPlaneOperation<
     {
       /** The name of the Live voice agent. */
       @path agent_name: string;
@@ -570,9 +569,7 @@ interface AgentEndpointLiveConversations {
   @summary("Get a Live voice agent conversation item")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/items/{item_id}")
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  getLiveAgentConversationItem is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  getLiveAgentConversationItem is FoundryDataPlaneOperation<
     {
       /** The name of the Live voice agent. */
       @path agent_name: string;
@@ -590,9 +587,7 @@ interface AgentEndpointLiveConversations {
   @summary("Get a Live conversation item's audio metadata")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/items/{item_id}/audio")
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  getLiveAgentConversationAudioItem is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  getLiveAgentConversationAudioItem is FoundryDataPlaneOperation<
     {
       /** The name of the Live voice agent. */
       @path agent_name: string;
@@ -610,9 +605,7 @@ interface AgentEndpointLiveConversations {
   @summary("Stream a Live conversation item's audio")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/items/{item_id}/audio/content")
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  getLiveAgentConversationAudioItemContent is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  getLiveAgentConversationAudioItemContent is FoundryDataPlaneOperation<
     {
       /** The name of the Live voice agent. */
       @path agent_name: string;
@@ -630,9 +623,7 @@ interface AgentEndpointLiveConversations {
   @summary("Get a Live conversation's merged recording metadata")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/audio")
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  getLiveAgentConversationAudio is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  getLiveAgentConversationAudio is FoundryDataPlaneOperation<
     {
       /** The name of the Live voice agent. */
       @path agent_name: string;
@@ -647,9 +638,7 @@ interface AgentEndpointLiveConversations {
   @summary("Stream a Live conversation's merged recording")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/audio/content")
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  getLiveAgentConversationAudioContent is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  getLiveAgentConversationAudioContent is FoundryDataPlaneOperation<
     {
       /** The name of the Live voice agent. */
       @path agent_name: string;
