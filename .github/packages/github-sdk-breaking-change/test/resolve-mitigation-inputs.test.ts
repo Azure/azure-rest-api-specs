@@ -130,6 +130,70 @@ describe("resolveMitigationTrigger", () => {
     },
   );
 
+  it.each([true, undefined])(
+    "runs mitigation when HasUnsuppressedBreakingChange is %s",
+    async (HasUnsuppressedBreakingChange) => {
+      await writeAnalysisResult({ HasUnsuppressedBreakingChange });
+      const github = createMockGithub();
+      const core = createMockCore();
+      mockArtifactDownloads(github);
+      github.rest.pulls.get.mockResolvedValue({
+        data: {
+          head: {
+            ref: "feature",
+            repo: { full_name: "owner/repo" },
+            sha: "a".repeat(40),
+          },
+        },
+      });
+
+      await resolveMitigationTrigger({
+        github,
+        context: createMockContext(),
+        core,
+        analysisArtifactName,
+        analysisStatusArtifactName,
+        analysisStatusPath,
+        mitigationStatusPath,
+        publishedResultsPath: analysisResultPath,
+        workflowRunId,
+      });
+
+      expect(core.setOutput).toHaveBeenCalledWith("should-run", "true");
+      expect(core.setOutput).toHaveBeenCalledWith("pr-number", 42);
+      expect(await readFile(mitigationStatusPath, "utf8")).toBe("true\n");
+      expect(github.rest.pulls.get).toHaveBeenCalledExactlyOnceWith({
+        owner: "owner",
+        repo: "repo",
+        pull_number: 42,
+      });
+    },
+  );
+
+  it("skips mitigation when there are no unsuppressed breaking changes", async () => {
+    await writeAnalysisResult({ HasUnsuppressedBreakingChange: false });
+    const github = createMockGithub();
+    const core = createMockCore();
+    mockArtifactDownloads(github);
+
+    await resolveMitigationTrigger({
+      github,
+      context: createMockContext(),
+      core,
+      analysisArtifactName,
+      analysisStatusArtifactName,
+      analysisStatusPath,
+      mitigationStatusPath,
+      publishedResultsPath: analysisResultPath,
+      workflowRunId,
+    });
+
+    expect(core.notice).toHaveBeenCalledWith("No unsuppressed breaking changes detected.");
+    expect(core.setOutput).toHaveBeenCalledExactlyOnceWith("should-run", "false");
+    expect(await readFile(mitigationStatusPath, "utf8")).toBe("false\n");
+    expect(github.rest.pulls.get).not.toHaveBeenCalled();
+  });
+
   it("skips mitigation when analysis failed", async () => {
     await writeAnalysisResult({
       status: "failure",

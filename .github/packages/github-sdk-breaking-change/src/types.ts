@@ -42,15 +42,17 @@ export const AnalysisResultSchema = z.object({
             category: z.string(),
             suggestedFix: z.string(),
             originBreaks: z.array(z.string()).min(1),
-            suppressionStatus: z.enum(["none", "suppressed", "partiallySuppressed"]).optional(),
+            suppressionStatus: z.enum(["none", "suppressed", "partiallySuppressed"]),
           }),
         ),
+        HasUnsuppressedBreakingChange: z.boolean().default(true),
       })
       .refine((project) => project.analysisStatus !== "success" || project.sdkPackage.length > 0, {
         message: "Successful analysis requires an SDK package name.",
         path: ["sdkPackage"],
       }),
   ),
+  HasUnsuppressedBreakingChange: z.boolean().default(true),
 });
 
 export type AnalysisResult = z.infer<typeof AnalysisResultSchema>;

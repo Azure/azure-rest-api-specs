@@ -121,6 +121,11 @@ export async function mitigateSdkBreakingChanges({
         continue;
       }
 
+      if (project.HasUnsuppressedBreakingChange === false) {
+        console.log(`No unsuppressed breaking changes detected for ${project.typespecProject}.`);
+        continue;
+      }
+
       const typeSpecProjectPath = await realpath(
         join(specificationRepositoryPath, project.typespecProject),
       );

@@ -51,6 +51,7 @@ beforeEach(async () => {
               category: "spec change",
               suggestedFix: "Restore compatibility",
               originBreaks: ["Model property removed", "Method signature changed"],
+              suppressionStatus: "none",
             },
           ],
         },
@@ -84,6 +85,7 @@ describe("mitigateSdkBreakingChanges", () => {
         sdkPackage: "",
         analysisStatus,
         breakingChanges: [],
+        HasUnsuppressedBreakingChange: false,
       });
       await writeFile(analysisResultPath, JSON.stringify(analysis));
 
@@ -240,6 +242,7 @@ describe("mitigateSdkBreakingChanges", () => {
                 category: "spec change",
                 suggestedFix: "Restore compatibility",
                 originBreaks: ["Model property removed"],
+                suppressionStatus: "none",
               },
             ],
           },

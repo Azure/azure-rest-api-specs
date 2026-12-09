@@ -26,11 +26,13 @@ beforeEach(async () => {
     sdkLanguage: "Go",
     analysisWorkflowUrl,
     status: "success",
+    HasUnsuppressedBreakingChange: true,
     projects: [
       {
         typespecProject: "specification/service/Widget.Service",
         sdkPackage: "armwidget",
         analysisStatus: "success",
+        HasUnsuppressedBreakingChange: true,
         breakingChanges: [
           {
             id: "model-change",
@@ -38,6 +40,7 @@ beforeEach(async () => {
             category: "spec change",
             suggestedFix: "Restore the old shape",
             originBreaks: ["model-change"],
+            suppressionStatus: "none",
           },
           {
             id: "property-change",
@@ -45,6 +48,7 @@ beforeEach(async () => {
             category: "spec change",
             suggestedFix: "",
             originBreaks: ["property-change"],
+            suppressionStatus: "none",
           },
         ],
       },
@@ -61,7 +65,7 @@ afterEach(async () => {
 });
 
 describe("buildAnalysisReport", () => {
-  it.each([undefined, "none", "partiallySuppressed"] as const)(
+  it.each(["none", "partiallySuppressed"] as const)(
     "excludes suppressed changes while retaining changes with suppression status %s",
     async (suppressionStatus) => {
       analysisResult.projects[0].breakingChanges[0].suppressionStatus = "suppressed";
@@ -100,6 +104,7 @@ describe("buildAnalysisReport", () => {
           sdkPackage: "",
           analysisStatus,
           breakingChanges: [],
+          HasUnsuppressedBreakingChange: false,
         },
       ];
       await writeFile(
