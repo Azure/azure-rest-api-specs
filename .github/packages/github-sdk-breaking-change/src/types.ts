@@ -18,6 +18,7 @@ export const RawBreakingChangeSchema = z.object({
     .nullable()
     .optional()
     .transform((value) => value ?? ""),
+  suppressionStatus: z.enum(["none", "suppressed", "partiallySuppressed"]).optional(),
 });
 
 export const AnalysisResultSchema = z.object({
@@ -41,6 +42,7 @@ export const AnalysisResultSchema = z.object({
             category: z.string(),
             suggestedFix: z.string(),
             originBreaks: z.array(z.string()).min(1),
+            suppressionStatus: z.enum(["none", "suppressed", "partiallySuppressed"]).optional(),
           }),
         ),
       })

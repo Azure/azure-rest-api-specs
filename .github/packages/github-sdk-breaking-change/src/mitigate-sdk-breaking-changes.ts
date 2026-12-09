@@ -135,6 +135,12 @@ export async function mitigateSdkBreakingChanges({
         console.log(
           `Mitigating SDK breaking change ${changeIndex + 1} of ${project.breakingChanges.length} for ${project.typespecProject}.`,
         );
+        if (change.suppressionStatus === "suppressed") {
+          console.log(
+            `Skipping suppressed SDK breaking change ${changeIndex + 1} for ${project.typespecProject}.`,
+          );
+          continue;
+        }
         const commandResultPath = join(resultDirPath, `sdk-mitigation-result-${changeIndex}.json`);
         let mitigatedChange: MitigatedChange = {
           id: change.id,
@@ -196,7 +202,7 @@ export async function mitigateSdkBreakingChanges({
         mitigationResult.projects[projectIndex].breakingChanges.push(mitigatedChange);
         const suppresionSection = section(
           "Suppression",
-          `Follow the [suppression guideline](${SUPPRESSION_GUIDE_URL}) to add follow breaking change items to sdk-suppressions.yaml.\n\n\`\`\`yaml\n${change.originBreaks.join("\n")}\n\`\`\``,
+          `Follow the [suppression guideline](${SUPPRESSION_GUIDE_URL}) to add follow breaking change items to sdk-suppressions.yaml.\n\n\`\`\`yaml\n${change.originBreaks.map((originBreak) => `- ${originBreak}`).join("\n")}\n\`\`\``,
         );
         const breakingChangeSection = section(
           `Breaking Change ${change.id}`,
