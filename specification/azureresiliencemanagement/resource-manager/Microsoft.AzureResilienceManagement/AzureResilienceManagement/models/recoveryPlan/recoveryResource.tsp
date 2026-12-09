@@ -137,7 +137,7 @@ union RecoveryResourceInclusionEligibility {
 
   @added(Versions.v2026_12_31_preview)
   @doc("The recovery resource is not supported for inclusion.")
-  UnSupported: "UnSupported",
+  Unsupported: "Unsupported",
 
   string,
 }
