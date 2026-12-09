@@ -25,6 +25,6 @@ namespace Microsoft.Management;
 
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Mark listAncestors as pageable to match the previous SDK Pageable<ServiceGroupResource> return type"
 @@Azure.ClientGenerator.Core.Legacy.markAsPageable(
-  ServiceGroups.listAncestors,
+  ServiceGroups.listAncestorsV1,
   "csharp"
 );

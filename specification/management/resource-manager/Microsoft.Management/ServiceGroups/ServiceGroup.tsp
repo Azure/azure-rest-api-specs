@@ -125,6 +125,23 @@ interface ServiceGroups {
    * Get the details of the serviceGroup's ancestors
    */
   @removed(Versions.v2026_08_01)
+  @renamedFrom(Versions.v2026_08_01, "listAncestors")
+  @sharedRoute
+  listAncestorsV1 is ArmResourceActionSync<
+    ServiceGroup,
+    void,
+    ArmResponse<ServiceGroupCollectionResponse>,
+    BaseParameters = Azure.ResourceManager.Foundations.TenantBaseParameters
+  >;
+
+  /**
+   * Get the details of the serviceGroup's ancestors.
+   *
+   * When nextLink is present, POST to that URL unchanged to fetch the next page.
+   * When nextLink is absent, the current page is the last page.
+   */
+  @added(Versions.v2026_09_01_preview)
+  @sharedRoute
   listAncestors is ArmResourceActionSync<
     ServiceGroup,
     void,
