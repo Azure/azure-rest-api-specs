@@ -125,6 +125,7 @@ jobs:
       - uses: ./.github/actions/setup-node-install-deps
 
       - name: Check lockfile deduplication
+        # cspell:ignore dedupe
         run: pnpm dedupe --check
 
       - run: pnpm run build
