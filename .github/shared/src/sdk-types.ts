@@ -162,8 +162,7 @@ export const sdkLabels = {
     breakingChange: "BreakingChange-Java-Sdk",
     breakingChangeApproved: "BreakingChange-Java-Sdk-Approved",
     breakingChangeSuppression: "BreakingChange-Java-Sdk-Suppression",
-    breakingChangeSuppressionApproved:
-      "BreakingChange-Java-Sdk-Suppression-Approved",
+    breakingChangeSuppressionApproved: "BreakingChange-Java-Sdk-Suppression-Approved",
     buildFailed: undefined,
   },
   "azure-sdk-for-js": {
