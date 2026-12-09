@@ -562,7 +562,10 @@ namespace Azure.AI.Projects {
   }
 
   @doc("A reference to a versioned Foundry skill.")
-  @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
+  @extension(
+    "x-ms-foundry-meta",
+    #{ required_previews: #[AgentDefinitionOptInKeys.skills_v1_preview] }
+  )
   model SkillReference {
     @doc("The name of the skill.")
     name: SkillName;
