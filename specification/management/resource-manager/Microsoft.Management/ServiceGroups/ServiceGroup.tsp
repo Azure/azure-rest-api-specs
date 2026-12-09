@@ -1,6 +1,5 @@
 import "@azure-tools/typespec-azure-core";
 import "@azure-tools/typespec-azure-resource-manager";
-import "@typespec/openapi";
 import "@typespec/rest";
 import "@typespec/versioning";
 import "./models.tsp";
@@ -8,7 +7,6 @@ import "./models.tsp";
 using TypeSpec.Rest;
 using Azure.ResourceManager;
 using TypeSpec.Http;
-using TypeSpec.OpenAPI;
 using TypeSpec.Versioning;
 
 namespace Microsoft.Management;
@@ -127,26 +125,7 @@ interface ServiceGroups {
    * Get the details of the serviceGroup's ancestors
    */
   @removed(Versions.v2026_08_01)
-  @sharedRoute
   listAncestors is ArmResourceActionSync<
-    ServiceGroup,
-    void,
-    ArmResponse<ServiceGroupCollectionResponse>,
-    BaseParameters = Azure.ResourceManager.Foundations.TenantBaseParameters
-  >;
-
-  /**
-   * Get the details of the serviceGroup's ancestors.
-   *
-   * When nextLink is present, POST to that URL unchanged to fetch the next page.
-   * When nextLink is absent, the current page is the last page.
-   */
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "operationId must be pinned so SDK method name stays 'ListAncestors' across the versioned reshape."
-  @added(Versions.v2026_09_01_preview)
-  @operationId("ServiceGroups_ListAncestors")
-  @action("listAncestors")
-  @sharedRoute
-  listAncestorsPaged is ArmResourceActionSync<
     ServiceGroup,
     void,
     ArmResponse<ServiceGroupCollectionResponse>,
