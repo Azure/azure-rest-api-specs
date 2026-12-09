@@ -309,9 +309,6 @@
         "x-ms-examples": {
           "List Network Security Perimeter": {
             "$ref": "./examples/NetworkSecurityPerimeterList.json"
-          },
-          "List Network Security Perimeters with a geo-linked perimeter": {
-            "$ref": "./examples/NetworkSecurityPerimeterListGeoLinked.json"
           }
         },
         "x-ms-pageable": {
@@ -363,9 +360,6 @@
         "x-ms-examples": {
           "Get a geo-linked Network Security Perimeter": {
             "$ref": "./examples/NetworkSecurityPerimeterGetGeoLinked.json"
-          },
-          "Get a primary Network Security Perimeter": {
-            "$ref": "./examples/NetworkSecurityPerimeterGetPrimary.json"
           },
           "NetworkSecurityPerimeterGet": {
             "$ref": "./examples/NetworkSecurityPerimeterGet.json"
@@ -2309,7 +2303,7 @@
         },
         "createMode": {
           "$ref": "./common.json#/definitions/NspCreateMode",
-          "description": "The perimeter creation mode. When omitted, an independent perimeter is created. This property cannot be changed after creation.",
+          "description": "The perimeter creation mode. When omitted, the createMode is set to Default. This property cannot be changed after creation.",
           "x-ms-mutability": [
             "read",
             "create"
@@ -2317,7 +2311,7 @@
         },
         "remotePerimeterId": {
           "type": "string",
-          "description": "The resource ID of the source network security perimeter in another region. Required when createMode is GeoLinkedPerimeter and empty for an independent perimeter. The source can itself be a geo-linked perimeter. This property cannot be changed after creation.",
+          "description": "The resource ID of the primary network security perimeter in another region for which the geo-linked perimeter is created. Required when createMode is GeoLinkedPerimeter and empty for a primary perimeter. The source/primary perimeter can itself be a geo-linked perimeter. This property cannot be changed after creation.",
           "x-ms-mutability": [
             "read",
             "create"

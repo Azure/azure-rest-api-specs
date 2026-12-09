@@ -135,6 +135,16 @@ suppressions:
     reason: Required for multiple response codes. Reviewed by ARM team.
     where:
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkSecurityPerimeters/{networkSecurityPerimeterName}/resourceAssociations/{associationName}"].put
+  - code: PutResponseCodes
+    from: networkSecurityPerimeter.json
+    reason: BCDR-enabled creation is asynchronous. It returns 202 Accepted with Azure-AsyncOperation and Location headers, the same pattern as the NSP association PUT above.
+    where:
+      - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkSecurityPerimeters/{networkSecurityPerimeterName}"].put
+  - code: ProvisioningStateMustBeReadOnly
+    from: networkSecurityPerimeter.json
+    reason: provisioningState is correctly marked readOnly in NetworkSecurityPerimeterProperties. The linter does not follow $ref chains to verify readOnly in referenced schemas.
+    where:
+      - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkSecurityPerimeters/{networkSecurityPerimeterName}"].put.responses["202"].schema
   - code: DeleteResponseCodes
     reason: Required for multiple response codes. Reviewed by ARM team.
     where:

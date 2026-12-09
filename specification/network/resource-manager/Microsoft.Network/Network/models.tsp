@@ -16448,12 +16448,12 @@ union NspCreateMode {
   string,
 
   /**
-   * Creates an independent network security perimeter.
+   * Creates a default/primary network security perimeter.
    */
   Default: "Default",
 
   /**
-   * Creates a network security perimeter linked to a source perimeter in another region.
+   * Creates a network security perimeter linked to a primary perimeter in another region.
    */
   GeoLinkedPerimeter: "GeoLinkedPerimeter",
 }
@@ -16476,14 +16476,14 @@ model NetworkSecurityPerimeterProperties {
   perimeterGuid?: string;
 
   /**
-   * The perimeter creation mode. When omitted, an independent perimeter is created. This property cannot be changed after creation.
+   * The perimeter creation mode. When omitted, the createMode is set to Default. This property cannot be changed after creation.
    */
   @added(Versions.v2026_07_01)
   @visibility(Lifecycle.Read, Lifecycle.Create)
   createMode?: NspCreateMode;
 
   /**
-   * The resource ID of the source network security perimeter in another region. Required when createMode is GeoLinkedPerimeter and empty for an independent perimeter. The source can itself be a geo-linked perimeter. This property cannot be changed after creation.
+   * The resource ID of the primary network security perimeter in another region for which the geo-linked perimeter is created. Required when createMode is GeoLinkedPerimeter and empty for a primary perimeter. The source/primary perimeter can itself be a geo-linked perimeter. This property cannot be changed after creation.
    */
   @added(Versions.v2026_07_01)
   @visibility(Lifecycle.Read, Lifecycle.Create)
