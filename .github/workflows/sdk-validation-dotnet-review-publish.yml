@@ -44,15 +44,17 @@ jobs:
             const { selectSdkReviewArtifacts } = await import(
               '${{ github.workspace }}/.github/workflows/src/sdk-validation-dotnet-review-publish-artifacts.ts'
             );
-            const response = await github.rest.actions.listWorkflowRunArtifacts({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              run_id: context.payload.workflow_run.id,
-              per_page: 100,
-            });
+            const artifacts = await github.paginate(
+              github.rest.actions.listWorkflowRunArtifacts,
+              {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                run_id: context.payload.workflow_run.id,
+                per_page: 100,
+              },
+            );
             const selection = selectSdkReviewArtifacts({
-              artifacts: response.data.artifacts,
-              workflowConclusion: context.payload.workflow_run.conclusion,
+              artifacts,
               workflowRunAttempt: context.payload.workflow_run.run_attempt,
               workflowRunId: context.payload.workflow_run.id,
             });
@@ -100,9 +102,6 @@ jobs:
   publish:
     needs: resolve
     if: needs.resolve.outputs.should-publish == 'true'
-    concurrency:
-      group: publish-generated-dotnet-sdk-review-${{ needs.resolve.outputs.pr-number }}
-      cancel-in-progress: false
     runs-on: ubuntu-slim
     permissions:
       actions: read
@@ -152,7 +151,6 @@ jobs:
           PUBLICATION_CONTEXT_PATH: ${{ runner.temp }}/sdk-review-publication-context/sdk-review-publication-context.json
           RESULT_ROOT_PATH: ${{ runner.temp }}/sdk-review-results
           TRUSTED_CONTEXT_ROOT_PATH: ${{ runner.temp }}/sdk-review-trusted-context
-          REVIEW_WORKFLOW_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           REVIEW_WORKFLOW_RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
           REVIEW_WORKFLOW_RUN_NUMBER: ${{ github.event.workflow_run.run_number }}
           VALIDATED_RESULT_AVAILABLE: ${{ needs.resolve.outputs.validated-result-available }}
@@ -168,7 +166,6 @@ jobs:
               publicationContextPath: process.env.PUBLICATION_CONTEXT_PATH,
               resultRootPath: process.env.RESULT_ROOT_PATH,
               trustedContextRootPath: process.env.TRUSTED_CONTEXT_ROOT_PATH,
-              workflowConclusion: process.env.REVIEW_WORKFLOW_CONCLUSION,
               workflowRunAttempt: Number(process.env.REVIEW_WORKFLOW_RUN_ATTEMPT),
               workflowRunNumber: Number(process.env.REVIEW_WORKFLOW_RUN_NUMBER),
               validatedResultAvailable: process.env.VALIDATED_RESULT_AVAILABLE === 'true',

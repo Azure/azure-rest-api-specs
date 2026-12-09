@@ -1,9 +1,6 @@
-import {
-  commentOrUpdate,
-  createIssueCommentsCache,
-  parseExistingComments,
-} from "@azure-tools/github-core/comment";
+import type { IssueComment } from "@azure-tools/github-core/comment";
 import type { GitHubScriptArgs } from "@azure-tools/github-core/github";
+import { PER_PAGE_MAX } from "../../shared/src/github.ts";
 import { escapeMarkdown, inlineCode, link } from "../../shared/src/markdown.ts";
 
 export const SDK_REVIEW_SUMMARY_MARKER = "generated-dotnet-sdk-review-summary";
@@ -77,6 +74,65 @@ function parseSdkReviewGeneration(body: string | undefined): SdkReviewGeneration
   };
   requireSdkReviewGeneration(generation);
   return generation;
+}
+
+type ManagedSdkReviewComment = IssueComment & {
+  body: string;
+  generation: SdkReviewGeneration | undefined;
+};
+
+async function listManagedSdkReviewComments(
+  { github, context }: GitHubScriptArgs,
+  pullNumber: number,
+): Promise<ManagedSdkReviewComment[]> {
+  const comments = (await github.paginate(github.rest.issues.listComments, {
+    owner: context.repo.owner,
+    repo: context.repo.repo,
+    issue_number: pullNumber,
+    per_page: PER_PAGE_MAX,
+  })) as IssueComment[];
+  return comments
+    .filter(
+      (comment): comment is IssueComment & { body: string } =>
+        comment.user?.login === "github-actions[bot]" &&
+        comment.body?.includes(SDK_REVIEW_SUMMARY_MARKER) === true,
+    )
+    .map((comment) => ({
+      ...comment,
+      generation: parseSdkReviewGeneration(comment.body),
+    }));
+}
+
+function compareManagedSdkReviewComments(
+  left: ManagedSdkReviewComment,
+  right: ManagedSdkReviewComment,
+): number {
+  if (!left.generation) {
+    return right.generation ? -1 : left.id - right.id;
+  }
+  if (!right.generation) {
+    return 1;
+  }
+  return compareSdkReviewGenerations(left.generation, right.generation) || left.id - right.id;
+}
+
+async function deleteSdkReviewComment(
+  { github, context, core }: GitHubScriptArgs,
+  commentId: number,
+): Promise<void> {
+  try {
+    await github.rest.issues.deleteComment({
+      owner: context.repo.owner,
+      repo: context.repo.repo,
+      comment_id: commentId,
+    });
+  } catch (error) {
+    if (error instanceof Error && "status" in error && error.status === 404) {
+      core.info(`Generated SDK review comment ${commentId} was already removed.`);
+      return;
+    }
+    throw error;
+  }
 }
 
 function truncate(value: string, maximumLength: number): string {
@@ -186,33 +242,76 @@ export async function publishSdkReviewSummary(
   generation: SdkReviewGeneration,
 ): Promise<boolean> {
   requireSdkReviewGeneration(generation);
-  const commentsCache = createIssueCommentsCache(
-    github,
-    context.repo.owner,
-    context.repo.repo,
+  const computedBody = [
+    body,
+    buildSdkReviewGenerationMarker(generation),
+    `<!-- ${SDK_REVIEW_SUMMARY_MARKER} -->`,
+  ].join("\n");
+  const existingComments = await listManagedSdkReviewComments(
+    { github, context, core },
     pullNumber,
   );
-  const comments = (await commentsCache.get()).filter(
-    (comment) => comment.user?.login === "github-actions[bot]",
-  );
-  const [, existingBody] = parseExistingComments(comments, SDK_REVIEW_SUMMARY_MARKER);
-  const existingGeneration = parseSdkReviewGeneration(existingBody);
-  if (existingGeneration && compareSdkReviewGenerations(existingGeneration, generation) > 0) {
+  const newestExisting = existingComments.sort(compareManagedSdkReviewComments).at(-1);
+  if (
+    newestExisting?.generation &&
+    compareSdkReviewGenerations(newestExisting.generation, generation) > 0
+  ) {
     core.info(
-      `Skipping generated SDK review generation ${generation.runNumber}.${generation.runAttempt} because ${existingGeneration.runNumber}.${existingGeneration.runAttempt} is already published.`,
+      `Skipping generated SDK review generation ${generation.runNumber}.${generation.runAttempt} because ${newestExisting.generation.runNumber}.${newestExisting.generation.runAttempt} is already published.`,
     );
     return false;
   }
-  await commentOrUpdate(
-    github,
-    core,
-    context.repo.owner,
-    context.repo.repo,
+
+  if (
+    newestExisting?.generation &&
+    compareSdkReviewGenerations(newestExisting.generation, generation) === 0
+  ) {
+    if (newestExisting.body !== computedBody) {
+      await github.rest.issues.updateComment({
+        owner: context.repo.owner,
+        repo: context.repo.repo,
+        comment_id: newestExisting.id,
+        body: computedBody,
+      });
+    }
+    for (const comment of existingComments) {
+      if (comment.id !== newestExisting.id) {
+        await deleteSdkReviewComment({ github, context, core }, comment.id);
+      }
+    }
+    return true;
+  }
+
+  const { data: createdComment } = await github.rest.issues.createComment({
+    owner: context.repo.owner,
+    repo: context.repo.repo,
+    issue_number: pullNumber,
+    body: computedBody,
+  });
+  const refreshedComments = await listManagedSdkReviewComments(
+    { github, context, core },
     pullNumber,
-    `${body}\n${buildSdkReviewGenerationMarker(generation)}`,
-    SDK_REVIEW_SUMMARY_MARKER,
-    "github-actions[bot]",
-    { commentsCache },
   );
+  if (!refreshedComments.some((comment) => comment.id === createdComment.id)) {
+    refreshedComments.push({
+      id: createdComment.id,
+      body: computedBody,
+      generation,
+      user: { login: "github-actions[bot]", type: "Bot" },
+    });
+  }
+  const winningComment = refreshedComments.sort(compareManagedSdkReviewComments).at(-1);
+  if (winningComment?.id !== createdComment.id) {
+    await deleteSdkReviewComment({ github, context, core }, createdComment.id);
+    core.info(
+      `Discarded generated SDK review generation ${generation.runNumber}.${generation.runAttempt} because a newer publication won.`,
+    );
+    return false;
+  }
+  for (const comment of refreshedComments) {
+    if (comment.id !== createdComment.id) {
+      await deleteSdkReviewComment({ github, context, core }, comment.id);
+    }
+  }
   return true;
 }

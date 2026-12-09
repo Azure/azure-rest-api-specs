@@ -10,27 +10,66 @@ export type SdkReviewArtifactSelection = {
   validatedResultAvailable: boolean;
 };
 
+type AttemptArtifact = {
+  artifact: SdkReviewArtifact;
+  attempt: number;
+};
+
 function requirePositiveSafeInteger(value: number, label: string): void {
   if (!Number.isSafeInteger(value) || value < 1) {
     throw new Error(`Invalid ${label}: ${JSON.stringify(value)}`);
   }
 }
 
+function getAttemptArtifacts(
+  artifacts: SdkReviewArtifact[],
+  pattern: RegExp,
+  maximumAttempt: number,
+): AttemptArtifact[] {
+  return artifacts.flatMap((artifact) => {
+    const match = artifact.name.match(pattern);
+    if (!match) {
+      return [];
+    }
+    const attempt = Number(match[1]);
+    return Number.isSafeInteger(attempt) && attempt <= maximumAttempt
+      ? [{ artifact, attempt }]
+      : [];
+  });
+}
+
+function selectResultAttempt(
+  resultArtifacts: AttemptArtifact[],
+  trustedContextArtifacts: AttemptArtifact[],
+  currentAttempt: number,
+  currentReviewAttemptStarted: boolean,
+): number {
+  const hasCurrentAttemptArtifacts = [...resultArtifacts, ...trustedContextArtifacts].some(
+    ({ attempt }) => attempt === currentAttempt,
+  );
+  if (currentReviewAttemptStarted || hasCurrentAttemptArtifacts) {
+    return currentAttempt;
+  }
+
+  const resultAttempts = new Set(resultArtifacts.map(({ attempt }) => attempt));
+  return (
+    trustedContextArtifacts
+      .map(({ attempt }) => attempt)
+      .filter((attempt) => resultAttempts.has(attempt))
+      .sort((left, right) => right - left)[0] ?? currentAttempt
+  );
+}
+
 export function selectSdkReviewArtifacts(params: {
   artifacts: SdkReviewArtifact[];
-  workflowConclusion: string;
   workflowRunAttempt: number;
   workflowRunId: number;
 }): SdkReviewArtifactSelection {
-  const { artifacts, workflowConclusion, workflowRunAttempt, workflowRunId } = params;
+  const { artifacts, workflowRunAttempt, workflowRunId } = params;
   requirePositiveSafeInteger(workflowRunId, "workflow run ID");
   requirePositiveSafeInteger(workflowRunAttempt, "workflow run attempt");
 
-  const attemptSuffix = `-attempt-${workflowRunAttempt}`;
   const unexpiredArtifacts = artifacts.filter((artifact) => !artifact.expired);
-  const currentAttemptArtifacts = unexpiredArtifacts.filter((artifact) =>
-    artifact.name.endsWith(attemptSuffix),
-  );
   const contextArtifacts = unexpiredArtifacts
     .map((artifact) => ({
       artifact,
@@ -54,33 +93,49 @@ export function selectSdkReviewArtifacts(params: {
   const selectedContextArtifacts = contextArtifacts.filter(
     ({ match }) => match?.[2] === selectedContextAttempt,
   );
-  const resultArtifacts = currentAttemptArtifacts.filter((artifact) =>
-    artifact.name.startsWith("sdk-review-result-workflow-"),
+  const resultArtifacts = getAttemptArtifacts(
+    unexpiredArtifacts,
+    /^sdk-review-result-workflow-\d+-attempt-(\d+)$/,
+    workflowRunAttempt,
   );
-  const trustedContextArtifacts = currentAttemptArtifacts.filter((artifact) =>
-    artifact.name.startsWith("sdk-review-trusted-context-"),
+  const trustedContextArtifacts = getAttemptArtifacts(
+    unexpiredArtifacts,
+    /^sdk-review-trusted-context-\d+-attempt-(\d+)$/,
+    workflowRunAttempt,
+  );
+  const selectedResultAttempt = selectResultAttempt(
+    resultArtifacts,
+    trustedContextArtifacts,
+    workflowRunAttempt,
+    Number(selectedContextAttempt) === workflowRunAttempt,
+  );
+  const selectedResultArtifacts = resultArtifacts.filter(
+    ({ attempt }) => attempt === selectedResultAttempt,
+  );
+  const selectedTrustedContextArtifacts = trustedContextArtifacts.filter(
+    ({ attempt }) => attempt === selectedResultAttempt,
   );
   if (selectedContextArtifacts.length > 1) {
     throw new Error(
       `Expected at most one publication context for attempt ${selectedContextAttempt}, found ${selectedContextArtifacts.length}`,
     );
   }
-  if (resultArtifacts.length > 1) {
-    throw new Error(`Expected at most one validated result, found ${resultArtifacts.length}`);
-  }
-  if (trustedContextArtifacts.length > 1) {
+  if (selectedResultArtifacts.length > 1) {
     throw new Error(
-      `Expected at most one trusted review context, found ${trustedContextArtifacts.length}`,
+      `Expected at most one validated result for attempt ${selectedResultAttempt}, found ${selectedResultArtifacts.length}`,
+    );
+  }
+  if (selectedTrustedContextArtifacts.length > 1) {
+    throw new Error(
+      `Expected at most one trusted review context for attempt ${selectedResultAttempt}, found ${selectedTrustedContextArtifacts.length}`,
     );
   }
 
   return {
     publicationContextArtifactName: selectedContextArtifacts[0]?.artifact.name ?? "",
-    resultArtifactName: resultArtifacts[0]?.name ?? "",
-    trustedContextArtifactName: trustedContextArtifacts[0]?.name ?? "",
+    resultArtifactName: selectedResultArtifacts[0]?.artifact.name ?? "",
+    trustedContextArtifactName: selectedTrustedContextArtifacts[0]?.artifact.name ?? "",
     validatedResultAvailable:
-      workflowConclusion === "success" &&
-      resultArtifacts.length === 1 &&
-      trustedContextArtifacts.length === 1,
+      selectedResultArtifacts.length === 1 && selectedTrustedContextArtifacts.length === 1,
   };
 }

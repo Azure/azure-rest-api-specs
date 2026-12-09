@@ -1,6 +1,12 @@
+import {
+  createMockContext,
+  createMockCore,
+  createMockGithub,
+} from "@azure-tools/github-core/test/mocks";
 import { describe, expect, it } from "vitest";
 import {
   buildSdkReviewSummary,
+  publishSdkReviewSummary,
   type PublishableRemediationFinding,
 } from "../src/sdk-validation-dotnet-review-comments.ts";
 
@@ -90,5 +96,87 @@ describe("buildSdkReviewSummary", () => {
     expect(summary).toContain("This run produced no validated findings");
     expect(summary).not.toContain("All validated findings");
     expect(summary).not.toContain("No high-confidence generated SDK defects");
+  });
+});
+
+describe("publishSdkReviewSummary", () => {
+  it("replaces an older managed comment with the newer generation", async () => {
+    const github = createMockGithub();
+    const context = createMockContext();
+    const core = createMockCore();
+    const olderComment = {
+      id: 7,
+      body: [
+        "older result",
+        "<!-- generated-dotnet-sdk-review-generation run-number=10 run-attempt=1 -->",
+        "<!-- generated-dotnet-sdk-review-summary -->",
+      ].join("\n"),
+      user: { login: "github-actions[bot]", type: "Bot" },
+    };
+    github.rest.issues.listComments
+      .mockResolvedValueOnce({ data: [olderComment] })
+      .mockResolvedValueOnce({
+        data: [
+          olderComment,
+          {
+            id: 8,
+            body: [
+              "newer result",
+              "<!-- generated-dotnet-sdk-review-generation run-number=11 run-attempt=1 -->",
+              "<!-- generated-dotnet-sdk-review-summary -->",
+            ].join("\n"),
+            user: { login: "github-actions[bot]", type: "Bot" },
+          },
+        ],
+      });
+    github.rest.issues.createComment.mockResolvedValue({
+      data: { id: 8 },
+    });
+
+    const published = await publishSdkReviewSummary({ github, context, core }, 42, "newer result", {
+      runNumber: 11,
+      runAttempt: 1,
+    });
+
+    expect(published).toBe(true);
+    expect(github.rest.issues.deleteComment).toHaveBeenCalledWith({
+      owner: context.repo.owner,
+      repo: context.repo.repo,
+      comment_id: 7,
+    });
+  });
+
+  it("removes its comment when a newer generation publishes concurrently", async () => {
+    const github = createMockGithub();
+    const context = createMockContext();
+    const core = createMockCore();
+    github.rest.issues.listComments.mockResolvedValueOnce({ data: [] }).mockResolvedValueOnce({
+      data: [
+        {
+          id: 11,
+          body: [
+            "newer result",
+            "<!-- generated-dotnet-sdk-review-generation run-number=11 run-attempt=1 -->",
+            "<!-- generated-dotnet-sdk-review-summary -->",
+          ].join("\n"),
+          user: { login: "github-actions[bot]", type: "Bot" },
+        },
+      ],
+    });
+    github.rest.issues.createComment.mockResolvedValue({
+      data: { id: 10 },
+    });
+
+    const published = await publishSdkReviewSummary({ github, context, core }, 42, "older result", {
+      runNumber: 10,
+      runAttempt: 1,
+    });
+
+    expect(published).toBe(false);
+    expect(github.rest.issues.deleteComment).toHaveBeenCalledWith({
+      owner: context.repo.owner,
+      repo: context.repo.repo,
+      comment_id: 10,
+    });
   });
 });

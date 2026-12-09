@@ -73,7 +73,6 @@ export async function publishSdkReviewResult(params: {
   resultRootPath: string;
   trustedContextRootPath: string;
   validatedResultAvailable: boolean;
-  workflowConclusion: string;
   workflowRunAttempt: number;
   workflowRunNumber: number;
   workflowRunUrl: string;
@@ -84,7 +83,6 @@ export async function publishSdkReviewResult(params: {
     resultRootPath,
     trustedContextRootPath,
     validatedResultAvailable,
-    workflowConclusion,
     workflowRunAttempt,
     workflowRunNumber,
     workflowRunUrl,
@@ -97,7 +95,7 @@ export async function publishSdkReviewResult(params: {
     runAttempt: workflowRunAttempt,
   };
   let remediationResult: RemediationResult | undefined;
-  if (workflowConclusion === "success" && validatedResultAvailable) {
+  if (validatedResultAvailable) {
     const reviewContextPath = path.join(
       trustedContextRootPath,
       "sdk-review-workspaces",
