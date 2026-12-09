@@ -84,6 +84,21 @@ model ModelDeploymentProperties {
   @doc("User overrides layered on top of profile resolution.")
   overrides?: ModelDeploymentOverrides;
 
+  @maxItems(10)
+  @identifiers(#["name"])
+  @doc("""
+    LoRA adapters served together with the model of this deployment. Mutable:
+    adapters are matched by `name`, so adding an entry loads a new adapter,
+    removing an entry unloads it, and changing the source of an existing entry
+    upgrades it. While changes are applied `provisioningState` is `Updating`,
+    and replicas may be restarted. If any adapter fails to load, the operation
+    fails and `provisioningState` is `Failed`; the model keeps serving and the
+    failure details are reported in `status.loraAdapters`. Adapter names must
+    be unique within the deployment; this is validated by the service, and a
+    request with duplicate names is rejected with HTTP 400 (Bad Request).
+    """)
+  loraAdapters?: LoraAdapter[];
+
   @visibility(Lifecycle.Read)
   @doc("Runtime status, populated once reconciliation begins.")
   status?: ModelDeploymentStatus;
@@ -155,6 +170,120 @@ model ModelDeploymentStatus {
   @visibility(Lifecycle.Read)
   @doc("Estimated total time, in seconds, for the deployment to become ready end-to-end (GPU vm provisioning, image/weight pull, engine warm-up).")
   estimatedProvisionTimeSeconds?: int32;
+
+  @visibility(Lifecycle.Read)
+  @identifiers(#["name"])
+  @doc("The runtime status of each LoRA adapter in `properties.loraAdapters`.")
+  loraAdapters?: LoraAdapterStatus[];
+}
+
+@doc("""
+  A LoRA adapter served by a model deployment. Exactly one of `image`,
+  `persistentVolumeClaim`, or `url` must be set. This constraint is validated
+  by the service, and a request that sets none or more than one is rejected
+  with HTTP 400 (Bad Request). The adapter must be compatible with the base
+  model of the deployed model.
+  """)
+model LoraAdapter {
+  @maxLength(31)
+  @pattern("^[a-z0-9]([-a-z0-9]*[a-z0-9])?$")
+  @doc("The adapter name. Must be unique within the deployment.")
+  name: string;
+
+  @doc("An OCI image that contains the adapter files in its `/data` directory.")
+  image?: LoraAdapterImageSource;
+
+  @doc("An existing PersistentVolumeClaim that contains the adapter files.")
+  persistentVolumeClaim?: LoraAdapterPersistentVolumeClaimSource;
+
+  @doc("A URL from which the adapter files are downloaded, such as a Microsoft Foundry model version produced by fine-tuning.")
+  url?: LoraAdapterUrlSource;
+}
+
+@doc("An OCI image source for a LoRA adapter.")
+model LoraAdapterImageSource {
+  @doc("The image reference, e.g. `contoso.azurecr.io/adapters/legal@sha256:<digest>`. A digest reference is recommended so that an upgrade is always explicit.")
+  reference: string;
+
+  @doc("Azure resource ID of a `ContainerRegistry` ModelSource whose credential is used to pull the image. Omit for images in public registries.")
+  modelSourceResourceId?: ModelSourceResourceId;
+}
+
+@doc("""
+  A PersistentVolumeClaim source for a LoRA adapter. The claim is resolved by
+  name in the AI Manager namespace of the deployment and is mounted read-only.
+  """)
+model LoraAdapterPersistentVolumeClaimSource {
+  @maxLength(253)
+  @pattern("^[a-z0-9]([-.a-z0-9]*[a-z0-9])?$")
+  @doc("The name of the PersistentVolumeClaim.")
+  claimName: string;
+}
+
+@doc("A URL source for a LoRA adapter.")
+model LoraAdapterUrlSource {
+  @doc("""
+    The URL of the adapter. Currently this must be the URL of a Microsoft
+    Foundry model version whose weight type is `LoRA`, such as the output of a
+    Foundry fine-tuning job, in the form
+    `https://{account}.services.ai.azure.com/api/projects/{project}/models/{modelName}/versions/{version}`.
+    The account and project must match the project of the referenced
+    ModelSource.
+    """)
+  url: url;
+
+  @doc("Azure resource ID of a `MicrosoftFoundry` ModelSource whose credential is used to download the adapter files.")
+  modelSourceResourceId: ModelSourceResourceId;
+}
+
+@doc("""
+  The runtime status of a LoRA adapter, aggregated across the replicas of the
+  deployment: the adapter is `Ready` once it is loaded on every ready replica,
+  and `Failed` if it fails to load on any replica.
+  """)
+model LoraAdapterStatus {
+  @visibility(Lifecycle.Read)
+  @doc("The adapter name, matching an entry in `properties.loraAdapters`.")
+  name: string;
+
+  @visibility(Lifecycle.Read)
+  @doc("The current state of the adapter.")
+  state: LoraAdapterState;
+
+  @visibility(Lifecycle.Read)
+  @doc("The adapter artifact currently loaded or being loaded: the image digest for `image` sources, or the model version URL for `url` sources.")
+  resolvedReference?: string;
+
+  @visibility(Lifecycle.Read)
+  @doc("The time at which the adapter last changed state.")
+  lastTransitionTime?: utcDateTime;
+
+  @visibility(Lifecycle.Read)
+  @doc("The details of the failure. Set only when `state` is `Failed`.")
+  error?: Azure.ResourceManager.CommonTypes.ErrorDetail;
+}
+
+@doc("The state of a LoRA adapter in a model deployment.")
+union LoraAdapterState {
+  string,
+
+  @doc("The adapter is accepted and waiting to be processed.")
+  Pending: "Pending",
+
+  @doc("The adapter files are being downloaded.")
+  Downloading: "Downloading",
+
+  @doc("The adapter is being loaded into the inference engine.")
+  Loading: "Loading",
+
+  @doc("The adapter is loaded and serving requests.")
+  Ready: "Ready",
+
+  @doc("The adapter failed to download or load. See `error` for details.")
+  Failed: "Failed",
+
+  @doc("The adapter is being unloaded after removal from `properties.loraAdapters`.")
+  Removing: "Removing",
 }
 
 @doc("User overrides for a model deployment.")

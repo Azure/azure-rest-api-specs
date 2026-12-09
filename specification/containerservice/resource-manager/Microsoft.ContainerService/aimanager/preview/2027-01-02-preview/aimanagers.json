@@ -710,7 +710,7 @@
         "tags": [
           "CustomAIModels"
         ],
-        "description": "Create or update a `CustomAIModel`. This is a full-replace operation: any optional property omitted from the request body is reset to its default value, or cleared if it has no default. To safely modify a subset of fields (e.g. `description`), perform a GET, modify the returned resource, and PUT it back using the returned ETag via the `If-Match` header. A PUT that changes the immutable `modelId`, `modelSourceResourceId`, or `loraAdapters` is rejected; omitting `loraAdapters` from a PUT on a model that has adapters counts as a change.",
+        "description": "Create or update a `CustomAIModel`. This is a full-replace operation: any optional property omitted from the request body is reset to its default value, or cleared if it has no default. To safely modify a subset of fields (e.g. `description`), perform a GET, modify the returned resource, and PUT it back using the returned ETag via the `If-Match` header. A PUT that changes the immutable `modelId` or `modelSourceResourceId` is rejected.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
@@ -801,9 +801,6 @@
         "x-ms-examples": {
           "Create or update a CustomAIModel": {
             "$ref": "./examples/CustomAIModels_CreateOrUpdate.json"
-          },
-          "Create or update a CustomAIModel with LoRA adapters": {
-            "$ref": "./examples/CustomAIModels_CreateOrUpdate_LoraAdapters.json"
           }
         },
         "x-ms-long-running-operation": true
@@ -1824,6 +1821,9 @@
           }
         },
         "x-ms-examples": {
+          "Get a ModelDeployment with a failed LoRA adapter": {
+            "$ref": "./examples/ModelDeployments_Get_LoraAdapterFailed.json"
+          },
           "ModelDeployments_Get_MaximumSet": {
             "$ref": "./examples/ModelDeployments_Get.json"
           }
@@ -1933,6 +1933,9 @@
           }
         },
         "x-ms-examples": {
+          "Create or update a ModelDeployment with LoRA adapters": {
+            "$ref": "./examples/ModelDeployments_CreateOrUpdate_LoraAdapters.json"
+          },
           "ModelDeployments_CreateOrUpdate_MaximumSet": {
             "$ref": "./examples/ModelDeployments_CreateOrUpdate.json"
           }
@@ -2741,21 +2744,6 @@
             "create"
           ]
         },
-        "loraAdapters": {
-          "type": "array",
-          "description": "LoRA adapters served together with this model. Every deployment of this\nmodel loads all of the listed adapters. Adapter names must be unique\nwithin the model; this is validated by the service, and a request with\nduplicate names is rejected with HTTP 400 (Bad Request). Immutable after\ncreation: to change the adapters, create a new `CustomAIModel`.",
-          "maxItems": 10,
-          "items": {
-            "$ref": "#/definitions/LoraAdapter"
-          },
-          "x-ms-identifiers": [
-            "name"
-          ],
-          "x-ms-mutability": [
-            "read",
-            "create"
-          ]
-        },
         "description": {
           "type": "string",
           "description": "Optional. Free-form description of the model. Mutable.",
@@ -2955,33 +2943,25 @@
     },
     "LoraAdapter": {
       "type": "object",
-      "description": "A LoRA adapter served together with a custom AI model. Exactly one of\n`image` or `persistentVolumeClaim` must be set. This constraint is\nvalidated by the service, and a request that sets both or neither is\nrejected with HTTP 400 (Bad Request).",
+      "description": "A LoRA adapter served by a model deployment. Exactly one of `image`,\n`persistentVolumeClaim`, or `url` must be set. This constraint is validated\nby the service, and a request that sets none or more than one is rejected\nwith HTTP 400 (Bad Request). The adapter must be compatible with the base\nmodel of the deployed model.",
       "properties": {
         "name": {
           "type": "string",
-          "description": "The adapter name. Must be unique within the model.",
+          "description": "The adapter name. Must be unique within the deployment.",
           "maxLength": 31,
-          "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
-          "x-ms-mutability": [
-            "read",
-            "create"
-          ]
+          "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
         },
         "image": {
           "$ref": "#/definitions/LoraAdapterImageSource",
-          "description": "An OCI image that contains the adapter files in its `/data` directory.",
-          "x-ms-mutability": [
-            "read",
-            "create"
-          ]
+          "description": "An OCI image that contains the adapter files in its `/data` directory."
         },
         "persistentVolumeClaim": {
           "$ref": "#/definitions/LoraAdapterPersistentVolumeClaimSource",
-          "description": "An existing PersistentVolumeClaim that contains the adapter files.",
-          "x-ms-mutability": [
-            "read",
-            "create"
-          ]
+          "description": "An existing PersistentVolumeClaim that contains the adapter files."
+        },
+        "url": {
+          "$ref": "#/definitions/LoraAdapterUrlSource",
+          "description": "A URL from which the adapter files are downloaded, such as a Microsoft Foundry model version produced by fine-tuning."
         }
       },
       "required": [
@@ -2994,19 +2974,11 @@
       "properties": {
         "reference": {
           "type": "string",
-          "description": "The image reference, e.g. `contoso.azurecr.io/adapters/legal:v1`.",
-          "x-ms-mutability": [
-            "read",
-            "create"
-          ]
+          "description": "The image reference, e.g. `contoso.azurecr.io/adapters/legal@sha256:<digest>`. A digest reference is recommended so that an upgrade is always explicit."
         },
         "modelSourceResourceId": {
           "$ref": "#/definitions/ModelSourceResourceId",
-          "description": "Azure resource ID of a `ContainerRegistry` ModelSource whose credential is used to pull the image. Omit for images in public registries.",
-          "x-ms-mutability": [
-            "read",
-            "create"
-          ]
+          "description": "Azure resource ID of a `ContainerRegistry` ModelSource whose credential is used to pull the image. Omit for images in public registries."
         }
       },
       "required": [
@@ -3015,21 +2987,120 @@
     },
     "LoraAdapterPersistentVolumeClaimSource": {
       "type": "object",
-      "description": "A PersistentVolumeClaim source for a LoRA adapter. The claim is resolved\nby name in the AI Manager namespace of each deployment that uses the\nmodel, so every namespace that deploys the model must contain a claim\nwith this name. The claim is mounted read-only.",
+      "description": "A PersistentVolumeClaim source for a LoRA adapter. The claim is resolved by\nname in the AI Manager namespace of the deployment and is mounted read-only.",
       "properties": {
         "claimName": {
           "type": "string",
           "description": "The name of the PersistentVolumeClaim.",
           "maxLength": 253,
-          "pattern": "^[a-z0-9]([-.a-z0-9]*[a-z0-9])?$",
-          "x-ms-mutability": [
-            "read",
-            "create"
-          ]
+          "pattern": "^[a-z0-9]([-.a-z0-9]*[a-z0-9])?$"
         }
       },
       "required": [
         "claimName"
+      ]
+    },
+    "LoraAdapterState": {
+      "type": "string",
+      "description": "The state of a LoRA adapter in a model deployment.",
+      "enum": [
+        "Pending",
+        "Downloading",
+        "Loading",
+        "Ready",
+        "Failed",
+        "Removing"
+      ],
+      "x-ms-enum": {
+        "name": "LoraAdapterState",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Pending",
+            "value": "Pending",
+            "description": "The adapter is accepted and waiting to be processed."
+          },
+          {
+            "name": "Downloading",
+            "value": "Downloading",
+            "description": "The adapter files are being downloaded."
+          },
+          {
+            "name": "Loading",
+            "value": "Loading",
+            "description": "The adapter is being loaded into the inference engine."
+          },
+          {
+            "name": "Ready",
+            "value": "Ready",
+            "description": "The adapter is loaded and serving requests."
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "The adapter failed to download or load. See `error` for details."
+          },
+          {
+            "name": "Removing",
+            "value": "Removing",
+            "description": "The adapter is being unloaded after removal from `properties.loraAdapters`."
+          }
+        ]
+      }
+    },
+    "LoraAdapterStatus": {
+      "type": "object",
+      "description": "The runtime status of a LoRA adapter, aggregated across the replicas of the\ndeployment: the adapter is `Ready` once it is loaded on every ready replica,\nand `Failed` if it fails to load on any replica.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The adapter name, matching an entry in `properties.loraAdapters`.",
+          "readOnly": true
+        },
+        "state": {
+          "$ref": "#/definitions/LoraAdapterState",
+          "description": "The current state of the adapter.",
+          "readOnly": true
+        },
+        "resolvedReference": {
+          "type": "string",
+          "description": "The adapter artifact currently loaded or being loaded: the image digest for `image` sources, or the model version URL for `url` sources.",
+          "readOnly": true
+        },
+        "lastTransitionTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The time at which the adapter last changed state.",
+          "readOnly": true
+        },
+        "error": {
+          "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorDetail",
+          "description": "The details of the failure. Set only when `state` is `Failed`.",
+          "readOnly": true
+        }
+      },
+      "required": [
+        "name",
+        "state"
+      ]
+    },
+    "LoraAdapterUrlSource": {
+      "type": "object",
+      "description": "A URL source for a LoRA adapter.",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "The URL of the adapter. Currently this must be the URL of a Microsoft\nFoundry model version whose weight type is `LoRA`, such as the output of a\nFoundry fine-tuning job, in the form\n`https://{account}.services.ai.azure.com/api/projects/{project}/models/{modelName}/versions/{version}`.\nThe account and project must match the project of the referenced\nModelSource."
+        },
+        "modelSourceResourceId": {
+          "$ref": "#/definitions/ModelSourceResourceId",
+          "description": "Azure resource ID of a `MicrosoftFoundry` ModelSource whose credential is used to download the adapter files."
+        }
+      },
+      "required": [
+        "url",
+        "modelSourceResourceId"
       ]
     },
     "ManagedIdentityCredential": {
@@ -3206,6 +3277,17 @@
           "$ref": "#/definitions/ModelDeploymentOverrides",
           "description": "User overrides layered on top of profile resolution."
         },
+        "loraAdapters": {
+          "type": "array",
+          "description": "LoRA adapters served together with the model of this deployment. Mutable:\nadapters are matched by `name`, so adding an entry loads a new adapter,\nremoving an entry unloads it, and changing the source of an existing entry\nupgrades it. While changes are applied `provisioningState` is `Updating`,\nand replicas may be restarted. If any adapter fails to load, the operation\nfails and `provisioningState` is `Failed`; the model keeps serving and the\nfailure details are reported in `status.loraAdapters`. Adapter names must\nbe unique within the deployment; this is validated by the service, and a\nrequest with duplicate names is rejected with HTTP 400 (Bad Request).",
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/definitions/LoraAdapter"
+          },
+          "x-ms-identifiers": [
+            "name"
+          ]
+        },
         "status": {
           "$ref": "#/definitions/ModelDeploymentStatus",
           "description": "Runtime status, populated once reconciliation begins.",
@@ -3320,6 +3402,17 @@
           "format": "int32",
           "description": "Estimated total time, in seconds, for the deployment to become ready end-to-end (GPU vm provisioning, image/weight pull, engine warm-up).",
           "readOnly": true
+        },
+        "loraAdapters": {
+          "type": "array",
+          "description": "The runtime status of each LoRA adapter in `properties.loraAdapters`.",
+          "items": {
+            "$ref": "#/definitions/LoraAdapterStatus"
+          },
+          "readOnly": true,
+          "x-ms-identifiers": [
+            "name"
+          ]
         }
       }
     },
@@ -3434,7 +3527,7 @@
           {
             "name": "MicrosoftFoundry",
             "value": "MicrosoftFoundry",
-            "description": "A Microsoft Foundry project. Tenant-private models produced by internal training pipelines. Authenticated via a user-assigned managed identity (referenced in the credential and granted the `Foundry User` role on the project)."
+            "description": "A Microsoft Foundry project. Tenant-private models produced by internal training pipelines, including LoRA adapters produced by Foundry fine-tuning (referenced by LoRA adapter `url` sources). Authenticated via a user-assigned managed identity (referenced in the credential and granted the `Foundry User` role on the project)."
           },
           {
             "name": "ContainerRegistry",

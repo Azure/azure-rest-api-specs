@@ -69,7 +69,7 @@ union ModelSourceType {
   @doc("A Hugging Face model registry.")
   HuggingFace: "HuggingFace",
 
-  @doc("A Microsoft Foundry project. Tenant-private models produced by internal training pipelines. Authenticated via a user-assigned managed identity (referenced in the credential and granted the `Foundry User` role on the project).")
+  @doc("A Microsoft Foundry project. Tenant-private models produced by internal training pipelines, including LoRA adapters produced by Foundry fine-tuning (referenced by LoRA adapter `url` sources). Authenticated via a user-assigned managed identity (referenced in the credential and granted the `Foundry User` role on the project).")
   MicrosoftFoundry: "MicrosoftFoundry",
 
   @doc("An OCI container registry, such as Azure Container Registry, that hosts LoRA adapter images. Can be referenced only by LoRA adapter image sources. Authenticated via a user-assigned managed identity (referenced in the credential and granted the `AcrPull` role on the registry).")
