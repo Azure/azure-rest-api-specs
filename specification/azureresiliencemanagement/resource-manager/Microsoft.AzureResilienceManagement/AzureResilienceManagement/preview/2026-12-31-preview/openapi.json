@@ -11521,7 +11521,8 @@
       "description": "Indicates whether a recovery resource can be included for the configured targets.",
       "enum": [
         "CanBeIncluded",
-        "CannotBeIncluded"
+        "CannotBeIncluded",
+        "UnSupported"
       ],
       "x-ms-enum": {
         "name": "RecoveryResourceInclusionEligibility",
@@ -11536,6 +11537,11 @@
             "name": "CannotBeIncluded",
             "value": "CannotBeIncluded",
             "description": "The recovery resource cannot be included."
+          },
+          {
+            "name": "UnSupported",
+            "value": "UnSupported",
+            "description": "The recovery resource is not supported for inclusion."
           }
         ]
       }
