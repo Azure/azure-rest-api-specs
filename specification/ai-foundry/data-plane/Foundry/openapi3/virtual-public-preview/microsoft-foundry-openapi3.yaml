@@ -8827,6 +8827,12 @@ paths:
             type: string
             enum:
               - ManagedAgents=V1Preview
+        - name: Repeatability-Request-ID
+          in: header
+          required: false
+          description: Optional identifier for deduplicating retries of the same Managed request. Reuse the identifier when retrying. No Idempotency-Key or Repeatability-First-Sent header is required. Hosted behavior is unchanged.
+          schema:
+            type: string
         - name: name
           in: path
           required: true
@@ -9185,6 +9191,12 @@ paths:
             type: string
             enum:
               - ManagedAgents=V1Preview
+        - name: Repeatability-Request-ID
+          in: header
+          required: false
+          description: Optional identifier for deduplicating retries of the same request. Reuse the identifier when retrying. No Idempotency-Key or Repeatability-First-Sent header is required.
+          schema:
+            type: string
         - name: name
           in: path
           required: true
@@ -60390,7 +60402,7 @@ components:
           description: Instructions supplied to the harness.
         reasoning:
           $ref: '#/components/schemas/ManagedAgentReasoning'
-          description: Shared reasoning settings, validated against the selected model and harness. When omitted, the selected model's default reasoning effort is used.
+          description: Shared reasoning settings, validated against the selected model and harness. Must be a JSON object when supplied, not null. When omitted, the selected model's default reasoning effort is used.
         multi_agent:
           anyOf:
             - $ref: '#/components/schemas/MultiAgent'
@@ -60497,7 +60509,7 @@ components:
           description: Instructions supplied to the harness.
         reasoning:
           $ref: '#/components/schemas/ManagedAgentReasoning'
-          description: Shared reasoning settings, validated against the selected model and harness. When omitted, the selected model's default reasoning effort is used.
+          description: Shared reasoning settings, validated against the selected model and harness. Must be a JSON object when supplied, not null. When omitted, the selected model's default reasoning effort is used.
         multi_agent:
           anyOf:
             - $ref: '#/components/schemas/MultiAgent'
@@ -60608,11 +60620,14 @@ components:
           description: Use the platform-provided Environment.
         provisioning_mode:
           $ref: '#/components/schemas/PlatformEnvironmentMode'
-          description: Allocation mode. Omission selects on_demand.
+          description: Allocation mode. Omission selects on_demand. Use never to disable Environment allocation.
           default: on_demand
       allOf:
         - $ref: '#/components/schemas/PlatformEnvironmentBase'
       description: Selects a platform-provided Environment.
+      examples:
+        - type: managed
+          provisioning_mode: never
     McpProtocolConfiguration:
       type: object
       description: Configuration specific to the MCP protocol.
@@ -61809,21 +61824,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/BaseCredentials'
       description: Credentials that do not require authentication
-    NoPlatformEnvironment:
-      type: object
-      required:
-        - type
-      properties:
-        type:
-          type: string
-          enum:
-            - none
-          description: Do not allocate an Environment. No provisioning_mode is accepted.
-      allOf:
-        - $ref: '#/components/schemas/PlatformEnvironmentBase'
-      description: Disables Environment allocation. Environment-dependent tools are unavailable.
-      examples:
-        - type: none
     OAuthConsentRequestOutputItem:
       type: object
       required:
@@ -100626,12 +100626,10 @@ components:
       type: object
       oneOf:
         - $ref: '#/components/schemas/ManagedPlatformEnvironment'
-        - $ref: '#/components/schemas/NoPlatformEnvironment'
       discriminator:
         propertyName: type
         mapping:
           managed: '#/components/schemas/ManagedPlatformEnvironment'
-          none: '#/components/schemas/NoPlatformEnvironment'
       description: A Session-level Environment selector, separate from live allocation state.
     PlatformEnvironmentBase:
       type: object
@@ -100647,6 +100645,7 @@ components:
       enum:
         - always
         - on_demand
+        - never
       description: Supported private-preview platform Environment allocation modes.
     ProceduralMemoryItem:
       type: object
@@ -104777,7 +104776,7 @@ components:
           description: Required for session-source versions and rejected for agent-source versions. No definition_source, partial override or merge is accepted here.
         environment:
           $ref: '#/components/schemas/PlatformEnvironment'
-          description: Optional Environment selection. Omission selects a managed Environment with on_demand provisioning.
+          description: Optional Environment selection. Omission selects a managed Environment with on_demand provisioning. To disable allocation, use type managed with provisioning_mode never.
         input:
           $ref: '#/components/schemas/SessionInput'
           description: Optional initial input. Omission submits no work. Supplied input waits for required identity and Environment readiness.
@@ -105073,11 +105072,7 @@ components:
         - $ref: '#/components/schemas/SessionEventBase'
       description: Environment preparation is pending.
     SessionEnvironmentProvisioningMode:
-      anyOf:
-        - $ref: '#/components/schemas/PlatformEnvironmentMode'
-        - type: string
-          enum:
-            - never
+      $ref: '#/components/schemas/PlatformEnvironmentMode'
       description: Allocation modes reported by a Managed Session's Environment.
     SessionEnvironmentReadyEvent:
       type: object

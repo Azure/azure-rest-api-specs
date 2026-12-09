@@ -32,7 +32,7 @@ model ManagedAgentDefinition extends AgentDefinition {
   /** Instructions supplied to the harness. */
   instructions?: string;
 
-  /** Shared reasoning settings, validated against the selected model and harness. When omitted, the selected model's default reasoning effort is used. */
+  /** Shared reasoning settings, validated against the selected model and harness. Must be a JSON object when supplied, not null. When omitted, the selected model's default reasoning effort is used. */
   reasoning?: ManagedAgentReasoning;
 
   /** Subagent settings. Enabling subagents requires the service's multi-agent feature flag. Omission or null disables subagents. */
@@ -112,6 +112,9 @@ union PlatformEnvironmentMode {
 
   /** Prepare the platform Environment on demand. */
   on_demand: "on_demand",
+
+  /** Never allocate an Environment. Environment-dependent tools and Session file operations are unavailable. */
+  `never`: "never",
 }
 
 /** Common discriminator for Session Environment selection. */
@@ -124,25 +127,17 @@ model PlatformEnvironmentBase {
 @discriminated(#{ envelope: "none", discriminatorPropertyName: "type" })
 union PlatformEnvironment extends PlatformEnvironmentBase {
   managed: ManagedPlatformEnvironment,
-  none: NoPlatformEnvironment,
 }
 
 /** Selects a platform-provided Environment. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+@example(#{ type: "managed", provisioning_mode: "never" })
 model ManagedPlatformEnvironment extends PlatformEnvironmentBase {
   /** Use the platform-provided Environment. */
   type: "managed";
 
-  /** Allocation mode. Omission selects on_demand. */
+  /** Allocation mode. Omission selects on_demand. Use never to disable Environment allocation. */
   provisioning_mode?: PlatformEnvironmentMode = "on_demand";
-}
-
-/** Disables Environment allocation. Environment-dependent tools are unavailable. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-@example(#{ type: "none" })
-model NoPlatformEnvironment extends PlatformEnvironmentBase {
-  /** Do not allocate an Environment. No provisioning_mode is accepted. */
-  type: "none";
 }
 
 /** Content accepted in initial user messages, subject to model and harness support. */
@@ -198,7 +193,7 @@ model SessionCreateConfig {
   /** Required for session-source versions and rejected for agent-source versions. No definition_source, partial override or merge is accepted here. */
   agent_definition?: ManagedAgentDefinition;
 
-  /** Optional Environment selection. Omission selects a managed Environment with on_demand provisioning. */
+  /** Optional Environment selection. Omission selects a managed Environment with on_demand provisioning. To disable allocation, use type managed with provisioning_mode never. */
   environment?: PlatformEnvironment;
 
   /** Optional initial input. Omission submits no work. Supplied input waits for required identity and Environment readiness. */

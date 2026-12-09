@@ -551,6 +551,9 @@ interface Agents {
     {
       ...WithConditionalFoundryPreviewHeader<AgentDefinitionOptInKeys.managed_agents_v1_preview>;
 
+      /** Optional identifier for deduplicating retries of the same Managed request. Reuse the identifier when retrying. No Idempotency-Key or Repeatability-First-Sent header is required. Hosted behavior is unchanged. */
+      @header("Repeatability-Request-ID") repeatability_request_id?: string;
+
       /** The name of the agent to create a session for. */
       @path("name") agent_name: string;
 
@@ -706,6 +709,9 @@ interface Agents {
   createSessionEvents is FoundryDataPlaneRequiredPreviewOperation<
     AgentDefinitionOptInKeys.managed_agents_v1_preview,
     {
+      /** Optional identifier for deduplicating retries of the same request. Reuse the identifier when retrying. No Idempotency-Key or Repeatability-First-Sent header is required. */
+      @header("Repeatability-Request-ID") repeatability_request_id?: string;
+
       /** The owning Agent's project-local name. */
       @path("name") agent_name: string;
 

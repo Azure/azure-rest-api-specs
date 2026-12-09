@@ -166,9 +166,6 @@ union SessionEnvironmentState extends SessionEnvironmentStateBase {
 /** Allocation modes reported by a Managed Session's Environment. */
 union SessionEnvironmentProvisioningMode {
   PlatformEnvironmentMode,
-
-  /** Environment allocation is disabled. */
-  `never`: "never",
 }
 
 /** The selection and live state of a platform-provided Environment. */

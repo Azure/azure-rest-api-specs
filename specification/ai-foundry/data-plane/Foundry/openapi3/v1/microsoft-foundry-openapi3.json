@@ -10544,6 +10544,15 @@
             }
           },
           {
+            "name": "Repeatability-Request-ID",
+            "in": "header",
+            "required": false,
+            "description": "Optional identifier for deduplicating retries of the same Managed request. Reuse the identifier when retrying. No Idempotency-Key or Repeatability-First-Sent header is required. Hosted behavior is unchanged.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "name",
             "in": "path",
             "required": true,
@@ -11030,6 +11039,15 @@
               "enum": [
                 "ManagedAgents=V1Preview"
               ]
+            }
+          },
+          {
+            "name": "Repeatability-Request-ID",
+            "in": "header",
+            "required": false,
+            "description": "Optional identifier for deduplicating retries of the same request. Reuse the identifier when retrying. No Idempotency-Key or Repeatability-First-Sent header is required.",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -51672,7 +51690,7 @@
           },
           "reasoning": {
             "$ref": "#/components/schemas/ManagedAgentReasoning",
-            "description": "Shared reasoning settings, validated against the selected model and harness. When omitted, the selected model's default reasoning effort is used."
+            "description": "Shared reasoning settings, validated against the selected model and harness. Must be a JSON object when supplied, not null. When omitted, the selected model's default reasoning effort is used."
           },
           "multi_agent": {
             "anyOf": [
@@ -51824,7 +51842,7 @@
           },
           "reasoning": {
             "$ref": "#/components/schemas/ManagedAgentReasoning",
-            "description": "Shared reasoning settings, validated against the selected model and harness. When omitted, the selected model's default reasoning effort is used."
+            "description": "Shared reasoning settings, validated against the selected model and harness. Must be a JSON object when supplied, not null. When omitted, the selected model's default reasoning effort is used."
           },
           "multi_agent": {
             "anyOf": [
@@ -51988,7 +52006,7 @@
           },
           "provisioning_mode": {
             "$ref": "#/components/schemas/PlatformEnvironmentMode",
-            "description": "Allocation mode. Omission selects on_demand.",
+            "description": "Allocation mode. Omission selects on_demand. Use never to disable Environment allocation.",
             "default": "on_demand"
           }
         },
@@ -51997,7 +52015,13 @@
             "$ref": "#/components/schemas/PlatformEnvironmentBase"
           }
         ],
-        "description": "Selects a platform-provided Environment."
+        "description": "Selects a platform-provided Environment.",
+        "examples": [
+          {
+            "type": "managed",
+            "provisioning_mode": "never"
+          }
+        ]
       },
       "McpProtocolConfiguration": {
         "type": "object",
@@ -53582,32 +53606,6 @@
           }
         ],
         "description": "Credentials that do not require authentication"
-      },
-      "NoPlatformEnvironment": {
-        "type": "object",
-        "required": [
-          "type"
-        ],
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "none"
-            ],
-            "description": "Do not allocate an Environment. No provisioning_mode is accepted."
-          }
-        },
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/PlatformEnvironmentBase"
-          }
-        ],
-        "description": "Disables Environment allocation. Environment-dependent tools are unavailable.",
-        "examples": [
-          {
-            "type": "none"
-          }
-        ]
       },
       "OAuthConsentRequestOutputItem": {
         "type": "object",
@@ -107052,16 +107050,12 @@
         "oneOf": [
           {
             "$ref": "#/components/schemas/ManagedPlatformEnvironment"
-          },
-          {
-            "$ref": "#/components/schemas/NoPlatformEnvironment"
           }
         ],
         "discriminator": {
           "propertyName": "type",
           "mapping": {
-            "managed": "#/components/schemas/ManagedPlatformEnvironment",
-            "none": "#/components/schemas/NoPlatformEnvironment"
+            "managed": "#/components/schemas/ManagedPlatformEnvironment"
           }
         },
         "description": "A Session-level Environment selector, separate from live allocation state."
@@ -107083,7 +107077,8 @@
         "type": "string",
         "enum": [
           "always",
-          "on_demand"
+          "on_demand",
+          "never"
         ],
         "description": "Supported private-preview platform Environment allocation modes."
       },
@@ -112699,7 +112694,7 @@
           },
           "environment": {
             "$ref": "#/components/schemas/PlatformEnvironment",
-            "description": "Optional Environment selection. Omission selects a managed Environment with on_demand provisioning."
+            "description": "Optional Environment selection. Omission selects a managed Environment with on_demand provisioning. To disable allocation, use type managed with provisioning_mode never."
           },
           "input": {
             "$ref": "#/components/schemas/SessionInput",
@@ -113187,17 +113182,7 @@
         "description": "Environment preparation is pending."
       },
       "SessionEnvironmentProvisioningMode": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/PlatformEnvironmentMode"
-          },
-          {
-            "type": "string",
-            "enum": [
-              "never"
-            ]
-          }
-        ],
+        "$ref": "#/components/schemas/PlatformEnvironmentMode",
         "description": "Allocation modes reported by a Managed Session's Environment."
       },
       "SessionEnvironmentReadyEvent": {
