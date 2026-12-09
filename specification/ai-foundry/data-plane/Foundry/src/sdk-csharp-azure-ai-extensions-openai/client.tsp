@@ -621,6 +621,13 @@ namespace Azure.AI.Projects {
     },
     "csharp"
   );
+  @@alternateType(
+    OpenAI.ImageOptionsParam,
+    {
+      identity: "System.Object",
+    },
+    "csharp"
+  );
   // GAP (FD-2): The Foundry service accepts `memory_limit` and `network_policy` on the code-interpreter
   // "auto" container config (see AutoCodeInterpreterToolParam in the compiled openapi3), but OpenAI's
   // .NET type `OpenAI.Responses.AutomaticCodeInterpreterToolContainerConfiguration` (2.12.0) models only
