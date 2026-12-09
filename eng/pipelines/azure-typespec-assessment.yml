@@ -12,6 +12,7 @@ parameters:
 
 variables:
   - template: /eng/pipelines/templates/variables/image.yml
+  # Copilot authentication is handled in the shard job by login-to-copilot.yml.
   - group: AzSDK_Eval_Variable_group
   - name: SkillBranch
     value: ${{ parameters.SkillBranch }}

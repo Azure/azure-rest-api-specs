@@ -12,5 +12,5 @@ steps:
     displayName: "vally eval $(shardName)"
     workingDirectory: $(Build.SourcesDirectory)/${{ parameters.vallyRoot }}
     env:
-      GITHUB_TOKEN: $(azuresdk-copilot-github-pat)
+      COPILOT_GITHUB_TOKEN: $(COPILOT_GITHUB_TOKEN)
       npm_config_userconfig: $(resolvedNpmrcPath)
