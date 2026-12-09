@@ -1180,6 +1180,12 @@ namespace Azure.AI.Projects {
     @doc("The service could not complete the call admission check.")
     admission_check_failed: "admission_check_failed",
 
+    @doc("The inbound call policy webhook declined the call.")
+    inbound_call_declined: "inbound_call_declined",
+
+    @doc("The inbound call policy could not produce a decision, for example because the webhook failed, timed out, or returned an invalid response; the call was declined.")
+    inbound_call_policy_failed: "inbound_call_policy_failed",
+
     @doc("The webhook route did not match the resolved voice agent.")
     route_agent_mismatch: "route_agent_mismatch",
 
