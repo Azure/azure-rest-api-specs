@@ -15,7 +15,7 @@ using TypeSpec.Versioning;
 namespace Microsoft.Web;
 
 /** A managed application built from a connected repository or uploaded source. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderApp is TrackedResource<BuilderAppProperties> {
   ...ResourceNameParameter<
     Resource = BuilderApp,
@@ -27,7 +27,7 @@ model BuilderApp is TrackedResource<BuilderAppProperties> {
 }
 
 /** Desired configuration and read-only serving state of a builder app. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppProperties {
   /** Preview environment settings and shared preview variable overrides. Omission on PUT resets them to defaults; omission on PATCH preserves them. */
   previews?: BuilderAppPreviewsConfiguration;
@@ -69,7 +69,7 @@ model BuilderAppProperties {
 }
 
 /** Preview environment configuration inherited by previews created from this app. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppPreviewsConfiguration {
   /** Preview creation and lifetime policy. */
   settings?: BuilderAppPreviewSettings;
@@ -79,7 +79,7 @@ model BuilderAppPreviewsConfiguration {
 }
 
 /** Preview creation and lifetime policy. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppPreviewSettings {
   /** Whether a preview is created automatically for each new same-repository pull request. Defaults to false. */
   autoCreatePreviews?: boolean;
@@ -91,7 +91,7 @@ model BuilderAppPreviewSettings {
 }
 
 /** Shared variable overrides applied to previews. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppPreviewVersionConfiguration {
   /** Replaces the overrides; [] clears them. Required when previews.versionConfiguration is supplied. An entry without a value preserves the existing override with that name, not the app's value. Values are write-only. */
   @maxItems(100)
@@ -100,7 +100,7 @@ model BuilderAppPreviewVersionConfiguration {
 }
 
 /** Customer-safe deletion status. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppDeletionStatus {
   /** Opaque deletion operation identifier. */
   operationId: string;
@@ -122,7 +122,7 @@ model BuilderAppDeletionStatus {
 }
 
 /** Deletion operation status. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 union BuilderAppDeletionOperationStatus {
   /** Deletion is in progress. */
   InProgress: "InProgress",
@@ -134,7 +134,7 @@ union BuilderAppDeletionOperationStatus {
 }
 
 /** Deletion progress. Deadlines describe retry or eligibility times, never promised completion. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppDeletionProgress {
   /** Current deletion phase. */
   phase: BuilderAppDeletionPhase;
@@ -156,7 +156,7 @@ model BuilderAppDeletionProgress {
 }
 
 /** Deletion phases. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 union BuilderAppDeletionPhase {
   /** Deletion is queued. */
   Queued: "Queued",
@@ -180,7 +180,7 @@ union BuilderAppDeletionPhase {
 }
 
 /** Artifact cleanup scopes. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 union BuilderAppArtifactCleanupScope {
   /** Artifacts owned by this app's lifecycle. */
   LifecycleArtifacts: "LifecycleArtifacts",
@@ -195,7 +195,7 @@ union BuilderAppArtifactCleanupScope {
 }
 
 /** Repository connection and authorization supplied for a builder app. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppSource {
   /** Source provider; existing connections cannot change provider. */
   provider: BuilderAppSourceType;
@@ -239,11 +239,11 @@ model BuilderAppSource {
 }
 
 /** Repository fields to merge; omitted fields preserve the current source. Attaching source requires its complete identity and reference. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppSourcePatch is OptionalProperties<BuilderAppSource>;
 
 /** Supported source providers. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 union BuilderAppSourceType {
   /** A GitHub repository. */
   GitHub: "github",
@@ -252,7 +252,7 @@ union BuilderAppSourceType {
 }
 
 /** What starts a deployment of the connected source reference. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 union BuilderAppDeploymentTrigger {
   /** Each push to the selected reference creates a deployment. */
   Push: "Push",
@@ -264,7 +264,7 @@ union BuilderAppDeploymentTrigger {
 }
 
 /** State of the repository connection. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 union BuilderAppSourceIntegrationState {
   /** No repository has been connected. */
   NotConfigured: "NotConfigured",
@@ -279,7 +279,7 @@ union BuilderAppSourceIntegrationState {
 }
 
 /** Resource lifecycle state. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 @Azure.Core.lroStatus
 union BuilderAppProvisioningState {
   ResourceProvisioningState,
@@ -297,7 +297,7 @@ union BuilderAppProvisioningState {
 }
 
 /** External configuration captured by an application version. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppVersionConfiguration {
   /**
    * Omission on PUT resets variables to an empty set; [] clears. An explicit list replaces the set.
@@ -319,7 +319,7 @@ model BuilderAppVersionConfiguration {
 }
 
 /** A named service connection projected into application environment variables. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppConnection {
   /** Connection name, unique ignoring case. */
   name: string;
@@ -343,7 +343,7 @@ model BuilderAppConnection {
 }
 
 /** Identity selection for a connection. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppConnectionManagedIdentity {
   /** SystemAssigned selects this app's identity; UserAssigned selects resourceId. */
   type: BuilderAppConnectionIdentityType;
@@ -353,7 +353,7 @@ model BuilderAppConnectionManagedIdentity {
 }
 
 /** Connection identity types. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 union BuilderAppConnectionIdentityType {
   /** The app's system-assigned identity. */
   SystemAssigned: "SystemAssigned",
@@ -365,7 +365,7 @@ union BuilderAppConnectionIdentityType {
 }
 
 /** A non-secret connection setting. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppConnectionSetting {
   /** Profile field name. */
   field: string;
@@ -378,7 +378,7 @@ model BuilderAppConnectionSetting {
 }
 
 /** A protected connection credential mapping. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppConnectionCredential {
   /** Profile credential field name. */
   field: string;
@@ -393,7 +393,7 @@ model BuilderAppConnectionCredential {
 }
 
 /** A version variable whose value is accepted on write but omitted from ordinary resource responses. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppVariable {
   /** Environment variable name, unique ignoring case. PORT and BuilderApps platform-managed names are reserved. */
   name: string;
@@ -405,7 +405,7 @@ model BuilderAppVariable {
 }
 
 /** Progress of an identity save. Saving identity settings does not deploy them to the application runtime. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppIdentityUpdate {
   /** Opaque identity operation identifier. */
   id: string;
@@ -427,7 +427,7 @@ model BuilderAppIdentityUpdate {
 }
 
 /** Identity update phases. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 union BuilderAppIdentityUpdatePhase {
   /** Saving source identity settings. */
   SourcePending: "sourcePending",
@@ -442,7 +442,7 @@ union BuilderAppIdentityUpdatePhase {
 }
 
 /** Customer-safe operation failure. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppFailure {
   /** Machine-readable error code. */
   code: string;
@@ -452,7 +452,7 @@ model BuilderAppFailure {
 }
 
 /** Serving-state projection, not an embedded deployment history. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppRuntime {
   /** Run state requested through the start and stop actions. */
   desiredRunState?: BuilderAppDesiredRunState;
@@ -474,7 +474,7 @@ model BuilderAppRuntime {
 }
 
 /** Requested run states. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 union BuilderAppDesiredRunState {
   /** The app should serve traffic. */
   Running: "running",
@@ -486,7 +486,7 @@ union BuilderAppDesiredRunState {
 }
 
 /** Observed run states. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 union BuilderAppRunState {
   /** The app is running. */
   Running: "running",
@@ -501,14 +501,14 @@ union BuilderAppRunState {
 }
 
 /** Runtime telemetry destinations. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppTelemetry {
   /** Azure Monitor Logs destination. On PUT, an empty telemetry object disables export. */
   azureMonitorLogs?: BuilderAppAzureMonitorLogs;
 }
 
 /** Customer-owned Azure Monitor Logs ingestion destination. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppAzureMonitorLogs {
   /** HTTPS data collection endpoint under ingest.monitor.azure.com. */
   dataCollectionEndpointUrl: url;
@@ -528,7 +528,7 @@ model BuilderAppAzureMonitorLogs {
  * When any field is supplied, minReplicas and maxReplicas are both required; {} resets scaling to the platform default.
  * When maxReplicas is greater than 1, supply a CPU or memory utilization target or RequestBased HTTP scaling.
  */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppScaling {
   /** Minimum replicas; zero enables scale-to-zero and requires RequestBased HTTP scaling. */
   @minValue(0)
@@ -554,7 +554,7 @@ model BuilderAppScaling {
 }
 
 /** HTTP request scaling modes. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 union BuilderAppHttpScaling {
   /** Replicas scale with concurrent HTTP requests, in addition to any utilization targets. */
   RequestBased: "RequestBased",
@@ -566,7 +566,7 @@ union BuilderAppHttpScaling {
 }
 
 /** PATCH input. Only supplied members change; read-only and PUT-only configuration is excluded. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppPatch {
   /** Omit to preserve; a map replaces all tags; {} clears all tags. Values must be strings. */
   ...PickProperties<
@@ -582,7 +582,7 @@ model BuilderAppPatch {
 }
 
 /** Mutable builder app properties accepted by PATCH. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppPatchProperties {
   /** Preview settings and shared variable overrides to update. Omitted members preserve their current values; a supplied member replaces that member. */
   previews?: BuilderAppPreviewsConfiguration;
@@ -605,7 +605,7 @@ model BuilderAppPatchProperties {
 }
 
 /** Telemetry destinations accepted by PATCH. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppTelemetryPatch {
   /** Azure Monitor Logs destination. A supplied destination replaces the current one; null disables export. */
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "JSON merge-patch null disables Azure Monitor Logs export, which an omitted property cannot express."
@@ -613,12 +613,12 @@ model BuilderAppTelemetryPatch {
 }
 
 /** Azure Monitor Logs destination supplied in PATCH. It replaces the current destination as a unit, so dataCollectionEndpointUrl, dataCollectionRuleImmutableId, and streamName are required whenever it is supplied. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppAzureMonitorLogsPatch
   is OptionalProperties<BuilderAppAzureMonitorLogs>;
 
 /** PATCH accepts variables and connections. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppPatchVersionConfiguration {
   /** Omit to preserve; [] clears; a supplied list replaces the set and preserves omitted existing values. */
   @maxItems(100)
@@ -632,7 +632,7 @@ model BuilderAppPatchVersionConfiguration {
 }
 
 /** Pending identity update with operation polling links and no response body. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppPatchAccepted {
   ...ArmAcceptedLroResponse<
     "Identity update accepted.",
@@ -642,7 +642,7 @@ model BuilderAppPatchAccepted {
 }
 
 /** Builder app resource operations. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 @armResourceOperations
 interface BuilderApps {
   get is ArmResourceRead<BuilderApp>;

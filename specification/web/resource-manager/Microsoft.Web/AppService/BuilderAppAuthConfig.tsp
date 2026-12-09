@@ -12,7 +12,7 @@ using TypeSpec.Versioning;
 namespace Microsoft.Web;
 
 /** Fixed default application authentication configuration. Use PUT with mode disabled to turn off authentication; DELETE is not supported. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 @parentResource(BuilderApp)
 @singleton("default")
 model BuilderAppAuthConfig is ProxyResource<BuilderAppAuthConfigProperties> {
@@ -25,7 +25,7 @@ model BuilderAppAuthConfig is ProxyResource<BuilderAppAuthConfigProperties> {
 }
 
 /** Application authentication policy and credential-safe readiness information. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppAuthConfigProperties {
   /** State of the configuration resource operation, independent of runtime propagation. */
   @visibility(Lifecycle.Read)
@@ -73,7 +73,7 @@ model BuilderAppAuthConfigProperties {
 }
 
 /** Authentication enforcement modes. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 union BuilderAppAuthMode {
   /** Authentication disabled; provider settings supplied in the replacement remain configured. */
   Disabled: "disabled",
@@ -88,7 +88,7 @@ union BuilderAppAuthMode {
 }
 
 /** Browser authentication providers. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 union BuilderAppAuthProvider {
   /** GitHub OAuth. */
   GitHub: "github",
@@ -100,7 +100,7 @@ union BuilderAppAuthProvider {
 }
 
 /** Ownership of the OAuth application. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 union BuilderAppAuthApplicationMode {
   /** Platform-managed application. */
   Managed: "managed",
@@ -112,7 +112,7 @@ union BuilderAppAuthApplicationMode {
 }
 
 /** Provider participation in the application access policy, independent of the global authentication mode. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 union BuilderAppAuthProviderState {
   /** The provider participates in authentication and authorization. */
   Enabled: "Enabled",
@@ -124,33 +124,33 @@ union BuilderAppAuthProviderState {
 }
 
 /** An authentication allowlist entry, limited to 512 characters. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 @maxLength(512)
 scalar BuilderAppAuthAllowlistEntry extends string;
 
 /** An exact email domain without a leading `@`. Subdomains do not match. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 @maxLength(511)
 scalar BuilderAppAuthEmailDomain extends string;
 
 /** A GitHub username matched exactly, ignoring case. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 @maxLength(39)
 scalar BuilderAppAuthGitHubUsername extends string;
 
 /** An Enterprise Managed User short code without a leading underscore. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 @maxLength(511)
 scalar BuilderAppAuthEnterpriseShortcode extends string;
 
 /** A positive GitHub user ID representable exactly by JSON clients. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 @minValue(1)
 @maxValue(9007199254740991)
 scalar BuilderAppAuthGitHubUserId extends int64;
 
 /** GitHub OAuth provider settings. A user may match any populated allowlist; with all lists empty, any authenticated GitHub user is allowed. At most 100 combined entries are allowed across all lists. Invalid policies are rejected atomically, without truncation. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppGitHubAuth {
   /** Whether this provider participates in authentication. Required whenever the GitHub configuration is supplied. */
   state: BuilderAppAuthProviderState;
@@ -183,7 +183,7 @@ model BuilderAppGitHubAuth {
 }
 
 /** Customer GitHub application input and safe credential metadata. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppGitHubCustomerApplication {
   /** OAuth application client ID. */
   clientId: string;
@@ -202,7 +202,7 @@ model BuilderAppGitHubCustomerApplication {
 }
 
 /** Microsoft Entra ID app sign-in policy, separate from authorization to deploy the Azure resource. Omitted allowlists default to empty lists on replacement. At most 100 combined entries are allowed across all lists, including customer application audiences. Invalid policies are rejected atomically, without truncation. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppEntraAuth {
   /** Whether this provider participates in authentication. Required whenever the Entra configuration is supplied. */
   state: BuilderAppAuthProviderState;
@@ -231,7 +231,7 @@ model BuilderAppEntraAuth {
 }
 
 /** Customer-owned Entra registration and app-assigned identity selection. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppEntraCustomerApplication {
   /** App registration client ID. */
   clientId: string;
@@ -251,7 +251,7 @@ model BuilderAppEntraCustomerApplication {
 }
 
 /** Supported account populations for an Entra application. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 union BuilderAppEntraSignInMode {
   /** Accounts in one tenant. */
   SingleTenant: "singleTenant",
@@ -269,7 +269,7 @@ union BuilderAppEntraSignInMode {
 }
 
 /** Non-secret setup projection. External registration and federation still require actual sign-in verification. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppEntraSetup {
   /** Machine-readable local identity readiness; does not prove that the registration, callback, or federation works or that sign-in succeeds. */
   readiness: BuilderAppEntraSetupReadiness;
@@ -304,7 +304,7 @@ model BuilderAppEntraSetup {
 }
 
 /** Local readiness of a customer Entra application's selected managed identity. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 union BuilderAppEntraSetupReadiness {
   /** No customer Entra application is configured. */
   NotConfigured: "notConfigured",
@@ -319,7 +319,7 @@ union BuilderAppEntraSetupReadiness {
 }
 
 /** Credential-safe metadata for one assigned identity. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppEntraSetupIdentity {
   /** User-assigned identity ARM resource ID. */
   resourceId: Azure.Core.armResourceIdentifier;
@@ -332,7 +332,7 @@ model BuilderAppEntraSetupIdentity {
 }
 
 /** Conditional headers for replacing an authentication configuration. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppAuthConditions {
   /** Update only when the current ETag matches; * requires an existing configuration. */
   @header("If-Match")
@@ -344,7 +344,7 @@ model BuilderAppAuthConditions {
 }
 
 /** Credential-safe authentication configuration response with cache protection and ETag. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppAuthResponse {
   ...ArmResponse<BuilderAppAuthConfig>;
 
@@ -358,14 +358,14 @@ model BuilderAppAuthResponse {
 }
 
 /** Newly persisted authentication configuration with cache protection and ETag. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppAuthCreatedResult {
   ...ArmResourceCreatedSyncResponse<BuilderAppAuthConfig>;
   ...PickProperties<BuilderAppAuthResponse, "etag" | "cacheControl">;
 }
 
 /** Credential-safe singleton collection with cache protection. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppAuthListResult {
   ...ArmResponse<ResourceListResult<BuilderAppAuthConfig>>;
 
@@ -376,7 +376,7 @@ model BuilderAppAuthListResult {
 
 /** Singleton authentication configuration operations. */
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "The default authentication configuration always exists; it is disabled through PUT with mode disabled rather than deleted."
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 @armResourceOperations
 interface BuilderAppAuthConfigs {
   /** List the always-present default configuration, including when authentication is disabled. */

@@ -12,7 +12,7 @@ using TypeSpec.Versioning;
 namespace Microsoft.Web;
 
 /** Location-scoped polling that remains available after the app resource is deleted. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 @armResourceOperations
 interface BuilderAppsAsyncOperations {
   /** Get operation state. Operation failure is expressed in status and error rather than a successful final result. */

@@ -13,7 +13,7 @@ using TypeSpec.Versioning;
 namespace Microsoft.Web;
 
 /** An ephemeral environment that deploys a branch of the parent builder app's repository. Previews cannot be updated; delete and recreate a preview to change it. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 @parentResource(BuilderApp)
 model BuilderAppPreview is ProxyResource<BuilderAppPreviewProperties> {
   ...ResourceNameParameter<
@@ -25,7 +25,7 @@ model BuilderAppPreview is ProxyResource<BuilderAppPreviewProperties> {
 }
 
 /** Preview configuration and read-only serving state. The preview is created in the parent app's region, and configuration other than the branch is inherited from the parent app. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppPreviewProperties {
   /** Repository branch deployed by the preview. */
   @visibility(Lifecycle.Read, Lifecycle.Create)
@@ -77,7 +77,7 @@ model BuilderAppPreviewProperties {
 }
 
 /** Request to deploy the head of the preview's branch or a retained version. Commits and uploaded source are not accepted. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppPreviewDeployRequest {
   /** Client-generated identifier that deduplicates retries of this operation; repeating it returns the original operation. Supply this or the x-ms-client-request-id header. */
   clientOperationId?: string;
@@ -90,7 +90,7 @@ model BuilderAppPreviewDeployRequest {
 }
 
 /** Builder app preview operations. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 @armResourceOperations
 interface BuilderAppPreviews {
   get is ArmResourceRead<BuilderAppPreview>;
@@ -113,7 +113,7 @@ interface BuilderAppPreviews {
 }
 
 /** Fixed default authentication configuration of a preview. Use PUT with mode disabled to turn off authentication; DELETE is not supported. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 @parentResource(BuilderAppPreview)
 @singleton("default")
 model BuilderAppPreviewAuthConfig
@@ -127,21 +127,21 @@ model BuilderAppPreviewAuthConfig
 }
 
 /** Credential-safe preview authentication configuration response with cache protection and ETag. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppPreviewAuthResponse {
   ...ArmResponse<BuilderAppPreviewAuthConfig>;
   ...PickProperties<BuilderAppAuthResponse, "etag" | "cacheControl">;
 }
 
 /** Newly persisted preview authentication configuration with cache protection and ETag. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppPreviewAuthCreatedResult {
   ...ArmResourceCreatedSyncResponse<BuilderAppPreviewAuthConfig>;
   ...PickProperties<BuilderAppAuthResponse, "etag" | "cacheControl">;
 }
 
 /** Credential-safe preview authentication singleton collection with cache protection. */
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 model BuilderAppPreviewAuthListResult {
   ...ArmResponse<ResourceListResult<BuilderAppPreviewAuthConfig>>;
   ...PickProperties<BuilderAppAuthResponse, "cacheControl">;
@@ -149,7 +149,7 @@ model BuilderAppPreviewAuthListResult {
 
 /** Preview authentication configuration operations. */
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "The default authentication configuration always exists; it is disabled through PUT with mode disabled rather than deleted."
-@added(Versions.v2026_11_15)
+@added(Versions.v2026_12_01_preview)
 @armResourceOperations
 interface BuilderAppPreviewAuthConfigs {
   /** List the always-present default configuration, including when authentication is disabled. */
