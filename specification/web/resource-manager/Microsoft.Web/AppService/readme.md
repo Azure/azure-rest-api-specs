@@ -176,6 +176,15 @@ directive:
     reason: This location is read-only metadata in a GET-only inspection result, not the location of a resource that clients create or update. The result has no create operation, so adding create mutability would misrepresent the implemented contract. This exception is limited to the inspection result's location property.
 ```
 
+### Tag: package-2026-12-01-preview
+
+These settings apply only when `--tag=package-2026-12-01-preview` is specified on the command line.
+
+```yaml $(tag) == 'package-2026-12-01-preview'
+input-file:
+  - preview/2026-12-01-preview/openapi.json
+```
+
 ### Tag: package-2026-11
 
 These settings apply only when `--tag=package-2026-11` is specified on the command line.
