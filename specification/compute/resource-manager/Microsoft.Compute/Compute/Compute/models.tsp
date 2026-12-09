@@ -3316,6 +3316,12 @@ model ProxyAgentSettings {
    */
   @added(Versions.v2025_04_01)
   addProxyAgentExtension?: boolean;
+
+  /**
+   * Specifies settings for the Guest Proxy Agent, such as enabling soft audit and choosing the local proxy port.
+   */
+  @added(Versions.v2026_04_01)
+  guestProxyAgentSettings?: Record<unknown>;
 }
 
 /**
