@@ -44,7 +44,7 @@ model MongoDBCollectionGetResults
 }
 
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface MongoDBCollectionGetResultsOperationGroup {
   /**
    * Gets the MongoDB collection under an existing Azure Cosmos DB database account.
@@ -88,6 +88,7 @@ interface MongoDBCollectionGetResultsOperationGroup {
    * Merges the partitions of a MongoDB Collection
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   @action("partitionMerge")

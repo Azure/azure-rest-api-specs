@@ -64,6 +64,13 @@ mode excludes them.
 Production behavior lives under `scripts/`. Code under `evals/` and `tests/`
 is not imported or used by the runtime.
 
+Preparation, materialization, and finalization must use the same originating
+assessment runtime. Phase records bind its root and code fingerprint to
+input/output content hashes. Integrity checks do not compare filesystem
+timestamps or inode identity: metadata changes and byte-identical replacements
+are harmless. Changed content, runtime mismatches, and missing successful phase
+records remain errors.
+
 The coordinator bootstraps the skill's workspace-locked dependencies before
 loading the assessment implementation. When the installed `yaml` version is
 missing or does not match the skill importer in the root `pnpm-lock.yaml`, it
@@ -181,6 +188,14 @@ materialized artifacts during guarded finalization. Documentation checks still
 run when a hunk has no compatibility impact. Inference runs only for hunks
 whose deterministic coverage status is `unknown`; the Agent records the compact
 decision and the materializer writes `inference.json`.
+
+A source hunk mapped to a declaration or operation is not automatically
+`no-impact` merely because no known REST or downstream candidate rule matched.
+Unless it is deterministically documentation-only, contract-neutral supporting
+source, or an explicitly represented artifact-only change, it remains
+`unknown` and is sent to inference with its complete referenced evidence. This
+prevents the candidate rule catalog from acting as an accidental compatibility
+whitelist.
 
 ## 1. Preparation manifest
 
@@ -328,7 +343,9 @@ Preparation rules:
 2. Capture committed, staged, unstaged, and relevant untracked TypeSpec files.
 3. Discover affected `tspconfig.yaml` project roots.
 4. Create detached service-scoped sparse base/current worktrees for source
-   analysis. Artifact roles may both use the current worktree.
+   analysis, including the revision-local `eng/typespec-rulesets` workspace
+   package as a checkout-only support root. Artifact roles may both use the
+   current worktree.
 5. Apply dirty overlays only to the temporary current worktree.
 6. Detect and prepare the locked npm or pnpm toolchain for each worktree.
 7. Select one source revision and API version for each artifact-comparison
@@ -361,7 +378,13 @@ API-version policy:
 2. When current source adds an API version:
    - baseline artifact: current source projected to the previous latest stable
      version;
-   - if no previous stable exists, use the previous latest preview;
+   - if no previous stable exists, use base's latest preview. For a preview-only
+     service, it must strictly precede the target (never the target itself, a
+     later preview, or another version first added by this PR);
+   - project both versions from head. If the selected previous version is not
+     declared in head, record baseline `availability: "unavailable-in-head"`
+     with the planned version and head commit, and compile only the target.
+     Never substitute the comparison-base revision or an older surviving version;
    - target artifact: current source projected to the newest added version.
 3. When an existing API version is modified:
    - baseline artifact: merge-base source projected to the affected version;
@@ -371,6 +394,35 @@ API-version policy:
    - target artifact: current unversioned source.
 5. AutoRest and TCGC always use the same source revision and API version within
    each comparison role.
+6. Existing-preview modifications still compare base and head at the same
+   version. New projects retain an absent baseline and target-only compilation;
+   failed discovery or compilation is a blocker, not evidence of no prior
+   contract and not a trigger for target-only execution.
+7. An existing project's explicitly unavailable head baseline reuses the
+   new-project target-only artifact path without becoming a new project:
+   preserve `classification: existing`, `mode: new-api-version`, discovered
+   versions, and both planned selections. Semantic intents use the real
+   base-to-head source diff and target artifacts; absent before facts do not
+   imply historical absence, additions, or unchanged contracts. Azure Guidelines
+   follows assessed intents, and Documentation Completeness uses independent
+   compiler evidence. Target compiler failures remain genuine scoped blockers.
+8. REST/downstream generate no candidates or inference for an unavailable head
+   baseline. Affected hunks are explicitly blocked, never no-impact. With no
+   comparable project, both dimensions and REST/downstream-only safety are
+   `not-assessed` / `unknown` / `blocked`. Mixed-project findings survive with
+   partial coverage; shared hunks retain available candidates but cannot infer
+   missing compatibility. Other dimensions are not blocked by this absence.
+
+The manifest, normalized AutoRest/TCGC facts, final `artifactComparisons`, and
+report appendix preserve the exact selected version and source commit for each
+role. Preview-only services undergo normal REST/downstream comparison; the lack
+of a stable version is not a compatibility exemption.
+An unavailable head baseline is shown in both compatibility summary cards and
+detailed sections as the muted sentence
+`Not assessed: the baseline API version is not available in head.`
+There is no zero-findings or pass presentation for a wholly unavailable scope.
+Mixed reports retain their real findings and show project-scoped availability
+notes. Other unknown/blocked cases retain the ordinary report layout.
 
 For PR 44988, both artifact roles use the head source:
 
@@ -996,25 +1048,6 @@ Dimension output:
       "kind": "basic|paging|lro|lropaging"
     }
   },
-  "rootCauses": [
-    {
-      "id": "downstream-root-cause-<hash>",
-      "kind": "method-return-propagation|type-contract-propagation|enum-union-propagation|unresolved",
-      "directCandidateIds": ["downstream-<hash>"],
-      "propagatedCandidateIds": ["downstream-<hash>"],
-      "methodFactIds": ["sdk-fact-<hash>"],
-      "typeFactIds": ["sdk-fact-<hash>"],
-      "referenceEvidence": [
-        {
-          "fromFactId": "sdk-fact-<hash>",
-          "toFactId": "sdk-fact-<hash>",
-          "kind": "parameter|response|property|lro-result|paging-item",
-          "memberName": "segment",
-          "location": "request-path|request-query|request-header|request-body|response-header|response-body"
-        }
-      ]
-    }
-  ],
   "candidates": [
     {
       "id": "downstream-<hash>",
@@ -1099,7 +1132,14 @@ connect related candidates and facts but are not candidate rules.
 
 Method and model comparison requires deterministic identity evidence. An exact,
 unique `crossLanguageDefinitionId` pairs the same symbol across baseline and
-target. A changed identity may be paired only through unique source-owned
+target. TCGC generic instantiations may share a declaration ID, so the existing
+TCGC emit pass also records minimal compiler template-argument provenance before
+the upstream YAML serializer removes raw compiler types. Normalization assigns
+distinct concrete node identities for references, reachability, and graph
+construction, while cross-revision pairing uses the declaration plus canonical
+template arguments. It never uses the complete model shape, collection position,
+or generated friendly name as correspondence evidence. A changed identity may
+be paired only through unique source-owned
 `@renamedFrom` metadata whose old and new qualified declarations resolve to
 unique cross-language definitions. Generated display names, HTTP routes,
 request/response shapes, property overlap, and coincident additions/removals
@@ -1107,6 +1147,12 @@ never establish identity. Missing or ambiguous evidence emits an
 evidence-backed downstream blocker and preserves the baseline/target facts
 instead of fabricating a replacement. Additions and removals remain independent
 when no canonical relationship exists.
+
+Blockers limit only the evidence they actually make unavailable. Deterministic
+candidates with independently resolved facts remain available for Agent
+judgment, and confirmed findings coexist with blockers as failed verdicts with
+partial coverage. An unrelated identity blocker is not a reason to reject a
+candidate.
 
 For `model-property-added-required` candidates, Agent judgment must use the
 model's effective direction:
@@ -1170,6 +1216,45 @@ changed-type, and mapped-method counts remain distinct.
 The bounded judgment procedure and candidate-specific compatibility rules are
 defined in [Downstream SDK Breaking Cases](../references/downstream-breaking-cases.md)
 and [Downstream Candidate Rules](../references/downstream-candidate-rules.md).
+
+### Finding-specific TypeSpec source review
+
+New runs use `pipelineVersion: 2`: compatibility judgment and display-source
+completion execute as two sequential steps inside the single AI stage. Step 2a
+judgment decisions use `schemaVersion: 2` and omit source reviews. Immediately
+when `materialize-assessment-results.ts` freezes `assessment-judgment.json`, it
+either records `not-applicable` `source-association.json` (zero confirmed
+REST/downstream breakings) or writes `agent-workspace/source-association-input.json`
+for confirmed REST/downstream findings only. Rejected candidates do not receive
+source tasks. In Step 2b (same AI turn), the agent writes one selection per
+confirmed contract item to `agent-workspace/source-association-decisions.json`
+(`rationale` optional for `keep`) and runs
+`materialize-assessment-results.ts --work <work> --source-association` to cover
+all accepted finding IDs without rewriting frozen judgment. See the
+[Stage 2 workflow](../references/workflow/compliance-and-materialization.md).
+
+The source stage can:
+
+- keep the deterministic proposal unchanged;
+- refine an existing proposal to a clearer complete minimal declaration set;
+- associate declarations when deterministic mapping did not find one;
+- leave an approved finding explicitly unresolved.
+
+Historical single-phase inputs retain their original per-candidate
+`sourceReviews` contract, including `not-applicable` for rejected candidates.
+
+The complete minimal set contains the declarations needed to understand the
+breaking change and its immediate TypeSpec context. It must not be a lone
+contextless changed line, but it must also exclude unrelated declarations from
+the same file or shared diff hunk.
+
+The Agent selects only declaration IDs; it never authors source text. The
+materializer validates candidate coverage and allowed declaration ownership,
+then resolves IDs against the canonical source index. Assembly preserves the
+full canonical finding `sources` for audit and stores the reviewed projection
+separately as `displaySources`. Rendering prefers `displaySources` and clips
+shared hunks to the selected declaration ranges. An unresolved outcome remains
+visible in the report instead of silently falling back to broad source.
 
 ### Semantic and finding relationships
 
@@ -1648,7 +1733,6 @@ File: `model-input.json`
     }
   ],
   "restCandidates": [],
-  "downstreamRootCauses": [],
   "downstreamCandidates": [],
   "complianceSearchRequests": [
     {
@@ -1682,7 +1766,6 @@ File: `model-input.json`
       "facts": 0,
       "semanticReviewUnits": 0,
       "restCandidates": 0,
-      "downstreamRootCauses": 0,
       "downstreamCandidates": 0,
       "complianceSearchRequests": 0
     },
@@ -2015,22 +2098,8 @@ File: `assessment.json`
         {
           "id": "sdk-type-impact-<hash>",
           "type": "Microsoft.Chaos.ScenarioRun",
-          "locations": ["response-body"],
-          "rootCauseIds": ["downstream-root-cause-<hash>"],
           "findingIds": ["downstream-<hash>"],
-          "affectedMethodCount": 2,
-          "affectedMethods": [
-            {
-              "symbol": "Microsoft.Chaos.ScenarioConfigurations.execute",
-              "referenceFactIds": ["sdk-fact-<hash>"]
-            },
-            {
-              "symbol": "Microsoft.Chaos.ScenarioRuns.cancel",
-              "referenceFactIds": ["sdk-fact-<hash>"]
-            }
-          ],
-          "relatedSemanticIntents": ["semantic-<hash>"],
-          "unresolvedRelationshipReason": null
+          "relatedSemanticIntents": ["semantic-<hash>"]
         }
       ],
       "rejectedCandidateCount": 0,
@@ -2209,7 +2278,8 @@ HTML renders changed parameters and method deltas from this structured data;
 the presentation contract is defined in [HTML requirements](#11-html-requirements).
 Method cards are collapsed by default and contain SDK method identity, a
 `Contract area | Before | After` table, a highlighted breaking rationale, and
-related Semantic intent links. They do not show HTTP method, route, REST
+finding-specific relevant TypeSpec source followed by related Semantic intent
+links. They do not show HTTP method, route, REST
 operation identity, or REST findings. Render only changed parameter and method
 rows: additions/removals use `not present` on the missing side, modifications
 show projected before/after signatures, reordering uses one-based positions,
@@ -2298,11 +2368,12 @@ The separate REST/downstream safety contract never changes.
 
 ### REST contract cards
 
-REST breaking findings use the same visual hierarchy as downstream SDK type
-cards. The renderer groups confirmed REST findings by stable wire-contract
-identity, such as a model, enum, request parameter type, or response header
-type. One contract produces one default-collapsed card and retains every
-deterministically affected REST operation.
+REST breaking findings use the same visual hierarchy as downstream SDK cards.
+The renderer separates direct operation changes from model/type changes.
+Operation cards are grouped by normalized REST operation. Model/type cards are
+grouped by stable wire-contract identity, such as a model, enum, request
+parameter type, or response header type, so one shared model change is not
+repeated for every unchanged consumer.
 
 Presentation rules:
 
@@ -2331,9 +2402,10 @@ Presentation rules:
    details element that is collapsed by default. Its summary shows the
    distinct operation count; expanded rows show operation ID, selected API
    version, HTTP method, and path.
-10. The footer contains only human-readable links to related Semantic intents.
-    Do not repeat Changed TypeSpec source links in the REST card; complete
-    source evidence remains in the Semantic intent and appendix.
+10. After the rationale, show one collapsed **Relevant TypeSpec source**
+    disclosure derived only from finding-specific source hunks. Trim unrelated
+    context while preserving changed lines and directly associated decorators.
+    Complete canonical source evidence remains in JSON.
 11. A REST finding without a proven contract identity remains visible as a
     default-collapsed `Unmapped REST contract change` card. Do not infer a
     contract from source-file coincidence.
@@ -2377,6 +2449,23 @@ method/path, concise mapping reason, REST before/after delta or explicit
 unchanged statement, and downstream outcome. It is deterministic supporting
 evidence, not a separate Semantic or Azure Guidelines assessment, and it does not
 repeat TypeSpec code.
+
+### Downstream method and type rendering
+
+Downstream presentation has two independent groups:
+
+- **Method changes** contains only direct normalized SDK method contract
+  changes.
+- **Model and type changes** contains each changed SDK model, enum, union,
+  client, or other public type once, with affected methods listed beneath the
+  type rather than repeated as full method cards.
+
+Every card follows the same order: changed-only Before/After rows, concise
+breaking rationale, collapsed finding-specific **Relevant TypeSpec source**,
+then relationship details. Raw numeric TCGC `usage` remains available, and the
+deterministic normalized facts also expose decoded flag names plus explicit
+input/output booleans. Unknown usage bits remain visible and are never silently
+discarded.
 
 ### Shared contract rows
 

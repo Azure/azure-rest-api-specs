@@ -11,6 +11,16 @@ using Search;
 namespace Customizations;
 
 @@clientName(Search.GraphQueryRequest, "GraphQueryContent", "csharp");
+@@clientName(
+  Search.UploadKnowledgeSourceFileMultipartRequest,
+  "UploadKnowledgeSourceFileMultipartContent",
+  "csharp"
+);
+@@clientName(
+  Search.UpdateKnowledgeSourceFileRequest,
+  "UpdateKnowledgeSourceFileContent",
+  "csharp"
+);
 
 // Graph query, index configuration, and knowledge retrieval use the same client families as
 // their existing document/index/knowledge-base counterparts.
@@ -744,6 +754,49 @@ namespace KnowledgeBaseRetrievalClient {
 @@protocolAPI(Search.Documents.count, false, "csharp");
 @@convenientAPI(Search.Documents.get, false, "csharp");
 @@protocolAPI(Search.Documents.get, false, "csharp");
+
+@@clientName(
+  McpServerKnowledgeSourceParameters.serverURL,
+  "ServerUri",
+  "csharp"
+);
+@@alternateType(McpServerKnowledgeSourceParameters.serverURL, url, "csharp");
+@@clientName(SearchField.sensitivityLabelId, "IsSensitivityLabelId", "csharp");
+@@clientName(
+  SearchField.sensitivityLabelName,
+  "IsSensitivityLabelName",
+  "csharp"
+);
+@@clientName(SearchField.sourceDocumentId, "IsSourceDocumentId", "csharp");
+@@clientName(
+  KnowledgeSourceFileIngestionOperation,
+  "KnowledgeSourceFileIngestionInfo",
+  "csharp"
+);
+@@clientName(
+  Azure.Core.Foundations.OperationState,
+  "KnowledgeSourceFileIngestionState",
+  "csharp"
+);
+@@clientName(DebugInfo, "SearchResultsDebugInfo", "csharp");
+@@clientName(AssetStore, "KnowledgeSourceAssetStore", "csharp");
+@@clientName(FreshnessPolicy, "KnowledgeSourceFreshnessPolicy", "csharp");
+@@clientName(AgentRuntimeGraphParams, "KnowledgeSourceGraphParams", "csharp");
+@@clientName(
+  AgentRuntimeGraphProvenanceParams,
+  "KnowledgeSourceGraphProvenanceParams",
+  "csharp"
+);
+@@clientName(
+  AgentRuntimeGraphHydrateDocumentsParams,
+  "KnowledgeSourceGraphHydrateDocumentsParams",
+  "csharp"
+);
+@@clientName(
+  SearchIndexKnowledgeSourceFilterHintAutoConfiguration.cacheTtl,
+  "CacheTimeToLiveInSeconds",
+  "csharp"
+);
 
 @@clientName(AIServicesAccountIdentity.subdomainUrl, "SubdomainUri", "csharp");
 @@alternateType(AIServicesAccountIdentity.subdomainUrl, url, "csharp");
@@ -6358,14 +6411,39 @@ namespace KnowledgeBaseRetrievalClient {
   "java"
 );
 
-@@access(Search.KnowledgeBaseRetrievalStreamEvent, Access.public);
-@@access(Search.KnowledgeBaseRetrievalStartedStreamEvent, Access.public);
-@@access(Search.KnowledgeBaseActivityStartedStreamEvent, Access.public);
-@@access(Search.KnowledgeBaseActivityCompletedStreamEvent, Access.public);
-@@access(Search.KnowledgeBaseAnswerCompletedStreamEvent, Access.public);
-@@access(Search.KnowledgeBaseReferencesCompletedStreamEvent, Access.public);
-@@access(Search.KnowledgeBaseErrorStreamEvent, Access.public);
-@@access(Search.KnowledgeBaseResponseCompletedStreamEvent, Access.public);
+// Java will construct its own wrapper schemas.
+@@access(Search.KnowledgeBaseRetrievalStreamEvent, Access.public, "!java");
+@@access(
+  Search.KnowledgeBaseRetrievalStartedStreamEvent,
+  Access.public,
+  "!java"
+);
+@@access(
+  Search.KnowledgeBaseActivityStartedStreamEvent,
+  Access.public,
+  "!java"
+);
+@@access(
+  Search.KnowledgeBaseActivityCompletedStreamEvent,
+  Access.public,
+  "!java"
+);
+@@access(
+  Search.KnowledgeBaseAnswerCompletedStreamEvent,
+  Access.public,
+  "!java"
+);
+@@access(
+  Search.KnowledgeBaseReferencesCompletedStreamEvent,
+  Access.public,
+  "!java"
+);
+@@access(Search.KnowledgeBaseErrorStreamEvent, Access.public, "!java");
+@@access(
+  Search.KnowledgeBaseResponseCompletedStreamEvent,
+  Access.public,
+  "!java"
+);
 
 // Preserve the body-first protocol signatures released in the JavaScript 13.0.0 SDK.
 namespace JavaScriptCompatibility {

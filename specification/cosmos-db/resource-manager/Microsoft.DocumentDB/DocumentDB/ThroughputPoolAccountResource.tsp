@@ -16,6 +16,7 @@ namespace Microsoft.DocumentDB;
 /**
  * An Azure Cosmos DB Throughputpool Account
  */
+@added(Versions.v2026_09_01_preview)
 @removed(Versions.v2026_07_15)
 @parentResource(ThroughputPoolResource)
 @added(Versions.v2026_04_01_preview)
@@ -29,9 +30,10 @@ model ThroughputPoolAccountResource
   >;
 }
 
+@added(Versions.v2026_09_01_preview)
 @removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface ThroughputPoolAccountResources {
   /**
    * Retrieves the properties of an existing Azure Cosmos DB Throughput Pool
