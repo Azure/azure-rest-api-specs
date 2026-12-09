@@ -1,6 +1,7 @@
 import "@typespec/http";
 
 import "@azure-tools/typespec-azure-core";
+import "@azure-tools/typespec-foundry-core";
 
 using Azure.ClientGenerator.Core;
 using TypeSpec.Http;
@@ -41,47 +42,35 @@ namespace Azure.AI.Projects {
   // Foundry Data Plane Operation Infrastructure
   // ============================================================================
 
-  alias FoundryDataPlaneApiVersionParameter = {
-    @doc("The API version to use for this operation.")
-    @query("api-version")
-    apiVersion: string;
-  };
+  alias FoundryDataPlaneApiVersionParameter = Microsoft.Foundry.Core.FoundryDataPlaneApiVersionParameter;
 
-  alias FoundryDataPlaneAzureTraits = Azure.Core.Traits.SupportsClientRequestId &
-    Azure.Core.Traits.NoRepeatableRequests &
-    Azure.Core.Traits.NoConditionalRequests &
-    FoundryDataPlaneApiVersionParameter;
+  alias FoundryDataPlaneAzureTraits = Microsoft.Foundry.Core.FoundryDataPlaneAzureTraits;
 
-  alias FoundryAzureOperations<ExtraTraits> = Azure.Core.ResourceOperations<
-    ExtraTraits & FoundryDataPlaneAzureTraits,
+  alias FoundryAzureOperations<ExtraTraits> = Microsoft.Foundry.Core.FoundryAzureOperations<
+    ExtraTraits,
     AzureRangeErrorResponse
   >;
 
-  alias FoundryStandardResourceOperations = Azure.Core.ResourceOperations<
-    Azure.Core.Traits.NoConditionalRequests &
-      Azure.Core.Traits.NoRepeatableRequests &
-      Azure.Core.Traits.NoClientRequestId,
-    AzureRangeErrorResponse
-  >;
+  alias FoundryStandardResourceOperations = Microsoft.Foundry.Core.FoundryStandardResourceOperations<AzureRangeErrorResponse>;
 
   op FoundryOperation<
     Params extends Reflection.Model,
     Response,
     Traits extends Reflection.Model = {}
-  > is Azure.Core.Foundations.Operation<
+  > is Microsoft.Foundry.Core.Foundations.AzureOperation<
     Params,
     Response,
     Traits,
     AzureRangeErrorResponse
   >;
 
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" ""
+  #suppress "@azure-tools/typespec-azure-core/no-response-body" "The concrete resource operation supplies its response shape, which may be bodyless."
   op FoundryResourceOperation<
     Resource extends Reflection.Model,
     Params extends Reflection.Model,
     Response,
     Traits extends Reflection.Model = {}
-  > is Azure.Core.Foundations.ResourceOperation<
+  > is Microsoft.Foundry.Core.Foundations.ResourceOperation<
     Resource,
     Params,
     Response,
@@ -94,7 +83,7 @@ namespace Azure.AI.Projects {
     Params extends Reflection.Model,
     Response extends Reflection.Model,
     Traits extends Reflection.Model = {}
-  > is Azure.Core.Foundations.ResourceList<
+  > is Microsoft.Foundry.Core.Foundations.ResourceList<
     Resource,
     Params,
     Response,
@@ -102,15 +91,17 @@ namespace Azure.AI.Projects {
     AzureRangeErrorResponse
   >;
 
-  #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" ""
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" ""
+  #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "Polling metadata is supplied by the concrete service operation."
+  #suppress "@azure-tools/typespec-azure-core/no-response-body" "The response is supplied by the concrete service operation."
   op FoundryDataPlaneOperation<
     Params extends Reflection.Model,
     Response,
     ErrorResponse = ApiErrorResponse
-  >(...Params, ...FoundryDataPlaneApiVersionParameter):
-    | Response
-    | AzureRangeErrorResponse<ErrorResponse>;
+  > is Microsoft.Foundry.Core.Foundations.Operation<
+    Params,
+    Response,
+    AzureRangeErrorResponse<ErrorResponse>
+  >;
 
   // ---- Feature opt-in keys & preview headers ----
 
@@ -145,28 +136,16 @@ namespace Azure.AI.Projects {
     RequiredPreviewOptInHeader extends
       | FoundryFeaturesOptInKeys
       | AgentDefinitionOptInKeys
-  > = {
-    /**
-     * A feature flag opt-in required when using preview operations or modifying persisted preview resources.
-     */
-    @header("Foundry-Features")
-    foundry_features: RequiredPreviewOptInHeader;
-  };
+  > = Microsoft.Foundry.Core.WithRequiredFoundryPreviewHeader<RequiredPreviewOptInHeader>;
 
   alias WithConditionalFoundryPreviewHeader<
     OptionalPreviewOptInHeader extends
       | FoundryFeaturesOptInKeys
       | AgentDefinitionOptInKeys
-  > = {
-    /**
-     * A feature flag opt-in required when using preview operations or modifying persisted preview resources.
-     */
-    @header("Foundry-Features")
-    foundry_features?: OptionalPreviewOptInHeader;
-  };
+  > = Microsoft.Foundry.Core.WithConditionalFoundryPreviewHeader<OptionalPreviewOptInHeader>;
 
-  #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" ""
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" ""
+  #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "Polling metadata is supplied by the concrete service operation."
+  #suppress "@azure-tools/typespec-azure-core/no-response-body" "The response is supplied by the concrete service operation."
   op FoundryDataPlanePreviewOperation<
     AreaPreviewLabel extends
       | FoundryFeaturesOptInKeys
@@ -174,17 +153,15 @@ namespace Azure.AI.Projects {
     Params extends Reflection.Model,
     Response,
     ErrorResponse = ApiErrorResponse
-  > is FoundryDataPlaneOperation<
-    {
-      ...WithConditionalFoundryPreviewHeader<AreaPreviewLabel>;
-      ...Params;
-    },
+  > is Microsoft.Foundry.Core.Foundations.PreviewOperation<
+    WithConditionalFoundryPreviewHeader<AreaPreviewLabel>,
+    Params,
     Response,
-    ErrorResponse
+    AzureRangeErrorResponse<ErrorResponse>
   >;
 
-  #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" ""
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" ""
+  #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "Polling metadata is supplied by the concrete service operation."
+  #suppress "@azure-tools/typespec-azure-core/no-response-body" "The response is supplied by the concrete service operation."
   op FoundryDataPlaneRequiredPreviewOperation<
     AreaPreviewLabel extends
       | FoundryFeaturesOptInKeys
@@ -192,13 +169,11 @@ namespace Azure.AI.Projects {
     Params extends Reflection.Model,
     Response,
     ErrorResponse = ApiErrorResponse
-  > is FoundryDataPlaneOperation<
-    {
-      ...WithRequiredFoundryPreviewHeader<AreaPreviewLabel>;
-      ...Params;
-    },
+  > is Microsoft.Foundry.Core.Foundations.PreviewOperation<
+    WithRequiredFoundryPreviewHeader<AreaPreviewLabel>,
+    Params,
     Response,
-    ErrorResponse
+    AzureRangeErrorResponse<ErrorResponse>
   >;
 
   // ============================================================================
@@ -207,82 +182,31 @@ namespace Azure.AI.Projects {
 
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
   @doc("The response data for a requested list of items.")
-  model AgentsPagedResult<T> {
-    /** The requested list of items. */
-    @pageItems
-    data: T[];
-
-    /** The first ID represented in this list. */
-    first_id?: string;
-
-    /** The last ID represented in this list. */
-    @continuationToken
-    last_id?: string;
-
-    /** A value indicating whether there are additional values available not captured in this list. */
-    has_more: boolean;
-  }
+  model AgentsPagedResult<T> is Microsoft.Foundry.Core.AgentsPagedResult<T>;
 
   @doc("A page of items with a URL cursor to the next page.")
-  model PagedResultWithNextLink<T> {
-    /** The requested list of items. */
-    @pageItems
-    data: T[];
+  model PagedResultWithNextLink<T>
+    is Microsoft.Foundry.Core.PagedResultWithNextLink<T>;
 
-    /** The URL to fetch the next page of results, or absent if there are no additional pages. */
-    @nextLink
-    next_link?: url;
-  }
+  alias PageLimitQueryParameter = Microsoft.Foundry.Core.PageLimitQueryParameter;
 
-  alias PageLimitQueryParameter = {
-    /**
-     * A limit on the number of objects to be returned. Limit can range between 1 and 100, and the
-     * default is 20.
-     */
-    @query limit?: int32 = 20;
-  };
-
-  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "PageOrder is the two directions of ordering by created_at (ascending or descending); this value set is inherently immutable."
+  // Keep service-owned union identities for existing schema names and SDK customizations.
+  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "PageOrder represents the two sort directions (ascending or descending); this value set is inherently immutable."
   union PageOrder {
-    /** Return items in ascending creation-time order. */
+    /** Return items in ascending order according to the operation's ordering criteria. */
     "asc",
 
-    /** Return items in descending creation-time order. */
+    /** Return items in descending order according to the operation's ordering criteria. */
     "desc",
   }
 
-  alias PageOrderQueryParameter = {
-    /**
-     * Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`
-     * for descending order.
-     */
-    @query order?: PageOrder;
-  };
+  alias PageOrderQueryParameter = Microsoft.Foundry.Core.PageOrderQueryParameter<PageOrder>;
 
-  alias PageAfterQueryParameter = {
-    /**
-     * A cursor for use in pagination. `after` is an object ID that defines your place in the list.
-     * For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
-     * subsequent call can include after=obj_foo in order to fetch the next page of the list.
-     */
-    @query @continuationToken after?: string;
-  };
+  alias PageAfterQueryParameter = Microsoft.Foundry.Core.PageAfterQueryParameter;
 
-  alias PageBeforeQueryParameter = {
-    /**
-     * A cursor for use in pagination. `before` is an object ID that defines your place in the list.
-     * For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
-     * subsequent call can include before=obj_foo in order to fetch the previous page of the list.
-     */
-    @query before?: string;
-  };
+  alias PageBeforeQueryParameter = Microsoft.Foundry.Core.PageBeforeQueryParameter;
 
-  alias CommonPageQueryParameters = {
-    ...PageLimitQueryParameter;
-    ...PageOrderQueryParameter;
-    ...PageAfterQueryParameter;
-    ...PageBeforeQueryParameter;
-  };
+  alias CommonPageQueryParameters = Microsoft.Foundry.Core.CommonPageQueryParameters<PageOrder>;
 
   // ============================================================================
   // Versioned Resource Operations
@@ -292,103 +216,28 @@ namespace Azure.AI.Projects {
   model InputParameters<
     TEntityType extends Reflection.Model,
     TBodyName extends valueof string = "body"
-  > {
-    @doc("The {name} to create or update.", TEntityType)
-    @bodyRoot
-    @clientName(TBodyName)
-    body: TEntityType;
+  > is Microsoft.Foundry.Core.InputParameters<
+    TEntityType,
+    {
+      @doc("The {name} to create or update.", TEntityType)
+      @bodyRoot
+      @clientName(TBodyName)
+      body: TEntityType;
+    }
+  >;
 
-    @doc("Content type for patch")
-    @header("Content-Type")
-    contentType: "application/merge-patch+json";
-
-    @doc(
-      "The specific version id of the {name} to create or update.",
-      TEntityType
-    )
-    @Rest.segment("versions")
-    @path
-    version: string;
-  }
-
-  @Rest.autoRoute
-  interface VersionedOperations<
+  alias VersionedOperations<
     TEntityType extends Reflection.Model,
     TInputParameters extends Reflection.Model,
     TListLatestParameters extends Reflection.Model = {},
     TListVersionsParameters extends Reflection.Model = {}
-  > {
-    #suppress "@azure-tools/typespec-azure-core/verb-conflict" "We are using the resource action as a building block."
-    @summary("List versions")
-    @doc("List all versions of the given {name}", TEntityType)
-    @Rest.action("versions")
-    @Rest.actionSeparator("/")
-    @get
-    @list
-    listVersions is FoundryStandardResourceOperations.ResourceAction<
-      TEntityType,
-      TListVersionsParameters,
-      Azure.Core.Page<TEntityType>
-    >;
-
-    #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
-    @summary("List latest versions")
-    @doc("List the latest version of each {name}", TEntityType)
-    @Rest.listsResource(TEntityType)
-    listLatest is FoundryResourceList<
-      TEntityType,
-      TListLatestParameters,
-      Azure.Core.Page<TEntityType>
-    >;
-
-    #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
-    @summary("Get a version")
-    @doc(
-      "Get the specific version of the {name}. The service returns 404 Not Found error if the {name} does not exist.",
-      TEntityType
-    )
-    getVersion is FoundryResourceOperation<
-      TEntityType,
-      {
-        @doc("The specific version id of the {name} to retrieve.", TEntityType)
-        @Rest.segment("versions")
-        @path
-        version: string;
-      },
-      Azure.Core.Foundations.ResourceOkResponse<TEntityType>
-    >;
-
-    #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
-    @summary("Delete a version")
-    @doc(
-      "Delete the specific version of the {name}. The service returns 204 No Content if the {name} was deleted successfully or if the {name} does not exist.",
-      TEntityType
-    )
-    @delete
-    deleteVersion is FoundryResourceOperation<
-      TEntityType,
-      {
-        @doc("The version of the {name} to delete.", TEntityType)
-        @Rest.segment("versions")
-        @path
-        version: string;
-      },
-      NoContentResponse
-    >;
-
-    #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
-    @summary("Create or update a version")
-    @doc(
-      "Create a new or update an existing {name} with the given version id",
-      TEntityType
-    )
-    @patch
-    createOrUpdateVersion is FoundryResourceOperation<
-      TEntityType,
-      TInputParameters,
-      Azure.Core.Foundations.ResourceCreatedOrOkResponse<TEntityType>
-    >;
-  }
+  > = Microsoft.Foundry.Core.StandardOperations.VersionedOperations<
+    TEntityType,
+    TInputParameters,
+    TListLatestParameters,
+    TListVersionsParameters,
+    AzureRangeErrorResponse
+  >;
 
   // ============================================================================
   // Long-Running Job Infrastructure
@@ -432,61 +281,19 @@ namespace Azure.AI.Projects {
     TResult = never,
     TInputs = never,
     TStatus extends string = JobStatus
-  > {
-    /** Server-assigned unique identifier. */
-    @visibility(Lifecycle.Read)
-    id: string;
-
-    /** Caller-supplied inputs. */
-    inputs?: TInputs;
-
-    /** Result produced on success. */
-    @visibility(Lifecycle.Read)
-    result?: TResult;
-
-    /** Current lifecycle status. */
-    @visibility(Lifecycle.Read)
-    @lroStatus
-    status: TStatus;
-
-    /** Error details — populated only on failure. */
-    @visibility(Lifecycle.Read)
-    error?: ApiError;
-  }
+  > is Microsoft.Foundry.Core.JobLike<ApiError, TResult, TInputs, TStatus>;
 
   /** Response envelope for job creation: 201 + Operation-Location + Location headers. */
-  alias JobCreatedResponse<TJob extends TypeSpec.Reflection.Model> = Response<201> &
-    TJob & {
-      /** URL to poll for the job status. */
-      @header("Operation-Location")
-      operationLocation: string;
-
-      /** URL of the created job resource. */
-      @header("Location")
-      location: string;
-    };
+  alias JobCreatedResponse<TJob extends TypeSpec.Reflection.Model> = Microsoft.Foundry.Core.JobCreatedResponse<TJob>;
 
   /** Response envelope for job status polling: body + optional Retry-After header. */
-  alias JobStatusResponse<TJob extends TypeSpec.Reflection.Model> = TJob & {
-    /** Recommended number of seconds to wait before polling again. */
-    @header("Retry-After")
-    retryAfter?: int32;
-  };
+  alias JobStatusResponse<TJob extends TypeSpec.Reflection.Model> = Microsoft.Foundry.Core.JobStatusResponse<TJob>;
 
   /** Optional Operation-Id header for idempotent job creation retries. */
-  alias WithOperationId = {
-    /** Client-generated unique ID for idempotent retries. When absent, the server creates the job unconditionally. */
-    @header("Operation-Id")
-    operationId?: string;
-  };
+  alias WithOperationId = Microsoft.Foundry.Core.WithOperationId;
 
   /** Default inputs for job creation; replace the parameter model for nested or domain-specific jobs. */
-  alias JobCreateParameters<TJob extends TypeSpec.Reflection.Model> = {
-    ...WithOperationId;
-
-    /** The job to create. */
-    @body job: TJob;
-  };
+  alias JobCreateParameters<TJob extends TypeSpec.Reflection.Model> = Microsoft.Foundry.Core.JobCreateParameters<TJob>;
 
   // ---- Operation templates ----
 
@@ -497,7 +304,12 @@ namespace Azure.AI.Projects {
     TJob extends TypeSpec.Reflection.Model,
     TParams extends TypeSpec.Reflection.Model = JobCreateParameters<TJob>,
     TResponse = JobCreatedResponse<TJob>
-  > is FoundryDataPlaneOperation<TParams, TResponse>;
+  > is Microsoft.Foundry.Core.StandardOperations.PostJob<
+    TJob,
+    AzureRangeErrorResponse<ApiErrorResponse>,
+    TParams,
+    TResponse
+  >;
 
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "Concrete operations supply their operation-specific @pollingOperation links."
   @doc("Create or replace a named job resource, with an explicit request and response contract.")
@@ -506,7 +318,12 @@ namespace Azure.AI.Projects {
     TJob extends TypeSpec.Reflection.Model,
     TParams extends TypeSpec.Reflection.Model,
     TResponse
-  > is FoundryDataPlaneOperation<TParams, TResponse>;
+  > is Microsoft.Foundry.Core.StandardOperations.PutJob<
+    TJob,
+    AzureRangeErrorResponse<ApiErrorResponse>,
+    TParams,
+    TResponse
+  >;
 
   /** Get a job by ID with an optional Retry-After header for polling guidance. */
   @get
@@ -517,18 +334,23 @@ namespace Azure.AI.Projects {
       @path jobId: string;
     },
     TResponse = JobStatusResponse<TJob>
-  > is FoundryDataPlaneOperation<TParams, TResponse>;
+  > is Microsoft.Foundry.Core.StandardOperations.QueryJobStatus<
+    TJob,
+    AzureRangeErrorResponse<ApiErrorResponse>,
+    TParams,
+    TResponse
+  >;
 
   /** List jobs with cursor-based pagination and optional filters. */
   @get @list op listJobs<
     TJob extends TypeSpec.Reflection.Model,
     TFilterParams extends TypeSpec.Reflection.Model = {}
-  > is FoundryDataPlaneOperation<
-    {
-      ...CommonPageQueryParameters;
-      ...TFilterParams;
-    },
-    AgentsPagedResult<TJob>
+  > is Microsoft.Foundry.Core.StandardOperations.ListJobs<
+    TJob,
+    AzureRangeErrorResponse<ApiErrorResponse>,
+    TFilterParams,
+    AgentsPagedResult<TJob>,
+    CommonPageQueryParameters
   >;
 
   /** Cancel a running job. Returns 200 with the updated job. */
@@ -541,7 +363,12 @@ namespace Azure.AI.Projects {
       @path jobId: string;
     },
     TResponse = OkResponse & TJob
-  > is FoundryDataPlaneOperation<TParams, TResponse>;
+  > is Microsoft.Foundry.Core.StandardOperations.CancelJob<
+    TJob,
+    AzureRangeErrorResponse<ApiErrorResponse>,
+    TParams,
+    TResponse
+  >;
 
   /** Delete a job. Returns 204 No Content. */
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Job templates are project-standard operations"
@@ -555,7 +382,11 @@ namespace Azure.AI.Projects {
       @path jobId: string;
     },
     TResponse = NoContentResponse
-  > is FoundryDataPlaneOperation<TParams, TResponse>;
+  > is Microsoft.Foundry.Core.StandardOperations.DeleteJob<
+    AzureRangeErrorResponse<ApiErrorResponse>,
+    TParams,
+    TResponse
+  >;
 
   // ---- Preview operation templates ----
 
@@ -570,12 +401,11 @@ namespace Azure.AI.Projects {
     TParams extends TypeSpec.Reflection.Model = JobCreateParameters<TJob>,
     TResponse = JobCreatedResponse<TJob>,
     TPreviewHeader extends TypeSpec.Reflection.Model = WithConditionalFoundryPreviewHeader<AreaPreviewLabel>
-  > is postJob<
+  > is Microsoft.Foundry.Core.StandardOperations.PostJobPreview<
+    TPreviewHeader,
     TJob,
-    {
-      ...TPreviewHeader;
-      ...TParams;
-    },
+    AzureRangeErrorResponse<ApiErrorResponse>,
+    TParams,
     TResponse
   >;
 
@@ -590,12 +420,11 @@ namespace Azure.AI.Projects {
     TParams extends TypeSpec.Reflection.Model,
     TResponse,
     TPreviewHeader extends TypeSpec.Reflection.Model = WithConditionalFoundryPreviewHeader<AreaPreviewLabel>
-  > is putJob<
+  > is Microsoft.Foundry.Core.StandardOperations.PutJobPreview<
+    TPreviewHeader,
     TJob,
-    {
-      ...TPreviewHeader;
-      ...TParams;
-    },
+    AzureRangeErrorResponse<ApiErrorResponse>,
+    TParams,
     TResponse
   >;
 
@@ -611,12 +440,11 @@ namespace Azure.AI.Projects {
     },
     TResponse = JobStatusResponse<TJob>,
     TPreviewHeader extends TypeSpec.Reflection.Model = WithConditionalFoundryPreviewHeader<AreaPreviewLabel>
-  > is queryJobStatus<
+  > is Microsoft.Foundry.Core.StandardOperations.QueryJobStatusPreview<
+    TPreviewHeader,
     TJob,
-    {
-      ...TPreviewHeader;
-      ...TParams;
-    },
+    AzureRangeErrorResponse<ApiErrorResponse>,
+    TParams,
     TResponse
   >;
 
@@ -627,13 +455,13 @@ namespace Azure.AI.Projects {
       | AgentDefinitionOptInKeys,
     TJob extends TypeSpec.Reflection.Model,
     TFilterParams extends TypeSpec.Reflection.Model = {}
-  > is FoundryDataPlanePreviewOperation<
-    AreaPreviewLabel,
-    {
-      ...CommonPageQueryParameters;
-      ...TFilterParams;
-    },
-    AgentsPagedResult<TJob>
+  > is Microsoft.Foundry.Core.StandardOperations.ListJobsPreview<
+    WithConditionalFoundryPreviewHeader<AreaPreviewLabel>,
+    TJob,
+    AzureRangeErrorResponse<ApiErrorResponse>,
+    TFilterParams,
+    AgentsPagedResult<TJob>,
+    CommonPageQueryParameters
   >;
 
   /** Cancel a running job (preview). Returns 200 with the updated job. */
@@ -649,12 +477,11 @@ namespace Azure.AI.Projects {
     },
     TResponse = OkResponse & TJob,
     TPreviewHeader extends TypeSpec.Reflection.Model = WithConditionalFoundryPreviewHeader<AreaPreviewLabel>
-  > is cancelJob<
+  > is Microsoft.Foundry.Core.StandardOperations.CancelJobPreview<
+    TPreviewHeader,
     TJob,
-    {
-      ...TPreviewHeader;
-      ...TParams;
-    },
+    AzureRangeErrorResponse<ApiErrorResponse>,
+    TParams,
     TResponse
   >;
 
@@ -673,12 +500,10 @@ namespace Azure.AI.Projects {
     },
     TResponse = NoContentResponse,
     TPreviewHeader extends TypeSpec.Reflection.Model = WithConditionalFoundryPreviewHeader<AreaPreviewLabel>
-  > is deleteJob<
-    {},
-    {
-      ...TPreviewHeader;
-      ...TParams;
-    },
+  > is Microsoft.Foundry.Core.StandardOperations.DeleteJobPreview<
+    TPreviewHeader,
+    AzureRangeErrorResponse<ApiErrorResponse>,
+    TParams,
     TResponse
   >;
 
@@ -686,19 +511,15 @@ namespace Azure.AI.Projects {
   // Types and traits shared by multiple service patterns
   // ============================================================================
 
-  @encode(DateTimeKnownEncoding.unixTimestamp, int32)
-  scalar FoundryTimestamp extends utcDateTime;
+  alias FoundryTimestamp = Microsoft.Foundry.Core.FoundryTimestamp;
 
-  @doc("A duration encoded as an integer number of seconds.")
-  @encode(DurationKnownEncoding.seconds, int32)
-  scalar FoundryDurationSeconds extends duration;
+  alias FoundryDurationSeconds = Microsoft.Foundry.Core.FoundryDurationSeconds;
 
+  // Retain this schema even though only SDK projections currently reference it.
   @doc("A duration encoded as a floating-point number of seconds.")
   @encode(DurationKnownEncoding.seconds, float64)
-  scalar FoundryDurationSecondsFloat extends FoundryDurationSeconds;
+  scalar FoundryDurationSecondsFloat
+    extends Microsoft.Foundry.Core.FoundryDurationSecondsFloat;
 
-  #suppress "@azure-tools/typespec-azure-core/known-encoding" "Foundry wire contracts encode duration values as integer milliseconds."
-  @doc("A duration encoded as an integer number of milliseconds.")
-  @encode(DurationKnownEncoding.milliseconds, int32)
-  scalar FoundryDurationMilliseconds extends duration;
+  alias FoundryDurationMilliseconds = Microsoft.Foundry.Core.FoundryDurationMilliseconds;
 }

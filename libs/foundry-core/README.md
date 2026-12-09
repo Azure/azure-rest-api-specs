@@ -1,27 +1,39 @@
 # Foundry Core TypeSpec library
 
 `@azure-tools/typespec-foundry-core` provides shared TypeSpec definitions in the
-`Microsoft.Foundry.Core` namespace. The library currently includes a narrow set
-of generic, reusable building blocks ported from the Azure AI Foundry data-plane
-spec:
+`Microsoft.Foundry.Core` namespace. The library contains reusable service patterns
+used by the Azure AI Foundry data-plane spec:
 
 - **Scalars** (`lib/scalars.tsp`) — `FoundryTimestamp`, `FoundryDurationSeconds`,
-  `FoundryDurationMilliseconds`
+  `FoundryDurationSecondsFloat`, `FoundryDurationMilliseconds`
 - **Pagination** (`lib/pagination.tsp`) — `AgentsPagedResult`,
   `PagedResultWithNextLink`, `CommonPageQueryParameters`, and the individual
   page query parameter aliases
 - **Errors** (`lib/errors.tsp`) — `AzureRangeErrorResponse`
 - **Foundations** (`lib/foundations.tsp`) — `FoundryDataPlaneApiVersionParameter`,
   the preview header aliases, and the low-level `Foundations.Operation` /
-  `Foundations.PreviewOperation` signatures
+  `Foundations.PreviewOperation` signatures, Azure resource-operation traits,
+  and resource operation/list signatures
 - **Jobs** (`lib/jobs.tsp`) — `JobStatus`, `JobLike`, job response envelopes, and
   the `StandardOperations` job lifecycle templates (`PostJob`, `QueryJobStatus`,
-  `ListJobs`, `CancelJob`, `DeleteJob`, and their `*Preview` variants)
+  `PutJob`, `ListJobs`, `CancelJob`, `DeleteJob`, and their `*Preview` variants).
+  Job templates accept service-selected errors, request parameters, and response
+  shapes, including nested paths and asynchronous cancel/delete responses.
+- **Versioned resources** (`lib/versioned-resources.tsp`) — `InputParameters` and
+  `StandardOperations.VersionedOperations` for creating, listing, retrieving,
+  and deleting resource versions
 
-OpenAI/agent-specific patterns, feature opt-in unions, job source models, and
-other service-specific types remain in the spec for now and are candidates for
-a later migration pass. The library also still includes an empty linter; lint
-rules, and their tests can be added without further engineering setup.
+Feature opt-in keys, service error defaults, OpenAI/agent-specific patterns, and
+job source models remain service-owned. Foundry's `src/common/servicepatterns.tsp`
+adapts the shared templates to those contracts and retains service-owned schema
+identities and SDK customization targets. Scalar aliases retain encoded defaults
+and examples; a floating-point duration facade also retains its otherwise unused
+REST schema. Shared friendly names preserve scalar schema names. Preview templates accept
+parameter models that can require or conditionally include `Foundry-Features`;
+the library does not choose feature keys or weaken required headers.
+
+The library includes an empty linter; lint rules and their tests can be added
+without further engineering setup.
 
 ## Development
 
@@ -58,7 +70,8 @@ pnpm exec tsp format "libs/foundry-core/**/*.tsp"
 
 `samples/*.tsp` are small, standalone TypeSpec files that each import the
 library (via a relative `../lib/main.tsp` import) and exercise one area —
-pagination, error handling, and the job lifecycle templates. They are not
+pagination, error handling, job lifecycle templates, specialized job contracts,
+and versioned resources. They are not
 service specs; they exist to demonstrate usage and to catch regressions.
 `test/samples.test.ts` compiles every file under `samples/` with
 `@typespec/compiler`'s `compile()` and `NodeHost`, and asserts there are no
