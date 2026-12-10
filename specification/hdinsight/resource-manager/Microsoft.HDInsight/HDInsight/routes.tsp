@@ -288,7 +288,10 @@ interface Extensions {
       @key
       extensionName: string;
     },
-    Response = ArmAcceptedLroResponse | OkResponse,
+    Response =
+      | ArmAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = Cluster> &
+          Azure.Core.Foundations.RetryAfterHeader>
+      | OkResponse,
     Error = ErrorResponse
   >;
 
