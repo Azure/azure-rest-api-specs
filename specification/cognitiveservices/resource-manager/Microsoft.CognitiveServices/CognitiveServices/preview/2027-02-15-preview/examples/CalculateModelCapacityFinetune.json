@@ -1,0 +1,43 @@
+{
+  "operationId": "calculateModelCapacity",
+  "parameters": {
+    "api-version": "2027-02-15-preview",
+    "parameters": {
+      "model": {
+        "name": "gpt-4o-mini",
+        "format": "OpenAI",
+        "version": "2024-07-18"
+      },
+      "modelScope": "Finetune",
+      "skuName": "ProvisionedManaged",
+      "workloads": [
+        {
+          "requestParameters": {
+            "avgGeneratedTokens": 200,
+            "avgPromptTokens": 1000
+          },
+          "requestPerMinute": 600
+        }
+      ]
+    },
+    "subscriptionId": "00000000-1111-2222-3333-444444444444"
+  },
+  "title": "Calculate Model Capacity Finetune Scope",
+  "responses": {
+    "200": {
+      "body": {
+        "estimatedCapacity": {
+          "deployableValue": 75,
+          "value": 68
+        },
+        "model": {
+          "name": "gpt-4o-mini",
+          "format": "OpenAI",
+          "version": "2024-07-18"
+        },
+        "modelScope": "Finetune",
+        "skuName": "ProvisionedManaged"
+      }
+    }
+  }
+}
