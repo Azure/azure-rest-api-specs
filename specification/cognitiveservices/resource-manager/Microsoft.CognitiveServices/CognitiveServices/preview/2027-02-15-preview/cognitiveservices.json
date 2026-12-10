@@ -1882,6 +1882,9 @@
           "Create Account Min": {
             "$ref": "./examples/CreateAccountMin.json"
           },
+          "Create a Foundry account with Purview enforcement enabled": {
+            "$ref": "./examples/CreateAccountWithPurviewEnforcement.json"
+          },
           "Create a Foundry account with customer-owned AKS hosting": {
             "$ref": "./examples/CreateAccountWithAgentHostingConfiguration.json"
           },
@@ -1965,6 +1968,9 @@
         "x-ms-examples": {
           "Clear account private CA trust using an empty array": {
             "$ref": "./examples/UpdateAccountClearTrustedCertificateSources.json"
+          },
+          "Disable Purview enforcement on a Foundry account": {
+            "$ref": "./examples/UpdateAccountWithPurviewEnforcement.json"
           },
           "Rotate a pinned CA bundle while retaining other references": {
             "$ref": "./examples/UpdateAccountRotateTrustedCertificateSources.json"
@@ -14129,6 +14135,15 @@
           "type": "boolean",
           "description": "The flag to disable stored completions."
         },
+        "purviewEnforcementEnabled": {
+          "type": "boolean",
+          "description": "Specifies whether account-level Purview enforcement is enabled. Supported only for AIServices accounts.\nDefaults to false when omitted during account creation. Omitting this property during an update preserves its existing value.",
+          "x-ms-mutability": [
+            "read",
+            "update",
+            "create"
+          ]
+        },
         "a365LoggingEnabled": {
           "type": "boolean",
           "description": "Specifies whether A365 logging is enabled. Defaults to true. Set to false to opt out."
@@ -14366,6 +14381,15 @@
         "storedCompletionsDisabled": {
           "type": "boolean",
           "description": "The flag to disable stored completions."
+        },
+        "purviewEnforcementEnabled": {
+          "type": "boolean",
+          "description": "Specifies whether account-level Purview enforcement is enabled. Supported only for AIServices accounts.\nDefaults to false when omitted during account creation. Omitting this property during an update preserves its existing value.",
+          "x-ms-mutability": [
+            "read",
+            "update",
+            "create"
+          ]
         },
         "a365LoggingEnabled": {
           "type": "boolean",
