@@ -7342,23 +7342,6 @@ model WebAppKeyInfoProperties {
   "csharp"
 );
 @@clientName(McpServerConfig.enabled, "IsEnabled", "csharp");
-@@access(
-  StaticSitesAsyncOperations.getOperationStatus,
-  Access.internal,
-  "csharp"
-);
-@@access(
-  StaticSitesAsyncOperations.getOperationResult,
-  Access.internal,
-  "csharp"
-);
-@@access(
-  GlobalOperationGroup.getSubscriptionOperationWithAsyncResponse,
-  Access.internal,
-  "csharp"
-);
-@@access(Microsoft.Web.move, Access.internal, "csharp");
-@@access(Microsoft.Web.validateMove, Access.internal, "csharp");
 @@alternateType(WorkflowEnvelope.location, azureLocation, "csharp");
 @@clientName(ConnectionStringType.DocDb, "DocDB", "csharp");
 @@clientName(
