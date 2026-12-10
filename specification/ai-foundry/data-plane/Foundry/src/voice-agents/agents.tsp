@@ -25,8 +25,8 @@ const VoiceAgentRequiredPreview = #{
   required_previews: #[AgentDefinitionOptInKeys.voice_agents_v1_preview],
 };
 
-// Generally available voice-agent surfaces that accept a preview-only value or variant: GPT Live (`sub_protocol: live`),
-// Handoff (inline subagents), and SIP telephony. Requests that use those values must send `VoiceAgents=V1Preview`.
+// Generally available voice-agent surfaces that accept a preview-only value or variant: GPT Live (`sub_protocol: live`)
+// and SIP telephony. Requests that use those values must send `VoiceAgents=V1Preview`.
 const VoiceAgentConditionalPreview = #{
   conditional_previews: #[AgentDefinitionOptInKeys.voice_agents_v1_preview],
 };
@@ -429,7 +429,6 @@ union VoiceAgentPostCallIncludeOption {
 }
 
 @doc("The subagent configuration mode. Additional modes may be added over time.")
-@extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
 union VoiceAgentSubagentType {
   string,
 
@@ -461,7 +460,6 @@ model VoiceAgentDelegateSubagentConfig extends VoiceAgentSubagentConfig {
 }
 
 @doc("Configuration for inline voice subagents that may become active through Handoff.")
-@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentInlineSubagentConfig extends VoiceAgentSubagentConfig {
   @doc("The subagent mode for inline voice subagents.")
   subagent_type: VoiceAgentSubagentType.inline;

@@ -3812,7 +3812,7 @@
       "get": {
         "operationId": "VoiceAgentWebSocket_connectVoiceAgent",
         "summary": "Connect to a voice agent",
-        "description": "Connects to a voice agent over WebSocket. The client must send an HTTP GET with `Upgrade: websocket`\nheaders. The optional `realtime` subprotocol is the only accepted subprotocol value. The `VoiceAgents=V1Preview`\nopt-in is required only when the agent's definition uses a preview feature, such as Handoff (inline subagents),\nSIP transfer destinations, or post-call delivery. Supply it through either the `Foundry-Features` header or the\n`foundry_features` query parameter.\n\nHandshake failures are evaluated in the following order, independent of the requested `transport`:\n\n1. Agent enablement (any transport): if the target agent is disabled, the handshake fails before the\n`101 Switching Protocols` upgrade with `409 Conflict`, using the shared Foundry `ApiErrorResponse` shape\nwith `error.code = agent_disabled`. This failure is terminal until the caller enables the agent, and it\ntakes precedence over the WebRTC-specific checks below.\n2. WebRTC availability (only when `transport=webrtc`, and only once the agent itself is enabled): the agent\nmust have the WebRTC transport capability configured. If the agent is enabled but WebRTC is not available\nfor it, the handshake fails with `404 Not Found`. This is distinct from the `409 agent_disabled` case\nabove, which concerns the agent itself rather than its WebRTC capability.\n3. WebRTC compatibility (only when `transport=webrtc`): WebRTC does not support bring-your-own-model (BYOM)\nor hosted-agent voice agents; those requests fail with `400 Bad Request`.",
+        "description": "Connects to a voice agent over WebSocket. The client must send an HTTP GET with `Upgrade: websocket`\nheaders. The optional `realtime` subprotocol is the only accepted subprotocol value. The `VoiceAgents=V1Preview`\nopt-in is required only when the agent's definition uses a preview feature, such as SIP transfer destinations\nor post-call delivery. Supply it through either the `Foundry-Features` header or the `foundry_features` query\nparameter.\n\nHandshake failures are evaluated in the following order, independent of the requested `transport`:\n\n1. Agent enablement (any transport): if the target agent is disabled, the handshake fails before the\n`101 Switching Protocols` upgrade with `409 Conflict`, using the shared Foundry `ApiErrorResponse` shape\nwith `error.code = agent_disabled`. This failure is terminal until the caller enables the agent, and it\ntakes precedence over the WebRTC-specific checks below.\n2. WebRTC availability (only when `transport=webrtc`, and only once the agent itself is enabled): the agent\nmust have the WebRTC transport capability configured. If the agent is enabled but WebRTC is not available\nfor it, the handshake fails with `404 Not Found`. This is distinct from the `409 agent_disabled` case\nabove, which concerns the agent itself rather than its WebRTC capability.\n3. WebRTC compatibility (only when `transport=webrtc`): WebRTC does not support bring-your-own-model (BYOM)\nor hosted-agent voice agents; those requests fail with `400 Bad Request`.",
         "parameters": [
           {
             "name": "Foundry-Features",
@@ -39694,12 +39694,7 @@
           "session.handoff.started",
           "session.handoff.completed",
           "session.handoff.aborted"
-        ],
-        "x-ms-foundry-meta": {
-          "conditional_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       },
       "Azure.Core.Foundations.Error": {
         "type": "object",
@@ -48710,12 +48705,7 @@
             "description": "Outgoing handoffs from this subagent. The containing subagent supplies each condition's source. The service permits at most 128 conditions across the entire Agent."
           }
         },
-        "description": "One inline voice subagent owned and versioned with its parent Voice Agent, not a separate Agent resource.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "One inline voice subagent owned and versioned with its parent Voice Agent, not a separate Agent resource."
       },
       "Insight": {
         "type": "object",
@@ -114685,12 +114675,7 @@
           "user_interruption",
           "error"
         ],
-        "description": "Why a server-managed handoff ended before target commit.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Why a server-managed handoff ended before target commit."
       },
       "VoiceAgentHandoffCondition": {
         "type": "object",
@@ -114742,12 +114727,7 @@
             "default": "auto"
           }
         },
-        "description": "One allowed outgoing handoff from an inline voice subagent.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "One allowed outgoing handoff from an inline voice subagent."
       },
       "VoiceAgentHandoffEdgeState": {
         "type": "object",
@@ -114797,12 +114777,7 @@
             "default": "auto"
           }
         },
-        "description": "Non-sensitive topology metadata for one compiled handoff edge.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Non-sensitive topology metadata for one compiled handoff edge."
       },
       "VoiceAgentHandoffId": {
         "type": "string",
@@ -114827,12 +114802,7 @@
             ]
           }
         ],
-        "description": "The maximum output-token count or the literal `inf` for a handoff node.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "The maximum output-token count or the literal `inf` for a handoff node."
       },
       "VoiceAgentHandoffNodeReference": {
         "type": "string",
@@ -114860,12 +114830,7 @@
             "default": false
           }
         },
-        "description": "Non-sensitive topology metadata for one compiled handoff node.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Non-sensitive topology metadata for one compiled handoff node."
       },
       "VoiceAgentHandoffPipelineFamily": {
         "type": "string",
@@ -114873,12 +114838,7 @@
           "cascaded",
           "realtime"
         ],
-        "description": "The immutable pipeline family selected for a voice-agent handoff graph.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "The immutable pipeline family selected for a voice-agent handoff graph."
       },
       "VoiceAgentHandoffPolicy": {
         "type": "object",
@@ -114899,12 +114859,7 @@
             "description": "The maximum number of attempted handoffs, from 1 through 100. If omitted, the service uses `max_transfers`. The service requires this value to be greater than or equal to `max_transfers`."
           }
         },
-        "description": "Session-wide limits shared by all handoff conditions in one Voice Agent session.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Session-wide limits shared by all handoff conditions in one Voice Agent session."
       },
       "VoiceAgentHandoffReasoningEffort": {
         "type": "string",
@@ -114916,12 +114871,7 @@
           "high",
           "xhigh"
         ],
-        "description": "Reasoning effort applied by a compatible handoff-node model.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Reasoning effort applied by a compatible handoff-node model."
       },
       "VoiceAgentHandoffState": {
         "type": "object",
@@ -114996,12 +114946,7 @@
             "description": "The compiled handoff edges."
           }
         },
-        "description": "The effective topology and runtime state of a voice-agent handoff graph.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "The effective topology and runtime state of a voice-agent handoff graph."
       },
       "VoiceAgentHandoffTargetResponse": {
         "type": "string",
@@ -115009,12 +114954,7 @@
           "auto",
           "none"
         ],
-        "description": "Whether Voice Live automatically starts a response after a handoff target becomes active.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Whether Voice Live automatically starts a response after a handoff target becomes active."
       },
       "VoiceAgentHandoffVoiceAdaptation": {
         "type": "object",
@@ -115030,12 +114970,7 @@
             "description": "The adaptation strategy. Currently only `auto` is supported."
           }
         },
-        "description": "Voice-optimized instruction adaptation applied while a handoff node is active.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Voice-optimized instruction adaptation applied while a handoff node is active."
       },
       "VoiceAgentInlineSubagentConfig": {
         "type": "object",
@@ -115070,12 +115005,7 @@
             "$ref": "#/components/schemas/VoiceAgentSubagentConfig"
           }
         ],
-        "description": "Configuration for inline voice subagents that may become active through Handoff.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Configuration for inline voice subagents that may become active through Handoff."
       },
       "VoiceAgentInputCollectionChannel": {
         "type": "string",
@@ -116983,11 +116913,6 @@
           }
         ],
         "description": "A stable v1 message sent by the service over a voice-agent transport. In WebSocket transport mode, messages are JSON text frames on the WebSocket. In WebRTC transport mode, JSON event messages are exchanged over the peer-to-peer data channel while the signaling WebSocket carries only SDP.",
-        "x-ms-foundry-meta": {
-          "conditional_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        },
         "x-foundry-event-direction": "server"
       },
       "VoiceAgentServerEventInputCollectionStatus": {
@@ -117615,12 +117540,7 @@
             "$ref": "#/components/schemas/OpenAI.RealtimeServerEvent"
           }
         ],
-        "description": "The `session.handoff.aborted` server event.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "The `session.handoff.aborted` server event."
       },
       "VoiceAgentServerEventSessionHandoffCompleted": {
         "type": "object",
@@ -117698,12 +117618,7 @@
             "$ref": "#/components/schemas/OpenAI.RealtimeServerEvent"
           }
         ],
-        "description": "The `session.handoff.completed` server event.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "The `session.handoff.completed` server event."
       },
       "VoiceAgentServerEventSessionHandoffLifecycle": {
         "type": "object",
@@ -117758,12 +117673,7 @@
             "description": "The source generation for started or aborted events, and the committed target generation for completed events."
           }
         },
-        "description": "Fields shared by server events that report one server-managed handoff attempt.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Fields shared by server events that report one server-managed handoff attempt."
       },
       "VoiceAgentServerEventSessionHandoffStarted": {
         "type": "object",
@@ -117831,12 +117741,7 @@
             "$ref": "#/components/schemas/OpenAI.RealtimeServerEvent"
           }
         ],
-        "description": "The `session.handoff.started` server event.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "The `session.handoff.started` server event."
       },
       "VoiceAgentServerEventSessionSubagentAborted": {
         "type": "object",
@@ -118730,12 +118635,7 @@
             ]
           }
         ],
-        "description": "The subagent configuration mode. Additional modes may be added over time.",
-        "x-ms-foundry-meta": {
-          "conditional_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "The subagent configuration mode. Additional modes may be added over time."
       },
       "VoiceAgentSystemTool": {
         "type": "object",
