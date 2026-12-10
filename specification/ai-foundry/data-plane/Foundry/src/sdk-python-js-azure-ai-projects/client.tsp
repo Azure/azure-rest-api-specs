@@ -24,6 +24,7 @@ import "../evaluation-taxonomies/routes.tsp";
 import "../evaluators/routes.tsp";
 import "../insights/routes.tsp";
 import "../memory-stores/routes.tsp";
+import "../model-router/routes.tsp";
 import "../models/routes.tsp";
 import "../red-teams/routes.tsp";
 import "../routines/routes.tsp";
@@ -31,6 +32,7 @@ import "../schedules/routes.tsp";
 import "../toolboxes/routes.tsp";
 import "../skills/routes.tsp";
 import "../agents-session-files/routes.tsp";
+import "../agents-connection-authorizations/routes.tsp";
 //import "../evaluation-suites/routes.tsp";
 
 // Create a ".beta" subclient for the above beta operations
@@ -127,6 +129,11 @@ using Azure.AI.Projects;
 @@clientName(Agents.listAgentVersions, "listVersions");
 @@clientName(Agents.enableAgent, "enable");
 @@clientName(Agents.disableAgent, "disable");
+
+// Connection authorizations are agent operations: client.agents.get_authorization, grant_authorization, revoke_authorization.
+@@clientLocation(ConnectionAuthorizations.getAuthorization, Agents);
+@@clientLocation(ConnectionAuthorizations.grantAuthorization, Agents);
+@@clientLocation(ConnectionAuthorizations.revokeAuthorization, Agents);
 @@clientName(
   Agents.createAgentVersionFromManifest,
   "create_version_from_manifest",
@@ -136,6 +143,10 @@ using Azure.AI.Projects;
 @@clientName(
   Microsoft365Publishing.publishAgentToMicrosoft365,
   "publish_to_microsoft365"
+);
+@@clientName(
+  Microsoft365Publishing.unpublishAgentFromMicrosoft365,
+  "unpublish_from_microsoft365"
 );
 @@clientName(
   Microsoft365Publishing.getMicrosoft365AppPackage,
@@ -807,6 +818,23 @@ namespace JavaScriptToolCompatibility {
 @@clientName(DispatchRoutineResponse, "DispatchRoutineResult", "python");
 
 // --------------------------------------------------------------------------------
+// Beta Model Router sub-client
+// --------------------------------------------------------------------------------
+
+// Relocated here, not in sdk-common/ops-relocation-projects.tsp, because only this client imports the Model Router routes.
+namespace Azure.AI.Projects.Beta {
+  interface ModelRouter {}
+}
+@@clientLocation(
+  Azure.AI.Projects.ModelRouter.rank,
+  Azure.AI.Projects.Beta.ModelRouter
+);
+@@clientLocation(
+  Azure.AI.Projects.ModelRouter.listModels,
+  Azure.AI.Projects.Beta.ModelRouter
+);
+
+// --------------------------------------------------------------------------------
 // Beta Evaluators sub‐client
 // --------------------------------------------------------------------------------
 
@@ -917,7 +945,7 @@ namespace JavaScriptToolCompatibility {
 @@alternateType(ScheduleRun.triggerTime, utcDateTime, "python");
 
 // --------------------------------------------------------------------------------
-// Beta Skills sub-client
+// Skills sub-client
 // --------------------------------------------------------------------------------
 
 @@clientName(Skills.createSkillVersion, "create");
