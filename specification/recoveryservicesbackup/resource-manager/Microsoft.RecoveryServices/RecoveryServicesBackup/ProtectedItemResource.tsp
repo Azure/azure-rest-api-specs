@@ -112,13 +112,14 @@ interface ConfigureSourceScan {
    * Configures source scan for a protected item. This is an asynchronous operation. To know the status of the
    * operation, call GetProtectedItemOperationResult API.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing void poller result for configureSourceScan; aligning FinalResult with the OperationStatus response would change shipped SDK signatures."
   @action("configureSourceScan")
   execute is ArmResourceActionAsync<
     ProtectedItemResource,
     ProtectedItemConfigureSourceScanRequest,
     OperationStatus,
     LroHeaders = ArmAsyncOperationHeader &
-      ArmLroLocationHeader<FinalResult = OperationStatus> &
+      ArmLroLocationHeader &
       Azure.Core.Foundations.RetryAfterHeader
   >;
 }
