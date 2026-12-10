@@ -115,6 +115,11 @@ using Microsoft.DocumentDB;
 @@clientName(DatabaseRole, "MongoClusterDatabaseRole", "csharp");
 @@clientName(NetworkBypassMode, "MongoClusterNetworkBypassMode", "csharp");
 @@clientName(
+  ServiceManagedFailoverMode,
+  "MongoClusterServiceManagedFailoverMode",
+  "csharp"
+);
+@@clientName(
   EntraIdentityProvider,
   "MongoClusterEntraIdentityProvider",
   "csharp"

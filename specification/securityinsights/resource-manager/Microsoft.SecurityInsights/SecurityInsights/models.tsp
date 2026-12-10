@@ -8479,6 +8479,7 @@ model WatchlistProperties {
   /**
    * The alias of the watchlist
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published watchlist PUT accepts watchlistAlias in both the path and the request body."
   watchlistAlias?: string;
 
   /**
@@ -8552,6 +8553,7 @@ model WatchlistItemProperties {
   /**
    * The id (a Guid) of the watchlist item
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published watchlist item PUT accepts watchlistItemId in both the path and the request body."
   watchlistItemId?: string;
 
   /**

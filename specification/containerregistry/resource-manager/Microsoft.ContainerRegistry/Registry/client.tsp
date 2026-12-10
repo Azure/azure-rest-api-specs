@@ -28,6 +28,7 @@ using Microsoft.ContainerRegistry;
 );
 
 @@usage(Webhook, Usage.input | Usage.output, "java");
+@@usage(TriggerStatus, Usage.input | Usage.output, "java");
 
 @@clientName(
   MyPrivateLinkResource,
@@ -213,6 +214,11 @@ namespace Microsoft.ContainerRegistry {
   "ContainerRegistryCacheAuthentication",
   "csharp"
 );
+@@clientName(
+  AdditionalAuthenticationUpdateProperties,
+  "ContainerRegistryCacheAuthenticationUpdateProperties",
+  "csharp"
+);
 @@clientName(Archive, "ContainerRegistryArchive", "csharp");
 @@clientName(
   ArchivePackageSourceProperties,
@@ -334,6 +340,11 @@ namespace Microsoft.ContainerRegistry {
 @@clientName(
   EntraFederatedIdentityCredentialAuthenticationProperties,
   "EntraFederatedIdentityCredentialCacheAuthentication",
+  "csharp"
+);
+@@clientName(
+  EntraFederatedIdentityCredentialAuthenticationUpdateProperties,
+  "EntraFederatedIdentityCredentialCacheAuthenticationUpdateProperties",
   "csharp"
 );
 @@clientName(

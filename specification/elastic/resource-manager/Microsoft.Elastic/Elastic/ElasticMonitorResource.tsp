@@ -52,43 +52,6 @@ model ResourceSku {
   name: string;
 }
 @armResourceOperations
-interface ElasticMonitorCreateOrUpdateResourceOps
-  extends Azure.ResourceManager.Legacy.LegacyOperations<
-      {
-        ...ApiVersionParameter,
-        ...SubscriptionIdParameter,
-        ...ResourceGroupParameter,
-        ...Azure.ResourceManager.Legacy.Provider,
-      },
-      {
-        #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-        @path
-        @segment("monitors")
-        @pattern("^.*$")
-        monitorName: string,
-      },
-      ErrorType = ResourceProviderDefaultErrorResponse
-    > {}
-
-@armResourceOperations
-interface ElasticMonitorUpdateResourceOps
-  extends Azure.ResourceManager.Legacy.LegacyOperations<
-      {
-        ...ApiVersionParameter,
-        ...SubscriptionIdParameter,
-        ...ResourceGroupParameter,
-        ...Azure.ResourceManager.Legacy.Provider,
-      },
-      {
-        #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-        @path
-        @segment("monitors")
-        @pattern("^.*$")
-        monitorName: string,
-      }
-    > {}
-
-@armResourceOperations
 interface ElasticMonitorResources {
   /**
    * Get detailed properties of a specific Elastic monitor resource, helping you manage observability and performance.
@@ -101,8 +64,9 @@ interface ElasticMonitorResources {
   /**
    * Create a new Elastic monitor resource in your Azure subscription, enabling observability and monitoring of your Azure resources through Elastic.
    */
-  create is ElasticMonitorCreateOrUpdateResourceOps.CreateOrUpdateAsync<
+  create is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<
     ElasticMonitorResource,
+    Error = ResourceProviderDefaultErrorResponse,
     OptionalRequestBody = true
   >;
 
@@ -111,7 +75,7 @@ interface ElasticMonitorResources {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })
-  update is ElasticMonitorUpdateResourceOps.CustomPatchAsync<
+  update is Azure.ResourceManager.Legacy.CustomPatchAsync<
     ElasticMonitorResource,
     PatchModel = ElasticMonitorResourceUpdateParameters,
     Response =
@@ -247,6 +211,7 @@ interface ElasticMonitorResources {
   /**
    * Update the VM details that will be monitored by the Elastic monitor resource, ensuring optimal observability and performance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published VMCollection_Update POST response is HTTP 200 without a body."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("vmCollectionUpdate")
   vMCollectionUpdate is ArmResourceActionSync<
@@ -402,6 +367,7 @@ interface ElasticMonitorResources {
   /**
    * Detach and delete an existing traffic filter from your Elastic monitor resource, removing its network traffic control capabilities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published DetachAndDeleteTrafficFilter_Delete POST response is HTTP 200 without a body."
   @action("detachAndDeleteTrafficFilter")
   detachAndDeleteTrafficFilterDelete is ArmResourceActionSync<
     ElasticMonitorResource,
@@ -441,6 +407,7 @@ interface ElasticMonitorResources {
   /**
    * Delete an existing traffic filter associated with your Elastic monitor resource, removing its network traffic control capabilities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published TrafficFilters_Delete POST response is HTTP 200 without a body."
   @action("deleteTrafficFilter")
   trafficFiltersDelete is ArmResourceActionSync<
     ElasticMonitorResource,

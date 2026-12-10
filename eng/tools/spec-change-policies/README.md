@@ -24,9 +24,9 @@ The checks cover:
   usage policy, and generated OpenAPI must have TypeSpec sources in its
   specification service area. Existing OpenAPI API-version directories are
   identified against upstream `Azure/azure-rest-api-specs` **main**, independently
-  of the comparison base. This lookup requires network access. Suppressions
-  cannot permit new handwritten versions in a service that has migrated to
-  TypeSpec; qualifying historical relocations retain their exemptions.
+  of the comparison base. This lookup requires network access. This check
+  cannot be suppressed: new handwritten API versions always fail. Git-detected
+  relocations of existing API versions are exempt.
 - **MultipleNewApiVersions:** when a project adds multiple TypeSpec API versions,
   its management-plane SDK emitters must target the oldest newly added version.
 - **StaleApiVersionPin:** when a project adds one TypeSpec API version, its
@@ -46,14 +46,13 @@ discovery details, suppression reasons, and exception details.
 ## Suppressions
 
 New suppressions use `tool: SpecChangePolicies` with rule names
-`TypeSpecRequirement`, `MultipleNewApiVersions`, or `StaleApiVersionPin`.
-For Requirement, paths must identify one specific version under `preview` or
-`stable`; migration and relocation safeguards apply regardless of tool identity.
+`MultipleNewApiVersions` or `StaleApiVersionPin`.
 
-Existing `TypeSpecRequirement` suppressions remain applicable to Requirement.
+TypeSpec Requirement cannot be suppressed. `TypeSpecRequirement` suppressions,
+whether `tool: TypeSpecRequirement` or `tool: SpecChangePolicies`, are ignored.
 Existing `TypeSpecValidation` suppressions, including whole-tool suppressions,
-remain applicable only to the extracted SDK policies, never to Requirement.
-`TypeSpecValidationAll` suppressions do not suppress PR policies.
+remain applicable only to the SDK policies. `TypeSpecValidationAll` suppressions
+do not suppress PR policies.
 
 ```yaml
 - tool: SpecChangePolicies

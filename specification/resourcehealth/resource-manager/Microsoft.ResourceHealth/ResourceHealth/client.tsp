@@ -48,6 +48,7 @@ using Azure.Core;
   "csharp"
 );
 @@clientName(EventPropertiesArticle, "ResourceHealthEventArticle", "csharp");
+@@clientName(ApiOperationLink, "ResourceHealthEventOperationLink", "csharp");
 @@clientName(
   EventPropertiesRecommendedActions,
   "ResourceHealthEventRecommendedActions",

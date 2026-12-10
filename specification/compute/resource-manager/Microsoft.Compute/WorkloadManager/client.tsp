@@ -28,9 +28,15 @@ using Microsoft.Compute.WorkloadManager;
 );
 @@access(CapacityProfileUpdate, Access.public, "csharp");
 @@clientName(CapabilitySetting, "WorkloadCapabilitySetting", "csharp");
+@@clientName(CapabilityState, "WorkloadCapabilityState", "csharp");
 @@clientName(CapabilityProperties, "WorkloadCapabilityProperties", "csharp");
 @@clientName(Capability, "WorkloadCapability", "csharp");
 @@clientName(CapabilityUpdate, "WorkloadCapabilityPatch", "csharp");
+@@alternateType(
+  WorkloadSpace.identity,
+  Azure.ResourceManager.Foundations.ManagedServiceIdentity,
+  "csharp"
+);
 @@clientName(
   RuntimeLinkMutableProperties.capacityProfile,
   "CapacityProfile",

@@ -22,7 +22,10 @@ param(
 
     [string]$SdkReleaseType = '',
     [string]$ApiVersionsJson = '[]',
-    [string]$ReleasePlanJson = '{}'
+    [string]$ReleasePlanJson = '{}',
+    [switch]$CompareApiVersions,
+    [bool]$ApiVersionsComplete = $false,
+    [switch]$PassThru
 )
 
 Set-StrictMode -Version 3
@@ -68,6 +71,7 @@ function Write-MetadataWarning([string]$Message) {
 }
 
 $apiVersions = @()
+$parsedVersions = $null
 try {
     $parsedVersions = ConvertFrom-Json -InputObject $ApiVersionsJson -AsHashtable -NoEnumerate
     if ($parsedVersions -is [array]) {
@@ -156,8 +160,23 @@ if ($releasePlanUnavailable) {
     }
 }
 
-@(
+$comparison = $null
+if ($CompareApiVersions) {
+    . (Join-Path $PSScriptRoot 'Sdk-ApiVersionComparison.ps1')
+    $releasePlanApiVersion = $null
+    if ($releasePlan.Contains('apiVersion')) {
+        if ($releasePlan['apiVersion'] -is [string]) {
+            $releasePlanApiVersion = $releasePlan['apiVersion']
+        } else {
+            Write-MetadataWarning 'The release plan API version must be a string; API version comparison is skipped.'
+        }
+    }
+    $comparison = New-ApiVersionComparison $parsedVersions $ApiVersionsComplete $releasePlanApiVersion
+}
+
+$body = @(
     '<!-- azsdk-autopr-description:v1:start -->'
+    if ($null -ne $comparison -and $comparison.header) { $comparison.header }
     '## SDK Generation Details'
     ''
     '> [!NOTE]'
@@ -171,3 +190,13 @@ if ($releasePlanUnavailable) {
     '> Complete the [SDK release prerequisites](https://eng.ms/docs/products/azure-developer-experience/develop/sdk-release/sdk-release-prerequisites) before release.'
     '<!-- azsdk-autopr-description:v1:end -->'
 ) -join "`n"
+
+if ($PassThru) {
+    [pscustomobject]@{
+        Body = $body
+        ApiVersionsChanged = ($null -ne $comparison -and $comparison.hasChanges)
+        ApiVersionsLabelAction = $(if ($null -ne $comparison) { $comparison.labelAction } else { 'none' })
+    }
+} else {
+    $body
+}
