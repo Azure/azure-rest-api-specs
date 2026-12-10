@@ -784,7 +784,7 @@ using Microsoft.AzureStackHCI;
   "csharp"
 );
 @@clientName(OperationStepResult, "HciVmInstanceOperationStepResult", "csharp");
-@@clientName(PowerOffVirtualMachineOptions, "HciVmPowerOffConfig", "csharp");
+@@clientName(PowerOffVirtualMachineOptions, "HciVmPowerOffContent", "csharp");
 @@clientName(
   PowerOffVirtualMachineOptions.skipShutdown,
   "ShouldSkipShutdown",
