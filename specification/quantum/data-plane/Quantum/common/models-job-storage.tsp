@@ -33,7 +33,7 @@ model JobSubmission {
 @added(QuantumWorkspaceAPIVersion.v2026_11_01_preview)
 model JobArtifact {
   /**
-   * The hierarchical artifact-relative path, such as diagnostics/logs/run.txt.
+   * The hierarchical artifact-relative path.
    * Use this value as the path parameter when retrieving the artifact.
    */
   id: string;

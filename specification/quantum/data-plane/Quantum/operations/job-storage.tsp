@@ -29,7 +29,7 @@ interface JobStorage {
   listArtifacts is Azure.Core.Foundations.ResourceOperation<
     JobDetails,
     {
-      /** An optional artifact path prefix, such as diagnostics/. */
+      /** An optional artifact path prefix. */
       @query
       prefix?: string;
     },
@@ -46,7 +46,7 @@ interface JobStorage {
   getArtifact is Azure.Core.Foundations.ResourceOperation<
     JobDetails,
     {
-      /** The hierarchical artifact-relative file path, such as diagnostics/logs/run.txt. */
+      /** The hierarchical artifact-relative file path. */
       @segment("artifacts")
       @path(#{ allowReserved: true })
       path: string;
