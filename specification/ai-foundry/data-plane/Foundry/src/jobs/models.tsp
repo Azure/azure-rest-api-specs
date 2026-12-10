@@ -533,7 +533,7 @@ model CommandJob extends JobProperties {
   @visibility(Lifecycle.Create, Lifecycle.Read)
   outputs?: Record<Output> | null;
 
-  @doc("Environment variables included in the job.")
+  @doc("Environment variables set for the training process. Values are stored with the job and returned in plain text by get and list to any caller who can read jobs in the project, so don't put secrets, keys, tokens or connection strings in them. To reach Azure resources, use the job's managed identity (see userAssignedIdentityId), and read secrets at run time from a store such as Azure Key Vault.")
   @visibility(Lifecycle.Create, Lifecycle.Read)
   environmentVariables?: Record<string> | null;
 
@@ -561,7 +561,7 @@ model CommandJob extends JobProperties {
   @visibility(Lifecycle.Create, Lifecycle.Read)
   priority?: JobPriority | null;
 
-  @doc("user-assigned managed identity")
+  @doc("Optional Azure Resource Manager resource ID of the user-assigned managed identity that the job runs as, in the form `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}`. Other forms, such as a client ID, principal ID or identity name, are rejected with 400. The identity must already be attached to the project and needs access to the container registry, input data and output storage that the job uses. When omitted, the job runs with the project's system-assigned managed identity, or, on attached Kubernetes compute, the project's primary user-assigned identity.")
   @visibility(Lifecycle.Create, Lifecycle.Read)
   userAssignedIdentityId?: string | null;
 
