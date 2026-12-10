@@ -174,15 +174,17 @@ export async function publishSdkReviewResult(params: {
     return;
   }
 
+  const publishableFindings = remediationResult.findings.filter(
+    (finding) =>
+      finding.remediation.target === "client.tsp" &&
+      finding.remediation.sourceLocation !== undefined,
+  );
   await publishSdkReviewSummary(
     githubScript,
     specPrNumber,
     buildSdkReviewSummary({
-      findings: remediationResult.findings.filter(
-        (finding) =>
-          finding.remediation.target === "client.tsp" &&
-          finding.remediation.sourceLocation !== undefined,
-      ),
+      findings: publishableFindings,
+      validatedFindingCount: remediationResult.findings.length,
       headSha: specHeadSha,
       repositoryUrl: `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}`,
       workflowRunUrl,

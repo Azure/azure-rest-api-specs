@@ -48,6 +48,7 @@ describe("buildSdkReviewSummary", () => {
     });
     const summary = buildSdkReviewSummary({
       findings: [finding],
+      validatedFindingCount: 1,
       headSha: HEAD_SHA,
       repositoryUrl: REPOSITORY_URL,
       workflowRunUrl: WORKFLOW_URL,
@@ -61,6 +62,7 @@ describe("buildSdkReviewSummary", () => {
   it("includes evidence, exact TypeSpec locations, and the complete workflow link", () => {
     const summary = buildSdkReviewSummary({
       findings: [createFinding()],
+      validatedFindingCount: 1,
       headSha: HEAD_SHA,
       repositoryUrl: REPOSITORY_URL,
       workflowRunUrl: WORKFLOW_URL,
@@ -76,6 +78,7 @@ describe("buildSdkReviewSummary", () => {
   it("preserves copyable TypeSpec decorator syntax", () => {
     const summary = buildSdkReviewSummary({
       findings: [createFinding()],
+      validatedFindingCount: 1,
       headSha: HEAD_SHA,
       repositoryUrl: REPOSITORY_URL,
       workflowRunUrl: WORKFLOW_URL,
@@ -88,6 +91,7 @@ describe("buildSdkReviewSummary", () => {
   it("does not claim complete review coverage", () => {
     const summary = buildSdkReviewSummary({
       findings: [],
+      validatedFindingCount: 0,
       headSha: HEAD_SHA,
       repositoryUrl: REPOSITORY_URL,
       workflowRunUrl: WORKFLOW_URL,
@@ -96,6 +100,20 @@ describe("buildSdkReviewSummary", () => {
     expect(summary).toContain("This run produced no validated findings");
     expect(summary).not.toContain("All validated findings");
     expect(summary).not.toContain("No high-confidence generated SDK defects");
+  });
+
+  it("distinguishes filtered findings from no validated findings", () => {
+    const summary = buildSdkReviewSummary({
+      findings: [],
+      validatedFindingCount: 1,
+      headSha: HEAD_SHA,
+      repositoryUrl: REPOSITORY_URL,
+      workflowRunUrl: WORKFLOW_URL,
+    });
+
+    expect(summary).toContain("This run produced no publishable findings");
+    expect(summary).not.toContain("This run produced no validated findings");
+    expect(summary).toContain(`[View validated workflow results](${WORKFLOW_URL})`);
   });
 });
 

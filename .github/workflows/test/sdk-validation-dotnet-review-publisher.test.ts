@@ -482,7 +482,7 @@ describe("publishSdkReviewResult", () => {
       const comment = github.rest.issues.createComment.mock.calls[0]?.[0] as unknown as {
         body: string;
       };
-      expect(comment.body).toContain("This run produced no validated findings");
+      expect(comment.body).toContain("This run produced no publishable findings");
       expect(comment.body).not.toContain("Do not publish this finding");
     },
   );
@@ -527,7 +527,7 @@ describe("publishSdkReviewResult", () => {
     const comment = github.rest.issues.createComment.mock.calls[0]?.[0] as unknown as {
       body: string;
     };
-    expect(comment.body).toContain("This run produced no validated findings");
+    expect(comment.body).toContain("This run produced no publishable findings");
     expect(comment.body).not.toContain("Do not publish this finding");
   });
 

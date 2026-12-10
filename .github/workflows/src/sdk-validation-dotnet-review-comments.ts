@@ -172,16 +172,21 @@ function buildFindingSummary(
 
 export function buildSdkReviewSummary(params: {
   findings: PublishableRemediationFinding[];
+  validatedFindingCount: number;
   headSha: string;
   repositoryUrl: string;
   workflowRunUrl: string;
 }): string {
-  const { findings, headSha, repositoryUrl, workflowRunUrl } = params;
+  const { findings, validatedFindingCount, headSha, repositoryUrl, workflowRunUrl } = params;
   if (findings.length === 0) {
+    const result =
+      validatedFindingCount === 0
+        ? `This run produced no validated findings for commit ${inlineCode(headSha)}.`
+        : `This run produced no publishable findings for commit ${inlineCode(headSha)}.`;
     return [
       "## Generated .NET SDK review",
       "",
-      `This run produced no validated findings for commit ${inlineCode(headSha)}.`,
+      result,
       "",
       link("View validated workflow results", workflowRunUrl),
     ].join("\n");
