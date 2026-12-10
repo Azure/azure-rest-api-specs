@@ -4,18 +4,6 @@ import "@azure-tools/typespec-client-generator-core";
 using Azure.ClientGenerator.Core;
 
 @@clientName(
-  Microsoft.CloudHealth.HealthIntelligence.DataPlane.Model,
-  "HealthModel",
-  "csharp"
-);
-
-@@clientName(
-  Microsoft.CloudHealth.HealthIntelligence.DataPlane.Entity,
-  "HealthEntity",
-  "csharp"
-);
-
-@@clientName(
   Microsoft.CloudHealth.HealthIntelligence.DataPlane,
   "CloudHealthDataPlaneClient",
   "csharp"
@@ -94,12 +82,6 @@ using Azure.ClientGenerator.Core;
 );
 
 @@clientName(
-  Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysis.getHealthAnalysis,
-  "GetHealthAnalysis",
-  "csharp"
-);
-
-@@clientName(
   Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthStateHistory.list,
   "GetHealthStateHistory",
   "csharp"
@@ -120,12 +102,6 @@ using Azure.ClientGenerator.Core;
 @@clientName(
   Microsoft.CloudHealth.HealthIntelligence.DataPlane.DataAnnotations.list,
   "GetDataAnnotations",
-  "csharp"
-);
-
-@@clientName(
-  Microsoft.CloudHealth.HealthIntelligence.DataPlane.HealthReportIngestion.ingestHealthReport,
-  "IngestHealthReport",
   "csharp"
 );
 
