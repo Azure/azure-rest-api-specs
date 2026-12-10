@@ -809,7 +809,8 @@ interface ScheduledActions {
       ScheduledAction,
       ScheduledActionPropertiesUpdate
     >,
-    LroHeaders = ArmCombinedLroHeaders & Azure.Core.Foundations.RetryAfterHeader
+    LroHeaders = ArmCombinedLroHeaders<FinalResult = ScheduledAction> &
+      Azure.Core.Foundations.RetryAfterHeader
   >;
 
   @doc("Deletes the specified recurring bulk action.")
