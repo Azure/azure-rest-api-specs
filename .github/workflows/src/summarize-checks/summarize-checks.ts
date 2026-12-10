@@ -29,7 +29,6 @@ import type {
 */
 
 // #region imports/constants
-import { execFile } from "../../../shared/src/exec.ts";
 import { isFullGitSha } from "../../../shared/src/git.ts";
 import { CheckConclusion, PER_PAGE_MAX } from "../../../shared/src/github.ts";
 import {
@@ -89,10 +88,6 @@ import {
   typeSpecSuppressionsTsg,
   specChangePoliciesTsg,
 } from "./tsgs.ts";
-
-import fs from "node:fs/promises";
-import os from "node:os";
-import path from "node:path";
 
 export type CheckMetadata = {
   precedence: number;
@@ -1035,7 +1030,7 @@ export async function getCheckRunTuple(
 
   if (impactAssessmentWorkflowRun) {
     core.info(
-      `Impact Assessment Workflow Run ID is present: ${impactAssessmentWorkflowRun}. Downloading job summary artifact`,
+      `Impact Assessment Workflow Run ID is present: ${impactAssessmentWorkflowRun}. Downloading impact assessment artifact`,
     );
     impactAssessment = await getImpactAssessment(
       github,
@@ -1480,7 +1475,7 @@ function buildLabelRequirementSummaries(
 
 // #region artifact downloading
 /**
- * Downloads the raw summary.json artifact, falling back to legacy job-summary ZIPs.
+ * Downloads and parses the raw summary.json artifact.
  * @param runId - The workflow run databaseId
  * @returns The parsed job summary data
  */
@@ -1491,7 +1486,7 @@ export async function getImpactAssessment(
   repo: string,
   runId: number,
 ): Promise<ImpactAssessment> {
-  let jobSummaryArtifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
+  const jobSummaryArtifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
     owner,
     repo,
     run_id: runId,
@@ -1499,33 +1494,16 @@ export async function getImpactAssessment(
     per_page: PER_PAGE_MAX,
   });
 
-  // Remove the legacy lookup and ZIP reader after the one-month migration:
-  // https://github.com/Azure/azure-rest-api-specs/issues/46973.
-  if (jobSummaryArtifacts.length === 0) {
-    jobSummaryArtifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
-      owner,
-      repo,
-      run_id: runId,
-      name: "job-summary",
-      per_page: PER_PAGE_MAX,
-    });
-  }
-
   // If multiple artifacts with same name, select latest updated
   const jobSummaryArtifact = jobSummaryArtifacts.sort(
     invert(byDate((a) => a.updated_at || "1970")),
   )[0];
 
   if (!jobSummaryArtifact) {
-    throw new Error(
-      `Unable to find summary.json or legacy job-summary artifact for run ID: ${runId}.`,
-    );
+    throw new Error(`Unable to find summary.json artifact for run ID: ${runId}.`);
   }
 
-  if (
-    jobSummaryArtifact.name === "summary.json" &&
-    jobSummaryArtifact.size_in_bytes > MAX_IMPACT_ASSESSMENT_BYTES
-  ) {
+  if (jobSummaryArtifact.size_in_bytes > MAX_IMPACT_ASSESSMENT_BYTES) {
     throw new Error(`summary.json in artifact ID: ${jobSummaryArtifact.id} exceeds 16 MiB.`);
   }
 
@@ -1548,27 +1526,10 @@ export async function getImpactAssessment(
     `Successfully downloaded ${jobSummaryArtifact.name} artifact ID: ${jobSummaryArtifact.id}`,
   );
 
-  if (jobSummaryArtifact.name === "summary.json") {
-    if (bytes.byteLength > MAX_IMPACT_ASSESSMENT_BYTES) {
-      throw new Error(`summary.json in artifact ID: ${jobSummaryArtifact.id} exceeds 16 MiB.`);
-    }
-    return ImpactAssessmentSchema.parse(JSON.parse(new TextDecoder().decode(bytes)));
+  if (bytes.byteLength > MAX_IMPACT_ASSESSMENT_BYTES) {
+    throw new Error(`summary.json in artifact ID: ${jobSummaryArtifact.id} exceeds 16 MiB.`);
   }
 
-  core.info(`Reading legacy job-summary ZIP artifact for run ID: ${runId}.`);
-  const tmpDir = await fs.mkdtemp(
-    path.join(process.env.RUNNER_TEMP || os.tmpdir(), "job-summary-"),
-  );
-  try {
-    const tmpZip = path.join(tmpDir, "summary.zip");
-    await fs.writeFile(tmpZip, bytes);
-    const { stdout } = await execFile("unzip", ["-p", tmpZip, "summary.json"], {
-      maxBuffer: MAX_IMPACT_ASSESSMENT_BYTES,
-    });
-
-    return ImpactAssessmentSchema.parse(JSON.parse(stdout));
-  } finally {
-    await fs.rm(tmpDir, { recursive: true, force: true });
-  }
+  return ImpactAssessmentSchema.parse(JSON.parse(new TextDecoder().decode(bytes)));
 }
 // #endregion
