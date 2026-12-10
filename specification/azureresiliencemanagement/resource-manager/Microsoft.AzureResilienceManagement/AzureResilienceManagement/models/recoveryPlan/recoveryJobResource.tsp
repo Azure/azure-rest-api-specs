@@ -36,6 +36,11 @@ model RecoveryJobResourceProperties extends JobResourceProperties {
   @doc("The recovery action settings.")
   @visibility(Lifecycle.Read)
   recoveryGroupActionSettings?: RecoveryGroupActionSettings;
+
+  @added(Versions.v2026_12_31_preview)
+  @doc("The unique identifier of the recovery orchestration group that contains the resource.")
+  @visibility(Lifecycle.Read)
+  recoveryGroupId?: string;
 }
 
 @added(Versions.v2026_03_01_preview)
