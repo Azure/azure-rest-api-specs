@@ -76,28 +76,21 @@ interface VaultCreateOps
 
 @armResourceOperations
 interface VaultOperationOps
-  extends Azure.ResourceManager.Legacy.LegacyOperations<
+  extends Azure.ResourceManager.Legacy.RoutedOperations<
       {
         ...ApiVersionParameter,
         ...SubscriptionIdParameter,
         ...ResourceGroupParameter,
-        ...Azure.ResourceManager.Legacy.Provider,
       },
       {
         /**
-         *The name of the recovery services vault.
+         * The name of the recovery services vault.
          */
-        @segment("vaults")
         @path
         vaultName: string,
-
-        /**
-         * Certificate friendly name.
-         */
-        @path
-        @segment("certificates")
-        certificateName: string,
-      }
+      },
+      ErrorResponse,
+      #{ useStaticRoute: true }
     > {}
 
 @armResourceOperations
@@ -151,7 +144,7 @@ interface VaultDeleteOps
       }
     > {}
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-@armResourceOperations
+@armResourceOperations(#{ allowStaticRoutes: true })
 interface Vaults {
   /**
    * Get the Vault details.
@@ -211,21 +204,20 @@ interface Vaults {
   /**
    * Uploads a certificate for a resource.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-  create is Azure.ResourceManager.Legacy.CreateOrUpdateSync<
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "The existing certificate upload PUT returns only HTTP 200 on success."
+  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/certificates/{certificateName}")
+  @put
+  create is VaultOperationOps.ActionSync<
     Vault,
     CertificateRequest,
-    BaseParameters = Azure.ResourceManager.Foundations.DefaultBaseParameters<Vault>,
-    Parameters = {
+    ArmResourceUpdatedResponse<VaultCertificateResponse>,
+    {
       /**
        * Certificate friendly name.
        */
       @path
-      @segment("certificates")
       certificateName: string;
-    },
-    Response = ArmResourceUpdatedResponse<VaultCertificateResponse>,
-    Error = ErrorResponse
+    }
   >;
 
   /**
@@ -333,6 +325,6 @@ op getOperationResult is GetOperationResultOps.Read<
 );
 
 @@doc(
-  Vaults.create::parameters.resource,
+  Vaults.create::parameters.body,
   "Input parameters for uploading the vault certificate."
 );
