@@ -47,7 +47,7 @@ interface FileImports {
     workspaceExternalResource,
     FileImport,
     Response =
-      | (ArmDeleteAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = FileImport>> & {
+      | (ArmDeleteAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = void>> & {
           @bodyRoot
           _: FileImport;
         })
