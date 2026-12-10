@@ -69,3 +69,5 @@ namespace Microsoft.AppLink;
 @@clientName(UpgradeHistoryProperties.endTimestamp, "endOn", "csharp");
 
 @@clientName(ClusterType.AKS, "Aks", "csharp");
+
+@@clientName(ConnectivityProfile.controlPlaneFqdn, "ControlPlaneFQDN", "go");

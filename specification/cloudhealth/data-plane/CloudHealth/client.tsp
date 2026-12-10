@@ -203,7 +203,7 @@ using Azure.ClientGenerator.Core;
 
 @@clientName(
   Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthObjectiveAnalysis.timestamp,
-  "ObjectiveResolvedOn",
+  "ObjectiveOn",
   "csharp"
 );
 
