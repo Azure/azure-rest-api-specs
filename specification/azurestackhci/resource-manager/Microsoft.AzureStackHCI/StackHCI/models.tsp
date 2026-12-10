@@ -1904,6 +1904,12 @@ model ClusterProperties {
   ring?: string;
 
   /**
+   * The resource ID of the Azure Resource Bridge (ARB) associated with the cluster.
+   */
+  @added(Versions.v2027_01_15_preview)
+  arbResourceId?: string;
+
+  /**
    * Endpoint configured for management from the Azure portal.
    */
   cloudManagementEndpoint?: string;
