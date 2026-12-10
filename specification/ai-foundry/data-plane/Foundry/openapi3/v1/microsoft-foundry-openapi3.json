@@ -35193,7 +35193,12 @@
         },
         "tags": [
           "CommandJob"
-        ]
+        ],
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       }
     },
     "/training_jobs/{name}": {
@@ -35267,7 +35272,12 @@
         },
         "tags": [
           "CommandJob"
-        ]
+        ],
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "put": {
         "operationId": "Jobs_createOrUpdate",
@@ -35360,6 +35370,11 @@
             }
           },
           "description": "The job definition for creation, same-name replay, or metadata update. Include the required command, environment and compute fields even when updating metadata. Submitted configuration values must match the existing job; optional omitted configuration stays unchanged on a tracked update. To change execution configuration, create a job with a different name."
+        },
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
         }
       },
       "delete": {
@@ -35425,7 +35440,12 @@
         },
         "tags": [
           "CommandJob"
-        ]
+        ],
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       }
     },
     "/training_jobs/{name}/artifacts": {
@@ -35532,7 +35552,12 @@
         },
         "tags": [
           "CommandJob"
-        ]
+        ],
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       }
     },
     "/training_jobs/{name}/artifacts:get_content_info": {
@@ -35617,7 +35642,12 @@
         },
         "tags": [
           "CommandJob"
-        ]
+        ],
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       }
     },
     "/training_jobs/{name}:cancel": {
@@ -35684,7 +35714,12 @@
         },
         "tags": [
           "CommandJob"
-        ]
+        ],
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       }
     }
   },
@@ -40132,7 +40167,12 @@
             "$ref": "#/components/schemas/NodeCollection"
           }
         ],
-        "description": "All nodes means the service will be running on all of the nodes of the job."
+        "description": "All nodes means the service will be running on all of the nodes of the job.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "ApiErrorResponse": {
         "type": "object",
@@ -40196,7 +40236,12 @@
             "description": "The artifact content length in bytes, when available. An omitted or null value means the length is unknown; zero identifies an empty file."
           }
         },
-        "description": "A job artifact descriptor. Listing artifacts does not return download credentials."
+        "description": "A job artifact descriptor. Listing artifacts does not return download credentials.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "ArtifactContentInformation": {
         "type": "object",
@@ -40227,7 +40272,12 @@
             "description": "The artifact content length in bytes, when available. An omitted or null value means the length is unknown; zero identifies an empty file."
           }
         },
-        "description": "Content access information for one job artifact."
+        "description": "Content access information for one job artifact.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "ArtifactList": {
         "type": "object",
@@ -40248,7 +40298,12 @@
             "description": "The URL to the next page, if more artifacts are available. Follow this URL unchanged rather than constructing a continuation request."
           }
         },
-        "description": "A page of artifacts."
+        "description": "A page of artifacts.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "ArtifactProfile": {
         "type": "object",
@@ -42840,7 +42895,12 @@
             "$ref": "#/components/schemas/JobProperties"
           }
         ],
-        "description": "A command job's submitted configuration and metadata. Creation-only fields are pinned on the first persisted submission and cannot be changed by a same-name PUT. After submission is tracked, display name, description, tags and additive user properties can change while the job is running or terminal; such changes do not restart execution. The existing public projection returns explicit null for some unset optional fields, as modeled below. Required command, environment and compute fields remain non-null. A null metadata value is not a request to clear it."
+        "description": "A command job's submitted configuration and metadata. Creation-only fields are pinned on the first persisted submission and cannot be changed by a same-name PUT. After submission is tracked, display name, description, tags and additive user properties can change while the job is running or terminal; such changes do not restart execution. The existing public projection returns explicit null for some unset optional fields, as modeled below. Required command, environment and compute fields remain non-null. A null metadata value is not a request to clear it.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "CommandJobError": {
         "type": "object",
@@ -42931,7 +42991,12 @@
             "description": "A URI pointing to additional failure context, when supplied by the runtime. It is not an operation-monitor or artifact-download URI."
           }
         },
-        "description": "Stored job-level failure diagnostics returned inside a successful job-resource response. This is a direct error object with `innerError` at the top level. It is not the HTTP error response (`TrainingJobsErrorResponse`), which carries the same nested codes inside its `InnerError` additional information entry. The fields follow the existing resource wire contract, including `referenceCode`. Some stored diagnostics are incomplete. Missing or null diagnostic fields do not change a Failed execution outcome. Internal debug information is not part of this contract."
+        "description": "Stored job-level failure diagnostics returned inside a successful job-resource response. This is a direct error object with `innerError` at the top level. It is not the HTTP error response (`TrainingJobsErrorResponse`), which carries the same nested codes inside its `InnerError` additional information entry. The fields follow the existing resource wire contract, including `referenceCode`. Some stored diagnostics are incomplete. Missing or null diagnostic fields do not change a Failed execution outcome. Internal debug information is not part of this contract.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "CommandJobInnerError": {
         "type": "object",
@@ -42959,7 +43024,12 @@
             "description": "A further nested diagnostic code, when recorded."
           }
         },
-        "description": "Nested diagnostic codes used by the job resource's stored error. The HTTP error response uses the same shape for the `info.value` of its `InnerError` additional information entry. The JSON spelling is `innerError` at each nested level. Each level is more specific than its parent; use the deepest code you recognize."
+        "description": "Nested diagnostic codes used by the job resource's stored error. The HTTP error response uses the same shape for the `info.value` of its `InnerError` additional information entry. The JSON spelling is `innerError` at each nested level. Each level is more specific than its parent; use the deepest code you recognize.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "CommandJobLimits": {
         "type": "object",
@@ -42980,7 +43050,12 @@
             "description": "The max run duration, after which the job will be cancelled."
           }
         },
-        "description": "Command Job limit class."
+        "description": "Command Job limit class.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "CommandJobStatus": {
         "anyOf": [
@@ -43006,7 +43081,12 @@
             ]
           }
         ],
-        "description": "Case-sensitive execution states reported by the job runtime, not operation-monitor states. Runtime-dependent stages can be skipped, and observations are not guaranteed to follow a fixed linear sequence. `Completed`, `Failed`, and `Canceled` are terminal; a terminal job does not transition to another execution state. Other known states are non-terminal. Clients must tolerate additional values and must not infer completion from an absent or unrecognized status."
+        "description": "Case-sensitive execution states reported by the job runtime, not operation-monitor states. Runtime-dependent stages can be skipped, and observations are not guaranteed to follow a fixed linear sequence. `Completed`, `Failed`, and `Canceled` are terminal; a terminal job does not transition to another execution state. Other known states are non-terminal. Clients must tolerate additional values and must not infer completion from an absent or unrecognized status.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "CompletedEvaluatorDiagnosticsPage": {
         "type": "object",
@@ -45522,7 +45602,12 @@
             "Ray": "#/components/schemas/RayDistribution"
           }
         },
-        "description": "Distribution configuration of the job."
+        "description": "Distribution configuration of the job.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "EgressPolicy": {
         "type": "object",
@@ -49794,7 +49879,12 @@
             "description": "Required non-empty string for literal inputs. Not used for asset inputs; supply path instead."
           }
         },
-        "description": "A job input with type-dependent fields. For literal, supply a non-empty value and omit path/mode. For an asset type, supply a non-empty path (serialized as uri), omit value, and optionally select an input delivery mode. The service validates the required field for the selected type and returns 400 when it is absent or empty. The flat shape and existing jobInputType wire name are retained for compatibility."
+        "description": "A job input with type-dependent fields. For literal, supply a non-empty value and omit path/mode. For an asset type, supply a non-empty path (serialized as uri), omit value, and optionally select an input delivery mode. The service validates the required field for the selected type and returns 400 when it is absent or empty. The flat shape and existing jobInputType wire name are retained for compatibility.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "InputDeliveryMode": {
         "anyOf": [
@@ -49813,7 +49903,12 @@
             ]
           }
         ],
-        "description": "Delivery modes for asset inputs. Literal inputs do not use a delivery mode. The service uses ReadOnlyMount when an asset input's mode is omitted. Tolerate additional response values; extensibility does not make unsupported request values valid."
+        "description": "Delivery modes for asset inputs. Literal inputs do not use a delivery mode. The service uses ReadOnlyMount when an asset input's mode is omitted. Tolerate additional response values; extensibility does not make unsupported request values valid.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "Insight": {
         "type": "object",
@@ -50377,7 +50472,12 @@
             "readOnly": true
           }
         },
-        "description": "A Foundry Training Job resource whose creation and updates complete independently of its asynchronous execution."
+        "description": "A Foundry Training Job resource whose creation and updates complete independently of its asynchronous execution.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "JobInputType": {
         "anyOf": [
@@ -50397,7 +50497,12 @@
             ]
           }
         ],
-        "description": "Input types faithfully supported by the Foundry Training Job mapping. Asset types require a non-empty URI; literal requires a non-empty value instead. Tolerate additional response values; extensibility does not make unsupported request values valid."
+        "description": "Input types faithfully supported by the Foundry Training Job mapping. Asset types require a non-empty URI; literal requires a non-empty value instead. Tolerate additional response values; extensibility does not make unsupported request values valid.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "JobOutputType": {
         "anyOf": [
@@ -50417,7 +50522,12 @@
             ]
           }
         ],
-        "description": "Output asset types. A literal value is not a job output. Tolerate additional response values; extensibility does not make unsupported request values valid."
+        "description": "Output asset types. A literal value is not a job output. Tolerate additional response values; extensibility does not make unsupported request values valid.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "JobPriority": {
         "anyOf": [
@@ -50433,7 +50543,12 @@
             ]
           }
         ],
-        "description": "User-visible scheduling priority for a job."
+        "description": "User-visible scheduling priority for a job.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "JobProperties": {
         "type": "object",
@@ -50452,7 +50567,12 @@
             "Command": "#/components/schemas/CommandJob"
           }
         },
-        "description": "Base properties of a Job."
+        "description": "Base properties of a Job.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "JobResourceConfiguration": {
         "type": "object",
@@ -50514,7 +50634,12 @@
             "description": "Extra arguments to pass to the Docker run command."
           }
         },
-        "description": "Submitted compute configuration. The service persists the requested settings and resource reads return that persisted configuration, not a resolved-allocation receipt. Runtime VM/SKU and node-count resolution is separate and can differ from the request. Same-name PUTs must preserve submitted configuration; omit unchanged optional configuration when updating metadata. Omit server-owned response fields when constructing a PUT from a GET."
+        "description": "Submitted compute configuration. The service persists the requested settings and resource reads return that persisted configuration, not a resolved-allocation receipt. Runtime VM/SKU and node-count resolution is separate and can differ from the request. Same-name PUTs must preserve submitted configuration; omit unchanged optional configuration when updating metadata. Omit server-owned response fields when constructing a PUT from a GET.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "JobService": {
         "type": "object",
@@ -50604,7 +50729,12 @@
             "readOnly": true
           }
         },
-        "description": "Job endpoint definition."
+        "description": "Job endpoint definition.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "JobStatus": {
         "anyOf": [
@@ -50637,7 +50767,12 @@
             ]
           }
         ],
-        "description": "Type of a job."
+        "description": "Type of a job.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "LatencySummary": {
         "type": "object",
@@ -50771,7 +50906,12 @@
             ]
           }
         ],
-        "description": "Legacy-compatible archive view selector. Foundry Training Jobs do not support archiving. ActiveOnly and All select the same non-deleted training jobs; ArchivedOnly returns an empty page after the service validates the other query options. This is not an execution-status filter or an archive mutation capability."
+        "description": "Legacy-compatible archive view selector. Foundry Training Jobs do not support archiving. ActiveOnly and All select the same non-deleted training jobs; ArchivedOnly returns an empty page after the service validates the other query options. This is not an execution-status filter or an archive mutation capability.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "LoraConfig": {
         "type": "object",
@@ -52609,7 +52749,12 @@
             "$ref": "#/components/schemas/DistributionConfiguration"
           }
         ],
-        "description": "MPI distribution configuration."
+        "description": "MPI distribution configuration.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "NoAuthenticationCredentials": {
         "type": "object",
@@ -52650,7 +52795,12 @@
             "All": "#/components/schemas/AllNodes"
           }
         },
-        "description": "Nodes that user would like to start the service on."
+        "description": "Nodes that user would like to start the service on.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "OAuthConsentRequestOutputItem": {
         "type": "object",
@@ -105047,7 +105197,12 @@
             "description": "Description for the output."
           }
         },
-        "description": "A job output asset, never a literal value. A destination URI is optional at submission: the runtime can materialize the output in job storage and the service can return its resolved URI later. Omit uri to use that behavior. The flat shape and existing jobOutputType wire name are retained for compatibility."
+        "description": "A job output asset, never a literal value. A destination URI is optional at submission: the runtime can materialize the output in job storage and the service can return its resolved URI later. Omit uri to use that behavior. The flat shape and existing jobOutputType wire name are retained for compatibility.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "OutputDeliveryMode": {
         "anyOf": [
@@ -105063,7 +105218,12 @@
             ]
           }
         ],
-        "description": "Delivery modes for job outputs. The service uses ReadWriteMount when omitted. ReadOnlyMount, Download and the evaluation input modes are not output modes. Tolerate additional response values; extensibility does not make unsupported request values valid."
+        "description": "Delivery modes for job outputs. The service uses ReadWriteMount when omitted. ReadOnlyMount, Download and the evaluation input modes are not output modes. Tolerate additional response values; extensibility does not make unsupported request values valid.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "PageOrder": {
         "type": "string",
@@ -105831,7 +105991,12 @@
             "$ref": "#/components/schemas/DistributionConfiguration"
           }
         ],
-        "description": "PyTorch distribution configuration."
+        "description": "PyTorch distribution configuration.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "QueueSettings": {
         "type": "object",
@@ -105841,7 +106006,12 @@
             "description": "Controls the compute job tier."
           }
         },
-        "description": "Queue settings for the job."
+        "description": "Queue settings for the job.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "RaiConfig": {
         "type": "object",
@@ -105998,7 +106168,12 @@
             "$ref": "#/components/schemas/DistributionConfiguration"
           }
         ],
-        "description": "Ray distribution configuration."
+        "description": "Ray distribution configuration.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "ReadAccessPolicy": {
         "type": "object",
@@ -110957,7 +111132,12 @@
             "readOnly": true
           }
         },
-        "description": "Metadata pertaining to creation and last modification of the resource."
+        "description": "Metadata pertaining to creation and last modification of the resource.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "TargetAttribute": {
         "anyOf": [
@@ -112997,7 +113177,12 @@
             "$ref": "#/components/schemas/DistributionConfiguration"
           }
         ],
-        "description": "TensorFlow distribution configuration."
+        "description": "TensorFlow distribution configuration.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "TestingCriterionAzureAIEvaluator": {
         "type": "object",
@@ -114106,7 +114291,12 @@
             "description": "Additional structured information about the error, when available. The entry whose `type` is `InnerError` carries the specific error code at `info.value.code`, with more specific codes nested in `info.value.innerError`; use the deepest code you recognize. Other entries, such as `Correlation`, carry diagnostic values to include in support requests."
           }
         },
-        "description": "Error details for a failed training_jobs request."
+        "description": "Error details for a failed training_jobs request.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "TrainingJobsErrorAdditionalInfo": {
         "type": "object",
@@ -114125,7 +114315,12 @@
             "description": "The additional information. The service wraps the value in a `value` property. For the `InnerError` type, `info.value` has the nested `code` and `innerError` shape of `CommandJobInnerError`."
           }
         },
-        "description": "Additional structured information about a failed training_jobs request."
+        "description": "Additional structured information about a failed training_jobs request.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "TrainingJobsErrorResponse": {
         "type": "object",
@@ -114138,7 +114333,12 @@
             "description": "The error details."
           }
         },
-        "description": "The HTTP error response for the training_jobs operations. Errors from the training job service use the Azure Resource Manager error format: `error.code` is a general classification such as `UserError`, and the specific code is in the `additionalInfo` entry whose `type` is `InnerError`, at `info.value.code`, with more specific codes nested in `info.value.innerError`. Gateway-generated errors can contain only `code` and `message`. Tolerate additional properties and unrecognized additional information types."
+        "description": "The HTTP error response for the training_jobs operations. Errors from the training job service use the Azure Resource Manager error format: `error.code` is a general classification such as `UserError`, and the specific code is in the `additionalInfo` entry whose `type` is `InnerError`, at `info.value.code`, with more specific codes nested in `info.value.innerError`. Gateway-generated errors can contain only `code` and `message`. Tolerate additional properties and unrecognized additional information types.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "Jobs=V1Preview"
+          ]
+        }
       },
       "TreatmentEffectType": {
         "anyOf": [

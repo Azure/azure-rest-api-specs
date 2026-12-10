@@ -40439,6 +40439,9 @@ paths:
                 $ref: '#/components/schemas/TrainingJobsErrorResponse'
       tags:
         - CommandJob
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
   /training_jobs/{name}:
     get:
       operationId: Jobs_get
@@ -40486,6 +40489,9 @@ paths:
                 $ref: '#/components/schemas/TrainingJobsErrorResponse'
       tags:
         - CommandJob
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     put:
       operationId: Jobs_createOrUpdate
       description: 'Create, replay, or update a named job resource without waiting for training to finish. The first request pins the submitted configuration. Retry the same name with the same configuration to reuse the persisted job or resume an incomplete submission, rather than create another execution. Returns 201 for the create/resume path or 200 for an existing tracked job, including a no-op replay. A deleted name cannot be reused (409); use a new name for a new execution. Changing submitted command, environment, compute, code, experiment, bindings, resources, distribution, limits, services, or priority is rejected with 400. While submission is incomplete, retries must reproduce the original submitted configuration; metadata changes must wait until submission is tracked. Once tracked, running and terminal jobs permit changes only to display name, description, tags and user properties, without restarting execution. Omitted metadata stays unchanged; empty text clears display name/description. Supplied tags replace the entire map and an empty map clears it. User properties add new keys only: existing values cannot change and omitted keys are preserved. Concurrent metadata writes can return 409; read the latest job and retry the intended change. No public ETag precondition or conditional-write guarantee is provided, so a read-modify-write sequence is not protected against intervening writes. Use `get` to observe execution state.'
@@ -40545,6 +40551,9 @@ paths:
             schema:
               $ref: '#/components/schemas/Job'
         description: The job definition for creation, same-name replay, or metadata update. Include the required command, environment and compute fields even when updating metadata. Submitted configuration values must match the existing job; optional omitted configuration stays unchanged on a tracked update. To change execution configuration, create a job with a different name.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     delete:
       operationId: Jobs_delete
       description: Soft-delete a job resource by name. Returns 204 with no body when the resource is marked deleted, including when it is already deleted or missing. Deleting an active submitted job can return 409; cancel the job and observe a terminal execution state before retrying deletion. The request does not return an operation monitor or wait for physical cleanup. A subsequent `get` returns 404; no delete polling is required.
@@ -40587,6 +40596,9 @@ paths:
                 $ref: '#/components/schemas/TrainingJobsErrorResponse'
       tags:
         - CommandJob
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
   /training_jobs/{name}/artifacts:
     get:
       operationId: Jobs_listArtifacts
@@ -40658,6 +40670,9 @@ paths:
                 $ref: '#/components/schemas/TrainingJobsErrorResponse'
       tags:
         - CommandJob
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
   /training_jobs/{name}/artifacts:get_content_info:
     get:
       operationId: Jobs_getArtifactContentInformation
@@ -40713,6 +40728,9 @@ paths:
                 $ref: '#/components/schemas/TrainingJobsErrorResponse'
       tags:
         - CommandJob
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
   /training_jobs/{name}:cancel:
     post:
       operationId: Jobs_cancel
@@ -40756,6 +40774,9 @@ paths:
                 $ref: '#/components/schemas/TrainingJobsErrorResponse'
       tags:
         - CommandJob
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
 security:
   - OAuth2Auth:
       - https://ai.azure.com/.default
@@ -44537,6 +44558,9 @@ components:
       allOf:
         - $ref: '#/components/schemas/NodeCollection'
       description: All nodes means the service will be running on all of the nodes of the job.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     ApiErrorResponse:
       type: object
       required:
@@ -44578,6 +44602,9 @@ components:
             - type: 'null'
           description: The artifact content length in bytes, when available. An omitted or null value means the length is unknown; zero identifies an empty file.
       description: A job artifact descriptor. Listing artifacts does not return download credentials.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     ArtifactContentInformation:
       type: object
       required:
@@ -44598,6 +44625,9 @@ components:
             - type: 'null'
           description: The artifact content length in bytes, when available. An omitted or null value means the length is unknown; zero identifies an empty file.
       description: Content access information for one job artifact.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     ArtifactList:
       type: object
       required:
@@ -44613,6 +44643,9 @@ components:
           format: uri
           description: The URL to the next page, if more artifacts are available. Follow this URL unchanged rather than constructing a continuation request.
       description: A page of artifacts.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     ArtifactProfile:
       type: object
       required:
@@ -46445,6 +46478,9 @@ components:
       allOf:
         - $ref: '#/components/schemas/JobProperties'
       description: A command job's submitted configuration and metadata. Creation-only fields are pinned on the first persisted submission and cannot be changed by a same-name PUT. After submission is tracked, display name, description, tags and additive user properties can change while the job is running or terminal; such changes do not restart execution. The existing public projection returns explicit null for some unset optional fields, as modeled below. Required command, environment and compute fields remain non-null. A null metadata value is not a request to clear it.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     CommandJobError:
       type: object
       required:
@@ -46490,6 +46526,9 @@ components:
             - type: 'null'
           description: A URI pointing to additional failure context, when supplied by the runtime. It is not an operation-monitor or artifact-download URI.
       description: Stored job-level failure diagnostics returned inside a successful job-resource response. This is a direct error object with `innerError` at the top level. It is not the HTTP error response (`TrainingJobsErrorResponse`), which carries the same nested codes inside its `InnerError` additional information entry. The fields follow the existing resource wire contract, including `referenceCode`. Some stored diagnostics are incomplete. Missing or null diagnostic fields do not change a Failed execution outcome. Internal debug information is not part of this contract.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     CommandJobInnerError:
       type: object
       properties:
@@ -46504,6 +46543,9 @@ components:
             - type: 'null'
           description: A further nested diagnostic code, when recorded.
       description: Nested diagnostic codes used by the job resource's stored error. The HTTP error response uses the same shape for the `info.value` of its `InnerError` additional information entry. The JSON spelling is `innerError` at each nested level. Each level is more specific than its parent; use the deepest code you recognize.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     CommandJobLimits:
       type: object
       required:
@@ -46519,6 +46561,9 @@ components:
           format: duration
           description: The max run duration, after which the job will be cancelled.
       description: Command Job limit class.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     CommandJobStatus:
       anyOf:
         - type: string
@@ -46538,6 +46583,9 @@ components:
             - Failed
             - Canceled
       description: Case-sensitive execution states reported by the job runtime, not operation-monitor states. Runtime-dependent stages can be skipped, and observations are not guaranteed to follow a fixed linear sequence. `Completed`, `Failed`, and `Canceled` are terminal; a terminal job does not transition to another execution state. Other known states are non-terminal. Clients must tolerate additional values and must not infer completion from an absent or unrecognized status.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     CompletedEvaluatorDiagnosticsPage:
       type: object
       required:
@@ -48526,6 +48574,9 @@ components:
           TensorFlow: '#/components/schemas/TensorFlowDistribution'
           Ray: '#/components/schemas/RayDistribution'
       description: Distribution configuration of the job.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     EgressPolicy:
       type: object
       properties:
@@ -52357,6 +52408,9 @@ components:
           type: string
           description: Required non-empty string for literal inputs. Not used for asset inputs; supply path instead.
       description: A job input with type-dependent fields. For literal, supply a non-empty value and omit path/mode. For an asset type, supply a non-empty path (serialized as uri), omit value, and optionally select an input delivery mode. The service validates the required field for the selected type and returns 400 when it is absent or empty. The flat shape and existing jobInputType wire name are retained for compatibility.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     InputData:
       type: object
       required:
@@ -52398,6 +52452,9 @@ components:
             - EvalMount
             - EvalDownload
       description: Delivery modes for asset inputs. Literal inputs do not use a delivery mode. The service uses ReadOnlyMount when an asset input's mode is omitted. Tolerate additional response values; extensibility does not make unsupported request values valid.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     Insight:
       type: object
       required:
@@ -52796,6 +52853,9 @@ components:
           description: Metadata pertaining to creation and last modification of the resource.
           readOnly: true
       description: A Foundry Training Job resource whose creation and updates complete independently of its asynchronous execution.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     JobInputType:
       anyOf:
         - type: string
@@ -52809,6 +52869,9 @@ components:
             - triton_model
             - literal
       description: Input types faithfully supported by the Foundry Training Job mapping. Asset types require a non-empty URI; literal requires a non-empty value instead. Tolerate additional response values; extensibility does not make unsupported request values valid.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     JobOutputType:
       anyOf:
         - type: string
@@ -52822,6 +52885,9 @@ components:
             - triton_model
             - safetensors_model
       description: Output asset types. A literal value is not a job output. Tolerate additional response values; extensibility does not make unsupported request values valid.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     JobPriority:
       anyOf:
         - type: string
@@ -52831,6 +52897,9 @@ components:
             - Mid
             - High
       description: User-visible scheduling priority for a job.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     JobProperties:
       type: object
       required:
@@ -52844,6 +52913,9 @@ components:
         mapping:
           Command: '#/components/schemas/CommandJob'
       description: Base properties of a Job.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     JobResourceConfiguration:
       type: object
       properties:
@@ -52878,6 +52950,9 @@ components:
             - type: 'null'
           description: Extra arguments to pass to the Docker run command.
       description: Submitted compute configuration. The service persists the requested settings and resource reads return that persisted configuration, not a resolved-allocation receipt. Runtime VM/SKU and node-count resolution is separate and can differ from the request. Same-name PUTs must preserve submitted configuration; omit unchanged optional configuration when updating metadata. Omit server-owned response fields when constructing a PUT from a GET.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     JobService:
       type: object
       properties:
@@ -52923,6 +52998,9 @@ components:
           description: Any error in the service.
           readOnly: true
       description: Job endpoint definition.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     JobStatus:
       anyOf:
         - type: string
@@ -52942,6 +53020,9 @@ components:
           enum:
             - Command
       description: Type of a job.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     LatencySummary:
       type: object
       required:
@@ -53067,6 +53148,9 @@ components:
             - ArchivedOnly
             - All
       description: Legacy-compatible archive view selector. Foundry Training Jobs do not support archiving. ActiveOnly and All select the same non-deleted training jobs; ArchivedOnly returns an empty page after the service validates the other query options. This is not an execution-status filter or an archive mutation capability.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     LoraConfig:
       type: object
       properties:
@@ -54526,6 +54610,9 @@ components:
       allOf:
         - $ref: '#/components/schemas/DistributionConfiguration'
       description: MPI distribution configuration.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     NoAuthenticationCredentials:
       type: object
       required:
@@ -54553,6 +54640,9 @@ components:
         mapping:
           All: '#/components/schemas/AllNodes'
       description: Nodes that user would like to start the service on.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     OAuthConsentRequestOutputItem:
       type: object
       required:
@@ -92498,6 +92588,9 @@ components:
             - type: 'null'
           description: Description for the output.
       description: 'A job output asset, never a literal value. A destination URI is optional at submission: the runtime can materialize the output in job storage and the service can return its resolved URI later. Omit uri to use that behavior. The flat shape and existing jobOutputType wire name are retained for compatibility.'
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     OutputDeliveryMode:
       anyOf:
         - type: string
@@ -92507,6 +92600,9 @@ components:
             - Upload
             - Direct
       description: Delivery modes for job outputs. The service uses ReadWriteMount when omitted. ReadOnlyMount, Download and the evaluation input modes are not output modes. Tolerate additional response values; extensibility does not make unsupported request values valid.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     PageOrder:
       type: string
       enum:
@@ -93104,6 +93200,9 @@ components:
       allOf:
         - $ref: '#/components/schemas/DistributionConfiguration'
       description: PyTorch distribution configuration.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     QueueSettings:
       type: object
       properties:
@@ -93111,6 +93210,9 @@ components:
           type: string
           description: Controls the compute job tier.
       description: Queue settings for the job.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     RaiConfig:
       type: object
       required:
@@ -93380,6 +93482,9 @@ components:
       allOf:
         - $ref: '#/components/schemas/DistributionConfiguration'
       description: Ray distribution configuration.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     ReadAccessPolicy:
       type: object
       required:
@@ -97298,6 +97403,9 @@ components:
           description: The timestamp of resource last modification (UTC).
           readOnly: true
       description: Metadata pertaining to creation and last modification of the resource.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     SystemMessage:
       type: object
       required:
@@ -98798,6 +98906,9 @@ components:
       allOf:
         - $ref: '#/components/schemas/DistributionConfiguration'
       description: TensorFlow distribution configuration.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     TestingCriterionAzureAIEvaluator:
       type: object
       required:
@@ -99647,6 +99758,9 @@ components:
             $ref: '#/components/schemas/TrainingJobsErrorAdditionalInfo'
           description: Additional structured information about the error, when available. The entry whose `type` is `InnerError` carries the specific error code at `info.value.code`, with more specific codes nested in `info.value.innerError`; use the deepest code you recognize. Other entries, such as `Correlation`, carry diagnostic values to include in support requests.
       description: Error details for a failed training_jobs request.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     TrainingJobsErrorAdditionalInfo:
       type: object
       required:
@@ -99661,6 +99775,9 @@ components:
           additionalProperties: {}
           description: The additional information. The service wraps the value in a `value` property. For the `InnerError` type, `info.value` has the nested `code` and `innerError` shape of `CommandJobInnerError`.
       description: Additional structured information about a failed training_jobs request.
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     TrainingJobsErrorResponse:
       type: object
       required:
@@ -99670,6 +99787,9 @@ components:
           $ref: '#/components/schemas/TrainingJobsError'
           description: The error details.
       description: 'The HTTP error response for the training_jobs operations. Errors from the training job service use the Azure Resource Manager error format: `error.code` is a general classification such as `UserError`, and the specific code is in the `additionalInfo` entry whose `type` is `InnerError`, at `info.value.code`, with more specific codes nested in `info.value.innerError`. Gateway-generated errors can contain only `code` and `message`. Tolerate additional properties and unrecognized additional information types.'
+      x-ms-foundry-meta:
+        required_previews:
+          - Jobs=V1Preview
     TreatmentEffectType:
       anyOf:
         - type: string

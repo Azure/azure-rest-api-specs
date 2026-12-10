@@ -1,21 +1,29 @@
+import "@typespec/openapi";
 import "../common/models.tsp";
 import "../common/service.tsp";
 import "../common/servicepatterns.tsp";
 
 using TypeSpec.Http;
+using TypeSpec.OpenAPI;
 using Azure.ClientGenerator.Core;
 
 namespace Azure.AI.Projects;
 
+const TrainingJobsRequiredPreviews = #{
+  required_previews: #[FoundryFeaturesOptInKeys.jobs_v1_preview],
+};
+
 #suppress "@azure-tools/typespec-azure-core/no-string-discriminator" "Use an extensible union instead of a plain string"
 @doc("Distribution configuration of the job.")
 @discriminator("distributionType")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model DistributionConfiguration {
   @doc("Specifies the type of distribution framework.")
   distributionType: string;
 }
 
 @doc("PyTorch distribution configuration.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model PyTorchDistribution extends DistributionConfiguration {
   @doc("Specifies the type of distribution framework.")
   distributionType: "PyTorch";
@@ -25,6 +33,7 @@ model PyTorchDistribution extends DistributionConfiguration {
 }
 
 @doc("MPI distribution configuration.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model MpiDistribution extends DistributionConfiguration {
   @doc("Specifies the type of distribution framework.")
   distributionType: "Mpi";
@@ -34,6 +43,7 @@ model MpiDistribution extends DistributionConfiguration {
 }
 
 @doc("TensorFlow distribution configuration.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model TensorFlowDistribution extends DistributionConfiguration {
   @doc("Specifies the type of distribution framework.")
   distributionType: "TensorFlow";
@@ -46,6 +56,7 @@ model TensorFlowDistribution extends DistributionConfiguration {
 }
 
 @doc("Ray distribution configuration.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model RayDistribution extends DistributionConfiguration {
   @doc("Specifies the type of distribution framework.")
   distributionType: "Ray";
@@ -70,6 +81,7 @@ model RayDistribution extends DistributionConfiguration {
 }
 
 @doc("Delivery modes for asset inputs. Literal inputs do not use a delivery mode. The service uses ReadOnlyMount when an asset input's mode is omitted. Tolerate additional response values; extensibility does not make unsupported request values valid.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 union InputDeliveryMode {
   string,
 
@@ -93,6 +105,7 @@ union InputDeliveryMode {
 }
 
 @doc("Delivery modes for job outputs. The service uses ReadWriteMount when omitted. ReadOnlyMount, Download and the evaluation input modes are not output modes. Tolerate additional response values; extensibility does not make unsupported request values valid.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 union OutputDeliveryMode {
   string,
 
@@ -107,6 +120,7 @@ union OutputDeliveryMode {
 }
 
 @doc("Input types faithfully supported by the Foundry Training Job mapping. Asset types require a non-empty URI; literal requires a non-empty value instead. Tolerate additional response values; extensibility does not make unsupported request values valid.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 union JobInputType {
   string,
 
@@ -133,6 +147,7 @@ union JobInputType {
 }
 
 @doc("Output asset types. A literal value is not a job output. Tolerate additional response values; extensibility does not make unsupported request values valid.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 union JobOutputType {
   string,
 
@@ -159,6 +174,7 @@ union JobOutputType {
 }
 
 @doc("A job input with type-dependent fields. For literal, supply a non-empty value and omit path/mode. For an asset type, supply a non-empty path (serialized as uri), omit value, and optionally select an input delivery mode. The service validates the required field for the selected type and returns 400 when it is absent or empty. The flat shape and existing jobInputType wire name are retained for compatibility.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model Input {
   @doc("Specifies the type of job input.")
   @encodedName("application/json", "jobInputType")
@@ -176,6 +192,7 @@ model Input {
 }
 
 @doc("A job output asset, never a literal value. A destination URI is optional at submission: the runtime can materialize the output in job storage and the service can return its resolved URI later. Omit uri to use that behavior. The flat shape and existing jobOutputType wire name are retained for compatibility.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model Output {
   @doc("Specifies the type of job output.")
   @encodedName("application/json", "jobOutputType")
@@ -203,18 +220,21 @@ model Output {
 #suppress "@azure-tools/typespec-azure-core/no-string-discriminator" "Use an extensible union instead of a plain string"
 @doc("Nodes that user would like to start the service on.")
 @discriminator("nodesValueType")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model NodeCollection {
   @doc("Type of the Nodes value.")
   nodesValueType: string;
 }
 
 @doc("All nodes means the service will be running on all of the nodes of the job.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model AllNodes extends NodeCollection {
   @doc("Type of the Nodes value.")
   nodesValueType: "All";
 }
 
 @doc("Job endpoint definition.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model JobService {
   @doc("Endpoint type.")
   jobServiceType?: string | null;
@@ -242,6 +262,7 @@ model JobService {
 }
 
 @doc("Submitted compute configuration. The service persists the requested settings and resource reads return that persisted configuration, not a resolved-allocation receipt. Runtime VM/SKU and node-count resolution is separate and can differ from the request. Same-name PUTs must preserve submitted configuration; omit unchanged optional configuration when updating metadata. Omit server-owned response fields when constructing a PUT from a GET.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model JobResourceConfiguration {
   @doc("Requested instance or node count; the service uses 1 when omitted. GPU allocation can resolve a different node count from gpuCount and the selected SKU. Resource reads reflect the persisted requested count rather than guaranteeing the resolved execution node count.")
   instanceCount?: int32;
@@ -265,6 +286,7 @@ model JobResourceConfiguration {
 }
 
 @doc("Command Job limit class.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model CommandJobLimits {
   @doc("JobLimit type.")
   jobLimitsType: "Command";
@@ -274,12 +296,14 @@ model CommandJobLimits {
 }
 
 @doc("Queue settings for the job.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model QueueSettings {
   @doc("Controls the compute job tier.")
   jobTier?: string;
 }
 
 @doc("User-visible scheduling priority for a job.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 union JobPriority {
   string,
 
@@ -294,6 +318,7 @@ union JobPriority {
 }
 
 @doc("Metadata pertaining to creation and last modification of the resource.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model SystemData {
   @doc("The identity that created the resource.")
   @visibility(Lifecycle.Read)
@@ -321,6 +346,7 @@ model SystemData {
 }
 
 @doc("Type of a job.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 union JobType {
   string,
 
@@ -329,6 +355,7 @@ union JobType {
 }
 
 @doc("Case-sensitive execution states reported by the job runtime, not operation-monitor states. Runtime-dependent stages can be skipped, and observations are not guaranteed to follow a fixed linear sequence. `Completed`, `Failed`, and `Canceled` are terminal; a terminal job does not transition to another execution state. Other known states are non-terminal. Clients must tolerate additional values and must not infer completion from an absent or unrecognized status.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 union CommandJobStatus {
   string,
 
@@ -373,6 +400,7 @@ union CommandJobStatus {
 }
 
 @doc("Stored job-level failure diagnostics returned inside a successful job-resource response. This is a direct error object with `innerError` at the top level. It is not the HTTP error response (`TrainingJobsErrorResponse`), which carries the same nested codes inside its `InnerError` additional information entry. The fields follow the existing resource wire contract, including `referenceCode`. Some stored diagnostics are incomplete. Missing or null diagnostic fields do not change a Failed execution outcome. Internal debug information is not part of this contract.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model CommandJobError {
   @doc("Server-defined failure classification, or null if it was not recorded. Codes are extensible; use recognized codes for programmatic handling, not message text.")
   code: string | null;
@@ -397,6 +425,7 @@ model CommandJobError {
 }
 
 @doc("Nested diagnostic codes used by the job resource's stored error. The HTTP error response uses the same shape for the `info.value` of its `InnerError` additional information entry. The JSON spelling is `innerError` at each nested level. Each level is more specific than its parent; use the deepest code you recognize.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model CommandJobInnerError {
   @doc("A more specific server-defined diagnostic code, when recorded.")
   code?: string | null;
@@ -408,12 +437,14 @@ model CommandJobInnerError {
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "HTTP error envelope, named like the shared ApiErrorResponse; .NET reports failures through RequestFailedException."
 @doc("The HTTP error response for the training_jobs operations. Errors from the training job service use the Azure Resource Manager error format: `error.code` is a general classification such as `UserError`, and the specific code is in the `additionalInfo` entry whose `type` is `InnerError`, at `info.value.code`, with more specific codes nested in `info.value.innerError`. Gateway-generated errors can contain only `code` and `message`. Tolerate additional properties and unrecognized additional information types.")
 @error
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model TrainingJobsErrorResponse {
   @doc("The error details.")
   error: TrainingJobsError;
 }
 
 @doc("Error details for a failed training_jobs request.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model TrainingJobsError {
   @doc("A server-defined error code. For training job service errors this is a general classification such as `UserError`; the specific code is in the `InnerError` entry of `additionalInfo`. Codes are extensible.")
   code: string;
@@ -432,6 +463,7 @@ model TrainingJobsError {
 }
 
 @doc("Additional structured information about a failed training_jobs request.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model TrainingJobsErrorAdditionalInfo {
   @doc("The kind of additional information, such as `InnerError` or `Correlation`. Types are extensible; ignore types you don't recognize.")
   type: string;
@@ -443,12 +475,14 @@ model TrainingJobsErrorAdditionalInfo {
 #suppress "@azure-tools/typespec-azure-core/no-string-discriminator" "Use an extensible union instead of a plain string"
 @doc("Base properties of a Job.")
 @discriminator("jobType")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model JobProperties {
   @doc("Job type.")
   jobType: string;
 }
 
 @doc("A command job's submitted configuration and metadata. Creation-only fields are pinned on the first persisted submission and cannot be changed by a same-name PUT. After submission is tracked, display name, description, tags and additive user properties can change while the job is running or terminal; such changes do not restart execution. The existing public projection returns explicit null for some unset optional fields, as modeled below. Required command, environment and compute fields remain non-null. A null metadata value is not a request to clear it.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model CommandJob extends JobProperties {
   @doc("Job type.")
   jobType: "Command";
@@ -546,6 +580,7 @@ model CommandJob extends JobProperties {
 
 @doc("A Foundry Training Job resource whose creation and updates complete independently of its asynchronous execution.")
 @Rest.resource("training_jobs")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model Job {
   @doc("The name of the Job. This is case-sensitive.")
   @key("name")
@@ -569,6 +604,7 @@ model Job {
 }
 
 @doc("Legacy-compatible archive view selector. Foundry Training Jobs do not support archiving. ActiveOnly and All select the same non-deleted training jobs; ArchivedOnly returns an empty page after the service validates the other query options. This is not an execution-status filter or an archive mutation capability.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 union ListViewType {
   string,
 
@@ -583,6 +619,7 @@ union ListViewType {
 }
 
 @doc("A job artifact descriptor. Listing artifacts does not return download credentials.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model Artifact {
   @doc("The case-sensitive artifact path relative to the job's artifact container.")
   path: string;
@@ -592,6 +629,7 @@ model Artifact {
 }
 
 @doc("A page of artifacts.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model ArtifactList {
   @doc("The artifacts in the page.")
   @pageItems
@@ -603,6 +641,7 @@ model ArtifactList {
 }
 
 @doc("Content access information for one job artifact.")
+@extension("x-ms-foundry-meta", TrainingJobsRequiredPreviews)
 model ArtifactContentInformation {
   @doc("The case-sensitive artifact path relative to the job's artifact container.")
   path: string;
