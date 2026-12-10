@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { getChangedLineNumbers, parseUnifiedDiffHunks } from "../../../shared/src/unified-diff.ts";
 import { isRecord, readJsonObject } from "./cli.ts";
 import { readRevisionFile, unifiedDiff } from "./git-evidence.ts";
 
@@ -43,49 +44,28 @@ function id(prefix: string, value: string): string {
 }
 
 export function parseUnifiedHunks(diff: string): DiffHunk[] {
-  const hunks: DiffHunk[] = [];
-  const lines = diff.split(/\r?\n/);
-  for (let index = 0; index < lines.length; index += 1) {
-    const match = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/.exec(lines[index]);
-    if (!match) continue;
-    const body = [];
-    for (index += 1; index < lines.length && !lines[index].startsWith("@@ "); index += 1) {
-      if (!lines[index].startsWith("diff --git")) body.push(lines[index]);
-    }
-    index -= 1;
-    const baseStart = Number(match[1]);
-    const baseCount = Number(match[2] ?? 1);
-    const currentStart = Number(match[3]);
-    const currentCount = Number(match[4] ?? 1);
-    const key = `${baseStart}:${baseCount}:${currentStart}:${currentCount}:${body.join("\n")}`;
-    hunks.push({
-      id: id("hunk", key),
-      base: { startLine: baseStart, endLine: baseStart + Math.max(0, baseCount - 1) },
-      current: { startLine: currentStart, endLine: currentStart + Math.max(0, currentCount - 1) },
-      lines: body,
-    });
-  }
-  return hunks;
+  return parseUnifiedDiffHunks(diff).map(
+    ({ baseStart, baseCount, currentStart, currentCount, lines }) => {
+      const key = `${baseStart}:${baseCount}:${currentStart}:${currentCount}:${lines.join("\n")}`;
+      return {
+        id: id("hunk", key),
+        base: { startLine: baseStart, endLine: baseStart + Math.max(0, baseCount - 1) },
+        current: { startLine: currentStart, endLine: currentStart + Math.max(0, currentCount - 1) },
+        lines,
+      };
+    },
+  );
 }
 
 function changedLines(hunk: DiffHunk, revision: SourceRevision): number[] {
-  let baseLine = hunk.base.startLine;
-  let currentLine = hunk.current.startLine;
-
-  const lines: number[] = [];
-  for (const line of hunk.lines) {
-    if (line.startsWith("-") && !line.startsWith("---")) {
-      if (revision === "base") lines.push(baseLine);
-      baseLine += 1;
-    } else if (line.startsWith("+") && !line.startsWith("+++")) {
-      if (revision === "current") lines.push(currentLine);
-      currentLine += 1;
-    } else if (!line.startsWith("\\")) {
-      baseLine += 1;
-      currentLine += 1;
-    }
-  }
-  return lines;
+  return getChangedLineNumbers(
+    {
+      baseStart: hunk.base.startLine,
+      currentStart: hunk.current.startLine,
+      lines: hunk.lines,
+    },
+    revision,
+  );
 }
 
 function changedHunks(

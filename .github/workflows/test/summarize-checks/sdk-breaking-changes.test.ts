@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { IssueComment } from "../../src/comment.ts";
+import type { IssueComment } from "@azure-tools/github-core/comment";
 import {
   buildSdkBreakingChangesSummary,
   hasSdkBreakingChanges,
@@ -8,7 +8,7 @@ import {
   createNextStepsComment,
   summarizeChecksImpl,
 } from "../../src/summarize-checks/summarize-checks.ts";
-import { createMockCore, createMockGithub } from "../mocks.ts";
+import { createMockCore, createMockGithub } from "@azure-tools/github-core/test/mocks";
 
 const headSha = "a".repeat(40);
 const prUrl = "https://github.com/owner/repo/pull/42";
@@ -44,16 +44,14 @@ describe("SDK breaking-change summary", () => {
     );
   });
 
-  it.each([
-    "BreakingChange-Go-Sdk",
-    "BreakingChange-Java-Sdk",
-    "BreakingChange-JavaScript-Sdk",
-    "BreakingChange-Python-Sdk",
-  ])("omits approved breaking changes for %s", (label) => {
-    expect(buildSdkBreakingChangesSummary([label, `${label}-Approved`], [], headSha, prUrl)).toBe(
-      "",
-    );
-  });
+  it.each(["BreakingChange-Go-Sdk", "BreakingChange-JavaScript-Sdk", "BreakingChange-Python-Sdk"])(
+    "omits approved breaking changes for %s",
+    (label) => {
+      expect(buildSdkBreakingChangesSummary([label, `${label}-Approved`], [], headSha, prUrl)).toBe(
+        "",
+      );
+    },
+  );
 
   it("renders only languages with unapproved breaking changes", () => {
     const labels = [
@@ -84,7 +82,6 @@ describe("SDK breaking-change summary", () => {
 
   it.each([
     ["BreakingChange-Go-Sdk", "Go"],
-    ["BreakingChange-Java-Sdk", "Java"],
     ["BreakingChange-JavaScript-Sdk", "JavaScript"],
     ["BreakingChange-Python-Sdk", "Python"],
   ])("links reports for %s", (label, language) => {
@@ -99,7 +96,7 @@ describe("SDK breaking-change summary", () => {
     expect(summary).toContain(`[View analysis Results](${prUrl}#issuecomment-1)`);
   });
 
-  it.each(["BreakingChange-.Net-Sdk", "BreakingChange-Rust-Sdk"])(
+  it.each(["BreakingChange-Java-Sdk", "BreakingChange-.Net-Sdk", "BreakingChange-Rust-Sdk"])(
     "omits %s when it is not configured in the workflow SDK labels",
     (label) => {
       expect(hasSdkBreakingChanges([label])).toBe(false);
@@ -193,7 +190,7 @@ describe("SDK breaking-change summary", () => {
       github.rest.pulls.get.mockResolvedValue({
         data: {
           head: { sha: headSha },
-          base: { ref: "main" },
+          base: { ref: "main", repo: { private: false } },
           draft: false,
           labels: detected ? [{ name: "BreakingChange-Go-Sdk" }] : [],
         },
@@ -220,7 +217,7 @@ describe("SDK breaking-change summary", () => {
       );
 
       expect(github.rest.issues.listComments).toHaveBeenCalled();
-      expect(github.rest.pulls.get).toHaveBeenCalledTimes(detected ? 2 : 1);
+      expect(github.rest.pulls.get).toHaveBeenCalledTimes(1);
       expect(github.rest.issues.listLabelsOnIssue).not.toHaveBeenCalled();
       expect(github.rest.issues.createComment).not.toHaveBeenCalled();
       const { body, comment_id } = github.rest.issues.updateComment.mock.calls[0][0] as {
@@ -236,57 +233,4 @@ describe("SDK breaking-change summary", () => {
       }
     },
   );
-
-  it("skips the stale SDK summary but continues publishing other checks", async () => {
-    const github = createMockGithub();
-    const core = createMockCore();
-    github.rest.pulls.get
-      .mockResolvedValueOnce({
-        data: {
-          head: { sha: headSha },
-          base: { ref: "main" },
-          draft: false,
-          labels: [{ name: "BreakingChange-Go-Sdk" }],
-        },
-      })
-      .mockResolvedValueOnce({ data: { head: { sha: "b".repeat(40) } } });
-    github.rest.issues.listComments.mockResolvedValue({
-      data: [
-        report(1, "analysis", "Go"),
-        {
-          id: 99,
-          body: "<h2>Next Steps to Merge</h2><table>Old summary</table>\n<!-- NextStepsToMerge -->",
-        },
-      ],
-    });
-
-    await summarizeChecksImpl(
-      github,
-      core,
-      "owner",
-      "repo",
-      42,
-      headSha,
-      "workflow_run",
-      workflowUrl,
-    );
-
-    expect(core.warning).toHaveBeenCalledWith(expect.stringContaining("stale commit"));
-    expect(github.rest.pulls.get).toHaveBeenCalledTimes(2);
-    expect(github.rest.issues.listComments).toHaveBeenCalledTimes(1);
-    expect(github.rest.issues.createComment).not.toHaveBeenCalled();
-    expect(github.rest.issues.updateComment).toHaveBeenCalledTimes(1);
-    expect(github.rest.issues.updateComment.mock.calls[0][0]).toMatchObject({
-      owner: "owner",
-      repo: "repo",
-      comment_id: 99,
-    });
-    const { body } = github.rest.issues.updateComment.mock.calls[0][0] as { body: string };
-    expect(body).toContain("## Next Steps to Merge");
-    expect(body).not.toContain("SDK Breaking Change Detection and Mitigation");
-    expect(body).not.toContain("#issuecomment-1");
-    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
-      expect.objectContaining({ sha: headSha }),
-    );
-  });
 });
