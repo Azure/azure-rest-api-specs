@@ -94,12 +94,15 @@ namespace Azure.AI.Projects.SessionFineTuning {
     string,
 
     /** Training using globally available capacity. */
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     global_standard: "GlobalStandard",
 
     /** Training constrained to Foundry account's datazone. Current datazones: US, EU, AsiaPacific. */
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     datazone_standard: "DatazoneStandard",
 
     /** Developer-tier training, subject to service eligibility. */
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     developer_tier: "DeveloperTier",
   }
 
@@ -169,6 +172,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
     format: FineTuningImageFormat;
 
     /** Number of model tokens expected to represent this image. */
+    #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
     @minValue(1)
     expected_tokens: int32;
   }
@@ -217,11 +221,13 @@ namespace Azure.AI.Projects.SessionFineTuning {
     learning_rate?: float64 = 1e-4;
 
     /** Adam first-moment coefficient, from zero inclusive to one exclusive. If omitted, the service defaults to 0.9. */
+    #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
     @minValue(0)
     @maxValueExclusive(1)
     beta1?: float64 = 0.9;
 
     /** Adam second-moment coefficient, from zero inclusive to one exclusive. If omitted, the service defaults to 0.95. */
+    #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
     @minValue(0)
     @maxValueExclusive(1)
     beta2?: float64 = 0.95;
@@ -252,6 +258,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
   /** Token-generation sampling parameters. */
   model FineTuningSamplingParams {
     /** Maximum number of tokens to generate. Must be positive. */
+    #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
     @minValue(1)
     max_tokens: int32;
 
@@ -455,6 +462,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
      * Timestamp of the most recent request made against this session.
      * The fine-tuning service returns an RFC 3339 UTC date-time string, not Unix epoch seconds.
      */
+    #suppress "@azure-tools/typespec-foundry-core/use-foundry-timestamp" "Back compat: Existing date-time wire format; changing it to Unix seconds would break clients."
     @visibility(Lifecycle.Read)
     last_request_time: utcDateTime;
   }
@@ -488,6 +496,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
      * Timestamp when the checkpoint was saved.
      * The fine-tuning service returns an RFC 3339 UTC date-time string, not Unix epoch seconds.
      */
+    #suppress "@azure-tools/typespec-foundry-core/use-foundry-timestamp" "Back compat: Existing date-time wire format; changing it to Unix seconds would break clients."
     @visibility(Lifecycle.Read)
     time: utcDateTime;
 
@@ -518,12 +527,14 @@ namespace Azure.AI.Projects.SessionFineTuning {
   /** A training checkpoint used to initialize a new fine-tuning session. */
   model FineTuningFromCheckpoint {
     /** Identifier of the session containing the source training checkpoint. */
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @pattern("^[a-zA-Z0-9_-]+$")
     @minLength(1)
     @maxLength(255)
     source_session_id: string;
 
     /** Identifier of the training checkpoint within the source session. */
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @pattern("^[a-zA-Z0-9_-]+$")
     @minLength(1)
     @maxLength(255)
@@ -651,6 +662,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
     path: string;
 
     /** Training iteration this checkpoint corresponds to. Optional. */
+    #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
     @minValue(0)
     step_number?: int32;
 
@@ -666,6 +678,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
   @Azure.ClientGenerator.Core.clientName("SaveSamplerWeightsContent", "csharp")
   model SaveSamplerWeightsRequest {
     /** Explicit sampler checkpoint identifier. Required unless both sequence identifiers are supplied. */
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @pattern("^[a-zA-Z0-9_-]+$")
     @minLength(1)
     @maxLength(255)

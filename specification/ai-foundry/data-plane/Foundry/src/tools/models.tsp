@@ -94,6 +94,7 @@ namespace Azure.AI.ProjectsInternal {
      * agent's Agent Card. The service defaults to `false` if a value is not
      * specified by the caller (anonymous fetch).
      */
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     send_credentials_for_agent_card?: boolean = false;
   }
 }
@@ -154,6 +155,7 @@ namespace Azure.AI.Projects {
     tool_configs?: Record<ToolConfig>;
   };
 
+  #suppress "@azure-tools/typespec-foundry-core/extensible-output-union" "Back compat: Existing closed union; adding a string variant would change generated SDK types."
   @doc("A customer-configurable Microsoft Copilot built-in tool.")
   @extension(
     "x-ms-foundry-meta",
@@ -190,6 +192,7 @@ namespace Azure.AI.Projects {
     }
   )
   model MicrosoftCopilotToolsetDefaultConfig {
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @doc("Whether built-in tools are enabled by default. Defaults to true.")
     enabled?: boolean = true;
   }
@@ -221,6 +224,7 @@ namespace Azure.AI.Projects {
     }
   )
   model MicrosoftCopilotToolsetPreview extends OpenAI.Tool {
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
     @doc("The type of the toolset. Always `microsoft_copilot_toolset_preview`.")
     type: "microsoft_copilot_toolset_preview";
 
@@ -231,6 +235,7 @@ namespace Azure.AI.Projects {
     configs?: MicrosoftCopilotToolsetConfig[];
   }
 
+  #suppress "@azure-tools/typespec-foundry-core/extensible-output-union" "Back compat: Existing closed union; adding a string variant would change generated SDK types."
   @doc("The legacy GitHub Copilot built-in tool names retained for compatibility. Use `MicrosoftCopilotBuiltInTool` for new integrations.")
   union GitHubCopilotBuiltInTool {
     @doc("Read and search files in the harness workspace.")
@@ -251,6 +256,7 @@ namespace Azure.AI.Projects {
 
   @doc("The legacy default enablement setting retained for compatibility. Use `MicrosoftCopilotToolsetDefaultConfig` for new integrations.")
   model GitHubCopilotToolsetDefaultConfig {
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @doc("Whether built-in tools are enabled by default. Defaults to true.")
     enabled?: boolean = true;
   }
@@ -272,6 +278,7 @@ namespace Azure.AI.Projects {
     }
   )
   model GitHubCopilotToolsetPreview extends OpenAI.Tool {
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
     @doc("The legacy type of the toolset. Always `github_copilot_toolset_preview`; use `microsoft_copilot_toolset_preview` for new integrations.")
     type: "github_copilot_toolset_preview";
 
@@ -377,6 +384,7 @@ namespace Azure.AI.Projects {
     /**
      * The object type, which is always 'bing_grounding'.
      */
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
     type: "bing_grounding";
 
     ...DeprecatedToolNameAndDescriptionExtension;
@@ -409,6 +417,7 @@ namespace Azure.AI.Projects {
     /**
      * The object type, which is always 'fabric_dataagent_preview'.
      */
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
     type: "fabric_dataagent_preview";
 
     /**
@@ -438,6 +447,7 @@ namespace Azure.AI.Projects {
     /**
      * The object type, which is always 'sharepoint_grounding_preview'.
      */
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
     type: "sharepoint_grounding_preview";
 
     /**
@@ -453,6 +463,7 @@ namespace Azure.AI.Projects {
     /**
      * The object type, which is always 'azure_ai_search'.
      */
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
     type: "azure_ai_search";
 
     ...DeprecatedToolNameAndDescriptionExtension;
@@ -532,6 +543,7 @@ namespace Azure.AI.Projects {
     /**
      * The object type, which is always 'openapi'.
      */
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
     type: "openapi";
 
     ...DeprecatedToolConfigExtension;
@@ -550,6 +562,7 @@ namespace Azure.AI.Projects {
     /**
      * The object type, which is always 'bing_custom_search_preview'.
      */
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
     type: "bing_custom_search_preview";
 
     /**
@@ -570,6 +583,7 @@ namespace Azure.AI.Projects {
     /**
      * The object type, which is always 'browser_automation_preview'.
      */
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
     type: "browser_automation_preview";
 
     /**
@@ -585,6 +599,7 @@ namespace Azure.AI.Projects {
     /**
      * The object type, which is always 'browser_automation'.
      */
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
     type: "browser_automation";
 
     /**
@@ -620,6 +635,7 @@ namespace Azure.AI.Projects {
     /**
      * The object type, which is always 'browser_automation'.
      */
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
     type: "azure_function";
 
     ...DeprecatedToolConfigExtension;
@@ -968,6 +984,7 @@ namespace Azure.AI.Projects {
     /**
      * The type of the tool. Always `capture_structured_outputs`.
      */
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
     type: "capture_structured_outputs";
 
     ...DeprecatedToolNameAndDescriptionExtension;
@@ -997,6 +1014,7 @@ namespace Azure.AI.Projects {
     /**
      * The type of the tool. Always `"a2a_preview`.
      */
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
     type: "a2a_preview";
 
     ...A2AToolBase;
@@ -1009,6 +1027,7 @@ namespace Azure.AI.Projects {
     /**
      * The type of the tool. Always `"a2a"`.
      */
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
     type: "a2a";
 
     ...A2AToolBase;
@@ -1027,6 +1046,7 @@ namespace Azure.AI.Projects {
     /**
      * The object type, which is always 'work_iq_preview'.
      */
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
     type: "work_iq_preview";
 
     /**
@@ -1043,6 +1063,7 @@ namespace Azure.AI.Projects {
     /**
      * The object type, which is always 'fabric_iq_preview'.
      */
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
     type: "fabric_iq_preview";
 
     /**
@@ -1063,6 +1084,7 @@ namespace Azure.AI.Projects {
     /**
      * (Optional) Whether the agent requires approval before executing actions. Default is always.
      */
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     #suppress "@azure-tools/typespec-autorest/union-unsupported" "require_approval uses OpenAI union type."
     #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Type kept for backward compatibility"
     require_approval?: OpenAI.MCPToolRequireApproval | string | null = "always";
@@ -1076,6 +1098,7 @@ namespace Azure.AI.Projects {
     /**
      * The object type, which is always 'web_iq_preview'.
      */
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
     type: "web_iq_preview";
 
     /**
@@ -1091,6 +1114,7 @@ namespace Azure.AI.Projects {
     /**
      * Whether the agent requires approval before executing actions. When omitted, the service defaults to "always".
      */
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     #suppress "@azure-tools/typespec-autorest/union-unsupported" "require_approval uses OpenAI union type."
     #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Type kept for backward compatibility"
     require_approval?: OpenAI.MCPToolRequireApproval | string | null = "always";
@@ -1104,6 +1128,7 @@ namespace Azure.AI.Projects {
     /**
      * The type of the tool. Always `memory_search_preview`.
      */
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
     type: "memory_search_preview";
 
     /**
@@ -1126,6 +1151,7 @@ namespace Azure.AI.Projects {
     /**
      * Time to wait before updating memories after inactivity (seconds). Default 300.
      */
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     update_delay?: int32 = 300;
   }
 
@@ -1137,6 +1163,7 @@ namespace Azure.AI.Projects {
     /**
      * The type of the tool. Always `memory_search_preview`.
      */
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
     type: "memory_search";
 
     /**
@@ -1159,6 +1186,7 @@ namespace Azure.AI.Projects {
     /**
      * Time to wait before updating memories after inactivity (seconds). Default 300.
      */
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     update_delay?: int32 = 300;
   }
 

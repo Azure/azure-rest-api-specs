@@ -15,12 +15,15 @@ alias AgentInsightsPageQueryParameters = {
   @query before?: string;
 
   /** The maximum number of items to return. Defaults to 20. */
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @query
   @minValue(1)
   @maxValue(100)
   limit?: int32 = 20;
 
   /** Sort order by creation time. Defaults to descending. */
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @query order?: PageOrder = "desc";
 };
 
@@ -40,6 +43,7 @@ alias AgentInsightListFilters = {
 
 alias AgentInsightReadOptions = {
   /** Whether to include expanded insight details such as evidence and run links in the response. Defaults to false. */
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @query include_details?: boolean = false;
 };
 

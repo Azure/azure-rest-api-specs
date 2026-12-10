@@ -221,6 +221,7 @@ model AgentOptimizationFoundryAgentTargetConfiguration
   @doc("Foundry-agent target discriminator.")
   type: AgentOptimizationTargetConfigurationType.foundry_agent;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("Registered Foundry agent name.")
   @minLength(1)
   @maxLength(256)
@@ -279,6 +280,7 @@ model AgentOptimizationSpace {
 
 /** Candidate search settings. */
 model AgentOptimizationCandidateSearchConfiguration {
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
   @doc("Maximum number of non-baseline candidates to fully evaluate. If omitted, the service defaults to 1.")
   @minValue(1)
   @maxValue(200)
@@ -301,6 +303,7 @@ model AgentOptimizationEvaluationConfiguration {
   @doc("Model configuration used by model-based evaluators and conversation simulation.")
   evaluation_model: EvaluationModelConfiguration;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
   @doc("Maximum number of target-agent runs executed concurrently during each single-turn evaluation. If omitted, the service defaults to 1. Conversation evaluation supports only 1.")
   @minValue(1)
   @maxValue(10)
@@ -584,6 +587,7 @@ model SkillOptimizationConfiguration
   @minItems(1)
   context: OptimizationContext[];
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Fraction of generated question groups assigned to learning, strictly greater than 0 and less than 1. Defaults to 0.7 when omitted. Normalized questions and shared source traces stay in the same group, and every generated row belongs to learning or validation. The service rejects splits that leave either side empty. Caller-provided validation data is not split.")
   @minValueExclusive(0)
   @maxValueExclusive(1)

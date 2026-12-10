@@ -20,8 +20,28 @@ spec:
 
 OpenAI/agent-specific patterns, feature opt-in unions, job source models, and
 other service-specific types remain in the spec for now and are candidates for
-a later migration pass. The library also still includes an empty linter; lint
-rules, and their tests can be added without further engineering setup.
+a later migration pass.
+
+## Lint rules
+
+The library's linter checks the Foundry data-plane API patterns, such as route
+and property naming, the shared operation, pagination and job templates,
+preview opt-in keys, extensible response values, `FoundryTimestamp`, and the
+documentation of defaults and limits. A project opts in by extending the
+`data-plane` ruleset in its `tspconfig.yaml`, after the Azure rulesets, because
+the ruleset also replaces the Azure Core settings that conflict with these
+patterns, such as the `camelCase` property names that `casing-style` expects:
+
+```yaml
+linter:
+  extends:
+    - "@azure-tools/typespec-azure-rulesets/data-plane"
+    - "@azure-tools/typespec-foundry-core/data-plane"
+```
+
+The Foundry data-plane specification is the only project that enables the
+rules. See [Foundry Core lint rules](docs/linter.md) for each rule, its scope,
+and how to handle intentional exceptions and pre-existing declarations.
 
 ## Development
 
@@ -82,16 +102,21 @@ dependency after `pnpm install`.
 ## Adding a lint rule
 
 1. Define the rule with `createRule` from `@typespec/compiler` in
-   `src/rules/<rule-name>.ts`, using `.ts` imports for local modules.
-2. Import and register it in the `rules` array in `src/linter.ts`.
-3. Add its tests under `test/` and run the build and test commands above.
+   `src/rules/<rule-name>.ts`, using `.ts` imports for local modules. Report
+   findings through `createReporter` from `src/rules/utils.ts`, so that the
+   rule reports each declaration once.
+2. Import and register it in the `rules` array in `src/linter.ts`, which also
+   adds it to the `data-plane` ruleset.
+3. Document it in [docs/linter.md](docs/linter.md); the rule's `url` links to
+   the section named after the rule.
+4. Add its tests under `test/`, using the helpers in `test/tester.ts`, and run
+   the build and test commands above.
 
-Consumers opt into rules through `linter.enable` in their `tspconfig.yaml`.
-The skeleton does not register any rules or change existing service behavior.
-
-For a worked example, including native source-loading and packed-package tests,
-see the [Foundry Core POC](https://github.com/Azure/azure-rest-api-specs/pull/46849).
-Its demo rule and tests are intentionally deferred from this skeleton.
+Projects that extend the `data-plane` ruleset run a new rule as soon as it
+merges, and TypeSpec Validation treats its findings as errors. Before you add a
+rule, compile those projects with it and, in the same pull request, fix the
+existing findings or suppress them with `#suppress` directives that give the
+reason.
 
 ## Publishing
 

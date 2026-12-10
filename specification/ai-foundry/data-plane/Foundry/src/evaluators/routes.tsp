@@ -14,6 +14,7 @@ alias ListEvaluatorVersionsParameters = {
   @Http.query
   type?: EvaluatorType | "all";
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 20.")
   @Http.query
   limit?: int32 = 20;
@@ -22,12 +23,14 @@ alias ListEvaluatorVersionsParameters = {
 alias ListEvaluatorDiagnosticsParameters = {
   ...OmitProperties<CommonPageQueryParameters, "order" | "limit">;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("The maximum number of lineage entries to return, between 1 and 100. The default is 20.")
   @minValue(1)
   @maxValue(100)
   @query
   limit?: int32 = 20;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Sort completed diagnostics by `occurred_at`, then diagnostic identifier. The default is `desc`.")
   @query
   order?: PageOrder = "desc";
@@ -44,6 +47,7 @@ alias ListEvaluatorDiagnosticsParameters = {
   @query
   evaluator_version?: EvaluatorVersionNumber;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("Filter completed diagnostics for one public rubric dimension identifier.")
   @minLength(1)
   @maxLength(128)
@@ -85,6 +89,8 @@ interface Evaluators {
 
   // GET /evaluators/{name}/versions
   /** Returns the available versions for the specified evaluator. */
+  #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
+  #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
   #suppress "@azure-tools/typespec-azure-core/verb-conflict" "Resource action used as a building block."
   @summary("List evaluator versions")
   @Rest.action("versions")
@@ -99,6 +105,8 @@ interface Evaluators {
 
   // GET /evaluators
   /** Lists the latest version of each evaluator. */
+  #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
+  #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("List latest evaluator versions")
   @Rest.listsResource(EvaluatorVersion)
@@ -110,6 +118,7 @@ interface Evaluators {
 
   // GET /evaluators/{name}/versions/{version}
   /** Retrieves the specified evaluator version, returning 404 if it does not exist. */
+  #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Get an evaluator version")
   getVersion is FoundryResourceOperation<
@@ -128,6 +137,7 @@ interface Evaluators {
 
   // DELETE /evaluators/{name}/versions/{version}
   /** Removes the specified evaluator version. Returns 204 whether the version existed or not. */
+  #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Delete an evaluator version")
   @Http.delete
@@ -144,6 +154,7 @@ interface Evaluators {
 
   // POST /evaluators/{evaluatorName}/versions
   /** Creates a new evaluator version with an auto-incremented version identifier. */
+  #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Create an evaluator version")
   @Rest.segment("versions")
@@ -159,6 +170,7 @@ interface Evaluators {
 
   // PATCH /evaluators/{evaluatorName}/versions/{version}
   /** Updates the specified evaluator version in place. */
+  #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
   #suppress "@azure-tools/typespec-azure-core/no-response-body"
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Update an evaluator version")
@@ -179,6 +191,8 @@ interface Evaluators {
   >;
 
   /** Initiates a new pending upload or retrieves an existing one for the specified evaluator version. */
+  #suppress "@azure-tools/typespec-foundry-core/action-separator" "Back compat: Existing route uses a path segment for this action; changing it would break clients."
+  #suppress "@azure-tools/typespec-foundry-core/route-casing" "Back compat: Existing route; changing the path would break clients."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Start a pending upload")
   @post
@@ -238,6 +252,7 @@ interface EvaluatorGenerationJobs {
    * Creates an evaluator generation job. The service generates rubric-based evaluator
    * definitions from the provided source materials asynchronously.
    */
+  #suppress "@azure-tools/typespec-foundry-core/use-job-templates" "Back compat: Existing job operation; adopting the job templates would change its contract."
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "LRO polling is handled by the client via Operation-Location"
   @summary("Create an evaluator generation job")
   @route("evaluator_generation_jobs")

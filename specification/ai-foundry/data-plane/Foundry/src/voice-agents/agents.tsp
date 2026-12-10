@@ -31,6 +31,7 @@ const VoiceAgentConditionalPreview = #{
   conditional_previews: #[AgentDefinitionOptInKeys.voice_agents_v1_preview],
 };
 
+#suppress "@azure-tools/typespec-foundry-core/extensible-output-union" "Back compat: Existing closed union; adding a string variant would change generated SDK types."
 @doc("Additional fields that a voice-agent session may include in service outputs.")
 union VoiceAgentSessionIncludeOption {
   input_audio_transcription_logprobs: "item.input_audio_transcription.logprobs",
@@ -69,11 +70,13 @@ model VoiceAgentInterimResponseConfig {
   @doc("The interim-response implementation.")
   type: VoiceAgentInterimResponseType;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Conditions that may trigger one interim response.")
   triggers?: VoiceAgentInterimResponseTrigger[] = #[
     VoiceAgentInterimResponseTrigger.latency
   ];
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   #suppress "@azure-tools/typespec-azure-core/known-encoding" "The existing voice-agent wire contract requires integer-millisecond durations."
   @doc("The latency threshold in milliseconds.")
   @encode(DurationKnownEncoding.milliseconds, int32)
@@ -100,6 +103,8 @@ model VoiceAgentLlmInterimResponseConfig
   @doc("Optional instructions for generating interim responses.")
   instructions?: string;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("The maximum completion-token count for an interim response.")
   @minValue(1)
   max_completion_tokens?: int32 = 50;
@@ -123,10 +128,12 @@ model VoiceAgentBaseDefinition extends AgentDefinition {
   @doc("Template inputs for session instructions and supported greetings.")
   structured_inputs?: Record<StructuredInputDefinition>;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Persists conversation content and audio in Foundry, not native Live recordings. Defaults to false.")
   store?: boolean = false;
 }
 
+#suppress "@azure-tools/typespec-foundry-core/extensible-output-union" "Back compat: Existing closed union; adding a string variant would change generated SDK types."
 @doc("Voice protocol; realtime includes cascaded models.")
 @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
 union VoiceAgentSubProtocol {
@@ -164,6 +171,7 @@ model VoiceAgentDefinition extends VoiceAgentBaseDefinition {
   @doc("Optional background ambience and event cues, stored with the agent version and separate from the audio configuration. Currently rendered only for telephony calls, not browser WebRTC or direct voice WebSocket sessions. Omit this property to disable all auxiliary audio. Persisted conversation recordings do not include the soundscape mix.")
   soundscape?: VoiceAgentSoundscapeConfig;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("""
     The output modalities the agent produces. Defaults to `["audio"]`. `animation` and `avatar` are available
     when an avatar is configured.
@@ -189,6 +197,7 @@ model VoiceAgentDefinition extends VoiceAgentBaseDefinition {
     """)
   tools?: VoiceAgentTool[];
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("""
     How the model chooses tools for generated responses. `none` prevents tool calls, `auto` lets the model decide,
     `required` requires at least one tool call, and a specific function or MCP tool can be selected with an object.
@@ -246,6 +255,7 @@ model VoiceAgentLiveDelegation {
   type: VoiceAgentLiveDelegationType;
 }
 
+#suppress "@azure-tools/typespec-foundry-core/extensible-output-union" "Back compat: Existing closed union; adding a string variant would change generated SDK types."
 @doc("Supported owners of work delegated by a Live voice agent.")
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 union VoiceAgentLiveDelegationType {
@@ -336,6 +346,7 @@ model VoiceAgentSoundscapeSourceConfig {
   name: VoiceAgentSoundscapeSound;
 }
 
+#suppress "@azure-tools/typespec-foundry-core/extensible-output-union" "Back compat: Existing closed union; adding a string variant would change generated SDK types."
 @doc("The packaged sounds accepted by a built-in soundscape source.")
 union VoiceAgentSoundscapeSound {
   @doc("Quiet office ambience.")
@@ -412,6 +423,7 @@ model VoiceAgentRoutinePostCallDestination
   @doc("The destination type. Always `routine`.")
   type: VoiceAgentPostCallDestinationType.routine;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The name of the routine.")
   @minLength(1)
   @maxLength(128)
@@ -518,6 +530,7 @@ model VoiceAgentSubagentResponsePolicy {
   @doc("Instructions used to generate gap-filling speech while waiting for progress.")
   gap_filling_instructions?: string;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Whether progress updates are emitted incrementally instead of only when the subagent invocation completes. Defaults to `false`.")
   enable_delta_progress?: boolean = false;
 
@@ -566,6 +579,7 @@ model VoiceAgentLlmGeneratedGreetingConfig extends VoiceAgentGreetingConfig {
   @minLength(1)
   prompt: string;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("The tool-selection policy for the opening response. Defaults to `none`.")
   tool_choice?: VoiceAgentToolChoice = VoiceAgentToolChoice.none;
 }
@@ -606,12 +620,14 @@ model VoiceHostedAgentConversationEngine extends VoiceConversationEngine {
   @doc("Selects a hosted Foundry agent as the conversation engine.")
   type: VoiceConversationEngineType.hosted_agent;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The non-empty DNS-like name of the target hosted text agent in the same project.")
   @minLength(1)
   @maxLength(63)
   @pattern("^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$")
   name: string;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The target agent version. Omit this property to select the latest version when the voice session starts. When supplied, use a positive integer or `draft-{positive-unix-timestamp}` whose numeric component fits in a signed 64-bit integer.")
   @pattern("^(?:[1-9][0-9]{0,18}|draft-[1-9][0-9]{0,18})$")
   @maxLength(25)
@@ -686,6 +702,7 @@ model VoiceAgentMcpTool extends VoiceAgentTool {
   ...OmitProperties<OpenAI.MCPTool, "type" | "connector_id" | "tunnel_id">;
   type: VoiceAgentToolType.mcp;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("When the MCP invocation creates a follow-up response. Defaults to `when_idle`.")
   response_scheduling?: VoiceAgentToolResponseScheduling = VoiceAgentToolResponseScheduling.when_idle;
 }
@@ -796,6 +813,7 @@ model VoiceAgentTransferRouting {
   ring_timeout_seconds?: FoundryDurationSeconds = FoundryDurationSeconds.fromISO("PT20S");
 }
 
+#suppress "@azure-tools/typespec-foundry-core/extensible-output-union" "Back compat: Existing closed union; adding a string variant would change generated SDK types."
 @doc("The supported address formats for a system-tool transfer destination.")
 @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
 union VoiceAgentTransferDestinationType {
@@ -842,6 +860,7 @@ model VoiceAgentTransferSystemTool extends VoiceAgentSystemTool {
   @doc("The service-managed control action. Always `transfer`.")
   name: VoiceAgentSystemToolName.transfer;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Require a non-blank handoff summary in each model-generated transfer call. Defaults to false; does not guarantee delivery to the recipient.")
   require_handoff?: boolean = false;
 
@@ -873,6 +892,7 @@ model VoiceAgentToolboxTool extends VoiceAgentTool {
   @doc("The immutable version of the toolbox to attach.")
   toolbox_version: string;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("When the toolbox invocation creates a follow-up response. Defaults to `when_idle`.")
   response_scheduling?: VoiceAgentToolResponseScheduling = VoiceAgentToolResponseScheduling.when_idle;
 }
@@ -913,18 +933,23 @@ union VoiceType {
   @doc("An OpenAI voice.")
   openai: "openai",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("An Azure standard voice.")
   azure_standard: "azure-standard",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("An Azure custom voice.")
   azure_custom: "azure-custom",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("An Azure personal voice.")
   azure_personal: "azure-personal",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("A voice synchronized with an avatar.")
   avatar_voice_sync: "avatar-voice-sync",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("An Azure native realtime voice.")
   azure_realtime_native: "azure-realtime-native",
 }
@@ -952,11 +977,14 @@ model VoiceAgentVoiceConfig {
   @doc("The enforced BCP-47 output locale. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`.")
   voice_locale?: string;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("The numeric output speed multiplier. Applies to all known `voice_type` values and defaults to 1.")
   @minValue(0.25)
   @maxValue(1.5)
   speed?: float32 = 1;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
   @doc("The voice variation temperature. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`.")
   @minValue(0)
   @maxValue(1)
@@ -1000,6 +1028,7 @@ model VoiceAgentAudioOutputConfig extends VoiceAgentVoiceConfig {
   output_audio_timestamp_types?: VoiceAgentAudioTimestampType[];
 }
 
+#suppress "@azure-tools/typespec-foundry-core/extensible-output-union" "Back compat: Existing closed union; adding a string variant would change generated SDK types."
 @doc("An output-audio timestamp kind supported by a voice agent.")
 union VoiceAgentAudioTimestampType {
   @doc("Word-level timestamps.")
@@ -1070,6 +1099,7 @@ model VoiceAgentTurnDetectionConfig {
   @doc("The turn-detection strategy.")
   type: VoiceAgentTurnDetectionType;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Whether the input audio buffer is truncated automatically when speech stops.")
   auto_truncate?: boolean = false;
 }
@@ -1154,12 +1184,15 @@ alias VoiceAgentAzureSemanticVadOptions = {
   @doc("Minimum speech duration required to trigger detection, in milliseconds.")
   speech_duration_ms?: FoundryDurationMilliseconds;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Whether filler words are removed from transcription.")
   remove_filler_words?: boolean = false;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Whether a response is created automatically when speech stops.")
   create_response?: boolean = true;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Whether user speech may interrupt the agent's response.")
   interrupt_response?: boolean = true;
 };
@@ -1197,6 +1230,7 @@ model VoiceAgentSemanticVadTurnDetection extends VoiceAgentTurnDetectionConfig {
   type: VoiceAgentTurnDetectionType.semantic_vad;
 }
 
+#suppress "@azure-tools/typespec-foundry-core/extensible-output-union" "Back compat: Existing closed union; adding a string variant would change generated SDK types."
 @doc("The source of reference audio used for echo cancellation.")
 union VoiceAgentEchoCancellationReferenceSource {
   server: "server",
@@ -1208,9 +1242,12 @@ model VoiceAgentEchoCancellation {
   @doc("The echo cancellation implementation. Always `server_echo_cancellation`.")
   type: "server_echo_cancellation";
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Whether reference audio comes from server playback or a client-provided channel.")
   reference_source?: VoiceAgentEchoCancellationReferenceSource = VoiceAgentEchoCancellationReferenceSource.server;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("The number of input channels. Use two interleaved channels when `reference_source` is `client`.")
   @minValue(1)
   @maxValue(2)
@@ -1226,33 +1263,43 @@ model VoiceAgentEchoCancellation {
 union VoiceAgentInputTranscriptionModel {
   string,
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("OpenAI Whisper.")
   whisper_1: "whisper-1",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("OpenAI GPT Realtime Whisper.")
   gpt_realtime_whisper: "gpt-realtime-whisper",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("OpenAI GPT-4o transcribe.")
   gpt_4o_transcribe: "gpt-4o-transcribe",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("OpenAI GPT-4o mini transcribe.")
   gpt_4o_mini_transcribe: "gpt-4o-mini-transcribe",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("OpenAI GPT-4o transcribe with speaker diarization.")
   gpt_4o_transcribe_diarize: "gpt-4o-transcribe-diarize",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("OpenAI GPT Transcribe.")
   gpt_transcribe: "gpt-transcribe",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("OpenAI GPT Live Transcribe.")
   gpt_live_transcribe: "gpt-live-transcribe",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("MAI transcription.")
   mai_transcribe: "mai-transcribe",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Azure AI Speech to text.")
   azure_speech: "azure-speech",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Azure AI Speech streaming transcription for cascaded text-model conversations only. Requires a nonempty `language`, such as `en-US`; comma-separated locales are supported. Supports `custom_speech`, `phrase_list`, and `profanity_filter`. Not supported with realtime speech-to-speech models.")
   azure_speech_streaming: "azure-speech-streaming",
 }
@@ -1314,9 +1361,11 @@ model VoiceAgentInputTranscription {
 
 @doc("The avatar video resolution.")
 model VoiceAgentAvatarVideoResolution {
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
   @minValue(1)
   width: int32;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
   @minValue(1)
   height: int32;
 }
@@ -1340,6 +1389,7 @@ model VoiceAgentAvatarVideoBackground {
 
 @doc("Avatar video encoder and presentation settings.")
 model VoiceAgentAvatarVideoParams {
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("The target video bitrate in bits per second.")
   bitrate?: int32 = 2000000;
 
@@ -1347,6 +1397,8 @@ model VoiceAgentAvatarVideoParams {
   resolution?: VoiceAgentAvatarVideoResolution;
   background?: VoiceAgentAvatarVideoBackground;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @minValue(1)
   @maxValue(2000)
   gop_size?: int32 = 10;
@@ -1354,29 +1406,43 @@ model VoiceAgentAvatarVideoParams {
 
 @doc("Avatar placement and motion settings.")
 model VoiceAgentAvatarScene {
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @minValueExclusive(0)
   zoom?: float32 = 1;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @minValue(-1)
   @maxValue(1)
   position_x?: float32 = 0;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @minValue(-1)
   @maxValue(1)
   position_y?: float32 = 0;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @minValue(-3.141592653589793)
   @maxValue(3.141592653589793)
   rotation_x?: float32 = 0;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @minValue(-3.141592653589793)
   @maxValue(3.141592653589793)
   rotation_y?: float32 = 0;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @minValue(-3.141592653589793)
   @maxValue(3.141592653589793)
   rotation_z?: float32 = 0;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @minValueExclusive(0)
   @maxValue(1)
   amplitude?: float32 = 1;
@@ -1395,6 +1461,7 @@ model VoiceAgentAvatarConfig {
   @doc("The avatar style, e.g. 'casual-sitting'.")
   style?: string;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Whether the avatar is a customer-customized avatar. Defaults to false.")
   customized?: boolean = false;
 
@@ -1410,6 +1477,7 @@ model VoiceAgentAvatarConfig {
   @doc("Avatar placement and motion settings.")
   scene?: VoiceAgentAvatarScene;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Whether audit audio is emitted with avatar output. Defaults to false.")
   output_audit_audio?: boolean = false;
 }
@@ -1448,6 +1516,7 @@ model GenerateVoiceAgentRequest {
   @doc("The agent kind. Always `voice`.")
   kind: AgentKind.voice;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The unique name for the agent to create. Must be a non-empty DNS-like agent name.")
   @minLength(1)
   @maxLength(63)
@@ -1456,18 +1525,22 @@ model GenerateVoiceAgentRequest {
   @doc("Optional inference mode. When omitted, the authoring service uses `managed`. When supplied, use `managed` or `self_deployed`.")
   model_type?: VoiceModelType;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("Optional model identifier. Required when `model_type` is `self_deployed`; optional when `model_type` is `managed` or omitted. The service never invents a customer deployment name.")
   @maxLength(256)
   `model`?: string;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("An optional authoring use case. An empty string is accepted.")
   @maxLength(128)
   use_case?: string;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("An optional natural-language description of what the agent should do. When supplied, it seeds the generated instructions.")
   @maxLength(4096)
   goal?: string;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("An optional agent description. The authoring service resolves its fallback when omitted.")
   @maxLength(512)
   description?: string;
@@ -1475,6 +1548,7 @@ model GenerateVoiceAgentRequest {
   @doc("Optional tools carried through verbatim onto the generated agent (see `VoiceAgentTool`).")
   tools?: VoiceAgentTool[];
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("(Preview) When `true`, the generated voice agent is created as a draft — an editable, unpublished version the caller can review and refine before publishing it via the standard create/version path. The service defaults to `false` if a value is not specified by the caller, in which case the agent is created and published normally.")
   @extension(
     "x-ms-foundry-meta",

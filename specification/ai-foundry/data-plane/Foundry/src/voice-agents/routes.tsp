@@ -743,6 +743,7 @@ interface AgentTelephony {
       @path binding_id: TelephonyBindingId;
 
       /** The content type for the JSON Merge Patch body. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @header("Content-Type") contentType: "application/merge-patch+json";
 
       ...TelephonyIfMatchHeader;
@@ -890,6 +891,7 @@ interface AgentTelephony {
       /** The name of the voice agent that executes the call. */
       @path agent_name: string;
 
+      #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
       @doc("Customer retry key. Equivalent requests return the same job; retained keys for deleted jobs return 409 call_job_deleted, never redial.")
       @header("Idempotency-Key")
       @minLength(1)
@@ -902,6 +904,7 @@ interface AgentTelephony {
     TelephonyCallJobAcceptedResponse
   >;
 
+  #suppress "@azure-tools/typespec-foundry-core/use-job-templates" "Back compat: Existing job operation; adopting the job templates would change its contract."
   @doc("Lists current direct/Campaign jobs, excluding deleted or superseded rounds. Pages are live. Campaign cursors survive boundary deletion/cancel, not replacement/name reuse (400 invalid_cursor).")
   @summary("List outbound telephony call jobs")
   @get

@@ -108,9 +108,11 @@ namespace Azure.AI.Projects {
       details?: OpenAI.Error[],
 
       /** Additional structured information about the failure. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       additionalInfo?: Record<unknown>,
 
       /** Diagnostic information supplied by the service for troubleshooting. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       debugInfo?: Record<unknown>,
     }
   );
@@ -228,7 +230,9 @@ namespace Azure.AI.Projects {
   };
 
   alias SseResponseOf<T> = {
+    #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
     @header("Content-Type") contentType: "text/event-stream";
+    #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
     @body responseBody: T;
   };
 

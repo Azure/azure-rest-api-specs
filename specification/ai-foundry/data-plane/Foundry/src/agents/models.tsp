@@ -63,6 +63,7 @@ namespace Azure.AI.Projects {
   model CreateAgentVersionRequest {
     ...MetadataPropertyForRequest;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("A human-readable description of the agent.")
     @maxLength(512)
     description?: string;
@@ -85,6 +86,7 @@ namespace Azure.AI.Projects {
     )
     digital_worker_type?: DigitalWorkerType;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @doc("(Preview) Whether this agent version is a draft (candidate) rather than a release. The service defaults to `false` if a value is not specified by the caller. Draft versions are recorded but excluded from default 'latest' resolution and are not auto-promoted.")
     @extension(
       "x-ms-foundry-meta",
@@ -101,6 +103,7 @@ namespace Azure.AI.Projects {
   model CreateAgentVersionFromManifestRequest {
     ...MetadataPropertyForRequest;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("A human-readable description of the agent.")
     @maxLength(512)
     description?: string;
@@ -143,6 +146,7 @@ namespace Azure.AI.Projects {
     @maxLength(63)
     name: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @doc("The initial operational state of the agent. Defaults to 'enabled' if not specified.")
     state?: AgentState = AgentState.enabled;
 
@@ -198,12 +202,14 @@ namespace Azure.AI.Projects {
   }
 
   model AgentObject {
+    #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: Existing object property; removing it would break clients."
     @doc("The object type, which is always 'agent'.")
     object: AgentObjectType.agent;
 
     @doc("The unique identifier of the agent.")
     id: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The name of the agent.")
     @maxLength(63)
     name: string;
@@ -258,12 +264,14 @@ namespace Azure.AI.Projects {
   model AgentVersionObject {
     ...MetadataPropertyForResponse;
 
+    #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: Existing object property; removing it would break clients."
     @doc("The object type, which is always 'agent.version'.")
     object: AgentObjectType.agentVersion;
 
     @doc("The unique identifier of the agent version.")
     id: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The name of the agent. Name can be used to retrieve/update/delete the agent.")
     @maxLength(256)
     name: string;
@@ -271,6 +279,7 @@ namespace Azure.AI.Projects {
     @doc("The version identifier of the agent. Agents are immutable and every update creates a new version while keeping the name same.")
     version: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("A human-readable description of the agent.")
     @maxLength(512)
     description?: string;
@@ -280,6 +289,7 @@ namespace Azure.AI.Projects {
 
     definition: AgentDefinition;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @doc("Whether this agent version is a draft (candidate) rather than a release. Draft versions are recorded but excluded from default 'latest' resolution and are not auto-promoted. Defaults to false.")
     @extension(
       "x-ms-foundry-meta",
@@ -315,6 +325,7 @@ namespace Azure.AI.Projects {
     agent_guid?: string;
   }
 
+  #suppress "@azure-tools/typespec-foundry-core/extensible-output-union" "Back compat: Existing closed union; adding a string variant would change generated SDK types."
   @doc("The provisioning status of an agent version.")
   union AgentVersionStatus {
     @doc("The agent version is being provisioned.")
@@ -413,15 +424,18 @@ namespace Azure.AI.Projects {
     @doc("The SSE event `type` value that carries text.")
     event_type: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @doc("The field on a matched event holding the text delta. When omitted, the service defaults to `delta`.")
     text_field?: string = "delta";
   }
 
   @doc("Declares where request/response text lives so content-safety guardrails can extract it.")
   model RaiInvocationModeration {
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @doc("How the REQUEST body is parsed. When omitted, the service defaults to `json`.")
     input_content_type?: RaiInvocationContentType = RaiInvocationContentType.json;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @doc("How the RESPONSE body is parsed. When omitted, the service defaults to `json`.")
     output_content_type?: RaiInvocationContentType = RaiInvocationContentType.json;
 
@@ -475,6 +489,7 @@ namespace Azure.AI.Projects {
     )
     skills?: SkillReference[];
 
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @doc("""
       What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.
       We generally recommend altering this or `top_p` but not both. Defaults to `1`.
@@ -483,6 +498,8 @@ namespace Azure.AI.Projects {
     @maxValue(2)
     temperature?: float32 | null = 1;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @doc("""
       An alternative to sampling with temperature, called nucleus sampling,
       where the model considers the results of the tokens with top_p probability
@@ -616,6 +633,7 @@ namespace Azure.AI.Projects {
 
   @doc("Session defaults applied to sessions created for a hosted agent version.")
   model SessionConfiguration {
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @doc("""
       The idle duration, in seconds, before a session's sandbox is suspended. When omitted,
       the server defaults to 900 seconds. Must be between 120 and 14400 seconds (4 hours).
@@ -723,6 +741,7 @@ namespace Azure.AI.Projects {
     @example(#{ idle_timeout_seconds: duration.fromISO("PT300S") })
     session_configuration?: SessionConfiguration;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @doc("Whether this agent version uses memory snapshots. Sessions for a snapshot-enabled version start from a snapshot of the agent's initialized process rather than starting the process from its image. Defaults to false.")
     enable_memory_snapshot?: boolean = false;
 
@@ -734,9 +753,11 @@ namespace Azure.AI.Projects {
   @doc("Opt-in flags for session compute primitives on a hosted agent version.")
   @removed(Versions.v1)
   model SessionComputePrimitives {
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @doc("Whether exec (one-shot and interactive) is enabled on session computes for this agent version. Defaults to false.")
     exec?: boolean = false;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @doc("Whether ports can be exposed and proxied on session computes for this agent version. Defaults to false.")
     ports?: boolean = false;
   }
@@ -791,6 +812,7 @@ namespace Azure.AI.Projects {
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
   @doc("A deleted agent Object")
   model DeleteAgentResponse {
+    #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: Existing object property; removing it would break clients."
     @doc("The object type. Always 'agent.deleted'.")
     object: AgentObjectType.agentDeleted;
 
@@ -804,6 +826,7 @@ namespace Azure.AI.Projects {
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
   @doc("A deleted agent version Object")
   model DeleteAgentVersionResponse {
+    #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: Existing object property; removing it would break clients."
     @doc("The object type. Always 'agent.version.deleted'.")
     object: AgentObjectType.agentVersionDeleted;
 
@@ -828,6 +851,7 @@ namespace Azure.AI.Projects {
     @doc("The JSON schema for the structured input (optional).")
     schema?: Record<unknown>;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @doc("Whether the input property is required when the agent is invoked. The service defaults to `false` if a value is not specified by the caller.")
     required?: boolean = false;
   }
@@ -838,6 +862,7 @@ namespace Azure.AI.Projects {
 
   union VersionSelectorType {
     string,
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     FixedRatio: "FixedRatio",
   }
 
@@ -887,9 +912,13 @@ namespace Azure.AI.Projects {
 
   union AgentEndpointAuthorizationSchemeType {
     string,
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     Entra: "Entra",
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     BotService: "BotService",
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     BotServiceRbac: "BotServiceRbac",
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     BotServiceTenant: "BotServiceTenant",
   }
 
@@ -948,9 +977,11 @@ namespace Azure.AI.Projects {
     @doc("Allows read access to allowlisted group conversations.")
     read_group_allowlisted: "read.group.allowlisted",
 
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("Allows read access to group conversations where a manager is invited.")
     read_group_manager_invited: "read.group.manager-invited",
 
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("Allows read access to group conversations where a manager is present.")
     read_group_manager_present: "read.group.manager-present",
 
@@ -963,9 +994,11 @@ namespace Azure.AI.Projects {
     @doc("Allows write access to allowlisted group conversations.")
     write_group_allowlisted: "write.group.allowlisted",
 
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("Allows write access to group conversations where a manager is invited.")
     write_group_manager_invited: "write.group.manager-invited",
 
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("Allows write access to group conversations where a manager is present.")
     write_group_manager_present: "write.group.manager-present",
 
@@ -1061,6 +1094,7 @@ namespace Azure.AI.Projects {
 
   union AgentBlueprintReferenceType {
     string,
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     ManagedAgentIdentityBlueprint: "ManagedAgentIdentityBlueprint",
   }
 
@@ -1084,16 +1118,19 @@ namespace Azure.AI.Projects {
   scalar AgentCardSkillTag extends string;
 
   model AgentCardSkill {
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("a unique identifier for the skill")
     @maxLength(64)
     @minLength(1)
     id: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The name of the skill")
     @maxLength(128)
     @minLength(1)
     name: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("A description of the skill")
     @maxLength(2048)
     description?: string;
@@ -1108,11 +1145,13 @@ namespace Azure.AI.Projects {
   }
 
   model AgentCard {
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The version of the agent card.")
     @maxLength(32)
     @minLength(1)
     version: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The description of the agent card.")
     @maxLength(2048)
     description?: string;
@@ -1130,6 +1169,7 @@ namespace Azure.AI.Projects {
    * The content hash (SHA-256 of the zip) is carried in the `x-ms-code-zip-sha256` header.
    */
   model CreateAgentVersionFromCodeMetadata {
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("A human-readable description of the agent.")
     @maxLength(512)
     description?: string;
@@ -1252,21 +1292,25 @@ namespace Azure.AI.Projects {
     status: AgentSessionStatus;
 
     /** The Unix timestamp (in seconds) when the session was created. */
+    #suppress "@azure-tools/typespec-foundry-core/use-foundry-timestamp" "Back compat: Existing date-time wire format; changing it to Unix seconds would break clients."
     @encode("unixTimestamp", int64)
     @visibility(Lifecycle.Read)
     created_at: utcDateTime;
 
     /** The Unix timestamp (in seconds) when the session was last accessed. */
+    #suppress "@azure-tools/typespec-foundry-core/use-foundry-timestamp" "Back compat: Existing date-time wire format; changing it to Unix seconds would break clients."
     @encode("unixTimestamp", int64)
     @visibility(Lifecycle.Read)
     last_accessed_at: utcDateTime;
 
     /** The Unix timestamp (in seconds) when the session expires (rolling, 30 days from last activity). */
+    #suppress "@azure-tools/typespec-foundry-core/use-foundry-timestamp" "Back compat: Existing date-time wire format; changing it to Unix seconds would break clients."
     @encode("unixTimestamp", int64)
     @visibility(Lifecycle.Read)
     expires_at: utcDateTime;
 
     /** The Unix timestamp (in seconds) when the session sandbox was last observed to stop or go idle. Present only after the session has gone idle at least once, used for accurate idle-billing reconciliation. */
+    #suppress "@azure-tools/typespec-foundry-core/use-foundry-timestamp" "Back compat: Existing date-time wire format; changing it to Unix seconds would break clients."
     @encode("unixTimestamp", int64)
     @visibility(Lifecycle.Read)
     stopped_at?: utcDateTime;
@@ -1332,6 +1376,7 @@ namespace Azure.AI.Projects {
   union TelemetryEndpointKind {
     string,
 
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("OpenTelemetry Protocol (OTLP) endpoint.")
     OTLP: "OTLP",
   }
@@ -1340,12 +1385,15 @@ namespace Azure.AI.Projects {
   union TelemetryDataKind {
     string,
 
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("Container stdout and stderr logs.")
     ContainerStdoutStderr: "ContainerStdoutStderr",
 
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("Container OpenTelemetry signals.")
     ContainerOtel: "ContainerOtel",
 
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("Container metrics.")
     Metrics: "Metrics",
   }
@@ -1354,9 +1402,11 @@ namespace Azure.AI.Projects {
   union TelemetryTransportProtocol {
     string,
 
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("HTTP transport protocol.")
     Http: "Http",
 
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("gRPC transport protocol.")
     Grpc: "Grpc",
   }

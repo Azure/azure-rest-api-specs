@@ -36,6 +36,7 @@ namespace Azure.AI.Projects {
   // ============================================================================
 
   alias FoundryDataPlaneApiVersionParameter = {
+    #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
     @doc("The API version to use for this operation.")
     @query("api-version")
     apiVersion: string;
@@ -230,6 +231,7 @@ namespace Azure.AI.Projects {
      * A limit on the number of objects to be returned. Limit can range between 1 and 100, and the
      * default is 20.
      */
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @query limit?: int32 = 20;
   };
 
@@ -289,6 +291,7 @@ namespace Azure.AI.Projects {
     @clientName(TBodyName)
     body: TEntityType;
 
+    #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
     @doc("Content type for patch")
     @header("Content-Type")
     contentType: "application/merge-patch+json";
@@ -309,6 +312,8 @@ namespace Azure.AI.Projects {
     TListLatestParameters extends Reflection.Model = {},
     TListVersionsParameters extends Reflection.Model = {}
   > {
+    #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
+    #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
     #suppress "@azure-tools/typespec-azure-core/verb-conflict" "We are using the resource action as a building block."
     @summary("List versions")
     @doc("List all versions of the given {name}", TEntityType)
@@ -322,6 +327,8 @@ namespace Azure.AI.Projects {
       Azure.Core.Page<TEntityType>
     >;
 
+    #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
+    #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
     @summary("List latest versions")
     @doc("List the latest version of each {name}", TEntityType)
@@ -332,6 +339,7 @@ namespace Azure.AI.Projects {
       Azure.Core.Page<TEntityType>
     >;
 
+    #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
     @summary("Get a version")
     @doc(
@@ -349,6 +357,7 @@ namespace Azure.AI.Projects {
       Azure.Core.Foundations.ResourceOkResponse<TEntityType>
     >;
 
+    #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
     @summary("Delete a version")
     @doc(
@@ -367,6 +376,7 @@ namespace Azure.AI.Projects {
       NoContentResponse
     >;
 
+    #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
     @summary("Create or update a version")
     @doc(
@@ -449,6 +459,7 @@ namespace Azure.AI.Projects {
   alias JobCreatedResponse<TJob extends TypeSpec.Reflection.Model> = Response<201> &
     TJob & {
       /** URL to poll for the job status. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @header("Operation-Location")
       operationLocation: string;
 
@@ -460,6 +471,7 @@ namespace Azure.AI.Projects {
   /** Response envelope for job status polling: body + optional Retry-After header. */
   alias JobStatusResponse<TJob extends TypeSpec.Reflection.Model> = TJob & {
     /** Recommended number of seconds to wait before polling again. */
+    #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
     @header("Retry-After")
     retryAfter?: int32;
   };
@@ -467,6 +479,7 @@ namespace Azure.AI.Projects {
   /** Optional Operation-Id header for idempotent job creation retries. */
   alias WithOperationId = {
     /** Client-generated unique ID for idempotent retries. When absent, the server creates the job unconditionally. */
+    #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
     @header("Operation-Id")
     operationId?: string;
   };
@@ -505,6 +518,7 @@ namespace Azure.AI.Projects {
     TJob extends TypeSpec.Reflection.Model,
     TParams extends TypeSpec.Reflection.Model = {
       /** The ID of the job. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @path jobId: string;
     },
     TResponse = JobStatusResponse<TJob>
@@ -529,6 +543,7 @@ namespace Azure.AI.Projects {
     TJob extends TypeSpec.Reflection.Model,
     TParams extends TypeSpec.Reflection.Model = {
       /** The ID of the job to cancel. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @path jobId: string;
     },
     TResponse = OkResponse & TJob
@@ -543,6 +558,7 @@ namespace Azure.AI.Projects {
     TJob extends TypeSpec.Reflection.Model,
     TParams extends TypeSpec.Reflection.Model = {
       /** The ID of the job to delete. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @path jobId: string;
     },
     TResponse = NoContentResponse
@@ -598,6 +614,7 @@ namespace Azure.AI.Projects {
     TJob extends TypeSpec.Reflection.Model,
     TParams extends TypeSpec.Reflection.Model = {
       /** The ID of the job. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @path jobId: string;
     },
     TResponse = JobStatusResponse<TJob>,
@@ -636,6 +653,7 @@ namespace Azure.AI.Projects {
     TJob extends TypeSpec.Reflection.Model,
     TParams extends TypeSpec.Reflection.Model = {
       /** The ID of the job to cancel. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @path jobId: string;
     },
     TResponse = OkResponse & TJob,
@@ -660,6 +678,7 @@ namespace Azure.AI.Projects {
       | AgentDefinitionOptInKeys,
     TParams extends TypeSpec.Reflection.Model = {
       /** The ID of the job to delete. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @path jobId: string;
     },
     TResponse = NoContentResponse,

@@ -20,6 +20,7 @@ interface Microsoft365Publishing {
    * Publishes a Foundry agent to Microsoft 365 / Microsoft Teams and returns the published title and
    * Teams app ids.
    */
+  #suppress "@azure-tools/typespec-foundry-core/action-separator" "Back compat: Existing route uses a path segment for this action; changing it would break clients."
   @summary("Publish an agent to Microsoft 365")
   @post
   @route("/agents/{agent_name}/microsoft365/publish")
@@ -66,6 +67,8 @@ interface Microsoft365Publishing {
       /**
        * When true, returns defaults for publishing the agent as an autopilot (digital worker) agent.
        */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
+      #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
       @query publishAsDigitalWorker?: boolean = false;
     },
     Microsoft365PublishDefaults
