@@ -54,7 +54,7 @@ interface NetworkSecurityPerimeters {
   /**
    * Creates or updates a Network Security Perimeter.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "The service returns 202 Accepted while initializing a network security perimeter for geo-linking."
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "The service returns 202 Accepted because perimeter creation is asynchronous when business continuity and disaster recovery is enabled for the subscription."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "The service includes the network security perimeter in its 202 Accepted response."
   @added(Versions.v2026_07_01)
   @sharedRoute

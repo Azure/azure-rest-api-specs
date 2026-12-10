@@ -137,7 +137,7 @@ suppressions:
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkSecurityPerimeters/{networkSecurityPerimeterName}/resourceAssociations/{associationName}"].put
   - code: PutResponseCodes
     from: networkSecurityPerimeter.json
-    reason: Perimeter creation is asynchronous when business continuity and disaster recovery is enabled for the subscription. It returns 202 Accepted with Azure-AsyncOperation and Location headers, the same pattern as the NSP association PUT above.
+    reason: Perimeter creation is asynchronous when business continuity and disaster recovery is enabled for the subscription. It returns 202 Accepted with Azure-AsyncOperation and Location headers. The NSP association PUT above also declares a 202 response.
     where:
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkSecurityPerimeters/{networkSecurityPerimeterName}"].put
   - code: ProvisioningStateMustBeReadOnly
