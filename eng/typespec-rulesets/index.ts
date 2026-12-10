@@ -23,9 +23,10 @@ export const $linter = defineLinter({
         "@azure-tools/typespec-azure-core/list-operation-missing-200-response": true,
         "@azure-tools/typespec-azure-core/use-known-enum-default": true,
         "@azure-tools/typespec-azure-resource-manager/no-resource-duplicates": true,
+        "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing": true,
         "@azure-tools/typespec-azure-resource-manager/use-model-request-body": true,
         "@azure-tools/typespec-azure-resource-manager/no-query-in-post": true,
-        "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing": true,
+        "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata": true,
       },
     },
     "client-sdk": {
