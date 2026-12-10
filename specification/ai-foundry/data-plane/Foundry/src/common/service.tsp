@@ -13,7 +13,7 @@ using TypeSpec.Versioning;
 )
 @service(#{ title: "Microsoft Foundry" })
 @server(
-  "{project_endpoint}",
+  "{endpoint}",
   "Microsoft Foundry",
   {
     @doc("""
@@ -24,7 +24,7 @@ using TypeSpec.Versioning;
       "https://{ai-services-account-name}.services.ai.azure.com/api/projects/_project"
       """)
     @Azure.ClientGenerator.Core.clientName("endpoint")
-    project_endpoint: url,
+    endpoint: url,
   }
 )
 @versioned(Versions)
