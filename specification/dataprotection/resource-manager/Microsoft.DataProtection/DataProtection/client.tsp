@@ -1097,6 +1097,11 @@ model BackupFindRestorableTimeRangesResponse
   "CrossTenantVaultMappingStatusResult",
   "csharp"
 );
+@@clientName(
+  CrossTenantOperationResultAcceptedResponse,
+  "CrossTenantOperationResultAcceptedResult",
+  "csharp"
+);
 
 // CSharp SDK: cross-tenant restore request models — satisfy csharp-model-suffix (Request -> Content)
 @@clientName(
