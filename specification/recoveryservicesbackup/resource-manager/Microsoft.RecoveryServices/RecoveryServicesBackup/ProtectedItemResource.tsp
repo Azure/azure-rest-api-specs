@@ -118,7 +118,7 @@ interface ConfigureSourceScan {
     ProtectedItemConfigureSourceScanRequest,
     OperationStatus,
     LroHeaders = ArmAsyncOperationHeader &
-      ArmLroLocationHeader &
+      ArmLroLocationHeader<FinalResult = OperationStatus> &
       Azure.Core.Foundations.RetryAfterHeader
   >;
 }
