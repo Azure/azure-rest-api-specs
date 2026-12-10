@@ -60,6 +60,13 @@ interface BlocklistClient {
 @@clientName(ContentSafety.AgentEvidence.artefact, "artifact");
 @@clientName(ContentSafety.AgentHarmResult.url, "uri", "csharp");
 
+@@clientDoc(
+  ContentSafety.AnalyzeTextOptions.text,
+  "The text to analyze, up to 10,000 Unicode code points per request.",
+  DocumentationMode.replace,
+  "java"
+);
+
 // Use native duration types without changing Agent Hooks' fractional numeric wire values.
 #suppress "@azure-tools/typespec-azure-core/known-encoding" "Agent Hooks duration_ms is a JSON number in milliseconds. Encoding a Java or .NET duration as ISO 8601 text or seconds would change its wire value."
 @encode(DurationKnownEncoding.milliseconds, float64)
