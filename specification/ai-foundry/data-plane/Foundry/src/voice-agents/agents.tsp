@@ -2,10 +2,7 @@ import "@typespec/http";
 import "@typespec/openapi";
 import "@typespec/versioning";
 import "@azure-tools/typespec-client-generator-core";
-import "@azure-tools/openai-typespec/models/realtime";
-import "@azure-tools/openai-typespec/models/live";
 // OpenAI 1.29.0 Live models need the webhook-defined target_uri.
-import "@azure-tools/openai-typespec/models/webhooks";
 import "../common/servicepatterns.tsp";
 import "../agents/models.tsp";
 import "../openai/responses/models.tsp";
@@ -448,7 +445,6 @@ union VoiceAgentSubagentType {
   delegate configurations, the service treats an omitted `subagent_type` as `delegate`.
   """)
 @discriminator("subagent_type")
-@extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
 model VoiceAgentSubagentConfig {
   @doc("The subagent mode.")
   subagent_type: VoiceAgentSubagentType;
@@ -965,7 +961,7 @@ model VoiceAgentVoiceConfig {
   @maxValue(1)
   voice_temperature?: float32;
 
-  @doc("The URL of a custom pronunciation lexicon. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`.")
+  @doc("The URL of a custom pronunciation lexicon (PLS). Use an HTTPS URL or a base64 data URL, for example `data:application/pls+xml;base64,<base64-encoded PLS>`. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`.")
   custom_lexicon_url?: url;
 
   @doc("The URL of a custom text-normalization configuration. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`.")

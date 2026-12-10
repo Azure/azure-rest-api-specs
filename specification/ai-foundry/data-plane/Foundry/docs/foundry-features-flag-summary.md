@@ -8,6 +8,13 @@ Guidelines on when an opt-in HTTP request header is needed:
 1. If a preview instead conditionally impacts behavior in an otherwise GA API, only require the header when creating or updating a persisted preview-enabled "thing," and apply "preview" infixes wherever possible to component names and discriminator values.
 1. GA APIs referencing an already-created preview "thing" don't expressly require a header, nor do get/list/delete operations.
 
+## GA Skills
+
+Skills operations do not require the `Foundry-Features: Skills=V1Preview` header.
+Skills API operations and their request/response models have no required-preview metadata. SDK profiles that
+previously relocated Skills under `.beta.skills` expose them under `.skills`;
+other beta sub-clients are unchanged. Attaching Skills to agents remains in preview.
+
 ## v1 GA routes with optional "Foundry-Features" HTTP request header to enable preview features
 
 You will need to include this HTTP request header, with a value specified below,
@@ -15,18 +22,45 @@ in order to enable preview features on these GA routes.
 
 | Operation Group | Operation | Method | Path | Foundry-Features Header Value |
 |-----------------|-----------|--------|------|-------------------------------|
-| Agents | Create | POST | `/agents` | Optional: `ContainerAgents=V1Preview`, `WorkflowAgents=V1Preview` |
-| Agents | Update | POST | `/agents/{agent_name}` | Optional: `ContainerAgents=V1Preview`, `WorkflowAgents=V1Preview` |
-| Agents | Create Version | POST | `/agents/{agent_name}/versions` | Optional: `ContainerAgents=V1Preview`, `WorkflowAgents=V1Preview` |
+| Agents | Create (JSON or code upload) | POST | `/agents` | Optional: `ContainerAgents=V1Preview`, `WorkflowAgents=V1Preview`, `A2AAgents=V1Preview` |
+| Agents | Update (JSON or code upload) | POST | `/agents/{agent_name}` | Optional: `ContainerAgents=V1Preview`, `WorkflowAgents=V1Preview`, `A2AAgents=V1Preview` |
+| Agents | Create Version (JSON or code upload) | POST | `/agents/{agent_name}/versions` | Optional: `ContainerAgents=V1Preview`, `WorkflowAgents=V1Preview`, `A2AAgents=V1Preview` |
+| Agents | Create From Manifest | POST | `/agents:import` | Required when the materialized hosted agent declares `a2a` in `protocol_versions`: `A2AAgents=V1Preview` |
+| Agents | Update From Manifest | POST | `/agents/{agent_name}/import` | Required when the materialized hosted agent declares `a2a` in `protocol_versions`: `A2AAgents=V1Preview` |
+| Agents | Create Version From Manifest | POST | `/agents/{agent_name}/versions:import` | Required when the materialized hosted agent version declares `a2a` in `protocol_versions`: `A2AAgents=V1Preview` |
+| Agents | Update Endpoint | PATCH | `/agents/{agent_name}` | Required only when modifying a hosted agent's A2A passthrough endpoint configuration: `A2AAgents=V1Preview` |
 | Evaluation Rules | CreateOrUpdate | PUT | `/evaluationrules/{id}` | Optional: `Evaluations=V1Preview` |
 | Data Generation Jobs | Create | POST | `/data_generation_jobs` | Required for `type: conversations`, `type: traces` with `generate_test_case_rubric: true`, `scenario: supervised_finetuning_preview`, or `scenario: reinforcement_finetuning_preview`: `DataGenerationJobs=V1Preview`; not required for ordinary evaluation turn samples without rubric generation |
 
 Note that only v1 operations are included in the above table. If an operation (or interface) is decorated with `@removed(Versions.v1)` the are not included here.
 
+### A2A agents
+
+Only hosted-agent A2A passthrough is in preview. Creating or modifying a hosted
+agent definition that declares `a2a` in `protocol_versions` requires
+`Foundry-Features: A2AAgents=V1Preview`. The header is supported on the JSON
+and multipart code-upload agent create, update, and create-version writes, on
+manifest imports that materialize a hosted agent, and on endpoint PATCH when it
+modifies a hosted agent's A2A passthrough configuration, in both `v1` and
+`virtual-public-preview`.
+
+Prompt-agent A2A translation remains GA: configuring
+`agent_endpoint.protocol_configuration.a2a` for a prompt agent (including
+through endpoint PATCH) does not require the A2A opt-in, and the header can be
+omitted. Other protocols, agent-card updates, and
+getting, listing, deleting, or referencing existing agents do not require it.
+A2A inference is out of scope for this opt-in. The `x-ms-foundry-meta`
+annotations describe this preview contract; they do not implement runtime
+enforcement.
+
 ## v1 Preview routes with required "Foundry-Features" HTTP header to enable preview features
 
 You must include this HTTP request header, with the value specified below,
 in order to successfully complete operations using these routes.
+
+These operations still use `api-version=v1`. Their
+`x-ms-foundry-meta.required_previews` metadata marks them as preview operations
+independently of the wire API version.
 
 | Operation Group | Operation | Method | Path | Foundry-Features Header Value |
 |-----------------|-----------|--------|------|-------------------------------|
@@ -67,13 +101,6 @@ in order to successfully complete operations using these routes.
 | Memory Stores | Update Memory Item | POST | `/memory_stores/{name}/items/{memory_id}` | Required: `MemoryStores=V1Preview` |
 | Memory Stores | Get Memory Item | GET | `/memory_stores/{name}/items/{memory_id}` | Required: `MemoryStores=V1Preview` |
 | Memory Stores | Delete Memory Item | DELETE | `/memory_stores/{name}/items/{memory_id}` | Required: `MemoryStores=V1Preview` |
-| Skills | Create | POST | `/skills` | Required: `Skills=V1Preview` |
-| Skills | Create From Package | POST | `/skills:import` | Required: `Skills=V1Preview` |
-| Skills | Get | GET | `/skills/{name}` | Required: `Skills=V1Preview` |
-| Skills | Download | GET | `/skills/{name}:download` | Required: `Skills=V1Preview` |
-| Skills | List | GET | `/skills` | Required: `Skills=V1Preview` |
-| Skills | Update | POST | `/skills/{name}` | Required: `Skills=V1Preview` |
-| Skills | Delete | DELETE | `/skills/{name}` | Required: `Skills=V1Preview` |
 | Agent Insight Monitors | List | GET | `/agent_insight_monitors` | Required: `AgentInsights=V1Preview` |
 | Agent Insight Monitors | Create | POST | `/agent_insight_monitors` | Required: `AgentInsights=V1Preview` |
 | Agent Insight Monitors | Get | GET | `/agent_insight_monitors/{monitor_id}` | Required: `AgentInsights=V1Preview` |
@@ -87,5 +114,22 @@ in order to successfully complete operations using these routes.
 | Agent Insight Monitors | List Insights | GET | `/agent_insight_monitors/{monitor_id}/insights` | Required: `AgentInsights=V1Preview` |
 | Agent Insight Monitors | Get Insight | GET | `/agent_insight_monitors/{monitor_id}/insights/{insight_id}` | Required: `AgentInsights=V1Preview` |
 | Agent Insight Monitors | Update Insight | PATCH | `/agent_insight_monitors/{monitor_id}/insights/{insight_id}` | Required: `AgentInsights=V1Preview` |
+| Fine-Tuning Sessions | Create | POST | `/fine_tuning_sessions` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | List | GET | `/fine_tuning_sessions` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Get | GET | `/fine_tuning_sessions/{sessionId}` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Delete | DELETE | `/fine_tuning_sessions/{sessionId}` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Save Checkpoint | POST | `/fine_tuning_sessions/{sessionId}/checkpoint` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Save Sampler Weights | POST | `/fine_tuning_sessions/{sessionId}/checkpoint_sample` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | List Checkpoints | GET | `/fine_tuning_sessions/{sessionId}/checkpoints` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Get Checkpoint | GET | `/fine_tuning_sessions/{sessionId}/checkpoints/{checkpointId}` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Prepare Checkpoint Download | POST | `/fine_tuning_sessions/{sessionId}/checkpoints/{checkpointId}/download` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Read Checkpoint File | GET | `/fine_tuning_sessions/{sessionId}/checkpoints/{checkpointId}/download/files/{fileId}` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Unload | POST | `/fine_tuning_sessions/{sessionId}/complete` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Forward | POST | `/fine_tuning_sessions/{sessionId}/forward` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Forward and Backward | POST | `/fine_tuning_sessions/{sessionId}/forward_backward` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Heartbeat | POST | `/fine_tuning_sessions/{sessionId}/heartbeat` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Optimizer Step | POST | `/fine_tuning_sessions/{sessionId}/optim_step` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Get Operation | GET | `/fine_tuning_sessions/{sessionId}/request/{requestId}` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Sample | POST | `/fine_tuning_sessions/{sessionId}/sample` | Required: `FineTuningSessions=V1Preview` |
 
 Note that only v1 operations are included in the above table. If an operation (or interface) is decorated with `@removed(Versions.v1)` the are not included here.

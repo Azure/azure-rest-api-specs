@@ -6,7 +6,6 @@ import "../skills/models.tsp";
 // Only shared evaluation types are needed; the full models import also pulls in Data Generation Jobs.
 import "../openai/evaluations/common.tsp";
 import "../openai/evaluations/user_conversation_simulation.tsp";
-import "@azure-tools/openai-typespec/models/chat";
 
 using TypeSpec.Rest;
 
@@ -407,7 +406,7 @@ model PromptOptimizationConfiguration
 
   @doc("Steering context for prompt optimization. Agent trace and skill reference context are supported only by skill optimization. Omitted when no context is supplied.")
   @minItems(1)
-  context?: SteeringPromptOptimizationContext[];
+  context?: OptimizationContext[];
 }
 
 /** Types of skill references used by optimization. */

@@ -19,6 +19,13 @@ words:
   - logprobs
   - dedup
 overrides:
+  # Microsoft 365 publishing terms
+  - filename:
+    - '**/specification/ai-foundry/data-plane/Foundry/README.md'
+    - '**/specification/ai-foundry/data-plane/Foundry/src/agents-microsoft365/**'
+    - '**/specification/ai-foundry/data-plane/Foundry/openapi3/**/microsoft-foundry-openapi3.*'
+    words:
+      - unpublishing
   # Fine-tuning algorithms, SDK tooling, and preserved preview documentation.
   - filename:
     - '**/specification/ai-foundry/data-plane/Foundry/src/session-finetuning/**'
@@ -36,14 +43,16 @@ overrides:
   # OpenAI related terms
   - filename:
     - '**/specification/ai-foundry/data-plane/Foundry/src/openai/**'
-    - '**/specification/ai-foundry/data-plane/Foundry/openapi3'
+    - '**/specification/ai-foundry/data-plane/Foundry/openapi3/**/microsoft-foundry-openapi3.*'
     - '**/specification/ai-foundry/data-plane/Foundry/stable'
     - '**/specification/ai-foundry/data-plane/Foundry/preview'
     words:
       - acemeco
       - ahrenheit
+      - azidentity
       - Buffett
       - dall
+      - destello
       - egroup
       - erun
       - FDOC
@@ -53,6 +62,7 @@ overrides:
       - Hsqc
       - Jwfo
       - Liegl
+      - luciernaga
       - mpga
       - msid
       - notificiation
@@ -106,6 +116,7 @@ overrides:
     - '**/specification/ai-foundry/data-plane/Foundry/stable'
     - '**/specification/ai-foundry/data-plane/Foundry/preview'
     words:
+    - AACAAIAAAIAAAP # Prefix from the upstream Live audio example
     - BYOM # Bring your own model
     - flac # Lossless audio format
     - kbps # Audio bitrate unit
@@ -179,21 +190,6 @@ overrides:
       - logit_bias
       - apim-request-id
       - davinci # legacy OpenAI model name
-  # Generated voice-agent event reference terms and opaque IDs in embedded examples
-  - filename: '**/specification/ai-foundry/data-plane/Foundry/event-schemas/voice-agent-events.json'
-    words:
-      - byot # Bring your own thread
-      - dall
-      - inpainting
-      - mcphttp # MCP over HTTP transport
-      - pcma # Audio codec
-      - pcmu # Audio codec
-      - uhhm
-      - viseme # Visual representation of a speech sound
-      - webrtc # Web Real-Time Communication
-      - xhigh # Image generation quality level
-    ignoreRegExpList:
-      - '\\"(?:id|.*_id|.*_checkpoint|.*_model)\\"\s*:\s*\\"[^"\\]*\\"' # Ignore IDs in JSON-encoded examples
   # Agents optimization terms
   - filename:
     - '**/specification/ai-foundry/data-plane/Foundry/src/agents-optimization'

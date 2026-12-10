@@ -17,7 +17,6 @@ import "../connections/routes.tsp";
 import "../datasets/routes.tsp";
 import "../deployments/routes.tsp";
 import "../indexes/routes.tsp";
-import "../skills/routes.tsp";
 
 // Beta operations (preview routes, requiring opt-in request header)
 import "../voice-agents/routes.tsp";
@@ -25,12 +24,15 @@ import "../evaluation-taxonomies/routes.tsp";
 import "../evaluators/routes.tsp";
 import "../insights/routes.tsp";
 import "../memory-stores/routes.tsp";
+import "../model-router/routes.tsp";
 import "../models/routes.tsp";
 import "../red-teams/routes.tsp";
 import "../routines/routes.tsp";
 import "../schedules/routes.tsp";
 import "../toolboxes/routes.tsp";
+import "../skills/routes.tsp";
 import "../agents-session-files/routes.tsp";
+import "../agents-connection-authorizations/routes.tsp";
 //import "../evaluation-suites/routes.tsp";
 
 // Create a ".beta" subclient for the above beta operations
@@ -52,6 +54,7 @@ using Azure.AI.Projects;
 
 // To fix circular dependency in Python, remaining OpenAI types are emitted as Azure.AI.Projects
 @@clientNamespace(OpenAI, "azure.ai.projects", "python");
+@@clientNamespace(Azure.AI.ProjectsInternal, "Azure.AI.Projects", "javascript");
 
 // The original schemas below are not emitted as Python classes, but their client
 // names are still checked for collisions, including the default language scope.
@@ -126,6 +129,11 @@ using Azure.AI.Projects;
 @@clientName(Agents.listAgentVersions, "listVersions");
 @@clientName(Agents.enableAgent, "enable");
 @@clientName(Agents.disableAgent, "disable");
+
+// Connection authorizations are agent operations: client.agents.get_authorization, grant_authorization, revoke_authorization.
+@@clientLocation(ConnectionAuthorizations.getAuthorization, Agents);
+@@clientLocation(ConnectionAuthorizations.grantAuthorization, Agents);
+@@clientLocation(ConnectionAuthorizations.revokeAuthorization, Agents);
 @@clientName(
   Agents.createAgentVersionFromManifest,
   "create_version_from_manifest",
@@ -135,6 +143,10 @@ using Azure.AI.Projects;
 @@clientName(
   Microsoft365Publishing.publishAgentToMicrosoft365,
   "publish_to_microsoft365"
+);
+@@clientName(
+  Microsoft365Publishing.unpublishAgentFromMicrosoft365,
+  "unpublish_from_microsoft365"
 );
 @@clientName(
   Microsoft365Publishing.getMicrosoft365AppPackage,
@@ -152,6 +164,49 @@ using Azure.AI.Projects;
 @@clientName(
   Microsoft365AppPackageResponse,
   "Microsoft365AppPackageResult",
+  "python"
+);
+
+// Preserve the enum member names released in Python 2.10.0 to avoid a source-breaking rename.
+// These Python-only overrides do not change wire values or JavaScript names.
+@@clientName(
+  ActivityProtocolAccessBoundary.read_1on1_manager,
+  "READ1_ON1_MANAGER",
+  "python"
+);
+@@clientName(
+  ActivityProtocolAccessBoundary.read_1on1_developers,
+  "READ1_ON1_DEVELOPERS",
+  "python"
+);
+@@clientName(
+  ActivityProtocolAccessBoundary.read_1on1_allowlisted,
+  "READ1_ON1_ALLOWLISTED",
+  "python"
+);
+@@clientName(
+  ActivityProtocolAccessBoundary.read_1on1_tenant,
+  "READ1_ON1_TENANT",
+  "python"
+);
+@@clientName(
+  ActivityProtocolAccessBoundary.write_1on1_manager,
+  "WRITE1_ON1_MANAGER",
+  "python"
+);
+@@clientName(
+  ActivityProtocolAccessBoundary.write_1on1_developers,
+  "WRITE1_ON1_DEVELOPERS",
+  "python"
+);
+@@clientName(
+  ActivityProtocolAccessBoundary.write_1on1_allowlisted,
+  "WRITE1_ON1_ALLOWLISTED",
+  "python"
+);
+@@clientName(
+  ActivityProtocolAccessBoundary.write_1on1_tenant,
+  "WRITE1_ON1_TENANT",
   "python"
 );
 
@@ -286,6 +341,13 @@ namespace JavaScriptToolCompatibility {
   OpenAI.CompoundFilter.filters,
   JavaScriptToolCompatibility.FileSearchToolFiltersFilter[],
   "javascript"
+);
+
+// Preserve the released Python annotation list[Union[ComparisonFilter, Any]] instead of
+// list[Union[ComparisonFilter, CompoundFilter]], which would be a breaking change.
+@@alternateType(
+  OpenAI.CompoundFilter.filters,
+  (OpenAI.ComparisonFilter | OpenAI.CompoundFilter | unknown)[]
 );
 
 // Preserve the existing JavaScript operation name.
@@ -754,6 +816,23 @@ namespace JavaScriptToolCompatibility {
 @@clientName(Routines.listRoutineRuns, "listRuns");
 @@clientName(Routines.dispatchRoutineAsync, "dispatch");
 @@clientName(DispatchRoutineResponse, "DispatchRoutineResult", "python");
+
+// --------------------------------------------------------------------------------
+// Beta Model Router sub-client
+// --------------------------------------------------------------------------------
+
+// Relocated here, not in sdk-common/ops-relocation-projects.tsp, because only this client imports the Model Router routes.
+namespace Azure.AI.Projects.Beta {
+  interface ModelRouter {}
+}
+@@clientLocation(
+  Azure.AI.Projects.ModelRouter.rank,
+  Azure.AI.Projects.Beta.ModelRouter
+);
+@@clientLocation(
+  Azure.AI.Projects.ModelRouter.listModels,
+  Azure.AI.Projects.Beta.ModelRouter
+);
 
 // --------------------------------------------------------------------------------
 // Beta Evaluators sub‐client

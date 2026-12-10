@@ -15,14 +15,14 @@ interface Skills {
    */
   @summary("Retrieve a skill")
   @get
-  @route("/openai/v1/skills/{name}")
+  @route("/skills/{name}")
   getSkill is FoundryDataPlaneOperation<GetSkillRequest, Skill>;
 
   /**
    * Returns the skills available in the current project.
    */
   @summary("List skills")
-  @route("/openai/v1/skills")
+  @route("/skills")
   @list
   listSkills is FoundryDataPlaneOperation<
     ListSkillsRequest,
@@ -36,7 +36,7 @@ interface Skills {
   @summary("Update a skill")
   @operationId("updateSkill")
   @post
-  @route("/openai/v1/skills/{name}")
+  @route("/skills/{name}")
   updateSkill is FoundryDataPlaneOperation<UpdateSkillRequest, Skill>;
 
   /**
@@ -45,7 +45,7 @@ interface Skills {
   #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Type kept for backward compatibility"
   @summary("Delete a skill")
   @delete
-  @route("/openai/v1/skills/{name}")
+  @route("/skills/{name}")
   deleteSkill is FoundryDataPlaneOperation<
     DeleteSkillRequest,
     DeleteSkillResponse
@@ -60,7 +60,7 @@ interface Skills {
   @summary("Create a new version of a skill")
   @operationId("createSkillVersion")
   @post
-  @route("/openai/v1/skills/{name}/versions")
+  @route("/skills/{name}/versions")
   @sharedRoute
   @extension("x-ms-summary-override", "Create a new version of a skill")
   @extension(
@@ -80,13 +80,13 @@ interface Skills {
   @summary("Create a skill version from uploaded files")
   @operationId("createSkillVersionFromFiles")
   @post
-  @route("/openai/v1/skills/{name}/versions")
+  @route("/skills/{name}/versions")
   @sharedRoute
   createSkillVersionFromFiles is FoundryDataPlaneOperation<
     {
-      @doc("The public ID of an existing skill, or the skill name when creating a new skill.")
+      @doc("The name of the skill.")
       @path
-      name: SkillIdentifier;
+      name: SkillName;
 
       /** The content type of the request body. */
       @header contentType: "multipart/form-data";
@@ -105,20 +105,20 @@ interface Skills {
   @operationId("listSkillVersions")
   @get
   @list
-  @route("/openai/v1/skills/{name}/versions")
+  @route("/skills/{name}/versions")
   listSkillVersions is FoundryDataPlaneOperation<
     ListSkillVersionsRequest,
     AgentsPagedResult<SkillVersion>
   >;
 
   /**
-   * Retrieves the specified version of a skill by public ID and version identifier.
+   * Retrieves the specified version of a skill by name and version identifier.
    */
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" ""
   @summary("Retrieve a specific version of a skill")
   @operationId("getSkillVersion")
   @get
-  @route("/openai/v1/skills/{name}/versions/{version}")
+  @route("/skills/{name}/versions/{version}")
   getSkillVersion is FoundryDataPlaneOperation<
     GetSkillVersionRequest,
     SkillVersion
@@ -131,7 +131,7 @@ interface Skills {
   @summary("Download the zip content for the default version of a skill")
   @operationId("getSkillContent")
   @get
-  @route("/openai/v1/skills/{name}/content")
+  @route("/skills/{name}/content")
   getSkillContent is FoundryDataPlaneOperation<
     GetSkillContentRequest,
     DownloadSkillResponse
@@ -144,7 +144,7 @@ interface Skills {
   @summary("Download the zip content for a specific version of a skill")
   @operationId("getSkillVersionContent")
   @get
-  @route("/openai/v1/skills/{name}/versions/{version}/content")
+  @route("/skills/{name}/versions/{version}/content")
   getSkillVersionContent is FoundryDataPlaneOperation<
     GetSkillVersionContentRequest,
     DownloadSkillResponse
@@ -157,7 +157,7 @@ interface Skills {
   @summary("Delete a specific version of a skill")
   @operationId("deleteSkillVersion")
   @delete
-  @route("/openai/v1/skills/{name}/versions/{version}")
+  @route("/skills/{name}/versions/{version}")
   deleteSkillVersion is FoundryDataPlaneOperation<
     DeleteSkillVersionRequest,
     DeleteSkillVersionResponse

@@ -114,7 +114,6 @@ model CodeBasedEvaluatorDefinition extends EvaluatorDefinition {
 }
 
 @doc("Prompt-based evaluator")
-@extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
 model PromptBasedEvaluatorDefinition extends EvaluatorDefinition {
   type: EvaluatorDefinitionType.prompt;
 
@@ -263,11 +262,11 @@ model RubricBasedEvaluatorDefinition extends EvaluatorDefinition {
   pass_threshold?: float32;
 
   @doc("Simple scoring choices. Omission preserves existing legacy scoring for existing clients. No policy version is required from the caller.")
+  @extension("x-ms-foundry-meta", RubricScoringRequiredPreviews)
   scoring?: RubricScoring;
 }
 
 @doc("Endpoint-based evaluator definition. The customer owns and hosts an HTTP endpoint that implements the evaluation contract. The evaluator references a Project Connection by name; the connection stores the endpoint URL and credentials (API Key or Entra ID). At execution time, the service resolves the connection to obtain the endpoint URL and authentication details, then calls the endpoint for each evaluation row.")
-@extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
 model EndpointBasedEvaluatorDefinition extends EvaluatorDefinition {
   type: EvaluatorDefinitionType.endpoint;
 
@@ -276,10 +275,12 @@ model EndpointBasedEvaluatorDefinition extends EvaluatorDefinition {
   connection_name: string;
 
   @doc("Version of the contract between the service and the evaluator endpoint. Optional on create; if omitted, the service uses `0.0.1`, so existing clients that do not send this property are unaffected. Stored evaluator versions keep the value they were created with. Registration rejects values the service does not support; the type stays extensible so responses can return newer versions. Version `0.0.2` requires `metrics` to contain exactly one metric, of type `ordinal` or `continuous`.")
+  @extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
   schema_version?: EndpointEvaluatorSchemaVersion = EndpointEvaluatorSchemaVersion.v0_0_1;
 }
 
 @doc("Contract version for an endpoint-based evaluator.")
+@extension("x-ms-foundry-meta", EvaluatorsRequiredPreviews)
 union EndpointEvaluatorSchemaVersion {
   string,
 
@@ -402,6 +403,7 @@ model EvaluatorGenerationInputs {
   evaluator_description?: string;
 
   @doc("Scoring choices for the generated evaluator. For quality, supplied scoring defaults to Likert; omitted weights on first creation yield equal contribution, and regeneration preserves saved choices. Omitting scoring preserves existing quality generation behavior. Safety generation resolves omitted scoring to Boolean and rejects a conflicting supplied mode; its dimensions use allowed rather than weights and its two metric results are not combined.")
+  @extension("x-ms-foundry-meta", RubricScoringRequiredPreviews)
   scoring?: RubricScoring;
 
   @doc("Optional normalized Likert threshold: omission uses 0.5 for fresh generation and inherits the saved threshold on regeneration. For ordinary Boolean generation, omit this field or set it to 1; other values are rejected and its all-pass threshold is fixed at 1. Safety generation omits this field because its two violation metrics have no overall threshold.")
@@ -538,6 +540,7 @@ model EvaluatorGenerationJob is JobLike<EvaluatorVersion, never> {
 
   @doc("Rubric scoring selected for this generation attempt, including an inherited saved mode. Omitted for legacy generation.")
   @visibility(Lifecycle.Read)
+  @extension("x-ms-foundry-meta", RubricScoringRequiredPreviews)
   scoring?: RubricScoring;
 
   @doc("Normalized pass threshold supplied or inherited for this generation attempt. Omitted when no threshold was supplied or saved. Boolean scoring always uses an effective threshold of 1.")
