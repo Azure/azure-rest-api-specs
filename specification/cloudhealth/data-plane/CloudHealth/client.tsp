@@ -207,13 +207,6 @@ using Azure.ClientGenerator.Core;
   "csharp"
 );
 
-@@clientDoc(
-  Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthObjectiveAnalysis.timestamp,
-  "This identifies the effective time of the configuration used to resolve the health objective, not the analysis window's end or an analysis-completion time.",
-  DocumentationMode.append,
-  "csharp"
-);
-
 @@clientName(
   Microsoft.CloudHealth.HealthIntelligence.DataPlane.IngestHealthReportResult.accepted,
   "IsAccepted",
