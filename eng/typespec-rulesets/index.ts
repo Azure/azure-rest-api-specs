@@ -21,6 +21,7 @@ export const $linter = defineLinter({
       enable: {
         "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name": true,
         "@azure-tools/typespec-azure-core/no-request-body": true,
+        "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info": true,
         "@azure-tools/typespec-azure-core/list-operation-missing-200-response": true,
         "@azure-tools/typespec-azure-core/use-known-enum-default": true,
         "@azure-tools/typespec-azure-resource-manager/no-resource-duplicates": true,

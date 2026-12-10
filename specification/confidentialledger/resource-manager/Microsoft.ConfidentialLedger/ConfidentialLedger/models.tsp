@@ -221,6 +221,7 @@ model LedgerProperties {
   /**
    * Unique name for the Confidential Ledger.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only ledger name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   ledgerName?: string;
 
@@ -445,6 +446,7 @@ model ManagedCCFProperties {
   /**
    * Unique name for the Managed CCF.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only app name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   appName?: string;
 

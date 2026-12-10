@@ -98,6 +98,7 @@ model WorkbookProperties {
   /**
    * ResourceId for a source resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published workbook PUT accepts sourceId in both the query and the request body."
   sourceId?: string;
 
   /**
