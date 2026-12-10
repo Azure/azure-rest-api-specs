@@ -292,6 +292,9 @@
         "x-ms-examples": {
           "Calculate Model Capacity": {
             "$ref": "./examples/CalculateModelCapacity.json"
+          },
+          "Calculate Model Capacity Finetune Scope": {
+            "$ref": "./examples/CalculateModelCapacityFinetune.json"
           }
         }
       }
@@ -16970,6 +16973,10 @@
             "$ref": "#/definitions/ModelCapacityCalculatorWorkload"
           },
           "x-ms-identifiers": []
+        },
+        "modelScope": {
+          "$ref": "#/definitions/ModelScope",
+          "description": "The scope of the model to calculate capacity for. Use 'Finetune' to size a deployment of a fine-tuned model, and set 'model' to its base model. Defaults to 'Base' when omitted."
         }
       }
     },
@@ -16987,6 +16994,10 @@
         "estimatedCapacity": {
           "$ref": "#/definitions/CalculateModelCapacityResultEstimatedCapacity",
           "description": "Model Estimated Capacity."
+        },
+        "modelScope": {
+          "$ref": "#/definitions/ModelScope",
+          "description": "The scope of the model that capacity was calculated for."
         }
       }
     },
@@ -22187,6 +22198,30 @@
             "/model/version"
           ]
         }
+      }
+    },
+    "ModelScope": {
+      "type": "string",
+      "description": "The scope of a model for capacity calculation.",
+      "enum": [
+        "Base",
+        "Finetune"
+      ],
+      "x-ms-enum": {
+        "name": "ModelScope",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Base",
+            "value": "Base",
+            "description": "A deployment of the base model."
+          },
+          {
+            "name": "Finetune",
+            "value": "Finetune",
+            "description": "A deployment of a fine-tuned model created from the base model."
+          }
+        ]
       }
     },
     "ModelSku": {
