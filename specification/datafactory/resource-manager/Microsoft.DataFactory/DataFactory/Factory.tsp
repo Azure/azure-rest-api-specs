@@ -348,6 +348,7 @@ interface Factories {
    * Deletes a data flow debug session.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published DataFlowDebugSession_Delete POST response is HTTP 200 without a body."
   @tag("dataFlowDebugSession")
   @action("deleteDataFlowDebugSession")
   dataFlowDebugSessionDelete is ArmResourceActionSync<

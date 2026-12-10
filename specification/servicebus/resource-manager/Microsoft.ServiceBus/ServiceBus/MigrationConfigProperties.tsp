@@ -73,6 +73,7 @@ interface MigrationConfigs {
    * This operation Completes Migration of entities by pointing the connection strings to Premium namespace and any entities created after the operation will be under Premium Namespace. CompleteMigration operation will fail when entity migration is in-progress.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published MigrationConfigs_CompleteMigration POST response is HTTP 200 without a body."
   @action("upgrade")
   completeMigration is ArmResourceActionSync<
     MigrationConfigProperties,
@@ -85,6 +86,7 @@ interface MigrationConfigs {
    * This operation reverts Migration
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published MigrationConfigs_Revert POST response is HTTP 200 without a body."
   revert is ArmResourceActionSync<
     MigrationConfigProperties,
     void,

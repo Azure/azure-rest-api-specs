@@ -124,6 +124,7 @@ interface ReservationResponses {
    * Archiving a `Reservation` moves it to `Archived` state.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Reservation_Archive POST response is HTTP 200 without a body."
   @summary("Archive a `Reservation`.")
   @tag("Reservation, Archive")
   archive is ArmResourceActionSync<
@@ -139,6 +140,7 @@ interface ReservationResponses {
    *
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Reservation_Unarchive POST response is HTTP 200 without a body."
   @summary("Unarchive a `Reservation`.")
   @tag("Reservation, Unarchive")
   unarchive is ArmResourceActionSync<

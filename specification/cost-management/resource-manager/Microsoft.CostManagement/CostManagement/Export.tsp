@@ -127,6 +127,7 @@ interface Exports {
    * The operation to run an export.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Exports_Execute POST response is HTTP 200 without a body."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("run")
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/costmanagement/")

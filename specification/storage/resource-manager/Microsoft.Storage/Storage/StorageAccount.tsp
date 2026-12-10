@@ -302,6 +302,7 @@ interface StorageAccounts {
    * Revoke user delegation keys.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published StorageAccounts_RevokeUserDelegationKeys POST response is HTTP 200 without a body."
   revokeUserDelegationKeys is ArmResourceActionSync<
     StorageAccount,
     void,

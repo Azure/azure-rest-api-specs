@@ -59,6 +59,7 @@ interface ConfigurationsOperationGroup {
    * Retrieve Azure Advisor configurations.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Configurations_ListByResourceGroup path uses the resource-group parameter {resourceGroup}."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Retrieve Azure Advisor configurations.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Advisor/configurations")
@@ -79,6 +80,7 @@ interface ConfigurationsOperationGroup {
    * Create/Overwrite Azure Advisor configuration.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Configurations_CreateInResourceGroup path uses the resource-group parameter {resourceGroup}."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Create/Overwrite Azure Advisor configuration.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Advisor/configurations/{configurationName}")

@@ -110,6 +110,7 @@ interface FileShares {
    * Restore a file share within a valid retention days if share soft delete is enabled
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published FileShares_Restore POST response is HTTP 200 without a body."
   restore is ArmResourceActionSync<
     FileShare,
     DeletedShare,

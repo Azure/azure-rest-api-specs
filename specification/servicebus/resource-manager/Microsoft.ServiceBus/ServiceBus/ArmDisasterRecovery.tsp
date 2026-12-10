@@ -69,6 +69,7 @@ interface ArmDisasterRecoveries {
    * This operation disables the Disaster Recovery and stops replicating changes from primary to secondary namespaces
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published DisasterRecoveryConfigs_BreakPairing POST response is HTTP 200 without a body."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Required to preserve wire compatibility with the legacy Service Bus ARM REST contract during OpenAPI-to-TypeSpec conversion; changing this shape would be a breaking change."
   breakPairing is ArmResourceActionSync<
     ArmDisasterRecovery,
@@ -81,6 +82,7 @@ interface ArmDisasterRecoveries {
    * Invokes GEO DR failover and reconfigure the alias to point to the secondary namespace
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published DisasterRecoveryConfigs_FailOver POST response is HTTP 200 without a body."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Required to preserve wire compatibility with the legacy Service Bus ARM REST contract during OpenAPI-to-TypeSpec conversion; changing this shape would be a breaking change."
   @action("failover")
   failOver is ArmResourceActionSync<

@@ -65,6 +65,7 @@ interface Workflows {
    * Abort the given workflow.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Workflows_Abort POST response is HTTP 200 without a body."
   abort is ArmResourceActionSync<
     Workflow,
     void,

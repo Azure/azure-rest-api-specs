@@ -231,6 +231,7 @@ interface AppServiceEnvironmentResources {
    * Send a test notification that an upgrade is available for this App Service Environment.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published AppServiceEnvironments_TestUpgradeAvailableNotification POST response is HTTP 200 without a body."
   @summary("Send a test notification that an upgrade is available for this App Service Environment.")
   testUpgradeAvailableNotification is ArmResourceActionSync<
     AppServiceEnvironmentResource,

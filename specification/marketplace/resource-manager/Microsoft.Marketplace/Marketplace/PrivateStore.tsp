@@ -183,6 +183,7 @@ interface PrivateStores {
    * Acknowledge notification for offer
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published PrivateStore_AcknowledgeOfferNotification POST response is HTTP 200 without a body."
   @action("acknowledgeNotification")
   acknowledgeOfferNotification is ArmResourceActionSync<
     PrivateStore,
