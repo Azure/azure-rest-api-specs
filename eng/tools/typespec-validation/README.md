@@ -139,15 +139,16 @@ enabled. To diagnose a run without changing the normal default, choose
 gh run rerun <run-id> --debug --repo Azure/azure-rest-api-specs
 ```
 
-The `DisallowedFileTypes` rule rejects JavaScript and TypeScript files anywhere
-under the project's service folder (`specification/<service>/`), including shared
-files and sibling projects. It checks the current filesystem, not Git history,
-in single-project, `--all`, and `--changed` validation. Existing and uncommitted
-files are checked too. Installed `node_modules` and `.git` directories are excluded.
-The disallowed extensions are `.js`, `.ts`, `.mjs`, `.cjs`, `.mts`, `.cts`, `.jsx`,
-and `.tsx` (case-insensitive, including declaration files).
+The `DisallowedFileTypes` rule only allows `.tsp`, `.json`, `.yaml`, `.yml`, and
+`.md` files (case-insensitive), plus `.gitignore` and `.gitkeep`, anywhere under
+the project's service folder (`specification/<service>/`), including shared files
+and sibling projects. Scripts, tests, and other tooling in any language must live
+outside the specification folder. The rule checks the current filesystem, not Git
+history, in single-project, `--all`, and `--changed` validation, so existing and
+uncommitted files are checked too. Installed `node_modules`, `.git` directories,
+and files ignored by Git are excluded.
 File-specific `TypeSpecValidation` suppressions with `rules: [DisallowedFileTypes]`
-can grandfather existing scripts without allowing new scripts in the same service.
+can grandfather existing files without allowing new files in the same service.
 
 `--changed` compares committed changes between `--base` (default `HEAD^`) and
 `--head` (default `HEAD`). It validates the current checkout, not a separate
