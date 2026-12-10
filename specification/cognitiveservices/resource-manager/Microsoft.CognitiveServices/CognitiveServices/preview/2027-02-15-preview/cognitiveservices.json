@@ -1838,6 +1838,9 @@
         "x-ms-examples": {
           "Get a managed compute reservation": {
             "$ref": "./examples/GetFoundryReservation.json"
+          },
+          "Get a managed compute reservation whose request expired": {
+            "$ref": "./examples/GetFoundryReservationRequestExpired.json"
           }
         }
       },
@@ -1907,6 +1910,9 @@
           }
         },
         "x-ms-examples": {
+          "Create a managed compute reservation that waits for capacity": {
+            "$ref": "./examples/CreateFoundryReservationRequested.json"
+          },
           "Create or update a managed compute reservation": {
             "$ref": "./examples/CreateFoundryReservation.json"
           }
@@ -1999,7 +2005,7 @@
         "tags": [
           "FoundryReservations"
         ],
-        "description": "Deletes the specified managed compute reservation and releases its held capacity.",
+        "description": "Deletes the specified managed compute reservation and releases its held capacity. Deleting a\n`Requested` reservation removes its pending request.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
@@ -21307,11 +21313,12 @@
           "description": "Properties of the managed compute reservation."
         },
         "sku": {
-          "$ref": "#/definitions/Sku",
-          "description": "The reservation SKU. `name` is the deployment type (`GlobalManagedCompute` or\n`DataZoneManagedCompute`) and is immutable. `capacity` is the number of accelerators (GPUs)\nto hold, minimum 1."
+          "$ref": "#/definitions/FoundryReservationSku",
+          "description": "The reservation SKU."
         }
       },
       "required": [
+        "properties",
         "sku"
       ],
       "allOf": [
@@ -21458,7 +21465,7 @@
       "properties": {
         "scopeId": {
           "type": "string",
-          "description": "The reservation scope. Empty for `GlobalManagedCompute`; the data zone (for example `US` or\n`EU`) for `DataZoneManagedCompute`. Immutable after creation.",
+          "description": "The reservation scope: `\"\"` (empty) for `GlobalManagedCompute`, or the data zone (`US` or\n`EU`) for `DataZoneManagedCompute`. Required on create; immutable after creation.",
           "x-ms-mutability": [
             "read",
             "create"
@@ -21467,7 +21474,7 @@
         "requestExpiresAt": {
           "type": "string",
           "format": "date-time",
-          "description": "The time after which a reservation request that has not been fulfilled expires. Only\napplies while the reservation is `Requested`. Immutable after creation.",
+          "description": "The deadline for fulfilling a reservation request that cannot be backed immediately. Must be\nin the future and no later than one year after creation; otherwise the request is rejected\nwith `400 InvalidRequestExpiration`. If omitted, the service applies the one-year maximum.\nIf the deadline is reached while the reservation is `Requested`, it moves to `Failed` with\n`provisioningDetails.code` set to `ReservationRequestExpired`. It does not expire a fulfilled\nreservation. Immutable after creation.",
           "x-ms-mutability": [
             "read",
             "create"
@@ -21493,7 +21500,7 @@
         },
         "provisioningState": {
           "$ref": "#/definitions/FoundryReservationProvisioningState",
-          "description": "The provisioning state of the reservation.",
+          "description": "The provisioning state of the reservation. If capacity is unavailable at create time, the\ncreate operation completes once the request is durably recorded in `Requested`; callers\npoll this property rather than the create operation. A `Requested` reservation moves through\n`Creating` to `Succeeded` when capacity is assigned, or to `Failed` when `requestExpiresAt` is\nreached.",
           "readOnly": true
         },
         "provisioningDetails": {
@@ -21504,11 +21511,18 @@
         "reservationGroupId": {
           "type": "string",
           "format": "arm-id",
-          "description": "The ARM resource ID of the reservation group that this reservation belongs to.",
+          "description": "The ARM resource ID of the optional parent reservation group. Reservation groups are not yet\navailable; omit this property for a standalone reservation.",
           "x-ms-mutability": [
             "read",
             "create"
-          ]
+          ],
+          "x-ms-arm-id-details": {
+            "allowedResources": [
+              {
+                "type": "Microsoft.CognitiveServices/FoundryReservationGroups"
+              }
+            ]
+          }
         },
         "deploymentTypeProperties": {
           "$ref": "#/definitions/FoundryReservationDeploymentTypeProperties",
@@ -21516,6 +21530,7 @@
         }
       },
       "required": [
+        "scopeId",
         "deploymentTypeProperties"
       ]
     },
@@ -21599,6 +21614,54 @@
       },
       "readOnly": true
     },
+    "FoundryReservationSku": {
+      "type": "object",
+      "description": "The SKU of a managed compute reservation.",
+      "properties": {
+        "name": {
+          "$ref": "#/definitions/FoundryReservationSkuName",
+          "description": "The managed compute offer of the reservation. Immutable after creation.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        },
+        "capacity": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The number of accelerators (GPUs) to hold. While the reservation is `Requested`, this is the\nrequested count; once fulfilled, it is the held and billed count. Delete the reservation\ninstead of resizing it to zero.",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "name",
+        "capacity"
+      ]
+    },
+    "FoundryReservationSkuName": {
+      "type": "string",
+      "description": "The managed compute offer of a reservation.",
+      "enum": [
+        "GlobalManagedCompute",
+        "DataZoneManagedCompute"
+      ],
+      "x-ms-enum": {
+        "name": "FoundryReservationSkuName",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "GlobalManagedCompute",
+            "value": "GlobalManagedCompute",
+            "description": "Capacity may be placed in any eligible region."
+          },
+          {
+            "name": "DataZoneManagedCompute",
+            "value": "DataZoneManagedCompute",
+            "description": "Capacity is placed within the data zone identified by `properties.scopeId`."
+          }
+        ]
+      }
+    },
     "FoundryReservationSkuUpdate": {
       "type": "object",
       "description": "The SKU update for a managed compute reservation.",
@@ -21609,7 +21672,10 @@
           "description": "The new number of accelerators to hold.",
           "minimum": 1
         }
-      }
+      },
+      "required": [
+        "capacity"
+      ]
     },
     "FoundryReservationUpdate": {
       "type": "object",
@@ -21624,7 +21690,7 @@
         },
         "sku": {
           "$ref": "#/definitions/FoundryReservationSkuUpdate",
-          "description": "The reservation SKU update. Only `capacity` can be changed."
+          "description": "The reservation SKU update. Only `capacity` can be changed; omit `sku` for a tags-only update."
         }
       }
     },
@@ -22414,12 +22480,12 @@
         "reservedLimit": {
           "type": "number",
           "format": "double",
-          "description": "The portion of `limit` held by managed compute reservations for this scope."
+          "description": "The accelerators held by fulfilled managed compute reservations for this scope. Held\naccelerators are included in `currentValue` whether or not they are used, so `currentValue`\nequals `reservedLimit` plus the usage of standalone deployments; accelerators used by\nreservation-backed deployments are not counted again. Reservations in `Requested` hold no\nquota. Satisfies `0 <= reservedCurrentValue <= reservedLimit <= currentValue <= limit`."
         },
         "reservedCurrentValue": {
           "type": "number",
           "format": "double",
-          "description": "The portion of `reservedLimit` used by deployments attached to reservations."
+          "description": "The portion of `reservedLimit` used by deployments attached to reservations. Unused reserved\nquota is `reservedLimit - reservedCurrentValue`."
         },
         "reservations": {
           "type": "array",
@@ -28507,7 +28573,7 @@
     "FoundryReservationDeleteParameters": {
       "name": "keepDeployments",
       "in": "query",
-      "description": "When `true`, attached deployments are detached and kept as standalone deployments; when\n`false` (default), deletion fails with `ReservationInUse` while deployments are attached.",
+      "description": "When `true`, attached deployments are detached and kept as standalone pay-as-you-go\ndeployments, and only unused capacity and quota are released. If the service cannot safely\nhand over the backing capacity of running deployments, deletion fails with\n`409 ReservationReleaseUnavailable` and the reservation remains intact. When `false`\n(default), deletion fails with `409 ReservationInUse` while deployments are attached.",
       "required": false,
       "type": "boolean",
       "default": false,

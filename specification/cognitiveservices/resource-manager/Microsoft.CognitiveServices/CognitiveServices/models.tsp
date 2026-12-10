@@ -8040,13 +8040,18 @@ model ManagedComputeUsage {
   deployments?: ManagedComputeDeploymentInfo[];
 
   /**
-   * The portion of `limit` held by managed compute reservations for this scope.
+   * The accelerators held by fulfilled managed compute reservations for this scope. Held
+   * accelerators are included in `currentValue` whether or not they are used, so `currentValue`
+   * equals `reservedLimit` plus the usage of standalone deployments; accelerators used by
+   * reservation-backed deployments are not counted again. Reservations in `Requested` hold no
+   * quota. Satisfies `0 <= reservedCurrentValue <= reservedLimit <= currentValue <= limit`.
    */
   @added(Versions.v2027_02_15_preview)
   reservedLimit?: float64;
 
   /**
-   * The portion of `reservedLimit` used by deployments attached to reservations.
+   * The portion of `reservedLimit` used by deployments attached to reservations. Unused reserved
+   * quota is `reservedLimit - reservedCurrentValue`.
    */
   @added(Versions.v2027_02_15_preview)
   reservedCurrentValue?: float64;

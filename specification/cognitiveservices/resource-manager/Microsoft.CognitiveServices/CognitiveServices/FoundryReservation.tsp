@@ -18,7 +18,10 @@ namespace Microsoft.CognitiveServices;
  * deployments in a subscription.
  */
 @added(Versions.v2027_02_15_preview)
-model FoundryReservation is TrackedResource<FoundryReservationProperties> {
+model FoundryReservation is TrackedResource<
+  FoundryReservationProperties,
+  PropertiesOptional = false
+> {
   ...ResourceNameParameter<
     Resource = FoundryReservation,
     KeyName = "reservationName",
@@ -26,28 +29,56 @@ model FoundryReservation is TrackedResource<FoundryReservationProperties> {
     NamePattern = "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
   >;
 
+  /** The reservation SKU. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "Reservations need a dedicated SKU with a create-only name and a required positive capacity; the shared Sku model allows neither."
+  sku: FoundryReservationSku;
+}
+
+/** The SKU of a managed compute reservation. */
+@added(Versions.v2027_02_15_preview)
+model FoundryReservationSku {
+  /** The managed compute offer of the reservation. Immutable after creation. */
+  @visibility(Lifecycle.Read, Lifecycle.Create)
+  name: FoundryReservationSkuName;
+
   /**
-   * The reservation SKU. `name` is the deployment type (`GlobalManagedCompute` or
-   * `DataZoneManagedCompute`) and is immutable. `capacity` is the number of accelerators (GPUs)
-   * to hold, minimum 1.
+   * The number of accelerators (GPUs) to hold. While the reservation is `Requested`, this is the
+   * requested count; once fulfilled, it is the held and billed count. Delete the reservation
+   * instead of resizing it to zero.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "CogSvc defines its own Sku model — using ResourceSkuProperty causes duplicate-client-name errors in Java/Python SDK generation due to collision with ARM common-type Sku"
-  sku: Sku;
+  @minValue(1)
+  capacity: int32;
+}
+
+/** The managed compute offer of a reservation. */
+@added(Versions.v2027_02_15_preview)
+union FoundryReservationSkuName {
+  string,
+
+  /** Capacity may be placed in any eligible region. */
+  GlobalManagedCompute: "GlobalManagedCompute",
+
+  /** Capacity is placed within the data zone identified by `properties.scopeId`. */
+  DataZoneManagedCompute: "DataZoneManagedCompute",
 }
 
 /** Properties of a managed compute reservation. */
 @added(Versions.v2027_02_15_preview)
 model FoundryReservationProperties {
   /**
-   * The reservation scope. Empty for `GlobalManagedCompute`; the data zone (for example `US` or
-   * `EU`) for `DataZoneManagedCompute`. Immutable after creation.
+   * The reservation scope: `""` (empty) for `GlobalManagedCompute`, or the data zone (`US` or
+   * `EU`) for `DataZoneManagedCompute`. Required on create; immutable after creation.
    */
   @visibility(Lifecycle.Read, Lifecycle.Create)
-  scopeId?: string;
+  scopeId: string;
 
   /**
-   * The time after which a reservation request that has not been fulfilled expires. Only
-   * applies while the reservation is `Requested`. Immutable after creation.
+   * The deadline for fulfilling a reservation request that cannot be backed immediately. Must be
+   * in the future and no later than one year after creation; otherwise the request is rejected
+   * with `400 InvalidRequestExpiration`. If omitted, the service applies the one-year maximum.
+   * If the deadline is reached while the reservation is `Requested`, it moves to `Failed` with
+   * `provisioningDetails.code` set to `ReservationRequestExpired`. It does not expire a fulfilled
+   * reservation. Immutable after creation.
    */
   @visibility(Lifecycle.Read, Lifecycle.Create)
   requestExpiresAt?: utcDateTime;
@@ -64,7 +95,13 @@ model FoundryReservationProperties {
   @visibility(Lifecycle.Read)
   targetCapacity?: int32;
 
-  /** The provisioning state of the reservation. */
+  /**
+   * The provisioning state of the reservation. If capacity is unavailable at create time, the
+   * create operation completes once the request is durably recorded in `Requested`; callers
+   * poll this property rather than the create operation. A `Requested` reservation moves through
+   * `Creating` to `Succeeded` when capacity is assigned, or to `Failed` when `requestExpiresAt` is
+   * reached.
+   */
   @visibility(Lifecycle.Read)
   provisioningState?: FoundryReservationProvisioningState;
 
@@ -72,9 +109,16 @@ model FoundryReservationProperties {
   @visibility(Lifecycle.Read)
   provisioningDetails?: FoundryReservationProvisioningDetails;
 
-  /** The ARM resource ID of the reservation group that this reservation belongs to. */
+  /**
+   * The ARM resource ID of the optional parent reservation group. Reservation groups are not yet
+   * available; omit this property for a standalone reservation.
+   */
   @visibility(Lifecycle.Read, Lifecycle.Create)
-  reservationGroupId?: Azure.Core.armResourceIdentifier;
+  reservationGroupId?: Azure.Core.armResourceIdentifier<[
+    {
+      type: "Microsoft.CognitiveServices/FoundryReservationGroups";
+    }
+  ]>;
 
   /** Deployment type specific properties of the reservation. */
   deploymentTypeProperties: FoundryReservationDeploymentTypeProperties;
@@ -178,7 +222,9 @@ model FoundryReservationAttachedDeployment {
 model FoundryReservationUpdate {
   ...Azure.ResourceManager.Foundations.ArmTagsProperty;
 
-  /** The reservation SKU update. Only `capacity` can be changed. */
+  /**
+   * The reservation SKU update. Only `capacity` can be changed; omit `sku` for a tags-only update.
+   */
   sku?: FoundryReservationSkuUpdate;
 }
 
@@ -187,15 +233,18 @@ model FoundryReservationUpdate {
 model FoundryReservationSkuUpdate {
   /** The new number of accelerators to hold. */
   @minValue(1)
-  capacity?: int32;
+  capacity: int32;
 }
 
 /** Optional parameters for deleting a managed compute reservation. */
 @added(Versions.v2027_02_15_preview)
 model FoundryReservationDeleteParameters {
   /**
-   * When `true`, attached deployments are detached and kept as standalone deployments; when
-   * `false` (default), deletion fails with `ReservationInUse` while deployments are attached.
+   * When `true`, attached deployments are detached and kept as standalone pay-as-you-go
+   * deployments, and only unused capacity and quota are released. If the service cannot safely
+   * hand over the backing capacity of running deployments, deletion fails with
+   * `409 ReservationReleaseUnavailable` and the reservation remains intact. When `false`
+   * (default), deletion fails with `409 ReservationInUse` while deployments are attached.
    */
   @query("keepDeployments")
   keepDeployments?: boolean = false;
@@ -231,7 +280,8 @@ interface FoundryReservations {
   >;
 
   /**
-   * Deletes the specified managed compute reservation and releases its held capacity.
+   * Deletes the specified managed compute reservation and releases its held capacity. Deleting a
+   * `Requested` reservation removes its pending request.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "Reservation delete can complete synchronously with 200 OK, or asynchronously with 202 Accepted and LRO headers."
   delete is ArmResourceDeleteWithoutOkAsync<
