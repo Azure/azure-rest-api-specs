@@ -1111,10 +1111,18 @@ model BackupFindRestorableTimeRangesResponse
 );
 
 // Preserve the GA resource names when their models are reused on cross-tenant routes.
-@@clientName(AzureBackupJobResources, "DataProtectionBackupJobs", "csharp");
-@@clientName(
-  AzureBackupRecoveryPointResources,
-  "DataProtectionBackupRecoveryPoints",
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Temporarily disambiguate C# resources that share response models with cross-tenant proxies while preserving GA names."
+@@clientOption(
+  AzureBackupJobResources.get,
+  "resource-name",
+  "DataProtectionBackupJob",
+  "csharp"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Temporarily disambiguate C# resources that share response models with cross-tenant proxies while preserving GA names."
+@@clientOption(
+  AzureBackupRecoveryPointResources.get,
+  "resource-name",
+  "DataProtectionBackupRecoveryPoint",
   "csharp"
 );
 
@@ -1173,5 +1181,3 @@ model BackupFindRestorableTimeRangesResponse
   "CrossTenantBackupRecoveryPoint",
   "csharp"
 );
-
-@@alternateType(Error, Azure.ResourceManager.CommonTypes.ErrorDetail, "csharp");
