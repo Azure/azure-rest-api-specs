@@ -3889,6 +3889,20 @@ model DomainAvailability {
 }
 
 /**
+ * The scope of a model for capacity calculation.
+ */
+@added(Versions.v2027_02_15_preview)
+union ModelScope {
+  string,
+
+  /** A deployment of the base model. */
+  Base: "Base",
+
+  /** A deployment of a fine-tuned model created from the base model. */
+  Finetune: "Finetune",
+}
+
+/**
  * Calculate Model Capacity parameter.
  */
 model CalculateModelCapacityParameter {
@@ -3907,6 +3921,12 @@ model CalculateModelCapacityParameter {
    */
   @identifiers(#[])
   workloads?: ModelCapacityCalculatorWorkload[];
+
+  /**
+   * The scope of the model to calculate capacity for. Use 'Finetune' to size a deployment of a fine-tuned model, and set 'model' to its base model. Defaults to 'Base' when omitted.
+   */
+  @added(Versions.v2027_02_15_preview)
+  modelScope?: ModelScope;
 }
 
 /**
@@ -3955,6 +3975,12 @@ model CalculateModelCapacityResult {
    * Model Estimated Capacity.
    */
   estimatedCapacity?: CalculateModelCapacityResultEstimatedCapacity;
+
+  /**
+   * The scope of the model that capacity was calculated for.
+   */
+  @added(Versions.v2027_02_15_preview)
+  modelScope?: ModelScope;
 }
 
 /**
