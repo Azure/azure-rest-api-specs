@@ -65,7 +65,7 @@
                 "instanceCount": 2,
                 "instanceType": "Standard_NC6s_v3",
                 "shmSize": "2g",
-                "dockerArgs": "--privileged"
+                "dockerArgs": "--ulimit nofile=65536:65536"
               },
               "limits": {
                 "jobLimitsType": "Command",

@@ -54,7 +54,7 @@
           "instanceCount": 2,
           "instanceType": "Standard_NC6s_v3",
           "shmSize": "2g",
-          "dockerArgs": "--privileged"
+          "dockerArgs": "--ulimit nofile=65536:65536"
         },
         "limits": {
           "jobLimitsType": "Command",
@@ -67,7 +67,7 @@
               "nodesValueType": "All"
             },
             "properties": {
-              "sshPublicKeys": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPykbeMQW4AN94tfWncTg3qegSMi6dwvIEmrW7rWq6OV user@host"
+              "sshPublicKeys": "ssh-ed25519 <public-key> user@example.com"
             }
           }
         },
@@ -135,7 +135,7 @@
             "instanceCount": 2,
             "instanceType": "Standard_NC6s_v3",
             "shmSize": "2g",
-            "dockerArgs": "--privileged"
+            "dockerArgs": "--ulimit nofile=65536:65536"
           },
           "limits": {
             "jobLimitsType": "Command",
@@ -156,7 +156,7 @@
                 "nodesValueType": "All"
               },
               "properties": {
-                "sshPublicKeys": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPykbeMQW4AN94tfWncTg3qegSMi6dwvIEmrW7rWq6OV user@host"
+                "sshPublicKeys": "ssh-ed25519 <public-key> user@example.com"
               },
               "status": "Running"
             }
@@ -233,7 +233,7 @@
             "instanceCount": 2,
             "instanceType": "Standard_NC6s_v3",
             "shmSize": "2g",
-            "dockerArgs": "--privileged"
+            "dockerArgs": "--ulimit nofile=65536:65536"
           },
           "limits": {
             "jobLimitsType": "Command",
@@ -254,7 +254,7 @@
                 "nodesValueType": "All"
               },
               "properties": {
-                "sshPublicKeys": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPykbeMQW4AN94tfWncTg3qegSMi6dwvIEmrW7rWq6OV user@host"
+                "sshPublicKeys": "ssh-ed25519 <public-key> user@example.com"
               }
             }
           },
