@@ -8614,7 +8614,7 @@
         },
         "singleRegionWrite": {
           "$ref": "#/definitions/RegistrySingleRegionWrite",
-          "description": "Routes supported artifact writes to the registry's home region when Enabled.\nDefaults to Disabled for new registries. If omitted when updating an existing\nregistry, the current setting is preserved."
+          "description": "Routes supported artifact writes to the registry's home region when Enabled.\nThe home region is the Azure region where the registry was created.\nDefaults to Disabled for new registries. If omitted when updating an existing\nregistry, the current setting is preserved."
         },
         "regionalEndpointHostNames": {
           "type": "array",
@@ -8856,7 +8856,7 @@
         },
         "singleRegionWrite": {
           "$ref": "#/definitions/RegistrySingleRegionWrite",
-          "description": "Routes supported artifact writes to the registry's home region when Enabled.\nIf omitted, the current setting is preserved."
+          "description": "Routes supported artifact writes to the registry's home region when Enabled.\nThe home region is the Azure region where the registry was created.\nIf omitted, the current setting is preserved."
         },
         "endpointProtocol": {
           "$ref": "#/definitions/EndpointProtocol",
@@ -8932,7 +8932,7 @@
     },
     "RegistrySingleRegionWrite": {
       "type": "string",
-      "description": "Whether registry writes are routed to the registry's home region.",
+      "description": "Whether supported artifact writes are routed to the registry's home region.\nThe home region is the Azure region where the registry was created.",
       "enum": [
         "Enabled",
         "Disabled"
@@ -8944,12 +8944,12 @@
           {
             "name": "Enabled",
             "value": "Enabled",
-            "description": "Single-region write is enabled."
+            "description": "Supported artifact writes are routed to the home region."
           },
           {
             "name": "Disabled",
             "value": "Disabled",
-            "description": "Single-region write is disabled."
+            "description": "Single-region write routing is disabled."
           }
         ]
       }

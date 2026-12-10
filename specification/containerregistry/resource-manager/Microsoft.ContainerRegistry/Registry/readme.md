@@ -40,7 +40,6 @@ input-file:
 
 ### Tag: package-2027-02-preview
 
-Provisional preview candidate; API-owner intake and cutoff approval are required before release.
 The stable default tag and SDK API-version pins remain unchanged.
 
 These settings apply only when `--tag=package-2027-02-preview` is specified on the command line.

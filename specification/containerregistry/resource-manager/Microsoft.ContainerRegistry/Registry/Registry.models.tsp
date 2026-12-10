@@ -209,16 +209,17 @@ union RegionalEndpoints {
 }
 
 /**
- * Whether registry writes are routed to the registry's home region.
+ * Whether supported artifact writes are routed to the registry's home region.
+ * The home region is the Azure region where the registry was created.
  */
 @added(Versions.vLatestPreview)
 union RegistrySingleRegionWrite {
   string,
 
-  /** Single-region write is enabled. */
+  /** Supported artifact writes are routed to the home region. */
   Enabled: "Enabled",
 
-  /** Single-region write is disabled. */
+  /** Single-region write routing is disabled. */
   Disabled: "Disabled",
 }
 
@@ -372,6 +373,7 @@ model RegistryProperties {
 
   /**
    * Routes supported artifact writes to the registry's home region when Enabled.
+   * The home region is the Azure region where the registry was created.
    * Defaults to Disabled for new registries. If omitted when updating an existing
    * registry, the current setting is preserved.
    */
@@ -802,6 +804,7 @@ model RegistryPropertiesUpdateParameters {
 
   /**
    * Routes supported artifact writes to the registry's home region when Enabled.
+   * The home region is the Azure region where the registry was created.
    * If omitted, the current setting is preserved.
    */
   @added(Versions.vLatestPreview)
