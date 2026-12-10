@@ -1,0 +1,216 @@
+$namespace: Microsoft.Logic
+
+AutomationProjects.get:
+  - title: Get Automation Project
+    since: "2026-04-01-preview"
+    id: AutomationProjects_Get
+    request:
+      path:
+        subscriptionId: 00000000-0000-0000-0000-000000000000
+        resourceGroupName: myResourceGroup
+        automationProjectName: myAutomationProject
+    responses:
+      200:
+        body:
+          id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Logic/automationProjects/myAutomationProject
+          name: myAutomationProject
+          type: Microsoft.Logic/automationProjects
+          location: eastus
+          tags:
+            environment: production
+          identity:
+            type: SystemAssigned
+            principalId: 11111111-1111-1111-1111-111111111111
+            tenantId: 22222222-2222-2222-2222-222222222222
+          properties:
+            provisioningState: Succeeded
+            description: Production workflow automation project
+          systemData:
+            createdBy: user@example.com
+            createdByType: User
+            createdAt: 2026-03-01T00:00:00.000Z
+            lastModifiedBy: user@example.com
+            lastModifiedByType: User
+            lastModifiedAt: 2026-03-01T00:00:00.000Z
+AutomationProjects.createOrUpdate:
+  - title: Create or Update Automation Project
+    since: "2026-04-01-preview"
+    id: AutomationProjects_CreateOrUpdate
+    request:
+      path:
+        subscriptionId: 00000000-0000-0000-0000-000000000000
+        resourceGroupName: myResourceGroup
+        automationProjectName: myAutomationProject
+      body:
+        location: eastus
+        tags:
+          environment: production
+        identity:
+          type: SystemAssigned
+        properties:
+          description: Production workflow automation project
+    responses:
+      200:
+        body:
+          id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Logic/automationProjects/myAutomationProject
+          name: myAutomationProject
+          type: Microsoft.Logic/automationProjects
+          location: eastus
+          tags:
+            environment: production
+          identity:
+            type: SystemAssigned
+            principalId: 11111111-1111-1111-1111-111111111111
+            tenantId: 22222222-2222-2222-2222-222222222222
+          properties:
+            provisioningState: Succeeded
+            description: Production workflow automation project
+          systemData:
+            createdBy: user@example.com
+            createdByType: User
+            createdAt: 2026-03-01T00:00:00.000Z
+            lastModifiedBy: user@example.com
+            lastModifiedByType: User
+            lastModifiedAt: 2026-03-01T00:00:00.000Z
+      201:
+        headers:
+          Azure-AsyncOperation: https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Logic/locations/eastus/operationStatuses/create-op-id?api-version={api-version}
+          Retry-After: "10"
+        body:
+          id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Logic/automationProjects/myAutomationProject
+          name: myAutomationProject
+          type: Microsoft.Logic/automationProjects
+          location: eastus
+          tags:
+            environment: production
+          identity:
+            type: SystemAssigned
+          properties:
+            provisioningState: Provisioning
+            description: Production workflow automation project
+          systemData:
+            createdBy: user@example.com
+            createdByType: User
+            createdAt: 2026-03-01T00:00:00.000Z
+            lastModifiedBy: user@example.com
+            lastModifiedByType: User
+            lastModifiedAt: 2026-03-01T00:00:00.000Z
+AutomationProjects.update:
+  - title: Update Automation Project
+    since: "2026-04-01-preview"
+    id: AutomationProjects_Update
+    request:
+      path:
+        subscriptionId: 00000000-0000-0000-0000-000000000000
+        resourceGroupName: myResourceGroup
+        automationProjectName: myAutomationProject
+      body:
+        tags:
+          environment: staging
+        properties:
+          description: Updated automation project description
+    responses:
+      200:
+        body:
+          id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Logic/automationProjects/myAutomationProject
+          name: myAutomationProject
+          type: Microsoft.Logic/automationProjects
+          location: eastus
+          tags:
+            environment: staging
+          identity:
+            type: SystemAssigned
+            principalId: 11111111-1111-1111-1111-111111111111
+            tenantId: 22222222-2222-2222-2222-222222222222
+          properties:
+            provisioningState: Succeeded
+            description: Updated automation project description
+          systemData:
+            createdBy: user@example.com
+            createdByType: User
+            createdAt: 2026-03-01T00:00:00.000Z
+            lastModifiedBy: user@example.com
+            lastModifiedByType: User
+            lastModifiedAt: 2026-03-01T00:00:00.000Z
+      202:
+        headers:
+          Location: https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Logic/locations/eastus/operationStatuses/update-op-id?api-version={api-version}
+          Retry-After: "10"
+AutomationProjects.delete:
+  - title: Delete Automation Project
+    since: "2026-04-01-preview"
+    id: AutomationProjects_Delete
+    request:
+      path:
+        subscriptionId: 00000000-0000-0000-0000-000000000000
+        resourceGroupName: myResourceGroup
+        automationProjectName: myAutomationProject
+    responses:
+      202:
+        headers:
+          Location: https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Logic/locations/eastus/operationStatuses/delete-op-id?api-version={api-version}
+          Retry-After: "10"
+      204: {}
+AutomationProjects.listByResourceGroup:
+  - title: List Automation Projects by Resource Group
+    since: "2026-04-01-preview"
+    id: AutomationProjects_ListByResourceGroup
+    request:
+      path:
+        subscriptionId: 00000000-0000-0000-0000-000000000000
+        resourceGroupName: myResourceGroup
+    responses:
+      200:
+        body:
+          value:
+            - id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Logic/automationProjects/myAutomationProject
+              name: myAutomationProject
+              type: Microsoft.Logic/automationProjects
+              location: eastus
+              tags:
+                environment: production
+              identity:
+                type: SystemAssigned
+                principalId: 11111111-1111-1111-1111-111111111111
+                tenantId: 22222222-2222-2222-2222-222222222222
+              properties:
+                provisioningState: Succeeded
+                description: Production workflow automation project
+              systemData:
+                createdBy: user@example.com
+                createdByType: User
+                createdAt: 2026-03-01T00:00:00.000Z
+                lastModifiedBy: user@example.com
+                lastModifiedByType: User
+                lastModifiedAt: 2026-03-01T00:00:00.000Z
+AutomationProjects.listBySubscription:
+  - title: List Automation Projects by Subscription
+    since: "2026-04-01-preview"
+    id: AutomationProjects_ListBySubscription
+    request:
+      path:
+        subscriptionId: 00000000-0000-0000-0000-000000000000
+    responses:
+      200:
+        body:
+          value:
+            - id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Logic/automationProjects/myAutomationProject
+              name: myAutomationProject
+              type: Microsoft.Logic/automationProjects
+              location: eastus
+              tags:
+                environment: production
+              identity:
+                type: SystemAssigned
+                principalId: 11111111-1111-1111-1111-111111111111
+                tenantId: 22222222-2222-2222-2222-222222222222
+              properties:
+                provisioningState: Succeeded
+                description: Production workflow automation project
+              systemData:
+                createdBy: user@example.com
+                createdByType: User
+                createdAt: 2026-03-01T00:00:00.000Z
+                lastModifiedBy: user@example.com
+                lastModifiedByType: User
+                lastModifiedAt: 2026-03-01T00:00:00.000Z
