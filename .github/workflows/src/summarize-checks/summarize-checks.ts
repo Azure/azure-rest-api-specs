@@ -14,7 +14,7 @@ import type {
 
   It will trigger on:
 
-  - label addition / removal to a PR
+  - PR events (including label addition / removal), relayed by the unprivileged "Summarize Checks - Events" workflow
   - when one of a set of required workflows configured in .github/workflows/summarize-checks.yaml completes
 
   While handling the incoming trigger, it will:
