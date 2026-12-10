@@ -407,7 +407,9 @@ interface RecoveryPlanActions {
     RecoveryPlan,
     void,
     ArmResponse<Azure.ResourceManager.ErrorResponse>,
-    ServiceGroupAndRequestHeadersParameters
+    ServiceGroupAndRequestHeadersParameters,
+    LroHeaders = ArmLroLocationHeader<FinalResult = Azure.ResourceManager.ErrorResponse> &
+      Azure.Core.Foundations.RetryAfterHeader
   >;
 
   @route(ServiceGroupRoute)
@@ -429,7 +431,9 @@ interface RecoveryPlanActions {
     RecoveryPlan,
     ValidateForOperationRequest,
     ArmResponse<Azure.ResourceManager.ErrorResponse>,
-    ServiceGroupAndRequestHeadersParameters
+    ServiceGroupAndRequestHeadersParameters,
+    LroHeaders = ArmLroLocationHeader<FinalResult = Azure.ResourceManager.ErrorResponse> &
+      Azure.Core.Foundations.RetryAfterHeader
   >;
 
   @route(ServiceGroupRoute)
@@ -498,7 +502,7 @@ interface RecoveryPlanActions {
     RecoveryPlanActionBaseResponse,
     ServiceGroupAndRequestHeadersParameters,
     LroHeaders = ArmAsyncOperationHeader &
-      ArmLroLocationHeader &
+      ArmLroLocationHeader<FinalResult = RecoveryPlanActionBaseResponse> &
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
@@ -513,7 +517,7 @@ interface RecoveryPlanActions {
     ServiceGroupAndRequestHeadersParameters,
     OptionalRequestBody = true,
     LroHeaders = ArmAsyncOperationHeader &
-      ArmLroLocationHeader &
+      ArmLroLocationHeader<FinalResult = RecoveryPlanActionBaseResponse> &
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
@@ -528,7 +532,7 @@ interface RecoveryPlanActions {
     ServiceGroupAndRequestHeadersParameters,
     OptionalRequestBody = true,
     LroHeaders = ArmAsyncOperationHeader &
-      ArmLroLocationHeader &
+      ArmLroLocationHeader<FinalResult = RecoveryPlanActionBaseResponse> &
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
@@ -543,7 +547,7 @@ interface RecoveryPlanActions {
     ServiceGroupAndRequestHeadersParameters,
     OptionalRequestBody = true,
     LroHeaders = ArmAsyncOperationHeader &
-      ArmLroLocationHeader &
+      ArmLroLocationHeader<FinalResult = FetchRecoveryPointsResult> &
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
@@ -672,7 +676,9 @@ interface RecoveryJobsOld {
     RecoveryJob,
     void,
     ArmResponse<Azure.ResourceManager.ErrorResponse>,
-    ServiceGroupAndRequestHeadersParameters
+    ServiceGroupAndRequestHeadersParameters,
+    LroHeaders = ArmLroLocationHeader<FinalResult = Azure.ResourceManager.ErrorResponse> &
+      Azure.Core.Foundations.RetryAfterHeader
   >;
 
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
@@ -701,7 +707,9 @@ interface RecoveryJobsOld {
     RecoveryJob,
     void,
     ArmResponse<Azure.ResourceManager.ErrorResponse>,
-    ServiceGroupAndRequestHeadersParameters
+    ServiceGroupAndRequestHeadersParameters,
+    LroHeaders = ArmLroLocationHeader<FinalResult = Azure.ResourceManager.ErrorResponse> &
+      Azure.Core.Foundations.RetryAfterHeader
   >;
 
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
@@ -752,7 +760,9 @@ interface RecoveryJobs {
     RecoveryJob,
     RecoveryActionRequest,
     ArmResponse<Azure.ResourceManager.ErrorResponse>,
-    ServiceGroupAndRequestHeadersParameters
+    ServiceGroupAndRequestHeadersParameters,
+    LroHeaders = ArmLroLocationHeader<FinalResult = Azure.ResourceManager.ErrorResponse> &
+      Azure.Core.Foundations.RetryAfterHeader
   >;
 
   @route(ServiceGroupRoute)
@@ -763,7 +773,9 @@ interface RecoveryJobs {
     RecoveryJob,
     RecoveryActionRequest,
     ArmResponse<Azure.ResourceManager.ErrorResponse>,
-    ServiceGroupAndRequestHeadersParameters
+    ServiceGroupAndRequestHeadersParameters,
+    LroHeaders = ArmLroLocationHeader<FinalResult = Azure.ResourceManager.ErrorResponse> &
+      Azure.Core.Foundations.RetryAfterHeader
   >;
 
   @route(ServiceGroupRoute)
@@ -774,7 +786,9 @@ interface RecoveryJobs {
     RecoveryJob,
     void,
     ArmResponse<Azure.ResourceManager.ErrorResponse>,
-    ServiceGroupAndRequestHeadersParameters
+    ServiceGroupAndRequestHeadersParameters,
+    LroHeaders = ArmLroLocationHeader<FinalResult = Azure.ResourceManager.ErrorResponse> &
+      Azure.Core.Foundations.RetryAfterHeader
   >;
 }
 
