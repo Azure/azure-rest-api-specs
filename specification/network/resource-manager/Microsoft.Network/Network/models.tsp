@@ -24086,6 +24086,142 @@ model P2SVpnGatewayProperties {
    * Enable Routing Preference property for the Public IP Interface of the P2SVpnGateway.
    */
   isRoutingPreferenceInternet?: boolean;
+
+  /**
+   * The status of the current or most recently completed gateway migration.
+   */
+  @added(Versions.v2026_07_01)
+  @visibility(Lifecycle.Read)
+  migrationStatus?: P2sVpnGatewayMigrationStatus;
+}
+
+/**
+ * Migration types supported by the prepare operation.
+ */
+@added(Versions.v2026_07_01)
+union P2sVpnGatewayPrepareMigrationType {
+  /**
+   * Migrate gateway to the new Point-to-site profile configuration
+   */
+  MigrateGatewayForPointToSiteProfile: "MigrateGatewayForPointToSiteProfile",
+
+  string,
+}
+
+/**
+ * Parameters for preparing a P2S VPN gateway migration.
+ */
+@added(Versions.v2026_07_01)
+model P2sVpnGatewayMigrationParameters {
+  /**
+   * The migration type to prepare.
+   */
+  migrationType: P2sVpnGatewayPrepareMigrationType;
+}
+
+/**
+ * The state of a P2S VPN gateway migration.
+ */
+@added(Versions.v2026_07_01)
+union P2sVpnGatewayMigrationState {
+  /**
+   * No migration state is recorded.
+   */
+  None: "None",
+
+  /**
+   * The migration phase is in progress.
+   */
+  InProgress: "InProgress",
+
+  /**
+   * The migration phase completed successfully.
+   */
+  Succeeded: "Succeeded",
+
+  /**
+   * The migration phase failed.
+   */
+  Failed: "Failed",
+
+  string,
+}
+
+/**
+ * The phase of a P2S VPN gateway migration.
+ */
+@added(Versions.v2026_07_01)
+union P2sVpnGatewayMigrationPhase {
+  /**
+   * No migration phase is recorded.
+   */
+  None: "None",
+
+  /**
+   * The gateway is preparing for migration.
+   */
+  Prepare: "Prepare",
+
+  /**
+   * The gateway is executing the migration.
+   */
+  Execute: "Execute",
+
+  /**
+   * The gateway is committing the migration.
+   */
+  Commit: "Commit",
+
+  /**
+   * The gateway is aborting the migration.
+   */
+  Abort: "Abort",
+
+  string,
+}
+
+/**
+ * The migration type reported by the P2S VPN gateway.
+ */
+@added(Versions.v2026_07_01)
+union P2sVpnGatewayMigrationType {
+  /**
+   * No migration type is recorded.
+   */
+  None: "None",
+
+  /**
+   * Migrate gateway to the new Point-to-site profile configuration
+   */
+  MigrateGatewayForPointToSiteProfile: "MigrateGatewayForPointToSiteProfile",
+
+  string,
+}
+
+/**
+ * The status of the current or most recently completed P2S VPN gateway migration.
+ */
+@added(Versions.v2026_07_01)
+model P2sVpnGatewayMigrationStatus {
+  /**
+   * The state of the migration phase.
+   */
+  state?: P2sVpnGatewayMigrationState;
+
+  /**
+   * The current or most recently completed migration phase.
+   */
+  phase?: P2sVpnGatewayMigrationPhase;
+
+  /**
+   * The error message if the migration phase failed.
+   */
+  errorMessage?: string;
+
+  /**
+   * The type of migration being performed.
+   */
+  migrationType?: P2sVpnGatewayMigrationType;
 }
 
 /**

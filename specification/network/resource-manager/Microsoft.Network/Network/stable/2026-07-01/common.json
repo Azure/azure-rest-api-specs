@@ -6780,6 +6780,161 @@
         ]
       }
     },
+    "P2sVpnGatewayMigrationParameters": {
+      "type": "object",
+      "description": "Parameters for preparing a P2S VPN gateway migration.",
+      "properties": {
+        "migrationType": {
+          "$ref": "#/definitions/P2sVpnGatewayPrepareMigrationType",
+          "description": "The migration type to prepare."
+        }
+      },
+      "required": [
+        "migrationType"
+      ]
+    },
+    "P2sVpnGatewayMigrationPhase": {
+      "type": "string",
+      "description": "The phase of a P2S VPN gateway migration.",
+      "enum": [
+        "None",
+        "Prepare",
+        "Execute",
+        "Commit",
+        "Abort"
+      ],
+      "x-ms-enum": {
+        "name": "P2sVpnGatewayMigrationPhase",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "None",
+            "value": "None",
+            "description": "No migration phase is recorded."
+          },
+          {
+            "name": "Prepare",
+            "value": "Prepare",
+            "description": "The gateway is preparing for migration."
+          },
+          {
+            "name": "Execute",
+            "value": "Execute",
+            "description": "The gateway is executing the migration."
+          },
+          {
+            "name": "Commit",
+            "value": "Commit",
+            "description": "The gateway is committing the migration."
+          },
+          {
+            "name": "Abort",
+            "value": "Abort",
+            "description": "The gateway is aborting the migration."
+          }
+        ]
+      }
+    },
+    "P2sVpnGatewayMigrationState": {
+      "type": "string",
+      "description": "The state of a P2S VPN gateway migration.",
+      "enum": [
+        "None",
+        "InProgress",
+        "Succeeded",
+        "Failed"
+      ],
+      "x-ms-enum": {
+        "name": "P2sVpnGatewayMigrationState",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "None",
+            "value": "None",
+            "description": "No migration state is recorded."
+          },
+          {
+            "name": "InProgress",
+            "value": "InProgress",
+            "description": "The migration phase is in progress."
+          },
+          {
+            "name": "Succeeded",
+            "value": "Succeeded",
+            "description": "The migration phase completed successfully."
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "The migration phase failed."
+          }
+        ]
+      }
+    },
+    "P2sVpnGatewayMigrationStatus": {
+      "type": "object",
+      "description": "The status of the current or most recently completed P2S VPN gateway migration.",
+      "properties": {
+        "state": {
+          "$ref": "#/definitions/P2sVpnGatewayMigrationState",
+          "description": "The state of the migration phase."
+        },
+        "phase": {
+          "$ref": "#/definitions/P2sVpnGatewayMigrationPhase",
+          "description": "The current or most recently completed migration phase."
+        },
+        "errorMessage": {
+          "type": "string",
+          "description": "The error message if the migration phase failed."
+        },
+        "migrationType": {
+          "$ref": "#/definitions/P2sVpnGatewayMigrationType",
+          "description": "The type of migration being performed."
+        }
+      }
+    },
+    "P2sVpnGatewayMigrationType": {
+      "type": "string",
+      "description": "The migration type reported by the P2S VPN gateway.",
+      "enum": [
+        "None",
+        "MigrateGatewayForPointToSiteProfile"
+      ],
+      "x-ms-enum": {
+        "name": "P2sVpnGatewayMigrationType",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "None",
+            "value": "None",
+            "description": "No migration type is recorded."
+          },
+          {
+            "name": "MigrateGatewayForPointToSiteProfile",
+            "value": "MigrateGatewayForPointToSiteProfile",
+            "description": "Migrate gateway to the new Point-to-site profile configuration"
+          }
+        ]
+      }
+    },
+    "P2sVpnGatewayPrepareMigrationType": {
+      "type": "string",
+      "description": "Migration types supported by the prepare operation.",
+      "enum": [
+        "MigrateGatewayForPointToSiteProfile"
+      ],
+      "x-ms-enum": {
+        "name": "P2sVpnGatewayPrepareMigrationType",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "MigrateGatewayForPointToSiteProfile",
+            "value": "MigrateGatewayForPointToSiteProfile",
+            "description": "Migrate gateway to the new Point-to-site profile configuration"
+          }
+        ]
+      }
+    },
     "PacketCaptureTargetType": {
       "type": "string",
       "description": "Target type of the resource provided.",
