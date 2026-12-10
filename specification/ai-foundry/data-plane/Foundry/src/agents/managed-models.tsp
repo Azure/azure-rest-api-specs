@@ -24,7 +24,7 @@ model ManagedAgentDefinition extends AgentDefinition {
   kind: AgentKind.managed;
 
   /** A model deployment compatible with the selected harness. */
-  `model`: string;
+  `model`?: string;
 
   /** Typed harness-specific configuration. Private preview supports Microsoft Copilot. */
   harness: ManagedMicrosoftCopilotHarness;
@@ -244,10 +244,10 @@ model SessionAgentConfiguration {
   /** The configuration revision. */
   revision: int64;
 
-  ...PickProperties<
-    ManagedAgentDefinition,
-    "harness" | "model" | "instructions"
-  >;
+  /** A model deployment compatible with the selected harness. */
+  `model`: ManagedAgentDefinition.`model`::type;
+
+  ...PickProperties<ManagedAgentDefinition, "harness" | "instructions">;
 
   /** The effective reasoning settings. */
   reasoning: ManagedAgentReasoning;
