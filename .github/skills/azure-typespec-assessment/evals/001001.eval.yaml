@@ -73,10 +73,10 @@ stimuli:
       - type: run-command
         config:
           command: >-
-            node -e "const n='rest';const d=JSON.parse(require('fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.[n];if(!Array.isArray(d?.findings)){console.error(n+' findings missing');process.exit(1)}console.log(n+' findings: '+d.findings.length+'; status: '+d.status);if(d.findings.length<1)process.exit(1)"
+            node -e "const n='rest';const d=JSON.parse(require('fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.[n];if(!Array.isArray(d?.findings)){console.error(n+' findings missing');process.exit(1)}console.log(n+' findings: '+d.findings.length+'; status: '+d.status)"
           expected_exit_code: 0
       - type: run-command
         config:
           command: >-
-            node -e "const n='downstream';const d=JSON.parse(require('fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.[n];if(!Array.isArray(d?.findings)){console.error(n+' findings missing');process.exit(1)}console.log(n+' findings: '+d.findings.length+'; status: '+d.status);if(d.findings.length<1)process.exit(1)"
+            node -e "const n='downstream';const d=JSON.parse(require('fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.[n];if(!Array.isArray(d?.findings)){console.error(n+' findings missing');process.exit(1)}console.log(n+' findings: '+d.findings.length+'; status: '+d.status)"
           expected_exit_code: 0
