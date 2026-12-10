@@ -21,6 +21,12 @@ interface RadiologyInsightsClient {
   inferRadiologyInsights is AzureHealthInsights.RadiologyInsights.createJob;
 }
 
+@@clientLroResult(
+  RadiologyInsightsClient.inferRadiologyInsights,
+  AzureHealthInsights.RadiologyInsightsJob.result,
+  "java"
+);
+
 @@clientName(Fhir.R4.Extension, "Fhir_R4_Extension", "java");
 @@clientName(Fhir.R4.Extension, "Fhir_R4_Extension", "csharp");
 @@clientName(Fhir.R4.Extendible, "Fhir_R4_Extendible", "java");
