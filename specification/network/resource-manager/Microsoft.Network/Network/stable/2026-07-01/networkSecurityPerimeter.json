@@ -358,6 +358,9 @@
           }
         },
         "x-ms-examples": {
+          "Get a geo-linked Network Security Perimeter": {
+            "$ref": "./examples/NetworkSecurityPerimeterGetGeoLinked.json"
+          },
           "NetworkSecurityPerimeterGet": {
             "$ref": "./examples/NetworkSecurityPerimeterGet.json"
           }
@@ -411,6 +414,27 @@
               "$ref": "#/definitions/NetworkSecurityPerimeter"
             }
           },
+          "202": {
+            "description": "The request has been accepted for processing, but processing has not yet completed.",
+            "schema": {
+              "$ref": "#/definitions/NetworkSecurityPerimeter"
+            },
+            "headers": {
+              "Azure-AsyncOperation": {
+                "type": "string",
+                "description": "A link to the status monitor"
+              },
+              "Location": {
+                "type": "string",
+                "description": "The URL where the status of the long-running operation can be checked."
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
+            }
+          },
           "default": {
             "description": "An unexpected error response.",
             "schema": {
@@ -419,10 +443,18 @@
           }
         },
         "x-ms-examples": {
+          "Create a geo-linked Network Security Perimeter": {
+            "$ref": "./examples/NetworkSecurityPerimeterPutGeoLinked.json"
+          },
           "Put Network Security Perimeter": {
             "$ref": "./examples/NetworkSecurityPerimeterPut.json"
           }
-        }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "azure-async-operation",
+          "final-state-schema": "#/definitions/NetworkSecurityPerimeter"
+        },
+        "x-ms-long-running-operation": true
       },
       "patch": {
         "operationId": "NetworkSecurityPerimeters_Patch",
@@ -2268,6 +2300,22 @@
           "type": "string",
           "description": "perimeter guid of the network security perimeter.",
           "readOnly": true
+        },
+        "createMode": {
+          "$ref": "./common.json#/definitions/NspCreateMode",
+          "description": "The perimeter creation mode. When omitted, the createMode is set to Default. This property cannot be changed after creation.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        },
+        "remotePerimeterId": {
+          "type": "string",
+          "description": "The resource ID of the primary network security perimeter in another region for which the geo-linked perimeter is created. Required when createMode is GeoLinkedPerimeter and empty for a primary perimeter. The source/primary perimeter can itself be a geo-linked perimeter. This property cannot be changed after creation. E.g. \"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkSecurityPerimeters/{networkSecurityPerimeterName}\"",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
         }
       }
     },
