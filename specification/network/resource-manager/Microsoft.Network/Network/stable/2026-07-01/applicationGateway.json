@@ -2368,6 +2368,18 @@
           "type": "boolean",
           "description": "Whether to send Proxy Protocol header to backend servers over TCP or TLS protocols. Default value is false."
         },
+        "pickServerNameIndicationFromBackendAddress": {
+          "type": "boolean",
+          "description": "Whether to pick server name indication from the backend server name for Tls protocol. Default value is false."
+        },
+        "validateCertChainAndExpiry": {
+          "type": "boolean",
+          "description": "Verify or skip both chain and expiry validations of the certificate on the backend server. Default is set to true."
+        },
+        "validateSNI": {
+          "type": "boolean",
+          "description": "When enabled, verifies if the Common Name of the certificate provided by the backend server matches the Server Name Indication (SNI) value. Default value is true."
+        },
         "provisioningState": {
           "$ref": "./common.json#/definitions/ProvisioningState",
           "description": "The provisioning state of the backend HTTP settings resource.",
@@ -3200,6 +3212,10 @@
           "type": "string",
           "description": "Host name to send the probe to."
         },
+        "serverNameIndication": {
+          "type": "string",
+          "description": "Server name indication for TLS protocol probe."
+        },
         "path": {
           "type": "string",
           "description": "Relative path of probe. Valid path starts from '/'. Probe is sent to <Protocol>://<host>:<port><path>."
@@ -3216,6 +3232,10 @@
         "enableProbeProxyProtocolHeader": {
           "type": "boolean",
           "description": "Whether to send Proxy Protocol header along with the Health Probe over TCP or TLS protocol. Default value is false."
+        },
+        "pickServerNameIndicationFromBackendSettings": {
+          "type": "boolean",
+          "description": "Whether to pick server name indication from the backend settings for Tls protocol. Default value is true."
         },
         "match": {
           "$ref": "#/definitions/ApplicationGatewayProbeHealthResponseMatch",
@@ -3611,6 +3631,10 @@
           "type": "string",
           "description": "Host name to send the probe to."
         },
+        "serverNameIndication": {
+          "type": "string",
+          "description": "Server name indication for TLS protocol probe."
+        },
         "path": {
           "type": "string",
           "description": "Relative path of probe. Valid path starts from '/'. Probe is sent to <Protocol>://<host>:<port><path>."
@@ -3650,6 +3674,10 @@
         "enableProbeProxyProtocolHeader": {
           "type": "boolean",
           "description": "Whether to send Proxy Protocol header along with the Health Probe over TCP or TLS protocol. Default value is false."
+        },
+        "pickServerNameIndicationFromBackendSettings": {
+          "type": "boolean",
+          "description": "Whether to pick server name indication from the backend settings for Tls protocol. Default value is true."
         },
         "provisioningState": {
           "$ref": "./common.json#/definitions/ProvisioningState",
