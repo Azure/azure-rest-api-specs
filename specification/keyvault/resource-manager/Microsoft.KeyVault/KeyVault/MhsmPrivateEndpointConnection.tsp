@@ -88,7 +88,7 @@ interface MhsmPrivateEndpointConnections {
     MhsmPrivateEndpointConnection,
     Response =
       | ArmResponse<MhsmPrivateEndpointConnection>
-      | ArmDeleteAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = MhsmPrivateEndpointConnection> &
+      | ArmDeleteAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = void> &
           Azure.Core.Foundations.RetryAfterHeader>
       | ArmDeletedNoContentResponse,
     Error = CloudError
