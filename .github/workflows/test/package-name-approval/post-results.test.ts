@@ -1,55 +1,48 @@
-import { unlink } from "node:fs/promises";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import postResults, {
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import {
   buildProjectReviewSection,
   getApprovers,
+  reconcilePackageNameAnalysis,
   resolveResetApprovers,
 } from "../../src/package-name-approval/post-results.ts";
 import {
   createApproversConfig,
   loadApproversConfig,
 } from "../../src/package-name-approval/approvers.ts";
-import { execFile } from "../../../shared/src/exec.ts";
 import {
   commentOrUpdate,
+  createIssueCommentsCache,
   parseExistingComments,
   type IssueComment,
 } from "@azure-tools/github-core/comment";
+import type { WorkflowRuns } from "@azure-tools/github-core/github";
 import {
   parseProjectReviewTables,
   projectReviewMarker,
   type ProjectNamespaceResult,
   ANALYSIS_REQUIRED_MARKER,
 } from "../../src/package-name-approval/project-reviews.ts";
-import statusCheck from "../../src/package-name-approval/status-check.ts";
-import { extractInputs } from "@azure-tools/github-core/context";
-import {
-  createMockContext,
-  createMockCore,
-  createMockGithub,
-} from "@azure-tools/github-core/test/mocks";
+import { setPackageNameStatus } from "../../src/package-name-approval/status-check.ts";
+import { createMockCore, createMockGithub } from "@azure-tools/github-core/test/mocks";
 
-vi.mock("node:fs/promises", () => ({
-  writeFile: vi.fn(),
-  unlink: vi.fn(),
-}));
-vi.mock("../../../shared/src/exec.ts", () => ({ execFile: vi.fn() }));
 vi.mock("@azure-tools/github-core/comment", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@azure-tools/github-core/comment")>()),
   commentOrUpdate: vi.fn(),
   parseExistingComments: vi.fn(),
 }));
-vi.mock("@azure-tools/github-core/context", () => ({ extractInputs: vi.fn() }));
 vi.mock("../../src/package-name-approval/approvers.ts", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../../src/package-name-approval/approvers.ts")>()),
   loadApproversConfig: vi.fn(),
 }));
 
 describe("post-results", () => {
-  describe("project review publication", () => {
+  describe("reconcilePackageNameAnalysis", () => {
     let github: ReturnType<typeof createMockGithub>;
-    let context: ReturnType<typeof createMockContext>;
     let core: ReturnType<typeof createMockCore>;
+    let labels: string[];
+    let run: WorkflowRuns[number];
+    let artifactText: string | undefined;
+    const listRunArtifacts = vi.fn();
     const firstPath = "specification/ai-foundry/data-plane/Foundry/src/responses";
     const secondPath = "specification/ai-foundry/data-plane/Foundry/src/fine-tuning";
     const makeProject = (path: string, name: string): ProjectNamespaceResult => ({
@@ -74,12 +67,24 @@ describe("post-results", () => {
           ].join("\n"),
         )
         .join("\n");
-    const setArtifact = (projects: ProjectNamespaceResult[]) => {
-      vi.mocked(execFile).mockResolvedValue({
-        stdout: JSON.stringify({ projects, prNumber: 42 }),
-        stderr: "",
-      });
+    const setArtifactText = (text: string | undefined) => {
+      artifactText = text;
     };
+    const setArtifact = (projects: ProjectNamespaceResult[]) =>
+      setArtifactText(JSON.stringify({ projects, prNumber: 42 }));
+    const reconcile = () =>
+      reconcilePackageNameAnalysis({
+        github,
+        core,
+        owner: "owner",
+        repo: "repo",
+        issueNumber: 42,
+        baseRef: "main",
+        currentLabels: labels,
+        workflowRuns: [run],
+        commentsCache: createIssueCommentsCache(github, "owner", "repo", 42),
+        listRunArtifacts,
+      });
     const publishedBody = () => {
       const body = vi.mocked(commentOrUpdate).mock.lastCall?.[5];
       if (typeof body !== "string") throw new Error("Expected a published review comment");
@@ -89,55 +94,60 @@ describe("post-results", () => {
       expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
       expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
       expect(commentOrUpdate).not.toHaveBeenCalled();
-      expect(github.rest.issues.listComments).not.toHaveBeenCalled();
       expect(loadApproversConfig).not.toHaveBeenCalled();
     };
 
     beforeEach(() => {
       vi.clearAllMocks();
-      vi.stubEnv("RUNNER_TEMP", process.cwd());
       github = createMockGithub();
-      context = createMockContext();
-      context.payload = { workflow_run: { conclusion: "success" } };
       core = createMockCore();
-      vi.mocked(extractInputs).mockResolvedValue({
-        owner: "owner",
-        repo: "repo",
-        issue_number: 42,
-        head_sha: "head-sha",
-        run_id: 123,
-      });
+      labels = [
+        "package-name-dotnet-approved",
+        "package-name-python-approved",
+        "package-name-approved",
+      ];
+      run = {
+        id: 123,
+        name: "Package Name Approval - Analyze Code",
+        status: "completed",
+        conclusion: "success",
+        run_attempt: 1,
+        run_started_at: "2025-01-01T00:00:00Z",
+        updated_at: "2025-01-01T00:05:00Z",
+      } as WorkflowRuns[number];
       vi.mocked(loadApproversConfig).mockResolvedValue({
         "data-plane": { dotnet: ["reviewer"], python: ["reviewer"] },
         "management-plane": { all: ["reviewer"] },
         tier1: { "data-plane": ["dotnet", "python"] },
       });
-      github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
-        data: { artifacts: [{ id: 1 }] },
-      });
-      github.rest.pulls.get.mockResolvedValue({
-        data: {
-          labels: [
-            { name: "package-name-dotnet-approved" },
-            { name: "package-name-python-approved" },
-            { name: "package-name-approved" },
-          ],
-          base: { ref: "main" },
-          head: { sha: "head-sha" },
-        },
-      });
+      listRunArtifacts.mockImplementation(() =>
+        Promise.resolve(
+          artifactText === undefined
+            ? []
+            : [
+                {
+                  id: 1,
+                  name: "package-name-results.json",
+                  expired: false,
+                  size_in_bytes: artifactText.length,
+                  created_at: "2025-01-01T00:04:00Z",
+                },
+              ],
+        ),
+      );
+      github.rest.actions.downloadArtifact.mockImplementation(() =>
+        Promise.resolve({ data: new TextEncoder().encode(artifactText ?? "") }),
+      );
+      vi.mocked(commentOrUpdate).mockReset();
       vi.mocked(parseExistingComments).mockReset().mockReturnValue([undefined, undefined]);
-      vi.mocked(unlink).mockResolvedValue(undefined);
       setArtifact([first, second]);
     });
-
-    afterEach(() => vi.unstubAllEnvs());
 
     it.each([[first], [first, second]])(
       "uses the same publication path for project %j",
       async (...projects) => {
         setArtifact(projects);
-        await postResults({ github, context, core });
+        await expect(reconcile()).resolves.toEqual({ analysis: "complete", changed: true });
 
         expect(commentOrUpdate).toHaveBeenCalledTimes(1);
         const tables = parseProjectReviewTables(publishedBody());
@@ -151,6 +161,7 @@ describe("post-results", () => {
         expect(publishedBody().includes("### Project:")).toBe(projects.length > 1);
         expect(publishedBody()).not.toContain("**Overall:**");
         expect(publishedBody().match(/\*\*Plane:\*\*/g)).toHaveLength(1);
+        expect(publishedBody()).toContain("<!-- package-name-analysis-run:123:1 -->");
         expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
           expect.objectContaining({ name: "package-name-approved" }),
         );
@@ -187,7 +198,7 @@ describe("post-results", () => {
       };
       setArtifact(count === 1 ? [fineTuning] : [responses, fineTuning]);
 
-      await postResults({ github, context, core });
+      await reconcile();
 
       expect(publishedBody()).toMatchSnapshot();
     });
@@ -199,7 +210,7 @@ describe("post-results", () => {
       const actual = await vi.importActual<typeof import("@azure-tools/github-core/comment")>(
         "@azure-tools/github-core/comment",
       );
-      vi.mocked(parseExistingComments).mockImplementationOnce(actual.parseExistingComments);
+      vi.mocked(parseExistingComments).mockImplementation(actual.parseExistingComments);
       github.rest.issues.listComments.mockResolvedValue({
         data: [
           {
@@ -210,7 +221,7 @@ describe("post-results", () => {
         ],
       });
 
-      await postResults({ github, context, core });
+      await reconcile();
 
       expect(
         parseProjectReviewTables(publishedBody()).get(firstPath)?.get("dotnet")?.status,
@@ -218,28 +229,74 @@ describe("post-results", () => {
       expect(vi.mocked(commentOrUpdate).mock.lastCall?.[7]).toBe("github-actions[bot]");
     });
 
+    it("applies each analysis run attempt once", async () => {
+      vi.mocked(parseExistingComments).mockReturnValue([
+        1,
+        "review\n<!-- package-name-analysis-run:123:1 -->",
+      ]);
+
+      await expect(reconcile()).resolves.toEqual({ analysis: "complete", changed: false });
+
+      expect(listRunArtifacts).not.toHaveBeenCalled();
+      expectNoReviewMutations();
+    });
+
+    it("ignores artifacts uploaded by an earlier attempt of the run", async () => {
+      run = { ...run, run_attempt: 2, run_started_at: "2025-01-01T00:10:00Z" };
+      labels = ["package-name-review-required", "package-name-dotnet-pending"];
+
+      await expect(reconcile()).resolves.toEqual({ analysis: "complete", changed: true });
+
+      expect(github.rest.actions.downloadArtifact).not.toHaveBeenCalled();
+      expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
+        expect.objectContaining({ name: "package-name-review-required" }),
+      );
+    });
+
+    it.each([
+      [{ status: "in_progress", conclusion: null }, "unavailable"],
+      [{ status: "completed", conclusion: "failure" }, "failed"],
+      [{ status: "completed", conclusion: "cancelled" }, "failed"],
+    ])(
+      "does not change review state for an unfinished or failed run (%j)",
+      async (state, analysis) => {
+        run = { ...run, ...state } as WorkflowRuns[number];
+
+        await expect(reconcile()).resolves.toEqual({ analysis, changed: false });
+
+        expect(listRunArtifacts).not.toHaveBeenCalled();
+        expectNoReviewMutations();
+      },
+    );
+
+    it("reports analysis as unavailable when the analyzer did not run", async () => {
+      run = { ...run, name: "Other workflow" };
+
+      await expect(reconcile()).resolves.toEqual({ analysis: "unavailable", changed: false });
+
+      expectNoReviewMutations();
+    });
+
     it.each([
       {},
       { typespecPath: firstPath, typespecPaths: [firstPath] },
       { typespecPath: null, typespecPaths: [firstPath, secondPath] },
     ])("requires fresh analysis for a flat artifact with path metadata %j", async (paths) => {
-      vi.mocked(execFile).mockResolvedValue({
-        stdout: JSON.stringify({
+      setArtifactText(
+        JSON.stringify({
           namespacesFound: first.namespacesFound,
           isMgmt: false,
           isDataPlane: true,
           ...paths,
           prNumber: 42,
         }),
-        stderr: "",
-      });
-
-      await expect(postResults({ github, context, core })).rejects.toThrow("Update the PR branch");
-
-      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
-        expect.objectContaining({ sha: "head-sha", state: "pending" }),
       );
+
+      await expect(reconcile()).resolves.toEqual({ analysis: "complete", changed: true });
+
+      expect(core.warning).toHaveBeenCalledWith(expect.stringContaining("Invalid or outdated"));
       expect(publishedBody()).toContain(ANALYSIS_REQUIRED_MARKER);
+      expect(publishedBody()).toContain("Update the PR branch");
       expect(github.rest.issues.addLabels).toHaveBeenCalledWith(
         expect.objectContaining({ labels: ["package-name-review-required"] }),
       );
@@ -251,24 +308,47 @@ describe("post-results", () => {
       "",
       "{",
       JSON.stringify({ projects: [], prNumber: 42 }),
-      JSON.stringify({ projects: [first], prNumber: 99 }),
       JSON.stringify({ projects: [first, first], prNumber: 42 }),
       JSON.stringify({
         projects: [first, { ...second, isMgmt: true, isDataPlane: false }],
         prNumber: 42,
       }),
-    ])("keeps malformed or mismatched results pending (%s)", async (stdout) => {
-      vi.mocked(execFile).mockResolvedValue({ stdout, stderr: "" });
-      await expect(postResults({ github, context, core })).rejects.toThrow("Invalid or outdated");
-      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
-        expect.objectContaining({ state: "pending" }),
-      );
+    ])("keeps malformed or mismatched results pending (%s)", async (text) => {
+      setArtifactText(text);
+
+      await reconcile();
+
+      expect(core.warning).toHaveBeenCalledWith(expect.stringContaining("Invalid or outdated"));
       expect(publishedBody()).toContain(ANALYSIS_REQUIRED_MARKER);
       expect(github.rest.issues.addLabels).toHaveBeenCalledWith(
         expect.objectContaining({ labels: ["package-name-review-required"] }),
       );
       expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
       expect(loadApproversConfig).not.toHaveBeenCalled();
+    });
+
+    it("ignores results that belong to another PR with the same head", async () => {
+      setArtifactText(JSON.stringify({ projects: [first], prNumber: 99 }));
+
+      await expect(reconcile()).resolves.toEqual({ analysis: "unavailable", changed: false });
+
+      expectNoReviewMutations();
+    });
+
+    it.each([
+      { name: "package-name-results", expired: false },
+      { name: "package-name-results.json", expired: true },
+    ])("requires fresh analysis instead of clearing review for %j", async (artifact) => {
+      labels = ["package-name-review-required", "package-name-dotnet-pending"];
+      listRunArtifacts.mockResolvedValue([
+        { id: 2, ...artifact, size_in_bytes: 10, created_at: "2025-01-01T00:04:00Z" },
+      ]);
+
+      await expect(reconcile()).resolves.toEqual({ analysis: "complete", changed: true });
+
+      expect(github.rest.actions.downloadArtifact).not.toHaveBeenCalled();
+      expect(publishedBody()).toContain(ANALYSIS_REQUIRED_MARKER);
+      expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
     });
 
     it.each([
@@ -287,20 +367,20 @@ describe("post-results", () => {
       },
     ])("rejects artifact text that could forge approval rows", async (unsafeProject) => {
       setArtifact([unsafeProject, second]);
-      await expect(postResults({ github, context, core })).rejects.toThrow();
+
+      await reconcile();
+
       expect(publishedBody()).toContain(ANALYSIS_REQUIRED_MARKER);
       expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
       expect(loadApproversConfig).not.toHaveBeenCalled();
     });
 
-    it("keeps rejected legacy analysis blocked through label events until fresh analysis", async () => {
+    it("keeps rejected legacy analysis blocked until a fresh analysis run", async () => {
       const actual = await vi.importActual<typeof import("@azure-tools/github-core/comment")>(
         "@azure-tools/github-core/comment",
       );
       vi.mocked(parseExistingComments).mockImplementation(actual.parseExistingComments);
-      vi.mocked(commentOrUpdate)
-        .mockImplementationOnce(actual.commentOrUpdate)
-        .mockImplementationOnce(actual.commentOrUpdate);
+      vi.mocked(commentOrUpdate).mockImplementation(actual.commentOrUpdate);
       const comments: IssueComment[] = [
         {
           id: 1,
@@ -313,34 +393,41 @@ describe("post-results", () => {
         comments[0].body = body;
         return Promise.resolve();
       });
-      vi.mocked(execFile).mockResolvedValue({
-        stdout: JSON.stringify({ ...first, prNumber: 42 }),
-        stderr: "",
-      });
+      setArtifactText(JSON.stringify({ ...first, prNumber: 42 }));
 
-      await expect(postResults({ github, context, core })).rejects.toThrow("Invalid or outdated");
+      await reconcile();
       expect(comments[0].body).toContain(ANALYSIS_REQUIRED_MARKER);
-      // The live PR fixture still has only old approved labels, not review-required.
-      context.eventName = "pull_request_target";
-      github.rest.repos.createCommitStatus.mockClear();
-      await statusCheck({ github, context, core });
+
+      // Labels still show the old approvals, but the status stays pending.
+      await setPackageNameStatus({
+        github,
+        core,
+        owner: "owner",
+        repo: "repo",
+        issueNumber: 42,
+        headSha: "head-sha",
+        labels,
+        analysis: "complete",
+      });
       expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith(
         expect.objectContaining({ state: "pending", sha: "head-sha" }),
       );
 
+      // Rerunning the same attempt does not reprocess it.
+      await expect(reconcile()).resolves.toEqual({ analysis: "complete", changed: false });
+
+      run = { ...run, id: 456 };
       setArtifact([first, second]);
-      github.rest.issues.listComments.mockClear();
-      await postResults({ github, context, core });
+      await reconcile();
       expect(comments[0].body).not.toContain(ANALYSIS_REQUIRED_MARKER);
       const tables = parseProjectReviewTables(comments[0].body ?? "");
       expect(tables.get(firstPath)?.get("dotnet")?.status).toContain("Pending");
       expect(tables.get(secondPath)?.get("dotnet")?.status).toContain("Pending");
-      expect(github.rest.issues.listComments).toHaveBeenCalledTimes(1);
     });
 
     it("keeps an existing project's approvals when a new project is added", async () => {
       vi.mocked(parseExistingComments).mockReturnValue([1, previousBody([first])]);
-      await postResults({ github, context, core });
+      await reconcile();
       const tables = parseProjectReviewTables(publishedBody());
       expect(tables.get(firstPath)?.get("dotnet")?.status).toContain("Approved");
       expect(tables.get(firstPath)?.get("python")?.status).toContain("Approved");
@@ -357,7 +444,7 @@ describe("post-results", () => {
         previousBody([first]).replace(projectReviewMarker(firstPath), ""),
       ]);
       setArtifact([first]);
-      await postResults({ github, context, core });
+      await reconcile();
       const table = parseProjectReviewTables(publishedBody()).get(firstPath);
       expect(table?.get("dotnet")?.status).toContain("Pending");
       expect(table?.get("python")?.status).toContain("Pending");
@@ -369,15 +456,9 @@ describe("post-results", () => {
 
     it("removes obsolete labels without disturbing reordered approved projects", async () => {
       vi.mocked(parseExistingComments).mockReturnValue([1, previousBody([first, second])]);
-      github.rest.pulls.get.mockResolvedValue({
-        data: {
-          labels: [{ name: "package-name-rust-pending" }, { name: "Mgmt" }],
-          base: { ref: "main" },
-          head: { sha: "head-sha" },
-        },
-      });
+      labels = ["package-name-rust-pending", "Mgmt"];
       setArtifact([second, first]);
-      await postResults({ github, context, core });
+      await reconcile();
       expect(github.rest.issues.addLabels).toHaveBeenCalledWith(
         expect.objectContaining({ labels: ["package-name-approved"] }),
       );
@@ -394,7 +475,7 @@ describe("post-results", () => {
     it("resets only the renamed proposal's project, including naming alignment", async () => {
       vi.mocked(parseExistingComments).mockReturnValue([1, previousBody([first, second])]);
       setArtifact([{ ...first, namespacesFound: { dotnet: "Azure.AI.NewResponses" } }, second]);
-      await postResults({ github, context, core });
+      await reconcile();
       const tables = parseProjectReviewTables(publishedBody());
       expect(tables.get(firstPath)?.get("dotnet")?.status).toContain("Pending");
       expect(tables.get(firstPath)?.get("python")?.status).toContain("Pending");
@@ -406,7 +487,7 @@ describe("post-results", () => {
     it("does not copy a removed project's approval when returning to one table", async () => {
       vi.mocked(parseExistingComments).mockReturnValue([1, previousBody([first])]);
       setArtifact([second]);
-      await postResults({ github, context, core });
+      await reconcile();
       const tables = parseProjectReviewTables(publishedBody());
       expect([...tables.keys()]).toEqual([secondPath]);
       expect(tables.get(secondPath)?.get("dotnet")?.status).toContain("Pending");
@@ -415,32 +496,13 @@ describe("post-results", () => {
     it("preserves the retained project's approval when another project is removed", async () => {
       vi.mocked(parseExistingComments).mockReturnValue([1, previousBody([first, second])]);
       setArtifact([second]);
-      await postResults({ github, context, core });
+      await reconcile();
       expect(
         parseProjectReviewTables(publishedBody()).get(secondPath)?.get("python")?.status,
       ).toContain("Approved");
       expect(github.rest.issues.addLabels).not.toHaveBeenCalledWith(
         expect.objectContaining({ labels: ["package-name-python-pending"] }),
       );
-    });
-
-    it("ignores stale analysis before parsing old artifacts or changing review state", async () => {
-      vi.mocked(execFile).mockResolvedValue({ stdout: "{}", stderr: "" });
-      github.rest.pulls.get.mockResolvedValue({
-        data: { head: { sha: "new-head" }, labels: [], base: { ref: "main" } },
-      });
-      await postResults({ github, context, core });
-      expectNoReviewMutations();
-      expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
-    });
-
-    it("does not clear review state when failed analysis has no artifact", async () => {
-      context.payload = { workflow_run: { conclusion: "failure" } };
-      github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({ data: { artifacts: [] } });
-      await postResults({ github, context, core });
-      expectNoReviewMutations();
-      expect(github.rest.pulls.get).not.toHaveBeenCalled();
-      expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
     });
 
     it("clears stale review labels after successful analysis finds no proposals", async () => {
@@ -462,27 +524,31 @@ describe("post-results", () => {
           },
         ],
       });
-      github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({ data: { artifacts: [] } });
-      github.rest.pulls.get.mockResolvedValue({
-        data: {
-          labels: [{ name: "package-name-review-required" }, { name: "Mgmt" }],
-          head: { sha: "head-sha" },
-        },
-      });
-      await postResults({ github, context, core });
+      setArtifactText(undefined);
+      labels = ["package-name-review-required", "Mgmt"];
+
+      await expect(reconcile()).resolves.toEqual({ analysis: "complete", changed: true });
+
       expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
         expect.objectContaining({ name: "package-name-review-required" }),
       );
       expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
         expect.objectContaining({ name: "Mgmt" }),
       );
-      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
-        expect.objectContaining({ state: "success" }),
-      );
       expect(github.rest.issues.deleteComment).toHaveBeenCalledExactlyOnceWith(
         expect.objectContaining({ comment_id: 4 }),
       );
       expect(loadApproversConfig).not.toHaveBeenCalled();
+    });
+
+    it("does nothing when successful analysis finds no proposals on an unreviewed PR", async () => {
+      setArtifactText(undefined);
+      labels = [];
+
+      await expect(reconcile()).resolves.toEqual({ analysis: "complete", changed: false });
+
+      expectNoReviewMutations();
+      expect(github.rest.issues.deleteComment).not.toHaveBeenCalled();
     });
   });
 

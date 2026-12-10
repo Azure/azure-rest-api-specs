@@ -1,16 +1,17 @@
 import { renderMarkdownDoc } from "@azure-tools/specs-shared/markdown";
-import { unlink, writeFile } from "node:fs/promises";
-import { join } from "node:path";
 import type { z } from "zod";
-import { execFile } from "../../../shared/src/exec.ts";
-import { PER_PAGE_MAX } from "../../../shared/src/github.ts";
-import { commentOrUpdate, createIssueCommentsCache } from "@azure-tools/github-core/comment";
-import { extractInputs } from "@azure-tools/github-core/context";
-import type { Core, GitHub, GitHubScriptArgs } from "@azure-tools/github-core/github";
+import { CheckConclusion, CheckStatus, PER_PAGE_MAX } from "../../../shared/src/github.ts";
+import {
+  readResponseBytesWithLimit,
+  type RunArtifactMetadata,
+} from "@azure-tools/github-core/artifacts";
+import { commentOrUpdate, type IssueCommentsCache } from "@azure-tools/github-core/comment";
+import type { Core, GitHub, WorkflowRuns } from "@azure-tools/github-core/github";
 import { loadApproversConfig } from "./approvers.ts";
 import { buildApprovalResetComment } from "../label-policy-comments.ts";
 import { ALLOWED_BOT_LOGINS } from "./policy.ts";
 import { removeLabelIfPresent } from "@azure-tools/github-core/label";
+import { findLatestWorkflowRun } from "../set-status.ts";
 import {
   FormatValidationResultSchema,
   PackageNameResultsSchema,
@@ -24,55 +25,80 @@ import {
   type ReviewRow,
 } from "./project-reviews.ts";
 
-async function downloadNamespaceResults(
+export const PACKAGE_NAME_ANALYSIS_WORKFLOW_NAME = "Package Name Approval - Analyze Code";
+export const PACKAGE_NAME_RESULTS_ARTIFACT_NAME = "package-name-results.json";
+// Zipped artifact uploaded by analyzer runs that predate single-file results.
+const LEGACY_RESULTS_ARTIFACT_NAME = "package-name-results";
+const MAX_RESULTS_BYTES = 4 * 1024 * 1024;
+
+/** Whether this head has usable analysis: complete, failed, or not (yet) available. */
+export type PackageNameAnalysis = "complete" | "failed" | "unavailable";
+
+type AnalysisRun = WorkflowRuns[number];
+
+/** Records which analyzer run attempt the review comment reflects, so it is applied once. */
+function analysisRunMarker(run: AnalysisRun): string {
+  return `<!-- package-name-analysis-run:${run.id}:${run.run_attempt ?? 1} -->`;
+}
+
+type PackageNameResultsDownload =
+  | { kind: "none" }
+  | { kind: "outdated"; reason: string }
+  | { kind: "results"; text: string };
+
+/**
+ * Download the single-file results artifact uploaded by this run attempt. Artifacts from earlier
+ * attempts of the same run are ignored. Legacy or expired results are reported as outdated, so
+ * they are never mistaken for an analysis that found no package-name changes.
+ */
+async function downloadPackageNameResults(
   github: GitHub,
-  core: Core,
   owner: string,
   repo: string,
-  runId: number,
-): Promise<string | null> {
-  const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
-    owner,
-    repo,
-    run_id: runId,
-    name: "package-name-results",
-    per_page: PER_PAGE_MAX,
-  });
-
-  const artifact = artifacts.sort((left, right) => {
-    const leftTime = new Date(left.updated_at ?? 0).getTime();
-    const rightTime = new Date(right.updated_at ?? 0).getTime();
-    return rightTime - leftTime;
-  })[0];
-
-  if (!artifact) {
-    core.info(
-      `No package-name-results artifact found for run ${runId} (PR likely has no tspconfig changes)`,
+  run: AnalysisRun,
+  listRunArtifacts: (runId: number) => Promise<ReadonlyArray<RunArtifactMetadata>>,
+): Promise<PackageNameResultsDownload> {
+  const startedAt = Date.parse(run.run_started_at ?? "");
+  const artifact = (await listRunArtifacts(run.id))
+    .filter(
+      (item) =>
+        (item.name === PACKAGE_NAME_RESULTS_ARTIFACT_NAME ||
+          item.name === LEGACY_RESULTS_ARTIFACT_NAME) &&
+        (Number.isNaN(startedAt) || Date.parse(item.created_at ?? "") >= startedAt),
+    )
+    .sort((left, right) => (right.id ?? 0) - (left.id ?? 0))[0];
+  if (!artifact?.id) return { kind: "none" };
+  if (artifact.name === LEGACY_RESULTS_ARTIFACT_NAME) {
+    return { kind: "outdated", reason: "results use the legacy artifact format" };
+  }
+  if (artifact.expired) {
+    return { kind: "outdated", reason: `results artifact ${artifact.id} has expired` };
+  }
+  if ((artifact.size_in_bytes ?? 0) > MAX_RESULTS_BYTES) {
+    throw new Error(
+      `Package-name results artifact ${artifact.id} exceeds ${MAX_RESULTS_BYTES} bytes`,
     );
-    return null;
   }
 
   const download = await github.rest.actions.downloadArtifact({
     owner,
     repo,
     artifact_id: artifact.id,
+    // The REST API uses "zip" even for single-file (archive: false) artifacts.
     archive_format: "zip",
+    request: { parseSuccessResponseBody: false },
   });
-
-  const runnerTemp = process.env.RUNNER_TEMP;
-  if (!runnerTemp) {
-    throw new Error("RUNNER_TEMP environment variable is required");
+  const data: unknown = download.data;
+  const bytes =
+    data instanceof ReadableStream
+      ? await readResponseBytesWithLimit(new Response(data), MAX_RESULTS_BYTES)
+      : data instanceof ArrayBuffer || data instanceof Uint8Array
+        ? new Uint8Array(data)
+        : undefined;
+  if (!bytes || bytes.byteLength > MAX_RESULTS_BYTES) {
+    throw new Error(`Unexpected or oversized download for artifact ${artifact.id}`);
   }
-  const zipPath = join(runnerTemp, `package-name-results-${runId}.zip`);
-  const zipBuffer = Buffer.from(new Uint8Array(download.data as ArrayBuffer));
-  await writeFile(zipPath, zipBuffer);
-
-  try {
-    const { stdout } = await execFile("unzip", ["-p", zipPath, "package-name-results.json"]);
-    return stdout;
-  } finally {
-    await unlink(zipPath).catch(() => undefined);
-  }
+  return { kind: "results", text: new TextDecoder("utf-8", { fatal: true }).decode(bytes) };
 }
 
 export function getApprovers(
@@ -268,6 +294,9 @@ async function postProjectResults({
   existingLabels,
   approversConfig,
   baseRef,
+  commentsCache,
+  existingBody,
+  runMarker,
 }: {
   github: GitHub;
   core: Core;
@@ -278,9 +307,10 @@ async function postProjectResults({
   existingLabels: string[];
   approversConfig: import("./approvers.ts").ApproversConfig;
   baseRef: string;
+  commentsCache: IssueCommentsCache;
+  existingBody: string | undefined;
+  runMarker: string;
 }): Promise<void> {
-  const commentsCache = createIssueCommentsCache(github, owner, repo, issueNumber);
-  const { body: existingBody } = getReviewComment(await commentsCache.get());
   const previous = parseProjectReviewTables(existingBody ?? "");
   if (previous.size === 0 && existingBody) {
     core.info("Previous review has no project identifiers; requiring fresh project approvals");
@@ -344,6 +374,7 @@ async function postProjectResults({
       `_Process: [.github/workflows/src/package-name-approval/PACKAGE-NAME-REVIEW-PROCESS.md](../blob/${baseRef}/.github/workflows/src/package-name-approval/PACKAGE-NAME-REVIEW-PROCESS.md)_`,
       "_Package names extracted via tsp compile with typespec-metadata emitter_",
     ].join("\n"),
+    runMarker,
   ]);
   // Resolve reset actors before removing the labels that identify their approvals.
   const approvers = await resolveResetApprovers(github, owner, repo, issueNumber, resets);
@@ -383,152 +414,122 @@ async function postProjectResults({
   }
 }
 
-export default async function postResults({ github, context, core }: GitHubScriptArgs) {
-  const { owner, repo, issue_number, run_id, head_sha } = await extractInputs(
-    github,
-    context,
-    core,
-  );
-  const artifact = await downloadNamespaceResults(github, core, owner, repo, run_id);
-
-  if (artifact === null) {
-    core.info("No package name results to process");
-
-    // Only clean up labels if the code workflow completed successfully (meaning no package
-    // name changes were found). A missing artifact from a failed workflow run does NOT mean
-    // config was reverted — it could be a compilation or detection failure.
-    // The conclusion is available directly from the workflow_run event payload.
-    const workflowConclusion = (
-      context.payload as {
-        workflow_run?: {
-          conclusion?: string;
-        };
-      }
-    ).workflow_run?.conclusion;
-    if (workflowConclusion !== "success") {
-      core.info(
-        `Code workflow run ${run_id} concluded with "${workflowConclusion}", skipping cleanup`,
-      );
-      return;
-    }
-
-    // Clean up if package-name labels were previously applied but config was reverted.
-    // Without this, removing package name entries from tspconfig leaves stale pending
-    // labels and a blocking status check.
-    const { data: pr } = await github.rest.pulls.get({
-      owner,
-      repo,
-      pull_number: issue_number,
-    });
-    if (pr.head.sha !== head_sha) {
-      core.warning(`Ignoring stale package-name results from run ${run_id}`);
-      return;
-    }
-    const existingLabels = pr.labels.map((label: { name?: string }) => label.name ?? "");
-
-    if (existingLabels.includes("package-name-review-required")) {
-      core.info("Cleaning up stale package-name labels (config was reverted)");
-      const packageNameLabels = existingLabels.filter((l) => l.startsWith("package-name-"));
-      for (const label of packageNameLabels) {
-        await removeLabelIfPresent(github, owner, repo, issue_number, label);
-      }
-      // The tspconfig was removed, so this is no longer a package PR. Clear the stale
-      // add-only "Mgmt" label here too, since the results-based reconcile below is
-      // skipped on the no-artifact path (#46785).
-      await removeLabelIfPresent(github, owner, repo, issue_number, "Mgmt");
-
-      // Update status check to success
-      await github.rest.repos.createCommitStatus({
-        owner,
-        repo,
-        sha: pr.head.sha,
-        state: "success",
-        context: "Package Name Approval",
-        description: "No package name review required (config reverted)",
-      });
-
-      // Delete the bot comment — configuration was reverted, table is no longer relevant
-      const comments = await github.paginate(github.rest.issues.listComments, {
-        owner,
-        repo,
-        issue_number,
-        per_page: PER_PAGE_MAX,
-      });
-      const botComment = getReviewComment(comments);
-      if (botComment.id !== undefined) {
-        await github.rest.issues.deleteComment({ owner, repo, comment_id: botComment.id });
-      }
-    }
-    return;
+/**
+ * Applies the latest package-name analysis for `headSha` to the review comment and labels.
+ * Each analyzer run attempt is applied once; later Summarize Checks runs on the same head reuse
+ * the recorded result. The caller publishes the commit status from the returned state.
+ */
+export async function reconcilePackageNameAnalysis({
+  github,
+  core,
+  owner,
+  repo,
+  issueNumber,
+  baseRef,
+  currentLabels,
+  workflowRuns,
+  commentsCache,
+  listRunArtifacts,
+}: {
+  github: GitHub;
+  core: Core;
+  owner: string;
+  repo: string;
+  issueNumber: number;
+  baseRef: string;
+  currentLabels: string[];
+  workflowRuns: WorkflowRuns;
+  commentsCache: IssueCommentsCache;
+  listRunArtifacts: (runId: number) => Promise<ReadonlyArray<RunArtifactMetadata>>;
+}): Promise<{ analysis: PackageNameAnalysis; changed: boolean }> {
+  const run = findLatestWorkflowRun(workflowRuns, PACKAGE_NAME_ANALYSIS_WORKFLOW_NAME);
+  if (!run || run.status !== CheckStatus.COMPLETED) {
+    return { analysis: "unavailable", changed: false };
+  }
+  if (run.conclusion !== CheckConclusion.SUCCESS) {
+    core.warning(`Package-name analysis run ${run.id} concluded with "${run.conclusion}"`);
+    return { analysis: "failed", changed: false };
   }
 
-  const { data: pr } = await github.rest.pulls.get({
-    owner,
-    repo,
-    pull_number: issue_number,
-  });
-  if (pr.head.sha !== head_sha) {
-    core.warning(`Ignoring stale package-name results from run ${run_id}`);
-    return;
+  const runMarker = analysisRunMarker(run);
+  const review = getReviewComment(await commentsCache.get());
+  if (review.body?.split("\n").includes(runMarker)) {
+    return { analysis: "complete", changed: false };
+  }
+
+  const download = await downloadPackageNameResults(github, owner, repo, run, listRunArtifacts);
+  if (download.kind === "none") {
+    // Successful analysis without results means the PR no longer changes package names.
+    if (!currentLabels.includes("package-name-review-required")) {
+      return { analysis: "complete", changed: false };
+    }
+    core.info("Cleaning up stale package-name labels (config was reverted)");
+    for (const label of currentLabels.filter((name) => name.startsWith("package-name-"))) {
+      await removeLabelIfPresent(github, owner, repo, issueNumber, label);
+    }
+    // The add-only "Mgmt" label is only reconciled from results, so clear it here too (#46785).
+    await removeLabelIfPresent(github, owner, repo, issueNumber, "Mgmt");
+    if (review.id !== undefined) {
+      await github.rest.issues.deleteComment({ owner, repo, comment_id: review.id });
+    }
+    return { analysis: "complete", changed: true };
   }
 
   let results: z.infer<typeof PackageNameResultsSchema>;
   try {
-    results = PackageNameResultsSchema.parse(JSON.parse(artifact));
-    if (results.prNumber !== issue_number) {
-      throw new Error("Package-name results belong to a different pull request");
-    }
+    if (download.kind === "outdated") throw new Error(download.reason);
+    results = PackageNameResultsSchema.parse(JSON.parse(download.text));
   } catch (error) {
     // Old flat artifacts may have lost projects through name overwrites; do not infer them.
-    // Keep approval blocked until analysis with the current producer supplies project identity.
-    await github.rest.repos.createCommitStatus({
-      owner,
-      repo,
-      sha: head_sha,
-      state: "pending",
-      context: "Package Name Approval",
-      description: "Package-name results invalid or outdated; update branch from main",
-    });
-    // A commit status alone can be overwritten by later label events. Persist the block
-    // in the review comment until current-head analysis replaces it or confirms a revert.
+    // Persist the block in the review comment until current-head analysis replaces it.
+    core.warning(
+      `Invalid or outdated package-name results in run ${run.id}: ${error instanceof Error ? error.message : String(error)}`,
+    );
     await commentOrUpdate(
       github,
       core,
       owner,
       repo,
-      issue_number,
+      issueNumber,
       renderMarkdownDoc([
         "## Package Name Review Required",
         "Package-name analysis is invalid or outdated. Update the PR branch from main to run fresh analysis before approving package names.",
         ANALYSIS_REQUIRED_MARKER,
+        runMarker,
       ]),
       "package-name-review-bot",
       REVIEW_COMMENT_AUTHOR,
+      { commentsCache },
     );
-    if (!pr.labels.some((label) => label.name === "package-name-review-required")) {
+    if (!currentLabels.includes("package-name-review-required")) {
       await github.rest.issues.addLabels({
         owner,
         repo,
-        issue_number,
+        issue_number: issueNumber,
         labels: ["package-name-review-required"],
       });
     }
-    throw new Error(
-      "Invalid or outdated package-name results. Update the PR branch from main to run fresh package-name analysis.",
-      { cause: error },
-    );
+    return { analysis: "complete", changed: true };
+  }
+  if (results.prNumber !== issueNumber) {
+    // Another PR with the same head SHA can own the latest analyzer run; it says nothing here.
+    core.warning(`Package-name analysis run ${run.id} belongs to PR #${results.prNumber}`);
+    return { analysis: "unavailable", changed: false };
   }
 
-  const approversConfig = await loadApproversConfig();
   await postProjectResults({
     github,
     core,
     owner,
     repo,
-    issueNumber: issue_number,
+    issueNumber,
     projects: results.projects,
-    existingLabels: pr.labels.map((label: { name?: string }) => label.name ?? ""),
-    approversConfig,
-    baseRef: pr.base.ref,
+    existingLabels: currentLabels,
+    approversConfig: await loadApproversConfig(),
+    baseRef,
+    commentsCache,
+    existingBody: review.body,
+    runMarker,
   });
+  return { analysis: "complete", changed: true };
 }

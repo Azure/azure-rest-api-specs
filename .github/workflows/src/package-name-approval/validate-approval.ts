@@ -183,7 +183,7 @@ async function handleLabeled({
   const botComment = getReviewComment(comments);
   if (botComment.body?.split("\n").includes(ANALYSIS_REQUIRED_MARKER)) {
     core.warning("Fresh package-name analysis is required before accepting approvals");
-    return;
+    return false;
   }
 
   core.info(`Approving languages: ${langsToApprove.join(", ")} by ${actor}`);

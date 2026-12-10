@@ -6,7 +6,9 @@ vi.mock("yaml", () => ({ parse: vi.fn() }));
 
 import { readFile } from "node:fs/promises";
 import { parse } from "yaml";
-import { reconcilePackageNameLabels } from "../../src/package-name-approval/reconcile-labels.ts";
+import type { WorkflowRuns } from "@azure-tools/github-core/github";
+import { createIssueCommentsCache } from "@azure-tools/github-core/comment";
+import { reconcilePackageNameReview } from "../../src/package-name-approval/reconcile-labels.ts";
 
 const protectedLabelsYaml = {
   "global-approvers": ["global-admin1"],
@@ -42,7 +44,7 @@ const unlabeled = (name: string, login: string): LabelEvent => ({
 });
 const bot = "github-actions[bot]";
 
-describe("reconcilePackageNameLabels", () => {
+describe("reconcilePackageNameReview", () => {
   let github: ReturnType<typeof createMockGithub>;
   let core: ReturnType<typeof createMockCore>;
   let labels: Set<string>;
@@ -61,16 +63,33 @@ describe("reconcilePackageNameLabels", () => {
     });
   }
 
-  function run() {
-    return reconcilePackageNameLabels({
+  function run(workflowRuns?: WorkflowRuns) {
+    return reconcilePackageNameReview({
       github,
       core,
       owner: "owner",
       repo: "repo",
       issueNumber: 42,
       headSha: "a".repeat(40),
+      baseRef: "main",
       currentLabels: [...labels],
+      workflowRuns,
+      commentsCache: createIssueCommentsCache(github, "owner", "repo", 42),
+      listRunArtifacts: () => Promise.resolve([]),
     });
+  }
+
+  function analysisRun(conclusion: string): WorkflowRuns {
+    return [
+      {
+        id: 7,
+        name: "Package Name Approval - Analyze Code",
+        status: "completed",
+        conclusion,
+        run_attempt: 1,
+        updated_at: "2025-01-01T00:00:00Z",
+      } as WorkflowRuns[number],
+    ];
   }
 
   function lastStatus() {
@@ -256,5 +275,33 @@ describe("reconcilePackageNameLabels", () => {
 
     await expect(run()).rejects.toThrow("actor is unavailable");
     expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
+  });
+
+  it("creates the first status once analysis for the head is complete", async () => {
+    setup(["data-plane"], []);
+    github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
+      data: { statuses: [], total_count: 0 },
+    });
+
+    await run(analysisRun("success"));
+
+    expect(lastStatus()).toMatchObject({
+      state: "success",
+      description: "No package name review required",
+    });
+  });
+
+  it("keeps approved labels pending when analysis failed", async () => {
+    setup(
+      ["data-plane", "package-name-review-required", "package-name-approved"],
+      [labeled("package-name-review-required", bot), labeled("package-name-approved", bot)],
+    );
+
+    await run(analysisRun("failure"));
+
+    expect(lastStatus()).toMatchObject({
+      state: "pending",
+      description: "Package name analysis must succeed before approval",
+    });
   });
 });

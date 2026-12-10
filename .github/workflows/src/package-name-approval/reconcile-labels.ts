@@ -1,4 +1,6 @@
-import type { Core, GitHub } from "@azure-tools/github-core/github";
+import type { RunArtifactMetadata } from "@azure-tools/github-core/artifacts";
+import type { IssueCommentsCache } from "@azure-tools/github-core/comment";
+import type { Core, GitHub, WorkflowRuns } from "@azure-tools/github-core/github";
 import { PER_PAGE_MAX } from "../../../shared/src/github.ts";
 import {
   ALLOWED_BOT_LOGINS,
@@ -7,6 +9,7 @@ import {
   type PackageNamePolicy,
 } from "./policy.ts";
 import { setPackageNameStatus } from "./status-check.ts";
+import { reconcilePackageNameAnalysis, type PackageNameAnalysis } from "./post-results.ts";
 import { validateLabelChange } from "./validate-approval.ts";
 
 const PREFIX = "package-name-";
@@ -108,25 +111,23 @@ function isSettledApproval(
  * For each package-name label, the latest labeled/unlabeled event decides: changes by a trusted
  * bot stand, and others are validated against the approver policy. Removals are handled before
  * approvals, so an unauthorized pending-label removal is restored before an approval can consume
- * it. The existing "Package Name Approval" status for the head is then corrected if needed.
+ * it. Returns undefined when the PR has no package-name labels or label history.
  */
-export async function reconcilePackageNameLabels({
+async function reconcilePackageNameLabels({
   github,
   core,
   owner,
   repo,
   issueNumber,
-  headSha,
   currentLabels,
 }: PullRequestTarget & {
   core: Core;
-  headSha: string;
   currentLabels: string[];
-}): Promise<string[]> {
+}): Promise<string[] | undefined> {
   const target = { github, owner, repo, issueNumber };
   const history = await getLatestLabelChanges(target, currentLabels);
   if (history.length === 0 && !currentLabels.some((label) => label.startsWith(PREFIX))) {
-    return currentLabels;
+    return undefined;
   }
 
   const changes = history.filter(({ actor }) => !ALLOWED_BOT_LOGINS.includes(actor));
@@ -155,16 +156,57 @@ export async function reconcilePackageNameLabels({
     });
     if (changed) labels = await listLabels(target);
   }
+  return labels;
+}
 
-  await setPackageNameStatus({
-    github,
-    core,
-    owner,
-    repo,
-    issueNumber,
-    headSha,
-    labels,
-    updateExistingOnly: true,
-  });
+/**
+ * Reconciles package-name review for `headSha` inside Summarize Checks: applies the head's
+ * analysis results, enforces approval policy on label changes, then publishes the
+ * "Package Name Approval" status. Without `workflowRuns`, analysis is treated as unavailable.
+ * Throws if the label history cannot be trusted, so no status is published from stale data.
+ */
+export async function reconcilePackageNameReview({
+  github,
+  core,
+  owner,
+  repo,
+  issueNumber,
+  headSha,
+  baseRef,
+  currentLabels,
+  workflowRuns,
+  commentsCache,
+  listRunArtifacts,
+}: PullRequestTarget & {
+  core: Core;
+  headSha: string;
+  baseRef: string;
+  currentLabels: string[];
+  workflowRuns: WorkflowRuns | undefined;
+  commentsCache: IssueCommentsCache;
+  listRunArtifacts: (runId: number) => Promise<ReadonlyArray<RunArtifactMetadata>>;
+}): Promise<string[]> {
+  const target = { github, owner, repo, issueNumber };
+  let analysis: PackageNameAnalysis = "unavailable";
+  let labels = currentLabels;
+  if (workflowRuns) {
+    const result = await reconcilePackageNameAnalysis({
+      ...target,
+      core,
+      baseRef,
+      currentLabels,
+      workflowRuns,
+      commentsCache,
+      listRunArtifacts,
+    });
+    analysis = result.analysis;
+    if (result.changed) labels = await listLabels(target);
+  }
+
+  const reconciled = await reconcilePackageNameLabels({ ...target, core, currentLabels: labels });
+  if (!reconciled && analysis === "unavailable") return labels;
+  labels = reconciled ?? labels;
+
+  await setPackageNameStatus({ ...target, core, headSha, labels, analysis });
   return labels;
 }
