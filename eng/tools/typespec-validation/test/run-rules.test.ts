@@ -27,6 +27,61 @@ afterEach(() => {
 });
 
 describe("runRules", function () {
+  const suppress = (rule: string, paths = ["."]) => ({
+    tool: "TypeSpecValidation",
+    paths,
+    rules: [rule],
+    reason: "legacy",
+    source: { path: "/test/suppressions.yaml", line: 2, column: 3 },
+  });
+
+  it("fails on suppressions that no longer hide a failure", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const rules = [
+      createRule("Fixed", { success: true }, { suppressable: true }),
+      createRule("Needed", { success: false }, { suppressable: true }),
+    ];
+    const result = await runRules(
+      rules,
+      "/test",
+      rules.map((rule) => suppress(rule.name)),
+      defaultLogger,
+      { fix: true, checkUnusedSuppressions: true },
+    );
+    expect(result.success).toBe(false);
+    expect(result.failed).toEqual(["Fixed"]);
+    expect(result.suppressed).toEqual(["Needed"]);
+    expect(rules[0].executeFn).toHaveBeenCalledWith("/test", defaultLogger, {
+      fix: false,
+      checkUnusedSuppressions: true,
+    });
+    expect(error).toHaveBeenCalledExactlyOnceWith(expect.stringContaining("unused-suppression"));
+  });
+
+  it("keeps the suppression and warns when the audit throws", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const rule = createRule("Unavailable", { success: true }, { suppressable: true });
+    rule.executeFn.mockRejectedValue(new Error("Cannot read configuration"));
+    const result = await runRules([rule], "/test", [suppress(rule.name)], defaultLogger, {
+      checkUnusedSuppressions: true,
+    });
+    expect(result.success).toBe(true);
+    expect(result.suppressed).toEqual(["Unavailable"]);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("suppression-audit-incomplete"));
+  });
+
+  it("warns instead of auditing suppressions shared across projects", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const rule = createRule("Shared", { success: true }, { suppressable: true });
+    const result = await runRules([rule], "/test", [suppress(rule.name, ["*"])], defaultLogger, {
+      checkUnusedSuppressions: true,
+    });
+    expect(result.success).toBe(true);
+    expect(rule.executeFn).not.toHaveBeenCalled();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("suppression-audit-skipped-shared"));
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("Split it into project-specific"));
+  });
+
   it("forwards fix mode while still running validation-only rules", async () => {
     const fixable = createRule("Fixable", { success: true });
     const validationOnly = createRule("ValidationOnly", { success: true });

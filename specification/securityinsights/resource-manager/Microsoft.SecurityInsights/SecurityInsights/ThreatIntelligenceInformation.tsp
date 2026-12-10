@@ -111,6 +111,7 @@ interface ThreatIntelligenceInformationOperations {
   /**
    * Append tags to a threat intelligence indicator.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published ThreatIntelligenceIndicator_AppendTags POST response is HTTP 200 without a body."
   @tag("ThreatIntelligence")
   appendTags is Extension.ActionSync<
     OperationalInsights,
