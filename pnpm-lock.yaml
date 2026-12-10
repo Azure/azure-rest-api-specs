@@ -355,7 +355,7 @@ catalogs:
       version: 4.80.1
     minimatch:
       specifier: ^11.0.9
-      version: 11.0.9
+      version: 11.0.10
     oav:
       specifier: 4.0.4
       version: 4.0.4
@@ -595,7 +595,7 @@ importers:
         version: 18.3.0
       minimatch:
         specifier: 'catalog:'
-        version: 11.0.9
+        version: 11.0.10
       pathe:
         specifier: 'catalog:'
         version: 2.0.3
@@ -751,9 +751,15 @@ importers:
       '@azure-tools/specs-shared':
         specifier: workspace:*
         version: link:../../shared
+      '@typespec/compiler':
+        specifier: 'catalog:'
+        version: 1.18.0(@types/node@26.6.11)
       fflate:
         specifier: 'catalog:'
         version: 0.8.3
+      yaml:
+        specifier: 'catalog:'
+        version: 2.9.1
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -781,7 +787,7 @@ importers:
         version: 18.0.0
       '@types/node':
         specifier: 'catalog:'
-        version: 26.6.6
+        version: 26.6.11
 
   .github/shared:
     dependencies:
@@ -1100,7 +1106,7 @@ importers:
     dependencies:
       minimatch:
         specifier: 'catalog:'
-        version: 11.0.9
+        version: 11.0.10
       yaml:
         specifier: 'catalog:'
         version: 2.9.1
@@ -3964,6 +3970,10 @@ packages:
     engines: {node: '>=4.0.0'}
     hasBin: true
 
+  minimatch@11.0.10:
+    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
+    engines: {node: 20 || >=22}
+
   minimatch@11.0.9:
     resolution: {integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==}
     engines: {node: 20 || >=22}
@@ -4904,16 +4914,6 @@ snapshots:
     dependencies:
       '@azure-tools/tasks': 3.0.255
       proper-lockfile: 2.0.1
-
-  '@azure-tools/codegen@2.10.1':
-    dependencies:
-      '@azure-tools/async-io': 3.0.254
-      js-yaml: 4.3.2
-      semver: 7.8.6
-
-  '@azure-tools/json@1.3.1': {}
-
-  '@azure-tools/jsonschema@1.3.1': {}
 
   '@azure-tools/openai-typespec@1.36.0(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@26.6.11))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@26.6.11))))(@typespec/openapi@1.18.0(@typespec/compiler@1.18.0(@types/node@26.6.11))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@26.6.11))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@26.6.11)))))':
     dependencies:
@@ -6482,10 +6482,6 @@ snapshots:
       '@typespec/compiler': 1.18.0(@types/node@26.6.11)
       '@typespec/http': 1.18.0(@typespec/compiler@1.18.0(@types/node@26.6.11))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@26.6.11)))
 
-  '@typespec/prettier-plugin-typespec@1.18.0':
-    dependencies:
-      prettier: 3.10.1
-
   '@typespec/rest@0.88.0(@typespec/compiler@1.18.0(@types/node@26.6.11))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@26.6.11))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@26.6.11))))':
     dependencies:
       '@typespec/compiler': 1.18.0(@types/node@26.6.11)
@@ -7165,7 +7161,7 @@ snapshots:
 
   glob@14.0.6:
     dependencies:
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       minipass: 7.1.3
       path-scurry: 3.0.3
 
@@ -7570,6 +7566,11 @@ snapshots:
       mime-db: 1.52.0
 
   mime@2.6.0: {}
+
+  minimatch@11.0.10:
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.0
+      brace-expansion: 5.1.2
 
   minimatch@11.0.9:
     dependencies:
