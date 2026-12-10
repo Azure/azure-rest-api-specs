@@ -137,6 +137,7 @@ interface WorkerPoolResources {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: Multi-role pool PATCH returns 202 without polling headers or an LRO extension."
   @summary("Create or update a multi-role pool.")
   @patch(#{ implicitOptionality: false })
   updateMultiRolePool is WorkerPoolResourceOps.CustomPatchSync<
@@ -283,6 +284,7 @@ interface AppServiceEnvironments {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: Worker pool PATCH returns 202 without polling headers or an LRO extension."
   @summary("Create or update a worker pool.")
   @patch(#{ implicitOptionality: false })
   updateWorkerPool is AppServiceEnvironmentOps.CustomPatchSync<
