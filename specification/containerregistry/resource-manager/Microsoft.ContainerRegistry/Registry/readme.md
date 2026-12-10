@@ -38,6 +38,18 @@ input-file:
   - stable/2026-11-01/containerregistry.json
 ```
 
+### Tag: package-2027-02-preview
+
+Provisional preview candidate; API-owner intake and cutoff approval are required before release.
+The stable default tag and SDK API-version pins remain unchanged.
+
+These settings apply only when `--tag=package-2027-02-preview` is specified on the command line.
+
+``` yaml $(tag) == 'package-2027-02-preview'
+input-file:
+  - preview/2027-02-01-preview/containerregistry.json
+```
+
 ### Tag: package-2026-10-preview
 
 These settings apply only when `--tag=package-2026-10-preview` is specified on the command line.

@@ -209,6 +209,20 @@ union RegionalEndpoints {
 }
 
 /**
+ * Whether registry writes are routed to the registry's home region.
+ */
+@added(Versions.vLatestPreview)
+union RegistrySingleRegionWrite {
+  string,
+
+  /** Single-region write is enabled. */
+  Enabled: "Enabled",
+
+  /** Single-region write is disabled. */
+  Disabled: "Disabled",
+}
+
+/**
  * The connectivity protocol for the registry.
  */
 union EndpointProtocol {
@@ -355,6 +369,14 @@ model RegistryProperties {
    */
   @added(Versions.v2026_11_01)
   regionalEndpoints?: RegionalEndpoints;
+
+  /**
+   * Routes supported artifact writes to the registry's home region when Enabled.
+   * Defaults to Disabled for new registries. If omitted when updating an existing
+   * registry, the current setting is preserved.
+   */
+  @added(Versions.vLatestPreview)
+  singleRegionWrite?: RegistrySingleRegionWrite;
 
   /**
    * List of host names that will serve registry when RegionalEndpoints is enabled.
@@ -777,6 +799,13 @@ model RegistryPropertiesUpdateParameters {
    */
   @added(Versions.v2026_11_01)
   regionalEndpoints?: RegionalEndpoints;
+
+  /**
+   * Routes supported artifact writes to the registry's home region when Enabled.
+   * If omitted, the current setting is preserved.
+   */
+  @added(Versions.vLatestPreview)
+  singleRegionWrite?: RegistrySingleRegionWrite;
 
   /**
    * The connectivity protocol for the registry, such as IPv4 or dual stack (IPv4 and IPv6).
