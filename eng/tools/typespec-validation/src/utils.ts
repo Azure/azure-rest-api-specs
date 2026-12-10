@@ -65,7 +65,7 @@ export async function readTspConfig(folder: string) {
 }
 
 export async function getSuppressions(path: string): Promise<Suppression[]> {
-  return getSuppressionsImpl("TypeSpecValidation", path, context);
+  return getSuppressionsImpl("TypeSpecValidation", path, context, { includeSource: true });
 }
 
 export function getStructureVersion(relativePath: string): 1 | 2 {
@@ -73,11 +73,9 @@ export function getStructureVersion(relativePath: string): 1 | 2 {
 }
 
 export async function gitDiffTopSpecFolder(folder: string, logger: ILogger) {
-  // Neither status nor diff should refresh cached stat data in the index.
   const git = simpleGit({
     baseDir: folder,
     allowEnvironment: ["GIT_OPTIONAL_LOCKS"],
-    config: ["diff.autoRefreshIndex=false"],
   }).env("GIT_OPTIONAL_LOCKS", "0");
   const topSpecFolder = resolve(folder).replace(/(^.*specification\/[^/]*)(.*)/, "$1");
   logger.debug(`Checking generated files in ${topSpecFolder}`);

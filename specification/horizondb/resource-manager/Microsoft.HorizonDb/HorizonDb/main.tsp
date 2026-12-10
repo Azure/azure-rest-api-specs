@@ -1,10 +1,19 @@
-import "@typespec/rest";
 import "@typespec/versioning";
 import "@azure-tools/typespec-azure-core";
 import "@azure-tools/typespec-azure-resource-manager";
-import "./models.tsp";
+import "./shared.tsp";
 import "./capabilities.tsp";
-import "./routes.tsp";
+import "./clusters.tsp";
+import "./pools.tsp";
+import "./firewall-rules.tsp";
+import "./private-endpoint-connections.tsp";
+import "./private-link-resources.tsp";
+import "./parameter-groups.tsp";
+import "./default-parameter-groups.tsp";
+import "./microsoft-entra-administrators.tsp";
+import "./authentications.tsp";
+import "./password-authentications.tsp";
+import "./microsoft-entra-authentications.tsp";
 import "./change-data-capture.tsp";
 import "./endpoints.tsp";
 import "./maintenance-event.tsp";
@@ -14,7 +23,6 @@ import "./client.tsp";
 
 using TypeSpec.Versioning;
 using Azure.ResourceManager;
-using Azure.Core;
 
 @doc("Azure Resource Provider API for managing HorizonDB clusters, pools, endpoints, nodes, and firewall rules")
 @armProviderNamespace
