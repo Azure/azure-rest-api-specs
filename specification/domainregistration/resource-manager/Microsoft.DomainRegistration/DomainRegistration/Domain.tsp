@@ -58,6 +58,7 @@ interface Domains {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: The published domain PATCH returns 202 without polling headers or an LRO extension."
   @patch(#{ implicitOptionality: false })
   @summary("Creates or updates a domain.")
   update is ArmCustomPatchSync<
