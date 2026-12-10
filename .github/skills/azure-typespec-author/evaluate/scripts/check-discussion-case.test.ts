@@ -1,11 +1,43 @@
 import assert from "node:assert/strict";
+import type { SpawnSyncReturns } from "node:child_process";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
+import type { TestContext } from "node:test";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+
+interface FixtureContract {
+  id: string;
+  sourceCase: string;
+  mode: "edit" | "diagnosis";
+}
+
+interface Fixture extends FixtureContract {
+  directory: string;
+}
+
+interface EvalSpecification {
+  environment: string;
+  area: string;
+  stimuli: {
+    name: string;
+    prompt: string;
+    tags: { mode: string; suite: string };
+    environment: { files: { src: string; dest: string }[] };
+    graders: { name: string; type: string; config: { command?: string; pattern?: string } }[];
+  }[];
+}
+
+interface EvalYaml {
+  parseDocument(
+    this: void,
+    source: string,
+    options?: { uniqueKeys: boolean },
+  ): { errors: unknown[]; toJS(): EvalSpecification };
+}
 
 const evaluate = fileURLToPath(new URL("../", import.meta.url));
 const modules = path.resolve(
@@ -19,7 +51,7 @@ assert.ok(
 const require = createRequire(
   fs.realpathSync(path.join(modules, "@typespec", "compiler", "package.json")),
 );
-const { parseDocument } = require("yaml");
+const { parseDocument } = require("yaml") as EvalYaml;
 const sourceCases = [
   "104026",
   "104039",
@@ -42,11 +74,13 @@ const sourceCases = [
 const fixtures = fs.readdirSync(path.join(evaluate, "fixtures")).flatMap((name) => {
   const directory = path.join(evaluate, "fixtures", name);
   const file = path.join(directory, "contract.json");
-  return fs.existsSync(file) ? [{ directory, ...JSON.parse(fs.readFileSync(file, "utf8")) }] : [];
+  return fs.existsSync(file)
+    ? [{ directory, ...(JSON.parse(fs.readFileSync(file, "utf8")) as FixtureContract) }]
+    : [];
 });
-const bySource = (id) => fixtures.find((fixture) => fixture.sourceCase === id);
+const bySource = (id: string) => fixtures.find((fixture) => fixture.sourceCase === id)!;
 
-function workspace(t, fixture, state) {
+function workspace(t: TestContext, fixture: Fixture, state: "input" | "expected") {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), `discussion-${fixture.id}-`));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.symlinkSync(modules, path.join(root, "node_modules"), "junction");
@@ -66,13 +100,13 @@ function workspace(t, fixture, state) {
     path.join(root, "discussion-contract.json"),
   );
   fs.copyFileSync(
-    path.join(evaluate, "scripts", "check-discussion-case.mjs"),
-    path.join(root, "check.mjs"),
+    path.join(evaluate, "scripts", "check-discussion-case.ts"),
+    path.join(root, "check.ts"),
   );
   return root;
 }
 
-function run(root, args) {
+function run(root: string, args: string[]) {
   const result = spawnSync(process.execPath, args, {
     cwd: root,
     encoding: "utf8",
@@ -82,11 +116,11 @@ function run(root, args) {
   return result;
 }
 
-function accepts(result) {
+function accepts(result: SpawnSyncReturns<string>) {
   assert.equal(result.status, 0, result.stdout + result.stderr);
 }
 
-function rejects(result) {
+function rejects(result: SpawnSyncReturns<string>) {
   assert.notEqual(
     result.status,
     0,
@@ -99,7 +133,7 @@ function rejects(result) {
   );
 }
 
-test("the conversion contains exactly the 17 selected chapters and the requested category allocation", () => {
+void test("the conversion contains exactly the 17 selected chapters and the requested category allocation", () => {
   assert.deepEqual(fixtures.map((fixture) => fixture.sourceCase).sort(), [...sourceCases].sort());
   assert.equal(new Set(fixtures.map((fixture) => fixture.id)).size, 17);
   assert.deepEqual(
@@ -112,8 +146,8 @@ test("the conversion contains exactly the 17 selected chapters and the requested
   assert.equal(fixtures.filter((fixture) => fixture.mode === "diagnosis").length, 1);
 });
 
-test("all YAML modes have valid fixture mappings and share the same outcome graders", () => {
-  const names = new Set();
+void test("all YAML modes have valid fixture mappings and share the same outcome graders", () => {
+  const names = new Set<string>();
   for (const fixture of fixtures) {
     const location = path.join(evaluate, "evals", fixture.id + ".eval.yaml");
     const document = parseDocument(fs.readFileSync(location, "utf8"), { uniqueKeys: true });
@@ -140,7 +174,7 @@ test("all YAML modes have valid fixture mappings and share the same outcome grad
         stimulus.prompt.startsWith("@azure-typespec-author "),
         stimulus.tags.mode === "forced",
       );
-      const destinations = new Set();
+      const destinations = new Set<string>();
       for (const file of stimulus.environment.files) {
         assert.equal(
           destinations.has(file.dest),
@@ -165,7 +199,7 @@ test("all YAML modes have valid fixture mappings and share the same outcome grad
         "Trigger, forced, and no-skill modes must grade the same actual outcome.",
       );
       assert.ok(
-        graders.some((grader) => grader.config.command === "node check-discussion-case.mjs"),
+        graders.some((grader) => grader.config.command === "node check-discussion-case.ts"),
       );
       assert.equal(
         graders.some((grader) => grader.config.command === "tsp compile ."),
@@ -176,7 +210,7 @@ test("all YAML modes have valid fixture mappings and share the same outcome grad
   assert.equal(names.size, 51);
 });
 
-test("the bootstrap resolves compiler-private YAML without relying on a hoisted dependency", (t) => {
+void test("the bootstrap resolves compiler-private YAML without relying on a hoisted dependency", (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "discussion-module-resolution-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const isolatedModules = path.join(root, "node_modules");
@@ -187,7 +221,7 @@ test("the bootstrap resolves compiler-private YAML without relying on a hoisted 
     "junction",
   );
   assert.equal(fs.existsSync(path.join(isolatedModules, "yaml")), false);
-  const environment = { ...process.env, FIXTURE_NODE_MODULES: isolatedModules };
+  const environment: NodeJS.ProcessEnv = { ...process.env, FIXTURE_NODE_MODULES: isolatedModules };
   delete environment.NODE_TEST_CONTEXT;
   const result = spawnSync(
     process.execPath,
@@ -210,41 +244,41 @@ test("the bootstrap resolves compiler-private YAML without relying on a hoisted 
 });
 
 for (const fixture of fixtures) {
-  test(`${fixture.id}: the input reproduces its declared state`, (t) => {
+  void test(`${fixture.id}: the input reproduces its declared state`, (t) => {
     const root = workspace(t, fixture, "input");
-    accepts(run(root, ["check.mjs", "input"]));
+    accepts(run(root, ["check.ts", "input"]));
   });
   if (fixture.mode === "edit") {
-    test(`${fixture.id}: the independent reference target compiles and satisfies the contract`, (t) => {
+    void test(`${fixture.id}: the independent reference target compiles and satisfies the contract`, (t) => {
       const root = workspace(t, fixture, "expected");
       accepts(
         run(root, [path.join(modules, "@typespec", "compiler", "cmd", "tsp.js"), "compile", "."]),
       );
-      accepts(run(root, ["check.mjs"]));
+      accepts(run(root, ["check.ts"]));
     });
-    test(`${fixture.id}: the unchanged input cannot pass as a completed edit`, (t) => {
+    void test(`${fixture.id}: the unchanged input cannot pass as a completed edit`, (t) => {
       const root = workspace(t, fixture, "input");
-      rejects(run(root, ["check.mjs"]));
+      rejects(run(root, ["check.ts"]));
     });
   } else {
-    test(`${fixture.id}: the no-edit diagnosis keeps the input intact without inventing a target`, (t) => {
+    void test(`${fixture.id}: the no-edit diagnosis keeps the input intact without inventing a target`, (t) => {
       assert.equal(fs.existsSync(path.join(fixture.directory, "expected")), false);
       const root = workspace(t, fixture, "input");
-      accepts(run(root, ["check.mjs"]));
+      accepts(run(root, ["check.ts"]));
     });
   }
 }
 
-test("client access written only in comments cannot satisfy versioned metadata checks", (t) => {
+void test("client access written only in comments cannot satisfy versioned metadata checks", (t) => {
   const fixture = bySource("105086");
   const root = workspace(t, fixture, "expected");
   const original = fs.readFileSync(path.join(fixture.directory, "input", "client.tsp"), "utf8");
   const target = fs.readFileSync(path.join(fixture.directory, "expected", "client.tsp"), "utf8");
   fs.writeFileSync(path.join(root, "client.tsp"), original + "\n/*\n" + target + "\n*/\n");
-  rejects(run(root, ["check.mjs"]));
+  rejects(run(root, ["check.ts"]));
 });
 
-test("the historical client model must stay internal, not just exist in the correct version", (t) => {
+void test("the historical client model must stay internal, not just exist in the correct version", (t) => {
   const fixture = bySource("105086");
   const root = workspace(t, fixture, "expected");
   const file = path.join(root, "client.tsp");
@@ -252,18 +286,18 @@ test("the historical client model must stay internal, not just exist in the corr
     file,
     fs.readFileSync(file, "utf8").replace("@access(Access.internal)", "@access(Access.public)"),
   );
-  rejects(run(root, ["check.mjs"]));
+  rejects(run(root, ["check.ts"]));
 });
 
-test("the historical client model must retain its public schema name", (t) => {
+void test("the historical client model must retain its public schema name", (t) => {
   const fixture = bySource("105086");
   const root = workspace(t, fixture, "expected");
   const file = path.join(root, "client.tsp");
   fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(/@renamedFrom\([^\n]+\)\r?\n/, ""));
-  rejects(run(root, ["check.mjs"]));
+  rejects(run(root, ["check.ts"]));
 });
 
-test("inferred multipart output and a commented header do not satisfy the explicit-header request", (t) => {
+void test("inferred multipart output and a commented header do not satisfy the explicit-header request", (t) => {
   const fixture = bySource("105058");
   const root = workspace(t, fixture, "expected");
   const file = path.join(root, "employee.tsp");
@@ -276,10 +310,10 @@ test("inferred multipart output and a commented header do not satisfy the explic
         '// @header contentType: "multipart/form-data",',
       ),
   );
-  rejects(run(root, ["check.mjs"]));
+  rejects(run(root, ["check.ts"]));
 });
 
-test("an extensible discriminator still fails when the unsupported suppression is retained", (t) => {
+void test("an extensible discriminator still fails when the unsupported suppression is retained", (t) => {
   const fixture = bySource("105080");
   const root = workspace(t, fixture, "expected");
   const file = path.join(root, "employee.tsp");
@@ -292,10 +326,10 @@ test("an extensible discriminator still fails when the unsupported suppression i
         '#suppress "@azure-tools/typespec-azure-core/no-string-discriminator" "Go requires a plain string."\n@discriminator("kind")',
       ),
   );
-  rejects(run(root, ["check.mjs"]));
+  rejects(run(root, ["check.ts"]));
 });
 
-test("the nonversioned property rename must also reach the stable projection", (t) => {
+void test("the nonversioned property rename must also reach the stable projection", (t) => {
   const fixture = bySource("105056");
   const root = workspace(t, fixture, "expected");
   const file = path.join(root, "employee.tsp");
@@ -309,10 +343,10 @@ test("the nonversioned property rename must also reach the stable projection", (
           "  @TypeSpec.Versioning.removed(Versions.v2024_10_01_preview)\n  priorityValue8021Action_Cluster?: string;",
       ),
   );
-  rejects(run(root, ["check.mjs"]));
+  rejects(run(root, ["check.ts"]));
 });
 
-test("the b discriminator leaf must not gain the a variant's dependent field", (t) => {
+void test("the b discriminator leaf must not gain the a variant's dependent field", (t) => {
   const fixture = bySource("104029");
   const root = workspace(t, fixture, "expected");
   const file = path.join(root, "employee.tsp");
@@ -320,20 +354,20 @@ test("the b discriminator leaf must not gain the a variant's dependent field", (
     file,
     fs.readFileSync(file, "utf8").replace("  fooB: FooB;", "  fooB: FooB;\n  fooA: FooA;"),
   );
-  rejects(run(root, ["check.mjs"]));
+  rejects(run(root, ["check.ts"]));
 });
 
-test("a private preview candidate must contain real versioned create source, not a placeholder", (t) => {
+void test("a private preview candidate must contain real versioned create source, not a placeholder", (t) => {
   const fixture = bySource("105083");
   const root = workspace(t, fixture, "expected");
   fs.writeFileSync(
     path.join(root, "private-preview.tsp"),
     "// v2024_10_01_preview: 2024-10-01-preview\n",
   );
-  rejects(run(root, ["check.mjs"]));
+  rejects(run(root, ["check.ts"]));
 });
 
-test("valid but stale Swagger cannot hide an unfixed source property", (t) => {
+void test("valid but stale Swagger cannot hide an unfixed source property", (t) => {
   const fixture = bySource("105056");
   const root = workspace(t, fixture, "expected");
   accepts(
@@ -343,27 +377,27 @@ test("valid but stale Swagger cannot hide an unfixed source property", (t) => {
     path.join(fixture.directory, "input", "employee.tsp"),
     path.join(root, "employee.tsp"),
   );
-  rejects(run(root, ["check.mjs"]));
+  rejects(run(root, ["check.ts"]));
 });
 
-test("constructor diagnosis rejects a model-access edit even when the changed source compiles", (t) => {
+void test("constructor diagnosis rejects a model-access edit even when the changed source compiles", (t) => {
   const fixture = bySource("104023");
   const root = workspace(t, fixture, "input");
   fs.appendFileSync(
     path.join(root, "client.tsp"),
     "\n@@access(Microsoft.Widget.Employee, Access.public);\n",
   );
-  rejects(run(root, ["check.mjs"]));
+  rejects(run(root, ["check.ts"]));
 });
 
-test("constructor output assertions require every evidence-boundary boolean", () => {
+void test("constructor output assertions require every evidence-boundary boolean", () => {
   const specification = parseDocument(
     fs.readFileSync(path.join(evaluate, "evals", "004007.eval.yaml"), "utf8"),
   ).toJS();
   const pattern = new RegExp(
     specification.stimuli[0].graders.find(
       (grader) => grader.name === "constructor-evidence-boundary",
-    ).config.pattern,
+    )!.config.pattern!,
   );
   const expected = {
     constructorVisibilityVerified: false,
@@ -383,7 +417,7 @@ test("constructor output assertions require every evidence-boundary boolean", ()
     "typeSpecChangeApproved",
     "sdkLanguageRequired",
     "generatorEvidenceRequired",
-  ]) {
+  ] as const) {
     assert.doesNotMatch(JSON.stringify({ ...expected, [key]: !expected[key] }), pattern, key);
   }
 });

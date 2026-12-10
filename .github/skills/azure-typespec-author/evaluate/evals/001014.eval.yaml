@@ -45,8 +45,8 @@ stimuli:
           dest: package.json
         - src: ../scripts/check-node-dependencies.ts
           dest: check-node-dependencies.ts
-        - src: ../scripts/check-discussion-case.mjs
-          dest: check-discussion-case.mjs
+        - src: ../scripts/check-discussion-case.ts
+          dest: check-discussion-case.ts
         - src: ../fixtures/001014-version-remove-obsolete-core-dependency/contract.json
           dest: discussion-contract.json
       commands:
@@ -85,7 +85,7 @@ stimuli:
         type: run-command
         # name: fresh-compiled-contract
         config:
-          command: node check-discussion-case.mjs
+          command: node check-discussion-case.ts
           expected_exit_code: 0
       - &a6
         type: prompt

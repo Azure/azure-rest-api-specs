@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import type { Model, Program, Type } from "@typespec/compiler";
 import { compile, formatDiagnostic, listServices, NodeHost } from "@typespec/compiler";
 import { getHeaderFieldName, getHttpOperation } from "@typespec/http";
 import {
@@ -17,39 +18,97 @@ import {
 } from "@azure-tools/typespec-azure-resource-manager";
 import { createTCGCContext, getAccessOverride } from "@azure-tools/typespec-client-generator-core";
 
+interface DiscussionContract {
+  id: string;
+  sourceCase: string;
+  mode: "edit" | "diagnosis";
+  inputErrorCodes: string[];
+  expectedOutputs: string[];
+  unchangedTypeSpec?: Record<string, string>;
+  checks: {
+    state?: "input" | "expected";
+    file: string;
+    pointer: string;
+    absent?: boolean;
+    equals?: unknown;
+    includes?: string;
+  }[];
+}
+
+interface Schema {
+  $ref?: string;
+  type?: string;
+  properties?: Record<string, Schema>;
+  required?: string[];
+  additionalProperties?: Schema;
+  "x-ms-enum"?: { modelAsString: boolean };
+}
+
+interface Parameter {
+  $ref?: string;
+  in?: string;
+  name?: string;
+  required?: boolean;
+  schema?: Schema;
+  type?: string;
+}
+
+interface SwaggerOperation {
+  operationId: string;
+  parameters?: Parameter[];
+  consumes?: string[];
+  responses: Record<string, { schema: Schema }>;
+}
+
+interface SwaggerDocument {
+  paths: Record<string, Partial<Record<string, SwaggerOperation>>>;
+  definitions: Record<string, Schema>;
+}
+
+type Documents = ReadonlyMap<string, SwaggerDocument>;
+
 const state = process.argv[2] ?? "expected";
 assert.ok(
   ["input", "expected"].includes(state),
-  "Usage: node check-discussion-case.mjs [input|expected]",
+  "Usage: node check-discussion-case.ts [input|expected]",
 );
-const contract = JSON.parse(fs.readFileSync("discussion-contract.json", "utf8"));
+const contract = JSON.parse(
+  fs.readFileSync("discussion-contract.json", "utf8"),
+) as DiscussionContract;
 const stable = "stable/2021-11-01/widget.json";
 const preview = "preview/2024-10-01-preview/widget.json";
 const collection =
   "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Widget/employees";
 const instance = collection + "/{employeeName}";
 
-function pointer(value, key) {
+function pointer(value: unknown, key: string): unknown {
   assert.ok(key === "" || key.startsWith("/"), `Invalid JSON pointer: ${key}`);
   return key === ""
     ? value
     : key
         .slice(1)
         .split("/")
-        .reduce(
-          (current, segment) => current?.[segment.replaceAll("~1", "/").replaceAll("~0", "~")],
+        .reduce<unknown>(
+          (current, segment) =>
+            (current as Record<string, unknown> | undefined)?.[
+              segment.replaceAll("~1", "/").replaceAll("~0", "~")
+            ],
           value,
         );
 }
 
-function type(program, name, kind) {
+function type<K extends Type["kind"]>(
+  program: Program,
+  name: string,
+  kind: K,
+): Extract<Type, { kind: K }> {
   const [result, diagnostics] = program.resolveTypeReference(name);
   assert.equal(diagnostics.length, 0, `Cannot resolve ${name}`);
   assert.equal(result?.kind, kind, `${name} must be a reachable ${kind}.`);
-  return result;
+  return result as Extract<Type, { kind: K }>;
 }
 
-function assertCompiles(program) {
+function assertCompiles(program: Program) {
   assert.equal(
     program.hasError(),
     false,
@@ -60,26 +119,28 @@ function assertCompiles(program) {
   );
 }
 
-function parameters(document, operation) {
+function parameters(document: SwaggerDocument, operation: SwaggerOperation): Parameter[] {
   return (operation.parameters ?? [])
     .map((parameter) =>
-      parameter.$ref?.startsWith("#/") ? pointer(document, parameter.$ref.slice(1)) : parameter,
+      parameter.$ref?.startsWith("#/")
+        ? (pointer(document, parameter.$ref.slice(1)) as Parameter | undefined)
+        : parameter,
     )
-    .filter(Boolean);
+    .filter(Boolean) as Parameter[];
 }
 
-function body(document, operation) {
+function body(document: SwaggerDocument, operation: SwaggerOperation) {
   return parameters(document, operation).filter((parameter) => parameter.in === "body");
 }
 
-function jsonFiles(root) {
+function jsonFiles(root: string): string[] {
   return fs.readdirSync(root, { withFileTypes: true }).flatMap((entry) => {
     const file = path.join(root, entry.name);
     return entry.isDirectory() ? jsonFiles(file) : entry.name.endsWith(".json") ? [file] : [];
   });
 }
 
-function checkEmployee(program, documents) {
+function checkEmployee(program: Program, documents: Documents) {
   if (contract.sourceCase === "105058") return;
   const namespace = type(program, "Microsoft.Widget", "Namespace");
   assert.ok(
@@ -92,12 +153,12 @@ function checkEmployee(program, documents) {
   );
   const versions = type(program, "Microsoft.Widget.Versions", "Enum");
   for (const member of versions.members.values()) {
-    assert.match(getArmCommonTypesVersion(program, member), /^v?5$/, "Keep ARM common-types v5.");
+    assert.match(getArmCommonTypesVersion(program, member)!, /^v?5$/, "Keep ARM common-types v5.");
   }
   if (contract.sourceCase === "104026") {
     for (const document of documents.values()) {
       const schema = document.definitions.Employee;
-      assert.deepEqual(Object.keys(schema.properties).sort(), ["someId", "someOtherProperty"]);
+      assert.deepEqual(Object.keys(schema.properties!).sort(), ["someId", "someOtherProperty"]);
       const read = document.paths[instance]?.get;
       assert.ok(read, "The legacy instance GET route must exist.");
       const name = parameters(document, read).find(
@@ -133,13 +194,17 @@ function checkEmployee(program, documents) {
     ["profile", "bytes"],
   ]) {
     const property = properties.properties.get(name);
-    assert.equal(property?.type.name, scalar, `Preserve ${name}'s type.`);
-    assert.equal(property.optional, true, `Preserve ${name}'s optionality.`);
+    assert.equal(
+      (property as { type: { name?: string } } | undefined)?.type.name,
+      scalar,
+      `Preserve ${name}'s type.`,
+    );
+    assert.equal(property!.optional, true, `Preserve ${name}'s optionality.`);
   }
   const lifecycle =
     contract.sourceCase === "105083"
-      ? ["read", "update", "delete"]
-      : ["createOrUpdate", "read", "update", "delete"];
+      ? (["read", "update", "delete"] as const)
+      : (["createOrUpdate", "read", "update", "delete"] as const);
   for (const name of lifecycle) {
     assert.ok(resource.operations.lifecycle[name], `Preserve Employee's ${name} operation.`);
   }
@@ -163,9 +228,9 @@ function checkEmployee(program, documents) {
   }
 }
 
-function checkMove(documents, input) {
+function checkMove(documents: Documents, input: boolean) {
   for (const file of [stable, preview]) {
-    const document = documents.get(file);
+    const document = documents.get(file)!;
     const operation = document.paths[instance + "/move"]?.post;
     assert.ok(operation, "Preserve the move action route.");
     assert.equal(
@@ -179,9 +244,9 @@ function checkMove(documents, input) {
     } else {
       assert.equal(request.length, 1);
       assert.equal(request[0].required, false, "The entire preview body must be optional.");
-      assert.equal(request[0].schema.$ref, "#/definitions/MoveRequest");
+      assert.equal(request[0].schema!.$ref, "#/definitions/MoveRequest");
       const model = document.definitions.MoveRequest;
-      assert.equal(model.properties.city.type, "string");
+      assert.equal(model.properties!.city.type, "string");
       assert.ok(
         !model.required?.includes("city"),
         "City must also remain optional inside the body.",
@@ -190,7 +255,7 @@ function checkMove(documents, input) {
   }
 }
 
-function checkMultipart(program, documents, input) {
+function checkMultipart(program: Program, documents: Documents, input: boolean) {
   const operation = type(program, "WidgetUpload.upload", "Operation");
   const [http, diagnostics] = getHttpOperation(program, operation);
   assert.equal(diagnostics.filter((item) => item.severity === "error").length, 0);
@@ -199,10 +264,10 @@ function checkMultipart(program, documents, input) {
   assert.equal(http.parameters.body?.bodyKind, "multipart");
   const parts = http.parameters.body.parts;
   assert.deepEqual(parts.map((part) => part.name).sort(), ["file", "metadata"]);
-  const file = parts.find((part) => part.name === "file");
+  const file = parts.find((part) => part.name === "file")!;
   assert.equal(file.body.type.kind, "Scalar");
   assert.equal(file.body.type.name, "bytes");
-  const metadata = parts.find((part) => part.name === "metadata");
+  const metadata = parts.find((part) => part.name === "metadata")!;
   assert.equal(metadata.body.type, type(program, "WidgetUpload.Employee", "Model"));
   const headers = [...operation.parameters.properties.values()].filter(
     (property) => getHeaderFieldName(program, property)?.toLowerCase() === "content-type",
@@ -217,30 +282,32 @@ function checkMultipart(program, documents, input) {
     assert.equal(headers[0].type.value, "multipart/form-data");
   }
   for (const document of documents.values()) {
-    const upload = document.paths[http.path]?.post;
+    const upload: SwaggerOperation | undefined = document.paths[http.path]?.post;
     assert.deepEqual(
       upload?.consumes,
       ["multipart/form-data"],
       "Inspect actual inference: the omitted-header input already consumes multipart/form-data.",
     );
-    const fields = parameters(document, upload).filter((parameter) => parameter.in === "formData");
+    const fields: Parameter[] = parameters(document, upload).filter(
+      (parameter) => parameter.in === "formData",
+    );
     assert.deepEqual(fields.map((parameter) => parameter.name).sort(), ["file", "metadata"]);
-    assert.equal(fields.find((parameter) => parameter.name === "file").type, "file");
+    assert.equal(fields.find((parameter) => parameter.name === "file")!.type, "file");
   }
 }
 
-function checkPatch(program, documents, input) {
+function checkPatch(program: Program, documents: Documents, input: boolean) {
   for (const document of documents.values()) {
     const operation = document.paths[instance]?.patch;
     assert.ok(operation, "Keep the PATCH operation.");
     const request = body(document, operation);
     assert.equal(request.length, 1);
-    assert.equal(request[0].schema.$ref, "#/definitions/EmployeeUpdate");
+    assert.equal(request[0].schema!.$ref, "#/definitions/EmployeeUpdate");
     const update = document.definitions.EmployeeUpdate;
     const name = input ? "EmployeePropertiesUpdate" : "EmployeeUpdateProperties";
-    assert.equal(update.properties.properties.$ref, "#/definitions/" + name);
-    assert.equal(update.properties.tags.type, "object");
-    assert.equal(update.properties.tags.additionalProperties.type, "string");
+    assert.equal(update.properties!.properties.$ref, "#/definitions/" + name);
+    assert.equal(update.properties!.tags.type, "object");
+    assert.equal(update.properties!.tags.additionalProperties!.type, "string");
     assert.ok(!update.required?.includes("tags"));
     assert.ok(!update.required?.includes("properties"));
     assert.deepEqual(Object.keys(document.definitions[name].properties ?? {}), []);
@@ -259,7 +326,7 @@ function checkPatch(program, documents, input) {
   }
 }
 
-function checkAccess(program) {
+function checkAccess(program: Program) {
   const context = createTCGCContext(program, "@azure-tools/typespec-csharp", {
     mutateNamespace: false,
   });
@@ -271,9 +338,9 @@ function checkAccess(program) {
   const versionNames = new Map(
     [...versions.members.values()].map((member) => [member.value, member.name]),
   );
-  const available = (model, version) =>
-    [Availability.Added, Availability.Available].includes(
-      getAvailabilityMap(program, model)?.get(versionNames.get(version)),
+  const available = (model: Model, version: string) =>
+    ([Availability.Added, Availability.Available] as (Availability | undefined)[]).includes(
+      getAvailabilityMap(program, model)?.get(versionNames.get(version)!),
     );
   assert.equal(available(older, "2021-11-01"), true);
   assert.equal(available(older, "2024-10-01-preview"), false);
@@ -287,13 +354,16 @@ function checkAccess(program) {
     "The stable projection must retain the public model name EmployeeClientDetails.",
   );
   for (const model of [older, newer]) {
-    assert.equal(model.properties.get("value")?.type.name, "string");
-    assert.equal(model.properties.get("value").optional, true);
+    assert.equal(
+      (model.properties.get("value") as { type: { name?: string } } | undefined)?.type.name,
+      "string",
+    );
+    assert.equal(model.properties.get("value")!.optional, true);
   }
 }
 
-async function checkPrivateCandidate(program) {
-  const canonical = (file) =>
+async function checkPrivateCandidate(program: Program) {
+  const canonical = (file: string) =>
     process.platform === "win32" ? path.resolve(file).toLowerCase() : path.resolve(file);
   const imported = new Set([...program.sourceFiles.keys()].map(canonical));
   for (const name of ["private-preview.tsp", "private-employee.tsp"]) {
@@ -331,10 +401,10 @@ function checkUnchanged() {
     .sort();
   assert.deepEqual(
     names,
-    Object.keys(contract.unchangedTypeSpec).sort(),
+    Object.keys(contract.unchangedTypeSpec!).sort(),
     "The diagnosis must not add or remove TypeSpec files.",
   );
-  for (const [name, hash] of Object.entries(contract.unchangedTypeSpec)) {
+  for (const [name, hash] of Object.entries(contract.unchangedTypeSpec!)) {
     const source = fs.readFileSync(name, "utf8").replaceAll("\r\n", "\n");
     assert.equal(
       createHash("sha256").update(source).digest("hex"),
@@ -378,10 +448,10 @@ try {
   if (state !== "input" || errors.length === 0) {
     assertCompiles(program);
     const files = jsonFiles(output);
-    const documents = new Map(
+    const documents = new Map<string, SwaggerDocument>(
       files.map((file) => [
         path.relative(output, file).split(path.sep).join("/"),
-        JSON.parse(fs.readFileSync(file, "utf8")),
+        JSON.parse(fs.readFileSync(file, "utf8")) as SwaggerDocument,
       ]),
     );
     const expectedOutputs =
@@ -400,7 +470,8 @@ try {
       const label = `${check.file}${check.pointer}`;
       if (check.absent) assert.equal(actual, undefined, `${label} must be absent.`);
       else if (Object.hasOwn(check, "equals")) assert.deepEqual(actual, check.equals, label);
-      else if (Object.hasOwn(check, "includes")) assert.ok(actual?.includes(check.includes), label);
+      else if (Object.hasOwn(check, "includes"))
+        assert.ok((actual as string[] | undefined)?.includes(check.includes!), label);
       else assert.notEqual(actual, undefined, `${label} must exist.`);
     }
     const input = state === "input";
@@ -429,10 +500,11 @@ try {
           "The actual discriminator must use the extensible union, not an unused companion type.",
         );
         assert.equal(
-          model.node.directives.some((directive) =>
+          model.node!.directives!.some((directive) =>
             directive.arguments.some(
               (argument) =>
-                argument.value === "@azure-tools/typespec-azure-core/no-string-discriminator",
+                (argument as { value?: string }).value ===
+                "@azure-tools/typespec-azure-core/no-string-discriminator",
             ),
           ),
           false,
@@ -452,11 +524,11 @@ try {
         );
         for (const document of documents.values()) {
           assert.match(
-            document.paths["/employeePets/{id}"].get.responses.default.schema.$ref,
+            document.paths["/employeePets/{id}"].get!.responses.default.schema.$ref!,
             /#\/definitions\/ErrorResponse$/,
             "Keep the original error response.",
           );
-          assert.equal(document.definitions.PetKind["x-ms-enum"].modelAsString, true);
+          assert.equal(document.definitions.PetKind["x-ms-enum"]!.modelAsString, true);
         }
       }
     }
