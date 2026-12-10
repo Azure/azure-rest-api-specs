@@ -16498,6 +16498,24 @@ model ContainerNetworkInterfaceIpConfigurationPropertiesFormat {
 }
 
 /**
+ * The creation mode of a network security perimeter.
+ */
+@added(Versions.v2026_07_01)
+union NspCreateMode {
+  string,
+
+  /**
+   * Creates a default/primary network security perimeter.
+   */
+  Default: "Default",
+
+  /**
+   * Creates a network security perimeter linked to a primary perimeter in another region.
+   */
+  GeoLinkedPerimeter: "GeoLinkedPerimeter",
+}
+
+/**
  * Properties of network security perimeter.
  */
 @featureFile(Features.networkSecurityPerimeter)
@@ -16513,6 +16531,20 @@ model NetworkSecurityPerimeterProperties {
    */
   @visibility(Lifecycle.Read)
   perimeterGuid?: string;
+
+  /**
+   * The perimeter creation mode. When omitted, the createMode is set to Default. This property cannot be changed after creation.
+   */
+  @added(Versions.v2026_07_01)
+  @visibility(Lifecycle.Read, Lifecycle.Create)
+  createMode?: NspCreateMode;
+
+  /**
+   * The resource ID of the primary network security perimeter in another region for which the geo-linked perimeter is created. Required when createMode is GeoLinkedPerimeter and empty for a primary perimeter. The source/primary perimeter can itself be a geo-linked perimeter. This property cannot be changed after creation. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkSecurityPerimeters/{networkSecurityPerimeterName}"
+   */
+  @added(Versions.v2026_07_01)
+  @visibility(Lifecycle.Read, Lifecycle.Create)
+  remotePerimeterId?: string;
 }
 
 /**

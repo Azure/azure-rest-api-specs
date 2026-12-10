@@ -6349,6 +6349,30 @@
         ]
       }
     },
+    "NspCreateMode": {
+      "type": "string",
+      "description": "The creation mode of a network security perimeter.",
+      "enum": [
+        "Default",
+        "GeoLinkedPerimeter"
+      ],
+      "x-ms-enum": {
+        "name": "NspCreateMode",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Default",
+            "value": "Default",
+            "description": "Creates a default/primary network security perimeter."
+          },
+          {
+            "name": "GeoLinkedPerimeter",
+            "value": "GeoLinkedPerimeter",
+            "description": "Creates a network security perimeter linked to a primary perimeter in another region."
+          }
+        ]
+      }
+    },
     "NspLinkProvisioningState": {
       "type": "string",
       "description": "The current provisioning state of NSP Link/LinkReference.",
