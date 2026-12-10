@@ -134,6 +134,7 @@ interface Accounts {
   /**
    * Add the administrator for root collection associated with this account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Accounts_AddRootCollectionAdmin POST response is HTTP 200 without a body."
   @summary("Add the administrator for root collection.")
   addRootCollectionAdmin is ArmResourceActionSync<
     Account,
