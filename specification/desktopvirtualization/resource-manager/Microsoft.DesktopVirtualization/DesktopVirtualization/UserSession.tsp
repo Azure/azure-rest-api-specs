@@ -109,6 +109,7 @@ interface UserSessions {
   /**
    * Disconnect a userSession.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published UserSessions_Disconnect POST response is HTTP 200 without a body."
   disconnect is ArmResourceActionSync<
     UserSession,
     void,
@@ -120,6 +121,7 @@ interface UserSessions {
   /**
    * Send a message to a user.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published UserSessions_SendMessage POST response is HTTP 200 without a body."
   sendMessage is ArmResourceActionSync<
     UserSession,
     Request = SendMessageRequest,

@@ -1215,6 +1215,7 @@ interface Sites {
   /**
    * Description for Starts an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published WebApps_Start POST response is HTTP 200 without a body."
   @summary("Starts an app (or deployment slot, if specified).")
   start is ArmResourceActionSync<
     Site,

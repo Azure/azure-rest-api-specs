@@ -141,12 +141,14 @@ interface AgentApplications {
   /**
    * Enables an Agent Application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published agent application enable operation returns HTTP 200 without a response body."
   @tag("AgentApplication")
   enable is ArmResourceActionSync<AgentApplication, void, OkResponse>;
 
   /**
    * Disables an Agent Application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published agent application disable operation returns HTTP 200 without a response body."
   @tag("AgentApplication")
   disable is ArmResourceActionSync<AgentApplication, void, OkResponse>;
 }

@@ -44,6 +44,7 @@ interface ManagedInstanceOperations {
   /**
    * Cancels the asynchronous operation on the managed instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published ManagedInstanceOperations_Cancel POST response is HTTP 200 without a body."
   cancel is ArmResourceActionSync<ManagedInstanceOperation, void, OkResponse>;
 }
 
