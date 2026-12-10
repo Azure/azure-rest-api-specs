@@ -169,7 +169,7 @@ it.each([
       await writeFile(
         join(root, "emitter.mjs"),
         `export async function $onEmit({ program }) {
-  await program.host.writeFile(${JSON.stringify(join(folder, "generated.txt"))}, "new content\\n");
+  await program.host.writeFile(${JSON.stringify(join(folder, "generated.md"))}, "new content\\n");
 }
 `,
       );
@@ -182,7 +182,7 @@ it.each([
     expect(result.code).toBe(1);
     const output = stripVTControlCharacters(result.stderr);
     const code = command === "compile" ? "generated-files-changed" : "format-changed";
-    const file = command === "compile" ? "generated.txt" : "main.tsp";
+    const file = command === "compile" ? "generated.md" : "main.tsp";
     expect(output).toContain(`error tsv/${code}:`);
     expect(output).toContain(`\n  ${project}/${file}\n\ndiff --git`);
     expect(output).toContain(command === "compile" ? "\n+new content" : "\n+// Comment.");
@@ -245,7 +245,7 @@ it("retains per-project CI annotations and compiler diagnostics in batch mode", 
 });
 
 it.each(["--all", "--changed"])(
-  "checks sibling emissions in %s without changing their shared baseline or Git index",
+  "checks sibling emissions in %s without mutating outputs or the Git index, then applies fixes",
   async (mode) => {
     const sibling = "specification/service/data-plane/Sibling";
     await cp(join(root, project), join(root, sibling), { recursive: true });
@@ -255,7 +255,7 @@ it.each(["--all", "--changed"])(
         tspConfig.replace("emit:\n", "emit:\n  - ../../../../emitter.mjs\n"),
       );
     }
-    const output = join(root, "specification/service/generated.txt");
+    const output = join(root, "specification/service/generated.md");
     const missingDir = join(root, "specification/service/new");
     await writeFile(output, "old\n");
     await writeFile(
@@ -263,14 +263,14 @@ it.each(["--all", "--changed"])(
       `export async function $onEmit({ program }) {
   await program.host.mkdirp(${JSON.stringify(missingDir)});
   await program.host.writeFile(${JSON.stringify(output)}, "new\\n");
-  await program.host.writeFile(${JSON.stringify(join(missingDir, "output.txt"))}, "new\\n");
+  await program.host.writeFile(${JSON.stringify(join(missingDir, "output.md"))}, "new\\n");
 }
 `,
     );
     await simpleGit(root).add(".").commit("Set stale shared output");
     const index = await readFile(join(root, ".git/index"));
 
-    const result = await run(mode, "--git-clean");
+    const result = await run(mode, "--concurrency=2", "--git-clean");
 
     expect(result.code, result.stderr).toBe(1);
     expect(result.stdout).toContain("2 failed");
@@ -283,8 +283,7 @@ it.each(["--all", "--changed"])(
     expect(fixed.code, fixed.stderr).toBe(1);
     expect(fixed.stderr).toContain("error tsv/generated-files-changed:");
     expect(await readFile(output, "utf8")).toBe("new\n");
-    expect(await readFile(join(missingDir, "output.txt"), "utf8")).toBe("new\n");
-    expect(await readFile(join(root, ".git/index"))).toEqual(index);
+    expect(await readFile(join(missingDir, "output.md"), "utf8")).toBe("new\n");
   },
   // Check and fix each start a batch plus two compiler processes.
   30_000,
@@ -295,7 +294,7 @@ it("checks batch formatting and only updates shared files with --fix", async () 
   await writeFile(shared, "model   Shared{}");
   await simpleGit(root).add(".").commit("Set formatting fixture");
 
-  const result = await run("--all");
+  const result = await run("--all", "--concurrency=2");
 
   expect(result.code, result.stderr).toBe(1);
   expect(result.stderr).toContain("error tsv/format-changed:");

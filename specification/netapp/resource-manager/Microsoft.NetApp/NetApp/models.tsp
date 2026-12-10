@@ -276,6 +276,10 @@ union KeySource {
 @added(Versions.v2026_07_15_preview)
 @removed(Versions.v2026_08_01)
 @added(Versions.v2026_08_15_preview)
+@removed(Versions.v2026_09_01)
+@added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 union ElasticKeySource {
   string,
 

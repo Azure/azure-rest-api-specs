@@ -890,6 +890,7 @@ model Channel {
   /**
    * The channel name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published channel PUT uses channelName in both the path and the request body discriminator."
   #suppress "@azure-tools/typespec-azure-core/no-string-discriminator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   channelName: string;
 

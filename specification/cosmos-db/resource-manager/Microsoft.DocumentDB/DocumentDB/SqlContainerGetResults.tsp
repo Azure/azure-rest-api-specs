@@ -42,7 +42,7 @@ model SqlContainerGetResults
   identity?: ManagedServiceIdentity;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface SqlContainerGetResultsOperationGroup {
   /**
    * Gets the SQL container under an existing Azure Cosmos DB database account.
@@ -83,6 +83,7 @@ interface SqlContainerGetResultsOperationGroup {
   /**
    * Merges the partitions of a SQL Container
    */
+  @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   @action("partitionMerge")

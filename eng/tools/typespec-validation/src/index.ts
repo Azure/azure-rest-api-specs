@@ -3,6 +3,7 @@ import { ConsoleLogger, type ILogger } from "@azure-tools/specs-shared/logger";
 import { type Suppression } from "@azure-tools/suppressions";
 import debug from "debug";
 import { stat } from "node:fs/promises";
+import { availableParallelism } from "node:os";
 import { resolve } from "pathe";
 import {
   exceptionDiagnostic,
@@ -27,6 +28,7 @@ import { NpmPrefixRule } from "./rules/npm-prefix.ts";
 import { SdkTspConfigValidationRule } from "./rules/sdk-tspconfig-validation.ts";
 import { ServiceYamlRule } from "./rules/service-yaml.ts";
 import { fileExists, getSuppressions } from "./utils.ts";
+import { auditUnusedSuppression } from "./suppression-diagnostics.ts";
 
 // Context argument may add new properties or override checkingAllSpecs
 export let context: Record<string, unknown> = { checkingAllSpecs: false };
@@ -63,9 +65,28 @@ export async function runRules(
         (s) => s.rules?.includes(rule.name) && (!s.subRules || s.subRules.length === 0),
       );
       if (ruleSuppressions.length > 0) {
-        logger.debug(`  Suppressed: ${ruleSuppressions[0].reason}`);
-        result.suppressed.push(rule.name);
-        reportStatus(rule.name, "SUPPRESSED");
+        let unused = false;
+        if (options.checkUnusedSuppressions) {
+          for (const entry of ruleSuppressions) {
+            const diagnostic = await auditUnusedSuppression(entry, rule.name, folder, async () => {
+              const r = await rule.execute(folder, logger, { ...options, fix: false });
+              return r.success && !r.skipped && !r.suppressed && !r.diagnostics?.length;
+            });
+            if (diagnostic) {
+              diagnostics.push(diagnostic);
+              unused ||= diagnostic.severity === "error";
+            }
+          }
+        }
+        if (unused) {
+          result.success = false;
+          result.failed.push(rule.name);
+          reportStatus(rule.name, "FAIL");
+        } else {
+          logger.debug(`  Suppressed: ${ruleSuppressions[0].reason}`);
+          result.suppressed.push(rule.name);
+          reportStatus(rule.name, "SUPPRESSED");
+        }
         continue;
       }
     }
@@ -169,6 +190,11 @@ export async function main({ fix: defaultFix }: RuleExecutionOptions = {}) {
       type: "boolean",
       description: "Validate all projects under the discovery root.",
     },
+    "check-unused-suppressions": {
+      type: "boolean",
+      description:
+        "Fail on unnecessary supported rule and SDK config sub-rule suppressions scoped to one project (experimental).",
+    },
     changed: {
       type: "boolean",
       description:
@@ -217,6 +243,15 @@ export async function main({ fix: defaultFix }: RuleExecutionOptions = {}) {
         "Require a clean checkout, including untracked files, once before validation. " +
         "Does not restore or delete files; ignored files are retained.",
     },
+    concurrency: {
+      type: "string",
+      valueLabel: "<count>",
+      group: "Options for --all or --changed",
+      description:
+        "Maximum concurrent project processes (positive integer). " +
+        "Check mode defaults to twice the available CPUs in GitHub Actions, or 1 locally. " +
+        "Fix mode requires 1.",
+    },
   } satisfies Record<string, CliOption>;
   const parsedArgs = parseArgsWithHelp({ args, options, allowPositionals: true, help });
   if (!parsedArgs) return;
@@ -240,6 +275,25 @@ export async function main({ fix: defaultFix }: RuleExecutionOptions = {}) {
   }
   if ((values["git-clean"] || values["dry-run"]) && !values.all && !values.changed) {
     console.error("--git-clean and --dry-run require --all or --changed");
+    process.exitCode = 1;
+    return;
+  }
+  if (values.concurrency !== undefined && !values.all && !values.changed) {
+    console.error("--concurrency requires --all or --changed");
+    process.exitCode = 1;
+    return;
+  }
+  const concurrencyOption =
+    values.concurrency ??
+    String(!fix && process.env.GITHUB_ACTIONS === "true" ? availableParallelism() * 2 : 1);
+  const concurrency = Number(concurrencyOption);
+  if (!/^[1-9]\d*$/.test(concurrencyOption) || !Number.isSafeInteger(concurrency)) {
+    console.error("--concurrency must be a positive safe integer");
+    process.exitCode = 1;
+    return;
+  }
+  if (fix && concurrency > 1) {
+    console.error("--fix requires --concurrency=1 because formatter scopes may overlap");
     process.exitCode = 1;
     return;
   }
@@ -272,7 +326,7 @@ export async function main({ fix: defaultFix }: RuleExecutionOptions = {}) {
   if (values.changed) {
     if (parsedArgs.positionals.length > 0) {
       console.error(
-        "Usage: tsv --changed [--base=<commit>] [--head=<commit>] [--ignore-core-files] [--git-clean] [--dry-run]",
+        "Usage: tsv --changed [--base=<commit>] [--head=<commit>] [--ignore-core-files] [--concurrency=<count>] [--git-clean] [--dry-run]",
       );
       process.exitCode = 1;
       return;
@@ -285,6 +339,8 @@ export async function main({ fix: defaultFix }: RuleExecutionOptions = {}) {
       dryRun: values["dry-run"],
       verbose: values.verbose,
       fix,
+      concurrency,
+      checkUnusedSuppressions: values["check-unused-suppressions"],
     });
     if (!success) process.exitCode = 1;
     return;
@@ -293,7 +349,7 @@ export async function main({ fix: defaultFix }: RuleExecutionOptions = {}) {
   if (values.all) {
     if (parsedArgs.positionals.length > 1) {
       console.error(
-        "Usage: tsv --all [folder] [--shard=<index>/<count>] [--github-summary] [--git-clean] [--dry-run]",
+        "Usage: tsv --all [folder] [--shard=<index>/<count>] [--github-summary] [--concurrency=<count>] [--git-clean] [--dry-run]",
       );
       process.exitCode = 1;
       return;
@@ -305,6 +361,8 @@ export async function main({ fix: defaultFix }: RuleExecutionOptions = {}) {
       verbose: values.verbose,
       summaryFile,
       fix,
+      concurrency,
+      checkUnusedSuppressions: values["check-unused-suppressions"],
     });
     if (!success) process.exitCode = 1;
     return;
@@ -358,7 +416,10 @@ export async function main({ fix: defaultFix }: RuleExecutionOptions = {}) {
     new SdkTspConfigValidationRule(),
   ];
 
-  const result = await runRules(rules, absolutePath, suppressions, logger, { fix });
+  const result = await runRules(rules, absolutePath, suppressions, logger, {
+    fix,
+    checkUnusedSuppressions: values["check-unused-suppressions"],
+  });
 
   if (!result.success) {
     process.exitCode = 1;

@@ -8,9 +8,11 @@ pnpm tsv specification/<service>/<project>
 pnpm tsv specification/<service>/<project> --check
 pnpm tsv --all
 pnpm tsv --all --fix
+pnpm tsv --all --concurrency=2
 pnpm tsv --all specification/<service> --shard=1/3
 pnpm tsv --changed
 pnpm tsv --changed --fix
+pnpm tsv --changed --concurrency=2
 pnpm tsv --changed --base=origin/main --head=HEAD --dry-run
 ```
 
@@ -89,6 +91,46 @@ PR policies, including SDK API-version pin checks, run separately through
 [Spec Change Policies](../spec-change-policies/README.md). TSV validates project
 correctness; it does not enforce policies based on versions added by a PR.
 
+### Experimental unused-suppression audit
+
+Use `--check-unused-suppressions` to fail on supported project-specific
+`suppressions.yaml` exemptions that no longer hide a failure:
+
+```sh
+pnpm tsv specification/<service>/<project> --check-unused-suppressions
+pnpm tsv --all --check-unused-suppressions
+pnpm tsv --changed --check-unused-suppressions
+```
+
+The audit is opt-in and is not enabled in CI.
+
+The audit evaluates suppressed `FolderStructure`, `EmitAutorest`, `ServiceYaml`,
+and `ClientTspImport` checks without applying fixes. It also evaluates suppressed
+`SdkTspConfigValidation` sub-rules, including wildcard key patterns. An assessed
+check that passes produces a `tsv/unused-suppression` error at its YAML entry's
+line and column and makes validation exit nonzero. Suppressed failures remain
+suppressed. Errors thrown only while auditing are reported as non-failing
+`tsv/suppression-audit-incomplete` warnings. Shared suppressions whose paths may
+cover multiple projects are not audited and produce a non-failing
+`tsv/suppression-audit-skipped-shared` warning; split them into project-specific
+entries to enable auditing. Only entries with one literal path resolving to the
+evaluated project folder or `tspconfig.yaml`, respectively, are audited.
+
+SDK sub-rule patterns are assessed separately. A wildcard is reported only when
+all applicable matching validators pass and at least one is applicable;
+definitively inapplicable validators do not block the finding.
+Unused-suppression findings do not prevent later rules from running, but ordinary
+validation failures still stop project validation.
+
+Batch failure instructions include `--check-unused-suppressions` when it was set.
+
+This audit does not assess whole-tool exemptions, whole-SDK-config exemptions,
+`MustUseV2` or `ExtraSwagger` sub-rules, file-specific `DisallowedFileTypes`
+exemptions, unknown rule/key names, or paths that no longer exist. Checks skipped
+as inapplicable or not reached after an earlier failure are not classified as
+unused. Inactive conditional entries and suppressions owned by other tools are
+also left alone. Dry runs do not evaluate suppressions.
+
 In GitHub Actions, both TSV workflows enable `--verbose` when debug logging is
 enabled. To diagnose a run without changing the normal default, choose
 **Re-run jobs > Enable debug logging**, or run:
@@ -97,15 +139,16 @@ enabled. To diagnose a run without changing the normal default, choose
 gh run rerun <run-id> --debug --repo Azure/azure-rest-api-specs
 ```
 
-The `DisallowedFileTypes` rule rejects JavaScript and TypeScript files anywhere
-under the project's service folder (`specification/<service>/`), including shared
-files and sibling projects. It checks the current filesystem, not Git history,
-in single-project, `--all`, and `--changed` validation. Existing and uncommitted
-files are checked too. Installed `node_modules` and `.git` directories are excluded.
-The disallowed extensions are `.js`, `.ts`, `.mjs`, `.cjs`, `.mts`, `.cts`, `.jsx`,
-and `.tsx` (case-insensitive, including declaration files).
+The `DisallowedFileTypes` rule only allows `.tsp`, `.json`, `.yaml`, `.yml`, and
+`.md` files (case-insensitive), plus `.gitignore` and `.gitkeep`, anywhere under
+the project's service folder (`specification/<service>/`), including shared files
+and sibling projects. Scripts, tests, and other tooling in any language must live
+outside the specification folder. The rule checks the current filesystem, not Git
+history, in single-project, `--all`, and `--changed` validation, so existing and
+uncommitted files are checked too. Installed `node_modules`, `.git` directories,
+and files ignored by Git are excluded.
 File-specific `TypeSpecValidation` suppressions with `rules: [DisallowedFileTypes]`
-can grandfather existing scripts without allowing new scripts in the same service.
+can grandfather existing files without allowing new files in the same service.
 
 `--changed` compares committed changes between `--base` (default `HEAD^`) and
 `--head` (default `HEAD`). It validates the current checkout, not a separate
@@ -114,7 +157,7 @@ checkout of `--head`. Uncommitted changes do not affect project selection.
 For changes under `specification/<service>/`, it discovers every project in that
 service folder, including sibling and nested projects. Deleted files still select
 their service when it exists; deleted service folders are skipped. Projects are
-deduplicated, sorted, and validated sequentially.
+deduplicated and sorted before validation.
 
 Changes to core tooling, root configuration, shared common types, or the root
 suppression file trigger all-project validation. Skill files under `.github/skills/`,
@@ -133,6 +176,19 @@ an empty all-project selection fails.
 `--shard=<index>/<count>` is available only with `--all`, uses one-based indices,
 and balances the sorted project list before suppressions. Each shard requires
 its own checkout.
+
+`--concurrency=<count>` controls the maximum number of project processes for
+`--all` and `--changed` in check mode. It accepts a positive safe integer and defaults to `1`
+locally. In GitHub Actions (`GITHUB_ACTIONS=true`), check-mode batch runs default to twice
+Node's `os.availableParallelism()` (for example, `8` processes on a 4-CPU runner).
+An explicit `--concurrency` overrides either default.
+Fix mode runs sequentially because formatter scopes can overlap;
+`--fix` cannot be combined with a concurrency greater than `1`.
+Sibling projects can run concurrently in the same checkout. Each project's
+output stays in one group, printed when it completes; final failure lists remain
+in discovery order. Validation failures do not stop other projects. Process
+launch errors, unexpected termination, or interruption stop scheduling and
+terminate active children.
 
 `--dry-run` lists the selected projects and context without validating or changing
 files. It works with `--all` and `--changed`.
