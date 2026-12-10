@@ -93,6 +93,7 @@ interface NamespaceDevices {
   @renamedFrom(Versions.v2026_11_01, "listByResourceGroup")
   listByNamespace is ArmResourceListByParent<NamespaceDevice>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve revoke's existing void polling result alongside its DeviceCredentialsRevokeResponse HTTP payload in the retained preview version; aligning FinalResult would change that version's poller result contract."
   @doc("A long-running resource action.")
   @added(Versions.v2026_03_01_preview)
   @removed(Versions.v2026_04_01)
