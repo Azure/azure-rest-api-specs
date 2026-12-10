@@ -18,7 +18,7 @@
             "prefix_padding_ms": 250,
             "silence_duration_ms": 450,
             "end_of_utterance_detection": {
-              "model": "microsoft-decision-1",
+              "model": "microsoft-decision-1.1",
               "threshold_level": "high",
               "timeout_ms": 1500,
               "instructions": "Decide whether the user has finished their conversational turn, so the assistant should respond now, or has only paused and is likely to keep talking. user_utterance is a live speech transcript up to the current pause; its punctuation is unreliable. Use assistant_last_utterance to judge what kind of answer the user is giving. When assistant_last_utterance is (none), judge from user_utterance alone. Order numbers always have 12 characters."
@@ -69,7 +69,7 @@
                     "prefix_padding_ms": 250,
                     "silence_duration_ms": 450,
                     "end_of_utterance_detection": {
-                      "model": "microsoft-decision-1",
+                      "model": "microsoft-decision-1.1",
                       "threshold_level": "high",
                       "timeout_ms": 1500,
                       "instructions": "Decide whether the user has finished their conversational turn, so the assistant should respond now, or has only paused and is likely to keep talking. user_utterance is a live speech transcript up to the current pause; its punctuation is unreliable. Use assistant_last_utterance to judge what kind of answer the user is giving. When assistant_last_utterance is (none), judge from user_utterance alone. Order numbers always have 12 characters."

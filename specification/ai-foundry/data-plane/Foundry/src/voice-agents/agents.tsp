@@ -1175,10 +1175,10 @@ union VoiceAgentEndOfUtteranceDetectionModel {
   smart_end_of_turn_detection: "smart_end_of_turn_detection",
 
   @doc("Judges from the transcript and the agent's last utterance whether the user has finished. `timeout_ms` must be greater than 0. Available only in some regions.")
-  microsoft_decision_1: "microsoft-decision-1",
+  microsoft_decision_1_1: "microsoft-decision-1.1",
 }
 
-@doc("Text that replaces one part of the `microsoft-decision-1` prompt.")
+@doc("Text that replaces one part of the `microsoft-decision-1.1` prompt.")
 @minLength(1)
 @maxLength(4000)
 scalar VoiceAgentEndOfUtterancePromptText extends string;
@@ -1220,10 +1220,10 @@ model VoiceAgentEndOfUtteranceDetection {
   @doc("The detection timeout in milliseconds.")
   timeout_ms?: FoundryDurationMilliseconds;
 
-  @doc("Replaces the built-in task description. Only for `microsoft-decision-1`.")
+  @doc("Replaces the built-in task description. Only for `microsoft-decision-1.1`.")
   instructions?: VoiceAgentEndOfUtterancePromptText | null;
 
-  @doc("Replaces the built-in criteria. Only for `microsoft-decision-1`.")
+  @doc("Replaces the built-in criteria. Only for `microsoft-decision-1.1`.")
   criteria?: VoiceAgentEndOfUtteranceCriteria | null;
 }
 
