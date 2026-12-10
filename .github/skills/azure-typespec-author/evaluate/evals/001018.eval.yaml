@@ -83,13 +83,13 @@ stimuli:
         type: file-contains
         config:
           path: employee.tsp
-          value: 'createOrUpdate is ArmResourceCreateOrReplaceAsync<Employee>;'
+          value: "createOrUpdate is ArmResourceCreateOrReplaceAsync<Employee>;"
           negate: true
       - &tsp-code-removed-2
         type: file-contains
         config:
           path: main.tsp
-          value: 'v2024_10_01_preview'
+          value: "v2024_10_01_preview"
           negate: true
       - &tsp-code-added-1
         type: file-exists

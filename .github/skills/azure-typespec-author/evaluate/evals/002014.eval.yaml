@@ -80,13 +80,13 @@ stimuli:
         type: file-contains
         config:
           path: employee.tsp
-          value: 'parameters?: Record<string>'
+          value: "parameters?: Record<string>"
           negate: true
       - &tsp-code-added
         type: file-contains
         config:
           path: employee.tsp
-          value: 'parameters?: EmployeeParameters'
+          value: "parameters?: EmployeeParameters"
       - &a3
         type: run-command
         # name: fixture-dependencies
