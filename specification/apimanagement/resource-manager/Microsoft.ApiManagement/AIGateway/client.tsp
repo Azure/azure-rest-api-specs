@@ -66,3 +66,8 @@ using Azure.ClientGenerator.Core;
   Azure.Core.eTag,
   "csharp"
 );
+@@alternateType(
+  Azure.ResourceManager.CommonTypes.IfMatchHeader.ifMatch,
+  Azure.Core.eTag,
+  "csharp"
+);
