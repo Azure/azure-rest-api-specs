@@ -27,6 +27,9 @@ variables:
     value: no-skill
   - name: AZSDK_EVAL_MCP_KIND
     value: ${{ parameters.McpKind }}
+  # Benchmark, not production: run on the 1ES Unofficial template (see 1es-redirect.yml).
+  - name: Use1ESOfficial
+    value: false
 
 extends:
   template: /eng/common/pipelines/templates/stages/archetype-eval.yml
