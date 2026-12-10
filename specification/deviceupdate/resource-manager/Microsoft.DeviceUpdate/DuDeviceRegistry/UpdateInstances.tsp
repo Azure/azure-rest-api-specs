@@ -111,7 +111,7 @@ interface UpdateInstances {
     LinkInitiateRequest,
     AccountLinking,
     LroHeaders = ArmAsyncOperationHeader &
-      ArmLroLocationHeader &
+      ArmLroLocationHeader<FinalResult = AccountLinking> &
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
@@ -125,7 +125,7 @@ interface UpdateInstances {
     LinkNotifyRequest,
     AccountLinking,
     LroHeaders = ArmAsyncOperationHeader &
-      ArmLroLocationHeader &
+      ArmLroLocationHeader<FinalResult = AccountLinking> &
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
@@ -139,7 +139,7 @@ interface UpdateInstances {
     LinkUpdateRequest,
     UpdateInstanceLinkUpdateResponse,
     LroHeaders = ArmAsyncOperationHeader &
-      ArmLroLocationHeader &
+      ArmLroLocationHeader<FinalResult = UpdateInstanceLinkUpdateResponse> &
       Azure.Core.Foundations.RetryAfterHeader
   >;
 }
