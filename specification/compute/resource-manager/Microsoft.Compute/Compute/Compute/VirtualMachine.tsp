@@ -219,7 +219,7 @@ interface VirtualMachines {
   >;
 
   /**
-   * Attach and detach data disks to/from the virtual machine.
+   * [Preview Feature] Attach and detach data disks to/from the virtual machine.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   attachDetachDataDisks is ComputeResourceActionAsync<

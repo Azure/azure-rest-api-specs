@@ -283,7 +283,7 @@ interface VirtualMachineScaleSetVMS {
   >;
 
   /**
-   * Attach and detach data disks to/from a virtual machine in a VM scale set.
+   * [Preview Feature] Attach and detach data disks to/from a virtual machine in a VM scale set.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"

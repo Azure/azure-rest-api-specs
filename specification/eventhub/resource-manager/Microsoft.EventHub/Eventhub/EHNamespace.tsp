@@ -80,6 +80,7 @@ interface EHNamespaces {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "Existing long-running operation does not use the standard location header pattern as defined in the original OpenAPI specification."
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: Legacy namespace PATCH versions return 202 without polling headers or an LRO extension."
   @removed(Versions.v2026_01_01)
   @renamedFrom(Versions.v2026_01_01, "update")
   @sharedRoute

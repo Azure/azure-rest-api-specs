@@ -26,6 +26,7 @@ export const $linter = defineLinter({
         "@azure-tools/typespec-azure-resource-manager/use-model-request-body": true,
         "@azure-tools/typespec-azure-resource-manager/no-query-in-post": true,
         "@azure-tools/typespec-azure-resource-manager/use-standard-error": true,
+        "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata": true,
       },
     },
     "client-sdk": {
