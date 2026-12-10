@@ -4,6 +4,18 @@ The `eng` directory contains source code for automated tooling running on this r
 
 For context on this directory, see [Design guidelines for spec repos validation tooling] (Microsoft-internal).
 
+## Package feed verification
+
+[Package feed verification](pipelines/package-feed-verification.yml) runs on PRs
+targeting `main` and pushes to `main` when `pnpm-lock.yaml` changes. Its two
+independent matrix jobs fetch the locked packages from the public
+`azure-sdk-for-js` feed and `https://packagefeedproxy.microsoft.io/npm/`,
+respectively. Each job uses a fresh pnpm store so cached packages cannot mask
+missing downloads. No dependency build scripts are run.
+
+Register the YAML as an Azure DevOps pipeline to enable these checks. The proxy
+job requires an agent with network access to PackageFeedProxy.
+
 ## Skill Eval Dashboard
 
 [Skill eval](pipelines/skill-eval.yml) reuses the common build, shard and summary

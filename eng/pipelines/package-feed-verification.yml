@@ -1,0 +1,51 @@
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - pnpm-lock.yaml
+
+pr:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - pnpm-lock.yaml
+
+variables:
+  - template: /eng/pipelines/templates/variables/globals.yml
+
+jobs:
+  - job: VerifyPackageFeed
+    displayName: Verify package availability
+    strategy:
+      matrix:
+        AzureSdkForJs:
+          RegistryUrl: https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/
+        PackageFeedProxy:
+          RegistryUrl: https://packagefeedproxy.microsoft.io/npm/
+    pool:
+      name: azsdk-pool
+      demands: ImageOverride -equals ubuntu-24.04
+    timeoutInMinutes: 30
+    steps:
+      - checkout: self
+        clean: true
+        fetchDepth: 1
+
+      - template: /eng/pipelines/templates/steps/use-node-version.yml
+
+      - script: npm run install-pnpm
+        displayName: Install pnpm
+        env:
+          npm_config_registry: $(RegistryUrl)
+
+      - script: >-
+          pnpm fetch
+          --registry "$(RegistryUrl)"
+          --store-dir "$(Agent.TempDirectory)/pnpm-feed-check/$(System.JobId)"
+          --config.ignore-scripts=true
+          --reporter append-only
+        displayName: Fetch locked packages from $(RegistryUrl)
