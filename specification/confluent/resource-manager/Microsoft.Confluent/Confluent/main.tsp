@@ -81,11 +81,11 @@ enum Versions {
   v2026_10_21_preview: "2026-10-21-preview",
 
   /**
-   * The 2026-11-27-preview API version adds the SaaS resource ID to offer details.
+   * The 2026-12-10-preview API version adds the SaaS resource ID to offer details.
    */
   @Azure.Core.previewVersion
   @useDependency(LiftrBase.Versions.v3_preview)
-  v2026_11_27_preview: "2026-11-27-preview",
+  v2026_12_10_preview: "2026-12-10-preview",
 }
 
 interface Operations {

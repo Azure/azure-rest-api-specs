@@ -492,7 +492,7 @@ model OfferDetail {
   /**
    * ARM SaaS resource id
    */
-  @added(Microsoft.Confluent.Versions.v2026_11_27_preview)
+  @added(Microsoft.Confluent.Versions.v2026_12_10_preview)
   @maxLength(500)
   saasResourceId?: string;
 }
