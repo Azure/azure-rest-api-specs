@@ -19,6 +19,7 @@ export const $linter = defineLinter({
     "resource-manager": {
       extends: ["@azure-tools/typespec-azure-rulesets-original/resource-manager"],
       enable: {
+        "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name": true,
         "@azure-tools/typespec-azure-core/no-request-body": true,
         "@azure-tools/typespec-azure-core/list-operation-missing-200-response": true,
         "@azure-tools/typespec-azure-core/use-known-enum-default": true,
