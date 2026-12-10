@@ -119,6 +119,7 @@ interface AuthorizationContracts {
   /**
    * Confirm valid consent code to suppress Authorizations anti-phishing page.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published confirmConsentCode operation returns HTTP 200 without a response body."
   confirmConsentCode is ArmResourceActionSync<
     AuthorizationContract,
     AuthorizationConfirmConsentCodeRequestContract,

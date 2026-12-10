@@ -359,6 +359,7 @@ interface StaticSiteARMResources {
    * Description for Resets the api key for an existing static site.
    */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.resetStaticSiteApiKey; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published StaticSites_ResetStaticSiteApiKey POST response is HTTP 200 without a body."
   @summary("Resets the api key for an existing static site.")
   @action("resetapikey")
   resetStaticSiteApiKey is ArmResourceActionSync<

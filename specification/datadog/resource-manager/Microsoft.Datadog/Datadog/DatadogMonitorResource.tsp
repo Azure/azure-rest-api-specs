@@ -169,6 +169,7 @@ interface DatadogMonitorResources {
   /**
    * Set the default api key.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Monitors_SetDefaultKey POST response is HTTP 200 without a body."
   @summary("Set the default api key.")
   setDefaultKey is ArmResourceActionSync<
     DatadogMonitorResource,

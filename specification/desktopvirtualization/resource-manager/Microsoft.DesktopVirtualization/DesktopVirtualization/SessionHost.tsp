@@ -118,6 +118,7 @@ interface SessionHosts {
    * Retry provisioning on a SessionHost.
    * @Introduced in version 2023-11-01-preview
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published SessionHosts_RetryProvisioning POST response is HTTP 200 without a body."
   @added(Versions.vLatestPreview)
   retryProvisioning is ArmResourceActionSync<SessionHost, void, OkResponse>;
 
