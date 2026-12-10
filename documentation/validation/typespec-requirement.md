@@ -1,23 +1,13 @@
 # Table of Contents
 - [Overview](#overview)
-- [Suppressing Failures](#suppressing-failures)
+- [Suppressions](#suppressions)
 - [Renaming Specs](#renaming-specs)
 
 # Overview
-Check `TypeSpec Requirement` enforces the rule that all "new" specs must use TypeSpec (instead of hand-written Swagger).  A "new" spec is defined as any spec that does **not** have a `stable` version in `main`.
+Check `TypeSpec Requirement` enforces the rule that all new API versions must be authored in TypeSpec (instead of hand-written Swagger). An API version is new if its directory does not exist in `main`. Changes to existing hand-written API versions are allowed, with a warning.
 
-# Suppressing Failures
-If you need to suppress this check (instead of converting to TypeSpec), add entries to the `suppressions.yaml` for your spec.  Example:
-
-```
-# specification/widget/resource-manager/Microsoft.Widget/Widget/suppressions.yaml
-- tool: TypeSpecRequirement
-  paths:
-    - preview/2022-08-01-preview/**/*.json
-    - preview/2023-02-01-preview/**/*.json
-```
-
-More examples: https://github.com/search?q=TypeSpecRequirement+repo%3Aazure%2Fazure-rest-api-specs+path%3A**%2Fsuppressions.yaml&type=code
+# Suppressions
+This check **cannot be suppressed**. `TypeSpecRequirement` entries in `suppressions.yaml` are ignored. Convert the service to TypeSpec before adding a new API version; see https://aka.ms/azsdk/typespec.
 
 # Renaming Specs
-The check may return a "false positive" if you rename an existing spec folder in a PR, since the new name doesn't exist in `main`.  You can use a suppression in these cases.
+If a PR moves an existing API version to a new folder (for example, a folder-structure migration), Git must detect the files as renames. The relocated version must keep its version identifier and stay in the same specification area and API plane. Copies, or moves that change the version identifier, are treated as new API versions.
