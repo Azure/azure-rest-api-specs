@@ -39,3 +39,10 @@ steps:
     displayName: "Overlay skill source from SkillBranch (if set)"
     env:
       SKILL_BRANCH: $(SkillBranch)
+
+  - script: |
+      set -e
+      export NPM_CONFIG_USERCONFIG="$(Build.SourcesDirectory)/.npmrc"
+      node eng/scripts/install-pnpm.mts
+      pnpm install --frozen-lockfile
+    displayName: "Install assessment skill dependencies (pinned)"
