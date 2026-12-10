@@ -84,6 +84,7 @@ interface HybridRunbookWorkers {
   /**
    * Move a hybrid worker to a different group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published hybrid runbook worker move operation returns HTTP 200 without a response body."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/hybridrunbookworkeroperations")
   move is ArmResourceActionSync<

@@ -105,6 +105,7 @@ interface NotificationChannels {
   /**
    * Send notification to provided channel.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published NotificationChannels_Notify POST response is HTTP 200 without a body."
   notify is ArmResourceActionSync<
     NotificationChannel,
     NotifyParameters,

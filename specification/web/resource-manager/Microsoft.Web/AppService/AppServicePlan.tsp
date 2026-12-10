@@ -142,6 +142,7 @@ interface AppServicePlans {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: App Service plan PATCH returns 202 without polling headers or an LRO extension."
   @summary("Creates or updates an App Service Plan.")
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<

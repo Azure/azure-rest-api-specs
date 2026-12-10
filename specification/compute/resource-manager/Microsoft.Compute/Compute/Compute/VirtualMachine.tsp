@@ -212,7 +212,7 @@ interface VirtualMachines {
   >;
 
   /**
-   * Attach and detach data disks to/from the virtual machine.
+   * [Preview Feature] Attach and detach data disks to/from the virtual machine.
    */
   attachDetachDataDisks is ComputeResourceActionAsync<
     VirtualMachine,
@@ -268,6 +268,7 @@ interface VirtualMachines {
   /**
    * Sets the OS state of the virtual machine to generalized. It is recommended to sysprep the virtual machine before performing this operation. For Windows, please refer to [Create a managed image of a generalized VM in Azure](https://docs.microsoft.com/azure/virtual-machines/windows/capture-image-resource). For Linux, please refer to [How to create an image of a virtual machine or VHD](https://docs.microsoft.com/azure/virtual-machines/linux/capture-image).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published VirtualMachines_Generalize POST response is HTTP 200 without a body."
   generalize is ComputeResourceActionSync<VirtualMachine, void, OkResponse>;
 
   /**
