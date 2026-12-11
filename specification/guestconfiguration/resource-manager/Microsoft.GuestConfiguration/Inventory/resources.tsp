@@ -229,7 +229,8 @@ interface ArcApplications {
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     Application,
-    Response = ArmResponse<Application>
+    Response = ArmResponse<Application>,
+    OverrideResourceName = "ArcApplication"
   >;
 
   /**
@@ -238,7 +239,8 @@ interface ArcApplications {
   list is Azure.ResourceManager.Extension.ListByTarget<
     HybridComputeMachine,
     Application,
-    Response = ArmResponse<ApplicationList>
+    Response = ArmResponse<ApplicationList>,
+    OverrideResourceName = "ArcApplication"
   >;
 }
 
@@ -250,7 +252,8 @@ interface ArcCertificates {
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     Certificate,
-    Response = ArmResponse<Certificate>
+    Response = ArmResponse<Certificate>,
+    OverrideResourceName = "ArcCertificate"
   >;
 
   /**
@@ -259,7 +262,8 @@ interface ArcCertificates {
   list is Azure.ResourceManager.Extension.ListByTarget<
     HybridComputeMachine,
     Certificate,
-    Response = ArmResponse<CertificateList>
+    Response = ArmResponse<CertificateList>,
+    OverrideResourceName = "ArcCertificate"
   >;
 }
 
@@ -271,7 +275,8 @@ interface ArcWindowsRoles {
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     WindowsRole,
-    Response = ArmResponse<WindowsRole>
+    Response = ArmResponse<WindowsRole>,
+    OverrideResourceName = "ArcWindowsRole"
   >;
 
   /**
@@ -280,7 +285,8 @@ interface ArcWindowsRoles {
   list is Azure.ResourceManager.Extension.ListByTarget<
     HybridComputeMachine,
     WindowsRole,
-    Response = ArmResponse<WindowsRoleList>
+    Response = ArmResponse<WindowsRoleList>,
+    OverrideResourceName = "ArcWindowsRole"
   >;
 }
 
@@ -292,7 +298,8 @@ interface ArcUsers {
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     User,
-    Response = ArmResponse<User>
+    Response = ArmResponse<User>,
+    OverrideResourceName = "ArcUser"
   >;
 
   /**
@@ -301,7 +308,8 @@ interface ArcUsers {
   list is Azure.ResourceManager.Extension.ListByTarget<
     HybridComputeMachine,
     User,
-    Response = ArmResponse<UserList>
+    Response = ArmResponse<UserList>,
+    OverrideResourceName = "ArcUser"
   >;
 }
 
@@ -313,7 +321,8 @@ interface ArcServices {
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     Service,
-    Response = ArmResponse<Service>
+    Response = ArmResponse<Service>,
+    OverrideResourceName = "ArcService"
   >;
 
   /**
@@ -322,7 +331,8 @@ interface ArcServices {
   list is Azure.ResourceManager.Extension.ListByTarget<
     HybridComputeMachine,
     Service,
-    Response = ArmResponse<ServiceList>
+    Response = ArmResponse<ServiceList>,
+    OverrideResourceName = "ArcService"
   >;
 }
 
@@ -334,7 +344,8 @@ interface ArcGroups {
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     Group,
-    Response = ArmResponse<Group>
+    Response = ArmResponse<Group>,
+    OverrideResourceName = "ArcGroup"
   >;
 
   /**
@@ -343,7 +354,8 @@ interface ArcGroups {
   list is Azure.ResourceManager.Extension.ListByTarget<
     HybridComputeMachine,
     Group,
-    Response = ArmResponse<GroupList>
+    Response = ArmResponse<GroupList>,
+    OverrideResourceName = "ArcGroup"
   >;
 }
 
@@ -355,7 +367,8 @@ interface ArcDeviceInfos {
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     DeviceInfo,
-    Response = ArmResponse<DeviceInfo>
+    Response = ArmResponse<DeviceInfo>,
+    OverrideResourceName = "ArcDeviceInfo"
   >;
 
   /**
@@ -364,7 +377,8 @@ interface ArcDeviceInfos {
   list is Azure.ResourceManager.Extension.ListByTarget<
     HybridComputeMachine,
     DeviceInfo,
-    Response = ArmResponse<DeviceInfoList>
+    Response = ArmResponse<DeviceInfoList>,
+    OverrideResourceName = "ArcDeviceInfo"
   >;
 }
 
@@ -376,7 +390,8 @@ interface ArcFirmwareResources {
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     FirmwareResource,
-    Response = ArmResponse<FirmwareResource>
+    Response = ArmResponse<FirmwareResource>,
+    OverrideResourceName = "ArcFirmwareResource"
   >;
 
   /**
@@ -385,6 +400,7 @@ interface ArcFirmwareResources {
   list is Azure.ResourceManager.Extension.ListByTarget<
     HybridComputeMachine,
     FirmwareResource,
-    Response = ArmResponse<FirmwareResourceList>
+    Response = ArmResponse<FirmwareResourceList>,
+    OverrideResourceName = "ArcFirmwareResource"
   >;
 }
