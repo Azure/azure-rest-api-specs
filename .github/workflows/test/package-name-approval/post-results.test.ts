@@ -260,7 +260,7 @@ describe("post-results", () => {
     ])(
       "does not change review state for an unfinished or failed run (%j)",
       async (state, analysis) => {
-        run = { ...run, ...state } as WorkflowRuns[number];
+        run = { ...run, ...state };
 
         await expect(reconcile()).resolves.toEqual({ analysis, changed: false });
 
@@ -541,7 +541,7 @@ describe("post-results", () => {
       expect(loadApproversConfig).not.toHaveBeenCalled();
     });
 
-    it("does nothing when successful analysis finds no proposals on an unreviewed PR", async () => {
+    it("does nothing when successful analysis finds no proposals and no review exists", async () => {
       setArtifactText(undefined);
       labels = [];
 
