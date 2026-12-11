@@ -24,7 +24,7 @@ interface RadiologyInsightsClient {
 @@clientLroResult(
   RadiologyInsightsClient.inferRadiologyInsights,
   AzureHealthInsights.RadiologyInsightsJob.result,
-  "java"
+  "java,python"
 );
 
 @@clientName(Fhir.R4.Extension, "Fhir_R4_Extension", "java");
