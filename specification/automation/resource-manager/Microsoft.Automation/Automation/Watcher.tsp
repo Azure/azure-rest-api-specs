@@ -94,6 +94,7 @@ interface Watchers {
   /**
    * Resume the watcher identified by watcher name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published watcher start operation returns HTTP 200 without a response body."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/watcheroperations")
   start is ArmResourceActionSync<Watcher, void, OkResponse>;
@@ -101,6 +102,7 @@ interface Watchers {
   /**
    * Resume the watcher identified by watcher name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published watcher stop operation returns HTTP 200 without a response body."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/watcheroperations")
   stop is ArmResourceActionSync<Watcher, void, OkResponse>;
