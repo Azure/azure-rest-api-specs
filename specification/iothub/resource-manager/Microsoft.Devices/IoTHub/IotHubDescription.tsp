@@ -116,7 +116,7 @@ interface IotHubDescriptions {
     IotHubDescription,
     Response =
       | ArmResponse<IotHubDescription>
-      | (ArmAcceptedLroResponse<LroHeaders = ArmCombinedLroHeaders<FinalResult = IotHubDescription> &
+      | (ArmAcceptedLroResponse<LroHeaders = ArmCombinedLroHeaders<FinalResult = void> &
           Azure.Core.Foundations.RetryAfterHeader> &
           Body<IotHubDescription>)
       | ArmDeletedNoContentResponse
