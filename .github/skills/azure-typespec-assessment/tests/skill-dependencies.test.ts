@@ -130,11 +130,27 @@ void test("cleans the installation lock after failure", async () => {
 void test("builds a deterministic lifecycle-script-free skill install", () => {
   assert.deepEqual(skillDependencyInstallCommand({ platform: "win32", managerVersion: "11.8.0" }), {
     executable: "npx.cmd",
-    args: ["--yes", "pnpm@11.8.0", "install", "--frozen-lockfile", "--ignore-scripts"],
+    args: [
+      "--yes",
+      "pnpm@11.8.0",
+      "install",
+      "--frozen-lockfile",
+      "--ignore-scripts",
+      "--ignore-pnpmfile",
+      "--prod=false",
+    ],
   });
   assert.deepEqual(skillDependencyInstallCommand({ platform: "linux", managerVersion: "11.8.0" }), {
     executable: "npx",
-    args: ["--yes", "pnpm@11.8.0", "install", "--frozen-lockfile", "--ignore-scripts"],
+    args: [
+      "--yes",
+      "pnpm@11.8.0",
+      "install",
+      "--frozen-lockfile",
+      "--ignore-scripts",
+      "--ignore-pnpmfile",
+      "--prod=false",
+    ],
   });
 });
 

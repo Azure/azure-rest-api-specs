@@ -10,6 +10,7 @@ import {
   normalizeSparseRoots,
   normalizeSpecification,
   resolveComparison,
+  removeWorktree,
 } from "../scripts/git-evidence.ts";
 import { workspaceSparseRoots } from "../scripts/prepare-assessment.ts";
 
@@ -220,6 +221,8 @@ void test("creates a worktree with multiple sparse roots", () => {
       fs.mkdirSync(directory, { recursive: true });
       fs.writeFileSync(path.join(directory, "main.tsp"), `namespace ${service};\n`);
     }
+    fs.mkdirSync(path.join(repo, "libs", "local"), { recursive: true });
+    fs.writeFileSync(path.join(repo, "libs", "local", "package.json"), '{"name":"local"}\n');
     git(repo, "add", ".");
     git(repo, "commit", "-qm", "base");
     const commit = git(repo, "rev-parse", "HEAD");
@@ -232,12 +235,24 @@ void test("creates a worktree with multiple sparse roots", () => {
     );
 
     assert.deepEqual(roots, ["specification/one", "specification/two"]);
+    assert.equal(fs.existsSync(path.join(destination, "libs", "local", "package.json")), true);
     assert.equal(fs.existsSync(path.join(destination, "specification", "one", "main.tsp")), true);
     assert.equal(fs.existsSync(path.join(destination, "specification", "two", "main.tsp")), true);
     assert.equal(
       fs.existsSync(path.join(destination, "specification", "excluded", "main.tsp")),
       false,
     );
+    const cache = path.join(worktreeRoot, "cache");
+    fs.mkdirSync(cache);
+    fs.writeFileSync(path.join(cache, "retained.txt"), "shared dependencies");
+    fs.symlinkSync(
+      cache,
+      path.join(destination, "node_modules"),
+      process.platform === "win32" ? "junction" : "dir",
+    );
+    removeWorktree(repo, destination);
+    assert.equal(fs.existsSync(destination), false);
+    assert.equal(fs.readFileSync(path.join(cache, "retained.txt"), "utf8"), "shared dependencies");
   } finally {
     spawnSync("git", ["-C", repo, "worktree", "remove", "--force", destination]);
     fs.rmSync(repo, { recursive: true, force: true });
