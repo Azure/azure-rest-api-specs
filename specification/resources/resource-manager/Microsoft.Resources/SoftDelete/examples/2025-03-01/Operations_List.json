@@ -1,0 +1,76 @@
+{
+  "parameters": {
+    "api-version": "2025-03-01"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "nextLink": null,
+        "value": [
+          {
+            "name": "/providers/Microsoft.Resources/deletedResources/read",
+            "isDataAction": false,
+            "display": {
+              "provider": "Microsoft.Resources",
+              "resource": "deletedResources",
+              "operation": "Get Deleted Resources",
+              "description": "Gets a soft deleted resource."
+            }
+          },
+          {
+            "name": "/providers/Microsoft.Resources/deletedResources/undelete/action",
+            "isDataAction": false,
+            "display": {
+              "provider": "Microsoft.Resources",
+              "resource": "deletedResources",
+              "operation": "Recover deleted resource.",
+              "description": "Recover a soft deleted resource."
+            }
+          },
+          {
+            "name": "/providers/Microsoft.Resources/deletedResources/purge/action",
+            "isDataAction": false,
+            "display": {
+              "provider": "Microsoft.Resources",
+              "resource": "deletedResources",
+              "operation": "Purge Deleted Resoruce",
+              "description": "Hard deletes a resource which is soft deleted."
+            }
+          },
+          {
+            "name": "/providers/Microsoft.Resources/deleteOptions/Write",
+            "isDataAction": false,
+            "display": {
+              "provider": "Microsoft.Resources",
+              "resource": "deleteOptions",
+              "operation": "Put Delete Options",
+              "description": "Creates a delete options resource which stores metadata for soft deleting a resource."
+            }
+          },
+          {
+            "name": "/providers/Microsoft.Resources/deleteOptions/Read",
+            "isDataAction": false,
+            "display": {
+              "provider": "Microsoft.Resources",
+              "resource": "deleteOptions",
+              "operation": "Get Delete Options",
+              "description": "Gets a delete options resource which stores metadata for soft deleting a resource."
+            }
+          },
+          {
+            "name": "/providers/Microsoft.Resources/deleteOptions/Delete",
+            "isDataAction": false,
+            "display": {
+              "provider": "Microsoft.Resources",
+              "resource": "deleteOptions",
+              "operation": "Delete Delete Options",
+              "description": "Deletes a delete options resource which stores metadata for soft deleting a resource."
+            }
+          }
+        ]
+      }
+    }
+  },
+  "operationId": "Operations_List",
+  "title": "Operation List"
+}
