@@ -1,0 +1,34 @@
+{
+  "title": "Get a wave without a migration schedule",
+  "operationId": "Waves_Get",
+  "parameters": {
+    "api-version": "2026-09-01-preview",
+    "subscriptionId": "11111111-2222-3333-4444-555555555555",
+    "resourceGroupName": "rgwaves",
+    "projectName": "contoso",
+    "waveName": "applications"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rgwaves/providers/Microsoft.Migrate/migrateProjects/contoso/waves/applications",
+        "name": "applications",
+        "type": "Microsoft.Migrate/migrateProjects/waves",
+        "properties": {
+          "displayName": "Application servers",
+          "arg": {
+            "query": "resources | project armId = id, resourceType = type"
+          },
+          "description": null,
+          "plannedCompletionDate": null,
+          "actualStartDate": null,
+          "status": null,
+          "executionMode": null,
+          "migrationStatus": "NeedsConfiguration",
+          "createdTimestamp": null,
+          "updatedTimestamp": null
+        }
+      }
+    }
+  }
+}

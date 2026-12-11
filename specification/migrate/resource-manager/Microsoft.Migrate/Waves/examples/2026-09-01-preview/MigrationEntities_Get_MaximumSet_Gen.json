@@ -1,0 +1,79 @@
+{
+  "title": "MigrationEntities_Get_MaximumSet",
+  "operationId": "MigrationEntities_Get",
+  "parameters": {
+    "api-version": "2026-09-01-preview",
+    "subscriptionId": "11111111-2222-3333-4444-555555555555",
+    "resourceGroupName": "MyResourceGroup",
+    "projectName": "MyMigrateProject",
+    "migrationEntityName": "entity1"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "properties": {
+          "provisioningState": "Succeeded",
+          "partnerResourceArmId": "a",
+          "targetAzureResourceArmId": "veaa",
+          "associatedInventoryResourceId": "z",
+          "inventoryDisplayName": "aje",
+          "associatedAssessmentId": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/MyResourceGroup/providers/Microsoft.Migrate/assessmentprojects/myAssessmentProject/assessments/myAssessment",
+          "associatedWaveId": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/MyResourceGroup/providers/Microsoft.Migrate/migrateProjects/MyMigrateProject/waves/wave1",
+          "parentMigrationEntityId": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/MyResourceGroup/providers/Microsoft.Migrate/migrateProjects/MyMigrateProject/migrationEntities/sql-instance",
+          "associatedWaveIds": [
+            "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/MyResourceGroup/providers/Microsoft.Migrate/migrateProjects/MyMigrateProject/waves/wave1"
+          ],
+          "associatedMigrationEntityGroupIds": [
+            "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/MyResourceGroup/providers/Microsoft.Migrate/migrateProjects/MyMigrateProject/migrationEntityGroups/group1"
+          ],
+          "executionStartDate": "2026-02-12T12:54:24.783Z",
+          "target": "anenonptqbrzszgdlfypqltgifinq",
+          "migrationStrategy": "None",
+          "executionStage": "gzpxqdmiawk",
+          "executionStatus": "impuxduqrfwxxqrppkxlv",
+          "executionReadiness": "sczoxife",
+          "migrationSpecificProperties": {
+            "instanceType": "MigrationSpecificPropertiesBase"
+          },
+          "migrationTool": "qqintxdthhddwkdhygom",
+          "migrationPath": "qyurpnfpqtukcrnfihrmqf",
+          "assessedEntityArmId": "k",
+          "toolReportedMigrationStatus": "ReplicationCompleted",
+          "executionMode": "RunbookBased",
+          "migrationStatus": "NeedsAction",
+          "currentStepName": "Test migration",
+          "currentStepNumber": 5,
+          "totalStepCount": 8,
+          "errors": [
+            {
+              "id": 1,
+              "code": "TestMigrationRequiresAction",
+              "severity": "Warning",
+              "summaryMessage": "Test migration requires attention.",
+              "message": "Review the test network configuration before continuing.",
+              "category": "Execution",
+              "timestamp": "2026-09-01T12:00:00Z",
+              "possibleCauses": "The test subnet is not available.",
+              "recommendedActions": "Verify the test subnet configuration.",
+              "messageParameters": {
+                "stepName": "Test migration"
+              }
+            }
+          ]
+        },
+        "eTag": "zdjjdovl",
+        "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/MyResourceGroup/providers/Microsoft.Migrate/migrateProjects/MyMigrateProject/migrationEntities/entity1",
+        "name": "qctntejaxi",
+        "type": "hhnhk",
+        "systemData": {
+          "createdBy": "bqcziilopnqpdhc",
+          "createdByType": "User",
+          "createdAt": "2026-02-12T12:54:24.784Z",
+          "lastModifiedBy": "oigavgnfzdxroueoup",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-02-12T12:54:24.784Z"
+        }
+      }
+    }
+  }
+}

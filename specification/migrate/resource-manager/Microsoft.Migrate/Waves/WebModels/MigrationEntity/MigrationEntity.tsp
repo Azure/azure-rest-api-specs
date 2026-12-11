@@ -1,6 +1,7 @@
 import "../../Common/ArmModels/AzureResourceProperties.tsp";
 import "../Enums/Enums.tsp";
 import "../../Common/ArmModels/MigrateProject.tsp";
+import "../../Common/ArmModels/OperationError.tsp";
 
 using TypeSpec.Http;
 using TypeSpec.Rest;
@@ -53,6 +54,23 @@ model MigrationEntityProperties is AzureResourceProperties {
       type: "Microsoft.Migrate/migrateProjects/waves";
     }
   ]>;
+
+  /** Resource ID of the parent migration entity, if this entity is a child. */
+  @added(ApiVersions.v2026_09_01_preview)
+  parentMigrationEntityId?: armResourceIdentifier<[
+    {
+      type: "Microsoft.Migrate/migrateProjects/migrationEntities";
+    }
+  ]>;
+
+  /** Contains the owning wave's resource ID, or is empty if the entity has no owning wave. */
+  @added(ApiVersions.v2026_09_01_preview)
+  @visibility(Lifecycle.Read)
+  associatedWaveIds?: Array<armResourceIdentifier<[
+    {
+      type: "Microsoft.Migrate/migrateProjects/waves";
+    }
+  ]>>;
 
   @doc("associated Migration Entity Group Id")
   associatedMigrationEntityGroupIds?: Array<armResourceIdentifier<[
@@ -117,6 +135,30 @@ model MigrationEntityProperties is AzureResourceProperties {
   @doc("Migration status reported by the migration tool.")
   @added(ApiVersions.v2026_08_01_preview)
   toolReportedMigrationStatus?: string;
+
+  @doc("Execution mode for the migration process.")
+  @added(ApiVersions.v2026_09_01_preview)
+  executionMode?: ExecutionMode;
+
+  @doc("Normalized migration status of the migration entity.")
+  @added(ApiVersions.v2026_09_01_preview)
+  migrationStatus?: MigrationStatus;
+
+  @doc("Name of the current execution step.")
+  @added(ApiVersions.v2026_09_01_preview)
+  currentStepName?: string;
+
+  @doc("Number of the current execution step.")
+  @added(ApiVersions.v2026_09_01_preview)
+  currentStepNumber?: int32;
+
+  @doc("Total number of execution steps.")
+  @added(ApiVersions.v2026_09_01_preview)
+  totalStepCount?: int32;
+
+  @doc("Errors reported during execution.")
+  @added(ApiVersions.v2026_09_01_preview)
+  errors?: OperationError[];
 }
 
 @doc("Properties that can be updated on a migration entity.")
@@ -130,6 +172,26 @@ model MigrationEntityPatchProperties {
 
   @doc("Migration status reported by the migration tool.")
   toolReportedMigrationStatus?: string;
+
+  @doc("Normalized migration status of the migration entity.")
+  @added(ApiVersions.v2026_09_01_preview)
+  migrationStatus?: MigrationStatus;
+
+  @doc("Name of the current execution step.")
+  @added(ApiVersions.v2026_09_01_preview)
+  currentStepName?: string;
+
+  @doc("Number of the current execution step.")
+  @added(ApiVersions.v2026_09_01_preview)
+  currentStepNumber?: int32;
+
+  @doc("Total number of execution steps.")
+  @added(ApiVersions.v2026_09_01_preview)
+  totalStepCount?: int32;
+
+  @doc("Errors reported during execution.")
+  @added(ApiVersions.v2026_09_01_preview)
+  errors?: OperationError[];
 }
 
 @doc("Patch request for a migration entity.")

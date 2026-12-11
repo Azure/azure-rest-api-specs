@@ -2,6 +2,45 @@ using Azure.ResourceManager;
 using TypeSpec.Versioning;
 using Microsoft.Migrate;
 
+@doc("Execution mode for the migration process.")
+@added(ApiVersions.v2026_09_01_preview)
+union ExecutionMode {
+  @doc("Executes migration tasks in a predefined sequence.")
+  TaskBased: "TaskBased",
+
+  @doc("Executes migration using runbooks.")
+  RunbookBased: "RunbookBased",
+
+  string,
+}
+
+@doc("Normalized migration status of a wave, migration entity, or migration entity group.")
+@added(ApiVersions.v2026_09_01_preview)
+union MigrationStatus {
+  @doc("Configuration is required before execution can start.")
+  NeedsConfiguration: "NeedsConfiguration",
+
+  @doc("The resource is ready but execution has not started.")
+  NotStarted: "NotStarted",
+
+  @doc("Execution is progressing without requiring user action.")
+  InProgress: "InProgress",
+
+  @doc("Execution requires user action.")
+  NeedsAction: "NeedsAction",
+
+  @doc("Execution has failed.")
+  Failed: "Failed",
+
+  @doc("Execution is complete.")
+  Completed: "Completed",
+
+  @doc("Migration is not applicable to the resource.")
+  NotApplicable: "NotApplicable",
+
+  string,
+}
+
 @doc("Strategy for migration to Azure")
 union Strategy {
   @doc("No specific strategy defined.")

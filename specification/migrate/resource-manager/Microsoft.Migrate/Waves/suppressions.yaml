@@ -5,3 +5,9 @@
     - options.@azure-tools/typespec-go.*
   paths:
     - ./tspconfig.yaml
+
+- tool: SwaggerLintDiff
+  reason: Error messages contain placeholders whose keys vary by error code. This dictionary supplies the parameter values used to replace those placeholders.
+  rules: [AvoidAdditionalProperties]
+  paths:
+    - ./preview/2026-09-01-preview/waves.json

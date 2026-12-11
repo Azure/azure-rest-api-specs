@@ -1,0 +1,57 @@
+{
+  "title": "Update a wave's schedule and dependencies",
+  "operationId": "Waves_Update",
+  "parameters": {
+    "api-version": "2026-09-01-preview",
+    "subscriptionId": "11111111-2222-3333-4444-555555555555",
+    "resourceGroupName": "MyResourceGroup",
+    "projectName": "MyMigrateProject",
+    "waveName": "wave1",
+    "properties": {
+      "properties": {
+        "displayName": "Application migration",
+        "description": "Move the application after the database migration.",
+        "plannedStartDate": "2026-12-10T09:00:00Z",
+        "plannedCompletionDate": "2026-12-11T17:00:00Z",
+        "dependsOn": [
+          {
+            "waveArmId": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/MyResourceGroup/providers/Microsoft.Migrate/migrateProjects/MyMigrateProject/waves/database",
+            "reasons": "The application uses the migrated database."
+          }
+        ]
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/MyResourceGroup/providers/Microsoft.Migrate/migrateProjects/MyMigrateProject/waves/wave1",
+        "name": "wave1",
+        "type": "Microsoft.Migrate/migrateProjects/waves",
+        "properties": {
+          "provisioningState": "Succeeded",
+          "displayName": "Application migration",
+          "description": "Move the application after the database migration.",
+          "arg": {
+            "query": "Resources | where type =~ 'microsoft.compute/virtualmachines'"
+          },
+          "plannedStartDate": "2026-12-10T09:00:00Z",
+          "plannedCompletionDate": "2026-12-11T17:00:00Z",
+          "dependsOn": [
+            {
+              "waveArmId": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/MyResourceGroup/providers/Microsoft.Migrate/migrateProjects/MyMigrateProject/waves/database",
+              "reasons": "The application uses the migrated database."
+            }
+          ]
+        }
+      }
+    },
+    "202": {
+      "headers": {
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/MyResourceGroup/providers/Microsoft.Migrate/migrateProjects/MyMigrateProject/WaveOperations/12345678-1234-1234-1234-123456789012?api-version=2026-09-01-preview",
+        "Location": "https://management.azure.com/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/MyResourceGroup/providers/Microsoft.Migrate/migrateProjects/MyMigrateProject/WaveOperations/12345678-1234-1234-1234-123456789012?api-version=2026-09-01-preview",
+        "Retry-After": 15
+      }
+    }
+  }
+}
