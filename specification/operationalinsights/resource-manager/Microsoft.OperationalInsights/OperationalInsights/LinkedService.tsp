@@ -67,7 +67,7 @@ interface LinkedServices {
     LinkedService,
     Response =
       | ArmResponse<LinkedService>
-      | ArmDeleteAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = LinkedService> &
+      | ArmDeleteAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = void> &
           Azure.Core.Foundations.RetryAfterHeader>
       | ArmDeletedNoContentResponse
   >;
