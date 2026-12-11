@@ -62,7 +62,7 @@ interface ManagedInstanceLongTermRetentionPolicies {
     ManagedInstanceLongTermRetentionPolicy,
     Response =
       | ArmResponse<ManagedInstanceLongTermRetentionPolicy>
-      | ArmDeleteAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = ManagedInstanceLongTermRetentionPolicy>>
+      | ArmDeleteAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = void>>
   >;
 
   /**
