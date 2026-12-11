@@ -9,6 +9,33 @@ using Azure.ResourceManager;
 using Azure.ResourceManager.Private;
 
 /**
+ * A resource read operation with an explicit logical resource name.
+ * @template Resource The resource model used to build the route.
+ * @template ResourceName The logical name of the resource occurrence.
+ * @template BaseParameters Optional. Allows overriding the operation parameters.
+ * @template Parameters Optional. Additional parameters after the path parameters.
+ * @template Response Optional. The success response for the read operation.
+ * @template Error Optional. The error response, if non-standard.
+ * @template Provider Optional. The provider namespace model for the resource.
+ */
+@autoRoute
+@get
+@armResourceRead(Resource, ResourceName)
+op ArmResourceReadWithResourceName<
+  Resource extends {},
+  ResourceName extends valueof string,
+  BaseParameters = Foundations.DefaultBaseParameters<Resource>,
+  Parameters extends {} = {},
+  Response extends {} = ArmResponse<Resource>,
+  Error extends {} = ErrorResponse,
+  Provider extends {} = ProviderNamespace<Resource>
+> is Foundations.ArmReadOperation<
+  ResourceInstanceParameters<Resource, BaseParameters, Provider> & Parameters,
+  Response,
+  Error
+>;
+
+/**
  * A long-running resource action.
  * @template Resource The resource being acted upon
  * @template Request The request model for the action

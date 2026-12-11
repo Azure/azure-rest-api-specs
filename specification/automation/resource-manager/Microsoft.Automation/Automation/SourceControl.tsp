@@ -99,21 +99,21 @@ interface SourceControls {
    * Creates the sync job for a source control.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "This legacy create endpoint intentionally returns 201 only; adding 200 would change the established wire contract."
   @tag("SourceControlSyncJob")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/sourcecontrolsyncjoboperations")
   @put
-  create is ArmResourceRead<
-    SourceControl,
-    BaseParameters = Azure.ResourceManager.Foundations.DefaultBaseParameters<SourceControl>,
-    Response = ArmResourceCreatedSyncResponse<SourceControlSyncJob>,
-    Parameters = SourceControlSyncJobIdParameter & {
-      /**
-       * The parameters supplied to the create source control sync job operation.
-       */
-      @body
-      parameters: SourceControlSyncJobCreateParameters;
-    }
-  >;
+  @armResourceCreateOrUpdate(SourceControl, "SourceControlSyncJob")
+  create(
+    ...ResourceInstanceParameters<SourceControl>,
+    ...SourceControlSyncJobIdParameter,
+
+    /**
+     * The parameters supplied to the create source control sync job operation.
+     */
+    @body
+    parameters: SourceControlSyncJobCreateParameters,
+  ): ArmResourceCreatedSyncResponse<SourceControlSyncJob> | ErrorResponse;
 
   /**
    * Retrieve the source control sync job identified by job id.
@@ -122,8 +122,9 @@ interface SourceControls {
   @tag("SourceControlSyncJob")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/sourcecontrolsyncjoboperations")
   @get
-  sourceControlSyncJobGet is ArmResourceRead<
+  sourceControlSyncJobGet is ArmResourceReadWithResourceName<
     SourceControl,
+    "SourceControlSyncJob",
     BaseParameters = Azure.ResourceManager.Foundations.DefaultBaseParameters<SourceControl>,
     Response = ArmResponse<SourceControlSyncJobById>,
     Parameters = SourceControlSyncJobIdParameter
@@ -180,8 +181,9 @@ interface SourceControls {
   @tag("SourceControlSyncJobStreams")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/sourcecontrolsyncjoboperations")
   @get
-  sourceControlSyncJobStreamsGet is ArmResourceRead<
+  sourceControlSyncJobStreamsGet is ArmResourceReadWithResourceName<
     SourceControl,
+    "SourceControlSyncJobStream",
     BaseParameters = Azure.ResourceManager.Foundations.DefaultBaseParameters<SourceControl>,
     Response = ArmResponse<SourceControlSyncJobStreamById>,
     Parameters = SourceControlSyncJobIdParameter & {

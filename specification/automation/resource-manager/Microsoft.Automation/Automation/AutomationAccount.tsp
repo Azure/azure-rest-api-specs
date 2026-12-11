@@ -120,8 +120,9 @@ interface AutomationAccounts {
   @tag("NodeCountInformation")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/nodecounts")
   @get
-  nodeCountInformationGet is ArmResourceRead<
+  nodeCountInformationGet is ArmResourceReadWithResourceName<
     AutomationAccount,
+    "NodeCountInformation",
     BaseParameters = Azure.ResourceManager.Foundations.DefaultBaseParameters<AutomationAccount>,
     Response = ArmResponse<NodeCounts>,
     Parameters = {
@@ -344,8 +345,9 @@ interface AutomationAccounts {
   @tag("Software Update Configuration Machine Run")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/softwareupdateconfigurationoperations")
   @get
-  getById is ArmResourceRead<
+  getById is ArmResourceReadWithResourceName<
     AutomationAccount,
+    "SoftwareUpdateConfigurationMachineRun",
     BaseParameters = Azure.ResourceManager.Foundations.DefaultBaseParameters<AutomationAccount>,
     Response = ArmResponse<softwareUpdateConfigurationMachineRun>,
     Parameters = SoftwareUpdateConfigurationMachineRunIdParameter & {
@@ -403,8 +405,9 @@ interface AutomationAccounts {
   @tag("Software Update Configuration Run")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/softwareupdateconfigurationrunoperations")
   @get
-  softwareUpdateConfigurationRunsGetById is ArmResourceRead<
+  softwareUpdateConfigurationRunsGetById is ArmResourceReadWithResourceName<
     AutomationAccount,
+    "SoftwareUpdateConfigurationRun",
     BaseParameters = Azure.ResourceManager.Foundations.DefaultBaseParameters<AutomationAccount>,
     Response = ArmResponse<softwareUpdateConfigurationRun>,
     Parameters = SoftwareUpdateConfigurationRunIdParameter & {
