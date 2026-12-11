@@ -27,7 +27,7 @@ export async function buildAnalysisReport(resultFilePath: string): Promise<{
           escapeMarkdown(change.category),
           escapeMarkdown(change.suggestedFix),
         ])
-      : [["-", "No SDK breaking changes detected.", "-", "-"]];
+      : [["-", "No SDK breaking changes or No unsuppressed breaking changes.", "-", "-"]];
 
     const projectReport = [
       `**Typespec Project:** ${project.typespecProject}`,

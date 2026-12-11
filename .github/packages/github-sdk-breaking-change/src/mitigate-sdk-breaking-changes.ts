@@ -96,28 +96,30 @@ export async function mitigateSdkBreakingChanges({
       forwardOutput: true,
     };
   }
-  if (analysisResult.HasUnsuppressedBreakingChange === false) {
-    console.log("No unsuppressed breaking changes detected in the analysis result.");
-    blocks.push("No unsuppressed breaking changes detected. Skipping mitigation.");
-    const skippedResult: MitigationResult = {
-      schemaVersion: 1,
-      status: "skipped",
-      prNumber: analysisResult.prNumber,
-      headSha: analysisResult.headSha,
-      sdkLanguage: analysisResult.sdkLanguage,
-      mitigationWorkflowUrl: mitigationWorkflowUrl,
-      message: "No unsuppressed breaking changes to mitigate.",
-      projects: [],
-      customizationCode: "",
-    };
-    await writeResult(mitigationResultPath, skippedResult);
-    await core.summary.addRaw(blocks.filter((block) => block !== undefined).join("\n\n")).write();
-    return;
-  }
+
   try {
     const specificationRepositoryPath = await realpath(unresolvedSpecificationRepositoryPath);
     const specificationRoot = await realpath(join(specificationRepositoryPath, "specification"));
     await mkdir(dirname(mitigationResultPath), { recursive: true });
+
+    if (analysisResult.HasUnsuppressedBreakingChange === false) {
+      console.log("No unsuppressed breaking changes detected in the analysis result.");
+      blocks.push("No unsuppressed breaking changes detected. Skipping mitigation.");
+      const skippedResult: MitigationResult = {
+        schemaVersion: 1,
+        status: "skipped",
+        prNumber: analysisResult.prNumber,
+        headSha: analysisResult.headSha,
+        sdkLanguage: analysisResult.sdkLanguage,
+        mitigationWorkflowUrl: mitigationWorkflowUrl,
+        message: "No unsuppressed breaking changes to mitigate.",
+        projects: [],
+        customizationCode: "",
+      };
+      await writeResult(mitigationResultPath, skippedResult);
+      await core.summary.addRaw(blocks.filter((block) => block !== undefined).join("\n\n")).write();
+      return;
+    }
 
     const mitigationResult: MitigationResult = {
       schemaVersion: 1,
