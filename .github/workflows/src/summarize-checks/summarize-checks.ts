@@ -67,6 +67,7 @@ import {
   syncMonitoredStatuses,
 } from "../set-status.ts";
 import { reconcileTypeSpecSuppressions } from "../typespec-suppressions/suppressions-comment.ts";
+import { reconcileTypeSpecBreakingChanges } from "../typespec-breaking-change/breaking-change-comment.ts";
 import {
   ImpactAssessmentSchema,
   brChRevApproval,
@@ -451,6 +452,21 @@ export default async function summarizeChecks({
       if (suppressionsResult.unverifiedOverride) {
         unverifiedOverrideContexts.add("TypeSpec Suppressions");
       }
+
+      const breakingChangeTestResult = await reconcileTypeSpecBreakingChanges({
+        github,
+        core,
+        owner,
+        repo,
+        issueNumber: issue_number,
+        headSha: effectiveHeadSha,
+        workflowRuns,
+        currentLabels,
+        commentsCache,
+        listRunArtifacts,
+      });
+      currentLabels = breakingChangeTestResult.labels;
+      deferredErrors.push(...breakingChangeTestResult.errors);
 
       const eventTargetedContexts = isStaleEventSha
         ? new Set<string>()
