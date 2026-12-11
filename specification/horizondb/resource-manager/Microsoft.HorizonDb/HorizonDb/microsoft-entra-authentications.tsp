@@ -63,6 +63,7 @@ interface MicrosoftEntraAuthentications {
   @get
   get is ArmResourceRead<MicrosoftEntraAuthentication>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: Preserve the existing authentications/microsoftEntra singleton PUT path; changing the fixed resource name to default would change the authentication resource identity."
   @doc("Creates or replaces the service-created Microsoft Entra authentication method. State Enabled enables the feature and State Disabled disables it; no additional properties are required. Repeating the same request is idempotent. Disabling the feature does not remove or modify database roles or users previously created through the MicrosoftEntraAdministrators control-plane API or directly through pgaadauth extension functions.")
   @Azure.Core.useFinalStateVia("azure-async-operation")
   createOrReplace is ArmResourceCreateOrReplaceAsync<

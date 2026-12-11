@@ -156,6 +156,7 @@ interface Extensions {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: cluster monitoring uses the existing extensions/clustermonitoring PUT path."
   @put
   @action("extensions/clustermonitoring")
   enableMonitoring is ArmResourceActionAsyncBase<
@@ -196,6 +197,7 @@ interface Extensions {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: Azure Monitor uses the existing extensions/azureMonitor PUT path."
   @put
   @action("extensions/azureMonitor")
   enableAzureMonitor is ArmResourceActionAsyncBase<
@@ -236,6 +238,7 @@ interface Extensions {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: Azure Monitor Agent uses the existing extensions/azureMonitorAgent PUT path."
   @put
   @action("extensions/azureMonitorAgent")
   enableAzureMonitorAgent is ArmResourceActionAsyncBase<
@@ -451,6 +454,7 @@ interface ScriptExecutionHistory {
   /**
    * Promotes the specified ad-hoc script execution to a persisted script.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published ScriptExecutionHistory_Promote POST response is HTTP 200 without a body."
   @tag("Promote")
   promote is ArmResourceActionSync<
     Cluster,
