@@ -6,7 +6,6 @@ import {
   CommitStatusState,
   PER_PAGE_MAX,
 } from "../../shared/src/github.ts";
-import { byDate, invert } from "../../shared/src/sort.ts";
 import type { RunArtifactMetadata } from "../../packages/github-core/src/artifacts.ts";
 import {
   getLatestCommitStatuses,
@@ -101,16 +100,41 @@ export function matchesWorkflowName(
 }
 
 /**
- * Returns the most recently updated workflow run matching `expectedWorkflowName`
- * (including its `[TEST-IGNORE]` variant), if any.
+ * Returns the newest matching run by creation time, using run number to break same-workflow ties.
+ * Completion and rerun updates do not make an older workflow run newer.
  */
-export function findLatestWorkflowRun<T extends { name?: string | null; updated_at: string }>(
-  workflowRuns: readonly T[],
-  expectedWorkflowName: string,
-): T | undefined {
-  return workflowRuns
-    .filter((wf) => matchesWorkflowName(wf.name, expectedWorkflowName))
-    .sort(invert(byDate((r) => r.updated_at)))[0];
+export function findLatestWorkflowRun<
+  T extends {
+    name?: string | null;
+    created_at: string;
+    workflow_id: number;
+    run_number: number;
+  },
+>(workflowRuns: readonly T[], expectedWorkflowName: string): T | undefined {
+  const matchingRuns = workflowRuns.filter((wf) =>
+    matchesWorkflowName(wf.name, expectedWorkflowName),
+  );
+
+  if (matchingRuns.length <= 1) {
+    return matchingRuns[0];
+  }
+
+  const latestCreationTime = Math.max(...matchingRuns.map((run) => Date.parse(run.created_at)));
+  const latestRuns = matchingRuns.filter(
+    (run) => Date.parse(run.created_at) === latestCreationTime,
+  );
+  if (latestRuns.length === 1) {
+    return latestRuns[0];
+  }
+
+  const workflowId = latestRuns[0]?.workflow_id;
+  if (workflowId === undefined || latestRuns.some((run) => run.workflow_id !== workflowId)) {
+    return undefined;
+  }
+
+  const latestRunNumber = Math.max(...latestRuns.map((run) => run.run_number));
+  const newestRuns = latestRuns.filter((run) => run.run_number === latestRunNumber);
+  return newestRuns.length === 1 ? newestRuns[0] : undefined;
 }
 
 /**
@@ -207,6 +231,9 @@ async function resolveDesiredStatus({
   const { monitoredWorkflowName, overridingLabels } = check;
   let target_url = defaultTargetUrl;
 
+  const matchingRuns = workflowRuns.filter((wf) =>
+    matchesWorkflowName(wf.name, monitoredWorkflowName),
+  );
   const run = findLatestWorkflowRun(workflowRuns, monitoredWorkflowName);
 
   const foundOverridingLabel = ignoreOverrides
@@ -223,7 +250,9 @@ async function resolveDesiredStatus({
 
   if (!run) {
     core.info(
-      `No workflow runs found for '${monitoredWorkflowName}' or '[TEST-IGNORE] ${monitoredWorkflowName}'.`,
+      matchingRuns.length > 0
+        ? `Could not identify a unique latest run for '${monitoredWorkflowName}'; keeping its status pending.`
+        : `No workflow runs found for '${monitoredWorkflowName}' or '[TEST-IGNORE] ${monitoredWorkflowName}'.`,
     );
   } else {
     target_url = run.html_url;
@@ -391,10 +420,20 @@ export async function syncMonitoredStatuses({
         armSignoffRecheckNeeded = true;
       }
     } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
+      const message = describeError(error);
       core.error(`Failed to sync status '${check.requiredStatusName}': ${message}`);
       errors.push(new Error(`${check.requiredStatusName}: ${message}`));
     }
+  }
+
+  function describeError(error: unknown): string {
+    const status =
+      error instanceof Error && "status" in error && typeof error.status === "number"
+        ? `HTTP ${error.status}`
+        : undefined;
+    const message = error instanceof Error ? error.message.trim() : String(error).trim();
+    const fallback = error instanceof Error ? error.name : "Unknown error";
+    return [status, message || fallback].filter(Boolean).join(": ");
   }
 
   return { armSignoffRecheckNeeded, errors };

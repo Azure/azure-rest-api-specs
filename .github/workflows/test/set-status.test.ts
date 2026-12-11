@@ -19,7 +19,7 @@ const AVOCADO_CHECK = MONITORED_STATUS_CHECKS.find(
 )!;
 
 describe("findLatestWorkflowRun", () => {
-  it("matches canonical and [TEST-IGNORE] names and returns the most recently updated run", () => {
+  it("matches canonical and [TEST-IGNORE] names and returns the newest created run", () => {
     expect(
       matchesWorkflowName("Swagger Avocado - Analyze Code", "Swagger Avocado - Analyze Code"),
     ).toBe(true);
@@ -36,23 +36,77 @@ describe("findLatestWorkflowRun", () => {
       [
         {
           id: 1,
+          workflow_id: 1,
+          run_number: 1,
           name: "Swagger Avocado - Analyze Code",
-          updated_at: "2026-01-01T00:00:00Z",
+          created_at: "2026-01-01T00:00:00Z",
         },
         {
           id: 2,
+          workflow_id: 1,
+          run_number: 2,
           name: "[TEST-IGNORE] Swagger Avocado - Analyze Code",
-          updated_at: "2026-01-02T00:00:00Z",
+          created_at: "2026-01-02T00:00:00Z",
         },
         {
           id: 3,
+          workflow_id: 2,
+          run_number: 1,
           name: "Unrelated Workflow",
-          updated_at: "2026-01-03T00:00:00Z",
+          created_at: "2026-01-03T00:00:00Z",
         },
       ],
       "Swagger Avocado - Analyze Code",
     );
     expect(latest?.id).toBe(2);
+  });
+
+  it("does not let a delayed completion or rerun make an older workflow run newer", () => {
+    const latest = findLatestWorkflowRun(
+      [
+        {
+          id: 1,
+          workflow_id: 1,
+          run_number: 1,
+          name: "Swagger LintDiff - Analyze Code",
+          created_at: "2026-01-01T00:00:00Z",
+        },
+        {
+          id: 2,
+          workflow_id: 1,
+          run_number: 2,
+          name: "Swagger LintDiff - Analyze Code",
+          created_at: "2026-01-02T00:00:00Z",
+        },
+      ],
+      "Swagger LintDiff - Analyze Code",
+    );
+
+    expect(latest?.id).toBe(2);
+  });
+
+  it("leaves a tie between different workflows unresolved", () => {
+    const latest = findLatestWorkflowRun(
+      [
+        {
+          id: 1,
+          workflow_id: 1,
+          run_number: 4,
+          name: "Swagger LintDiff - Analyze Code",
+          created_at: "2026-01-01T00:00:00Z",
+        },
+        {
+          id: 2,
+          workflow_id: 2,
+          run_number: 9,
+          name: "Swagger LintDiff - Analyze Code",
+          created_at: "2026-01-01T00:00:00Z",
+        },
+      ],
+      "Swagger LintDiff - Analyze Code",
+    );
+
+    expect(latest).toBeUndefined();
   });
 });
 
@@ -251,6 +305,45 @@ describe("syncMonitoredStatuses", () => {
     },
   );
 
+  it("uses the later run number when same-workflow runs share a creation time", async () => {
+    const result = await sync({
+      target_url: "https://test.com/set_status_url",
+      checks: [AVOCADO_CHECK],
+      workflowRuns: [
+        {
+          id: 42,
+          workflow_id: 1,
+          run_number: 42,
+          name: "Swagger Avocado - Analyze Code",
+          status: CheckStatus.COMPLETED,
+          conclusion: CheckConclusion.SUCCESS,
+          created_at: "2026-01-01T00:00:00Z",
+          html_url: "https://test.com/run-42",
+        },
+        {
+          id: 43,
+          workflow_id: 1,
+          run_number: 43,
+          name: "Swagger Avocado - Analyze Code",
+          status: CheckStatus.COMPLETED,
+          conclusion: CheckConclusion.FAILURE,
+          created_at: "2026-01-01T00:00:00Z",
+          html_url: "https://test.com/run-43",
+        },
+      ],
+      artifactsByRun: { 43: ["job-summary"] },
+    });
+
+    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        state: CommitStatusState.FAILURE,
+        context: "Swagger Avocado",
+        target_url: "https://test.com/run-43",
+      }),
+    );
+    expect(result).toEqual({ armSignoffRecheckNeeded: true, errors: [] });
+  });
+
   it("links approved statuses to the analyzer report and skips unchanged writes", async () => {
     mockCombinedStatuses([
       {
@@ -330,6 +423,21 @@ describe("syncMonitoredStatuses", () => {
     );
     expect(result.armSignoffRecheckNeeded).toBe(false);
     expect(result.errors.map((e) => e.message)).toEqual(["Swagger Avocado: transient API error"]);
+  });
+
+  it("includes the HTTP status when an API error has an empty message", async () => {
+    github.rest.repos.createCommitStatus.mockRejectedValueOnce(
+      Object.assign(new Error(""), { status: 500 }),
+    );
+
+    const result = await sync({ checks: [AVOCADO_CHECK] });
+
+    expect(core.error).toHaveBeenCalledWith(
+      "Failed to sync status 'Swagger Avocado': HTTP 500: Error",
+    );
+    expect(result.errors.map((error) => error.message)).toEqual([
+      "Swagger Avocado: HTTP 500: Error",
+    ]);
   });
 
   it("preserves armSignoffRecheckNeeded when a later check fails", async () => {

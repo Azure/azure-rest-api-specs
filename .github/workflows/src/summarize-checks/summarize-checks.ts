@@ -600,7 +600,7 @@ export async function summarizeChecksImpl(
       );
     }
 
-    const labelContext = updateLabels(labelNames, impactAssessment, reviewContext);
+    let labelContext = updateLabels(labelNames, impactAssessment, reviewContext);
 
     core.info(
       `Summarize checks label actions against ${owner}/${repo}#${issue_number}: \n` +
@@ -609,14 +609,64 @@ export async function summarizeChecksImpl(
         `Adding labels [${Array.from(labelContext.toAdd).join(", ")}]`,
     );
 
-    for (const label of labelContext.toRemove) {
+    const processedRemovals = new Set<string>();
+    while (true) {
+      const label = [...labelContext.toRemove].find(
+        (candidate) => !processedRemovals.has(candidate),
+      );
+      if (!label) {
+        break;
+      }
+
       core.info(`Removing label: ${label} from ${owner}/${repo}#${issue_number}.`);
-      await github.rest.issues.removeLabel({
-        owner: owner,
-        repo: repo,
-        issue_number: issue_number,
-        name: label,
-      });
+      try {
+        await github.rest.issues.removeLabel({
+          owner: owner,
+          repo: repo,
+          issue_number: issue_number,
+          name: label,
+        });
+        labelNames = labelNames.filter((name) => name !== label);
+      } catch (error) {
+        const status =
+          error instanceof Error && "status" in error && typeof error.status === "number"
+            ? error.status
+            : undefined;
+        if (status !== 404) {
+          throw error;
+        }
+
+        const refreshedPr = (
+          await github.rest.pulls.get({ owner, repo, pull_number: issue_number })
+        ).data;
+        if (refreshedPr.state !== undefined && refreshedPr.state !== "open") {
+          core.info(`Skipping summary for closed PR #${issue_number} (${refreshedPr.state}).`);
+          return;
+        }
+        if (
+          refreshedPr.head.sha !== pr.head.sha ||
+          (refreshedPr.draft ?? false) !== (pr.draft ?? false) ||
+          refreshedPr.base.ref !== pr.base.ref ||
+          refreshedPr.base.repo.id !== pr.base.repo.id
+        ) {
+          core.info(
+            `Skipping summary for PR #${issue_number}; its state changed during label update.`,
+          );
+          return;
+        }
+
+        const refreshedLabels = getLabelNames(refreshedPr);
+        if (refreshedLabels.includes(label)) {
+          throw error;
+        }
+        core.warning(
+          `Label '${label}' was already absent from ${owner}/${repo}#${issue_number}; ` +
+            "recalculating pending label changes.",
+        );
+        labelNames = refreshedLabels;
+        labelContext = updateLabels(labelNames, impactAssessment, reviewContext);
+      }
+      processedRemovals.add(label);
     }
 
     if (labelContext.toAdd.size > 0) {
@@ -631,8 +681,6 @@ export async function summarizeChecksImpl(
       });
     }
 
-    // adjust labelNames based on labelsToAdd/labelsToRemove
-    labelNames = labelNames.filter((name) => !labelContext.toRemove.has(name));
     for (const label of labelContext.toAdd) {
       if (!labelNames.includes(label)) {
         labelNames.push(label);
