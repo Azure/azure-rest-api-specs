@@ -75,6 +75,7 @@ interface StaticSiteBuildARMResources {
   /**
    * Description for Creates or updates the app settings of a static site build.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateStaticSiteBuildAppSettings retains the existing App Service PUT path staticSites/{name}/builds/{environmentName}/config/appsettings."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.createOrUpdateStaticSiteBuildAppSettings; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates or updates the app settings of a static site build.")
@@ -90,6 +91,7 @@ interface StaticSiteBuildARMResources {
   /**
    * Description for Creates or updates the function app settings of a static site build.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateStaticSiteBuildFunctionAppSettings retains the existing App Service PUT path staticSites/{name}/builds/{environmentName}/config/functionappsettings."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.createOrUpdateStaticSiteBuildFunctionAppSettings; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates or updates the function app settings of a static site build.")

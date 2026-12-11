@@ -80,8 +80,8 @@ interface VoiceAgentWebSocket {
       /**
        * Selects the connection transport. Omit or send `websocket` for the default, where signaling and audio are
        * exchanged as JSON events over this WebSocket. Send `webrtc` to negotiate a WebRTC connection: the WebSocket
-       * then carries only SDP signaling (`rtc.call.sdp.create` / `rtc.call.sdp.created`) while media and the data
-       * channel are peer-to-peer.
+       * then carries only SDP signaling (`rtc.call.sdp.create` / `rtc.call.sdp.created`) while media and JSON event
+       * messages are exchanged peer-to-peer over the WebRTC data channel.
        */
       @query transport?: VoiceAgentTransport;
 

@@ -91,6 +91,7 @@ interface StaticSiteUserProvidedFunctionAppARMResources {
       /**
        * Specify <code>true</code> to force the update of the auth configuration on the function app even if an AzureStaticWebApps provider is already configured on the function app. The default is <code>false</code>.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing StaticSiteUserProvidedFunctionAppARMResources.registerUserProvidedFunctionAppWithStaticSiteBuild.isForced retains the isForced query parameter for PUT operations; preserve wire compatibility."
       @query("isForced")
       isForced?: boolean;
     },
@@ -177,6 +178,7 @@ interface StaticSiteUserProvidedFunctionAppARMResourceOperationGroup {
       /**
        * Specify <code>true</code> to force the update of the auth configuration on the function app even if an AzureStaticWebApps provider is already configured on the function app. The default is <code>false</code>.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing StaticSiteUserProvidedFunctionAppARMResourceOperationGroup.registerUserProvidedFunctionAppWithStaticSite.isForced retains the isForced query parameter for PUT operations; preserve wire compatibility."
       @query("isForced")
       isForced?: boolean;
     },

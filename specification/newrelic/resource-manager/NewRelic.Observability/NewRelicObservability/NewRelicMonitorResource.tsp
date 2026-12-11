@@ -61,6 +61,7 @@ interface NewRelicMonitorResources {
       /**
        * User Email.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing monitor DELETE requests require userEmail as a query parameter; removing it would change the wire contract."
       @query("userEmail")
       userEmail: string;
     },
