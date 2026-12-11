@@ -257,7 +257,11 @@ namespace Microsoft.Compute;
   "csharp"
 );
 @@alternateType(SubResource.id, Azure.Core.armResourceIdentifier, "csharp");
-@@alternateType(ApiEntityReference.id, Azure.Core.armResourceIdentifier, "csharp");
+@@alternateType(
+  ApiEntityReference.id,
+  Azure.Core.armResourceIdentifier,
+  "csharp"
+);
 @@alternateType(
   EncryptionIdentity.userAssignedIdentityResourceId,
   Azure.Core.armResourceIdentifier,
@@ -535,12 +539,24 @@ model WritableNetworkSubResourceReference is SubResource;
   "csharp"
 );
 // Keep unmapped VM profile types distinct from the Compute SDK types.
-@@clientName(StorageProfile, "BulkActionsVirtualMachineStorageProfile", "csharp");
+@@clientName(
+  StorageProfile,
+  "BulkActionsVirtualMachineStorageProfile",
+  "csharp"
+);
 @@clientName(DiffDiskSettings, "BulkActionsDiffDiskSettings", "csharp");
 @@clientName(DiffDiskPlacement, "BulkActionsDiffDiskPlacement", "csharp");
 @@clientName(VirtualHardDisk, "BulkActionsVirtualHardDisk", "csharp");
-@@clientName(AdditionalCapabilities, "BulkActionsAdditionalCapabilities", "csharp");
-@@clientName(AdditionalUnattendContent, "BulkActionsAdditionalUnattendContent", "csharp");
+@@clientName(
+  AdditionalCapabilities,
+  "BulkActionsAdditionalCapabilities",
+  "csharp"
+);
+@@clientName(
+  AdditionalUnattendContent,
+  "BulkActionsAdditionalUnattendContent",
+  "csharp"
+);
 // Omitted security and priority choices will be added in future service API versions.
 @@clientName(PriorityType, "BulkActionsVirtualMachinePriorityType", "csharp");
 @@clientName(VirtualMachineIpTag, "BulkActionsVirtualMachineIPTag", "csharp");
@@ -560,15 +576,27 @@ model WritableNetworkSubResourceReference is SubResource;
   "csharp"
 );
 @@clientName(OSDisk, "BulkActionVirtualMachineOSDisk", "csharp");
-@@clientName(ManagedDiskParameters, "BulkActionVirtualMachineManagedDisk", "csharp");
+@@clientName(
+  ManagedDiskParameters,
+  "BulkActionVirtualMachineManagedDisk",
+  "csharp"
+);
 @@clientName(DataDisk, "BulkActionVirtualMachineDataDisk", "csharp");
 @@clientName(ImageReference, "BulkActionImageReference", "csharp");
 @@clientName(SecurityProfile, "BulkActionSecurityProfile", "csharp");
 @@clientName(LinuxConfiguration, "BulkActionLinuxConfiguration", "csharp");
 @@clientName(WindowsConfiguration, "BulkActionWindowsConfiguration", "csharp");
 @@clientName(WinRMListener, "BulkActionWinRMListener", "csharp");
-@@clientName(PublicIPAddressSkuName, "BulkActionPublicIPAddressSkuName", "csharp");
-@@clientName(PublicIPAddressSkuTier, "BulkActionPublicIPAddressSkuTier", "csharp");
+@@clientName(
+  PublicIPAddressSkuName,
+  "BulkActionPublicIPAddressSkuName",
+  "csharp"
+);
+@@clientName(
+  PublicIPAddressSkuTier,
+  "BulkActionPublicIPAddressSkuTier",
+  "csharp"
+);
 
 @@clientName(ResourceOperationType, "ComputeBulkOperationKind", "csharp");
 @@clientName(ResourceOperationDetails, "ComputeBulkOperationDetails", "csharp");
@@ -624,11 +652,7 @@ model WritableNetworkSubResourceReference is SubResource;
 // Contextual naming: "Language" is too generic and collides across packages.
 @@clientName(Language, "ScheduledActionLanguage", "csharp");
 // Contextual naming: scope the generic "ProvisioningState" to its operation.
-@@clientName(
-  ProvisioningState,
-  "BulkCreateProvisioningState",
-  "csharp"
-);
+@@clientName(ProvisioningState, "BulkCreateProvisioningState", "csharp");
 
 // =====================================================================
 // .NET Management SDK review (2nd pass) type-name fixes (C# only)
@@ -797,13 +821,29 @@ model WritableNetworkSubResourceReference is SubResource;
 
 @@clientName(CachingTypes, "BulkActionsCachingType", "csharp");
 @@clientName(DiskControllerTypes, "BulkActionsDiskControllerType", "csharp");
-@@clientName(DiskCreateOptionTypes, "BulkActionsDiskCreateOptionType", "csharp");
-@@clientName(DiskDeleteOptionTypes, "BulkActionsDiskDeleteOptionType", "csharp");
-@@clientName(DiskDetachOptionTypes, "BulkActionsDiskDetachOptionType", "csharp");
+@@clientName(
+  DiskCreateOptionTypes,
+  "BulkActionsDiskCreateOptionType",
+  "csharp"
+);
+@@clientName(
+  DiskDeleteOptionTypes,
+  "BulkActionsDiskDeleteOptionType",
+  "csharp"
+);
+@@clientName(
+  DiskDetachOptionTypes,
+  "BulkActionsDiskDetachOptionType",
+  "csharp"
+);
 @@clientName(DomainNameLabelScopeTypes, "DomainNameLabelScopeType", "csharp");
 @@clientName(OperatingSystemTypes, "BulkActionsOperatingSystemType", "csharp");
 @@clientName(ProtocolTypes, "BulkActionsWinRMListenerProtocolType", "csharp");
-@@clientName(SecurityEncryptionTypes, "BulkActionsSecurityEncryptionType", "csharp");
+@@clientName(
+  SecurityEncryptionTypes,
+  "BulkActionsSecurityEncryptionType",
+  "csharp"
+);
 @@clientName(SecurityTypes, "BulkActionsSecurityType", "csharp");
 @@clientName(SettingNames, "BulkActionsSettingName", "csharp");
 @@clientName(StorageAccountTypes, "BulkActionsStorageAccountType", "csharp");
