@@ -265,10 +265,14 @@ export function createSparseWorktree(
     throw new Error(`Worktree destination already exists: ${destination}`);
   }
   const roots = Array.isArray(sparseRoots) ? sparseRoots : [sparseRoots];
+  if (roots.some((root) => root === "specification")) {
+    throw new Error("Sparse worktrees require specific specification service roots.");
+  }
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   git(repo, ["worktree", "add", "--detach", "--no-checkout", destination, commit]);
-  git(destination, ["sparse-checkout", "init", "--cone"]);
-  git(destination, ["sparse-checkout", "set", ...roots]);
+  const patterns = ["/*", "!/specification/", ...roots.map((root) => `/${root}/`)];
+  git(destination, ["sparse-checkout", "init", "--no-cone"]);
+  git(destination, ["sparse-checkout", "set", "--no-cone", ...patterns]);
   git(destination, ["checkout", "--detach", commit]);
   const actualRoots = git(destination, ["sparse-checkout", "list"])
     .stdout.trim()
@@ -276,14 +280,18 @@ export function createSparseWorktree(
     .filter(Boolean)
     .map((item) => item.replaceAll("\\", "/"))
     .sort();
-  if (JSON.stringify(actualRoots) !== JSON.stringify([...roots].sort())) {
+  if (JSON.stringify(actualRoots) !== JSON.stringify([...patterns].sort())) {
     throw new Error(`Sparse checkout verification failed for ${destination}.`);
   }
-  return actualRoots;
+  return [...roots].sort();
 }
 
 export function removeWorktree(repo: string, destination: string) {
   if (fs.existsSync(destination)) {
-    git(repo, ["worktree", "remove", "--force", destination], { allowFailure: true });
+    const dependencies = path.join(destination, "node_modules");
+    if (fs.lstatSync(dependencies, { throwIfNoEntry: false })?.isSymbolicLink()) {
+      fs.rmSync(dependencies, { recursive: true, force: true });
+    }
+    git(repo, ["worktree", "remove", "--force", destination]);
   }
 }
