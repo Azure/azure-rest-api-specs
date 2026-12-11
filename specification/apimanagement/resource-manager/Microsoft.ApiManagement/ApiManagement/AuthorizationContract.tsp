@@ -89,6 +89,7 @@ interface AuthorizationContracts {
   /**
    * Lists a collection of authorization providers defined within a authorization provider.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Authorization.listByAuthorizationProvider; renaming it would change the client API."
   listByAuthorizationProvider is ArmResourceListByParent<
     AuthorizationContract,
     Parameters = {

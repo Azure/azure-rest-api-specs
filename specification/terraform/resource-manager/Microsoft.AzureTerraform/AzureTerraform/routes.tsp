@@ -15,6 +15,7 @@ alias LroHeaders = Azure.Core.Foundations.RetryAfterHeader &
 
 @armResourceOperations
 interface Terraform {
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Terraform.exportTerraform; renaming it would change the client API."
   @doc("Exports the Terraform configuration of the specified resource(s).")
   @tag("ExportTerraform")
   @useFinalStateVia("azure-async-operation")

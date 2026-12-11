@@ -114,6 +114,7 @@ interface ActionGroupResources {
   /**
    * Send test notifications to a set of provided receivers
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method ActionGroups.createNotificationsAtActionGroupResourceLevel."
   @action("createNotifications")
   createNotificationsAtActionGroupResourceLevel is ArmResourceActionAsync<
     ActionGroupResource,
@@ -125,6 +126,7 @@ interface ActionGroupResources {
   /**
    * Get the test notifications by the notification id
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method ActionGroups.getTestNotificationsAtActionGroupResourceLevel."
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/actionGroups/{actionGroupName}/notificationStatus/{notificationId}")
   getTestNotificationsAtActionGroupResourceLevel is ActionGroupResourcesOps.ActionSync<

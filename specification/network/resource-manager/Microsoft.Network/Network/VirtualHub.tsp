@@ -155,6 +155,7 @@ interface VirtualHubs {
   /**
    * Gets the effective routes configured for the Virtual Hub resource or the specified resource .
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method VirtualHubs.getEffectiveVirtualHubRoutes; renaming it would change the client API."
   @action("effectiveRoutes")
   @autoRoute
   getEffectiveVirtualHubRoutes is ArmResourceActionAsync<

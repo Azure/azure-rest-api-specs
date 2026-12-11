@@ -103,6 +103,7 @@ interface NamespaceResources {
   /**
    * Checks the availability of the given notificationHub in a namespace.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method NotificationHubs.CheckNotificationHubAvailability."
   checkNotificationHubAvailability is ArmResourceActionSync<
     NamespaceResource,
     CheckAvailabilityParameters,

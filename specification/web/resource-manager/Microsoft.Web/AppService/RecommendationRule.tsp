@@ -84,6 +84,7 @@ interface RecommendationRules {
   /**
    * Description for Disables the specific rule for a web site permanently.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Recommendations.disableRecommendationForHostingEnvironment; renaming it would change the client API."
   @summary("Disables the specific rule for a web site permanently.")
   @action("disable")
   disableRecommendationForHostingEnvironment is RecommendationRuleOps.ActionSync<
@@ -157,6 +158,7 @@ interface Recommendations {
   /**
    * Description for Disables the specific rule for a web site permanently.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Recommendations.disableRecommendationForSite; renaming it would change the client API."
   @summary("Disables the specific rule for a web site permanently.")
   @action("disable")
   disableRecommendationForSite is RecommendationOps.ActionSync<

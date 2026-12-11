@@ -227,6 +227,7 @@ interface Investigations {
   @added(Versions.`2026-06-01`)
   update is StandardResourceOperations.ResourceUpdate<Investigation>;
 
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Investigations.deleteInvestigationLegacy; renaming it would change the client API."
   @doc("Delete a Investigation.")
   @sharedRoute
   @removed(Versions.`2026-02-01-preview`)
@@ -277,6 +278,7 @@ interface Investigations {
     Azure.Core.Foundations.CustomPage<Investigation>
   >;
 
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Investigations.getInvestigationData; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @doc("Get data assets linked to an investigation.")
   @route("/projects/{projectName}/investigations/{investigationName}/data")

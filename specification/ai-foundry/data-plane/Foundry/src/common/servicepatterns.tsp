@@ -319,6 +319,7 @@ namespace Azure.AI.Projects {
     TListVersionsParameters extends Reflection.Model = {}
   > {
     #suppress "@azure-tools/typespec-azure-core/verb-conflict" "We are using the resource action as a building block."
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing listDatasetVersions and listModelVersions SDK method names."
     @summary("List versions")
     @doc("List all versions of the given {name}", TEntityType)
     @Rest.action("versions")
@@ -332,6 +333,7 @@ namespace Azure.AI.Projects {
     >;
 
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing listLatestDatasetVersions and listLatestModelVersions SDK method names."
     @summary("List latest versions")
     @doc("List the latest version of each {name}", TEntityType)
     @Rest.listsResource(TEntityType)
@@ -342,6 +344,7 @@ namespace Azure.AI.Projects {
     >;
 
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing getDatasetVersion SDK method name."
     @summary("Get a version")
     @doc(
       "Get the specific version of the {name}. The service returns 404 Not Found error if the {name} does not exist.",
@@ -359,6 +362,7 @@ namespace Azure.AI.Projects {
     >;
 
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing deleteDatasetVersion SDK method name."
     @summary("Delete a version")
     @doc(
       "Delete the specific version of the {name}. The service returns 204 No Content if the {name} was deleted successfully or if the {name} does not exist.",
@@ -377,6 +381,7 @@ namespace Azure.AI.Projects {
     >;
 
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing createOrUpdateDatasetVersion SDK method name."
     @summary("Create or update a version")
     @doc(
       "Create a new or update an existing {name} with the given version id",

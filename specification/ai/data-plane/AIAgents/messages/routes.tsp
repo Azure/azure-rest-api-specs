@@ -26,6 +26,7 @@ namespace Azure.AI.Agents {
      * @param threadId The ID of the thread to create the new message on.
      * @returns A representation of the new message.
      */
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Messages.createMessage; renaming it would change the client API."
     #suppress "@azure-tools/typespec-azure-core/use-standard-names" "mirrored API responds with a container"
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
     #suppress "@azure-tools/typespec-azure-core/no-operation-id" "non-standard operations"
@@ -49,6 +50,7 @@ namespace Azure.AI.Agents {
      * @param threadId The ID of the thread to list messages from.
      * @returns The requested list of messages.
      */
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Messages.listMessages; renaming it would change the client API."
     #suppress "@azure-tools/typespec-azure-core/use-standard-names" "mirrored API responds with a container"
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
     #suppress "@azure-tools/typespec-azure-core/no-operation-id" "non-standard operations"
@@ -77,6 +79,7 @@ namespace Azure.AI.Agents {
      * @param messageId The ID of the message to retrieve.
      * @returns A representation of the requested message.
      */
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Messages.getMessage; renaming it would change the client API."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
     #suppress "@azure-tools/typespec-azure-core/no-operation-id" "not standard operations"
     #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "not yet versioned"
@@ -103,6 +106,7 @@ namespace Azure.AI.Agents {
      * @param messageId The ID of the message to modify.
      * @returns A representation of the modified message.
      */
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Messages.updateMessage; renaming it would change the client API."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
     #suppress "@azure-tools/typespec-azure-core/no-operation-id" "not standard operations"
     #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "not yet versioned"

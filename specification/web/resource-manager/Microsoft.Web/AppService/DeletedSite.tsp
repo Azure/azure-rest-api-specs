@@ -64,6 +64,7 @@ interface DeletedSites {
   /**
    * Description for Get deleted app for a subscription at location.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method DeletedWebApps.getDeletedWebAppByLocation; renaming it would change the client API."
   @summary("Get deleted app for a subscription at location.")
   getDeletedWebAppByLocation is DeletedSiteOps.Read<
     DeletedSite,

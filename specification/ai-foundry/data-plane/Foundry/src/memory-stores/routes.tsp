@@ -11,6 +11,7 @@ namespace Azure.AI.Projects;
 @tag("Memory Stores")
 interface MemoryStores {
   /** Creates a memory store resource with the provided configuration. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method MemoryStores.createMemoryStore; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
   @summary("Create a memory store")
   @operationId("createMemoryStore")
@@ -24,6 +25,7 @@ interface MemoryStores {
   >;
 
   /** Updates the specified memory store with the supplied configuration changes. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method MemoryStores.updateMemoryStore; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
   @summary("Update a memory store")
   @operationId("updateMemoryStore")
@@ -37,6 +39,7 @@ interface MemoryStores {
   >;
 
   /** Retrieves the specified memory store and its current configuration. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method MemoryStores.getMemoryStore; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
   @summary("Get a memory store")
   @operationId("getMemoryStore")
@@ -50,6 +53,7 @@ interface MemoryStores {
   >;
 
   /** Returns the memory stores available to the caller. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method MemoryStores.listMemoryStores; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
   @summary("List memory stores")
   @operationId("listMemoryStores")
@@ -64,6 +68,7 @@ interface MemoryStores {
   >;
 
   /** Deletes the specified memory store. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method MemoryStores.deleteMemoryStore and MemoryStores.internalDeleteMemoryStore; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
   @summary("Delete a memory store")
   @operationId("deleteMemoryStore")

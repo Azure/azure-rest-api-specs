@@ -63,6 +63,7 @@ interface Route {
    *
    *
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Route.postRouteDirections; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Existing API contract"
   #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "Reported due to response content-type. Needs fix: https://github.com/microsoft/typespec/issues/2853"
   @summary("""
@@ -226,6 +227,7 @@ interface Route {
    *
    *
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Route.postRouteDirectionsBatch; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Existing API contract"
   @summary("""
     Use to send a batch of queries to the [Route
@@ -419,6 +421,7 @@ interface Route {
    *
    *
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Route.postRouteRange; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Existing API contract"
   #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "Reported due to response content-type. Needs fix: https://github.com/microsoft/typespec/issues/2853"
   @route("/route/range")
@@ -523,6 +526,7 @@ interface Route {
    *
    *
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Route.postRouteRangeBatch; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Existing API contract"
   @route("/route/range:batch")
   @post
@@ -602,6 +606,7 @@ interface Route {
    *
    *
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Route.postRouteMatrix; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Existing API contract"
   @route("/route/matrix")
   @post
@@ -621,6 +626,7 @@ interface Route {
   /**
    * Get the status of an asynchronous operation by its operation ID.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Route.getRouteOperationsStatus; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Existing API contract"
   @route("/route/operations/{id}")
   @get
@@ -636,6 +642,7 @@ interface Route {
   /**
    * Get the result of an asynchronous operation by its operation ID.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Route.getRouteOperationsResult; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Existing API contract"
   @route("/route/operations/{id}/result")
   @get
@@ -740,6 +747,7 @@ interface Route {
    * 50,000           | 10,000                | 10,000                      | - `departAt` or `arriveAt` must be any.<br>- `traffic` must be historical.<br/>- `optimizeRoute` must be fastest.<br/>- `travelMode` must be either driving or truck. <br/>- No other parameters can be used explicitly.
    *
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Route.postRouteMatrixAsync; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Existing API contract"
   @route("/route/matrix:async")
   @post

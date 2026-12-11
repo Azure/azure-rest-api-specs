@@ -42,6 +42,7 @@ interface ApplicationGroups {
   /**
    * Creates or updates an ApplicationGroup for a Namespace.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method ApplicationGroup.createOrUpdateApplicationGroup; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "Existing PUT operation response codes match the original OpenAPI specification. Changing would be a breaking change for existing clients."
   createOrUpdateApplicationGroup is ArmResourceCreateOrReplaceSync<
     ApplicationGroup,

@@ -425,12 +425,14 @@ interface FileShares {
 #suppress "@azure-tools/typespec-azure-core/no-openapi" "Added Operation ID as it determines the PowerShell verb used."
 @armResourceOperations
 interface FileShareSnapshots {
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method FileShareSnapshots.getFileShareSnapshot; renaming it would change the client API."
   @operationId("FileShareSnapshot_Get")
   getFileShareSnapshot is ArmResourceRead<
     FileShareSnapshot,
     BaseParameters<FileShareSnapshot>
   >;
 
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method FileShareSnapshots.createOrUpdateFileShareSnapshot; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "RP doesn't support 201 Created pattern for proxy resources in public preview. To be addressed in GA."
   @operationId("FileShareSnapshot_CreateOrUpdate")
   @doc("Create a FileShareSnapshot.")
@@ -442,6 +444,7 @@ interface FileShareSnapshots {
       Azure.Core.Foundations.RetryAfterHeader>
   >;
 
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method FileShareSnapshots.updateFileShareSnapshot; renaming it would change the client API."
   @operationId("FileShareSnapshot_Update")
   @doc("Update a FileShareSnapshot.")
   updateFileShareSnapshot is ArmCustomPatchAsync<
@@ -455,6 +458,7 @@ interface FileShareSnapshots {
           Azure.Core.Foundations.RetryAfterHeader>
   >;
 
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method FileShareSnapshots.deleteFileShareSnapshot; renaming it would change the client API."
   @operationId("FileShareSnapshot_Delete")
   @doc("Delete a FileShareSnapshot.")
   deleteFileShareSnapshot is ArmResourceDeleteWithoutOkAsync<

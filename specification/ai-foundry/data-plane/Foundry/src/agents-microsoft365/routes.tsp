@@ -20,6 +20,7 @@ interface Microsoft365Publishing {
    * Publishes a Foundry agent to Microsoft 365 / Microsoft Teams and returns the published title and
    * Teams app ids.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.publishAgentToMicrosoft365; renaming it would change the client API."
   @summary("Publish an agent to Microsoft 365")
   @post
   @route("/agents/{agent_name}/microsoft365/publish")
@@ -44,6 +45,7 @@ interface Microsoft365Publishing {
    * also be authorized to remove that title. This is a conditional legacy ownership requirement, not a universal
    * requirement for all unpublish operations.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.unpublishAgentFromMicrosoft365; renaming it would change the client API."
   @summary("Unpublish an agent from Microsoft 365")
   @post
   @route("/agents/{agent_name}/microsoft365/unpublish")

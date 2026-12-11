@@ -119,6 +119,7 @@ interface ResourceGroups {
   /**
    * Get all the resources for a resource group.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Resources.listByResourceGroup; renaming it would change the client API."
   @tag("ResourceGroups")
   @list
   @get
@@ -153,6 +154,7 @@ interface ResourceGroups {
   /**
    * The resources to be moved must be in the same source resource group in the source subscription being used. The target resource group may be in a different subscription. When moving resources, both the source group and the target group are locked for the duration of the operation. Write and delete operations are blocked on the groups until the move completes.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Resources.moveResources; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "For backward compatibility"
   @summary("Moves resources from one resource group to another resource group.")
@@ -173,6 +175,7 @@ interface ResourceGroups {
   /**
    * This operation checks whether the specified resources can be moved to the target. The resources to be moved must be in the same source resource group in the source subscription being used. The target resource group may be in a different subscription. If validation succeeds, it returns HTTP response code 204 (no content). If validation fails, it returns HTTP response code 409 (Conflict) with an error message. Retrieve the URL in the Location header value to check the result of the long-running operation.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Resources.validateMoveResources; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "For backward compatibility"
   @summary("Validates whether resources can be moved from one resource group to another resource group.")

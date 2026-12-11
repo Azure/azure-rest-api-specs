@@ -327,6 +327,7 @@ interface Workspaces {
   /**
    * Gets the shared keys for a workspace.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method SharedKeys.getSharedKeys."
   @tag("Workspaces")
   @action("sharedKeys")
   @autoRoute
