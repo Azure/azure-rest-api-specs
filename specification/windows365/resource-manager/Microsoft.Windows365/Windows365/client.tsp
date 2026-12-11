@@ -64,6 +64,7 @@ using Microsoft.Windows365;
 // Flatten ServiceConnectorUpdate.properties directly onto the patch model so C#
 // exposes TargetResourceIdentityMappings instead of
 // ServiceConnectorUpdateTargetResourceIdentityMappings.
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Flatten ServiceConnectorUpdate.properties for C# so the patch model exposes TargetResourceIdentityMappings consistently with Windows365ServiceConnectorProperties."
 @@Azure.ClientGenerator.Core.Legacy.flattenProperty(
   ServiceConnectorUpdate.properties,
   "csharp"
