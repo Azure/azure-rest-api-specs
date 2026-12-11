@@ -1,0 +1,74 @@
+{
+  "parameters": {
+    "api-version": "2026-07-01",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "rg1",
+    "circuitName": "elasticCircuit"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/expressRouteCircuits/elasticCircuit",
+        "name": "elasticCircuit",
+        "type": "Microsoft.Network/expressRouteCircuits",
+        "location": "eastus",
+        "sku": {
+          "name": "Premium_MeteredData",
+          "family": "MeteredData",
+          "tier": "Premium"
+        },
+        "properties": {
+          "provisioningState": "Succeeded",
+          "circuitProvisioningState": "Provisioned",
+          "attachedPorts": [
+            {
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/expressRoutePorts/port1",
+              "authorizationKey": "00000000-0000-0000-0000-000000000001",
+              "peeringLocation": "Sydney2"
+            },
+            {
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/expressRoutePorts/port2",
+              "authorizationKey": "00000000-0000-0000-0000-000000000002",
+              "peeringLocation": "Sydney"
+            }
+          ],
+          "peerings": [
+            {
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/expressRouteCircuits/elasticCircuit/peerings/AzurePrivatePeering",
+              "name": "AzurePrivatePeering",
+              "properties": {
+                "peeringType": "AzurePrivatePeering",
+                "peerASN": 65010,
+                "vlanId": 200,
+                "state": "Enabled",
+                "ipv6PeeringConfig": {
+                  "state": "Enabled"
+                },
+                "peeringConfigurations": [
+                  {
+                    "attachedPortId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/expressRoutePorts/port1",
+                    "primaryPeerAddressPrefix": "169.254.0.0/30",
+                    "secondaryPeerAddressPrefix": "169.254.0.4/30",
+                    "primaryIpv6PeerAddressPrefix": "2001:db8:0:100::/126",
+                    "secondaryIpv6PeerAddressPrefix": "2001:db8:0:104::/126",
+                    "status": "Provisioned"
+                  },
+                  {
+                    "attachedPortId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/expressRoutePorts/port2",
+                    "primaryPeerAddressPrefix": "169.254.0.0/30",
+                    "secondaryPeerAddressPrefix": "169.254.0.4/30",
+                    "primaryIpv6PeerAddressPrefix": "2001:db8:0:100::/126",
+                    "secondaryIpv6PeerAddressPrefix": "2001:db8:0:104::/126",
+                    "status": "Provisioned"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "operationId": "ExpressRouteCircuits_Get",
+  "title": "Get ExpressRouteCircuit with attached ports"
+}
