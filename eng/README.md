@@ -520,6 +520,9 @@ Below are code convention we strive to follow in `eng` directory:
 - When you add, modify, or remove `package.json` dependencies, run `pnpm install` and
   commit the resulting `pnpm-lock.yaml` changes so the lock file stays in sync and free
   of unused dependencies.
+- Installs automatically deduplicate the lockfile and record resolution settings.
+  Use the pinned pnpm version (pnpm 12.10 or later is required to read these settings).
+  Run `pnpm dedupe --check` to check for duplicates; the Eng workflow enforces this in CI.
 - CI installs the pinned pnpm version via `.github/actions/setup-node-install-deps`
   (which reads the `packageManager` field) and runs `pnpm ci`.
 - In repeated validation loops, run installed Node.js tools directly rather than starting
