@@ -20,7 +20,7 @@ extends:
   parameters:
     vallyRoot: .github/skills/azure-typespec-assessment/evals
     evalGlobs:
-      - "assessment.eval.yaml"
+      - "*.eval.yaml"
     mcpSetupTemplate: /eng/pipelines/templates/steps/eval-mcp-setup.yml
     TestType: mock # TODO: Skip MCP setup once the shared eval template supports it.
     vallyArguments:

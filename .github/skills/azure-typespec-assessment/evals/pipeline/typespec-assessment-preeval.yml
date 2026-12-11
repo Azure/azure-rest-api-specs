@@ -45,4 +45,5 @@ steps:
       export NPM_CONFIG_USERCONFIG="$(Build.SourcesDirectory)/.npmrc"
       node eng/scripts/install-pnpm.mts
       pnpm install --frozen-lockfile
+      echo "##vso[task.setvariable variable=ASSESSMENT_EVAL_YAML_DIR]$(Build.SourcesDirectory)/.github/skills/azure-typespec-assessment/node_modules/yaml"
     displayName: "Install assessment skill dependencies (pinned)"
