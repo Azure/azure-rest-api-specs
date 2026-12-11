@@ -1183,27 +1183,39 @@ model BackupFindRestorableTimeRangesResponse
 );
 
 // Replace TypeSpec-authoring notes with customer-facing SDK documentation for cross-tenant read models.
-@@doc(
+@@clientDoc(
   CrossTenantSecretStoreResource,
-  "Secret store resource details for a cross-tenant backup instance."
+  "Secret store resource details for a cross-tenant backup instance.",
+  DocumentationMode.replace,
+  "csharp"
 );
-@@doc(
+@@clientDoc(
   CrossTenantAuthCredentials,
-  "Base class for authentication credentials associated with a cross-tenant backup instance."
+  "Base class for authentication credentials associated with a cross-tenant backup instance.",
+  DocumentationMode.replace,
+  "csharp"
 );
-@@doc(
+@@clientDoc(
   CrossTenantSecretStoreBasedAuthCredentials,
-  "Secret store based authentication credentials for a cross-tenant backup instance."
+  "Secret store based authentication credentials for a cross-tenant backup instance.",
+  DocumentationMode.replace,
+  "csharp"
 );
-@@doc(
+@@clientDoc(
   CrossTenantSecretStoreBasedAuthCredentials.secretStoreResource,
-  "Secret store resource details."
+  "Secret store resource details.",
+  DocumentationMode.replace,
+  "csharp"
 );
-@@doc(
+@@clientDoc(
   CrossTenantBackupInstance,
-  "Properties of a backup instance accessed through a cross-tenant vault mapping."
+  "Properties of a backup instance accessed through a cross-tenant vault mapping.",
+  DocumentationMode.replace,
+  "csharp"
 );
-@@doc(
+@@clientDoc(
   CrossTenantBackupInstanceResource,
-  "Backup instance resource accessed through a cross-tenant vault mapping."
+  "Backup instance resource accessed through a cross-tenant vault mapping.",
+  DocumentationMode.replace,
+  "csharp"
 );
