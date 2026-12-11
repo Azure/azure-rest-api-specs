@@ -39,11 +39,11 @@ extends:
       - stage: Prepare
         displayName: Build MCP
         jobs:
-          - template: /eng/common/pipelines/templates/jobs/build-mcp.yml
+          - template: /eng/common/pipelines/templates/jobs/build-mcp.yml@self
             parameters:
               mcpSetupTemplate: /eng/pipelines/templates/steps/eval-mcp-setup.yml
               TestType: ${{ parameters.mcpKind }}
-          - template: /eng/common/pipelines/templates/jobs/generate-eval-matrix.yml
+          - template: /eng/common/pipelines/templates/jobs/generate-eval-matrix.yml@self
             parameters:
               vallyRoot: .github/skills/azure-typespec-author/evaluate
               evalGlobs:
@@ -53,7 +53,7 @@ extends:
         displayName: Run eval shards
         dependsOn: Prepare
         jobs:
-          - template: /eng/common/pipelines/templates/jobs/eval-shard.yml
+          - template: /eng/common/pipelines/templates/jobs/eval-shard.yml@self
             parameters:
               vallyRoot: .github/skills/azure-typespec-author/evaluate
               UseAzSdkAuthentication: ${{ eq(parameters.mcpKind, 'live') }}
@@ -75,7 +75,7 @@ extends:
         dependsOn: [Prepare, Eval]
         condition: always()
         jobs:
-          - template: /eng/common/pipelines/templates/jobs/eval-summarize.yml
+          - template: /eng/common/pipelines/templates/jobs/eval-summarize.yml@self
             parameters:
               createDashboardBundle: true
               publishDashboardResults: ${{ parameters.publishDashboardResults }}
