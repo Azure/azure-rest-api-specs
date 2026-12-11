@@ -1402,9 +1402,11 @@ model AcsIncomingCallTeamsPhoneSourceDetails {
 /** The type of engagement user have with email. */
 union AcsUserEngagement {
   /** View */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "view",
 
   /** Click */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "click",
 
   string,
@@ -1434,6 +1436,7 @@ model CommunicationIdentifierModel {
 /** Communication model identifier kind */
 union CommunicationIdentifierModelKind {
   /** Unknown */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "unknown",
 
   /** Communication User */
@@ -1705,9 +1708,11 @@ union AcsInteractiveReplyKind {
 /** Chat Retention Policy kind */
 union AcsChatRetentionPolicyKind {
   /** None */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "none",
 
   /** ThreadCreationDate */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "threadCreationDate",
 
   string,
@@ -1716,9 +1721,11 @@ union AcsChatRetentionPolicyKind {
 /** Chat Thread Deletion Reason Type */
 union AcsChatThreadDeletedReasonType {
   /** DeletedByUser */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "deletedByUser",
 
   /** DeletedByPolicy */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "deletedByPolicy",
 
   string,
@@ -1735,21 +1742,27 @@ union AcsMessageChannelKind {
 /** Message delivery status */
 union AcsMessageDeliveryStatus {
   /** Read */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "read",
 
   /** Delivered */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "delivered",
 
   /** Failed */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "failed",
 
   /** Sent */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "sent",
 
   /** Warning */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "warning",
 
   /** Unknown */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "unknown",
 
   string,
@@ -1758,21 +1771,27 @@ union AcsMessageDeliveryStatus {
 /** Worker properties that can be updated */
 union AcsRouterUpdatedWorkerProperty {
   /** AvailableForOffers */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "AvailableForOffers",
 
   /** TotalCapacity */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "TotalCapacity",
 
   /** QueueAssignments */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "QueueAssignments",
 
   /** Labels */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "Labels",
 
   /** Tags */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "Tags",
 
   /** ChannelConfigurations */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "ChannelConfigurations",
 
   string,
@@ -1781,9 +1800,11 @@ union AcsRouterUpdatedWorkerProperty {
 /** Call ended participant kind. */
 union AcsCallEndedByKind {
   /** Participant */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "Participant",
 
   /** MicrosoftInternal */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "MicrosoftInternal",
 
   string,
@@ -1792,18 +1813,23 @@ union AcsCallEndedByKind {
 /** Call participant kind. */
 union AcsCallParticipantKind {
   /** Attendee */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "Attendee",
 
   /** Presenter */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "Presenter",
 
   /** Organizer */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "Organizer",
 
   /** Consumer */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "Consumer",
 
   /** Collaborator */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "Collaborator",
 
   string,
@@ -1812,12 +1838,15 @@ union AcsCallParticipantKind {
 /** Communication cloud environment model. */
 union CommunicationCloudEnvironmentModel {
   /** Public */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "public",
 
   /** Dod */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "dod",
 
   /** Gcch */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "gcch",
 
   string,

@@ -58,6 +58,7 @@ interface TagDescriptionContracts {
   /**
    * Create/Update tag description in scope of the Api.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   createOrUpdate is Azure.ResourceManager.Legacy.CreateOrReplaceSync<
     TagDescriptionContract,
     Request = TagDescriptionCreateParameters,

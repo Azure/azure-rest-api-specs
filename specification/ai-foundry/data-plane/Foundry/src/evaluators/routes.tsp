@@ -266,6 +266,7 @@ interface EvaluatorGenerationJobs {
    * immediately; use the Get evaluator generation job API with the job ID to
    * retrieve a specific job without delay.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing list response contract for backward compatibility."
   @summary("List evaluator generation jobs")
   @route("evaluator_generation_jobs")
   list is listJobs<EvaluatorGenerationJob>;

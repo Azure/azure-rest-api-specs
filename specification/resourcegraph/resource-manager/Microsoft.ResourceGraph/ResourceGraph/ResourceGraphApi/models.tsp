@@ -19,21 +19,25 @@ enum AuthorizationScopeFilter {
   /**
    * AtScopeAndBelow
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AtScopeAndBelow,
 
   /**
    * AtScopeAndAbove
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AtScopeAndAbove,
 
   /**
    * AtScopeExact
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AtScopeExact,
 
   /**
    * AtScopeAboveAndBelow
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AtScopeAboveAndBelow,
 }
 
@@ -45,11 +49,13 @@ enum FacetSortOrder {
   /**
    * asc
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   asc,
 
   /**
    * desc
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   desc,
 }
 
@@ -61,11 +67,13 @@ enum ResultTruncated {
   /**
    * true
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `true`,
 
   /**
    * false
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `false`,
 }
 
@@ -77,31 +85,37 @@ enum ColumnDataType {
   /**
    * string
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   string,
 
   /**
    * integer
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   integer,
 
   /**
    * number
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   number,
 
   /**
    * boolean
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   boolean,
 
   /**
    * object
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   object,
 
   /**
    * datetime
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   datetime,
 }
 

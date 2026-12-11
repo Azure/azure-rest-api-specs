@@ -63,6 +63,7 @@ interface Evals {
    * Use `after` and `limit` to page through the results, and use `order_by`
    * and `order` to control how the results are sorted.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listEvals response contract for backward compatibility."
   @summary("List evaluations")
   @list
   listEvals is OpenAIOperation<
@@ -145,6 +146,7 @@ interface Evals {
    * Results can be filtered by run status and paged by using `after` and
    * `limit`.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listRuns response contract for backward compatibility."
   @summary("List evaluation runs")
   @list
   @route("{eval_id}/runs")
@@ -245,6 +247,7 @@ interface Evals {
    * Each output item contains one evaluated input, its generated output when
    * applicable, and the results from each testing criterion.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing getEvalRunOutputItems response contract for backward compatibility."
   @summary("List evaluation run output items")
   @list
   @route("{eval_id}/runs/{run_id}/output_items")

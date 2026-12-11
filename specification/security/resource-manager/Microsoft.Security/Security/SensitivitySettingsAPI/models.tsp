@@ -22,21 +22,25 @@ union MipIntegrationStatus {
   /**
    * Ok
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Ok: "Ok",
 
   /**
    * noConsent
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   noConsent: "noConsent",
 
   /**
    * noAutoLabelingRules
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   noAutoLabelingRules: "noAutoLabelingRules",
 
   /**
    * noMipLabels
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   noMipLabels: "noMipLabels",
 }
 

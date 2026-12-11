@@ -85,6 +85,7 @@ interface Glossary {
   updateCategory is PurviewDataMap.Glossary.updateCategory;
   deleteCategory is PurviewDataMap.Glossary.deleteCategory;
   partialUpdateCategory is PurviewDataMap.Glossary.partialUpdateCategory;
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing getRelatedCategories response contract for backward compatibility."
   getRelatedCategories is PurviewDataMap.Glossary.listRelatedCategories;
   getCategoryTerms is PurviewDataMap.Glossary.listCategoryTerms;
   createTerm is PurviewDataMap.Glossary.createTerm;
@@ -96,6 +97,7 @@ interface Glossary {
   getEntitiesAssignedWithTerm is PurviewDataMap.Glossary.listEntitiesAssignedWithTerm;
   assignTermToEntities is PurviewDataMap.Glossary.assignTermToEntities;
   deleteTermAssignmentFromEntities is PurviewDataMap.Glossary.deleteTermAssignmentFromEntities;
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing getRelatedTerms response contract for backward compatibility."
   getRelatedTerms is PurviewDataMap.Glossary.listRelatedTerms;
   get is PurviewDataMap.Glossary.get;
   update is PurviewDataMap.Glossary.update;

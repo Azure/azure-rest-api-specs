@@ -113,9 +113,11 @@ model JobState {
   lastUpdatedDateTime: utcDateTime;
 
   /** status */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   status: State;
 
   /** errors */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   errors?: Array<Error>;
 
   /** next link */
@@ -125,6 +127,7 @@ model JobState {
 /** job errors */
 model JobErrors {
   /** errors */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   errors: Array<Error>;
 }
 
@@ -170,6 +173,7 @@ model PreBuiltResult {
   errors: Array<DocumentError>;
 
   /** statistics */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   statistics?: RequestStatistics;
 
   /** This field indicates which model is used for scoring. */
@@ -949,9 +953,11 @@ model Conversation {
   language: string;
 
   /** modality */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   modality: InputModality;
 
   /** domain */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   domain?: ConversationDomain;
 }
 

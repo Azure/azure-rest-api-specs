@@ -22,11 +22,13 @@ union ApplicationType {
   /**
    * web
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   web: "web",
 
   /**
    * other
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   other: "other",
 }
 
@@ -39,6 +41,7 @@ union FlowType {
   /**
    * Bluefield
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Bluefield: "Bluefield",
 }
 
@@ -51,6 +54,7 @@ union RequestSource {
   /**
    * rest
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   rest: "rest",
 }
 
@@ -80,16 +84,19 @@ union IngestionMode {
   /**
    * ApplicationInsights
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ApplicationInsights: "ApplicationInsights",
 
   /**
    * ApplicationInsightsWithDiagnosticSettings
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ApplicationInsightsWithDiagnosticSettings: "ApplicationInsightsWithDiagnosticSettings",
 
   /**
    * LogAnalytics
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   LogAnalytics: "LogAnalytics",
 }
 
@@ -102,11 +109,13 @@ union PurgeState {
   /**
    * pending
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   pending: "pending",
 
   /**
    * completed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   completed: "completed",
 }
 

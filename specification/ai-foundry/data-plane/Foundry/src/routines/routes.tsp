@@ -63,6 +63,7 @@ interface Routines {
 
   /** Returns the routines available in the current project. */
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listRoutines response contract for backward compatibility."
   @summary("List routines")
   @operationId("listRoutines")
   @get
@@ -90,6 +91,7 @@ interface Routines {
 
   /** Returns prior runs recorded for the specified routine. */
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listRoutineRuns response contract for backward compatibility."
   @summary("List prior runs for a routine")
   @operationId("listRoutineRuns")
   @get

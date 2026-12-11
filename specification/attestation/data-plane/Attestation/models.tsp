@@ -23,6 +23,7 @@ union SigningCertificatesContentType {
 /**
  * AttestationType
  */
+#suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
 union AttestationType {
   string,
 
@@ -493,6 +494,7 @@ model TcbBaseline {
 /**
  * JsonWebKeySet
  */
+#suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
 model JsonWebKeySet {
   /**
    * The value of the "keys" parameter is an array of JWK values.  By
@@ -507,6 +509,7 @@ model JsonWebKeySet {
 /**
  * JsonWebKey
  */
+#suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
 model JsonWebKey {
   /**
    * The "alg" (algorithm) parameter identifies the algorithm intended for
@@ -703,6 +706,7 @@ model PolicyCertificatesModificationResult {
 /**
  * StoredAttestationPolicy
  */
+#suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
 model StoredAttestationPolicy {
   /**
    * Policy text to set as a sequence of UTF-8 encoded octets.

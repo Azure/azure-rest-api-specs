@@ -136,6 +136,7 @@ interface PrivateEndpoints {
    * Creates or updates a private dns zone group in the specified private endpoint.
    */
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("PrivateDnsZoneGroups")
   @put
   @Azure.Core.useFinalStateVia("azure-async-operation")

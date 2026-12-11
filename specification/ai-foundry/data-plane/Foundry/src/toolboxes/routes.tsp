@@ -34,6 +34,7 @@ interface Toolboxes {
 
   /** Returns the toolboxes available in the current project. */
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listToolboxes response contract for backward compatibility."
   @summary("List toolboxes")
   @operationId("listToolboxes")
   @get
@@ -46,6 +47,7 @@ interface Toolboxes {
 
   /** Returns the available versions for the specified toolbox. */
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listToolboxVersions response contract for backward compatibility."
   @summary("List toolbox versions")
   @operationId("listToolboxVersions")
   @get

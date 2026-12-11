@@ -162,6 +162,7 @@ interface ClusterResources {
   /**
    * Get details about a specified command that was run asynchronously.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
@@ -203,6 +204,7 @@ interface ClusterResources {
   /**
    * Get the properties of an individual backup of this cluster that is available to restore.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)

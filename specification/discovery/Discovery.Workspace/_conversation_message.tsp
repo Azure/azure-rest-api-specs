@@ -114,6 +114,7 @@ model Citation {
   title: string;
 
   /** Description */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @visibility(Lifecycle.Read)
   description: string;
 
@@ -137,9 +138,11 @@ union MessageStatus {
   AwaitingUserInput: "AwaitingUserInput",
 
   /** Running */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Running: "Running",
 
   /** Succeeded */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @lroSucceeded
   Succeeded: "Succeeded",
 
@@ -148,10 +151,12 @@ union MessageStatus {
   Cancelled: "Cancelled",
 
   /** Failed */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @lroFailed
   Failed: "Failed",
 
   /** Expired */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Expired: "Expired",
 
   /** Workflow is asking a question and awaiting user input */

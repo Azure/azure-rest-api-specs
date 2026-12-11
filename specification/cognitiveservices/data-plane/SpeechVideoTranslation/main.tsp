@@ -439,6 +439,7 @@ model Iteration {
   result?: IterationResult;
 }
 
+#suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
 @doc("Operation.")
 @TypeSpec.Rest.resource("operations")
 model Operation {

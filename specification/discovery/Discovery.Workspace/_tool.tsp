@@ -23,17 +23,21 @@ union RunStatus {
   NotStarted: "NotStarted",
 
   /** Running */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Running: "Running",
 
   /** Succeeded */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @lroSucceeded
   Succeeded: "Succeeded",
 
   /** Canceled */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @lroCanceled
   Canceled: "Canceled",
 
   /** Failed */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @lroFailed
   Failed: "Failed",
 

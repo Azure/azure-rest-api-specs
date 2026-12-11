@@ -159,6 +159,7 @@ namespace Azure.AI.Projects {
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "OpenAI-based operations are definitionally non-standard"
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "OpenAI Response schemas can be intentionally combined for documentation clarity"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Response type is supplied by each concrete operation, which carries its own justification."
   op OpenAIOperation<
     Params extends Reflection.Model,
     Response,
