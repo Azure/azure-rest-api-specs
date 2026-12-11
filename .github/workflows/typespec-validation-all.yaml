@@ -78,7 +78,7 @@ jobs:
 
       - name: Validate All Specs
         run: >-
-          node eng/tools/typespec-validation/cmd/tsv.js --all
+          node eng/tools/typespec-validation/cmd/tsv.js --all --check-unused-suppressions
           --shard=${{ matrix.shard }}/${{ matrix.total-shards }} --git-clean specification
           --github-summary
           ${{ runner.debug == '1' && '--verbose' || '' }}
