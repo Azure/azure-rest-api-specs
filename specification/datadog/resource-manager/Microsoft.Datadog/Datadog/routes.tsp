@@ -80,6 +80,7 @@ interface CreationSupportedOperationGroup {
       /**
        * Datadog Organization Id
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing subscription status GET requests require datadogOrganizationId to select the organization being checked."
       @query("datadogOrganizationId")
       datadogOrganizationId: string;
     }

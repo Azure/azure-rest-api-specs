@@ -76,6 +76,7 @@ interface MSDeployStatuses {
   /**
    * Description for Invoke the MSDeploy web app extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createMSDeployOperation retains the existing App Service PUT path sites/{name}/extensions/MSDeploy."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
@@ -156,6 +157,7 @@ interface MSDeployStatusOperationGroup {
   /**
    * Description for Invoke the MSDeploy web app extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createInstanceMSDeployOperation retains the existing App Service PUT path sites/{name}/instances/{instanceId}/extensions/MSDeploy."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
@@ -236,6 +238,7 @@ interface MSDeployStatusSlotOperationGroup {
   /**
    * Description for Invoke the MSDeploy web app extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createMSDeployOperationSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/extensions/MSDeploy."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @summary("Invoke the MSDeploy web app extension.")
@@ -321,6 +324,7 @@ interface InstanceMSDeployStatusOperationGroup {
   /**
    * Description for Invoke the MSDeploy web app extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createInstanceMSDeployOperationSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/instances/{instanceId}/extensions/MSDeploy."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."

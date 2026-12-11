@@ -156,6 +156,7 @@ interface ApiContracts {
       /**
        * Delete all revisions of the Api.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ApiContracts.delete.deleteRevisions retains the deleteRevisions query parameter for DELETE operations; preserve wire compatibility."
       @query("deleteRevisions")
       deleteRevisions?: boolean;
 
@@ -459,6 +460,7 @@ interface WorkspaceApi {
       /**
        * Delete all revisions of the Api.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing WorkspaceApi.delete.deleteRevisions retains the deleteRevisions query parameter for DELETE operations; preserve wire compatibility."
       @query("deleteRevisions")
       deleteRevisions?: boolean;
 

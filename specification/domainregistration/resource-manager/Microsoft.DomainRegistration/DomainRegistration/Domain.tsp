@@ -83,6 +83,7 @@ interface Domains {
       /**
        * Specify <code>true</code> to delete the domain immediately. The default is <code>false</code> which deletes the domain after 24 hours.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Domains.delete.forceHardDeleteDomain retains the forceHardDeleteDomain query parameter for DELETE operations; preserve wire compatibility."
       @query("forceHardDeleteDomain")
       forceHardDeleteDomain?: boolean;
     },
@@ -127,6 +128,7 @@ interface Domains {
    * Transfer out domain to another registrar
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: transferring a domain uses the existing transferOut PUT action path."
   @put
   @summary("Transfer out domain to another registrar")
   transferOut is ArmResourceActionSync<
