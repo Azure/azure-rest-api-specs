@@ -70,7 +70,7 @@ namespace Microsoft.Compute;
 @@clientName(CancelOperationsResponse, "CancelBulkOperationsResult", "csharp");
 @@clientName(
   CapacityRecommendationParameters,
-  "BulkActionsCapacityRecommendationParametersContent",
+  "BulkActionCapacityRecommendationSettings",
   "csharp"
 );
 @@clientName(DeadlineType, "BulkActionDeadlineKind", "csharp");
@@ -233,6 +233,11 @@ namespace Microsoft.Compute;
   "recommendationRequestedAt",
   "csharp"
 );
+@@clientName(
+  ExecutionParameters.capacityRecommendationParameters,
+  "capacityRecommendationSettings",
+  "csharp"
+);
 // Expand "Op" abbreviation to "Operation".
 @@clientName(ResourceOperationDetails.opType, "operationKind", "csharp");
 @@clientName(FallbackOperationInfo.lastOpType, "lastOperationKind", "csharp");
@@ -249,6 +254,347 @@ namespace Microsoft.Compute;
 @@alternateType(
   ResourceOperationDetails.subscriptionId,
   Azure.Core.uuid,
+  "csharp"
+);
+@@alternateType(SubResource.id, Azure.Core.armResourceIdentifier, "csharp");
+@@alternateType(
+  ApiEntityReference.id,
+  Azure.Core.armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  EncryptionIdentity.userAssignedIdentityResourceId,
+  Azure.Core.armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(VirtualHardDisk.uri, url, "csharp");
+@@alternateType(WinRMListener.certificateUrl, url, "csharp");
+@@alternateType(
+  CapacityRecommendationParameters.desiredLocations,
+  Azure.Core.azureLocation[],
+  "csharp"
+);
+@@alternateType(
+  CapacityRecommendationDetails.desiredLocations,
+  Azure.Core.azureLocation[],
+  "csharp"
+);
+@@alternateType(
+  CapacityRecommendationPlacementScore.region,
+  Azure.Core.azureLocation,
+  "csharp"
+);
+@@alternateType(
+  BulkVMConfiguration.identity,
+  Azure.ResourceManager.Foundations.ManagedServiceIdentity,
+  "csharp"
+);
+@@alternateType(
+  BulkCreateCustomOverrideBase.identity,
+  Azure.ResourceManager.Foundations.ManagedServiceIdentity,
+  "csharp"
+);
+// Keep storage and disk models local to preserve extensible caching values.
+// SDK typing exception pending review: Compute's PackageReferenceId remains string.
+@@alternateType(
+  VMGalleryApplication,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineGalleryApplication",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  BootDiagnostics,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.BootDiagnostics",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  DiskEncryptionSettings,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.DiskEncryptionSettings",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+// SDK typing exception pending review: Compute's HostEndpointSettings.InVmAccessControlProfileReferenceId remains string.
+@@alternateType(
+  ProxyAgentSettings,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.ProxyAgentSettings",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  EventGridAndResourceGraph,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.EventGridAndResourceGraph",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  OSImageNotificationProfile,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.OSImageNotificationProfile",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  TerminateNotificationProfile,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.TerminateNotificationProfile",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  ScheduledEventsPolicy,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.ScheduledEventsPolicy",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+// External identities apply to model declarations, not directly to properties.
+model ComputeHardwareProfileReference is HardwareProfile;
+@@alternateType(
+  ComputeHardwareProfileReference,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineHardwareProfile",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  BulkactionVMProperties.hardwareProfile,
+  ComputeHardwareProfileReference,
+  "csharp"
+);
+@@alternateType(
+  KeyVaultKeyReference,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.KeyVaultKeyReference",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  KeyVaultSecretReference,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.KeyVaultSecretReference",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  VaultSecretGroup,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VaultSecretGroup",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  VaultCertificate,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VaultCertificate",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  SshPublicKey,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.SshPublicKeyConfiguration",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  LinuxPatchSettings,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.LinuxPatchSettings",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  PatchSettings,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.PatchSettings",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  UefiSettings,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.UefiSettings",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  PublicIPAddressSku,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.ComputePublicIPAddressSku",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  VirtualMachinePublicIPAddressDnsSettingsConfiguration,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachinePublicIPAddressDnsSettingsConfiguration",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  DeleteOptions,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.ComputeDeleteOption",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  IPVersions,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.IPVersion",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  NetworkApiVersion,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.NetworkApiVersion",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  PublicIPAllocationMethod,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.PublicIPAllocationMethod",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  NetworkInterfaceAuxiliaryMode,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.ComputeNetworkInterfaceAuxiliaryMode",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  NetworkInterfaceAuxiliarySku,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.ComputeNetworkInterfaceAuxiliarySku",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  Placement,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachinePlacement",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+
+// Reuse the ARM reference for these lists without changing the base of local VM models.
+model WritableNetworkSubResourceReference is SubResource;
+@@alternateType(
+  WritableNetworkSubResourceReference,
+  {
+    identity: "Azure.ResourceManager.Resources.Models.WritableSubResource",
+    package: "Azure.ResourceManager",
+  },
+  "csharp"
+);
+@@alternateType(
+  VirtualMachineNetworkInterfaceIPConfigurationProperties.applicationSecurityGroups,
+  WritableNetworkSubResourceReference[],
+  "csharp"
+);
+@@alternateType(
+  VirtualMachineNetworkInterfaceIPConfigurationProperties.applicationGatewayBackendAddressPools,
+  WritableNetworkSubResourceReference[],
+  "csharp"
+);
+@@alternateType(
+  VirtualMachineNetworkInterfaceIPConfigurationProperties.loadBalancerBackendAddressPools,
+  WritableNetworkSubResourceReference[],
+  "csharp"
+);
+// Keep unmapped VM profile types distinct from the Compute SDK types.
+@@clientName(
+  StorageProfile,
+  "BulkActionsVirtualMachineStorageProfile",
+  "csharp"
+);
+@@clientName(DiffDiskSettings, "BulkActionsDiffDiskSettings", "csharp");
+@@clientName(DiffDiskPlacement, "BulkActionsDiffDiskPlacement", "csharp");
+@@clientName(VirtualHardDisk, "BulkActionsVirtualHardDisk", "csharp");
+@@clientName(
+  AdditionalCapabilities,
+  "BulkActionsAdditionalCapabilities",
+  "csharp"
+);
+@@clientName(
+  AdditionalUnattendContent,
+  "BulkActionsAdditionalUnattendContent",
+  "csharp"
+);
+// Omitted security and priority choices will be added in future service API versions.
+@@clientName(PriorityType, "BulkActionsVirtualMachinePriorityType", "csharp");
+@@clientName(VirtualMachineIpTag, "BulkActionsVirtualMachineIPTag", "csharp");
+@@clientName(
+  VirtualMachineNetworkInterfaceConfiguration,
+  "BulkActionsVirtualMachineNetworkInterfaceConfiguration",
+  "csharp"
+);
+@@clientName(
+  VirtualMachineNetworkInterfaceIPConfiguration,
+  "BulkActionsVirtualMachineNetworkInterfaceIPConfiguration",
+  "csharp"
+);
+@@clientName(
+  VirtualMachinePublicIPAddressConfiguration,
+  "BulkActionsVirtualMachinePublicIPAddressConfiguration",
+  "csharp"
+);
+@@clientName(OSDisk, "BulkActionVirtualMachineOSDisk", "csharp");
+@@clientName(
+  ManagedDiskParameters,
+  "BulkActionVirtualMachineManagedDisk",
+  "csharp"
+);
+@@clientName(DataDisk, "BulkActionVirtualMachineDataDisk", "csharp");
+@@clientName(ImageReference, "BulkActionImageReference", "csharp");
+@@clientName(SecurityProfile, "BulkActionSecurityProfile", "csharp");
+@@clientName(LinuxConfiguration, "BulkActionLinuxConfiguration", "csharp");
+@@clientName(WindowsConfiguration, "BulkActionWindowsConfiguration", "csharp");
+@@clientName(WinRMListener, "BulkActionWinRMListener", "csharp");
+@@clientName(
+  PublicIPAddressSkuName,
+  "BulkActionPublicIPAddressSkuName",
+  "csharp"
+);
+@@clientName(
+  PublicIPAddressSkuTier,
+  "BulkActionPublicIPAddressSkuTier",
   "csharp"
 );
 
@@ -289,8 +635,7 @@ namespace Microsoft.Compute;
   "csharp"
 );
 // SUFFIX004: "Options" is reserved for ClientOptions subclasses.
-@@clientName(DeleteOptions, "DeleteConfig", "csharp");
-@@clientName(DiffDiskOptions, "DiffDiskConfig", "csharp");
+@@clientName(DiffDiskOptions, "BulkActionsDiffDiskOption", "csharp");
 // ACRONYM002: fix "Bulkaction" casing to match the "BulkAction*" prefix used package-wide.
 @@clientName(BulkactionVMExtension, "BulkActionVMExtension", "csharp");
 // ACRONYM001: 2-letter acronym "Vm" must be uppercase "VM".
@@ -307,11 +652,7 @@ namespace Microsoft.Compute;
 // Contextual naming: "Language" is too generic and collides across packages.
 @@clientName(Language, "ScheduledActionLanguage", "csharp");
 // Contextual naming: scope the generic "ProvisioningState" to its operation.
-@@clientName(
-  ProvisioningState,
-  "BulkInstancesOperationProvisioningState",
-  "csharp"
-);
+@@clientName(ProvisioningState, "BulkCreateProvisioningState", "csharp");
 
 // =====================================================================
 // .NET Management SDK review (2nd pass) type-name fixes (C# only)
@@ -384,11 +725,6 @@ namespace Microsoft.Compute;
   "csharp"
 );
 @@clientName(
-  LinuxVMGuestPatchAutomaticByPlatformSettings.bypassPlatformSafetyChecksOnUserSchedule,
-  "ShouldBypassPlatformSafetyChecksOnUserSchedule",
-  "csharp"
-);
-@@clientName(
   NetworkInterfaceReferenceProperties.primary,
   "IsPrimary",
   "csharp"
@@ -403,19 +739,7 @@ namespace Microsoft.Compute;
   "DoesRequireGuestProvisionSignal",
   "csharp"
 );
-@@clientName(
-  ProxyAgentSettings.addProxyAgentExtension,
-  "ShouldAddProxyAgentExtension",
-  "csharp"
-);
-@@clientName(
-  AllInstancesDown.automaticallyApprove,
-  "IsAllInstancesDownAutomaticallyApproved",
-  "csharp"
-);
 @@clientName(SecurityProfile.encryptionAtHost, "IsEncryptionAtHost", "csharp");
-@@clientName(UefiSettings.secureBootEnabled, "IsSecureBootEnabled", "csharp");
-@@clientName(UefiSettings.vTpmEnabled, "IsVirtualTpmEnabled", "csharp");
 @@clientName(
   VirtualMachineNetworkInterfaceConfigurationProperties.primary,
   "IsPrimary",
@@ -427,18 +751,8 @@ namespace Microsoft.Compute;
   "csharp"
 );
 @@clientName(
-  VMGalleryApplication.treatFailureAsDeploymentFailure,
-  "IsTreatFailureAsDeploymentFailure",
-  "csharp"
-);
-@@clientName(
   WindowsConfiguration.provisionVMAgent,
   "IsProvisionVMAgent",
-  "csharp"
-);
-@@clientName(
-  WindowsVMGuestPatchAutomaticByPlatformSettings.bypassPlatformSafetyChecksOnUserSchedule,
-  "ShouldBypassPlatformSafetyChecksOnUserSchedule",
   "csharp"
 );
 
@@ -492,33 +806,47 @@ namespace Microsoft.Compute;
 @@clientName(DelayRequest.delay, "scheduleAt", "csharp");
 @@clientName(Mode, "ProxyAgentMode", "csharp");
 @@clientName(Modes, "ImdsAccessControlMode", "csharp");
-// "Placement" is ambiguous in .NET IntelliSense next to DiffDiskPlacement in this
-// package and VirtualMachinePlacement in Azure.ResourceManager.Compute.
-@@clientName(Placement, "BulkActionsVirtualMachinePlacement", "csharp");
 
 // .NET flattens unbound subscription-scoped operations into SubscriptionResource
 // extension methods named from the operationId suffix, so BulkCreate and
 // BulkCreateCustom both generated GetAsyncOperationStatus and failed with CS0111.
 // BulkCreateCustom keeps the original name because it already shipped in 1.2.0-beta.2.
+@@access(BulkCreate.getAsyncOperationStatus, Access.internal, "csharp");
+@@access(BulkCreateCustom.getAsyncOperationStatus, Access.internal, "csharp");
 @@clientName(
   BulkCreate.getAsyncOperationStatus,
   "getBulkCreateAsyncOperationStatus",
   "csharp"
 );
 
-@@clientName(CachingTypes, "CachingType", "csharp");
-@@clientName(DiskControllerTypes, "DiskControllerType", "csharp");
-@@clientName(DiskCreateOptionTypes, "DiskCreateOptionType", "csharp");
-@@clientName(DiskDeleteOptionTypes, "DiskDeleteOptionType", "csharp");
-@@clientName(DiskDetachOptionTypes, "DiskDetachOptionType", "csharp");
+@@clientName(CachingTypes, "BulkActionsCachingType", "csharp");
+@@clientName(DiskControllerTypes, "BulkActionsDiskControllerType", "csharp");
+@@clientName(
+  DiskCreateOptionTypes,
+  "BulkActionsDiskCreateOptionType",
+  "csharp"
+);
+@@clientName(
+  DiskDeleteOptionTypes,
+  "BulkActionsDiskDeleteOptionType",
+  "csharp"
+);
+@@clientName(
+  DiskDetachOptionTypes,
+  "BulkActionsDiskDetachOptionType",
+  "csharp"
+);
 @@clientName(DomainNameLabelScopeTypes, "DomainNameLabelScopeType", "csharp");
-@@clientName(IPVersions, "IPVersion", "csharp");
-@@clientName(OperatingSystemTypes, "OperatingSystemType", "csharp");
-@@clientName(ProtocolTypes, "ProtocolType", "csharp");
-@@clientName(SecurityEncryptionTypes, "SecurityEncryptionType", "csharp");
-@@clientName(SecurityTypes, "SecurityType", "csharp");
-@@clientName(SettingNames, "SettingName", "csharp");
-@@clientName(StorageAccountTypes, "StorageAccountType", "csharp");
+@@clientName(OperatingSystemTypes, "BulkActionsOperatingSystemType", "csharp");
+@@clientName(ProtocolTypes, "BulkActionsWinRMListenerProtocolType", "csharp");
+@@clientName(
+  SecurityEncryptionTypes,
+  "BulkActionsSecurityEncryptionType",
+  "csharp"
+);
+@@clientName(SecurityTypes, "BulkActionsSecurityType", "csharp");
+@@clientName(SettingNames, "BulkActionsSettingName", "csharp");
+@@clientName(StorageAccountTypes, "BulkActionsStorageAccountType", "csharp");
 
 @@clientName(
   StorageAccountTypes.Premium_LRS,
