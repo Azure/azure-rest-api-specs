@@ -106,6 +106,7 @@ interface Resources {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: generic resource creation accepts the complete resource ID as the PUT path."
   createOrUpdateById is genericOps.CreateOrUpdateAsync<
     GenericResource,
     Response =
@@ -197,6 +198,7 @@ interface SpecificResources {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "For backward compatibility"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: generic resource creation accepts the provider and resource type as path parameters."
   @tag("Resources")
   createOrUpdate is specificResourcesOps.CreateOrUpdateAsync<
     GenericResource,

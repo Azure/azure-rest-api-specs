@@ -43,6 +43,7 @@ interface SecurityAssessmentResponses {
       /**
        * OData expand. Optional.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing SecurityAssessmentResponses.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: ExpandEnum;
     },
