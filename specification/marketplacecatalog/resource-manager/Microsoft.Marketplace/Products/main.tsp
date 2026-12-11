@@ -247,7 +247,7 @@ interface ProductGet {
   /** Gets a single product by subscription. */
   @autoRoute
   @get
-  @armResourceRead(ProductSingle)
+  @armResourceRead(ProductSingle, "ProductSingleSubscription")
   getBySubscription(
     ...ApiVersionParameter,
     ...SubscriptionIdParameter,
@@ -292,7 +292,7 @@ interface ProductGet {
   /** Gets a single product by billing account. */
   @autoRoute
   @get
-  @armResourceRead(ProductSingle)
+  @armResourceRead(ProductSingle, "ProductSingleBillingAccount")
   getByBillingAccount(
     ...ApiVersionParameter,
     ...BillingAccountIdParameter,
@@ -332,7 +332,7 @@ interface ProductGet {
   /** Gets a single product by billing profile. */
   @autoRoute
   @get
-  @armResourceRead(ProductSingle)
+  @armResourceRead(ProductSingle, "ProductSingleBillingProfile")
   getByBillingProfile(
     ...ApiVersionParameter,
     ...BillingAccountIdParameter,
