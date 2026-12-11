@@ -6832,7 +6832,13 @@
         },
         "authorizationKey": {
           "type": "string",
-          "description": "The optional authorization key used to attach the port to the circuit."
+          "format": "password",
+          "description": "The optional authorization key used to attach the port to the circuit.",
+          "x-ms-mutability": [
+            "update",
+            "create"
+          ],
+          "x-ms-secret": true
         },
         "peeringLocation": {
           "type": "string",
