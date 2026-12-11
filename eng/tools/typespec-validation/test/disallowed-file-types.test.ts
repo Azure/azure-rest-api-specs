@@ -2,6 +2,7 @@ import { defaultLogger } from "@azure-tools/specs-shared/logger";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "pathe";
+import { simpleGit } from "simple-git";
 import { afterEach, beforeEach, expect, it } from "vitest";
 import { DisallowedFileTypesRule } from "../src/rules/disallowed-file-types.ts";
 
@@ -26,8 +27,13 @@ afterEach(async () => {
   await rm(root, { recursive: true, force: true });
 });
 
-it("rejects script files throughout the service without needing Git history", async () => {
+it("rejects files without an allowed type throughout the service", async () => {
   const files = [
+    "specification/service/data-plane/Project/test/contract_test.py",
+    "specification/service/data-plane/Project/eng/build.ps1",
+    "specification/service/scripts/sync.sh",
+    "specification/service/data-plane/Project/examples/Example_Get",
+    "specification/service/data-plane/Project/.npmrc",
     "specification/service/shared.js",
     "specification/service/.scripts/build.cjs",
     "specification/service/data-plane/Project/.customizations.ts",
@@ -56,13 +62,17 @@ it("allows specification files and excludes dependencies and other services", as
   await writeFiles([
     "specification/service/data-plane/Project/main.tsp",
     "specification/service/data-plane/Project/tspconfig.yaml",
+    "specification/service/data-plane/Project/suppressions.yml",
     "specification/service/data-plane/Project/examples/example.json",
+    "specification/service/data-plane/Project/examples/README.MD",
+    "specification/service/data-plane/Project/.gitignore",
+    "specification/service/data-plane/Project/examples/.gitkeep",
     "specification/service/script.js.md",
     "specification/service/directory.js/readme.md",
     "specification/service/node_modules/package/index.js",
     "specification/service/data-plane/Project/node_modules/package/index.ts",
     "specification/service/.git/hooks/script.js",
-    "specification/other/script.js",
+    "specification/other/script.py",
     "specification-other/script.ts",
     "eng/script.mjs",
   ]);
@@ -96,6 +106,21 @@ it("grandfathers only the files suppressed for this rule, not new scripts in the
 
   await writeFiles([added]);
   const result = await rule.execute(project, defaultLogger);
+  expect(result.success).toBe(false);
+  expect(result.diagnostics?.map(({ path }) => path)).toEqual([join(root, added)]);
+});
+
+it("skips files ignored by Git", async () => {
+  await simpleGit(root).init();
+  await writeFile(join(root, ".gitignore"), ".DS_Store\ntsp-output/\n");
+  const added = "specification/service/data-plane/Project/notes.txt";
+  await writeFiles([
+    "specification/service/.DS_Store",
+    "specification/service/data-plane/Project/tsp-output/sdk/client.py",
+    added,
+  ]);
+
+  const result = await new DisallowedFileTypesRule().execute(project, defaultLogger);
   expect(result.success).toBe(false);
   expect(result.diagnostics?.map(({ path }) => path)).toEqual([join(root, added)]);
 });

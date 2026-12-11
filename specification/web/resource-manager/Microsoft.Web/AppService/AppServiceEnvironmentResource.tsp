@@ -85,6 +85,7 @@ interface AppServiceEnvironmentResources {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: App Service Environment PATCH returns 202 without polling headers or an LRO extension."
   @summary("Create or update an App Service Environment.")
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
@@ -110,6 +111,7 @@ interface AppServiceEnvironmentResources {
       /**
        * Specify <code>true</code> to force the deletion even if the App Service Environment contains resources. The default is <code>false</code>.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing AppServiceEnvironmentResources.delete.forceDelete retains the forceDelete query parameter for DELETE operations; preserve wire compatibility."
       @query("forceDelete")
       forceDelete?: boolean;
     },
@@ -218,6 +220,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Send a test notification that an upgrade is available for this App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published AppServiceEnvironments_TestUpgradeAvailableNotification POST response is HTTP 200 without a body."
   @summary("Send a test notification that an upgrade is available for this App Service Environment.")
   testUpgradeAvailableNotification is ArmResourceActionSync<
     AppServiceEnvironmentResource,

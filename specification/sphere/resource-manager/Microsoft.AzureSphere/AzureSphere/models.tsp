@@ -460,6 +460,7 @@ model ImageProperties {
   /**
    * Image name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only image name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   imageName?: string;
 

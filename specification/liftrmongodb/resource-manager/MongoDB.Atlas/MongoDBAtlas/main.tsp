@@ -162,6 +162,7 @@ model ProjectProperties {
   @visibility(Lifecycle.Read)
   projectId?: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only project name; the rule also checks response-only properties."
   @doc("Atlas project name.")
   @visibility(Lifecycle.Read)
   projectName?: string;
@@ -280,6 +281,7 @@ model TierRegions {
 @doc("Properties specific to a MongoDB Atlas Cluster.")
 @added(MongoDB.Atlas.Versions.v2026_03_01_preview)
 model ClusterProperties {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only cluster name; the rule also checks response-only properties."
   @doc("Name of the MongoDB Atlas Cluster.")
   @visibility(Lifecycle.Read)
   clusterName?: string;

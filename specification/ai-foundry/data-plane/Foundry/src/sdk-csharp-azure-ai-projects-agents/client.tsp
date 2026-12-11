@@ -254,6 +254,28 @@ namespace Azure.AI.Projects {
     "VoiceAgentAvatarVideoParameters",
     "csharp"
   );
+  @@clientName(VoiceAgentVoiceConfig, "VoiceAgentVoiceConfiguration", "csharp");
+  @@clientName(
+    VoiceAgentVoiceConfig.custom_lexicon_url,
+    "CustomLexiconUri",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentVoiceConfig.custom_text_normalization_url,
+    "CustomTextNormalizationUri",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentVoiceConfig.custom_text_normalization_url,
+    "CustomTextNormalizationUri",
+    "csharp"
+  );
+  @@clientName(VoiceAgentSystemTool.timeout_seconds, "Timeout", "csharp");
+  @@clientName(
+    VoiceAgentTransferRouting.ring_timeout_seconds,
+    "RingTimeout",
+    "csharp"
+  );
   @@clientName(OpenAI.InlineSkillParam, "InlineSkill", "csharp");
   @@clientName(OpenAI.InlineSkillSourceParam, "InlineSkillSource", "csharp");
   @@clientName(SkillReference, "AgentSkillReference", "csharp");
@@ -442,6 +464,9 @@ namespace Azure.AI.Projects {
   );
   @@clientName(VoiceAgentHandoffCondition.delay_ms, "Delay", "csharp");
   @@clientName(VoiceAgentHandoffEdgeState.delay_ms, "Delay", "csharp");
+
+  // Avoid generation of anonymous AzureFunctionDefinitionFunction
+  @@alternateType(AzureFunctionDefinition.function, unknown);
 
   // Align turn-detection flags with the OpenAI SDK.
   @@clientName(
