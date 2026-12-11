@@ -40,3 +40,31 @@ using Microsoft.Windows365;
   Azure.Core.uuid,
   "csharp"
 );
+
+// Qualify C# resource, model, and provisioning-state names with "Windows365"
+// so extension methods and public models do not collide with Azure Service
+// Connector (Microsoft.ServiceLinker) or other Azure.ResourceManager packages.
+@@clientName(ServiceConnector, "Windows365ServiceConnector", "csharp");
+@@clientName(
+  ServiceConnectorProperties,
+  "Windows365ServiceConnectorProperties",
+  "csharp"
+);
+@@clientName(
+  ServiceConnectorUpdate,
+  "Windows365ServiceConnectorPatch",
+  "csharp"
+);
+@@clientName(
+  Azure.ResourceManager.ResourceProvisioningState,
+  "Windows365ServiceConnectorProvisioningState",
+  "csharp"
+);
+
+// Flatten ServiceConnectorUpdate.properties directly onto the patch model so C#
+// exposes TargetResourceIdentityMappings instead of
+// ServiceConnectorUpdateTargetResourceIdentityMappings.
+@@Azure.ClientGenerator.Core.Legacy.flattenProperty(
+  ServiceConnectorUpdate.properties,
+  "csharp"
+);
