@@ -5582,12 +5582,11 @@ paths:
       tags:
         - Agent Telephony
       requestBody:
-        required: false
+        required: true
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/TelephonyCallAcceptRequest'
-        description: Optional accept options.
       x-ms-foundry-meta:
         required_previews:
           - VoiceAgents=V1Preview

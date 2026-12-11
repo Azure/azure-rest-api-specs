@@ -861,8 +861,7 @@ interface AgentTelephony {
       /** The service-generated call identifier. */
       @path call_id: TelephonyCallId;
 
-      /** Optional accept options. */
-      @body body?: TelephonyCallAcceptRequest;
+      ...TelephonyCallAcceptRequest;
     },
     TelephonyCallRecord
   >;

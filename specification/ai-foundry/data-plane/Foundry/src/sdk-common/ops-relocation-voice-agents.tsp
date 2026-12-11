@@ -10,6 +10,8 @@ namespace Azure.AI.Projects.Beta.VoiceAgents {
   @@clientLocation(TelephonyCampaigns.cancel, Telephony);
   @@clientLocation(TelephonyCampaigns.delete, Telephony);
   @@clientLocation(TelephonyCampaigns.listValidationErrors, Telephony);
+  @@clientLocation(AgentTelephony.acceptTelephonyCall, Telephony);
+  @@clientLocation(AgentTelephony.rejectTelephonyCall, Telephony);
 }
 
 namespace Azure.AI.Projects.VoiceAgents {
@@ -123,8 +125,6 @@ namespace Azure.AI.Projects.VoiceAgents {
   @@clientLocation(AgentTelephony.getTelephonyCall, Telephony);
   @@clientLocation(AgentTelephony.transferTelephonyCall, Telephony);
   @@clientLocation(AgentTelephony.endTelephonyCall, Telephony);
-  @@clientLocation(AgentTelephony.acceptTelephonyCall, Telephony);
-  @@clientLocation(AgentTelephony.rejectTelephonyCall, Telephony);
   @@clientLocation(AgentTelephony.getTelephonyTransferTargets, Telephony);
   @@clientLocation(AgentTelephony.replaceTelephonyTransferTargets, Telephony);
   @@clientLocation(AgentTelephony.createTelephonyCallJob, Telephony);
