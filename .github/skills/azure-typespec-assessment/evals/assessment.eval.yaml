@@ -19,6 +19,11 @@ scoring:
 stimuli:
   - name: trigger-assess-current-typespec-diff
     prompt: "Load the skill appropriate for reviewing the current TypeSpec diff under C:\\workspace\\azure-rest-api-specs\\specification\\contoso\\widget. State which skill applies, but do not inspect files or start the assessment."
+    environment: &assessment_routing_environment
+      files:
+        - &assessment_skill
+          src: ../SKILL.md
+          dest: .github/skills/azure-typespec-assessment/SKILL.md
     graders:
       - type: skill-invocation
         config:
@@ -29,6 +34,7 @@ stimuli:
 
   - name: trigger-review-typespec-pr
     prompt: "Load the skill appropriate for assessing https://github.com/Azure/azure-rest-api-specs/pull/44988. State which skill applies, but do not inspect the PR or start the assessment."
+    environment: *assessment_routing_environment
     graders:
       - type: skill-invocation
         config:
@@ -41,6 +47,9 @@ stimuli:
     prompt: "Use azure-typespec-assessment to assess the current TypeSpec changes under specification/contoso against HEAD. The repository is prepared and intentionally has no changes. Run the coordinator immediately with assessment-work as the output directory, do not inspect or modify source files, and report the result."
     environment:
       files:
+        - *assessment_skill
+        - src: ../references
+          dest: .github/skills/azure-typespec-assessment/references
         - src: ../scripts
           dest: .github/skills/azure-typespec-assessment/scripts
         - src: ../package.json
@@ -95,6 +104,11 @@ stimuli:
 
   - name: anti-trigger-author-typespec
     prompt: "Load the skill appropriate for adding stable API version 2026-09-01 under specification/contoso/widget. State which skill applies, but do not inspect or modify files."
+    environment:
+      files:
+        - *assessment_skill
+        - src: ../../azure-typespec-author/SKILL.md
+          dest: .github/skills/azure-typespec-author/SKILL.md
     graders:
       - type: skill-invocation
         config:
@@ -104,6 +118,11 @@ stimuli:
 
   - name: anti-trigger-generate-sdk
     prompt: "Load the skill appropriate for generating the Python package azure-contoso-widget from specification/contoso/widget. State which skill applies, but do not generate code or run tests."
+    environment:
+      files:
+        - *assessment_skill
+        - src: ../../azsdk-common-generate-sdk-locally/SKILL.md
+          dest: .github/skills/azsdk-common-generate-sdk-locally/SKILL.md
     graders:
       - type: skill-invocation
         config:
