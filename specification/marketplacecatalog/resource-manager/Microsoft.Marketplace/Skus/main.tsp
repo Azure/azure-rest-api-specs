@@ -154,7 +154,7 @@ interface Skus {
    */
   @autoRoute
   @get
-  @armResourceRead(Sku)
+  @armResourceRead(Sku, "SkuBillingProfile")
   getByBillingProfile(
     ...ApiVersionParameter,
     ...BillingAccountIdParameter,
@@ -197,7 +197,7 @@ op ArmListByBillingAccount<
 /** The operation to list SKUs by billing profile. */
 @listsResource(Resource)
 @segmentOf(Resource)
-@armResourceList(Resource)
+@armResourceList(Resource, "SkuBillingProfile")
 @autoRoute
 op ArmListByBillingProfile<
   Resource extends Azure.ResourceManager.Foundations.Resource,
