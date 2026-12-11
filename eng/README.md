@@ -10,11 +10,17 @@ For context on this directory, see [Design guidelines for spec repos validation 
 targeting `main` and pushes to `main` when `pnpm-lock.yaml` changes. Its two
 independent matrix jobs fetch the locked packages from the public
 `azure-sdk-for-js` feed and `https://packagefeedproxy.microsoft.io/npm/`,
-respectively. Each job uses a fresh pnpm store so cached packages cannot mask
-missing downloads. No dependency build scripts are run.
+respectively. The `azure-sdk-for-js` job authenticates on trusted `main` runs
+in the internal ADO project so Azure Artifacts can save new upstream versions;
+PR validation remains unauthenticated. Each job uses a fresh pnpm store so
+cached packages cannot mask missing downloads. No dependency build scripts are
+run.
 
-Register the YAML as an Azure DevOps pipeline to enable these checks. The proxy
-job requires an agent with network access to PackageFeedProxy.
+Register the YAML as a pipeline in the **internal** Azure DevOps project. The
+`npmAuthenticate` step follows the SDK validation pattern and runs only for the
+`azure-sdk-for-js` job on trusted `main` runs; the internal project's build
+identity needs permission to save upstream packages in that feed. The proxy job
+requires an agent with network access to PackageFeedProxy.
 
 ## Skill Eval Dashboard
 

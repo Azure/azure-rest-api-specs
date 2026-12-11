@@ -35,6 +35,17 @@ jobs:
         clean: true
         fetchDepth: 1
 
+      - template: /eng/common/pipelines/templates/steps/create-authenticated-npmrc.yml
+        parameters:
+          CustomCondition: >-
+            and(
+              succeeded(),
+              eq(variables['System.TeamProject'], 'internal'),
+              ne(variables['Build.Reason'], 'PullRequest'),
+              eq(variables['Build.SourceBranch'], 'refs/heads/main'),
+              eq(variables['RegistryUrl'], 'https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/')
+            )
+
       - template: /eng/pipelines/templates/steps/use-node-version.yml
 
       - script: npm run install-pnpm
