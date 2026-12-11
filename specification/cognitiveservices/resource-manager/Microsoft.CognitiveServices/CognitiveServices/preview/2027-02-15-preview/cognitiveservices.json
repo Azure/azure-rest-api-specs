@@ -1839,6 +1839,9 @@
           "Get a managed compute reservation": {
             "$ref": "./examples/GetFoundryReservation.json"
           },
+          "Get a managed compute reservation after create completes while waiting for capacity": {
+            "$ref": "./examples/GetFoundryReservationRequested.json"
+          },
           "Get a managed compute reservation whose request expired": {
             "$ref": "./examples/GetFoundryReservationRequestExpired.json"
           }
@@ -1849,7 +1852,7 @@
         "tags": [
           "FoundryReservations"
         ],
-        "description": "Creates or replaces a managed compute reservation.",
+        "description": "Creates or replaces a managed compute reservation. Creation is a long-running operation that\nreturns `201 Created` with an `Azure-AsyncOperation` header. If matching capacity is\nunavailable, the asynchronous operation reaches `Succeeded` once the request is durably\nrecorded, and the final resource has `provisioningState` set to `Requested`; capacity\nfulfillment is then tracked through the resource's `provisioningState`, not the operation.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
@@ -1928,7 +1931,7 @@
         "tags": [
           "FoundryReservations"
         ],
-        "description": "Updates the capacity of the specified managed compute reservation.",
+        "description": "Updates the tags or capacity of the specified managed compute reservation. If the additional\ncapacity for a grow is unavailable, the operation fails with\n`409 ReservationResizeCapacityUnavailable` and the reservation remains unchanged. Shrinking\nbelow `usedCapacity` fails with `409 ReservationInUse`.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
@@ -6392,7 +6395,7 @@
           {
             "name": "growReservation",
             "in": "query",
-            "description": "When `true` and `properties.reservationId` is set, grows the reservation by the missing\naccelerator count if the additional demand exceeds its free capacity. Defaults to `false`.",
+            "description": "When `true` and `properties.reservationId` is set, grows the reservation by the missing\naccelerator count if the additional demand exceeds its free capacity. Requires\n`properties.reservationId`; otherwise the request fails with\n`400 InvalidReservationOperation`. Defaults to `false`.",
             "required": false,
             "type": "boolean",
             "default": false
@@ -21495,7 +21498,7 @@
         "targetCapacity": {
           "type": "integer",
           "format": "int32",
-          "description": "The requested accelerator count while a resize is in progress.",
+          "description": "The requested final accelerator count while the reservation is `Updating`. During the resize,\n`sku.capacity` remains the currently held and billed count; on success `targetCapacity` is\ncommitted to `sku.capacity` and cleared. Omitted otherwise.",
           "readOnly": true
         },
         "provisioningState": {
@@ -21507,22 +21510,6 @@
           "$ref": "#/definitions/FoundryReservationProvisioningDetails",
           "description": "Details about the latest provisioning operation on the reservation.",
           "readOnly": true
-        },
-        "reservationGroupId": {
-          "type": "string",
-          "format": "arm-id",
-          "description": "The ARM resource ID of the optional parent reservation group. Reservation groups are not yet\navailable; omit this property for a standalone reservation.",
-          "x-ms-mutability": [
-            "read",
-            "create"
-          ],
-          "x-ms-arm-id-details": {
-            "allowedResources": [
-              {
-                "type": "Microsoft.CognitiveServices/FoundryReservationGroups"
-              }
-            ]
-          }
         },
         "deploymentTypeProperties": {
           "$ref": "#/definitions/FoundryReservationDeploymentTypeProperties",
@@ -22235,7 +22222,15 @@
         },
         "reservationId": {
           "type": "string",
-          "description": "Full ARM resource ID of the managed compute reservation the deployment is attached to, if any."
+          "format": "arm-id",
+          "description": "Full ARM resource ID of the managed compute reservation the deployment is attached to, if any.",
+          "x-ms-arm-id-details": {
+            "allowedResources": [
+              {
+                "type": "Microsoft.CognitiveServices/FoundryReservations"
+              }
+            ]
+          }
         }
       }
     },
@@ -22356,7 +22351,7 @@
         "reservationId": {
           "type": "string",
           "format": "arm-id",
-          "description": "ARM resource ID of a fulfilled managed compute reservation in the same subscription to attach\nthe deployment to. Applies only to `GlobalManagedCompute` and `DataZoneManagedCompute`. May be\nset at create or added to an unattached deployment; once attached it cannot be changed or cleared.",
+          "description": "ARM resource ID of a fulfilled managed compute reservation in the same subscription to attach\nthe deployment to. Applies only to `GlobalManagedCompute` and `DataZoneManagedCompute`. May be\nset at create or added to an unattached deployment; once attached it cannot be changed or cleared.\nThe deployment must match the reservation's `acceleratorType`, `sku.name`, and `scopeId`, and\nonly a `Succeeded` reservation can be attached. Errors: `404 ReservationNotFound`,\n`400 ReservationScopeMismatch`, `409 ReservationNotReady`, `409 ReservationCapacityExceeded`,\nand `409 ReservationPlacementUnavailable`.",
           "x-ms-arm-id-details": {
             "allowedResources": [
               {
@@ -22409,7 +22404,15 @@
       "properties": {
         "reservationId": {
           "type": "string",
-          "description": "Full ARM resource ID of the reservation."
+          "format": "arm-id",
+          "description": "Full ARM resource ID of the reservation.",
+          "x-ms-arm-id-details": {
+            "allowedResources": [
+              {
+                "type": "Microsoft.CognitiveServices/FoundryReservations"
+              }
+            ]
+          }
         },
         "acceleratorCount": {
           "type": "integer",
@@ -28614,10 +28617,18 @@
     "ManagedComputeCapacityListParameters.reservationId": {
       "name": "reservationId",
       "in": "query",
-      "description": "Optional managed compute reservation ARM resource ID. When provided, returns only the free\ncapacity held by that reservation. Cannot be combined with `deploymentId` or `location`.",
+      "description": "Optional managed compute reservation ARM resource ID. When provided, returns only the free\ncapacity held by that reservation, for its accelerator type and scope. Cannot be combined\nwith `deploymentId` or `location`; `acceleratorType`, if set, must match the reservation, and\n`offer` must be empty or match its SKU. Conflicting filters return `400 InvalidCapacityFilter`;\na missing reservation returns `404 ReservationNotFound`. A `Requested` reservation holds no\naccelerators and returns zero availability.",
       "required": false,
       "type": "string",
-      "x-ms-parameter-location": "method"
+      "format": "arm-id",
+      "x-ms-parameter-location": "method",
+      "x-ms-arm-id-details": {
+        "allowedResources": [
+          {
+            "type": "Microsoft.CognitiveServices/FoundryReservations"
+          }
+        ]
+      }
     },
     "RaiBindingListParameters": {
       "name": "$top",

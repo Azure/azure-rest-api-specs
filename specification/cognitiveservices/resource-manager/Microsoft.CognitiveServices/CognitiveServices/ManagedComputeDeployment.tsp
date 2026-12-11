@@ -74,7 +74,9 @@ interface ManagedComputeDeployments {
     Parameters = {
       /**
        * When `true` and `properties.reservationId` is set, grows the reservation by the missing
-       * accelerator count if the additional demand exceeds its free capacity. Defaults to `false`.
+       * accelerator count if the additional demand exceeds its free capacity. Requires
+       * `properties.reservationId`; otherwise the request fails with
+       * `400 InvalidReservationOperation`. Defaults to `false`.
        */
       @added(Versions.v2027_02_15_preview)
       @query("growReservation")

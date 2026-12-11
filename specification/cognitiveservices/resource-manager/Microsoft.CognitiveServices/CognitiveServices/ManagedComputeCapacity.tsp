@@ -78,11 +78,19 @@ model ManagedComputeCapacityListParameters {
 
   /**
    * Optional managed compute reservation ARM resource ID. When provided, returns only the free
-   * capacity held by that reservation. Cannot be combined with `deploymentId` or `location`.
+   * capacity held by that reservation, for its accelerator type and scope. Cannot be combined
+   * with `deploymentId` or `location`; `acceleratorType`, if set, must match the reservation, and
+   * `offer` must be empty or match its SKU. Conflicting filters return `400 InvalidCapacityFilter`;
+   * a missing reservation returns `404 ReservationNotFound`. A `Requested` reservation holds no
+   * accelerators and returns zero availability.
    */
   @added(Versions.v2027_02_15_preview)
   @query("reservationId")
-  reservationId?: string;
+  reservationId?: Azure.Core.armResourceIdentifier<[
+    {
+      type: "Microsoft.CognitiveServices/FoundryReservations";
+    }
+  ]>;
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "'ManagedComputeCapacities' is a read-only resource type that does not support delete operations"

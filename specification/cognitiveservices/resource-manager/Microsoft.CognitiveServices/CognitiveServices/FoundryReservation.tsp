@@ -91,7 +91,11 @@ model FoundryReservationProperties {
   @visibility(Lifecycle.Read)
   availableCapacity?: int32;
 
-  /** The requested accelerator count while a resize is in progress. */
+  /**
+   * The requested final accelerator count while the reservation is `Updating`. During the resize,
+   * `sku.capacity` remains the currently held and billed count; on success `targetCapacity` is
+   * committed to `sku.capacity` and cleared. Omitted otherwise.
+   */
   @visibility(Lifecycle.Read)
   targetCapacity?: int32;
 
@@ -108,17 +112,6 @@ model FoundryReservationProperties {
   /** Details about the latest provisioning operation on the reservation. */
   @visibility(Lifecycle.Read)
   provisioningDetails?: FoundryReservationProvisioningDetails;
-
-  /**
-   * The ARM resource ID of the optional parent reservation group. Reservation groups are not yet
-   * available; omit this property for a standalone reservation.
-   */
-  @visibility(Lifecycle.Read, Lifecycle.Create)
-  reservationGroupId?: Azure.Core.armResourceIdentifier<[
-    {
-      type: "Microsoft.CognitiveServices/FoundryReservationGroups";
-    }
-  ]>;
 
   /** Deployment type specific properties of the reservation. */
   deploymentTypeProperties: FoundryReservationDeploymentTypeProperties;
@@ -259,12 +252,19 @@ interface FoundryReservations {
   get is ArmResourceRead<FoundryReservation>;
 
   /**
-   * Creates or replaces a managed compute reservation.
+   * Creates or replaces a managed compute reservation. Creation is a long-running operation that
+   * returns `201 Created` with an `Azure-AsyncOperation` header. If matching capacity is
+   * unavailable, the asynchronous operation reaches `Succeeded` once the request is durably
+   * recorded, and the final resource has `provisioningState` set to `Requested`; capacity
+   * fulfillment is then tracked through the resource's `provisioningState`, not the operation.
    */
   createOrUpdate is ArmResourceCreateOrReplaceAsync<FoundryReservation>;
 
   /**
-   * Updates the capacity of the specified managed compute reservation.
+   * Updates the tags or capacity of the specified managed compute reservation. If the additional
+   * capacity for a grow is unavailable, the operation fails with
+   * `409 ReservationResizeCapacityUnavailable` and the reservation remains unchanged. Shrinking
+   * below `usedCapacity` fails with `409 ReservationInUse`.
    */
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
