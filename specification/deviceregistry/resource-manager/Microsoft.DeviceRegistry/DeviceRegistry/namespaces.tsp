@@ -674,6 +674,7 @@ interface Namespaces {
   listByResourceGroup is ArmResourceListByParent<Namespace>;
   listBySubscription is ArmListBySubscription<Namespace>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve migrate's existing void polling result alongside its NamespaceMigrateResponse HTTP payload; aligning FinalResult would change the established poller result contract."
   @doc("Migrate the resources into Namespace")
   @added(Versions.v2025_10_01)
   migrate is ArmResourceActionAsync<

@@ -131,6 +131,7 @@ interface Groups {
   listByNamespace is ArmResourceListByParent<Group>;
 
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "The final response has no content, so 204 is returned."
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing 204 response and RefreshGroupMembersResult polling result, including member counts and refresh timing, rather than removing the typed result from the established refreshMembers contract."
   @doc("Refreshes the members of this group.")
   @useFinalStateVia("azure-async-operation")
   refreshMembers is ArmResourceActionNoContentAsync<
