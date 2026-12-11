@@ -1,13 +1,16 @@
 import type { Core } from "@azure-tools/github-core/github";
 import { sdkLabels } from "@azure-tools/specs-shared/sdk-types";
-import { ImpactAssessmentSchema, type ImpactAssessment } from "../../../shared/src/impact.ts";
 /*
     This file covers two areas of enforcement:
     1. It calculates what set of label rules has been violated by the current PR, for the purposes of updating next steps to merge.
     2. It calculates what set of labels should be added or removed from the PR.
 */
 
-export { ImpactAssessmentSchema, type ImpactAssessment };
+import * as z from "zod";
+import {
+  ImpactAssessmentSchema as ChangeImpactSchema,
+  type ImpactAssessment,
+} from "../../../shared/src/impact.ts";
 import {
   evaluateReviewRequirements,
   specReviewApplies,
@@ -57,6 +60,52 @@ export type LabelContext = {
   toAdd: Set<string>;
   toRemove: Set<string>;
 };
+
+const LegacyImpactAssessmentSchema = z.object({
+  resourceManagerRequired: z.boolean().describe("Whether a resource manager review is required."),
+  dataPlaneRequired: z.boolean().describe("Whether a data plane review is required."),
+  suppressionReviewRequired: z.boolean().describe("Whether a suppression review is required."),
+  isNewApiVersion: z.boolean().describe("Whether this PR introduces a new API version."),
+  rpaasRpNotInPrivateRepo: z
+    .boolean()
+    .describe("Whether the RPaaS RP is not present in the private repo."),
+  rpaasChange: z.boolean().describe("Whether this PR includes RPaaS changes."),
+  newRP: z.boolean().describe("Whether this PR introduces a new resource provider."),
+  rpaasRPMissing: z.boolean().describe("Whether the RPaaS RP label is missing."),
+  typeSpecChanged: z.boolean().describe("Whether a TypeSpec file has changed."),
+  isDraft: z.boolean().describe("Whether the PR is a draft."),
+  targetBranch: z.string().describe("The name of the target branch for the PR."),
+});
+
+// Runs already in flight can still produce the old, PR-wide artifact.
+export const ImpactAssessmentSchema = z.union([
+  ChangeImpactSchema,
+  LegacyImpactAssessmentSchema.transform((legacy): ImpactAssessment => ({
+    schemaVersion: 2,
+    services: [
+      ...(legacy.resourceManagerRequired ? ["resource-manager" as const] : []),
+      ...(legacy.dataPlaneRequired ? ["data-plane" as const] : []),
+      ...(!legacy.resourceManagerRequired && !legacy.dataPlaneRequired ? ["unknown" as const] : []),
+    ].map((plane) => ({
+      path: "specification/legacy",
+      plane,
+      changes: ["api"],
+      hasAffectedReadme: false,
+      typeSpec: legacy.typeSpecChanged,
+      // Legacy artifacts know only whether a version was added, not its name or owning service.
+      newApiVersions: legacy.isNewApiVersion ? ["unknown"] : [],
+      suppressionsChanged: legacy.suppressionReviewRequired,
+      resourceProvider: {
+        newNamespaces: legacy.newRP ? ["unknown"] : [],
+        usesRpaas: legacy.rpaasChange,
+        hasAddedDefinitions: legacy.rpaasRpNotInPrivateRepo,
+        registered: !legacy.rpaasRpNotInPrivateRepo,
+      },
+    })),
+  })),
+]);
+
+export type { ImpactAssessment };
 
 /**
  * This file is the single source of truth for the labels used by the SDK generation tooling

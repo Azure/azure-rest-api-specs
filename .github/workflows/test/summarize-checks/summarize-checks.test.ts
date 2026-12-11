@@ -13,6 +13,7 @@ import {
 import summarizeChecks from "../../src/summarize-checks/summarize-checks.ts";
 import { createMockCore, createMockGithub } from "@azure-tools/github-core/test/mocks";
 import { fullGitSha } from "../../../shared/test/examples.ts";
+import { ImpactAssessmentSchema } from "../../src/summarize-checks/labelling.ts";
 
 export type CheckRunData = import("../../src/summarize-checks/summarize-checks.ts").CheckRunData;
 
@@ -124,25 +125,17 @@ describe("ARM review label handoff", () => {
         Promise.resolve({
           data: new Response(
             JSON.stringify({
-              schemaVersion: 2,
-              services: [
-                {
-                  path: "specification/example",
-                  plane: "resource-manager",
-                  changes: ["api"],
-                  hasAffectedReadme: false,
-                  hasApiDefinitionChanges: true,
-                  typeSpec: true,
-                  newApiVersions: [],
-                  suppressionsChanged: false,
-                  resourceProvider: {
-                    newNamespaces: [],
-                    usesRpaas: false,
-                    hasAddedDefinitions: false,
-                    registered: true,
-                  },
-                },
-              ],
+              resourceManagerRequired: true,
+              dataPlaneRequired: false,
+              suppressionReviewRequired: false,
+              isNewApiVersion: false,
+              rpaasRpNotInPrivateRepo: false,
+              rpaasChange: false,
+              newRP: false,
+              rpaasRPMissing: false,
+              typeSpecChanged: true,
+              isDraft: false,
+              targetBranch: "main",
             }),
           ).body,
         }),
@@ -256,7 +249,7 @@ describe("ARM review label handoff", () => {
       expect(core.setOutput).not.toHaveBeenCalledWith("arm_review_ready", true);
     });
 
-    it("uses live PR state instead of the draft and branch snapshot in the artifact", async () => {
+    it("uses live PR state instead of the draft and branch snapshot in a legacy artifact", async () => {
       const { github, core, run } = createSummary();
       github.rest.pulls.get.mockResolvedValue({
         data: {
@@ -1745,26 +1738,20 @@ describe("Summarize Checks Unit Tests", () => {
   });
 
   describe("getImpactAssessment", () => {
-    const impactAssessment = {
-      schemaVersion: 2,
-      services: [
-        {
-          path: "specification/example",
-          plane: "data-plane",
-          changes: ["api"],
-          hasAffectedReadme: false,
-          typeSpec: true,
-          newApiVersions: ["2026-01-01"],
-          suppressionsChanged: false,
-          resourceProvider: {
-            newNamespaces: ["Microsoft.Example"],
-            usesRpaas: false,
-            hasAddedDefinitions: true,
-            registered: false,
-          },
-        },
-      ],
+    const legacyImpactAssessment = {
+      resourceManagerRequired: false,
+      dataPlaneRequired: true,
+      suppressionReviewRequired: false,
+      isNewApiVersion: true,
+      rpaasRpNotInPrivateRepo: true,
+      rpaasChange: false,
+      newRP: true,
+      rpaasRPMissing: false,
+      typeSpecChanged: true,
+      isDraft: false,
+      targetBranch: "test-\u00e9-\u65e5\u672c",
     };
+    const impactAssessment = ImpactAssessmentSchema.parse(legacyImpactAssessment);
     const summaryJson = JSON.stringify(impactAssessment);
 
     function mockArtifactDownload(
@@ -1788,7 +1775,7 @@ describe("Summarize Checks Unit Tests", () => {
       return github;
     }
 
-    it("reads the raw JSON artifact", async () => {
+    it("prefers raw JSON without looking up the legacy ZIP", async () => {
       const github = mockArtifactDownload(summaryJson);
 
       await expect(
@@ -1810,6 +1797,13 @@ describe("Summarize Checks Unit Tests", () => {
         archive_format: "zip",
         request: { parseSuccessResponseBody: false },
       });
+    });
+
+    it("normalizes artifacts produced before the service-scoped schema", async () => {
+      const github = mockArtifactDownload(JSON.stringify(legacyImpactAssessment));
+      await expect(
+        getImpactAssessment(github, mockCore, "test-owner", "test-repo", 123),
+      ).resolves.toEqual(impactAssessment);
     });
 
     it("reads cached service-scoped artifacts without affected-README metadata", async () => {
@@ -1865,7 +1859,7 @@ describe("Summarize Checks Unit Tests", () => {
           },
         }),
       );
-      // Stop after selection so this test doesn't depend on legacy extraction.
+      // Stop after selection so this test doesn't depend on artifact download.
       github.rest.actions.downloadArtifact.mockRejectedValue(new Error("download stopped"));
 
       await expect(
@@ -1880,17 +1874,14 @@ describe("Summarize Checks Unit Tests", () => {
       });
     });
 
-    it.each(["not JSON", "{}"])(
-      "rejects invalid raw summaries without a ZIP fallback: %s",
-      async (json) => {
-        const github = mockArtifactDownload(json);
+    it.each(["not JSON", "{}"])("rejects invalid raw summaries: %s", async (json) => {
+      const github = mockArtifactDownload(json);
 
-        await expect(
-          getImpactAssessment(github, mockCore, "test-owner", "test-repo", 123),
-        ).rejects.toThrow();
-        expect(github.rest.actions.listWorkflowRunArtifacts).toHaveBeenCalledTimes(1);
-      },
-    );
+      await expect(
+        getImpactAssessment(github, mockCore, "test-owner", "test-repo", 123),
+      ).rejects.toThrow();
+      expect(github.rest.actions.listWorkflowRunArtifacts).toHaveBeenCalledTimes(1);
+    });
 
     it.each([0, 1])(
       "checks the advertised size before downloading with %i extra bytes",
