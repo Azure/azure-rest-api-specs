@@ -15,6 +15,8 @@ using Microsoft.Network;
 @@clientName(RecordSetProperties.DSRecords, "DsRecords");
 @@clientName(RecordSetProperties.TLSARecords, "TlsaRecords");
 @@clientName(RecordSetProperties.NAPTRRecords, "NaptrRecords");
+@@clientName(RecordSetProperties.SVCBRecords, "SvcbRecords");
+@@clientName(RecordSetProperties.HTTPSRecords, "HttpsRecords");
 @@clientName(RecordSetProperties.caaRecords, "CaaRecords");
 @@clientName(SoaRecord.minimumTTL, "minimumTtl");
 
