@@ -57,6 +57,7 @@ interface NetworkInterfaces {
       /**
        * Expands referenced resources.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing NetworkInterfaces.getCloudServiceNetworkInterface.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     },
@@ -102,6 +103,7 @@ interface NetworkInterfaceOperationGroup {
       /**
        * Expands referenced resources.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing NetworkInterfaceOperationGroup.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     },

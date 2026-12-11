@@ -84,6 +84,7 @@ interface ProjectTasks {
       /**
        * Expand the response
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProjectTasks.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     }
@@ -130,6 +131,7 @@ interface ProjectTasks {
       /**
        * Delete the resource even if it contains running tasks
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProjectTasks.delete.deleteRunningTasks retains the deleteRunningTasks query parameter for DELETE operations; preserve wire compatibility."
       @query("deleteRunningTasks")
       deleteRunningTasks?: boolean;
     }
@@ -231,6 +233,7 @@ interface ServiceTasks {
       /**
        * Expand the response
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ServiceTasks.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     }
@@ -277,6 +280,7 @@ interface ServiceTasks {
       /**
        * Delete the resource even if it contains running tasks
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ServiceTasks.delete.deleteRunningTasks retains the deleteRunningTasks query parameter for DELETE operations; preserve wire compatibility."
       @query("deleteRunningTasks")
       deleteRunningTasks?: boolean;
     }

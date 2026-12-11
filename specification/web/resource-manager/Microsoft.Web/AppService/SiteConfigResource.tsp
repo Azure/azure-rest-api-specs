@@ -70,6 +70,7 @@ interface SiteConfigResources {
   /**
    * Description for Updates the configuration of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateConfiguration retains the existing App Service PUT path sites/{name}/config/web."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the configuration of an app.")
@@ -246,6 +247,7 @@ interface SiteConfigSlotResourceOperationGroup {
   /**
    * Description for Updates the configuration of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateConfigurationSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/web."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the configuration of an app.")

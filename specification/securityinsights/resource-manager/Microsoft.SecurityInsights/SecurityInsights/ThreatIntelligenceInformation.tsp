@@ -50,6 +50,7 @@ interface ThreatIntelligenceInformationOperations {
   /**
    * Update a threat Intelligence indicator.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: threat indicators use the existing threatIntelligence/main parent resource in the PUT path."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ThreatIntelligence")
   create is Extension.CreateOrReplaceSync<

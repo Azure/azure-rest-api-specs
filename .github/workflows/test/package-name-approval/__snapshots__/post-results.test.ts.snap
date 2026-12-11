@@ -1,0 +1,64 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`post-results > project review publication > renders the complete 1-project comment 1`] = `
+"## Package Name Review Required
+
+**Plane:** Data Plane
+
+<!-- package-name-project:specification%2Fexample%2Fdata-plane%2FFineTuning -->
+
+| Language | Package Name | Namespace | Format | Status | Approvers |
+|----------|--------------|-----------|--------|--------|----------|
+| dotnet | \`Azure.AI.FineTuning\` | \`Azure.AI.FineTuning\` | — | ⏳ Pending | @reviewer |
+| java | \`com.azure:azure-ai-finetuning\` | \`com.azure.ai.finetuning\` | — | ⏳ Pending | @reviewer |
+| python | \`azure-ai-finetuning\` | \`azure.ai.finetuning\` | — | ⏳ Pending | @reviewer |
+| typescript | \`@azure/ai-finetuning\` | \`@azure/ai-finetuning\` | — | ⏳ Pending | @reviewer |
+
+**How to approve:**
+- Per language: apply \`package-name-<language>-approved\` label
+- All at once: apply \`package-name-approved-all\` label (shortcut for mgmt plane)
+
+Merge is blocked until all languages are approved.
+
+_Approver list: [.github/protected-labels.yml](../blob/main/.github/protected-labels.yml)_
+_Process: [.github/workflows/src/package-name-approval/PACKAGE-NAME-REVIEW-PROCESS.md](../blob/main/.github/workflows/src/package-name-approval/PACKAGE-NAME-REVIEW-PROCESS.md)_
+_Package names extracted via tsp compile with typespec-metadata emitter_"
+`;
+
+exports[`post-results > project review publication > renders the complete 2-project comment 1`] = `
+"## Package Name Review Required
+
+**Plane:** Data Plane
+
+### Project: \`specification/example/data-plane/Responses\`
+
+<!-- package-name-project:specification%2Fexample%2Fdata-plane%2FResponses -->
+
+| Language | Package Name | Namespace | Format | Status | Approvers |
+|----------|--------------|-----------|--------|--------|----------|
+| dotnet | \`Azure.AI.Responses\` | \`Azure.AI.Responses\` | — | ⏳ Pending | @reviewer |
+| java | _(not yet configured)_ | — | — | ⏳ Pending | @reviewer |
+| python | _(not yet configured)_ | — | — | ⏳ Pending | @reviewer |
+| typescript | _(not yet configured)_ | — | — | ⏳ Pending | @reviewer |
+
+### Project: \`specification/example/data-plane/FineTuning\`
+
+<!-- package-name-project:specification%2Fexample%2Fdata-plane%2FFineTuning -->
+
+| Language | Package Name | Namespace | Format | Status | Approvers |
+|----------|--------------|-----------|--------|--------|----------|
+| dotnet | \`Azure.AI.FineTuning\` | \`Azure.AI.FineTuning\` | — | ⏳ Pending | @reviewer |
+| java | \`com.azure:azure-ai-finetuning\` | \`com.azure.ai.finetuning\` | — | ⏳ Pending | @reviewer |
+| python | \`azure-ai-finetuning\` | \`azure.ai.finetuning\` | — | ⏳ Pending | @reviewer |
+| typescript | \`@azure/ai-finetuning\` | \`@azure/ai-finetuning\` | — | ⏳ Pending | @reviewer |
+
+**How to approve:**
+- Per language: apply \`package-name-<language>-approved\` label
+- All at once: apply \`package-name-approved-all\` label (shortcut for mgmt plane)
+
+Merge is blocked until all languages are approved.
+
+_Approver list: [.github/protected-labels.yml](../blob/main/.github/protected-labels.yml)_
+_Process: [.github/workflows/src/package-name-approval/PACKAGE-NAME-REVIEW-PROCESS.md](../blob/main/.github/workflows/src/package-name-approval/PACKAGE-NAME-REVIEW-PROCESS.md)_
+_Package names extracted via tsp compile with typespec-metadata emitter_"
+`;

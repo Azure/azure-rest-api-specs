@@ -220,6 +220,7 @@ interface StaticSiteARMResources {
   /**
    * Description for Creates or updates the app settings of a static site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateStaticSiteAppSettings retains the existing App Service PUT path staticSites/{name}/config/appsettings."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates or updates the app settings of a static site.")
@@ -235,6 +236,7 @@ interface StaticSiteARMResources {
   /**
    * Description for Creates or updates the function app settings of a static site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateStaticSiteFunctionAppSettings retains the existing App Service PUT path staticSites/{name}/config/functionappsettings."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates or updates the function app settings of a static site.")

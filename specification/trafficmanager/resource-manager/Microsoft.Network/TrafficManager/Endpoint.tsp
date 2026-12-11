@@ -66,6 +66,7 @@ interface Endpoints {
   /**
    * Create or update a Traffic Manager endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: Traffic Manager endpoints use the existing path with a variable endpointType resource segment."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is EndpointsOps.CreateOrUpdateSync<Endpoint>;
 

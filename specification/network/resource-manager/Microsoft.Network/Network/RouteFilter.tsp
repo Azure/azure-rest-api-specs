@@ -69,6 +69,7 @@ interface RouteFilters {
       /**
        * Expands referenced express route bgp peering resources.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing RouteFilters.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     },

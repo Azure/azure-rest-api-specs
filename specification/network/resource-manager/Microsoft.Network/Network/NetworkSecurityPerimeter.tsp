@@ -71,6 +71,7 @@ interface NetworkSecurityPerimeters {
       /**
        * Deletes the resource even if it contains any child associations.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing NetworkSecurityPerimeters.delete.forceDeletion retains the forceDeletion query parameter for DELETE operations; preserve wire compatibility."
       @query("forceDeletion")
       forceDeletion?: boolean;
     },

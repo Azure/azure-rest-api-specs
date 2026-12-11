@@ -68,12 +68,14 @@ interface RecommendationRules {
       /**
        * Specify <code>true</code> to update the last-seen timestamp of the recommendation object.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing RecommendationRules.getRuleDetailsByHostingEnvironment.updateSeen retains the updateSeen query parameter for GET operations; preserve wire compatibility."
       @query("updateSeen")
       updateSeen?: boolean;
 
       /**
        * The GUID of the recommendation object if you query an expired one. You don't need to specify it to query an active entry.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing RecommendationRules.getRuleDetailsByHostingEnvironment.recommendationId retains the recommendationId query parameter for GET operations; preserve wire compatibility."
       @query("recommendationId")
       recommendationId?: string;
     },
@@ -141,12 +143,14 @@ interface Recommendations {
       /**
        * Specify <code>true</code> to update the last-seen timestamp of the recommendation object.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Recommendations.getRuleDetailsByWebApp.updateSeen retains the updateSeen query parameter for GET operations; preserve wire compatibility."
       @query("updateSeen")
       updateSeen?: boolean;
 
       /**
        * The GUID of the recommendation object if you query an expired one. You don't need to specify it to query an active entry.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Recommendations.getRuleDetailsByWebApp.recommendationId retains the recommendationId query parameter for GET operations; preserve wire compatibility."
       @query("recommendationId")
       recommendationId?: string;
     },

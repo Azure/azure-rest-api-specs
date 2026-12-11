@@ -92,6 +92,7 @@ interface AnalyticsItemsOperationGroup {
   /**
    * Adds or Updates a specific Analytics Item within an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: analytics items use the existing PUT path ending in {scopePath}/item."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published Analytics Items operation does not define an error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.insights/components/{resourceName}/{scopePath}/item")
   @put

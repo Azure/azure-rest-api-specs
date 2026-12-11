@@ -73,6 +73,7 @@ interface SiteLogsConfigs {
   /**
    * Description for Updates the logging configuration of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateDiagnosticLogsConfig retains the existing App Service PUT path sites/{name}/config/logs."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the logging configuration of an app.")
@@ -130,6 +131,7 @@ interface SiteLogsConfigOperationGroup {
   /**
    * Description for Updates the logging configuration of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateDiagnosticLogsConfigSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/logs."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the logging configuration of an app.")

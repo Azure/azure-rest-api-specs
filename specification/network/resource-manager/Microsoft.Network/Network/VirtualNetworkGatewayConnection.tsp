@@ -112,6 +112,7 @@ interface VirtualNetworkGatewayConnections {
   /**
    * The Put VirtualNetworkGatewayConnectionSharedKey operation sets the virtual network gateway connection shared key for passed virtual network gateway connection in the specified resource group through Network resource provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: connection shared key replacement uses its existing PUT action route."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGatewayConnections")
   @put

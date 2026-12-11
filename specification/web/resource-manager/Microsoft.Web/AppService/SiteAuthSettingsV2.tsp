@@ -71,6 +71,7 @@ interface SiteAuthSettingsV2s {
   /**
    * Description for Updates site's Authentication / Authorization settings for apps via the V2 format
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateAuthSettingsV2 retains the existing App Service PUT path sites/{name}/config/authsettingsV2."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates site's Authentication / Authorization settings for apps via the V2 format")
@@ -142,6 +143,7 @@ interface SiteAuthSettingsV2OperationGroup {
   /**
    * Description for Updates site's Authentication / Authorization settings for apps via the V2 format
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateAuthSettingsV2Slot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/authsettingsV2."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates site's Authentication / Authorization settings for apps via the V2 format")

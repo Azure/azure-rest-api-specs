@@ -44,6 +44,7 @@ interface SavingsPlanModels {
       /**
        * May be used to expand the detail information of some properties.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing savings plan GET requests use $expand to include additional property details."
       @query("$expand")
       $expand?: string;
     }

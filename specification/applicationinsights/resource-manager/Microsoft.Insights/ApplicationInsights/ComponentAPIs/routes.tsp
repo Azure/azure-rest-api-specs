@@ -49,6 +49,7 @@ interface AnnotationsOperationGroup {
   /**
    * Create an Annotation of an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: creating annotations uses the existing Annotations collection PUT path."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published annotations operation uses AnnotationError."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/Annotations")
   @put
@@ -371,6 +372,7 @@ interface ComponentCurrentBillingFeaturesOperationGroup {
   /**
    * Update current billing features for an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: billing features use the existing currentbillingfeatures PUT path."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published billing features operation does not define an error response."
   @autoRoute
   @put

@@ -46,6 +46,7 @@ interface GetSensitivitySettingsResponses {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: sensitivity settings use the existing sensitivitySettings/current singleton PUT path."
   @tag("sensitivitySettings")
   createOrUpdate is Azure.ResourceManager.Legacy.CreateOrUpdateSync<
     GetSensitivitySettingsResponse,

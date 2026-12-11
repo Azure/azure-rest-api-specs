@@ -58,12 +58,14 @@ interface EventOperationGroup {
       /**
        * The filter to apply on the operation. For more information please see https://docs.microsoft.com/en-us/rest/api/apimanagement/apis?redirectedfrom=MSDN
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing EventOperationGroup.getBySubscriptionIdAndTrackingId.$filter retains the $filter query parameter for GET operations; preserve wire compatibility."
       @query("$filter")
       $filter?: string;
 
       /**
        * Specifies from when to return events (default is 3 days), based on the lastUpdateTime property. For example, queryStartTime = 7/24/2020 OR queryStartTime=7%2F24%2F2020
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing EventOperationGroup.getBySubscriptionIdAndTrackingId.queryStartTime retains the queryStartTime query parameter for GET operations; preserve wire compatibility."
       @query("queryStartTime")
       queryStartTime?: string;
     },
@@ -180,12 +182,14 @@ interface TenantEventOperationGroup {
       /**
        * The filter to apply on the operation. For more information please see https://docs.microsoft.com/en-us/rest/api/apimanagement/apis?redirectedfrom=MSDN
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing TenantEventOperationGroup.getByTenantIdAndTrackingId.$filter retains the $filter query parameter for GET operations; preserve wire compatibility."
       @query("$filter")
       $filter?: string;
 
       /**
        * Specifies from when to return events (default is 3 days), based on the lastUpdateTime property. For example, queryStartTime = 7/24/2020 OR queryStartTime=7%2F24%2F2020
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing TenantEventOperationGroup.getByTenantIdAndTrackingId.queryStartTime retains the queryStartTime query parameter for GET operations; preserve wire compatibility."
       @query("queryStartTime")
       queryStartTime?: string;
     },

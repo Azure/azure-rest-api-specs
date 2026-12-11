@@ -63,6 +63,7 @@ interface HeatMapModels {
       /**
        * The top left latitude,longitude pair of the rectangular viewport to query for.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing HeatMapModels.get.topLeft retains the topLeft query parameter for GET operations; preserve wire compatibility."
       @query("topLeft")
       @minItems(2)
       @maxItems(2)
@@ -71,6 +72,7 @@ interface HeatMapModels {
       /**
        * The bottom right latitude,longitude pair of the rectangular viewport to query for.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing HeatMapModels.get.botRight retains the botRight query parameter for GET operations; preserve wire compatibility."
       @query("botRight")
       @minItems(2)
       @maxItems(2)

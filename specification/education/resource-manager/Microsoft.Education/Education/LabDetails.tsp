@@ -109,6 +109,7 @@ interface Labs {
       /**
        * May be used to include budget information.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Labs.get.includeBudget retains the includeBudget query parameter for GET operations; preserve wire compatibility."
       @query("includeBudget")
       includeBudget?: boolean;
     },

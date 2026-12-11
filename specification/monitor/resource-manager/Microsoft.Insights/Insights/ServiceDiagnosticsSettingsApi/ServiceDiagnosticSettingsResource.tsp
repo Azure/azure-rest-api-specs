@@ -59,6 +59,7 @@ interface ServiceDiagnosticSettingsResources {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: service diagnostic settings use the existing diagnosticSettings/service singleton PUT path."
   @tag("ServiceDiagnosticSettings")
   createOrUpdate is Extension.CreateOrReplaceSync<
     Extension.ScopeParameter,

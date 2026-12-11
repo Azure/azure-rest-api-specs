@@ -84,6 +84,7 @@ interface MigrationItems {
       /**
        * The delete option.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing MigrationItems.delete.deleteOption retains the deleteOption query parameter for DELETE operations; preserve wire compatibility."
       @query("deleteOption")
       deleteOption?: string;
     },

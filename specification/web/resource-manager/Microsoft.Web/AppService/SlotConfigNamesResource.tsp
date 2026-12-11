@@ -49,6 +49,7 @@ interface SlotConfigNamesResources {
   /**
    * Description for Updates the names of application settings and connection string that remain with the slot during swap operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateSlotConfigurationNames retains the existing App Service PUT path sites/{name}/config/slotConfigNames."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the names of application settings and connection string that remain with the slot during swap operation.")

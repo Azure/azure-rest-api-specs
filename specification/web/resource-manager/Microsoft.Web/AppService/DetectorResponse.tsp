@@ -70,18 +70,21 @@ interface DetectorResponses {
       /**
        * Start Time
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing DetectorResponses.getHostingEnvironmentDetectorResponse.startTime retains the startTime query parameter for GET operations; preserve wire compatibility."
       @query("startTime")
       startTime?: utcDateTime;
 
       /**
        * End Time
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing DetectorResponses.getHostingEnvironmentDetectorResponse.endTime retains the endTime query parameter for GET operations; preserve wire compatibility."
       @query("endTime")
       endTime?: utcDateTime;
 
       /**
        * Time Grain
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing DetectorResponses.getHostingEnvironmentDetectorResponse.timeGrain retains the timeGrain query parameter for GET operations; preserve wire compatibility."
       @pattern("PT[1-9][0-9]+[SMH]")
       @query("timeGrain")
       timeGrain?: string;
@@ -138,18 +141,21 @@ interface Diagnostics {
       /**
        * Start Time
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Diagnostics.getSiteDetectorResponse.startTime retains the startTime query parameter for GET operations; preserve wire compatibility."
       @query("startTime")
       startTime?: utcDateTime;
 
       /**
        * End Time
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Diagnostics.getSiteDetectorResponse.endTime retains the endTime query parameter for GET operations; preserve wire compatibility."
       @query("endTime")
       endTime?: utcDateTime;
 
       /**
        * Time Grain
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Diagnostics.getSiteDetectorResponse.timeGrain retains the timeGrain query parameter for GET operations; preserve wire compatibility."
       @pattern("PT[1-9][0-9]+[SMH]")
       @query("timeGrain")
       timeGrain?: string;
@@ -213,18 +219,21 @@ interface DetectorResponseOperationGroup {
       /**
        * Start Time
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing DetectorResponseOperationGroup.getSiteDetectorResponseSlot.startTime retains the startTime query parameter for GET operations; preserve wire compatibility."
       @query("startTime")
       startTime?: utcDateTime;
 
       /**
        * End Time
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing DetectorResponseOperationGroup.getSiteDetectorResponseSlot.endTime retains the endTime query parameter for GET operations; preserve wire compatibility."
       @query("endTime")
       endTime?: utcDateTime;
 
       /**
        * Time Grain
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing DetectorResponseOperationGroup.getSiteDetectorResponseSlot.timeGrain retains the timeGrain query parameter for GET operations; preserve wire compatibility."
       @pattern("PT[1-9][0-9]+[SMH]")
       @query("timeGrain")
       timeGrain?: string;

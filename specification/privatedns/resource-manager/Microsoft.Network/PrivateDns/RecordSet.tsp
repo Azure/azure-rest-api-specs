@@ -99,6 +99,7 @@ interface RecordSets {
   /**
    * Creates or updates a record set within a Private DNS zone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: Private DNS record sets use the existing path with a variable recordType resource segment."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is RecordSetOps.CreateOrUpdateSync<
     RecordSet,
