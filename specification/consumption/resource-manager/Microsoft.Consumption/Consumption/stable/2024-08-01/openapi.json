@@ -53,6 +53,45 @@
     },
     {
       "name": "CreditSummaries"
+    },
+    {
+      "name": "UsageDetails"
+    },
+    {
+      "name": "Marketplaces"
+    },
+    {
+      "name": "Tags"
+    },
+    {
+      "name": "Charges"
+    },
+    {
+      "name": "Balances"
+    },
+    {
+      "name": "ReservationSummaries"
+    },
+    {
+      "name": "ReservationDetails"
+    },
+    {
+      "name": "ReservationRecommendations"
+    },
+    {
+      "name": "ReservationRecommendationDetails"
+    },
+    {
+      "name": "ReservationTransactions"
+    },
+    {
+      "name": "AggregatedCost"
+    },
+    {
+      "name": "Events"
+    },
+    {
+      "name": "Lots"
     }
   ],
   "paths": {
@@ -267,6 +306,9 @@
     "/{scope}/providers/Microsoft.Consumption/charges": {
       "get": {
         "operationId": "Charges_List",
+        "tags": [
+          "Charges"
+        ],
         "description": "Lists the charges based for the defined scope.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -372,6 +414,9 @@
     "/{scope}/providers/Microsoft.Consumption/marketplaces": {
       "get": {
         "operationId": "Marketplaces_List",
+        "tags": [
+          "Marketplaces"
+        ],
         "description": "Lists the marketplaces for a scope at the defined scope. Marketplaces are available via this API only for May 1, 2014 or later.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -470,6 +515,9 @@
     "/{resourceScope}/providers/Microsoft.Consumption/reservationDetails": {
       "get": {
         "operationId": "ReservationsDetails_List",
+        "tags": [
+          "ReservationDetails"
+        ],
         "description": "Lists the reservations details for provided date range. Note: ARM has a payload size limit of 12MB, so currently callers get 400 when the response size exceeds the ARM limit. If the data size is too large, customers may also get 504 as the API timed out preparing the data. In such cases, API call should be made with smaller date ranges or a call to Generate Reservation Details Report API should be made as it is asynchronous and will not run into response size time outs.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -555,6 +603,9 @@
     "/{resourceScope}/providers/Microsoft.Consumption/reservationRecommendationDetails": {
       "get": {
         "operationId": "ReservationRecommendationDetails_Get",
+        "tags": [
+          "ReservationRecommendationDetails"
+        ],
         "description": "Details of a reservation recommendation for what-if analysis of reserved instances.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -720,6 +771,9 @@
     "/{resourceScope}/providers/Microsoft.Consumption/reservationRecommendations": {
       "get": {
         "operationId": "ReservationRecommendations_List",
+        "tags": [
+          "ReservationRecommendations"
+        ],
         "description": "List of recommendations for purchasing reserved instances.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -789,6 +843,9 @@
     "/{resourceScope}/providers/Microsoft.Consumption/reservationSummaries": {
       "get": {
         "operationId": "ReservationsSummaries_List",
+        "tags": [
+          "ReservationSummaries"
+        ],
         "description": "Lists the reservations summaries for the defined scope daily or monthly grain. Note: ARM has a payload size limit of 12MB, so currently callers get 400 when the response size exceeds the ARM limit. In such cases, API call should be made with smaller date ranges.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -907,6 +964,9 @@
     "/{scope}/providers/Microsoft.Consumption/tags": {
       "get": {
         "operationId": "Tags_Get",
+        "tags": [
+          "Tags"
+        ],
         "description": "Get all available tag keys for the defined scope",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -951,6 +1011,9 @@
     "/{scope}/providers/Microsoft.Consumption/usageDetails": {
       "get": {
         "operationId": "UsageDetails_List",
+        "tags": [
+          "UsageDetails"
+        ],
         "description": "Lists the usage details for the defined scope. Usage details are available via this API only for May 1, 2014 or later.\n\n**Note:Microsoft will be retiring the Consumption Usage Details API at some point in the future. We do not recommend that you take a new dependency on this API. Please use the Cost Details API instead. We will notify customers once a date for retirement has been determined.For Learn more,see [Generate Cost Details Report - Create Operation](https://learn.microsoft.com/en-us/rest/api/cost-management/generate-cost-details-report/create-operation?tabs=HTTP)**",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -1116,6 +1179,9 @@
     "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingPeriods/{billingPeriodName}/providers/Microsoft.Consumption/balances": {
       "get": {
         "operationId": "Balances_GetForBillingPeriodByBillingAccount",
+        "tags": [
+          "Balances"
+        ],
         "description": "Gets the balances for a scope by billing period and billingAccountId. Balances are available via this API only for May 1, 2014 or later.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -1163,6 +1229,9 @@
     "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingPeriods/{billingPeriodName}/providers/Microsoft.Consumption/pricesheets/download": {
       "post": {
         "operationId": "PriceSheet_DownloadByBillingAccountPeriod",
+        "tags": [
+          "PriceSheet"
+        ],
         "description": "Generates the pricesheet for the provided billing period asynchronously based on the enrollment id",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -1277,6 +1346,9 @@
     "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Consumption/events": {
       "get": {
         "operationId": "Events_ListByBillingProfile",
+        "tags": [
+          "Events"
+        ],
         "description": "Lists the events that decrements Azure credits or Microsoft Azure consumption commitment for a billing account or a billing profile for a given start and end date.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -1341,6 +1413,9 @@
     "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Consumption/lots": {
       "get": {
         "operationId": "Lots_ListByBillingProfile",
+        "tags": [
+          "Lots"
+        ],
         "description": "Lists all Azure credits for a billing account or a billing profile. The API is only supported for Microsoft Customer Agreements (MCA) billing accounts.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -1391,6 +1466,9 @@
     "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Consumption/reservationTransactions": {
       "get": {
         "operationId": "ReservationTransactions_ListByBillingProfile",
+        "tags": [
+          "ReservationTransactions"
+        ],
         "description": "List of transactions for reserved instances on billing profile scope. The refund transactions are posted along with its purchase transaction (i.e. in the purchase billing month). For example, The refund is requested in May 2021. This refund transaction will have event date as May 2021 but the billing month as April 2020 when the reservation purchase was made. Note: ARM has a payload size limit of 12MB, so currently callers get 400 when the response size exceeds the ARM limit. In such cases, API call should be made with smaller date ranges.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -1448,6 +1526,9 @@
     "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/customers/{customerId}/providers/Microsoft.Consumption/lots": {
       "get": {
         "operationId": "Lots_ListByCustomer",
+        "tags": [
+          "Lots"
+        ],
         "description": "Lists all Azure credits for a customer. The API is only supported for Microsoft Partner  Agreements (MPA) billing accounts.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -1508,6 +1589,9 @@
     "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Consumption/balances": {
       "get": {
         "operationId": "Balances_GetByBillingAccount",
+        "tags": [
+          "Balances"
+        ],
         "description": "Gets the balances for a scope by billingAccountId. Balances are available via this API only for May 1, 2014 or later.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -1548,6 +1632,9 @@
     "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Consumption/events": {
       "get": {
         "operationId": "Events_ListByBillingAccount",
+        "tags": [
+          "Events"
+        ],
         "description": "Lists the events that decrements Azure credits or Microsoft Azure consumption commitment for a billing account or a billing profile for a given start and end date.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -1613,6 +1700,9 @@
     "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Consumption/lots": {
       "get": {
         "operationId": "Lots_ListByBillingAccount",
+        "tags": [
+          "Lots"
+        ],
         "description": "Lists all Microsoft Azure consumption commitments for a billing account. The API is only supported for Microsoft Customer Agreements (MCA) and Direct Enterprise Agreement (EA)  billing accounts.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -1678,6 +1768,9 @@
     "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Consumption/reservationTransactions": {
       "get": {
         "operationId": "ReservationTransactions_List",
+        "tags": [
+          "ReservationTransactions"
+        ],
         "description": "List of transactions for reserved instances on billing account scope. Note: The refund transactions are posted along with its purchase transaction (i.e. in the purchase billing month). For example, The refund is requested in May 2021. This refund transaction will have event date as May 2021 but the billing month as April 2020 when the reservation purchase was made. Note: ARM has a payload size limit of 12MB, so currently callers get 400 when the response size exceeds the ARM limit. In such cases, API call should be made with smaller date ranges.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -1743,6 +1836,9 @@
     "/providers/Microsoft.Capacity/reservationorders/{reservationOrderId}/providers/Microsoft.Consumption/reservationDetails": {
       "get": {
         "operationId": "ReservationsDetails_ListByReservationOrder",
+        "tags": [
+          "ReservationDetails"
+        ],
         "description": "Lists the reservations details for provided date range. Note: ARM has a payload size limit of 12MB, so currently callers get 400 when the response size exceeds the ARM limit. If the data size is too large, customers may also get 504 as the API timed out preparing the data. In such cases, API call should be made with smaller date ranges or a call to Generate Reservation Details Report API should be made as it is asynchronous and will not run into response size time outs.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -1793,6 +1889,9 @@
     "/providers/Microsoft.Capacity/reservationorders/{reservationOrderId}/providers/Microsoft.Consumption/reservationSummaries": {
       "get": {
         "operationId": "ReservationsSummaries_ListByReservationOrder",
+        "tags": [
+          "ReservationSummaries"
+        ],
         "description": "Lists the reservations summaries for daily or monthly grain. Note: ARM has a payload size limit of 12MB, so currently callers get 400 when the response size exceeds the ARM limit. In such cases, API call should be made with smaller date ranges.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -1873,6 +1972,9 @@
     "/providers/Microsoft.Capacity/reservationorders/{reservationOrderId}/reservations/{reservationId}/providers/Microsoft.Consumption/reservationDetails": {
       "get": {
         "operationId": "ReservationsDetails_ListByReservationOrderAndReservation",
+        "tags": [
+          "ReservationDetails"
+        ],
         "description": "Lists the reservations details for provided date range. Note: ARM has a payload size limit of 12MB, so currently callers get 400 when the response size exceeds the ARM limit. If the data size is too large, customers may also get 504 as the API timed out preparing the data. In such cases, API call should be made with smaller date ranges or a call to Generate Reservation Details Report API should be made as it is asynchronous and will not run into response size time outs.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -1930,6 +2032,9 @@
     "/providers/Microsoft.Capacity/reservationorders/{reservationOrderId}/reservations/{reservationId}/providers/Microsoft.Consumption/reservationSummaries": {
       "get": {
         "operationId": "ReservationsSummaries_ListByReservationOrderAndReservation",
+        "tags": [
+          "ReservationSummaries"
+        ],
         "description": "Lists the reservations summaries for daily or monthly grain. Note: ARM has a payload size limit of 12MB, so currently callers get 400 when the response size exceeds the ARM limit. In such cases, API call should be made with smaller date ranges.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -2053,6 +2158,9 @@
     "/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Billing/billingPeriods/{billingPeriodName}/providers/Microsoft.Consumption/aggregatedCost": {
       "get": {
         "operationId": "AggregatedCost_GetForBillingPeriodByManagementGroup",
+        "tags": [
+          "AggregatedCost"
+        ],
         "description": "Provides the aggregate cost of a management group and all child management groups by specified billing period",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"
@@ -2100,6 +2208,9 @@
     "/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Consumption/aggregatedcost": {
       "get": {
         "operationId": "AggregatedCost_GetByManagementGroup",
+        "tags": [
+          "AggregatedCost"
+        ],
         "description": "Provides the aggregate cost of a management group and all child management groups by current billing period.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/consumption/"

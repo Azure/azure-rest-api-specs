@@ -47,6 +47,7 @@ model NameAvailabilityModel
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("NameAvailability")
 interface NameAvailabilityOperationGroup {
   /**
    * Checks the validity and availability of the given name, to assign it to a new server or to use it as the base name of a new pair of virtual endpoints.

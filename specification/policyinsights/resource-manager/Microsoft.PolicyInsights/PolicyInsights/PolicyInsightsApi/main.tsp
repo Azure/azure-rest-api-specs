@@ -47,6 +47,7 @@ enum Versions {
   v2024_10_01: "2024-10-01",
 }
 
+@tag("operations")
 interface Operations {
   /**
    * Lists available operations.

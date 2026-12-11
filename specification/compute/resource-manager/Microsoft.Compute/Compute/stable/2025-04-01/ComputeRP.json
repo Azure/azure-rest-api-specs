@@ -91,6 +91,9 @@
       "name": "RestorePointCollections"
     },
     {
+      "name": "restorePoint"
+    },
+    {
       "name": "CapacityReservationGroups"
     },
     {
@@ -4861,6 +4864,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/restorePointCollections/{restorePointCollectionName}/restorePoints/{restorePointName}": {
       "get": {
         "operationId": "RestorePoints_Get",
+        "tags": [
+          "restorePoint"
+        ],
         "description": "The operation to get the restore point.",
         "parameters": [
           {
@@ -4932,6 +4938,9 @@
       },
       "put": {
         "operationId": "RestorePoints_Create",
+        "tags": [
+          "restorePoint"
+        ],
         "description": "The operation to create the restore point. Updating properties of an existing restore point is not allowed",
         "parameters": [
           {
@@ -5008,6 +5017,9 @@
       },
       "delete": {
         "operationId": "RestorePoints_Delete",
+        "tags": [
+          "restorePoint"
+        ],
         "description": "The operation to delete the restore point.",
         "parameters": [
           {

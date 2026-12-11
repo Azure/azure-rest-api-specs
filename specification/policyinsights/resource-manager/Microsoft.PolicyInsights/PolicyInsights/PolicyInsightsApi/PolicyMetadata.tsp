@@ -37,6 +37,7 @@ alias PolicyMetadataOps = Azure.ResourceManager.Legacy.LegacyOperations<
 >;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("policyMetadata")
 interface PolicyMetadataOperationGroup {
   /**
    * Get policy metadata resource.

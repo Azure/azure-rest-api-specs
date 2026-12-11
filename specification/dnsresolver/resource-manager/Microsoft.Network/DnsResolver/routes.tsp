@@ -28,6 +28,7 @@ model VirtualNetwork {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("DnsResolvers")
 interface DnsResolversOperationGroup {
   /**
    * Lists DNS resolver resource IDs linked to a virtual network.
@@ -52,6 +53,7 @@ interface DnsResolversOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("DnsForwardingRulesets")
 interface DnsForwardingRulesetsOperationGroup {
   /**
    * Lists DNS forwarding ruleset resource IDs attached to a virtual network.
@@ -76,6 +78,7 @@ interface DnsForwardingRulesetsOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("DnsResolverPolicies")
 interface DnsResolverPoliciesOperationGroup {
   /**
    * Lists DNS resolver policy resource IDs linked to a virtual network.

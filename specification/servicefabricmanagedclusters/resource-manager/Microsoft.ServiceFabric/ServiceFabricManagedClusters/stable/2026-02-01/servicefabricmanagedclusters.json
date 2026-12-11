@@ -77,6 +77,9 @@
     },
     {
       "name": "NodeTypeSkus"
+    },
+    {
+      "name": "LongRunningOperations"
     }
   ],
   "paths": {
@@ -260,6 +263,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.ServiceFabric/locations/{location}/managedClusterOperationResults/{operationId}": {
       "get": {
         "operationId": "OperationResults_Get",
+        "tags": [
+          "LongRunningOperations"
+        ],
         "summary": "Get long running operation result.",
         "description": "Get long running operation result.",
         "parameters": [
@@ -313,6 +319,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.ServiceFabric/locations/{location}/managedClusterOperations/{operationId}": {
       "get": {
         "operationId": "OperationStatus_Get",
+        "tags": [
+          "LongRunningOperations"
+        ],
         "summary": "Get long running operation status.",
         "description": "Get long running operation status.",
         "parameters": [

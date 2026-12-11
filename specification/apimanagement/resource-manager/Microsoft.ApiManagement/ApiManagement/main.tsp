@@ -110,10 +110,10 @@ enum Versions {
 interface Operations
   extends Azure.ResourceManager.Legacy.Operations<
       ArmResponse<OperationListResult>,
-      ErrorResponse
+      ErrorResponse,
+      Tag = "ApiManagementOperations"
     > {}
 @@doc(
   Operations.list,
   "Lists all of the available REST API operations of the Microsoft.ApiManagement provider."
 );
-@@tag(Operations.list, "ApiManagementOperations");

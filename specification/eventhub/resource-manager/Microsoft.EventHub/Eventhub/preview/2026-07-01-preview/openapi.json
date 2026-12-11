@@ -86,6 +86,12 @@
     },
     {
       "name": "UpgradePreferencesOperations"
+    },
+    {
+      "name": "Event Hubs Clusters AvailableClusterRegions"
+    },
+    {
+      "name": "CheckNameAvailability Namespaces"
     }
   ],
   "paths": {
@@ -128,6 +134,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.EventHub/availableClusterRegions": {
       "get": {
         "operationId": "Clusters_ListAvailableClusterRegion",
+        "tags": [
+          "Event Hubs Clusters AvailableClusterRegions"
+        ],
         "description": "List the quantity of available pre-provisioned Event Hubs Clusters, indexed by Azure region.",
         "parameters": [
           {
@@ -161,6 +170,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.EventHub/checkNameAvailability": {
       "post": {
         "operationId": "Namespaces_CheckNameAvailability",
+        "tags": [
+          "CheckNameAvailability Namespaces"
+        ],
         "description": "Check the give Namespace name availability.",
         "parameters": [
           {

@@ -69,6 +69,7 @@ model NameProperty {
 @@identifiers(QuotaUsageList.value, #["name"]);
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("QuotaUsagesForFlexibleServers")
 interface QuotaUsagesOperationGroup {
   /**
    * Get quota usages at specified location in a given subscription.

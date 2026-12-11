@@ -11,6 +11,7 @@ using TypeSpec.OpenAPI;
 namespace Microsoft.ServiceBus;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Required to preserve wire compatibility with the legacy Service Bus ARM REST contract during OpenAPI-to-TypeSpec conversion; changing this shape would be a breaking change."
+@tag("Namespaces")
 interface NamespacesOperationGroup {
   /**
    * Check the give namespace name availability.

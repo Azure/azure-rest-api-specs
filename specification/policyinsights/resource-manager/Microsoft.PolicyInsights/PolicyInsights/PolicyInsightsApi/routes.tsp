@@ -11,6 +11,7 @@ using PolicyInsightsCommon;
 namespace PolicyInsightsApi;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("remediations")
 interface RemediationsOperationGroup {
   /**
    * Gets all deployments for a remediation at management group scope.
@@ -89,6 +90,7 @@ model PolicyEventsListQueryResultsForResourceGroupLevelPolicyAssignmentBaseParam
   is Azure.ResourceManager.Foundations.SubscriptionBaseParameters;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("policyEvents")
 interface PolicyEventsOperationGroup {
   /**
    * Queries policy events for the resources under the management group.
@@ -849,6 +851,7 @@ model PolicyStatesSummarizeForResourceGroupLevelPolicyAssignmentBaseParam
   is Azure.ResourceManager.Foundations.SubscriptionBaseParameters;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("policyStates")
 interface PolicyStatesOperationGroup {
   /**
    * Queries policy states for the resources under the management group.
@@ -2110,6 +2113,7 @@ interface PolicyStatesOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("policyMetadata")
 interface PolicyMetadataNonResourceOperationGroup {
   /**
    * Get a list of the policy metadata resources.
@@ -2134,6 +2138,7 @@ interface PolicyMetadataNonResourceOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("checkPolicyRestrictions")
 interface PolicyRestrictionsOperationGroup {
   /**
    * Checks what restrictions Azure Policy will place on a resource within a subscription.
@@ -2260,6 +2265,7 @@ alias listQueryResultsParameters = {
   Apply?: string;
 };
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("componentPolicyStates")
 interface ComponentPolicyStatesOperationGroup {
   /**
    * Queries component policy states under subscription scope.

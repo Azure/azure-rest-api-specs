@@ -76,7 +76,40 @@
       "name": "Settings"
     },
     {
+      "name": "CostAllocationRules"
+    },
+    {
+      "name": "BenefitRecommendations"
+    },
+    {
+      "name": "BenefitUtilizationSummaries"
+    },
+    {
+      "name": "BenefitUtilizationSummariesAsync"
+    },
+    {
       "name": "GenerateCostDetailsReport"
+    },
+    {
+      "name": "CostDetails"
+    },
+    {
+      "name": "UsageDetails"
+    },
+    {
+      "name": "Forecast"
+    },
+    {
+      "name": "Dimensions"
+    },
+    {
+      "name": "Query"
+    },
+    {
+      "name": "ReservedInstances"
+    },
+    {
+      "name": "PriceSheets"
     }
   ],
   "paths": {
@@ -262,6 +295,9 @@
     "/{billingScope}/providers/Microsoft.CostManagement/benefitRecommendations": {
       "get": {
         "operationId": "BenefitRecommendations_List",
+        "tags": [
+          "BenefitRecommendations"
+        ],
         "description": "List of recommendations for purchasing savings plan.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/CostManagement/"
@@ -620,6 +656,9 @@
     "/{scope}/providers/Microsoft.CostManagement/checkNameAvailability": {
       "post": {
         "operationId": "ScheduledActions_CheckNameAvailabilityByScope",
+        "tags": [
+          "ScheduledActions"
+        ],
         "description": "Checks availability and correctness of the name for a scheduled action within the given scope.",
         "parameters": [
           {
@@ -725,6 +764,9 @@
     "/{scope}/providers/Microsoft.CostManagement/dimensions": {
       "get": {
         "operationId": "Dimensions_List",
+        "tags": [
+          "Dimensions"
+        ],
         "description": "Lists the dimensions by the defined scope.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/costmanagement/"
@@ -1316,6 +1358,9 @@
     "/{scope}/providers/Microsoft.CostManagement/forecast": {
       "post": {
         "operationId": "Forecast_Usage",
+        "tags": [
+          "Forecast"
+        ],
         "description": "Lists the forecast charges for scope defined.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/costmanagement/"
@@ -1394,6 +1439,9 @@
     "/{scope}/providers/Microsoft.CostManagement/generateCostDetailsReport": {
       "post": {
         "operationId": "GenerateCostDetailsReport_CreateOperation",
+        "tags": [
+          "CostDetails"
+        ],
         "description": "This API is the replacement for all previously release Usage Details APIs. Request to generate a cost details report for the provided date range, billing period (Only enterprise customers) or Invoice Id asynchronously at a certain scope. The initial call to request a report will return a 202 with a 'Location' and 'Retry-After' header. The 'Location' header will provide the endpoint to poll to get the result of the report generation. The 'Retry-After' provides the duration to wait before polling for the generated report. A call to poll the report operation will provide a 202 response with a 'Location' header if the operation is still in progress. Once the report generation operation completes, the polling endpoint will provide a 200 response along with details on the report blob(s) that are available for download. The details on the file(s) available for download will be available in the polling response body. To Understand cost details (formerly known as usage details) fields found in files ,see https://learn.microsoft.com/en-us/azure/cost-management-billing/automate/understand-usage-details-fields",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/costmanagement/"
@@ -1479,6 +1527,9 @@
     "/{scope}/providers/Microsoft.CostManagement/generateDetailedCostReport": {
       "post": {
         "operationId": "GenerateDetailedCostReport_CreateOperation",
+        "tags": [
+          "UsageDetails"
+        ],
         "description": "Generates the detailed cost report for provided date range, billing period(only enterprise customers) or Invoice ID asynchronously at a certain scope. Call returns a 202 with header Azure-Consumption-AsyncOperation providing a link to the operation created. A call on the operation will provide the status and if the operation is completed the blob file where generated detailed cost report is being stored.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/costmanagement/"
@@ -1671,6 +1722,9 @@
     "/{scope}/providers/Microsoft.CostManagement/query": {
       "post": {
         "operationId": "Query_Usage",
+        "tags": [
+          "Query"
+        ],
         "description": "Query the usage data for scope defined.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/costmanagement/"
@@ -2499,6 +2553,9 @@
     "/providers/Microsoft.CostManagement/{externalCloudProviderType}/{externalCloudProviderId}/alerts": {
       "get": {
         "operationId": "Alerts_ListExternal",
+        "tags": [
+          "Alerts"
+        ],
         "description": "Lists the Alerts for external cloud provider type defined.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/costmanagement/"
@@ -2567,6 +2624,9 @@
     "/providers/Microsoft.CostManagement/{externalCloudProviderType}/{externalCloudProviderId}/dimensions": {
       "get": {
         "operationId": "Dimensions_ByExternalCloudProviderType",
+        "tags": [
+          "Dimensions"
+        ],
         "description": "Lists the dimensions by the external cloud provider type.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/costmanagement/"
@@ -2669,6 +2729,9 @@
     "/providers/Microsoft.CostManagement/{externalCloudProviderType}/{externalCloudProviderId}/forecast": {
       "post": {
         "operationId": "Forecast_ExternalCloudProviderUsage",
+        "tags": [
+          "Forecast"
+        ],
         "description": "Lists the forecast charges for external cloud provider type defined.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/costmanagement/"
@@ -2753,6 +2816,9 @@
     "/providers/Microsoft.CostManagement/{externalCloudProviderType}/{externalCloudProviderId}/query": {
       "post": {
         "operationId": "Query_UsageByExternalCloudProviderType",
+        "tags": [
+          "Query"
+        ],
         "description": "Query the usage data for external cloud provider type defined.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/costmanagement/"
@@ -2830,6 +2896,9 @@
     "/providers/Microsoft.CostManagement/checkNameAvailability": {
       "post": {
         "operationId": "ScheduledActions_CheckNameAvailability",
+        "tags": [
+          "ScheduledActions"
+        ],
         "description": "Checks availability and correctness of the name for a scheduled action.",
         "parameters": [
           {
@@ -3314,6 +3383,9 @@
     "/providers/microsoft.Billing/billingAccounts/{billingAccountId}/billingPeriods/{billingPeriodName}/providers/Microsoft.CostManagement/pricesheets/default/download": {
       "post": {
         "operationId": "PriceSheet_DownloadByBillingAccount",
+        "tags": [
+          "PriceSheets"
+        ],
         "description": "Generates the pricesheet for the provided billing period asynchronously based on the Enrollment ID. This is for Enterprise Agreement customers.\n\n**Migrate to version 2025-03-01**\n\nYou can use the 2025-03-01 API version with the new URI:\n\n'/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingPeriods/{billingPeriodName}/providers/Microsoft.CostManagement/pricesheets/default/download'\n\nWith a new schema detailed below, the new version of the price sheet provides additional information and includes prices for Azure Reserved Instances (RI) for the current billing period. We recommend downloading an Azure Price Sheet for when entering a new billing period if you would maintain an ongoing record of past Azure Reserved Instance (RI) pricing.\n\nThe EA Azure price sheet is available for billing periods in the past 13 months. To request a price sheet for a billing period older than 13 months, please contact support.\n\nThe Azure price sheet download experience has been updated from a single .csv file to a zip file containing multiple .csv files, each with max size of 75MB. The 2023-11-01 version has been upgraded to use http POST method; details can be found below.\n\nAll versions of the Microsoft.Consumption Azure Price Sheet - Download by Billing Account (including 2022-06-01, 2021-10-01, 2020-01-01-preview, 2019-10-01, 2019-05-01) are scheduled to be retired on 01 June 2026 and will no longer be supported after this date.",
         "parameters": [
           {
@@ -3373,6 +3445,9 @@
     "/providers/microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoices/{invoiceName}/providers/Microsoft.CostManagement/pricesheets/default/download": {
       "post": {
         "operationId": "PriceSheet_DownloadByInvoice",
+        "tags": [
+          "PriceSheets"
+        ],
         "description": "Gets a URL to download the pricesheet for an invoice. The operation is supported for billing accounts with agreement type Microsoft Partner Agreement or Microsoft Customer Agreement.",
         "parameters": [
           {
@@ -3445,6 +3520,9 @@
     "/providers/microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries": {
       "get": {
         "operationId": "BenefitUtilizationSummaries_ListByBillingProfileId",
+        "tags": [
+          "BenefitUtilizationSummaries"
+        ],
         "description": "Lists savings plan utilization summaries for billing profile. Supported at grain values: 'Daily' and 'Monthly'.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/cost-management/"
@@ -3535,6 +3613,9 @@
     "/providers/microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport": {
       "post": {
         "operationId": "GenerateBenefitUtilizationSummariesReport_GenerateByBillingProfile",
+        "tags": [
+          "BenefitUtilizationSummariesAsync"
+        ],
         "description": "Triggers generation of a benefit utilization summaries report for the provided billing account and billing profile.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/rest/api/cost-management/"
@@ -3605,6 +3686,9 @@
     "/providers/microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.CostManagement/generateReservationDetailsReport": {
       "post": {
         "operationId": "GenerateReservationDetailsReport_ByBillingProfileId",
+        "tags": [
+          "ReservedInstances"
+        ],
         "description": "Generates the reservations details report for provided date range asynchronously by billing profile. The Reservation usage details can be viewed by only certain enterprise roles by default. For more details on the roles see, https://docs.microsoft.com/en-us/azure/cost-management-billing/reservations/reservation-utilization#view-utilization-in-the-azure-portal-with-azure-rbac-access",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/costmanagement/"
@@ -3680,6 +3764,9 @@
     "/providers/microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/providers/Microsoft.CostManagement/pricesheets/default/download": {
       "post": {
         "operationId": "PriceSheet_DownloadByBillingProfile",
+        "tags": [
+          "PriceSheets"
+        ],
         "description": "Gets a URL to download the current month's pricesheet for a billing profile. The operation is supported for billing accounts with agreement type Microsoft Partner Agreement or Microsoft Customer Agreement.\n\nYou can use the new 2023-09-01 API version for billing periods January 2023 onwards. Azure Reserved Instance (RI) pricing is only available through the new version of the API.\n\nDue to Azure product growth, the Azure price sheet download experience in this preview version will be updated from a single csv/json file to a Zip file containing multiple csv/json files, each with max size of 75MB.",
         "parameters": [
           {
@@ -3744,6 +3831,9 @@
     "/providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries": {
       "get": {
         "operationId": "BenefitUtilizationSummaries_ListByBillingAccountId",
+        "tags": [
+          "BenefitUtilizationSummaries"
+        ],
         "description": "Lists savings plan utilization summaries for the enterprise agreement scope. Supported at grain values: 'Daily' and 'Monthly'.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/cost-management/"
@@ -4028,6 +4118,9 @@
     "/providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.CostManagement/costAllocationRules/checkNameAvailability": {
       "post": {
         "operationId": "CostAllocationRules_CheckNameAvailability",
+        "tags": [
+          "CostAllocationRules"
+        ],
         "description": "Checks availability and correctness of a name for a cost allocation rule",
         "parameters": [
           {
@@ -4074,6 +4167,9 @@
     "/providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport": {
       "post": {
         "operationId": "GenerateBenefitUtilizationSummariesReport_GenerateByBillingAccount",
+        "tags": [
+          "BenefitUtilizationSummariesAsync"
+        ],
         "description": "Triggers generation of a benefit utilization summaries report for the provided billing account. This API supports only enrollment accounts.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/rest/api/cost-management/"
@@ -4137,6 +4233,9 @@
     "/providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.CostManagement/generateReservationDetailsReport": {
       "post": {
         "operationId": "GenerateReservationDetailsReport_ByBillingAccountId",
+        "tags": [
+          "ReservedInstances"
+        ],
         "description": "Generates the reservations details report for provided date range asynchronously based on enrollment id. The Reservation usage details can be viewed only by certain enterprise roles. For more details on the roles see, https://docs.microsoft.com/en-us/azure/cost-management-billing/manage/understand-ea-roles#usage-and-costs-access-by-role",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/costmanagement/"
@@ -4205,6 +4304,9 @@
     "/providers/microsoft.BillingBenefits/savingsPlanOrders/{savingsPlanOrderId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries": {
       "get": {
         "operationId": "BenefitUtilizationSummaries_ListBySavingsPlanOrder",
+        "tags": [
+          "BenefitUtilizationSummaries"
+        ],
         "description": "Lists the savings plan utilization summaries for daily or monthly grain.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/cost-management/"
@@ -4288,6 +4390,9 @@
     "/providers/microsoft.BillingBenefits/savingsPlanOrders/{savingsPlanOrderId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport": {
       "post": {
         "operationId": "GenerateBenefitUtilizationSummariesReport_GenerateBySavingsPlanOrderId",
+        "tags": [
+          "BenefitUtilizationSummariesAsync"
+        ],
         "description": "Triggers generation of a benefit utilization summaries report for the provided savings plan order.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/rest/api/cost-management/"
@@ -4351,6 +4456,9 @@
     "/providers/microsoft.BillingBenefits/savingsPlanOrders/{savingsPlanOrderId}/savingsPlans/{savingsPlanId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries": {
       "get": {
         "operationId": "BenefitUtilizationSummaries_ListBySavingsPlanId",
+        "tags": [
+          "BenefitUtilizationSummaries"
+        ],
         "description": "Lists the savings plan utilization summaries for daily or monthly grain.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/en-us/rest/api/cost-management/"
@@ -4441,6 +4549,9 @@
     "/providers/microsoft.BillingBenefits/savingsPlanOrders/{savingsPlanOrderId}/savingsPlans/{savingsPlanId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport": {
       "post": {
         "operationId": "GenerateBenefitUtilizationSummariesReport_GenerateBySavingsPlanId",
+        "tags": [
+          "BenefitUtilizationSummariesAsync"
+        ],
         "description": "Triggers generation of a benefit utilization summaries report for the provided savings plan.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/rest/api/cost-management/"
@@ -4511,6 +4622,9 @@
     "/providers/microsoft.Capacity/reservationorders/{reservationOrderId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport": {
       "post": {
         "operationId": "GenerateBenefitUtilizationSummariesReport_GenerateByReservationOrderId",
+        "tags": [
+          "BenefitUtilizationSummariesAsync"
+        ],
         "description": "Triggers generation of a benefit utilization summaries report for the provided reservation order.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/rest/api/cost-management/"
@@ -4574,6 +4688,9 @@
     "/providers/microsoft.Capacity/reservationorders/{reservationOrderId}/reservations/{reservationId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport": {
       "post": {
         "operationId": "GenerateBenefitUtilizationSummariesReport_GenerateByReservationId",
+        "tags": [
+          "BenefitUtilizationSummariesAsync"
+        ],
         "description": "Triggers generation of a benefit utilization summaries report for the provided reservation.",
         "externalDocs": {
           "url": "https://docs.microsoft.com/rest/api/cost-management/"

@@ -58,6 +58,9 @@
       "name": "MachineNetworkProfile"
     },
     {
+      "name": "privateLinkScopes"
+    },
+    {
       "name": "licenseProfiles"
     },
     {
@@ -411,6 +414,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.HybridCompute/locations/{location}/privateLinkScopes/{privateLinkScopeId}": {
       "get": {
         "operationId": "PrivateLinkScopes_GetValidationDetails",
+        "tags": [
+          "privateLinkScopes"
+        ],
         "description": "Returns a Azure Arc PrivateLinkScope's validation details.",
         "parameters": [
           {
@@ -617,6 +623,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.HybridCompute/privateLinkScopes": {
       "get": {
         "operationId": "PrivateLinkScopes_List",
+        "tags": [
+          "privateLinkScopes"
+        ],
         "description": "Gets a list of all Azure Arc PrivateLinkScopes within a subscription.",
         "parameters": [
           {
@@ -3292,6 +3301,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/privateLinkScopes/current": {
       "get": {
         "operationId": "PrivateLinkScopes_GetValidationDetailsForMachine",
+        "tags": [
+          "privateLinkScopes"
+        ],
         "description": "Returns a Azure Arc PrivateLinkScope's validation details for a given machine.",
         "parameters": [
           {
@@ -3698,6 +3710,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/privateLinkScopes": {
       "get": {
         "operationId": "PrivateLinkScopes_ListByResourceGroup",
+        "tags": [
+          "privateLinkScopes"
+        ],
         "description": "Gets a list of Azure Arc PrivateLinkScopes within a resource group.",
         "parameters": [
           {
@@ -3737,6 +3752,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/privateLinkScopes/{scopeName}": {
       "get": {
         "operationId": "PrivateLinkScopes_Get",
+        "tags": [
+          "privateLinkScopes"
+        ],
         "description": "Returns a Azure Arc PrivateLinkScope.",
         "parameters": [
           {
@@ -3779,6 +3797,9 @@
       },
       "put": {
         "operationId": "PrivateLinkScopes_CreateOrUpdate",
+        "tags": [
+          "privateLinkScopes"
+        ],
         "description": "Creates (or updates) a Azure Arc PrivateLinkScope. Note: You cannot specify a different value for InstrumentationKey nor AppId in the Put operation.",
         "parameters": [
           {
@@ -3839,6 +3860,9 @@
       },
       "patch": {
         "operationId": "PrivateLinkScopes_UpdateTags",
+        "tags": [
+          "privateLinkScopes"
+        ],
         "description": "Updates an existing PrivateLinkScope's tags. To update other fields use the CreateOrUpdate method.",
         "parameters": [
           {
@@ -3890,6 +3914,9 @@
       },
       "delete": {
         "operationId": "PrivateLinkScopes_Delete",
+        "tags": [
+          "privateLinkScopes"
+        ],
         "description": "Deletes a Azure Arc PrivateLinkScope.",
         "parameters": [
           {

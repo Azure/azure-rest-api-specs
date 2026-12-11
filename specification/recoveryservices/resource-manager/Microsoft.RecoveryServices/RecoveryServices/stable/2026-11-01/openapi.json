@@ -55,6 +55,9 @@
       "name": "VaultExtendedInfoResources"
     },
     {
+      "name": "RecoveryServices"
+    },
+    {
       "name": "DeletedVaults"
     }
   ],
@@ -98,6 +101,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.RecoveryServices/locations/{location}/capabilities": {
       "post": {
         "operationId": "RecoveryServices_Capabilities",
+        "tags": [
+          "RecoveryServices"
+        ],
         "summary": "API to get details about capabilities provided by Microsoft.RecoveryServices RP",
         "description": "API to get details about capabilities provided by Microsoft.RecoveryServices RP",
         "parameters": [
@@ -402,6 +408,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/locations/{location}/checkNameAvailability": {
       "post": {
         "operationId": "RecoveryServices_CheckNameAvailability",
+        "tags": [
+          "RecoveryServices"
+        ],
         "summary": "API to check for resource name availability.\nA name is available if no other resource exists that has the same SubscriptionId, Resource Name and Type\nor if one or more such resources exist, each of these must be GC'd and their time of deletion be more than 24 Hours Ago",
         "description": "API to check for resource name availability.\nA name is available if no other resource exists that has the same SubscriptionId, Resource Name and Type\nor if one or more such resources exist, each of these must be GC'd and their time of deletion be more than 24 Hours Ago",
         "parameters": [
@@ -1088,6 +1097,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/operationStatus/{operationId}": {
       "get": {
         "operationId": "GetOperationStatus",
+        "tags": [
+          "Vaults"
+        ],
         "description": "Gets the operation status for a resource.",
         "parameters": [
           {

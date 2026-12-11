@@ -40,6 +40,9 @@
   },
   "tags": [
     {
+      "name": "Prediction"
+    },
+    {
       "name": "Operations"
     },
     {
@@ -56,6 +59,15 @@
     },
     {
       "name": "ResiliencyReviews"
+    },
+    {
+      "name": "Configurations"
+    },
+    {
+      "name": "GenerateRecommendations"
+    },
+    {
+      "name": "Suppressions"
     }
   ],
   "paths": {
@@ -476,6 +488,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/configurations": {
       "get": {
         "operationId": "Configurations_ListBySubscription",
+        "tags": [
+          "Configurations"
+        ],
         "summary": "Retrieve Azure Advisor configurations.",
         "description": "Retrieve Azure Advisor configurations and also retrieve configurations of contained resource groups.",
         "parameters": [
@@ -513,6 +528,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/configurations/{configurationName}": {
       "put": {
         "operationId": "Configurations_CreateInSubscription",
+        "tags": [
+          "Configurations"
+        ],
         "summary": "Create/Overwrite Azure Advisor configuration.",
         "description": "Create/Overwrite Azure Advisor configuration and also delete all configurations of contained resource groups.",
         "parameters": [
@@ -576,6 +594,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/generateRecommendations": {
       "post": {
         "operationId": "Recommendations_Generate",
+        "tags": [
+          "GenerateRecommendations"
+        ],
         "summary": "Initiates the recommendation generation or computation process for a subscription. This operation is asynchronous. The generated recommendations are stored in a cache in the Advisor service.",
         "description": "Initiates the recommendation generation or computation process for a subscription. This operation is asynchronous. The generated recommendations are stored in a cache in the Advisor service.",
         "parameters": [
@@ -618,6 +639,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/generateRecommendations/{operationId}": {
       "get": {
         "operationId": "Recommendations_GetGenerateStatus",
+        "tags": [
+          "GenerateRecommendations"
+        ],
         "summary": "Retrieves the status of the recommendation computation or generation process. Invoke this API after calling the generation recommendation. The URI of this API is returned in the Location field of the response header.",
         "description": "Retrieves the status of the recommendation computation or generation process. Invoke this API after calling the generation recommendation. The URI of this API is returned in the Location field of the response header.",
         "parameters": [
@@ -667,6 +691,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/predict": {
       "post": {
         "operationId": "Predict",
+        "tags": [
+          "Prediction"
+        ],
         "description": "Predicts a recommendation.",
         "parameters": [
           {
@@ -929,6 +956,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/suppressions": {
       "get": {
         "operationId": "Suppressions_List",
+        "tags": [
+          "Suppressions"
+        ],
         "description": "Retrieves the list of snoozed or dismissed suppressions for a subscription. The snoozed or dismissed attribute of a recommendation is referred to as a suppression.",
         "parameters": [
           {
@@ -980,6 +1010,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Advisor/configurations": {
       "get": {
         "operationId": "Configurations_ListByResourceGroup",
+        "tags": [
+          "Configurations"
+        ],
         "summary": "Retrieve Azure Advisor configurations.",
         "description": "Retrieve Azure Advisor configurations.",
         "parameters": [
@@ -1024,6 +1057,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Advisor/configurations/{configurationName}": {
       "put": {
         "operationId": "Configurations_CreateInResourceGroup",
+        "tags": [
+          "Configurations"
+        ],
         "summary": "Create/Overwrite Azure Advisor configuration.",
         "description": "Create/Overwrite Azure Advisor configuration.",
         "parameters": [

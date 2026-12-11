@@ -33,11 +33,12 @@ model NodeType is Azure.ResourceManager.ProxyResource<NodeTypeProperties> {
   sku?: NodeTypeSku;
 }
 
-@armResourceOperations
+@armResourceOperations(#{ omitTags: true })
 interface NodeTypes {
   /**
    * Get a Service Fabric node type of a given managed cluster.
    */
+  @tag("NodeTypes")
   get is ArmResourceRead<NodeType>;
 
   /**
@@ -45,6 +46,7 @@ interface NodeTypes {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Day 0 Property"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "Day 0 Property"
+  @tag("NodeTypes")
   createOrUpdate is ArmResourceCreateOrUpdateAsync<
     NodeType,
     Response =
@@ -58,6 +60,7 @@ interface NodeTypes {
   /**
    * Update the configuration of a node type of a given managed cluster, only updating tags or capacity.
    */
+  @tag("NodeTypes")
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     NodeType,
@@ -68,6 +71,7 @@ interface NodeTypes {
   /**
    * Delete a Service Fabric node type of a given managed cluster.
    */
+  @tag("NodeTypes")
   delete is ArmResourceDeleteWithoutOkAsync<
     NodeType,
     LroHeaders = ArmCombinedLroHeaders
@@ -76,11 +80,13 @@ interface NodeTypes {
   /**
    * Gets all Node types of the specified managed cluster.
    */
+  @tag("NodeTypes")
   listByManagedClusters is ArmResourceListByParent<NodeType>;
 
   /**
    * Deallocates one or more nodes on the node type. It will disable the fabric nodes, trigger a shutdown on the VMs and release them from the cluster.
    */
+  @tag("NodeTypes")
   deallocate is ArmResourceActionAsync<
     NodeType,
     NodeTypeActionParameters,
@@ -91,6 +97,7 @@ interface NodeTypes {
   /**
    * Deletes one or more nodes on the node type. It will disable the fabric nodes, trigger a delete on the VMs and removes the state from the cluster.
    */
+  @tag("NodeTypes")
   deleteNode is ArmResourceActionAsync<
     NodeType,
     NodeTypeActionParameters,
@@ -101,6 +108,7 @@ interface NodeTypes {
   /**
    * Redeploys one or more nodes on the node type. It will disable the fabric nodes, trigger a shut down on the VMs, move them to a new node, and power them back on.
    */
+  @tag("NodeTypes")
   redeploy is ArmResourceActionAsync<
     NodeType,
     NodeTypeActionParameters,
@@ -111,6 +119,7 @@ interface NodeTypes {
   /**
    * Reimages one or more nodes on the node type. It will disable the fabric nodes, trigger a reimage on the VMs and activate the nodes back again.
    */
+  @tag("NodeTypes")
   reimage is ArmResourceActionAsync<
     NodeType,
     NodeTypeActionParameters,
@@ -121,6 +130,7 @@ interface NodeTypes {
   /**
    * Reimages a single node on the node type, including its OS disk and all data disks.
    */
+  @tag("NodeTypes")
   @added(Versions.v2026_09_01_preview)
   reimageAllDisks is ArmResourceActionAsync<
     NodeType,
@@ -132,6 +142,7 @@ interface NodeTypes {
   /**
    * Restarts one or more nodes on the node type. It will disable the fabric nodes, trigger a restart on the VMs and activate the nodes back again.
    */
+  @tag("NodeTypes")
   restart is ArmResourceActionAsync<
     NodeType,
     NodeTypeActionParameters,
@@ -142,6 +153,7 @@ interface NodeTypes {
   /**
    * Starts one or more nodes on the node type. It will trigger an allocation of the fabric node if needed and activate them.
    */
+  @tag("NodeTypes")
   start is ArmResourceActionAsync<
     NodeType,
     NodeTypeActionParameters,

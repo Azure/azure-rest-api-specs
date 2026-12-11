@@ -64,6 +64,9 @@
       "name": "PolicySetDefinitionVersions"
     },
     {
+      "name": "PolicyTokens"
+    },
+    {
       "name": "Variables"
     },
     {
@@ -882,6 +885,9 @@
     "/providers/Microsoft.Authorization/listPolicyDefinitionVersions": {
       "post": {
         "operationId": "PolicyDefinitionVersions_ListAllBuiltins",
+        "tags": [
+          "PolicyDefinitionVersions"
+        ],
         "summary": "Lists all built-in policy definition versions.",
         "description": "This operation lists all the built-in policy definition versions for all built-in policy definitions.",
         "parameters": [
@@ -913,6 +919,9 @@
     "/providers/Microsoft.Authorization/listPolicySetDefinitionVersions": {
       "post": {
         "operationId": "PolicySetDefinitionVersions_ListAllBuiltins",
+        "tags": [
+          "PolicySetDefinitionVersions"
+        ],
         "summary": "Lists all built-in policy set definition versions.",
         "description": "This operation lists all the built-in policy set definition versions for all built-in policy set definitions.",
         "parameters": [
@@ -1366,6 +1375,9 @@
     "/providers/Microsoft.Management/managementGroups/{managementGroupName}/providers/Microsoft.Authorization/acquirePolicyToken": {
       "post": {
         "operationId": "PolicyTokens_AcquireAtManagementGroup",
+        "tags": [
+          "PolicyTokens"
+        ],
         "summary": "Acquires a policy token at management group level.",
         "description": "This operation acquires a policy token in the given management group for the given request body.",
         "parameters": [
@@ -1409,6 +1421,9 @@
     "/providers/Microsoft.Management/managementGroups/{managementGroupName}/providers/Microsoft.Authorization/listPolicyDefinitionVersions": {
       "post": {
         "operationId": "PolicyDefinitionVersions_ListAllAtManagementGroup",
+        "tags": [
+          "PolicyDefinitionVersions"
+        ],
         "summary": "Lists all policy definition versions at management group scope.",
         "description": "This operation lists all the policy definition versions for all policy definitions at the management group scope.",
         "parameters": [
@@ -1443,6 +1458,9 @@
     "/providers/Microsoft.Management/managementGroups/{managementGroupName}/providers/Microsoft.Authorization/listPolicySetDefinitionVersions": {
       "post": {
         "operationId": "PolicySetDefinitionVersions_ListAllAtManagementGroup",
+        "tags": [
+          "PolicySetDefinitionVersions"
+        ],
         "summary": "Lists all policy set definition versions at management group scope.",
         "description": "This operation lists all the policy set definition versions for all policy set definitions at the management group scope.",
         "parameters": [
@@ -2991,6 +3009,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/acquirePolicyToken": {
       "post": {
         "operationId": "PolicyTokens_Acquire",
+        "tags": [
+          "PolicyTokens"
+        ],
         "summary": "Acquires a policy token.",
         "description": "This operation acquires a policy token in the given subscription for the given request body.",
         "parameters": [
@@ -3034,6 +3055,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/listPolicyDefinitionVersions": {
       "post": {
         "operationId": "PolicyDefinitionVersions_ListAll",
+        "tags": [
+          "PolicyDefinitionVersions"
+        ],
         "summary": "Lists all policy definition versions within a subscription.",
         "description": "This operation lists all the policy definition versions for all policy definitions within a subscription.",
         "parameters": [
@@ -3068,6 +3092,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/listPolicySetDefinitionVersions": {
       "post": {
         "operationId": "PolicySetDefinitionVersions_ListAll",
+        "tags": [
+          "PolicySetDefinitionVersions"
+        ],
         "summary": "Lists all policy set definition versions within a subscription.",
         "description": "This operation lists all the policy set definition versions for all policy set definitions within a subscription.",
         "parameters": [

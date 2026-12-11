@@ -13,6 +13,7 @@ using TypeSpec.Versioning;
 namespace Microsoft.Advisor;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Configurations")
 interface ConfigurationsOperationGroup {
   /**
    * Retrieve Azure Advisor configurations and also retrieve configurations of contained resource groups.
@@ -106,6 +107,7 @@ interface ConfigurationsOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("GenerateRecommendations")
 interface RecommendationsOperationGroup {
   /**
    * Initiates the recommendation generation or computation process for a subscription. This operation is asynchronous. The generated recommendations are stored in a cache in the Advisor service.
@@ -150,6 +152,7 @@ interface RecommendationsOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Suppressions")
 interface SuppressionsOperationGroup {
   /**
    * Retrieves the list of snoozed or dismissed suppressions for a subscription. The snoozed or dismissed attribute of a recommendation is referred to as a suppression.
@@ -184,6 +187,7 @@ interface SuppressionsOperationGroup {
  */
 #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Prediction")
 @autoRoute
 op predict is ArmProviderActionSync<
   Request = PredictionRequest,
@@ -194,6 +198,7 @@ op predict is ArmProviderActionSync<
 >;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("assessmentTypes")
 interface AssessmentTypesOperationGroup {
   /**
    * Get list of Azure Advisor assessment types.
@@ -212,6 +217,7 @@ interface AssessmentTypesOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("workloads")
 interface WorkloadsOperationGroup {
   /**
    * Get list of Workloads.
