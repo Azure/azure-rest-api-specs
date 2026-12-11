@@ -77,7 +77,7 @@ model ManagedComputeCapacityListParameters {
   location?: string;
 
   /**
-   * Optional managed compute reservation ARM resource ID. When provided, returns only the free
+   * Optional managed compute capacity reservation ARM resource ID. When provided, returns only the free
    * capacity held by that reservation, for its accelerator type and scope. Cannot be combined
    * with `deploymentId` or `location`; `acceleratorType`, if set, must match the reservation, and
    * `offer` must be empty or match its SKU. Conflicting filters return `400 InvalidCapacityFilter`;
@@ -92,7 +92,7 @@ model ManagedComputeCapacityListParameters {
   @query("reservationId")
   reservationId?: Azure.Core.armResourceIdentifier<[
     {
-      type: "Microsoft.CognitiveServices/managedComputeReservations";
+      type: "Microsoft.CognitiveServices/managedComputeCapacityReservations";
     }
   ]>;
 }

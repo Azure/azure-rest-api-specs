@@ -1,6 +1,6 @@
 {
-  "operationId": "ManagedComputeReservations_Get",
-  "title": "Get a managed compute reservation after create completes while waiting for capacity",
+  "operationId": "ManagedComputeCapacityReservations_Get",
+  "title": "Get a managed compute capacity reservation whose request expired",
   "parameters": {
     "api-version": "2027-02-15-preview",
     "subscriptionId": "00000000-0000-0000-0000-000000000000",
@@ -10,9 +10,9 @@
   "responses": {
     "200": {
       "body": {
-        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/managedComputeReservations/h100-eu-pending",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/managedComputeCapacityReservations/h100-eu-pending",
         "name": "h100-eu-pending",
-        "type": "Microsoft.CognitiveServices/managedComputeReservations",
+        "type": "Microsoft.CognitiveServices/managedComputeCapacityReservations",
         "location": "westeurope",
         "sku": {
           "name": "DataZoneManagedCompute",
@@ -23,11 +23,11 @@
           "requestExpiresAt": "2026-12-10T16:00:00Z",
           "usedCapacity": 0,
           "availableCapacity": 0,
-          "provisioningState": "Requested",
+          "provisioningState": "Failed",
           "provisioningDetails": {
-            "code": "ReservationCapacityRequested",
-            "message": "Matching accelerator capacity is not currently available. The request is retained until capacity is assigned or requestExpiresAt is reached.",
-            "lastOperationTimestamp": "2026-12-03T16:01:00Z"
+            "code": "ReservationRequestExpired",
+            "message": "Matching accelerator capacity was not assigned before requestExpiresAt. Create a new request if capacity is still needed.",
+            "lastOperationTimestamp": "2026-12-10T16:00:00Z"
           },
           "deploymentTypeProperties": {
             "acceleratorType": "H100_80GB",

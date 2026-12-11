@@ -14,32 +14,32 @@ using TypeSpec.Versioning;
 namespace Microsoft.CognitiveServices;
 
 /**
- * A managed compute reservation that holds dedicated accelerator capacity for managed compute
+ * A managed compute capacity reservation that holds dedicated accelerator capacity for managed compute
  * deployments in a subscription.
  */
 @added(Versions.v2027_02_15_preview)
-model ManagedComputeReservation is TrackedResource<
-  ManagedComputeReservationProperties,
+model ManagedComputeCapacityReservation is TrackedResource<
+  ManagedComputeCapacityReservationProperties,
   PropertiesOptional = false
 > {
   ...ResourceNameParameter<
-    Resource = ManagedComputeReservation,
+    Resource = ManagedComputeCapacityReservation,
     KeyName = "reservationName",
-    SegmentName = "managedComputeReservations",
+    SegmentName = "managedComputeCapacityReservations",
     NamePattern = "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$"
   >;
 
   /** The reservation SKU. */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "Reservations need a dedicated SKU with a create-only name and a required positive capacity; the shared Sku model allows neither."
-  sku: ManagedComputeReservationSku;
+  sku: ManagedComputeCapacityReservationSku;
 }
 
-/** The SKU of a managed compute reservation. */
+/** The SKU of a managed compute capacity reservation. */
 @added(Versions.v2027_02_15_preview)
-model ManagedComputeReservationSku {
+model ManagedComputeCapacityReservationSku {
   /** The managed compute offer of the reservation. Immutable after creation. */
   @visibility(Lifecycle.Read, Lifecycle.Create)
-  name: ManagedComputeReservationSkuName;
+  name: ManagedComputeCapacityReservationSkuName;
 
   /**
    * The number of accelerators (GPUs) to hold. While the reservation is `Requested`, this is the
@@ -52,7 +52,7 @@ model ManagedComputeReservationSku {
 
 /** The managed compute offer of a reservation. */
 @added(Versions.v2027_02_15_preview)
-union ManagedComputeReservationSkuName {
+union ManagedComputeCapacityReservationSkuName {
   string,
 
   /** Capacity may be placed in any eligible region. */
@@ -62,9 +62,9 @@ union ManagedComputeReservationSkuName {
   DataZoneManagedCompute: "DataZoneManagedCompute",
 }
 
-/** Properties of a managed compute reservation. */
+/** Properties of a managed compute capacity reservation. */
 @added(Versions.v2027_02_15_preview)
-model ManagedComputeReservationProperties {
+model ManagedComputeCapacityReservationProperties {
   /**
    * The reservation scope: `""` (empty) for `GlobalManagedCompute`, or the data zone (`US` or
    * `EU`) for `DataZoneManagedCompute`. Required on create; immutable after creation.
@@ -107,35 +107,35 @@ model ManagedComputeReservationProperties {
    * reached.
    */
   @visibility(Lifecycle.Read)
-  provisioningState?: ManagedComputeReservationProvisioningState;
+  provisioningState?: ManagedComputeCapacityReservationProvisioningState;
 
   /** Details about the latest provisioning operation on the reservation. */
   @visibility(Lifecycle.Read)
-  provisioningDetails?: ManagedComputeReservationProvisioningDetails;
+  provisioningDetails?: ManagedComputeCapacityReservationProvisioningDetails;
 
   /** Deployment type specific properties of the reservation. */
-  deploymentTypeProperties: ManagedComputeReservationDeploymentTypeProperties;
+  deploymentTypeProperties: ManagedComputeCapacityReservationDeploymentTypeProperties;
 }
 
-/** Deployment type specific properties of a managed compute reservation. */
+/** Deployment type specific properties of a managed compute capacity reservation. */
 @added(Versions.v2027_02_15_preview)
-model ManagedComputeReservationDeploymentTypeProperties {
+model ManagedComputeCapacityReservationDeploymentTypeProperties {
   /** The accelerator type to hold, for example `H100_80GB`. Immutable after creation. */
   @visibility(Lifecycle.Read, Lifecycle.Create)
   acceleratorType: string;
 
   /** How held accelerators are allocated. Immutable after creation. */
   @visibility(Lifecycle.Read, Lifecycle.Create)
-  capacityAllocation: ManagedComputeReservationCapacityAllocation;
+  capacityAllocation: ManagedComputeCapacityReservationCapacityAllocation;
 
   /** The managed compute deployments attached to the reservation. */
   @visibility(Lifecycle.Read)
-  attachedDeployments?: ManagedComputeReservationAttachedDeployments;
+  attachedDeployments?: ManagedComputeCapacityReservationAttachedDeployments;
 }
 
-/** How held accelerators are allocated for a managed compute reservation. */
+/** How held accelerators are allocated for a managed compute capacity reservation. */
 @added(Versions.v2027_02_15_preview)
-union ManagedComputeReservationCapacityAllocation {
+union ManagedComputeCapacityReservationCapacityAllocation {
   string,
 
   /** All held accelerators are allocated in a single dedicated cluster. */
@@ -145,9 +145,9 @@ union ManagedComputeReservationCapacityAllocation {
   Flexible: "Flexible",
 }
 
-/** The provisioning state of a managed compute reservation. */
+/** The provisioning state of a managed compute capacity reservation. */
 @added(Versions.v2027_02_15_preview)
-union ManagedComputeReservationProvisioningState {
+union ManagedComputeCapacityReservationProvisioningState {
   string,
   ResourceProvisioningState,
 
@@ -167,9 +167,9 @@ union ManagedComputeReservationProvisioningState {
   Deleting: "Deleting",
 }
 
-/** Details about the latest provisioning operation on a managed compute reservation. */
+/** Details about the latest provisioning operation on a managed compute capacity reservation. */
 @added(Versions.v2027_02_15_preview)
-model ManagedComputeReservationProvisioningDetails {
+model ManagedComputeCapacityReservationProvisioningDetails {
   /** A machine-readable code describing the provisioning status. */
   code?: string;
 
@@ -182,18 +182,18 @@ model ManagedComputeReservationProvisioningDetails {
 
 /** The managed compute deployments attached to a reservation. */
 @added(Versions.v2027_02_15_preview)
-model ManagedComputeReservationAttachedDeployments {
+model ManagedComputeCapacityReservationAttachedDeployments {
   /** The number of attached deployments. */
   count: int32;
 
   /** The attached deployments. Returned on single-resource reads. */
   @identifiers(#["deploymentId"])
-  value?: ManagedComputeReservationAttachedDeployment[];
+  value?: ManagedComputeCapacityReservationAttachedDeployment[];
 }
 
 /** A managed compute deployment attached to a reservation. */
 @added(Versions.v2027_02_15_preview)
-model ManagedComputeReservationAttachedDeployment {
+model ManagedComputeCapacityReservationAttachedDeployment {
   /** The ARM resource ID of the deployment. */
   deploymentId: string;
 
@@ -210,28 +210,28 @@ model ManagedComputeReservationAttachedDeployment {
   instanceCount?: int32;
 }
 
-/** The patch model for a managed compute reservation. */
+/** The patch model for a managed compute capacity reservation. */
 @added(Versions.v2027_02_15_preview)
-model ManagedComputeReservationUpdate {
+model ManagedComputeCapacityReservationUpdate {
   ...Azure.ResourceManager.Foundations.ArmTagsProperty;
 
   /**
    * The reservation SKU update. Only `capacity` can be changed; omit `sku` for a tags-only update.
    */
-  sku?: ManagedComputeReservationSkuUpdate;
+  sku?: ManagedComputeCapacityReservationSkuUpdate;
 }
 
-/** The SKU update for a managed compute reservation. */
+/** The SKU update for a managed compute capacity reservation. */
 @added(Versions.v2027_02_15_preview)
-model ManagedComputeReservationSkuUpdate {
+model ManagedComputeCapacityReservationSkuUpdate {
   /** The new number of accelerators to hold. */
   @minValue(1)
   capacity: int32;
 }
 
-/** Optional parameters for deleting a managed compute reservation. */
+/** Optional parameters for deleting a managed compute capacity reservation. */
 @added(Versions.v2027_02_15_preview)
-model ManagedComputeReservationDeleteParameters {
+model ManagedComputeCapacityReservationDeleteParameters {
   /**
    * When `true`, attached deployments are detached and kept as standalone pay-as-you-go
    * deployments, and only unused capacity and quota are released. If the service cannot safely
@@ -245,48 +245,48 @@ model ManagedComputeReservationDeleteParameters {
 
 @added(Versions.v2027_02_15_preview)
 @armResourceOperations
-interface ManagedComputeReservations {
+interface ManagedComputeCapacityReservations {
   /**
-   * Gets the specified managed compute reservation.
+   * Gets the specified managed compute capacity reservation.
    */
-  get is ArmResourceRead<ManagedComputeReservation>;
+  get is ArmResourceRead<ManagedComputeCapacityReservation>;
 
   /**
-   * Creates or replaces a managed compute reservation. Creation is a long-running operation that
+   * Creates or replaces a managed compute capacity reservation. Creation is a long-running operation that
    * returns `201 Created` with an `Azure-AsyncOperation` header. If matching capacity is
    * unavailable, the asynchronous operation reaches `Succeeded` once the request is durably
    * recorded, and the final resource has `provisioningState` set to `Requested`; capacity
    * fulfillment is then tracked through the resource's `provisioningState`, not the operation.
    */
-  createOrUpdate is ArmResourceCreateOrReplaceAsync<ManagedComputeReservation>;
+  createOrUpdate is ArmResourceCreateOrReplaceAsync<ManagedComputeCapacityReservation>;
 
   /**
-   * Updates the tags or capacity of the specified managed compute reservation. If the additional
+   * Updates the tags or capacity of the specified managed compute capacity reservation. If the additional
    * capacity for a grow is unavailable, the operation fails with
    * `409 ReservationResizeCapacityUnavailable` and the reservation remains unchanged. Shrinking
    * below `usedCapacity` fails with `409 ReservationInUse`.
    */
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
-    ManagedComputeReservation,
+    ManagedComputeCapacityReservation,
     LroHeaders = ArmLroLocationHeader<
       Azure.Core.StatusMonitorPollingOptions<ArmOperationStatus>,
-      ManagedComputeReservation,
+      ManagedComputeCapacityReservation,
       string
     > &
       Azure.Core.Foundations.RetryAfterHeader &
       ArmAsyncOperationHeader,
-    PatchModel = ManagedComputeReservationUpdate
+    PatchModel = ManagedComputeCapacityReservationUpdate
   >;
 
   /**
-   * Deletes the specified managed compute reservation and releases its held capacity. Deleting a
+   * Deletes the specified managed compute capacity reservation and releases its held capacity. Deleting a
    * `Requested` reservation removes its pending request.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "Reservation delete can complete synchronously with 200 OK, or asynchronously with 202 Accepted and LRO headers."
   delete is ArmResourceDeleteWithoutOkAsync<
-    ManagedComputeReservation,
-    Parameters = ManagedComputeReservationDeleteParameters,
+    ManagedComputeCapacityReservation,
+    Parameters = ManagedComputeCapacityReservationDeleteParameters,
     LroHeaders = ArmCombinedLroHeaders<ArmOperationStatus, void> &
       Azure.Core.Foundations.RetryAfterHeader,
     Response =
@@ -300,29 +300,29 @@ interface ManagedComputeReservations {
   >;
 
   /**
-   * Lists the managed compute reservations in a resource group.
+   * Lists the managed compute capacity reservations in a resource group.
    */
-  listByResourceGroup is ArmResourceListByParent<ManagedComputeReservation>;
+  listByResourceGroup is ArmResourceListByParent<ManagedComputeCapacityReservation>;
 
   /**
-   * Lists the managed compute reservations in a subscription.
+   * Lists the managed compute capacity reservations in a subscription.
    */
-  listBySubscription is ArmListBySubscription<ManagedComputeReservation>;
+  listBySubscription is ArmListBySubscription<ManagedComputeCapacityReservation>;
 }
 
 @@doc(
-  ManagedComputeReservation.name,
-  "The name of the managed compute reservation."
+  ManagedComputeCapacityReservation.name,
+  "The name of the managed compute capacity reservation."
 );
 @@doc(
-  ManagedComputeReservation.properties,
-  "Properties of the managed compute reservation."
+  ManagedComputeCapacityReservation.properties,
+  "Properties of the managed compute capacity reservation."
 );
 @@doc(
-  ManagedComputeReservations.createOrUpdate::parameters.resource,
-  "The managed compute reservation to create or replace."
+  ManagedComputeCapacityReservations.createOrUpdate::parameters.resource,
+  "The managed compute capacity reservation to create or replace."
 );
 @@doc(
-  ManagedComputeReservations.update::parameters.properties,
-  "The managed compute reservation patch properties."
+  ManagedComputeCapacityReservations.update::parameters.properties,
+  "The managed compute capacity reservation patch properties."
 );
