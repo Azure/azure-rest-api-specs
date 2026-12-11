@@ -122,6 +122,7 @@ interface Runbooks {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: replacing runbook draft content uses the existing draft/content PUT path."
   @tag("RunbookDraft")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/runbookdraftoperations")
   @put
@@ -256,6 +257,7 @@ interface Runbooks {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: creating a runbook test job uses the existing draft/testJob PUT path."
   @tag("TestJob")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/testjoboperations")
   @put
@@ -279,6 +281,7 @@ interface Runbooks {
   /**
    * Resume the test job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published test job resume operation returns HTTP 200 without a response body."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("TestJob")
   @action("draft/testJob/resume")
@@ -288,6 +291,7 @@ interface Runbooks {
   /**
    * Stop the test job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published test job stop operation returns HTTP 200 without a response body."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("TestJob")
   @action("draft/testJob/stop")
@@ -297,6 +301,7 @@ interface Runbooks {
   /**
    * Suspend the test job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published test job suspend operation returns HTTP 200 without a response body."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("TestJob")
   @action("draft/testJob/suspend")

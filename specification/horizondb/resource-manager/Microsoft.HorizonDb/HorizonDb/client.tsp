@@ -222,6 +222,21 @@ using Azure.ClientGenerator.Core;
   "csharp"
 );
 @@clientName(
+  Microsoft.HorizonDb.MicrosoftEntraAdministratorPropertiesForAdd,
+  "MicrosoftEntraAdministratorContentProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.HorizonDb.LogFiles.listDownloadUrls,
+  "getDownloadUri",
+  "csharp"
+);
+@@clientName(
+  Microsoft.HorizonDb.Authentications.list,
+  "getHorizonDBAuthentications",
+  "csharp"
+);
+@@clientName(
   Microsoft.HorizonDb.NodeProperties,
   "HorizonDBNodeProperties",
   "csharp"
@@ -579,6 +594,16 @@ using Azure.ClientGenerator.Core;
 @@alternateType(
   Microsoft.HorizonDb.ChangeDataCaptureDestination.eTag,
   Azure.Core.eTag,
+  "csharp"
+);
+@@alternateType(
+  Microsoft.HorizonDb.ChangeDataCaptureDestinationIfMatchParameter.ifMatch,
+  Azure.Core.eTag,
+  "csharp"
+);
+@@alternateType(
+  Microsoft.HorizonDb.ClusterProperties.creationSourceClusterLocation,
+  Azure.Core.azureLocation,
   "csharp"
 );
 @@alternateType(
