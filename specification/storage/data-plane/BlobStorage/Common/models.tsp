@@ -3049,6 +3049,43 @@ alias FileRequestIntentParameter = {
   fileRequestIntent?: FileShareTokenIntent;
 };
 
+/** Optional priority for a request to the Blob service. */
+alias RequestPriorityParameter = {
+  /**
+   * Specifies the request priority from 0 through 7. Priority 0 is the
+   * highest priority, 3 is the default priority, and 7 is the lowest priority.
+   * Integers outside this range do not cause the request to fail; the service uses
+   * priority 3 instead.
+   */
+  @header("x-ms-request-priority")
+  requestPriority?: int32;
+};
+
+/** The priority applied by the Blob service to a request. */
+alias RequestPriorityResponseHeader = {
+  /**
+   * Reports the effective request priority from 0 through 7. Priority 0 is the
+   * highest priority, 3 is the default priority, and 7 is the lowest priority.
+   */
+  @header("x-ms-request-priority")
+  @minValue(0)
+  @maxValue(7)
+  effectiveRequestPriority: int32;
+};
+
+/** The priority applied by the Blob service to a request. (Internal) */
+alias RequestPriorityResponseHeaderPrivate = {
+  /**
+   * Reports the effective request priority from 0 through 7. Priority 0 is the
+   * highest priority, 3 is the default priority, and 7 is the lowest priority.
+   */
+  @access(Access.internal)
+  @header("x-ms-request-priority")
+  @minValue(0)
+  @maxValue(7)
+  effectiveRequestPriority: int32;
+};
+
 alias ClientRequestIdHeader = {
   /** An opaque, globally-unique, client-generated string identifier for the request. */
   @access(Access.internal)

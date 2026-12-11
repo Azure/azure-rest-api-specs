@@ -407,6 +407,7 @@ interface PageBlobClient extends Storage.Blob.PageBlob {}
 
 @@alternateType(BlobProperties.contentLength, uint64, "rust");
 @@alternateType(BlobContentLengthRequired.size, uint64, "rust");
+@@alternateType(RequestPriorityParameter.requestPriority, uint32, "rust");
 @@alternateType(
   BlobMetadata,
   {
