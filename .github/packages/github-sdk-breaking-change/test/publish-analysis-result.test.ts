@@ -77,7 +77,7 @@ describe("buildAnalysisReport", () => {
       expect(report).not.toContain("model-change");
       expect(report).not.toContain("Model changed");
       expect(report).toContain("| property-change | Property changed | spec change |  |");
-      expect(report).not.toContain("No SDK breaking changes detected.");
+      expect(report).not.toContain("No SDK breaking changes or No unsuppressed breaking changes.");
       expect(result.projects).toEqual(analysisResult.projects);
     },
   );
@@ -90,7 +90,9 @@ describe("buildAnalysisReport", () => {
 
     const { report } = await buildAnalysisReport(resultFilePath);
 
-    expect(report).toContain("| - | No SDK breaking changes detected. | - | - |");
+    expect(report).toContain(
+      "| - | No SDK breaking changes or No unsuppressed breaking changes. | - | - |",
+    );
     expect(report).not.toContain("Model changed");
     expect(report).not.toContain("Property changed");
   });
@@ -116,7 +118,7 @@ describe("buildAnalysisReport", () => {
 
       expect(result.projects).toEqual(analysisResult.projects);
       expect(report).toContain(`Analysis skipped or failed. Analysis status: ${analysisStatus}`);
-      expect(report).not.toContain("No SDK breaking changes detected.");
+      expect(report).not.toContain("No SDK breaking changes or No unsuppressed breaking changes.");
       expect(report).not.toContain("| ID | Breaking change | Category | Suggested fix |");
     },
   );
@@ -131,7 +133,9 @@ describe("buildAnalysisReport", () => {
     const { report } = await buildAnalysisReport(resultFilePath);
 
     expect(report).toContain("| ID | Breaking change | Category | Suggested fix |");
-    expect(report).toContain("| - | No SDK breaking changes detected. | - | - |");
+    expect(report).toContain(
+      "| - | No SDK breaking changes or No unsuppressed breaking changes. | - | - |",
+    );
     expect(report).not.toContain("Analysis skipped or failed.");
   });
 
