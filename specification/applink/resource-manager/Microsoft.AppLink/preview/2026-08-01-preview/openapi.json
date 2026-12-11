@@ -248,7 +248,9 @@
             "description": "The name of the AppLink",
             "required": true,
             "type": "string",
-            "pattern": "^[a-zA-Z0-9-]{3,24}$"
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-zA-Z0-9-]{1,63}$"
           }
         ],
         "responses": {
@@ -293,7 +295,9 @@
             "description": "The name of the AppLink",
             "required": true,
             "type": "string",
-            "pattern": "^[a-zA-Z0-9-]{3,24}$"
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-zA-Z0-9-]{1,63}$"
           },
           {
             "name": "resource",
@@ -339,6 +343,12 @@
         "x-ms-examples": {
           "AppLinks_CreateOrUpdate": {
             "$ref": "./examples/AppLinks_CreateOrUpdate.json"
+          },
+          "AppLinks_CreateOrUpdate with 1-character name": {
+            "$ref": "./examples/AppLinks_CreateOrUpdate_1CharacterName.json"
+          },
+          "AppLinks_CreateOrUpdate with 63-character name": {
+            "$ref": "./examples/AppLinks_CreateOrUpdate_63CharacterName.json"
           }
         },
         "x-ms-long-running-operation-options": {
@@ -368,7 +378,9 @@
             "description": "The name of the AppLink",
             "required": true,
             "type": "string",
-            "pattern": "^[a-zA-Z0-9-]{3,24}$"
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-zA-Z0-9-]{1,63}$"
           },
           {
             "name": "properties",
@@ -444,7 +456,9 @@
             "description": "The name of the AppLink",
             "required": true,
             "type": "string",
-            "pattern": "^[a-zA-Z0-9-]{3,24}$"
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-zA-Z0-9-]{1,63}$"
           }
         ],
         "responses": {
@@ -506,7 +520,9 @@
             "description": "The name of the AppLink",
             "required": true,
             "type": "string",
-            "pattern": "^[a-zA-Z0-9-]{3,24}$"
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-zA-Z0-9-]{1,63}$"
           }
         ],
         "responses": {
@@ -556,7 +572,9 @@
             "description": "The name of the AppLink",
             "required": true,
             "type": "string",
-            "pattern": "^[a-zA-Z0-9-]{3,24}$"
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-zA-Z0-9-]{1,63}$"
           },
           {
             "name": "appLinkMemberName",
@@ -564,7 +582,9 @@
             "description": "The name of the AppLinkMember",
             "required": true,
             "type": "string",
-            "pattern": "^[a-zA-Z0-9-]{3,24}$"
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-zA-Z0-9-]{1,63}$"
           }
         ],
         "responses": {
@@ -609,7 +629,9 @@
             "description": "The name of the AppLink",
             "required": true,
             "type": "string",
-            "pattern": "^[a-zA-Z0-9-]{3,24}$"
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-zA-Z0-9-]{1,63}$"
           },
           {
             "name": "appLinkMemberName",
@@ -617,7 +639,9 @@
             "description": "The name of the AppLinkMember",
             "required": true,
             "type": "string",
-            "pattern": "^[a-zA-Z0-9-]{3,24}$"
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-zA-Z0-9-]{1,63}$"
           },
           {
             "name": "resource",
@@ -663,6 +687,12 @@
         "x-ms-examples": {
           "AppLinkMembers_CreateOrUpdate": {
             "$ref": "./examples/AppLinkMembers_CreateOrUpdate.json"
+          },
+          "AppLinkMembers_CreateOrUpdate with 1-character names": {
+            "$ref": "./examples/AppLinkMembers_CreateOrUpdate_1CharacterName.json"
+          },
+          "AppLinkMembers_CreateOrUpdate with 63-character names": {
+            "$ref": "./examples/AppLinkMembers_CreateOrUpdate_63CharacterName.json"
           }
         },
         "x-ms-long-running-operation-options": {
@@ -692,7 +722,9 @@
             "description": "The name of the AppLink",
             "required": true,
             "type": "string",
-            "pattern": "^[a-zA-Z0-9-]{3,24}$"
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-zA-Z0-9-]{1,63}$"
           },
           {
             "name": "appLinkMemberName",
@@ -700,7 +732,9 @@
             "description": "The name of the AppLinkMember",
             "required": true,
             "type": "string",
-            "pattern": "^[a-zA-Z0-9-]{3,24}$"
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-zA-Z0-9-]{1,63}$"
           },
           {
             "name": "properties",
@@ -776,7 +810,9 @@
             "description": "The name of the AppLink",
             "required": true,
             "type": "string",
-            "pattern": "^[a-zA-Z0-9-]{3,24}$"
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-zA-Z0-9-]{1,63}$"
           },
           {
             "name": "appLinkMemberName",
@@ -784,7 +820,9 @@
             "description": "The name of the AppLinkMember",
             "required": true,
             "type": "string",
-            "pattern": "^[a-zA-Z0-9-]{3,24}$"
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-zA-Z0-9-]{1,63}$"
           }
         ],
         "responses": {
@@ -846,7 +884,9 @@
             "description": "The name of the AppLink",
             "required": true,
             "type": "string",
-            "pattern": "^[a-zA-Z0-9-]{3,24}$"
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-zA-Z0-9-]{1,63}$"
           },
           {
             "name": "appLinkMemberName",
@@ -854,7 +894,9 @@
             "description": "The name of the AppLinkMember",
             "required": true,
             "type": "string",
-            "pattern": "^[a-zA-Z0-9-]{3,24}$"
+            "minLength": 1,
+            "maxLength": 63,
+            "pattern": "^[a-zA-Z0-9-]{1,63}$"
           }
         ],
         "responses": {
