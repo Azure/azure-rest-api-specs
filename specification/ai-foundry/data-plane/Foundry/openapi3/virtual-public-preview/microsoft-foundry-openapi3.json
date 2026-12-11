@@ -9814,6 +9814,105 @@
         ]
       }
     },
+    "/agents/{agent_name}/telephony/calls/{call_id}:accept": {
+      "post": {
+        "operationId": "AgentTelephony_acceptTelephonyCall",
+        "summary": "Accept a pending agent telephony call",
+        "description": "Accepts a pending inbound call for a voice agent whose inbound call policy is in `decide` mode.",
+        "parameters": [
+          {
+            "name": "Foundry-Features",
+            "in": "header",
+            "required": false,
+            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "VoiceAgents=V1Preview"
+              ]
+            }
+          },
+          {
+            "name": "agent_name",
+            "in": "path",
+            "required": true,
+            "description": "The name of the voice agent that owns the pending call.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "description": "The service-generated call identifier.",
+            "schema": {
+              "$ref": "#/components/schemas/TelephonyCallId"
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "description": "The API version to use for this operation.",
+            "schema": {
+              "type": "string"
+            },
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelephonyCallRecord"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Agent Telephony"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelephonyCallAcceptRequest"
+              }
+            }
+          }
+        },
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      }
+    },
     "/agents/{agent_name}/telephony/calls/{call_id}:end": {
       "post": {
         "operationId": "AgentTelephony_endTelephonyCall",
@@ -9898,6 +9997,95 @@
         ],
         "x-ms-foundry-meta": {
           "conditional_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      }
+    },
+    "/agents/{agent_name}/telephony/calls/{call_id}:reject": {
+      "post": {
+        "operationId": "AgentTelephony_rejectTelephonyCall",
+        "summary": "Reject a pending agent telephony call",
+        "description": "Rejects a pending inbound call for a voice agent whose inbound call policy is in `decide` mode.",
+        "parameters": [
+          {
+            "name": "Foundry-Features",
+            "in": "header",
+            "required": false,
+            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "VoiceAgents=V1Preview"
+              ]
+            }
+          },
+          {
+            "name": "agent_name",
+            "in": "path",
+            "required": true,
+            "description": "The name of the voice agent that owns the pending call.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "description": "The service-generated call identifier.",
+            "schema": {
+              "$ref": "#/components/schemas/TelephonyCallId"
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "description": "The API version to use for this operation.",
+            "schema": {
+              "type": "string"
+            },
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelephonyCallRecord"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Agent Telephony"
+        ],
+        "x-ms-foundry-meta": {
+          "required_previews": [
             "VoiceAgents=V1Preview"
           ]
         }
@@ -117798,6 +117986,17 @@
         },
         "description": "A telephony binding returned in a list, including its entity tag."
       },
+      "TelephonyCallAcceptRequest": {
+        "type": "object",
+        "properties": {
+          "structured_inputs": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "Values for the structured inputs declared by the voice agent, applied to this call. They override values supplied by the telephony provider for the same keys."
+          }
+        },
+        "description": "Options for accepting a pending inbound call."
+      },
       "TelephonyCallDurationBasis": {
         "anyOf": [
           {
@@ -117827,6 +118026,8 @@
               "binding_suspended",
               "admission_rejected",
               "admission_check_failed",
+              "inbound_call_declined",
+              "inbound_call_policy_failed",
               "route_agent_mismatch",
               "invalid_binding_configuration",
               "credential_resolution_failed",
@@ -121919,6 +122120,15 @@
             "type": "boolean",
             "description": "Persists conversation content and audio in Foundry, not native Live recordings. Defaults to false.",
             "default": false
+          },
+          "telephony": {
+            "$ref": "#/components/schemas/VoiceAgentTelephonyConfig",
+            "description": "Optional telephony settings applied to calls answered by this agent. When omitted, the existing telephony behavior is unchanged. Telephony settings are in preview and require `VoiceAgents=V1Preview`.",
+            "x-ms-foundry-meta": {
+              "required_previews": [
+                "VoiceAgents=V1Preview"
+              ]
+            }
           }
         },
         "discriminator": {
@@ -122606,6 +122816,46 @@
         ],
         "description": "The sensitivity threshold for semantic end-of-utterance detection."
       },
+      "VoiceAgentEventGridInboundCallPolicy": {
+        "type": "object",
+        "required": [
+          "type",
+          "connection_name"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "event_grid"
+            ],
+            "description": "The inbound call policy type. Always `event_grid`."
+          },
+          "connection_name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The name of an Event Grid connection in the same project.",
+            "examples": [
+              "call-events"
+            ]
+          },
+          "mode": {
+            "$ref": "#/components/schemas/VoiceAgentInboundCallPolicyMode",
+            "description": "Whether to wait for a decision. Defaults to `decide`.",
+            "default": "decide"
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/VoiceAgentInboundCallPolicy"
+          }
+        ],
+        "description": "An inbound call policy that publishes an incoming-call event through an Event Grid connection. In `decide` mode, the\ncustomer accepts or rejects the call with the `:accept` or `:reject` telephony call action.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
       "VoiceAgentEventGridPostCallDestination": {
         "type": "object",
         "required": [
@@ -123062,6 +123312,69 @@
           }
         },
         "description": "Voice-optimized instruction adaptation applied while a handoff node is active.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
+      "VoiceAgentInboundCallPolicy": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/VoiceAgentInboundCallPolicyType",
+            "description": "The inbound call policy type."
+          }
+        },
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "event_grid": "#/components/schemas/VoiceAgentEventGridInboundCallPolicy"
+          }
+        },
+        "description": "A policy applied to each inbound call before it is answered.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
+      "VoiceAgentInboundCallPolicyMode": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "decide",
+              "notify"
+            ]
+          }
+        ],
+        "description": "How an inbound call policy affects answering.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
+      "VoiceAgentInboundCallPolicyType": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "event_grid"
+            ]
+          }
+        ],
+        "description": "The type of an inbound call policy. Additional types may be added over time.",
         "x-ms-foundry-meta": {
           "required_previews": [
             "VoiceAgents=V1Preview"
@@ -126916,6 +127229,21 @@
           }
         ],
         "description": "A service-managed voice-session control action. Known values are stable; additional values may be added over time."
+      },
+      "VoiceAgentTelephonyConfig": {
+        "type": "object",
+        "properties": {
+          "inbound_call_policy": {
+            "$ref": "#/components/schemas/VoiceAgentInboundCallPolicy",
+            "description": "Optional policy applied to each inbound call before it is answered. When omitted, inbound calls are answered as before."
+          }
+        },
+        "description": "Telephony settings for a voice agent.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
       },
       "VoiceAgentTemplateGreetingConfig": {
         "type": "object",
