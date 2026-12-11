@@ -1,8 +1,6 @@
 import { Octokit } from "@octokit/rest";
-import { strToU8, zipSync } from "fflate";
 import { marked, type Tokens } from "marked";
 import { describe, expect, it } from "vitest";
-import { execFile } from "../../../shared/src/exec.ts";
 import type { GitHub } from "@azure-tools/github-core/github";
 import {
   createNextStepsComment,
@@ -1739,10 +1737,7 @@ describe("Summarize Checks Unit Tests", () => {
     );
   });
 
-  describe("getImpactAssessment", async () => {
-    const unzipExists = await execFile("unzip")
-      .then(() => true)
-      .catch(() => false);
+  describe("getImpactAssessment", () => {
     const legacyImpactAssessment = {
       resourceManagerRequired: false,
       dataPlaneRequired: true,
@@ -1848,23 +1843,23 @@ describe("Summarize Checks Unit Tests", () => {
       },
     );
 
-    it.each(["summary.json", "job-summary"])("selects the latest %s artifact", async (name) => {
+    it("selects the latest summary.json artifact", async () => {
       const github = mockArtifactDownload(summaryJson);
       github.rest.actions.listWorkflowRunArtifacts.mockImplementation((params: { name?: string }) =>
         Promise.resolve({
           data: {
             artifacts:
-              params.name === name
+              params.name === "summary.json"
                 ? [
-                    { id: 1, name },
-                    { id: 2, name, updated_at: "2026-10-02" },
-                    { id: 3, name, updated_at: "2026-10-01" },
+                    { id: 1, name: "summary.json" },
+                    { id: 2, name: "summary.json", updated_at: "2026-10-02" },
+                    { id: 3, name: "summary.json", updated_at: "2026-10-01" },
                   ]
                 : [],
           },
         }),
       );
-      // Stop after selection so this test doesn't depend on legacy extraction.
+      // Stop after selection so this test doesn't depend on artifact download.
       github.rest.actions.downloadArtifact.mockRejectedValue(new Error("download stopped"));
 
       await expect(
@@ -1879,17 +1874,14 @@ describe("Summarize Checks Unit Tests", () => {
       });
     });
 
-    it.each(["not JSON", "{}"])(
-      "rejects invalid raw summaries without a ZIP fallback: %s",
-      async (json) => {
-        const github = mockArtifactDownload(json);
+    it.each(["not JSON", "{}"])("rejects invalid raw summaries: %s", async (json) => {
+      const github = mockArtifactDownload(json);
 
-        await expect(
-          getImpactAssessment(github, mockCore, "test-owner", "test-repo", 123),
-        ).rejects.toThrow();
-        expect(github.rest.actions.listWorkflowRunArtifacts).toHaveBeenCalledTimes(1);
-      },
-    );
+      await expect(
+        getImpactAssessment(github, mockCore, "test-owner", "test-repo", 123),
+      ).rejects.toThrow();
+      expect(github.rest.actions.listWorkflowRunArtifacts).toHaveBeenCalledTimes(1);
+    });
 
     it.each([0, 1])(
       "checks the advertised size before downloading with %i extra bytes",
@@ -1936,50 +1928,21 @@ describe("Summarize Checks Unit Tests", () => {
       ).rejects.toThrow("Missing download stream for artifact ID: 1.");
     });
 
-    it.runIf(unzipExists)("reads legacy ZIPs when the raw summary is absent", async () => {
-      const github = mockArtifactDownload(
-        zipSync({
-          "unrelated.json": strToU8("{}"),
-          "summary.json": strToU8(summaryJson),
-        }),
-        "job-summary",
-      );
-
-      await expect(
-        getImpactAssessment(github, mockCore, "test-owner", "test-repo", 123),
-      ).resolves.toEqual(impactAssessment);
-
-      expect(github.rest.actions.listWorkflowRunArtifacts).toHaveBeenNthCalledWith(2, {
-        owner: "test-owner",
-        repo: "test-repo",
-        run_id: 123,
-        name: "job-summary",
-        per_page: 100,
-      });
-    });
-
-    it
-      .runIf(unzipExists)
-      .each([
-        strToU8("not a ZIP"),
-        zipSync({ "other.json": strToU8(summaryJson) }),
-        zipSync({ "summary.json": strToU8("{}") }),
-      ])("rejects invalid legacy artifacts %#", async (zip) => {
-      const github = mockArtifactDownload(zip, "job-summary");
-
-      await expect(
-        getImpactAssessment(github, mockCore, "test-owner", "test-repo", 123),
-      ).rejects.toThrow();
-    });
-
-    it("throws if neither raw nor legacy artifacts exist", async () => {
+    it("throws if the summary.json artifact does not exist", async () => {
       const github = createMockGithub();
 
       await expect(
         getImpactAssessment(github, mockCore, "test-owner", "test-repo", 123),
       ).rejects.toThrowErrorMatchingInlineSnapshot(
-        `[Error: Unable to find summary.json or legacy job-summary artifact for run ID: 123.]`,
+        `[Error: Unable to find summary.json artifact for run ID: 123.]`,
       );
+      expect(github.rest.actions.listWorkflowRunArtifacts).toHaveBeenCalledExactlyOnceWith({
+        owner: "test-owner",
+        repo: "test-repo",
+        run_id: 123,
+        name: "summary.json",
+        per_page: 100,
+      });
     });
   });
 });

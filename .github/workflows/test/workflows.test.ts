@@ -50,6 +50,33 @@ describe("workflow files", () => {
     });
   });
 
+  it("uploads Summarize PR Impact as a raw JSON artifact", async () => {
+    const workflow = z
+      .object({
+        jobs: z.object({
+          impact: z.object({
+            steps: z.array(
+              z.object({
+                name: z.string().optional(),
+                uses: z.string().optional(),
+                with: z.record(z.string(), z.unknown()).optional(),
+              }),
+            ),
+          }),
+        }),
+      })
+      .parse(parse(await readFile(resolve(workflowsDir, "summarize-impact.yaml"), "utf8")));
+    const steps = workflow.jobs.impact.steps;
+    const summaryArtifact = steps.find((step) => step.name === "Upload impact summary JSON");
+
+    expect(summaryArtifact?.uses).toMatch(/^actions\/upload-artifact@[0-9a-f]{40}$/);
+    expect(summaryArtifact?.with).toMatchObject({
+      path: "${{ steps.summarize-impact.outputs.summary }}",
+      archive: false,
+    });
+    expect(steps.some((step) => step.with?.name === "job-summary")).toBe(false);
+  });
+
   it.each(["typespec-validation.yaml", "typespec-validation-all.yaml"])(
     "%s enables TSV verbosity only for debug runs",
     async (file) => {
