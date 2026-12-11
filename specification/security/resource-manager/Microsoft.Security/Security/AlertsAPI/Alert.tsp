@@ -136,7 +136,8 @@ alias AlertOperationGroupOps = Azure.ResourceManager.Legacy.LegacyOperations<
     @segment("alerts")
     @key
     alertName: string;
-  }
+  },
+  ResourceName = "LocationsAlertsResourceGroup"
 >;
 
 @armResourceOperations(#{ omitTags: true })
