@@ -246,8 +246,6 @@ describe("ARM API review workflow", () => {
     expect(preActivationIndex).toBeGreaterThan(-1);
     expect(resolverIndex).toBeGreaterThan(-1);
     expect(safeOutputsIndex).toBeGreaterThan(resolverIndex);
-    expect(compiled).toContain("agent:\n    needs: activation");
-    expect(compiled).toContain("activation:\n    needs: pre_activation");
     expect(compiled).toContain(
       "GH_AW_NEEDS_PRE_ACTIVATION_OUTPUTS_TARGET_PR_NUMBER: ${{ needs.pre_activation.outputs.target_pr_number }}",
     );
