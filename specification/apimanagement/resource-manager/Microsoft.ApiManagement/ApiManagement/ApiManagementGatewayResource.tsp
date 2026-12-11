@@ -86,7 +86,7 @@ interface ApiManagementGatewayResources {
   delete is ArmResourceDeleteWithoutOkAsync<
     ApiManagementGatewayResource,
     Response =
-      | (ArmDeleteAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = ApiManagementGatewayResource>> & {
+      | (ArmDeleteAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = void>> & {
           @bodyRoot
           _: ApiManagementGatewayResource;
         })
