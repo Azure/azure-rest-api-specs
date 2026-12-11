@@ -5,7 +5,7 @@ using Azure.ClientGenerator.Core;
 
 @@clientName(
   Microsoft.CloudHealth.HealthIntelligence.DataPlane,
-  "CloudHealthDataPlaneClient",
+  "CloudHealthClient",
   "csharp"
 );
 
@@ -144,6 +144,18 @@ using Azure.ClientGenerator.Core;
 @@clientName(
   Microsoft.CloudHealth.HealthIntelligence.DataPlane.ThresholdRule,
   "HealthReportThresholdRule",
+  "csharp"
+);
+
+@@clientName(
+  Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityHealthAnalysisQueryResult.value,
+  "Results",
+  "csharp"
+);
+
+@@clientName(
+  Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityDiagnosisSignalHistory.value,
+  "Points",
   "csharp"
 );
 
