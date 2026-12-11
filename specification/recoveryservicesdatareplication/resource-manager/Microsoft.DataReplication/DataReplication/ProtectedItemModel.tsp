@@ -54,6 +54,7 @@ interface ProtectedItem {
       /**
        * A flag indicating whether to do force delete or not.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProtectedItem.delete.forceDelete retains the forceDelete query parameter for DELETE operations; preserve wire compatibility."
       @query("forceDelete")
       forceDelete?: boolean;
     }

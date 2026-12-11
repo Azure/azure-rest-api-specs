@@ -42,6 +42,7 @@ interface IpGroups {
       /**
        * Expands resourceIds (of Firewalls/Network Security Groups etc.) back referenced by the IpGroups resource.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing IpGroups.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     },
