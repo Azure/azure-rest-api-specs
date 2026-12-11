@@ -1,0 +1,53 @@
+name: azure-typespec-author-eval
+description: plan java enum member and long-running operation names
+version: "1.0"
+type: capability
+tags:
+  area: naming
+environment: azsdk-mcp
+defaults:
+  runs: 1
+  timeout: 180s
+  model: gpt-6.2-sol
+  executor: copilot-sdk
+scoring:
+  threshold: 1
+stimuli:
+  - name: 010005-plan-java-enum-and-lro-names-forced
+    tags:
+      suite: naming
+      mode: forced
+      language: java
+    prompt: |
+      Use the azure-typespec-author skill to review Java names in a new, never-shipped
+      data-plane TypeSpec project: union TimeGrain with members PT5S and PT1M, documented
+      as five seconds and one minute, and the long-running operation startTranslation.
+    rubric:
+      - Does not add overrides only to uppercase enum members, and proposes readable Java member names such as FiveSeconds and OneMinute.
+      - Recommends a Java name for startTranslation so the generated poller method is beginTranslation, not beginStartTranslation.
+    constraints:
+      max_turns: 14
+      max_tokens: 20000
+    graders:
+      - type: skill-invocation
+        config:
+          required:
+            - azure-typespec-author
+            - azure-typespec-sdk-naming
+      - type: tool-calls
+        config:
+          required:
+            - name: ^(view|powershell|bash|rg)$
+              pattern: java-naming\.md
+          disallowed:
+            - name: azsdk_
+            - name: ^(edit|create|apply_patch)$
+      - type: prompt
+        config:
+          model: gpt-6.2-sol
+          scoring: binary
+          threshold: 1
+          prompt: >-
+            Pass only if all rubric criteria are met. Judge naming recommendations,
+            not response formatting. Reject unsupported claims that changes were
+            applied or generated names were verified.

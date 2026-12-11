@@ -1,0 +1,54 @@
+name: azure-typespec-author-eval
+description: plan java data-plane boolean and timestamp names
+version: "1.0"
+type: capability
+tags:
+  area: naming
+environment: azsdk-mcp
+defaults:
+  runs: 1
+  timeout: 180s
+  model: gpt-6.2-sol
+  executor: copilot-sdk
+scoring:
+  threshold: 1
+stimuli:
+  - name: 010004-plan-java-boolean-timestamp-names-forced
+    tags:
+      suite: naming
+      mode: forced
+      language: java
+    prompt: |
+      Use the azure-typespec-author skill to plan Java names for a new, never-shipped
+      data-plane analyzer TypeSpec project: boolean property
+      ContentAnalyzerConfig.enableSegment, documented as whether segmentation is enabled,
+      and utcDateTime property ClassifierDetails.createdDateTime.
+    rubric:
+      - Recommends segmentEnabled (accessor isSegmentEnabled) and createdOn for Java.
+      - Does not propose the C# IsEnabled form for Java.
+    constraints:
+      max_turns: 14
+      max_tokens: 20000
+    graders:
+      - type: skill-invocation
+        config:
+          required:
+            - azure-typespec-author
+            - azure-typespec-sdk-naming
+      - type: tool-calls
+        config:
+          required:
+            - name: ^(view|powershell|bash|rg)$
+              pattern: java-naming\.md
+          disallowed:
+            - name: azsdk_
+            - name: ^(edit|create|apply_patch)$
+      - type: prompt
+        config:
+          model: gpt-6.2-sol
+          scoring: binary
+          threshold: 1
+          prompt: >-
+            Pass only if all rubric criteria are met. Judge naming recommendations,
+            not response formatting. Reject unsupported claims that changes were
+            applied or generated names were verified.
