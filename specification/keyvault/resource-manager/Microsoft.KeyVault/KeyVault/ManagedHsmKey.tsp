@@ -118,7 +118,8 @@ interface ManagedHsmKeyOperationGroupOps
         @key
         @pattern("^[a-fA-F0-9]{32}$")
         keyVersion: string,
-      }
+      },
+      ResourceName = "ManagedHsmKeysVersions"
     > {}
 
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
