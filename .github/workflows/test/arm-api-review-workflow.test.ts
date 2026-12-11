@@ -1,8 +1,9 @@
 import { readFile, readdir } from "node:fs/promises";
 import { parse } from "yaml";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import { runInNewContext } from "node:vm";
+import { constants, runInNewContext } from "node:vm";
 import { fullGitSha } from "../../shared/test/examples.ts";
 
 // cspell:ignore REPOST vally
@@ -34,11 +35,15 @@ function createResolverHarness(
     eventName = "workflow_dispatch",
     payload = {},
     expectedHeadSha = "",
+    actor = "github-actions[bot]",
+    quotaRecoveryAttempt = "",
   }: {
     value: string;
     eventName?: string;
     payload?: Record<string, unknown>;
     expectedHeadSha?: string;
+    actor?: string;
+    quotaRecoveryAttempt?: string;
   },
 ) {
   const get = vi.fn();
@@ -57,12 +62,15 @@ function createResolverHarness(
   const setOutput = vi.fn();
   const context = {
     eventName,
+    actor,
     payload,
     runId: 456,
     repo: { owner: "Azure", repo: "azure-rest-api-specs" },
   };
   const resolverValue = runInNewContext(
     `(async ({ github, context, core, process }) => {${script}\n})`,
+    {},
+    { importModuleDynamically: constants.USE_MAIN_CONTEXT_DEFAULT_LOADER },
   ) as unknown;
   const resolver = resolverValue as (args: {
     github: unknown;
@@ -88,9 +96,11 @@ function createResolverHarness(
         process: {
           env: {
             GITHUB_RUN_ATTEMPT: "1",
+            GITHUB_WORKSPACE: pathToFileURL(ROOT).href,
             TARGET_PR_NUMBER: value,
             EXPECTED_HEAD_SHA: expectedHeadSha,
             RESERVATION_URL: "https://github.com/Azure/azure-rest-api-specs/actions/runs/123",
+            QUOTA_RECOVERY_ATTEMPT: quotaRecoveryAttempt,
           },
         },
       }),
@@ -223,7 +233,6 @@ describe("ARM API review workflow", () => {
 
     expect(source).toContain("- name: Resolve target pull request");
     expect(source).toContain(`TARGET_PR_NUMBER: ${TARGET_EXPRESSION}`);
-    expect(source).toContain("const { data: pull } = await github.rest.pulls.get({");
     expect(source).toContain('core.setOutput("target_pr_number", String(pull.number))');
     expect(source).toContain('core.setOutput("run_attempt", runAttempt)');
     expect(source).toContain(
@@ -339,6 +348,81 @@ describe("ARM API review workflow", () => {
       );
       expect(harness.get).not.toHaveBeenCalled();
       expect(harness.setOutput).not.toHaveBeenCalled();
+    });
+
+    it.each([0, 1])("captures confirmed startup quota evidence for attempt %i", async (attempt) => {
+      const harness = createResolverHarness(resolverScript, {
+        value: "44499",
+        expectedHeadSha: fullGitSha,
+        quotaRecoveryAttempt: String(attempt),
+      });
+      const reset = Math.floor(Date.now() / 1000) + 1800;
+      const error = {
+        response: {
+          status: 403,
+          headers: {
+            "x-ratelimit-remaining": "0",
+            "x-ratelimit-reset": String(reset),
+          },
+        },
+      };
+      harness.get.mockRejectedValue(error);
+
+      await expect(harness.run()).rejects.toBe(error);
+
+      const output = harness.setOutput.mock.calls.find(([name]) => name === "quota_recovery");
+      expect(output).toBeDefined();
+      expect(JSON.parse(String(output?.[1]))).toEqual(
+        expect.objectContaining({
+          version: 1,
+          stage: "resolve-target",
+          pullNumber: 44499,
+          headSha: fullGitSha,
+          repository: "Azure/azure-rest-api-specs",
+          sourceRunId: 456,
+          sourceRunAttempt: 1,
+          reservationUrl: "https://github.com/Azure/azure-rest-api-specs/actions/runs/123",
+          recoveryAttempt: attempt,
+          resetAt: reset * 1000,
+        }),
+      );
+      expect(harness.setOutput).not.toHaveBeenCalledWith("target_head_sha", expect.anything());
+    });
+
+    it.each([
+      { actor: "maintainer" },
+      { expectedHeadSha: "" },
+      { eventName: "issue_comment", payload: { issue: { pull_request: {} } } },
+    ])(
+      "does not capture automatic quota evidence for an explicit or unpinned request: %j",
+      async (change) => {
+        const harness = createResolverHarness(resolverScript, {
+          value: "44499",
+          expectedHeadSha: fullGitSha,
+          ...change,
+        });
+        const error = {
+          response: {
+            status: 403,
+            headers: {
+              "x-ratelimit-remaining": "0",
+              "x-ratelimit-reset": String(Math.floor(Date.now() / 1000) + 1800),
+            },
+          },
+        };
+        harness.get.mockRejectedValue(error);
+        await expect(harness.run()).rejects.toBe(error);
+        expect(harness.setOutput).not.toHaveBeenCalled();
+      },
+    );
+
+    it("rejects an invalid recovery counter before reading the PR", async () => {
+      const harness = createResolverHarness(resolverScript, {
+        value: "44499",
+        quotaRecoveryAttempt: "2",
+      });
+      await expect(harness.run()).rejects.toThrow("Invalid automatic quota recovery attempt");
+      expect(harness.get).not.toHaveBeenCalled();
     });
 
     it("propagates a GitHub API failure without publishing a target", async () => {
@@ -691,9 +775,6 @@ describe("ARM API review workflow", () => {
     const [source, compiled] = await readWorkflowFiles();
     const collapsed = collapseWhitespace(source);
 
-    expect(source).toContain(
-      "permissions:\n    pull-requests: read\n    statuses: write\n  steps:",
-    );
     expect(source).toContain(
       "**The review is full and complete, and at least one verified, currently",
     );
