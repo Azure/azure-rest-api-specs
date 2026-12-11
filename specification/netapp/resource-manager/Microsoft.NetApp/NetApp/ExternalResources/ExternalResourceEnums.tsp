@@ -10,6 +10,8 @@ namespace Microsoft.NetApp;
 @added(Versions.v2026_08_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 union SvmPeerType {
   string,
 
@@ -30,6 +32,8 @@ union SvmPeerType {
 @added(Versions.v2026_08_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 union ClusterPeerStatus {
   string,
 
@@ -55,6 +59,8 @@ union ClusterPeerStatus {
 @added(Versions.v2026_08_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 union SvmPeerStatus {
   string,
 
@@ -80,6 +86,8 @@ union SvmPeerStatus {
 @added(Versions.v2026_08_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 union ExternalConnectionSetupState {
   string,
 
@@ -105,6 +113,8 @@ union ExternalConnectionSetupState {
 @added(Versions.v2026_08_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 model SetupInformation {
   /**
    * Setup status indicating the current step in the setup process
@@ -131,6 +141,8 @@ model SetupInformation {
 @added(Versions.v2026_08_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 union ExternalCacheConnectionStatus {
   string,
 
@@ -166,6 +178,8 @@ union ExternalCacheConnectionStatus {
 @added(Versions.v2026_08_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 union ExternalCacheState {
   string,
 

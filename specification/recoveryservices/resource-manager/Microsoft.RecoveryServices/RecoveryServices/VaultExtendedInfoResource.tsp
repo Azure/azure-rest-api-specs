@@ -44,6 +44,7 @@ interface VaultExtendedInfoResources {
    * Create vault extended info.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: vault extended info uses the existing extendedInformation/vaultExtendedInfo singleton PUT path."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     VaultExtendedInfoResource,
     Response = ArmResourceUpdatedResponse<VaultExtendedInfoResource>,
