@@ -140,3 +140,15 @@ using Azure.ClientGenerator.Core;
   "KeyEncryptionKeyUri",
   "csharp"
 );
+
+// Preserve string type for provisioningState in C# for backward compatibility with GA 1.1.0
+@@alternateType(
+  Microsoft.Maps.MapsAccountProperties.provisioningState,
+  string,
+  "csharp"
+);
+@@alternateType(
+  Microsoft.Maps.MapsAccountUpdateProperties.provisioningState,
+  string,
+  "csharp"
+);
