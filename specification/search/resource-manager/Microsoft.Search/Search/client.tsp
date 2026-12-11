@@ -303,7 +303,7 @@ op queryKeysCreateCustomization(
   name: string,
 
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "No request body."
-  resource: void,
+  body: void,
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "Documented on the request-options model."
   params?: `search-management-request-options`,
 ): ArmResponse<QueryKey> | CloudError;

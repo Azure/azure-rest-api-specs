@@ -305,14 +305,13 @@ interface SearchServices {
    * Generates a new query key for the specified search service. You can create up to 50 query keys per service.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Pre-existing API contract: retains externalDocs."
-  @post
   @externalDocs("https://aka.ms/search-manage")
   @tag("QueryKeys")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}/createQueryKey/{name}")
-  create is QueryKeysOps.CreateOrUpdateSync<
+  create is QueryKeysOps.ActionSync<
     SearchService,
-    Request = void,
-    Response = ArmResponse<QueryKey>,
+    void,
+    ArmResponse<QueryKey>,
     Parameters = {
       /**
        * A client-generated GUID value that identifies this request. If specified, this will be included in response information as a way to track the request.
