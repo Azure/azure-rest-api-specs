@@ -16,7 +16,7 @@ using Azure.Core;
 namespace Microsoft.DBforPostgreSQL;
 
 @doc("Error information from precheck validation.")
-@added(Versions.v2026_04_01)
+@added(Versions.v2026_10_01)
 model PrecheckErrorInfo {
   @doc("The error code.")
   errorCode?: int32;
@@ -26,7 +26,7 @@ model PrecheckErrorInfo {
 }
 
 @doc("Upgrade sequence information.")
-@added(Versions.v2026_04_01)
+@added(Versions.v2026_10_01)
 model UpgradeSequence {
   @doc("The source PostgreSQL version.")
   @typeChangedFrom(Versions.v2026_10_01, PostgresMajorVersion)
@@ -38,7 +38,7 @@ model UpgradeSequence {
 }
 
 @doc("Precheck result details.")
-@added(Versions.v2026_04_01)
+@added(Versions.v2026_10_01)
 model PrecheckResult {
   @doc("The action performed.")
   action?: string;
@@ -52,7 +52,7 @@ model PrecheckResult {
 }
 
 @doc("Policy validation details.")
-@added(Versions.v2026_04_01)
+@added(Versions.v2026_10_01)
 model PolicyDetail {
   @doc("The name of the policy.")
   policyName?: string;
@@ -68,11 +68,49 @@ model PolicyDetail {
 
   @doc("Description of what the policy validates.")
   policyDescription?: string;
+
+  @doc("The outcome of this policy validation. Failed policies use errorCode and errorMessage to describe the blocker.")
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
+  status?: MajorVersionUpgradePrecheckPolicyStatus;
+
+  @doc("The information if a policy has an Information or Warning status.")
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
+  message?: string;
+
+  @doc("Names of resources affected by the policy finding.")
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
+  affectedResources?: string[];
+
+  @doc("Guidance describing what can be done about the policy finding.")
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
+  recommendedAction?: string;
+}
+
+@doc("The outcome of an individual major version upgrade precheck policy. Only Failed blocks the upgrade.")
+@added(Versions.v2027_01_01)
+union MajorVersionUpgradePrecheckPolicyStatus {
+  string,
+
+  @doc("The check passed without a finding. The passed property is true.")
+  Passed: "Passed",
+
+  @doc("The information about expected upgrade behavior. The passed property is true and the upgrade can proceed.")
+  Information: "Information",
+
+  @doc("The check identified a risk that should be reviewed. The passed property is true and the upgrade can proceed.")
+  Warning: "Warning",
+
+  @doc("The check identified a blocker that must be resolved before upgrading. The passed property is false.")
+  Failed: "Failed",
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "Major Version Upgrade Precheck are read-only resources that do not have a provisioning lifecycle."
 @doc("Major version upgrade precheck resource with validation results.")
-@added(Versions.v2026_04_01)
+@added(Versions.v2026_10_01)
 model MajorVersionUpgradePrecheckResourceProperties {
   @doc("The time when the precheck was created.")
   createTime?: utcDateTime;
@@ -93,7 +131,7 @@ model MajorVersionUpgradePrecheckResourceProperties {
 }
 
 @doc("Request model for starting a major version upgrade precheck.")
-@added(Versions.v2026_04_01)
+@added(Versions.v2026_10_01)
 model StartMajorVersionUpgradePrecheckRequest {
   @doc("The target major version to upgrade to.")
   @typeChangedFrom(Versions.v2026_10_01, PostgresMajorVersion)
@@ -101,7 +139,7 @@ model StartMajorVersionUpgradePrecheckRequest {
 }
 
 @doc("Response model for starting a major version upgrade precheck.")
-@added(Versions.v2026_04_01)
+@added(Versions.v2026_10_01)
 model StartMajorVersionUpgradePrecheckResponse {
   @doc("The precheck validation ID.")
   name?: string;
@@ -114,7 +152,7 @@ model StartMajorVersionUpgradePrecheckResponse {
 }
 
 @doc("The status of the major version upgrade precheck.")
-@added(Versions.v2026_04_01)
+@added(Versions.v2026_10_01)
 union MajorVersionUpgradePrecheckStatus {
   string,
 
@@ -133,7 +171,7 @@ union MajorVersionUpgradePrecheckStatus {
 
 @doc("Major version upgrade precheck resource for a PostgreSQL flexible server.")
 @parentResource(Server)
-@added(Versions.v2026_04_01)
+@added(Versions.v2026_10_01)
 model MajorVersionUpgradePrecheckResource
   is Azure.ResourceManager.ProxyResource<MajorVersionUpgradePrecheckResourceProperties> {
   ...ResourceNameParameter<
@@ -146,7 +184,7 @@ model MajorVersionUpgradePrecheckResource
 
 @doc("Major version upgrade precheck operations for PostgreSQL flexible servers.")
 @armResourceOperations
-@added(Versions.v2026_04_01)
+@added(Versions.v2026_10_01)
 interface MajorVersionUpgradePrecheck {
   @doc("Gets information about a major version upgrade precheck for a flexible server.")
   get is ArmResourceRead<MajorVersionUpgradePrecheckResource>;

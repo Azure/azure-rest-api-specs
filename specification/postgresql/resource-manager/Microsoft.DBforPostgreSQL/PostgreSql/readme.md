@@ -35,6 +35,71 @@ tag: package-flexibleserver-2026-10-01
 tag: package-2020-01-01
 ```
 
+### Tag: package-flexibleserver-2027-01-01-preview
+
+These settings apply only when `--tag=package-flexibleserver-2027-01-01-preview` is specified on the command line.
+
+```yaml $(tag) == 'package-flexibleserver-2027-01-01-preview'
+input-file:
+  - preview/2027-01-01-preview/openapi.json
+suppressions:
+  - code: GuidUsage
+    from: openapi.json
+    where: $.definitions["Azure.Core.uuid"].format
+    reason: >-
+      Used only for Microsoft Entra application clientId properties on
+      DataEncryption (primaryFederatedIdentityClientId,
+      geoBackupFederatedIdentityClientId). Both are RFC 4122 UUIDs per ARM
+      identity guidelines. Approved by Azure API review board pull request 43065.
+  - code: EvenSegmentedPathForPutOperation
+    from: openapi.json
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforPostgreSQL/flexibleServers/{serverName}/dbAgents/Default"]
+    reason: The path represents a singleton resource whose fixed resource name is Default. The validator does not recognize the literal singleton name as a resource-name segment. See https://github.com/Azure/azure-openapi-validator/issues/646.
+  - code: PathResourceTypeNameCamelCase
+    from: openapi.json
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforPostgreSQL/flexibleServers/{serverName}/dbAgents/Default"]
+    reason: Default is the fixed singleton resource name, not a resource type. The actual resource type segment, dbAgents, follows camel-case naming.
+  - code: ProvisioningStateMustBeReadOnly
+    from: openapi.json
+    where:
+      - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforPostgreSQL/flexibleServers/{serverName}/dbAgents/Default"].get.responses["200"].schema
+      - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforPostgreSQL/flexibleServers/{serverName}/dbAgents/Default"].put.responses["202"].schema
+    reason: The provisioningState property is marked readOnly in the generated OpenAPI, but the validator does not recognize readOnly when it is a sibling of $ref. See https://github.com/Azure/azure-openapi-validator/issues/637.
+  - code: AllProxyResourcesShouldHaveDelete
+    from: openapi.json
+    where: $.definitions.DbAgent
+    reason: The singleton database agent resource is enabled or disabled through PUT and is not deleted. A configured resource remains present when its state is Disabled.
+  - code: ProvisioningStateSpecifiedForLROPut
+    from: openapi.json
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforPostgreSQL/flexibleServers/{serverName}/dbAgents/Default"].put
+    reason: The implemented database agent PUT operation returns only HTTP 202. The rule reports missing provisioningState schemas for HTTP 200 and 201 responses that are not part of the service contract.
+  - code: PutResponseCodes
+    from: openapi.json
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforPostgreSQL/flexibleServers/{serverName}/dbAgents/Default"].put
+    reason: The implemented database agent PUT operation is long-running and returns HTTP 202 for both initial configuration and subsequent state changes.
+  - code: OAPI027
+    from: openapi.json
+    where:
+      - $.definitions.ServerProperties.properties.zonePlacementPolicy
+      - $.definitions.ServerPropertiesForPatch.properties.zonePlacementPolicy
+    reason: >-
+      Manual ARM review rule OAPI027 is not a registered automated Swagger
+      linter rule. ARM review exception requested for operation-specific, non-secret,
+      request-only consent; this entry records the review rationale and does
+      not establish approval. zonePlacementPolicy applies only to the current
+      PUT or PATCH compute scaling request for a standalone server or cluster.
+      NoPreference allows the service to consider another availability zone
+      in the same region, subject to backend restrictions, supported target
+      SKUs, and capacity; it does not force a zone change. Omission grants no
+      consent. The value is not persisted and is omitted from resource
+      responses. Persisting it as a read/write setting would incorrectly carry
+      consent into later operations. A separate scaling API would require
+      existing customers, the Portal, the CLI, and other client tools to
+      migrate solely to supply consent. Like createMode: Update, this value
+      belongs to the operation rather than the server's persisted state.
+      Existing endpoints and asynchronous-operation handling are unchanged.
+```
+
 ### Tag: package-flexibleserver-2026-10-01
 
 These settings apply only when `--tag=package-flexibleserver-2026-10-01` is specified on the command line.

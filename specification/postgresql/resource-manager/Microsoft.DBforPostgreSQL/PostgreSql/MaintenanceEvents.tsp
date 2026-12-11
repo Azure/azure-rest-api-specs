@@ -16,7 +16,7 @@ using Azure.Core;
 namespace Microsoft.DBforPostgreSQL;
 
 @doc("The status of a maintenance event.")
-@added(Versions.v2026_04_01)
+@added(Versions.v2026_10_01)
 union MaintenanceEventStatus {
   string,
 
@@ -38,7 +38,7 @@ union MaintenanceEventStatus {
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "Maintenance events are read-only resources that do not have a provisioning lifecycle."
 @doc("Properties of a maintenance event resource.")
-@added(Versions.v2026_04_01)
+@added(Versions.v2026_10_01)
 model MaintenanceEventResourceProperties {
   @doc("A service-generated identifier for this maintenance event, assigned by the platform (e.g., 'YL1T-HFG'). The format is not contractual and clients should not attempt to parse or construct this value.")
   @visibility(Lifecycle.Read)
@@ -90,7 +90,7 @@ model MaintenanceEventResourceProperties {
 }
 
 @doc("Type of a maintenance event resource.")
-@added(Versions.v2026_04_01)
+@added(Versions.v2026_10_01)
 union MaintenanceType {
   string,
 
@@ -100,7 +100,7 @@ union MaintenanceType {
 
 @doc("Maintenance event resource for a PostgreSQL flexible server.")
 @parentResource(Server)
-@added(Versions.v2026_04_01)
+@added(Versions.v2026_10_01)
 model MaintenanceEventResource
   is Azure.ResourceManager.ProxyResource<MaintenanceEventResourceProperties> {
   ...ResourceNameParameter<
@@ -112,7 +112,7 @@ model MaintenanceEventResource
 }
 
 @doc("Filter for maintenance event status.")
-@added(Versions.v2026_04_01)
+@added(Versions.v2026_10_01)
 union MaintenanceEventStatusFilter {
   string,
 
@@ -124,14 +124,14 @@ union MaintenanceEventStatusFilter {
 }
 
 @doc("Parameters to reschedule a maintenance event.")
-@added(Versions.v2026_04_01)
+@added(Versions.v2026_10_01)
 model MaintenanceEventRescheduleRequest {
   @doc("New start time in RFC3339 format.")
   postponeToDateTime: utcDateTime;
 }
 
 @doc("Response model for maintenance event reschedule and apply-now actions.")
-@added(Versions.v2026_04_01)
+@added(Versions.v2026_10_01)
 model MaintenanceEventActionResponse {
   @doc("The maintenance event name (maintenance ID).")
   maintenanceEventId?: string;
@@ -157,7 +157,7 @@ model MaintenanceEventActionResponse {
 
 @doc("Maintenance event operations for PostgreSQL flexible servers.")
 @armResourceOperations
-@added(Versions.v2026_04_01)
+@added(Versions.v2026_10_01)
 interface MaintenanceEvents {
   @doc("Gets information about a maintenance event for a flexible server.")
   get is ArmResourceRead<MaintenanceEventResource>;

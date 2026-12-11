@@ -1,0 +1,51 @@
+{
+  "parameters": {
+    "api-version": "2027-01-01-preview",
+    "parameters": {
+      "location": "eastus",
+      "sku": {
+        "name": "Standard_D8ds_v6",
+        "tier": "GeneralPurpose"
+      },
+      "properties": {
+        "administratorLogin": "exampleadministrator",
+        "administratorLoginPassword": "examplepassword",
+        "availabilityZone": "1",
+        "backup": {
+          "backupRetentionDays": 7,
+          "geoRedundantBackup": "Disabled",
+          "immutableBackup": "Disabled"
+        },
+        "createMode": "Create",
+        "highAvailability": {
+          "mode": "Disabled"
+        },
+        "network": {
+          "publicNetworkAccess": "Disabled"
+        },
+        "storage": {
+          "type": "Premium_LRS",
+          "autoGrow": "Disabled",
+          "iops": 240,
+          "storageSizeGB": 64,
+          "tier": "P6"
+        },
+        "version": "16",
+        "zonePlacementPolicy": "NoPreference"
+      }
+    },
+    "resourceGroupName": "example-rg",
+    "serverName": "example-server",
+    "subscriptionId": "00000000-0000-0000-0000-000000000001"
+  },
+  "responses": {
+    "202": {
+      "headers": {
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforPostgreSQL/locations/eastus/azureAsyncOperation/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa?api-version=2027-01-01-preview",
+        "Location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforPostgreSQL/locations/eastus/operationResults/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb?api-version=2027-01-01-preview"
+      }
+    }
+  },
+  "operationId": "Servers_CreateOrUpdate",
+  "title": "Create a server with request-scoped zone placement consent."
+}
