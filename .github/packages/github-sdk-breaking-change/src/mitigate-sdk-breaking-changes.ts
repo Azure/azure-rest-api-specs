@@ -1,5 +1,6 @@
 import { mkdir, readFile, realpath, stat, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, sep } from "node:path";
+import { stringify } from "yaml";
 import { parseAzsdkResponse } from "@azure-tools/spec-gen-sdk-runner";
 import { execFile } from "@azure-tools/specs-shared/exec";
 import {
@@ -94,6 +95,24 @@ export async function mitigateSdkBreakingChanges({
     azsdkOptions = {
       forwardOutput: true,
     };
+  }
+  if (analysisResult.HasUnsuppressedBreakingChange === false) {
+    console.log("No unsuppressed breaking changes detected in the analysis result.");
+    blocks.push("No unsuppressed breaking changes detected. Skipping mitigation.");
+    const skippedResult: MitigationResult = {
+      schemaVersion: 1,
+      status: "skipped",
+      prNumber: analysisResult.prNumber,
+      headSha: analysisResult.headSha,
+      sdkLanguage: analysisResult.sdkLanguage,
+      mitigationWorkflowUrl: mitigationWorkflowUrl,
+      message: "No unsuppressed breaking changes to mitigate.",
+      projects: [],
+      customizationCode: "",
+    };
+    await writeResult(mitigationResultPath, skippedResult);
+    await core.summary.addRaw(blocks.filter((block) => block !== undefined).join("\n\n")).write();
+    return;
   }
   try {
     const specificationRepositoryPath = await realpath(unresolvedSpecificationRepositoryPath);
@@ -207,7 +226,7 @@ export async function mitigateSdkBreakingChanges({
         mitigationResult.projects[projectIndex].breakingChanges.push(mitigatedChange);
         const suppresionSection = section(
           "Suppression",
-          `Follow the [suppression guideline](${SUPPRESSION_GUIDE_URL}) to add follow breaking change items to sdk-suppressions.yaml.\n\n\`\`\`yaml\n${change.originBreaks.map((originBreak) => `- ${originBreak}`).join("\n")}\n\`\`\``,
+          `Follow the [suppression guideline](${SUPPRESSION_GUIDE_URL}) to add follow breaking change items to sdk-suppressions.yaml.\n\n\`\`\`yaml\n${stringify(change.originBreaks)}\`\`\``,
         );
         const breakingChangeSection = section(
           `Breaking Change ${change.id}`,
@@ -229,7 +248,7 @@ export async function mitigateSdkBreakingChanges({
       headSha: analysisResult.headSha,
       sdkLanguage: analysisResult.sdkLanguage,
       mitigationWorkflowUrl: mitigationWorkflowUrl,
-      errorMessage: message,
+      message: message,
       projects: [],
       customizationCode: "",
     };

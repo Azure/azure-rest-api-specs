@@ -117,12 +117,6 @@ export async function resolveMitigationTrigger({
       return;
     }
 
-    if (analysis.HasUnsuppressedBreakingChange === false) {
-      core.notice("No unsuppressed breaking changes detected.");
-      shouldRun = "false";
-      return;
-    }
-
     const sdkRepository = SdkName[analysis.sdkLanguage as keyof typeof SdkName];
     const { data: pull } = await github.rest.pulls.get({
       ...context.repo,

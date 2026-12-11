@@ -130,7 +130,7 @@ describe("resolveMitigationTrigger", () => {
     },
   );
 
-  it.each([true, undefined])(
+  it.each([true, false, undefined])(
     "runs mitigation when HasUnsuppressedBreakingChange is %s",
     async (HasUnsuppressedBreakingChange) => {
       await writeAnalysisResult({ HasUnsuppressedBreakingChange });
@@ -169,30 +169,6 @@ describe("resolveMitigationTrigger", () => {
       });
     },
   );
-
-  it("skips mitigation when there are no unsuppressed breaking changes", async () => {
-    await writeAnalysisResult({ HasUnsuppressedBreakingChange: false });
-    const github = createMockGithub();
-    const core = createMockCore();
-    mockArtifactDownloads(github);
-
-    await resolveMitigationTrigger({
-      github,
-      context: createMockContext(),
-      core,
-      analysisArtifactName,
-      analysisStatusArtifactName,
-      analysisStatusPath,
-      mitigationStatusPath,
-      publishedResultsPath: analysisResultPath,
-      workflowRunId,
-    });
-
-    expect(core.notice).toHaveBeenCalledWith("No unsuppressed breaking changes detected.");
-    expect(core.setOutput).toHaveBeenCalledExactlyOnceWith("should-run", "false");
-    expect(await readFile(mitigationStatusPath, "utf8")).toBe("false\n");
-    expect(github.rest.pulls.get).not.toHaveBeenCalled();
-  });
 
   it("skips mitigation when analysis failed", async () => {
     await writeAnalysisResult({
