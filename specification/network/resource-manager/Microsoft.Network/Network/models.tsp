@@ -7200,6 +7200,12 @@ model ApplicationGatewayProbePropertiesFormat {
   host?: string;
 
   /**
+   * Server name indication for TLS protocol probe.
+   */
+  @added(Versions.v2026_07_01)
+  serverNameIndication?: string;
+
+  /**
    * Relative path of probe. Valid path starts from '/'. Probe is sent to <Protocol>://<host>:<port><path>.
    */
   path?: string;
@@ -7243,6 +7249,12 @@ model ApplicationGatewayProbePropertiesFormat {
    * Whether to send Proxy Protocol header along with the Health Probe over TCP or TLS protocol. Default value is false.
    */
   enableProbeProxyProtocolHeader?: boolean;
+
+  /**
+   * Whether to pick server name indication from the backend settings for Tls protocol. Default value is true.
+   */
+  @added(Versions.v2026_07_01)
+  pickServerNameIndicationFromBackendSettings?: boolean;
 
   /**
    * The provisioning state of the probe resource.
@@ -7493,6 +7505,25 @@ model ApplicationGatewayBackendSettingsPropertiesFormat {
    */
   #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
   enableL4ClientIpPreservation?: boolean;
+
+  /**
+   * Whether to pick server name indication from the backend server name for Tls protocol. Default value is false.
+   */
+  @added(Versions.v2026_07_01)
+  pickServerNameIndicationFromBackendAddress?: boolean;
+
+  /**
+   * Verify or skip both chain and expiry validations of the certificate on the backend server. Default is set to true.
+   */
+  @added(Versions.v2026_07_01)
+  validateCertChainAndExpiry?: boolean;
+
+  /**
+   * When enabled, verifies if the Common Name of the certificate provided by the backend server matches the Server Name Indication (SNI) value. Default value is true.
+   */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Kept as 'validateSNI' for parity with the identically-named property on ApplicationGatewayBackendHttpSettingsPropertiesFormat to avoid customer confusion"
+  @added(Versions.v2026_07_01)
+  validateSNI?: boolean;
 
   /**
    * The provisioning state of the backend HTTP settings resource.
@@ -9145,6 +9176,12 @@ model ApplicationGatewayOnDemandProbe {
   host?: string;
 
   /**
+   * Server name indication for TLS protocol probe.
+   */
+  @added(Versions.v2026_07_01)
+  serverNameIndication?: string;
+
+  /**
    * Relative path of probe. Valid path starts from '/'. Probe is sent to <Protocol>://<host>:<port><path>.
    */
   path?: string;
@@ -9163,6 +9200,12 @@ model ApplicationGatewayOnDemandProbe {
    * Whether to send Proxy Protocol header along with the Health Probe over TCP or TLS protocol. Default value is false.
    */
   enableProbeProxyProtocolHeader?: boolean;
+
+  /**
+   * Whether to pick server name indication from the backend settings for Tls protocol. Default value is true.
+   */
+  @added(Versions.v2026_07_01)
+  pickServerNameIndicationFromBackendSettings?: boolean;
 
   /**
    * Criterion for classifying a healthy probe response.
@@ -10187,6 +10230,20 @@ model HubIPAddresses {
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   privateIPAddress?: string;
+
+  /**
+   * Public IPv6 addresses associated with azure firewall. This field is optional.
+   */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @added(Versions.v2026_07_01)
+  publicIPv6s?: HubPublicIPAddresses;
+
+  /**
+   * Private IPv6 Address associated with azure firewall.
+   */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @added(Versions.v2026_07_01)
+  privateIPv6Address?: string;
 }
 
 /**
@@ -16441,6 +16498,24 @@ model ContainerNetworkInterfaceIpConfigurationPropertiesFormat {
 }
 
 /**
+ * The creation mode of a network security perimeter.
+ */
+@added(Versions.v2026_07_01)
+union NspCreateMode {
+  string,
+
+  /**
+   * Creates a default/primary network security perimeter.
+   */
+  Default: "Default",
+
+  /**
+   * Creates a network security perimeter linked to a primary perimeter in another region.
+   */
+  GeoLinkedPerimeter: "GeoLinkedPerimeter",
+}
+
+/**
  * Properties of network security perimeter.
  */
 @featureFile(Features.networkSecurityPerimeter)
@@ -16456,6 +16531,20 @@ model NetworkSecurityPerimeterProperties {
    */
   @visibility(Lifecycle.Read)
   perimeterGuid?: string;
+
+  /**
+   * The perimeter creation mode. When omitted, the createMode is set to Default. This property cannot be changed after creation.
+   */
+  @added(Versions.v2026_07_01)
+  @visibility(Lifecycle.Read, Lifecycle.Create)
+  createMode?: NspCreateMode;
+
+  /**
+   * The resource ID of the primary network security perimeter in another region for which the geo-linked perimeter is created. Required when createMode is GeoLinkedPerimeter and empty for a primary perimeter. The source/primary perimeter can itself be a geo-linked perimeter. This property cannot be changed after creation. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkSecurityPerimeters/{networkSecurityPerimeterName}"
+   */
+  @added(Versions.v2026_07_01)
+  @visibility(Lifecycle.Read, Lifecycle.Create)
+  remotePerimeterId?: string;
 }
 
 /**

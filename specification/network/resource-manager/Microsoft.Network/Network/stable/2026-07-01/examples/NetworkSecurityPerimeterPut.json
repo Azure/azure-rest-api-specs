@@ -1,0 +1,83 @@
+{
+  "parameters": {
+    "api-version": "2026-07-01",
+    "networkSecurityPerimeterName": "nsp1",
+    "parameters": {
+      "location": "location1",
+      "properties": {
+        "createMode": "Default"
+      }
+    },
+    "resourceGroupName": "rg1",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000"
+  },
+  "title": "Put Network Security Perimeter",
+  "responses": {
+    "200": {
+      "body": {
+        "name": "TestNetworkSecurityPerimeter",
+        "type": "Microsoft.Network/networkSecurityPerimeters",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/TestNetworkSecurityPerimeter",
+        "location": "East US 2 EUAP",
+        "properties": {
+          "perimeterGuid": "guid",
+          "provisioningState": "Succeeded",
+          "createMode": "Default",
+          "remotePerimeterId": ""
+        },
+        "systemData": {
+          "createdAt": "2026-07-01T18:07:36.3446713Z",
+          "createdBy": "user",
+          "createdByType": "User",
+          "lastModifiedAt": "2026-07-01T18:07:36.3446713Z",
+          "lastModifiedBy": "user",
+          "lastModifiedByType": "User"
+        },
+        "tags": {}
+      }
+    },
+    "201": {
+      "body": {
+        "name": "TestNetworkSecurityPerimeter",
+        "type": "Microsoft.Network/networkSecurityPerimeters",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/TestNetworkSecurityPerimeter",
+        "location": "East US 2 EUAP",
+        "properties": {
+          "perimeterGuid": "guid",
+          "provisioningState": "Succeeded",
+          "createMode": "Default",
+          "remotePerimeterId": ""
+        },
+        "systemData": {
+          "createdAt": "2026-07-01T18:07:36.3446713Z",
+          "createdBy": "user",
+          "createdByType": "User",
+          "lastModifiedAt": "2026-07-01T18:07:36.3446713Z",
+          "lastModifiedBy": "user",
+          "lastModifiedByType": "User"
+        },
+        "tags": {}
+      }
+    },
+    "202": {
+      "headers": {
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Network/locations/eastus2/networkSecurityPerimeterOperationStatuses/00000000-0000-0000-0000-000000000001?api-version=2026-07-01",
+        "Location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Network/locations/eastus2/networkSecurityPerimeterOperationStatuses/00000000-0000-0000-0000-000000000001?api-version=2026-07-01"
+      },
+      "body": {
+        "name": "nsp1",
+        "type": "Microsoft.Network/networkSecurityPerimeters",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/nsp1",
+        "location": "eastus2",
+        "properties": {
+          "perimeterGuid": "00000000-0000-0000-0000-000000000002",
+          "provisioningState": "Creating",
+          "createMode": "Default",
+          "remotePerimeterId": ""
+        },
+        "tags": {}
+      }
+    }
+  },
+  "operationId": "NetworkSecurityPerimeters_CreateOrUpdate"
+}

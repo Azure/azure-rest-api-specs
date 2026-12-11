@@ -1259,6 +1259,10 @@ using TypeSpec.Versioning;
 @@Legacy.flattenProperty(NetworkProfile.properties);
 
 @@clientName(
+  NetworkSecurityPerimeters.createOrUpdateSync::parameters.resource,
+  "parameters"
+);
+@@clientName(
   NetworkSecurityPerimeters.createOrUpdate::parameters.resource,
   "parameters"
 );
