@@ -174,6 +174,7 @@ interface SiteSiloVirtualNetworkConnections {
   /**
    * Adds a virtual network connection to a silo, or updates the connection properties.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateSiteSiloVnetConnection retains the existing App Service PUT path sites/{name}/silos/{siloName}/virtualNetworkConnections/virtualNetwork."
   createOrUpdateSiteSiloVnetConnection is SiteSiloVirtualNetworkConnectionOps.CreateOrUpdateSync<
     SwiftVirtualNetwork,
     OverrideErrorType = DefaultErrorResponse

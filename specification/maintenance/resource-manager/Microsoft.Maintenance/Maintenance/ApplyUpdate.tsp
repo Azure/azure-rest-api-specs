@@ -145,7 +145,8 @@ interface ApplyUpdateOperationGroup {
     Extension.Subscription,
     ApplyUpdate,
     Response = ArmResponse<ListApplyUpdate>,
-    Error = MaintenanceError
+    Error = MaintenanceError,
+    OverrideResourceName = "MaintenanceApplyUpdate"
   >;
 }
 

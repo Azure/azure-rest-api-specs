@@ -129,14 +129,17 @@ interface Skus {
     ...BillingAccountIdParameter,
     ...SkuIdParameter,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Skus.getByBillingAccount.language retains the language query parameter for GET operations; preserve wire compatibility."
     @doc(LanguageParameterDescription)
     @query
     language?: string,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Skus.getByBillingAccount.includeStopSold retains the includeStopSold query parameter for GET operations; preserve wire compatibility."
     @doc(IncludeStopSoldParameterDescription)
     @query
     includeStopSold?: boolean = false,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Skus.getByBillingAccount.includeFutureAvailabilities retains the includeFutureAvailabilities query parameter for GET operations; preserve wire compatibility."
     @doc(IncludeFutureAvailabilitiesParameterDescription)
     @query
     includeFutureAvailabilities?: boolean = false,
@@ -158,14 +161,17 @@ interface Skus {
     ...BillingProfileIdParameter,
     ...SkuIdParameter,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Skus.getByBillingProfile.language retains the language query parameter for GET operations; preserve wire compatibility."
     @doc(LanguageParameterDescription)
     @query
     language?: string,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Skus.getByBillingProfile.includeStopSold retains the includeStopSold query parameter for GET operations; preserve wire compatibility."
     @doc(IncludeStopSoldParameterDescription)
     @query
     includeStopSold?: boolean = false,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Skus.getByBillingProfile.includeFutureAvailabilities retains the includeFutureAvailabilities query parameter for GET operations; preserve wire compatibility."
     @doc(IncludeFutureAvailabilitiesParameterDescription)
     @query
     includeFutureAvailabilities?: boolean = false,

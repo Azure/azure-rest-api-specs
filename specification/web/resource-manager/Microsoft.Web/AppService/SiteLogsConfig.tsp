@@ -72,6 +72,7 @@ interface SiteLogsConfigs {
   /**
    * Description for Updates the logging configuration of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateDiagnosticLogsConfig retains the existing App Service PUT path sites/{name}/config/logs."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the logging configuration of an app.")
   updateDiagnosticLogsConfig is SiteLogsConfigOps.CreateOrUpdateSync<
@@ -127,6 +128,7 @@ interface SiteLogsConfigOperationGroup {
   /**
    * Description for Updates the logging configuration of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateDiagnosticLogsConfigSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/logs."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the logging configuration of an app.")
   updateDiagnosticLogsConfigSlot is SiteLogsConfigOperationGroupOps.CreateOrUpdateSync<
