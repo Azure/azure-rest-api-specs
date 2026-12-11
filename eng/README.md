@@ -4,10 +4,26 @@ The `eng` directory contains source code for automated tooling running on this r
 
 For context on this directory, see [Design guidelines for spec repos validation tooling] (Microsoft-internal).
 
+## Package feed verification
+
+[Package feed verification](pipelines/package-feed-verification.yml) runs on PRs
+targeting `main` and pushes to `main` when `pnpm-lock.yaml` changes. Its two
+independent matrix jobs fetch the locked packages from the public
+`azure-sdk-for-js` feed and `https://packagefeedproxy.microsoft.io/npm/`,
+respectively. Like SDK validation, the `azure-sdk-for-js` job authenticates with
+`npmAuthenticate` so Azure Artifacts can save new upstream versions. Each job
+uses a fresh pnpm store so cached packages cannot mask missing downloads. No
+dependency build scripts are run.
+
+Register the YAML as a pipeline in the **public** Azure DevOps project, alongside
+SDK validation. Its build identity needs permission to save upstream packages in
+the `azure-sdk-for-js` feed. The proxy job requires an agent with network access
+to PackageFeedProxy.
+
 ## Skill Eval Dashboard
 
 [Skill eval](pipelines/skill-eval.yml) reuses the common build, shard and summary
-jobs to send complete main-branch results to the existing eval dashboard. Its
+jobs to send complete results from trusted runs to the existing eval dashboard. Its
 Azure Storage network policy is declared only in that entrypoint; the shared
 1ES redirect does not configure storage access for other pipelines. TypeSpec
 authoring benchmarks are not included. Shared publishing changes reach this repo
@@ -20,11 +36,43 @@ disabled. Optional refresh notifications use `EvalDashboardRefreshUrl` and
 for the approved storage/dashboard configuration and permissions.
 
 Set `publishDashboardResults` to `false` for artifact-only runs without added
-storage egress. PRs and non-main runs cannot upload. Completed failing evals can
-be published; incomplete results remain blocked. Missing permissions and incomplete
-eval shards must be resolved before claiming live dashboard onboarding is complete.
+storage egress. Trusted manual DevOps runs can publish from feature branches
+using this existing setting; no main branch or separate feature-branch flag is
+required. Automatic non-main runs remain artifact-only. PRs and forks still
+cannot upload. Test results keep their actual branch, commit and build identity.
+Existing service-connection approvals, branch checks and storage permissions
+still apply. The matching shared publishing policy reaches this repo through
+the normal `eng/common` sync from Azure SDK Tools.
+
+Completed failing evals can be published; incomplete results remain blocked.
+Missing permissions and incomplete eval shards must be resolved before claiming
+live dashboard onboarding is complete.
+
+### Eval model variables
+
+Configure these nonsecret variables in the specs skill-eval pipeline's Variables settings:
+
+| Variable         | Use                                                                                                 |
+| ---------------- | --------------------------------------------------------------------------------------------------- |
+| `EvalModel`      | Executor for the local Azure API review, PowerShell design review and OpenAI TypeSpec update suites |
+| `ArmEvalModel`   | Executor for the ARM API Reviewer suite                                                             |
+| `EvalJudgeModel` | Explicit judge model for those local suites                                                         |
+
+The repo-local pre-eval hook applies these values to the selected files in the disposable CI checkout.
+Missing or unresolved variables fail setup before evaluation. Model names are not stored in these
+local eval definitions; changing the pipeline variables does not need another source change.
+Synced common suites, assessment and naming retain their existing model configuration.
+
+For local runs, use Vally's `--model <model>` and `--judge-model <model>` options.
 
 ## SDK generation pipeline variables
+
+Run `pnpm exec spec-gen-sdk-runner --help` from `eng/tools/spec-gen-sdk-runner`
+for the SDK runner's generated CLI help. Options accept `--option value` and
+`--option=value`; repeated options use the last value. Unknown options, positional
+arguments, and options missing a value are rejected. Omitted options retain their
+defaults. SDK command arguments are forwarded as individual arguments, including
+paths containing spaces.
 
 The [spec-gen-sdk pipeline](pipelines/spec-gen-sdk.yml) selects its SDK repository
 using the Azure DevOps pipeline UI variable `SdkRepoUrl`. Provisioning library
@@ -53,6 +101,18 @@ Ordinary SDK validation and other custom emitters retain their existing
 requiredness, as do pipelines with a missing or empty `TypeSpecEmitter`.
 Dedicated provisioning validation pipelines must configure the matching emitter;
 this does not create pipelines or change live pipeline settings.
+
+When a generation run has a release plan, the SDK PR description compares the
+actual generated API versions, grouped by reported namespace, against the API
+version on the plan's child API Spec work item (`Custom.APISpecversion`). If any
+namespace generates a different version, a warning above the details lists those
+namespaces, and the `spec-api-versions-changed` label is added. This applies to
+new and updated PRs. When every generated version matches, the warning is omitted
+and the pipeline removes the label from an existing PR. The comparison is
+skipped, leaving the label unchanged, when there is no release plan, its API
+version is empty (as for multi-version projects), or complete generated
+metadata is unavailable. This does not change API-version selection. Other
+labels are preserved, and lookup or label failures do not block the run.
 
 ## Spec Change Policies
 
@@ -506,9 +566,8 @@ independent 100% gate. The two integration-only packages retain their standalone
 coverage-free commands. `typespec-migration-validation` has no Vitest project
 and participates only in the root build.
 
-The full test run requires PowerShell (`pwsh`). The conversion smoke test uses a
-self-contained Swagger fixture under `eng/tools/tsp-client-tests/test/fixtures/`.
-CI's sparse checkout only needs `.github`, `eng`, and `libs`, along with the root configuration
+The full test run requires PowerShell (`pwsh`). CI's sparse checkout only needs
+`.github`, `eng`, and `libs`, along with the root configuration
 files. The ARM resource-provider tests retain their existing behavior when
 `specification/` is absent. Resolve test fixture paths from `import.meta.dirname`,
 not the invocation working directory, to support both modes.

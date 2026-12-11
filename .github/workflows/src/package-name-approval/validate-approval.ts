@@ -1,5 +1,11 @@
-import { extractInputs } from "../context.ts";
-import type { Context, Core, GitHub, GitHubScriptArgs, WebhookEvent } from "../github.ts";
+import { extractInputs } from "@azure-tools/github-core/context";
+import type {
+  Context,
+  Core,
+  GitHub,
+  GitHubScriptArgs,
+  WebhookEvent,
+} from "@azure-tools/github-core/github";
 import {
   ALLOWED_BOT_LOGINS,
   evaluatePackageNameAuthorization,
@@ -8,7 +14,9 @@ import {
 } from "./policy.ts";
 import { createApproversConfig } from "./approvers.ts";
 import { buildUnauthorizedApplyComment } from "../label-policy-comments.ts";
-import { removeLabelIfPresent } from "./labels.ts";
+import { removeLabelIfPresent } from "@azure-tools/github-core/label";
+import { ANALYSIS_REQUIRED_MARKER, getReviewComment } from "./project-reviews.ts";
+import { PER_PAGE_MAX } from "../../../shared/src/github.ts";
 
 export type ValidateContext = {
   github: GitHub;
@@ -170,6 +178,18 @@ async function handleLabeled({
     return;
   }
 
+  const comments = await github.paginate(github.rest.issues.listComments, {
+    owner,
+    repo,
+    issue_number: prNumber,
+    per_page: PER_PAGE_MAX,
+  });
+  const botComment = getReviewComment(comments);
+  if (botComment.body?.split("\n").includes(ANALYSIS_REQUIRED_MARKER)) {
+    core.warning("Fresh package-name analysis is required before accepting approvals");
+    return;
+  }
+
   core.info(`Approving languages: ${langsToApprove.join(", ")} by ${actor}`);
 
   for (const lang of langsToApprove) {
@@ -200,18 +220,7 @@ async function handleLabeled({
     (label: string) => label.startsWith("package-name-") && label.endsWith("-pending"),
   );
 
-  const comments = await github.paginate(github.rest.issues.listComments, {
-    owner,
-    repo,
-    issue_number: prNumber,
-  });
-  const botComment = comments.find(
-    (comment: { user?: { type?: string } | null; body?: string }) =>
-      comment.user?.type === "Bot" &&
-      (comment.body?.includes("<!-- package-name-review-bot -->") ?? false),
-  );
-
-  if (botComment?.body) {
+  if (botComment.id !== undefined && botComment.body) {
     // Update comment table using structural parsing (split by | to find Status column)
     // rather than fragile regex that breaks when status text changes.
     const lines = botComment.body.split("\n");
