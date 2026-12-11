@@ -15,6 +15,7 @@ namespace Language.Conversations;
 
 /** Task definition for custom conversational summarization. */
 @added(Versions.v2025_05_15_preview)
+@removed(Versions.v2026_11_15_preview)
 model AnalyzeCustomConversationSummarizationTask
   extends AnalyzeConversationLROTask {
   /** discriminator kind */
@@ -54,6 +55,7 @@ model ConversationSummarizationTaskParameters is PreBuiltTaskParameters {
 
 /** Supported parameters for a custom conversation summarization task. */
 @added(Versions.v2025_05_15_preview)
+@removed(Versions.v2026_11_15_preview)
 model CustomConversationSummarizationTaskParameters is CustomTaskParameters {
   /** It controls the approximate number of sentences in the output summaries. */
   sentenceCount?: int32;
@@ -107,6 +109,7 @@ model AnalyzeConversationSummarizationResult
 
 /** Result for the custom summarization task on the conversation. */
 @added(Versions.v2025_05_15_preview)
+@removed(Versions.v2026_11_15_preview)
 model AnalyzeCustomConversationSummarizationResult
   extends AnalyzeConversationJobResult {
   /** discriminator kind */
@@ -132,6 +135,7 @@ model SummaryResult {
 
 /** Custom Summary Results */
 @added(Versions.v2025_05_15_preview)
+@removed(Versions.v2026_11_15_preview)
 model CustomSummaryResult {
   ...SummaryResultBase;
   ...CustomResult;
