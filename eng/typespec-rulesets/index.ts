@@ -27,6 +27,7 @@ export const $linter = defineLinter({
         "@azure-tools/typespec-azure-core/use-known-enum-default": true,
         "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put": true,
         "@azure-tools/typespec-azure-resource-manager/no-resource-duplicates": true,
+        "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing": true,
         "@azure-tools/typespec-azure-resource-manager/use-model-request-body": true,
         "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op": true,
         "@azure-tools/typespec-azure-resource-manager/no-query-in-post": true,

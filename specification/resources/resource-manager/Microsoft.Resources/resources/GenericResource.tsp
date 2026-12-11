@@ -182,6 +182,7 @@ alias specificResourcesOps = Azure.ResourceManager.Legacy.LegacyOperations<
 @armResourceOperations(#{ omitTags: true })
 interface SpecificResources {
   /** Checks whether a resource exists. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   @tag("Resources")
   checkExistence is specificResourcesOps.CheckExistence<GenericResource>;
@@ -189,6 +190,7 @@ interface SpecificResources {
   /**
    * Gets a resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   @tag("Resources")
   get is specificResourcesOps.Read<GenericResource>;
@@ -196,6 +198,7 @@ interface SpecificResources {
   /**
    * Creates a resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: generic resource creation accepts the provider and resource type as path parameters."
@@ -215,6 +218,7 @@ interface SpecificResources {
   /**
    * Updates a resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   @tag("Resources")
   update is specificResourcesOps.CustomPatchAsync<
@@ -225,6 +229,7 @@ interface SpecificResources {
   /**
    * Deletes a resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   @tag("Resources")
   delete is specificResourcesOps.DeleteWithoutOkAsync<

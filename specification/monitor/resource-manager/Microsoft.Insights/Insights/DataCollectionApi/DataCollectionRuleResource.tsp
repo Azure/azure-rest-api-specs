@@ -49,6 +49,7 @@ interface DataCollectionRuleResources {
   /**
    * Returns the specified data collection rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @tag("DataCollectionRules")
   @summary("Returns the specified data collection rule.")
   get is ArmResourceRead<
@@ -59,6 +60,7 @@ interface DataCollectionRuleResources {
   /**
    * Creates or updates a data collection rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @tag("DataCollectionRules")
   @summary("Creates or updates a data collection rule.")
   create is Azure.ResourceManager.Legacy.CreateOrReplaceSync<
@@ -70,6 +72,7 @@ interface DataCollectionRuleResources {
   /**
    * Updates part of a data collection rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @patch(#{ implicitOptionality: false })
   @tag("DataCollectionRules")
   @summary("Updates part of a data collection rule.")
@@ -83,6 +86,7 @@ interface DataCollectionRuleResources {
   /**
    * Deletes a data collection rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @tag("DataCollectionRules")
   @summary("Deletes a data collection rule.")
   delete is ArmResourceDeleteSync<
@@ -101,6 +105,7 @@ interface DataCollectionRuleResources {
   /**
    * Lists all data collection rules in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @tag("DataCollectionRules")
   @summary("Lists all data collection rules in the specified resource group.")
   listByResourceGroup is ArmResourceListByParent<
@@ -121,6 +126,7 @@ interface DataCollectionRuleResources {
   /**
    * Lists associations for the specified data collection rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @list
   @get
   @action("associations")
