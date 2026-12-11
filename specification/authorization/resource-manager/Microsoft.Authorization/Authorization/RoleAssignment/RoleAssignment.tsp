@@ -53,7 +53,8 @@ alias RoleAssignmentsOps = Azure.ResourceManager.Legacy.ExtensionOperations<
     @segment("roleAssignments")
     @pattern("")
     roleAssignmentName: string;
-  }
+  },
+  "RoleAssignmentRoleAssignments"
 >;
 
 alias RoleAssignmentQuerysOps = Azure.ResourceManager.Legacy.ExtensionOperations<
@@ -90,7 +91,8 @@ alias RoleAssignmentQuerysOps = Azure.ResourceManager.Legacy.ExtensionOperations
     @segment("roleAssignments")
     @pattern("")
     roleAssignmentName: string;
-  }
+  },
+  "RoleAssignmentRoleAssignments"
 >;
 
 alias RoleAssignmentsForResourceOps = Azure.ResourceManager.Legacy.ExtensionOperations<
@@ -146,7 +148,8 @@ alias RoleAssignmentsForResourceOps = Azure.ResourceManager.Legacy.ExtensionOper
     providerNamespace: "Microsoft.Authorization";
   },
   {},
-  {}
+  {},
+  "RoleAssignmentRoleAssignments"
 >;
 
 @armResourceOperations
@@ -198,12 +201,14 @@ interface RoleAssignments {
       @query("$skipToken")
       $skipToken?: string;
     },
-    Response = RoleAssignmentListResult
+    Response = RoleAssignmentListResult,
+    OverrideResourceName = "RoleAssignmentRoleAssignments"
   >;
 
   /**
    * List all role assignments that apply to a subscription.
    */
+  @armResourceList(RoleAssignment, "RoleAssignmentRoleAssignments")
   listForSubscription is ArmListBySubscription<
     RoleAssignment,
     Parameters = {
@@ -241,7 +246,8 @@ interface RoleAssignments {
       @query("tenantId")
       tenantId?: string;
     },
-    Response = RoleAssignmentListResult
+    Response = RoleAssignmentListResult,
+    OverrideResourceName = "RoleAssignmentRoleAssignments"
   >;
 
   /**
