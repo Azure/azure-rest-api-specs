@@ -151,7 +151,8 @@ interface VirtualMachineScaleSetVMRunCommandOps
           NamePattern = ""
         >,
       }>,
-      CloudError
+      CloudError,
+      ResourceName = "VirtualMachineScaleSetVMRunCommand"
     > {}
 
 @armResourceOperations
