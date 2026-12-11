@@ -2,10 +2,17 @@ suppressions:
   azure-sdk-for-go:
     - package: sdk/resourcemanager/costmanagement/armcostmanagement
       breaking-changes:
-        - Field `DownloadURL` of struct `PriceSheetClientDownloadByBillingProfileResponse` has been removed
-        - Function `*PriceSheetClient.BeginDownload` has been removed
+        - "Field `ForecastResult` of struct `ForecastClientUsageResponse` has been removed"
+        - "Field `QueryResult` of struct `QueryClientUsageResponse` has been removed"  azure-sdk-for-python:
   azure-sdk-for-python:
     - package: azure-mgmt-costmanagement
       breaking-changes:
         - Deleted or renamed method `PriceSheetOperations.begin_download`
         - Removed operation PriceSheetOperations.begin_download
+  azure-sdk-for-js:
+    - package: "@azure/arm-costmanagement"
+      breaking-changes:
+        - "Operation ForecastOperations.usage has a new signature"
+        - "Operation QueryOperations.usage has a new signature"
+        - "Type of property forecast of class CostManagementClient has changed"
+        - "Type of property query of class CostManagementClient has changed"
