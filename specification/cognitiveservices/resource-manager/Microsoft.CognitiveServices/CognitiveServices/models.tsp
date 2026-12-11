@@ -7202,12 +7202,20 @@ model ManagedComputeDeploymentProperties {
 
   /**
    * ARM resource ID of a fulfilled managed compute reservation in the same subscription to attach
-   * the deployment to. Applies only to `GlobalManagedCompute` and `DataZoneManagedCompute`. May be
-   * set at create or added to an unattached deployment; once attached it cannot be changed or cleared.
-   * The deployment must match the reservation's `acceleratorType`, `sku.name`, and `scopeId`, and
-   * only a `Succeeded` reservation can be attached. Errors: `404 ReservationNotFound`,
-   * `400 ReservationScopeMismatch`, `409 ReservationNotReady`, `409 ReservationCapacityExceeded`,
-   * and `409 ReservationPlacementUnavailable`.
+   * the deployment to. Applies only to `GlobalManagedCompute` and `DataZoneManagedCompute`. Set
+   * only with PUT (create or replace), either at create or on an unattached deployment; once
+   * attached it cannot be changed or cleared. The deployment must match the reservation's
+   * `acceleratorType`, `sku.name`, and `scopeId`, and only a `Succeeded` reservation can be
+   * attached. Errors: `404 ReservationNotFound`, `400 ReservationScopeMismatch`,
+   * `409 ReservationNotReady`, `409 ReservationCapacityExceeded`, and
+   * `409 ReservationPlacementUnavailable`.
+   *
+   * Scaling an attached deployment with PATCH consumes only the additional GPUs beyond its current
+   * allocation. If they exceed the reservation's `availableCapacity`, PATCH returns
+   * `409 ReservationCapacityExceeded` and neither the deployment nor the reservation changes (the
+   * same as PUT with `growReservation=false`); if per-instance placement is unavailable, it returns
+   * `409 ReservationPlacementUnavailable`. Scaling in returns the released GPUs to the reservation.
+   * To grow the reservation while scaling, use PUT with `growReservation=true`.
    */
   @added(Versions.v2027_02_15_preview)
   reservationId?: Azure.Core.armResourceIdentifier<[

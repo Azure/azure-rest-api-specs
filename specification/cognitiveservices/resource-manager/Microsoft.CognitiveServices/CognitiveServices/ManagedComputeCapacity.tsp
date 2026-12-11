@@ -82,7 +82,11 @@ model ManagedComputeCapacityListParameters {
    * with `deploymentId` or `location`; `acceleratorType`, if set, must match the reservation, and
    * `offer` must be empty or match its SKU. Conflicting filters return `400 InvalidCapacityFilter`;
    * a missing reservation returns `404 ReservationNotFound`. A `Requested` reservation holds no
-   * accelerators and returns zero availability.
+   * accelerators and returns zero availability. In reservation-filtered results,
+   * `availableAccelerators` and `totalAvailableAccelerators` count accelerators (GPUs), while each
+   * `deploymentSizeCapacities[].totalAvailableCapacity` and `largestDeploymentCapacity` count model
+   * instances of that size; for example, 16 free GPUs yield 16 one-GPU, 4 four-GPU, or 2 eight-GPU
+   * instances.
    */
   @added(Versions.v2027_02_15_preview)
   @query("reservationId")
