@@ -24,7 +24,12 @@ export async function buildMitigationReport({
     JSON.parse(await readFile(mitigationResultPath, "utf8")),
   );
   if (result.status !== "success") {
-    const errorMessage = `SDK breaking change mitigation failed.\n\n${result.errorMessage ?? ""}\n\n[See mitigation workflow](${result.mitigationWorkflowUrl})`;
+    if (result.status === "skipped") {
+      const skippedMessage = `SDK breaking change mitigation skipped.\n\n${result.message ?? ""}\n\n[See mitigation workflow](${result.mitigationWorkflowUrl})`;
+      core.warning(skippedMessage);
+      return { report: `⚠️ ${skippedMessage}`, result };
+    }
+    const errorMessage = `SDK breaking change mitigation failed.\n\n${result.message ?? ""}\n\n[See mitigation workflow](${result.mitigationWorkflowUrl})`;
     core.warning(errorMessage); // Handle the failure case if needed
     return { report: `❌ ${errorMessage}`, result };
   }

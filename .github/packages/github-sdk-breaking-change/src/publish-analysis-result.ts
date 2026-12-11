@@ -17,14 +17,17 @@ export async function buildAnalysisReport(resultFilePath: string): Promise<{
 }> {
   const result = AnalysisResultSchema.parse(JSON.parse(await readFile(resultFilePath, "utf8")));
   const projectReports = result.projects.map((project) => {
-    const tableRows: string[][] = project.breakingChanges.length
-      ? project.breakingChanges.map((change) => [
+    const breakingChanges = project.breakingChanges.filter(
+      (change) => change.suppressionStatus !== "suppressed",
+    );
+    const tableRows: string[][] = breakingChanges.length
+      ? breakingChanges.map((change) => [
           escapeMarkdown(change.id),
           escapeMarkdown(change.breakingChange),
           escapeMarkdown(change.category),
           escapeMarkdown(change.suggestedFix),
         ])
-      : [["-", "No SDK breaking changes detected.", "-", "-"]];
+      : [["-", "No SDK breaking changes or No unsuppressed breaking changes.", "-", "-"]];
 
     const projectReport = [
       `**Typespec Project:** ${project.typespecProject}`,
