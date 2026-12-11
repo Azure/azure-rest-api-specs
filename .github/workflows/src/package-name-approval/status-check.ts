@@ -1,72 +1,20 @@
-import type { GitHubScriptArgs } from "@azure-tools/github-core/github";
-import { extractInputs } from "@azure-tools/github-core/context";
+import type { Core, GitHub } from "@azure-tools/github-core/github";
+import { getLatestCommitStatuses } from "@azure-tools/github-core/commit-statuses";
 import { PER_PAGE_MAX } from "../../../shared/src/github.ts";
+import type { PackageNameAnalysis } from "./post-results.ts";
 import { ANALYSIS_REQUIRED_MARKER, getReviewComment } from "./project-reviews.ts";
 
-/**
- * Verify package name approval status and report as a commit status on the PR.
- */
-export default async function statusCheck({ github, context, core }: GitHubScriptArgs) {
-  const { owner, repo, issue_number, head_sha } = await extractInputs(github, context, core);
-  const { data: pr } = await github.rest.pulls.get({
-    owner,
-    repo,
-    pull_number: issue_number,
-  });
+const STATUS_CONTEXT = "Package Name Approval";
 
-  const labels: string[] = pr.labels.map((label: { name?: string }) => label.name ?? "");
-  if (context.eventName === "workflow_run") {
-    if (pr.head.sha !== head_sha) {
-      core.warning("Ignoring stale package-name analysis status");
-      return;
-    }
-    const conclusion = (context.payload as { workflow_run?: { conclusion?: string } }).workflow_run
-      ?.conclusion;
-    if (conclusion !== "success") {
-      core.warning(`Package-name analysis did not succeed (${conclusion}); keeping review pending`);
-      await github.rest.repos.createCommitStatus({
-        owner,
-        repo,
-        sha: pr.head.sha,
-        state: "pending",
-        context: "Package Name Approval",
-        description: "Package name analysis must succeed before approval",
-      });
-      return;
-    }
-  }
+type PackageNameStatus = {
+  state: "success" | "pending";
+  description: string;
+};
 
-  const comments = await github.paginate(github.rest.issues.listComments, {
-    owner,
-    repo,
-    issue_number,
-    per_page: PER_PAGE_MAX,
-  });
-  const { body } = getReviewComment(comments);
-  if (body?.split("\n").includes(ANALYSIS_REQUIRED_MARKER)) {
-    core.warning("Fresh package-name analysis is required; labels cannot approve outdated results");
-    await github.rest.repos.createCommitStatus({
-      owner,
-      repo,
-      sha: pr.head.sha,
-      state: "pending",
-      context: "Package Name Approval",
-      description: "Package-name results invalid or outdated; update branch from main",
-    });
-    return;
-  }
-
+function getLabelStatus(core: Core, labels: string[]): PackageNameStatus {
   if (!labels.includes("package-name-review-required")) {
     core.info("No package name review required, passing");
-    await github.rest.repos.createCommitStatus({
-      owner,
-      repo,
-      sha: pr.head.sha,
-      state: "success",
-      context: "Package Name Approval",
-      description: "No package name review required",
-    });
-    return;
+    return { state: "success", description: "No package name review required" };
   }
 
   const pendingLabels = labels.filter(
@@ -76,34 +24,94 @@ export default async function statusCheck({ github, context, core }: GitHubScrip
     const pending = pendingLabels
       .map((l) => l.replace("package-name-", "").replace("-pending", ""))
       .join(", ");
-    await github.rest.repos.createCommitStatus({
-      owner,
-      repo,
-      sha: pr.head.sha,
-      state: "pending",
-      context: "Package Name Approval",
-      description: `Pending: ${pending}`,
-    });
     core.info(`Package name approval pending for: ${pending}`);
-  } else if (labels.includes("package-name-approved")) {
-    core.info("All package names approved - merge allowed");
-    await github.rest.repos.createCommitStatus({
-      owner,
-      repo,
-      sha: pr.head.sha,
-      state: "success",
-      context: "Package Name Approval",
-      description: "All package names approved",
-    });
-  } else {
-    core.warning("package-name-review-required is set but no pending or approved labels found");
-    await github.rest.repos.createCommitStatus({
-      owner,
-      repo,
-      sha: pr.head.sha,
-      state: "pending",
-      context: "Package Name Approval",
-      description: "Package name review in progress",
-    });
+    return { state: "pending", description: `Pending: ${pending}` };
   }
+  if (labels.includes("package-name-approved")) {
+    core.info("All package names approved - merge allowed");
+    return { state: "success", description: "All package names approved" };
+  }
+  core.warning("package-name-review-required is set but no pending or approved labels found");
+  return { state: "pending", description: "Package name review in progress" };
+}
+
+async function getStatus({
+  github,
+  core,
+  owner,
+  repo,
+  issueNumber,
+  labels,
+  analysis,
+}: {
+  github: GitHub;
+  core: Core;
+  owner: string;
+  repo: string;
+  issueNumber: number;
+  labels: string[];
+  analysis: PackageNameAnalysis;
+}): Promise<PackageNameStatus> {
+  if (analysis === "failed") {
+    return { state: "pending", description: "Package name analysis must succeed before approval" };
+  }
+  const comments = await github.paginate(github.rest.issues.listComments, {
+    owner,
+    repo,
+    issue_number: issueNumber,
+    per_page: PER_PAGE_MAX,
+  });
+  if (getReviewComment(comments).body?.split("\n").includes(ANALYSIS_REQUIRED_MARKER)) {
+    core.warning("Fresh package-name analysis is required; labels cannot approve outdated results");
+    return {
+      state: "pending",
+      description: "Package-name results invalid or outdated; update branch from main",
+    };
+  }
+  return getLabelStatus(core, labels);
+}
+
+/**
+ * Report the "Package Name Approval" commit status for `headSha`. Failed or outdated analysis
+ * keeps it pending regardless of labels. Until analysis for the head is available, only an
+ * existing status is corrected, so labels from an earlier head cannot create a passing status.
+ */
+export async function setPackageNameStatus({
+  github,
+  core,
+  owner,
+  repo,
+  issueNumber,
+  headSha,
+  labels,
+  analysis,
+}: {
+  github: GitHub;
+  core: Core;
+  owner: string;
+  repo: string;
+  issueNumber: number;
+  headSha: string;
+  labels: string[];
+  analysis: PackageNameAnalysis;
+}) {
+  const statuses = await getLatestCommitStatuses(github, owner, repo, headSha);
+  const currentStatus = statuses.find((item) => item.context === STATUS_CONTEXT);
+  if (!currentStatus && analysis === "unavailable") {
+    core.info(`No ${STATUS_CONTEXT} status on ${headSha} yet; waiting for package-name analysis.`);
+    return;
+  }
+
+  const status = await getStatus({ github, core, owner, repo, issueNumber, labels, analysis });
+  if (currentStatus?.state === status.state && currentStatus.description === status.description) {
+    core.info(`${STATUS_CONTEXT} status is already ${status.state}: ${status.description}`);
+    return;
+  }
+  await github.rest.repos.createCommitStatus({
+    owner,
+    repo,
+    sha: headSha,
+    ...status,
+    context: STATUS_CONTEXT,
+  });
 }

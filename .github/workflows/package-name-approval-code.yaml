@@ -58,6 +58,8 @@ jobs:
         if: always() && steps.detect.outputs.results
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: package-name-results
+          # Single-file artifact so Summarize Checks can read it without unzipping.
+          name: package-name-results.json
           path: ${{ steps.detect.outputs.results_path }}
+          archive: false
           if-no-files-found: ignore

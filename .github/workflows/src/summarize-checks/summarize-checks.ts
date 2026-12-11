@@ -67,6 +67,7 @@ import {
   syncMonitoredStatuses,
 } from "../set-status.ts";
 import { reconcileTypeSpecSuppressions } from "../typespec-suppressions/suppressions-comment.ts";
+import { reconcilePackageNameReview } from "../package-name-approval/reconcile-labels.ts";
 import {
   ImpactAssessmentSchema,
   brChRevApproval,
@@ -398,6 +399,7 @@ export default async function summarizeChecks({
       return pending;
     };
 
+    let currentLabels = getLabelNames(pr);
     let workflowRuns: WorkflowRuns | undefined;
     const deferredErrors: Error[] = [];
 
@@ -417,7 +419,26 @@ export default async function summarizeChecks({
       deferredErrors.push(listError);
     }
 
-    let currentLabels = getLabelNames(pr);
+    try {
+      currentLabels = await reconcilePackageNameReview({
+        github,
+        core,
+        owner,
+        repo,
+        issueNumber: issue_number,
+        headSha: effectiveHeadSha,
+        baseRef: pr.base.ref,
+        currentLabels,
+        workflowRuns,
+        commentsCache,
+        listRunArtifacts,
+      });
+    } catch (error) {
+      const reviewError = error instanceof Error ? error : new Error(String(error));
+      core.error(`Package name review reconciliation failed: ${reviewError.message}`);
+      deferredErrors.push(reviewError);
+    }
+
     const unverifiedOverrideContexts = new Set<string>();
 
     if (workflowRuns) {

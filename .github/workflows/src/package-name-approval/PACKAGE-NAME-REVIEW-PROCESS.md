@@ -28,7 +28,7 @@ When a PR modifies any `tspconfig.yaml` file, the analyze-code workflow:
 3. Compares against the base branch to detect only **changed** package names
 4. Determines if the service is data-plane or management-plane (from the emitter metadata)
 5. For management-plane PRs, validates package name format against language-specific naming rules (defined in `.github/package-name-format-rules.yml`)
-6. Uploads results for the status workflow
+6. Uploads the results as a single-file artifact for Summarize Checks
 
 ### Tier 1 Language Requirement
 
@@ -41,7 +41,7 @@ Languages with configuration in `tspconfig.yaml` show their proposed package nam
 
 ### Status + Approval
 
-The status workflow posts the package name review comment (showing both package name and namespace per language), applies `package-name-<lang>-pending` labels for all Tier 1 languages, and validates architect approval labels.
+When the analyze-code workflow completes, Summarize Checks reads its results, posts the package name review comment (showing both package name and namespace per language), applies `package-name-<lang>-pending` labels for all Tier 1 languages, and validates architect approval labels. Each analysis run attempt is applied once.
 
 - **Data plane:** Each language architect approves their language by applying `package-name-<lang>-approved`
 - **Management plane:** ArthurMa1978 or m-nash can apply `package-name-approved-all` to approve all languages at once
@@ -64,6 +64,7 @@ A required status check (`Package Name Approval`) blocks merge until all Tier 1 
 
 - Passes when all `package-name-*-pending` labels have corresponding `package-name-*-approved` labels
 - Fails when any pending package name lacks approval
+- Stays pending when the analysis run fails or its results are invalid or outdated
 - Skipped when the PR doesn't modify tspconfig.yaml (no package name changes)
 
 ### Reset on Change
@@ -149,12 +150,13 @@ Package name format validation (regex-based naming rules from `.github/package-n
 
 ## Security Model
 
-The approval workflow uses `pull_request_target` events, which grant write access to the repository. This is required because `pull_request` events from forks run with read-only permissions and cannot modify labels or commit statuses.
+Summarize Checks (`summarize-checks.yaml`) owns the review comment, labels, approval enforcement, and the `Package Name Approval` status. It runs with write access on `workflow_run` events, serialized per PR. This is required because `pull_request` events from forks run with read-only permissions and cannot modify labels or commit statuses.
 
 Mitigations:
 
 - **Detection runs in read-only context:** The `pull_request` workflow (`package-name-approval-code.yaml`) checks out the PR and runs `tsp compile` to extract metadata. This workflow has read-only permissions and cannot modify labels or commit statuses.
-- **Label/status changes use `pull_request_target` and `workflow_run`:** These workflows have write access but only read configuration files (approvers YAML, format rules) from the base branch, never execute PR code.
+- **Label/status changes use `workflow_run`:** Summarize Checks has write access but only reads configuration files (approvers YAML, format rules) from the base branch and the analysis results as data. It never executes PR code. Results are schema-validated and size-bounded, and only artifacts from the current run attempt are used.
+- **Authoritative label history:** Summarize Checks validates each package-name label's latest change and its actor from the PR's issue events, not from the triggering payload. A later run still enforces a change whose own run was replaced in the per-PR queue, and reopening a PR enforces changes made while it was closed. Summarize Checks creates the first `Package Name Approval` status only after analysis completes for the PR head; before that it only corrects an existing status. If the history doesn't match the current labels, the run fails without changing the status so it can be retried.
 - **Unauthorized label reversal:** If an unauthorized user adds an approval label, the workflow removes it and posts a warning comment.
 - **Unauthorized removal guard:** If an unauthorized user removes a pending label, the workflow re-applies it.
 - **Approver allowlist:** Only users listed in `.github/protected-labels.yml` can approve package names.
