@@ -38,11 +38,13 @@ interface SourceControls {
   /**
    * Gets a source control byt its identifier.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is Extension.Read<OperationalInsights, SourceControl, Error = CloudError>;
 
   /**
    * Creates a source control.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   create is Extension.CreateOrReplaceSync<
     OperationalInsights,
     SourceControl,
@@ -52,6 +54,7 @@ interface SourceControls {
   /**
    * Gets all source controls, without source control items.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is Extension.ListByTarget<
     OperationalInsights,
     SourceControl,
@@ -62,6 +65,7 @@ interface SourceControls {
   /**
    * Delete a source control.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is Extension.ActionSync<
     OperationalInsights,
     SourceControl,

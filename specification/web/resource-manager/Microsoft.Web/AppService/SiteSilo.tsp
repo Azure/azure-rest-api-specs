@@ -36,6 +36,7 @@ interface SiteSiloResources {
   /**
    * Gets all silos for a Web App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   listSiteSilos is ArmResourceListByParent<
     SiteSilo,
     Response = ArmResponse<SiteSiloCollection>,
@@ -45,11 +46,13 @@ interface SiteSiloResources {
   /**
    * Gets a specific silo for a Web App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   getSiteSilo is ArmResourceRead<SiteSilo, Error = DefaultErrorResponse>;
 
   /**
    * Creates or updates a silo for a Web App. Returns 202 with polling headers when background work is queued, or 200 when no update is needed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "The implemented silo PUT returns 202 with a resource body and polling headers when work is queued, or 200 when no update is needed. It does not return 201; this exception requires ARM approval."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "CsmHelper.CreateAsyncResponse includes the silo resource body in the implemented 202 response."
   @Azure.Core.useFinalStateVia("azure-async-operation")
@@ -68,6 +71,7 @@ interface SiteSiloResources {
   /**
    * Updates only the tags of a Web App silo. Silo configuration and provisioning state are not modified.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @patch(#{ implicitOptionality: false })
   updateSiteSilo is ArmCustomPatchSync<
     SiteSilo,
@@ -78,6 +82,7 @@ interface SiteSiloResources {
   /**
    * Deletes a silo for a Web App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   deleteSiteSilo is ArmResourceDeleteWithoutOkAsync<
     SiteSilo,
     Error = DefaultErrorResponse
@@ -86,6 +91,7 @@ interface SiteSiloResources {
   /**
    * Forces a fresh revision for an Active Backup primary Web App and re-syncs all of its silos. The refresh request is recorded synchronously; silos then converge asynchronously — track progress through each silo's revisionNumber.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @action("refreshSilos")
   refreshSiteSilos is ArmResourceActionNoContentSync<
     Site,
@@ -157,6 +163,7 @@ interface SiteSiloVirtualNetworkConnections {
   /**
    * Lists the virtual network connections of a Web App silo. Returns the singleton virtualNetwork connection when configured, or an empty collection otherwise.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   listSiteSiloVnetConnections is ArmResourceListByParent<
     SiteSiloVirtualNetworkConnection,
     Response = ArmResponse<SiteSiloVirtualNetworkConnectionCollection>,
@@ -166,6 +173,7 @@ interface SiteSiloVirtualNetworkConnections {
   /**
    * Gets the virtual network the silo is connected to.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   getSiteSiloVnetConnection is SiteSiloVirtualNetworkConnectionOps.Read<
     SwiftVirtualNetwork,
     OverrideErrorType = DefaultErrorResponse
@@ -175,6 +183,7 @@ interface SiteSiloVirtualNetworkConnections {
    * Adds a virtual network connection to a silo, or updates the connection properties.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateSiteSiloVnetConnection retains the existing App Service PUT path sites/{name}/silos/{siloName}/virtualNetworkConnections/virtualNetwork."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   createOrUpdateSiteSiloVnetConnection is SiteSiloVirtualNetworkConnectionOps.CreateOrUpdateSync<
     SwiftVirtualNetwork,
     OverrideErrorType = DefaultErrorResponse
@@ -183,6 +192,7 @@ interface SiteSiloVirtualNetworkConnections {
   /**
    * Updates the properties of a virtual network connection on a silo.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @patch(#{ implicitOptionality: false })
   updateSiteSiloVnetConnection is SiteSiloVirtualNetworkConnectionOps.CustomPatchSync<
     SwiftVirtualNetwork,
@@ -193,6 +203,7 @@ interface SiteSiloVirtualNetworkConnections {
   /**
    * Deletes the virtual network connection from a silo.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   deleteSiteSiloVnetConnection is SiteSiloVirtualNetworkConnectionOps.DeleteSync<
     SwiftVirtualNetwork,
     Response = ArmDeletedResponse | ArmDeletedNoContentResponse,

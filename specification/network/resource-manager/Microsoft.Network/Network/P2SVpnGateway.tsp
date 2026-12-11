@@ -56,11 +56,13 @@ interface P2SVpnGateways {
   /**
    * Retrieves the details of a virtual wan p2s vpn gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<P2SVpnGateway, Error = CloudError>;
 
   /**
    * Creates a virtual wan p2s vpn gateway if it doesn't exist else updates the existing gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     P2SVpnGateway,
     Error = CloudError
@@ -69,6 +71,7 @@ interface P2SVpnGateways {
   /**
    * Updates virtual wan p2s vpn gateway tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("P2SVpnGateways")
   @patch(#{ implicitOptionality: false })
@@ -83,6 +86,7 @@ interface P2SVpnGateways {
   /**
    * Deletes a virtual wan p2s vpn gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     P2SVpnGateway,
@@ -96,6 +100,7 @@ interface P2SVpnGateways {
   /**
    * Lists all the P2SVpnGateways in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     P2SVpnGateway,
     Response = ArmResponse<ListP2SVpnGatewaysResult>,
@@ -105,6 +110,7 @@ interface P2SVpnGateways {
   /**
    * Lists all the P2SVpnGateways in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmListBySubscriptionWithResourceName<
     P2SVpnGateway,
     OverrideResourceName = "P2SVpnGateway",
@@ -115,6 +121,7 @@ interface P2SVpnGateways {
   /**
    * Resets the primary of the p2s vpn gateway in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("P2SVpnGateways")
   reset is ArmResourceActionAsync<
     P2SVpnGateway,
@@ -126,6 +133,7 @@ interface P2SVpnGateways {
   /**
    * Generates VPN profile for P2S client of the P2SVpnGateway in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("P2SVpnGateways")
   @action("generatevpnprofile")
   generateVpnProfile is ArmResourceActionAsync<
@@ -138,6 +146,7 @@ interface P2SVpnGateways {
   /**
    * Gets the connection health of P2S clients of the virtual wan P2SVpnGateway in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("P2SVpnGateways")
   getP2sVpnConnectionHealth is ArmResourceActionAsync<
     P2SVpnGateway,
@@ -149,6 +158,7 @@ interface P2SVpnGateways {
   /**
    * Gets the sas url to get the connection health detail of P2S clients of the virtual wan P2SVpnGateway in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("P2SVpnGateways")
   getP2sVpnConnectionHealthDetailed is ArmResourceActionAsync<
     P2SVpnGateway,
@@ -160,6 +170,7 @@ interface P2SVpnGateways {
   /**
    * Disconnect P2S vpn connections of the virtual wan P2SVpnGateway in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("P2SVpnGateways")
   disconnectP2sVpnConnections is P2SVpnGatewayOps.ActionAsync<
     P2SVpnGateway,

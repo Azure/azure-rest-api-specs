@@ -62,6 +62,7 @@ interface DetectorResponses {
   /**
    * Description for Get Hosting Environment Detector Response
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get Hosting Environment Detector Response")
   getHostingEnvironmentDetectorResponse is DetectorResponseOps.Read<
     DetectorResponse,
@@ -94,6 +95,7 @@ interface DetectorResponses {
   /**
    * Description for List Hosting Environment Detector Responses
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List Hosting Environment Detector Responses")
   listHostingEnvironmentDetectorResponses is DetectorResponseOps.List<
     DetectorResponse,
@@ -131,6 +133,7 @@ interface Diagnostics {
   /**
    * Description for Get site detector response
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get site detector response")
   getSiteDetectorResponse is DiagnosticOps.Read<
     DetectorResponse,
@@ -163,6 +166,7 @@ interface Diagnostics {
   /**
    * Description for List Site Detector Responses
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List Site Detector Responses")
   listSiteDetectorResponses is DiagnosticOps.List<
     DetectorResponse,
@@ -207,6 +211,7 @@ interface DetectorResponseOperationGroup {
   /**
    * Description for Get site detector response
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get site detector response")
   getSiteDetectorResponseSlot is DetectorResponseOperationGroupOps.Read<
     DetectorResponse,
@@ -239,6 +244,7 @@ interface DetectorResponseOperationGroup {
   /**
    * Description for List Site Detector Responses
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List Site Detector Responses")
   listSiteDetectorResponsesSlot is DetectorResponseOperationGroupOps.List<
     DetectorResponse,

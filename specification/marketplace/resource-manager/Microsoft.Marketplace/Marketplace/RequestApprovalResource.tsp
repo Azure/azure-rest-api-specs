@@ -32,6 +32,7 @@ interface RequestApprovalResources {
   /**
    * Get open request approval details
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getRequestApproval is ArmResourceRead<
     RequestApprovalResource,
     Error = ErrorResponse
@@ -40,6 +41,7 @@ interface RequestApprovalResources {
   /**
    * Create approval request
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createApprovalRequest is ArmResourceCreateOrReplaceSync<
     RequestApprovalResource,
@@ -50,6 +52,7 @@ interface RequestApprovalResources {
   /**
    * Get all open approval requests of current user
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getApprovalRequestsList is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
     RequestApprovalResource,
     Response = ArmResponse<RequestApprovalsList>,
@@ -59,6 +62,7 @@ interface RequestApprovalResources {
   /**
    * Get request statuses foreach plan, this api is used as a complex GET action.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @action("query")
   queryRequestApproval is ArmResourceActionSync<
     RequestApprovalResource,
@@ -71,6 +75,7 @@ interface RequestApprovalResources {
   /**
    * Withdraw a user request approval on specific plan
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published PrivateStore_WithdrawPlan POST response is HTTP 200 without a body."
   withdrawPlan is ArmResourceActionSync<
     RequestApprovalResource,

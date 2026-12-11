@@ -32,6 +32,7 @@ interface CloudEndpoints {
   /**
    * Get a given CloudEndpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   get is ArmResourceRead<
     CloudEndpoint,
     Response = CloudEndpoint & {
@@ -49,6 +50,7 @@ interface CloudEndpoints {
   /**
    * Create a new CloudEndpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @put
   @Azure.Core.useFinalStateVia("location")
@@ -81,6 +83,7 @@ interface CloudEndpoints {
   /**
    * Patch a given CloudEndpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   @added(Versions.v2025_12_01)
   @Azure.Core.useFinalStateVia("location")
   update is ArmCustomPatchSync<
@@ -112,6 +115,7 @@ interface CloudEndpoints {
   /**
    * Delete a given CloudEndpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @Azure.Core.useFinalStateVia("location")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -143,6 +147,7 @@ interface CloudEndpoints {
   /**
    * Get a CloudEndpoint List.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   listBySyncGroup is ArmResourceListByParent<
     CloudEndpoint,
     Response = ArmResponse<CloudEndpointArray> & {
@@ -160,6 +165,7 @@ interface CloudEndpoints {
   /**
    * Pre Backup a given CloudEndpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   @action("prebackup")
   preBackup is ArmResourceActionSync<
     CloudEndpoint,
@@ -194,6 +200,7 @@ interface CloudEndpoints {
   /**
    * Post Backup a given CloudEndpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   @action("postbackup")
   postBackup is ArmResourceActionSync<
     CloudEndpoint,
@@ -227,6 +234,7 @@ interface CloudEndpoints {
   /**
    * Pre Restore a given CloudEndpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   @action("prerestore")
   preRestore is ArmResourceActionSync<
     CloudEndpoint,
@@ -248,6 +256,7 @@ interface CloudEndpoints {
   /**
    * Restore Heartbeat a given CloudEndpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published CloudEndpoints_restoreheartbeat POST response is HTTP 200 without a body."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("CloudEndpoints_restoreheartbeat")
@@ -269,6 +278,7 @@ interface CloudEndpoints {
   /**
    * Post Restore a given CloudEndpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   @action("postrestore")
   postRestore is ArmResourceActionSync<
     CloudEndpoint,
@@ -290,6 +300,7 @@ interface CloudEndpoints {
   /**
    * Triggers detection of changes performed on Azure File share connected to the specified Azure File Sync Cloud Endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   triggerChangeDetection is ArmResourceActionSync<
     CloudEndpoint,
     TriggerChangeDetectionParameters,
@@ -310,6 +321,7 @@ interface CloudEndpoints {
   /**
    * Get the AFS file share metadata signing certificate public keys.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   @get
   afsShareMetadataCertificatePublicKeys is ArmResourceActionSync<
     CloudEndpoint,

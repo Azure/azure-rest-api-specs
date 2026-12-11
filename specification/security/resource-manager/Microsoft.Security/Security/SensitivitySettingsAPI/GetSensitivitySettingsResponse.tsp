@@ -33,6 +33,7 @@ interface GetSensitivitySettingsResponses {
   /**
    * Gets data sensitivity settings for sensitive data discovery
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("sensitivitySettings")
   get is ArmResourceRead<
     GetSensitivitySettingsResponse,
@@ -43,6 +44,7 @@ interface GetSensitivitySettingsResponses {
   /**
    * Create or update data sensitivity settings for sensitive data discovery
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: sensitivity settings use the existing sensitivitySettings/current singleton PUT path."
   @tag("sensitivitySettings")
@@ -57,6 +59,7 @@ interface GetSensitivitySettingsResponses {
   /**
    * Gets a list with a single sensitivity settings resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
     GetSensitivitySettingsResponse,
     BaseParameters = Azure.ResourceManager.Foundations.TenantBaseParameters,

@@ -20,6 +20,7 @@ interface SubAssessmentsOperationGroup {
   /**
    * Get security sub-assessments on all your scanned resources inside a subscription scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("SubAssessments")
   @autoRoute
   @get

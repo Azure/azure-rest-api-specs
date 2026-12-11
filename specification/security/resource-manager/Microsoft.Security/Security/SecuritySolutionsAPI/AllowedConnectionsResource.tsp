@@ -56,11 +56,13 @@ interface AllowedConnectionsResources {
   /**
    * Gets the list of all possible traffic between resources for the subscription and location, based on connection type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<AllowedConnectionsResource, Error = CloudError>;
 
   /**
    * Gets the list of all possible traffic between resources for the subscription and location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByHomeRegion is Azure.ResourceManager.Extension.ListByTarget<
     Azure.ResourceManager.Extension.Subscription,
     AllowedConnectionsResource,

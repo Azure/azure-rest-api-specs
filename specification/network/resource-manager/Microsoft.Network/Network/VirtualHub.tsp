@@ -93,12 +93,14 @@ interface VirtualHubs {
   /**
    * Retrieves the details of a VirtualHub.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   get is ArmResourceRead<VirtualHub, Error = CloudError>;
 
   /**
    * Creates a VirtualHub resource if it doesn't exist else updates the existing VirtualHub.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     VirtualHub,
@@ -108,6 +110,7 @@ interface VirtualHubs {
   /**
    * Updates VirtualHub tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualWANs")
   @patch(#{ implicitOptionality: false })
   @autoRoute
@@ -120,6 +123,7 @@ interface VirtualHubs {
   /**
    * Deletes a VirtualHub.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @autoRoute
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -134,6 +138,7 @@ interface VirtualHubs {
   /**
    * Lists all the VirtualHubs in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   listByResourceGroup is ArmResourceListByParent<
     VirtualHub,
@@ -144,6 +149,7 @@ interface VirtualHubs {
   /**
    * Lists all the VirtualHubs in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   list is ArmListBySubscriptionWithResourceName<
     VirtualHub,
@@ -155,6 +161,7 @@ interface VirtualHubs {
   /**
    * Gets the effective routes configured for the Virtual Hub resource or the specified resource .
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("effectiveRoutes")
   @autoRoute
   getEffectiveVirtualHubRoutes is ArmResourceActionAsync<
@@ -168,6 +175,7 @@ interface VirtualHubs {
   /**
    * Gets the inbound routes configured for the Virtual Hub on a particular connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("inboundRoutes")
   @autoRoute
   getInboundRoutes is ArmResourceActionAsync<
@@ -180,6 +188,7 @@ interface VirtualHubs {
   /**
    * Gets the outbound routes configured for the Virtual Hub on a particular connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("outboundRoutes")
   @autoRoute
   getOutboundRoutes is ArmResourceActionAsync<
@@ -192,6 +201,7 @@ interface VirtualHubs {
   /**
    * Creates a hub virtual network connection if it doesn't exist else updates the existing one.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @put
   @Azure.Core.useFinalStateVia("azure-async-operation")
@@ -213,6 +223,7 @@ interface VirtualHubs {
   /**
    * Deletes a HubVirtualNetworkConnection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @delete
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualHubs/{virtualHubName}/hubVirtualNetworkConnections/{connectionName}")
   hubVirtualNetworkConnectionsDelete is HubVirtualNetworkConnectionOps.ActionAsync<
@@ -232,6 +243,7 @@ interface VirtualHubs {
   /**
    * Retrieves the details of a HubVirtualNetworkConnection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualHubs/{virtualHubName}/hubVirtualNetworkConnections/{connectionName}")
   hubVirtualNetworkConnectionsGet is HubVirtualNetworkConnectionOps.ActionSync<
@@ -244,6 +256,7 @@ interface VirtualHubs {
   /**
    * Retrieves the details of all HubVirtualNetworkConnections.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @get
   @autoRoute
@@ -258,6 +271,7 @@ interface VirtualHubs {
   /**
    * Retrieves the details of a VirtualHubRouteTableV2.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualHubs/{virtualHubName}/routeTables/{routeTableName}")
   virtualHubRouteTableV2sGet is VirtualHubRouteTableV2Ops.ActionSync<
@@ -270,6 +284,7 @@ interface VirtualHubs {
   /**
    * Creates a VirtualHubRouteTableV2 resource if it doesn't exist else updates the existing VirtualHubRouteTableV2.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @put
   @Azure.Core.useFinalStateVia("azure-async-operation")
@@ -291,6 +306,7 @@ interface VirtualHubs {
   /**
    * Deletes a VirtualHubRouteTableV2.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @delete
   virtualHubRouteTableV2sDelete is VirtualHubRouteTableV2Ops.ActionAsync<
     VirtualHub,
@@ -309,6 +325,7 @@ interface VirtualHubs {
   /**
    * Retrieves the details of all VirtualHubRouteTableV2s.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @get
   @action("routeTables")

@@ -26,11 +26,13 @@ interface Identities {
   /**
    * Gets the identity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<Identity, Error = CloudError>;
 
   /**
    * Create or update an identity in the specified subscription and resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     Identity,
     Error = CloudError
@@ -39,16 +41,19 @@ interface Identities {
   /**
    * Update an identity in the specified subscription and resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   update is ArmCustomPatchSync<Identity, IdentityUpdate, Error = CloudError>;
 
   /**
    * Deletes the identity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<Identity, Error = CloudError>;
 
   /**
    * Lists all the userAssignedIdentities available under the specified ResourceGroup.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     Identity,
     Response = UserAssignedIdentitiesListResult,
@@ -58,6 +63,7 @@ interface Identities {
   /**
    * Lists all the userAssignedIdentities available under the specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listBySubscription is ArmListBySubscription<
     Identity,
     Response = UserAssignedIdentitiesListResult,

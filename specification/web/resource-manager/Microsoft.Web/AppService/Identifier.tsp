@@ -61,6 +61,7 @@ interface Identifiers {
   /**
    * Description for Get domain ownership identifier for web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get domain ownership identifier for web app.")
   getDomainOwnershipIdentifier is IdentifierOps.Read<
     Identifier,
@@ -70,6 +71,7 @@ interface Identifiers {
   /**
    * Description for Creates a domain ownership identifier for web app, or updates an existing ownership identifier.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates a domain ownership identifier for web app, or updates an existing ownership identifier.")
   @summary("Creates a domain ownership identifier for web app, or updates an existing ownership identifier.")
@@ -82,6 +84,7 @@ interface Identifiers {
   /**
    * Description for Creates a domain ownership identifier for web app, or updates an existing ownership identifier.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Creates a domain ownership identifier for web app, or updates an existing ownership identifier.")
   @patch(#{ implicitOptionality: false })
   updateDomainOwnershipIdentifier is IdentifierOps.CustomPatchSync<
@@ -93,6 +96,7 @@ interface Identifiers {
   /**
    * Description for Deletes a domain ownership identifier for a web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Deletes a domain ownership identifier for a web app.")
   deleteDomainOwnershipIdentifier is IdentifierOps.DeleteSync<
     Identifier,
@@ -102,6 +106,7 @@ interface Identifiers {
   /**
    * Description for Lists ownership identifiers for domain associated with web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Lists ownership identifiers for domain associated with web app.")
   listDomainOwnershipIdentifiers is IdentifierOps.List<
     Identifier,
@@ -146,6 +151,7 @@ interface IdentifierOperationGroup {
   /**
    * Description for Get domain ownership identifier for web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get domain ownership identifier for web app.")
   getDomainOwnershipIdentifierSlot is IdentifierOperationGroupOps.Read<
     Identifier,
@@ -155,6 +161,7 @@ interface IdentifierOperationGroup {
   /**
    * Description for Creates a domain ownership identifier for web app, or updates an existing ownership identifier.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates a domain ownership identifier for web app, or updates an existing ownership identifier.")
   createOrUpdateDomainOwnershipIdentifierSlot is IdentifierOperationGroupOps.CreateOrUpdateSync<
@@ -166,6 +173,7 @@ interface IdentifierOperationGroup {
   /**
    * Description for Creates a domain ownership identifier for web app, or updates an existing ownership identifier.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Creates a domain ownership identifier for web app, or updates an existing ownership identifier.")
   @patch(#{ implicitOptionality: false })
   updateDomainOwnershipIdentifierSlot is IdentifierOperationGroupOps.CustomPatchSync<
@@ -177,6 +185,7 @@ interface IdentifierOperationGroup {
   /**
    * Description for Deletes a domain ownership identifier for a web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Deletes a domain ownership identifier for a web app.")
   deleteDomainOwnershipIdentifierSlot is IdentifierOperationGroupOps.DeleteSync<
     Identifier,
@@ -186,6 +195,7 @@ interface IdentifierOperationGroup {
   /**
    * Description for Lists ownership identifiers for domain associated with web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Lists ownership identifiers for domain associated with web app.")
   listDomainOwnershipIdentifiersSlot is IdentifierOperationGroupOps.List<
     Identifier,

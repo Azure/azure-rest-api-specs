@@ -63,6 +63,7 @@ interface PrivateAccesses {
   /**
    * Description for Gets data around private site access enablement and authorized Virtual Networks that can access the site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets data around private site access enablement and authorized Virtual Networks that can access the site.")
   getPrivateAccess is PrivateAccessOps.Read<
     PrivateAccess,
@@ -73,6 +74,7 @@ interface PrivateAccesses {
    * Description for Sets data around private site access enablement and authorized Virtual Networks that can access the site.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: putPrivateAccessVnet retains the existing App Service PUT path sites/{name}/privateAccess/virtualNetworks."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Sets data around private site access enablement and authorized Virtual Networks that can access the site.")
   putPrivateAccessVnet is PrivateAccessOps.CreateOrUpdateSync<
@@ -119,6 +121,7 @@ interface PrivateAccessOperationGroup {
   /**
    * Description for Gets data around private site access enablement and authorized Virtual Networks that can access the site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets data around private site access enablement and authorized Virtual Networks that can access the site.")
   getPrivateAccessSlot is PrivateAccessOperationGroupOps.Read<
     PrivateAccess,
@@ -129,6 +132,7 @@ interface PrivateAccessOperationGroup {
    * Description for Sets data around private site access enablement and authorized Virtual Networks that can access the site.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: putPrivateAccessVnetSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/privateAccess/virtualNetworks."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Sets data around private site access enablement and authorized Virtual Networks that can access the site.")
   putPrivateAccessVnetSlot is PrivateAccessOperationGroupOps.CreateOrUpdateSync<

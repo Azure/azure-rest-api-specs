@@ -32,6 +32,7 @@ interface MdeOnboardings {
   /**
    * The default configuration or data needed to onboard the machine to MDE
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("MdeOnboarding")
   get is ArmResourceRead<
     MdeOnboardingData,
@@ -42,6 +43,7 @@ interface MdeOnboardings {
   /**
    * The configuration or data needed to onboard the machine to MDE
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("MdeOnboarding")
   list is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
     MdeOnboardingData,

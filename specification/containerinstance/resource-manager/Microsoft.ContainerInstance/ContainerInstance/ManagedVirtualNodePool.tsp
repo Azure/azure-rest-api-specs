@@ -232,11 +232,13 @@ interface ManagedVirtualNodePools {
   /**
    * Get the properties of the specified managed virtual node pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<ManagedVirtualNodePool, Error = CloudError>;
 
   /**
    * List managed virtual node pools by resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     ManagedVirtualNodePool,
     Error = CloudError
@@ -245,6 +247,7 @@ interface ManagedVirtualNodePools {
   /**
    * List managed virtual node pools by subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listBySubscription is ArmListBySubscription<
     ManagedVirtualNodePool,
     Error = CloudError
@@ -253,6 +256,7 @@ interface ManagedVirtualNodePools {
   /**
    * Create or update a managed virtual node pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     ManagedVirtualNodePool,
     Error = CloudError
@@ -261,6 +265,7 @@ interface ManagedVirtualNodePools {
   /**
    * Update a managed virtual node pool. Only tags and a limited set of properties can be updated.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   update is ArmCustomPatchAsync<
     ManagedVirtualNodePool,
     PatchModel = ManagedVirtualNodePoolUpdate,
@@ -270,6 +275,7 @@ interface ManagedVirtualNodePools {
   /**
    * Delete a managed virtual node pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteWithoutOkAsync<
     ManagedVirtualNodePool,
     Error = CloudError

@@ -62,6 +62,7 @@ interface ActionGroupResources {
   /**
    * Get an action group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<
     ActionGroupResource,
     Error = Microsoft.Common.ErrorResponse
@@ -70,6 +71,7 @@ interface ActionGroupResources {
   /**
    * Create a new action group or update an existing one.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     ActionGroupResource,
     Error = Microsoft.Common.ErrorResponse
@@ -78,6 +80,7 @@ interface ActionGroupResources {
   /**
    * Updates an existing action group's tags. To update other fields use the CreateOrUpdate method.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     ActionGroupResource,
@@ -88,6 +91,7 @@ interface ActionGroupResources {
   /**
    * Delete an action group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   delete is ArmResourceDeleteSync<
     ActionGroupResource,
     Error = Microsoft.Common.ErrorResponse
@@ -96,6 +100,7 @@ interface ActionGroupResources {
   /**
    * Get a list of all action groups in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listByResourceGroup is ArmResourceListByParent<
     ActionGroupResource,
     Response = ArmResponse<ActionGroupList>,
@@ -105,6 +110,7 @@ interface ActionGroupResources {
   /**
    * Get a list of all action groups in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listBySubscriptionId is ArmListBySubscription<
     ActionGroupResource,
     Response = ArmResponse<ActionGroupList>,
@@ -114,6 +120,7 @@ interface ActionGroupResources {
   /**
    * Send test notifications to a set of provided receivers
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @action("createNotifications")
   createNotificationsAtActionGroupResourceLevel is ArmResourceActionAsync<
     ActionGroupResource,
@@ -125,6 +132,7 @@ interface ActionGroupResources {
   /**
    * Get the test notifications by the notification id
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/actionGroups/{actionGroupName}/notificationStatus/{notificationId}")
   getTestNotificationsAtActionGroupResourceLevel is ActionGroupResourcesOps.ActionSync<
@@ -137,6 +145,7 @@ interface ActionGroupResources {
   /**
    * Enable a receiver in an action group. This changes the receiver's status from Disabled to Enabled. This operation is only supported for Email or SMS receivers.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse and returns HTTP 409 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published ActionGroups_EnableReceiver POST response is HTTP 200 without a body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("subscribe")

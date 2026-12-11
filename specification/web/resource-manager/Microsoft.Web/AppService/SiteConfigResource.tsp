@@ -60,6 +60,7 @@ interface SiteConfigResources {
   /**
    * Description for Gets the configuration of an app, such as platform version and bitness, default documents, virtual applications, Always On, etc.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the configuration of an app, such as platform version and bitness, default documents, virtual applications, Always On, etc.")
   getConfiguration is SiteConfigResourceOps.Read<
     SiteConfigResource,
@@ -70,6 +71,7 @@ interface SiteConfigResources {
    * Description for Updates the configuration of an app.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateConfiguration retains the existing App Service PUT path sites/{name}/config/web."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the configuration of an app.")
   @summary("Updates the configuration of an app.")
@@ -82,6 +84,7 @@ interface SiteConfigResources {
   /**
    * Description for Updates the configuration of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Updates the configuration of an app.")
   @patch(#{ implicitOptionality: false })
   updateConfiguration is SiteConfigResourceOps.CustomPatchSync<
@@ -93,6 +96,7 @@ interface SiteConfigResources {
   /**
    * Description for Gets a list of web app configuration snapshots identifiers. Each element of the list contains a timestamp and the ID of the snapshot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets a list of web app configuration snapshots identifiers. Each element of the list contains a timestamp and the ID of the snapshot.")
   @get
   @action("snapshots")
@@ -165,6 +169,7 @@ interface SiteConfigResourceOperationGroup {
   /**
    * Description for Gets a snapshot of the configuration of an app at a previous point in time.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets a snapshot of the configuration of an app at a previous point in time.")
   getConfigurationSnapshot is SiteConfigResourceOperationGroupOps.Read<
     SiteConfigResource,
@@ -174,6 +179,7 @@ interface SiteConfigResourceOperationGroup {
   /**
    * Description for List the configurations of an app
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List the configurations of an app")
   listConfigurations is ListConfigurationsOps.List<
     SiteConfigResource,
@@ -184,6 +190,7 @@ interface SiteConfigResourceOperationGroup {
   /**
    * Description for Reverts the configuration of an app to a previous snapshot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Reverts the configuration of an app to a previous snapshot.")
   @action("recover")
   recoverSiteConfigurationSnapshot is SiteConfigResourceOperationGroupOps.ActionSync<
@@ -230,6 +237,7 @@ interface SiteConfigSlotResourceOperationGroup {
   /**
    * Description for Gets the configuration of an app, such as platform version and bitness, default documents, virtual applications, Always On, etc.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the configuration of an app, such as platform version and bitness, default documents, virtual applications, Always On, etc.")
   getConfigurationSlot is SiteConfigSlotResourceOperationGroupOps.Read<
     SiteConfigResource,
@@ -240,6 +248,7 @@ interface SiteConfigSlotResourceOperationGroup {
    * Description for Updates the configuration of an app.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateConfigurationSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/web."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the configuration of an app.")
   createOrUpdateConfigurationSlot is SiteConfigSlotResourceOperationGroupOps.CreateOrUpdateSync<
@@ -251,6 +260,7 @@ interface SiteConfigSlotResourceOperationGroup {
   /**
    * Description for Updates the configuration of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Updates the configuration of an app.")
   @patch(#{ implicitOptionality: false })
   updateConfigurationSlot is SiteConfigSlotResourceOperationGroupOps.CustomPatchSync<
@@ -262,6 +272,7 @@ interface SiteConfigSlotResourceOperationGroup {
   /**
    * Description for Gets a list of web app configuration snapshots identifiers. Each element of the list contains a timestamp and the ID of the snapshot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets a list of web app configuration snapshots identifiers. Each element of the list contains a timestamp and the ID of the snapshot.")
   @get
   @action("snapshots")
@@ -348,6 +359,7 @@ interface SiteConfigSnapshotSlotResourceOperationGroup {
   /**
    * Description for Gets a snapshot of the configuration of an app at a previous point in time.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets a snapshot of the configuration of an app at a previous point in time.")
   getConfigurationSnapshotSlot is SiteConfigResourceSnapshotSlotOperationGroupOps.Read<
     SiteConfigResource,
@@ -357,6 +369,7 @@ interface SiteConfigSnapshotSlotResourceOperationGroup {
   /**
    * Description for List the configurations of an app
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List the configurations of an app")
   listConfigurationsSlot is ListConfigurationsSlotOps.List<
     SiteConfigResource,
@@ -367,6 +380,7 @@ interface SiteConfigSnapshotSlotResourceOperationGroup {
   /**
    * Description for Reverts the configuration of an app to a previous snapshot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Reverts the configuration of an app to a previous snapshot.")
   @action("recover")
   recoverSiteConfigurationSnapshotSlot is SiteConfigResourceSnapshotSlotOperationGroupOps.ActionSync<

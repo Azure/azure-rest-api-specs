@@ -50,6 +50,7 @@ interface EventOperationGroup {
   /**
    * Service health event in the subscription by event tracking id
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("Event")
   getBySubscriptionIdAndTrackingId is EventOperationGroupOps.Read<
     Event,
@@ -74,6 +75,7 @@ interface EventOperationGroup {
   /**
    * Lists service health events in the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("Events")
   listBySubscriptionId is EventOperationGroupOps.List<
     Event,
@@ -97,6 +99,7 @@ interface EventOperationGroup {
   /**
    * Lists impacted resources in the subscription by an event (Security Advisory).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @list
   @action("listSecurityAdvisoryImpactedResources")
   @tag("SecurityAdvisoryImpactedResources")
@@ -118,6 +121,7 @@ interface EventOperationGroup {
   /**
    * Service health event details in the subscription by event tracking id. This can be used to fetch sensitive properties for Security Advisory events. Please see https://learn.microsoft.com/en-us/azure/service-health/security-advisories-elevated-access
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("Event_fetchDetailsBySubscriptionIdAndTrackingId")
   @action("fetchEventDetails")
@@ -132,6 +136,7 @@ interface EventOperationGroup {
   /**
    * Service health event details specific in the subscription by event tracking id. This can be used to fetch sensitive properties for Billing event type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("Event_fetchBilllingCommunicationDetailsBySubscriptionIdAndTrackingId")
   @action("fetchBillingCommunicationDetails")
@@ -169,6 +174,7 @@ interface TenantEventOperationGroup {
   /**
    * Service health event in the tenant by event tracking id
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("Event")
   getByTenantIdAndTrackingId is TenantEventOperationGroupOps.Read<
     Event,
@@ -193,6 +199,7 @@ interface TenantEventOperationGroup {
   /**
    * Lists current service health events in the tenant.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("Events")
   listByTenantId is TenantEventOperationGroupOps.List<
     Event,
@@ -216,6 +223,7 @@ interface TenantEventOperationGroup {
   /**
    * Lists impacted resources in the tenant by an event (Security Advisory).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @list
   @action("listSecurityAdvisoryImpactedResources")
   @tag("SecurityAdvisoryImpactedResources")
@@ -237,6 +245,7 @@ interface TenantEventOperationGroup {
   /**
    * Service health event details in the tenant by event tracking id. This can be used to fetch sensitive properties for Security Advisory events. Please see https://learn.microsoft.com/en-us/azure/service-health/security-advisories-elevated-access
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("Event_fetchDetailsByTenantIdAndTrackingId")
   @action("fetchEventDetails")

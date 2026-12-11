@@ -29,11 +29,13 @@ interface ResourceGuardResources {
   /**
    * Returns a ResourceGuard belonging to a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<Resource = ResourceGuardResource, Error = CloudError>;
 
   /**
    * Creates or updates a ResourceGuard resource belonging to a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   put is ArmResourceCreateOrReplaceSync<
     Resource = ResourceGuardResource,
     Error = CloudError
@@ -42,6 +44,7 @@ interface ResourceGuardResources {
   /**
    * Updates a ResourceGuard resource belonging to a resource group. For example, updating tags for a resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   patch is ArmCustomPatchSync<
     ResourceGuardResource,
@@ -52,6 +55,7 @@ interface ResourceGuardResources {
   /**
    * Deletes a ResourceGuard resource from the resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<
     Resource = ResourceGuardResource,
     Error = CloudError
@@ -60,6 +64,7 @@ interface ResourceGuardResources {
   /**
    * Returns ResourceGuards collection belonging to a ResourceGroup.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   getResourcesInResourceGroup is ArmResourceListByParent<
     ResourceGuardResource,
@@ -70,6 +75,7 @@ interface ResourceGuardResources {
   /**
    * Returns ResourceGuards collection belonging to a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   getResourcesInSubscription is ArmListBySubscription<
     ResourceGuardResource,

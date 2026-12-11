@@ -30,11 +30,13 @@ interface DataCenterResources {
   /**
    * Get the properties of a managed Cassandra data center.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<DataCenterResource, Error = CloudError>;
 
   /**
    * Create or update a managed Cassandra data center. When updating, overwrite all properties. To update only some properties, use PATCH.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createUpdate is ArmResourceCreateOrReplaceAsync<
     DataCenterResource,
     LroHeaders = ArmLroLocationHeader<FinalResult = DataCenterResource> &
@@ -45,6 +47,7 @@ interface DataCenterResources {
   /**
    * Update some of the properties of a managed Cassandra data center.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
@@ -63,6 +66,7 @@ interface DataCenterResources {
   /**
    * Delete a managed Cassandra data center.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteWithoutOkAsync<
     DataCenterResource,
     Error = CloudError
@@ -71,6 +75,7 @@ interface DataCenterResources {
   /**
    * List all data centers in a particular managed Cassandra cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     DataCenterResource,
     Response = ArmResponse<ListDataCenters>,

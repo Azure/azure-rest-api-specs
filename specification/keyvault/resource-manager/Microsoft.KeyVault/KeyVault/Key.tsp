@@ -70,11 +70,13 @@ interface Keys {
   /**
    * Gets the current version of the specified key from the specified key vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is KeyOps.Read<Key, OverrideErrorType = CloudError>;
 
   /**
    * Creates the first version of a new key if it does not exist. If it already exists, then the existing key is returned without any write operations being performed. This API does not create subsequent versions, and does not update existing keys.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createIfNotExist is KeyOps.CreateOrUpdateSync<
     Key,
@@ -86,6 +88,7 @@ interface Keys {
   /**
    * Lists the keys in the specified key vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is KeyOps.List<Key, OverrideErrorType = CloudError>;
 }
 @armResourceOperations
@@ -127,11 +130,13 @@ interface KeyOperationGroup {
   /**
    * Gets the specified version of the specified key in the specified key vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getVersion is KeyOperationGroupOps.Read<Key, OverrideErrorType = CloudError>;
 
   /**
    * Lists the keys in the specified key vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listVersions is KeyOperationGroupOps.List<
     Key,
     OverrideErrorType = CloudError

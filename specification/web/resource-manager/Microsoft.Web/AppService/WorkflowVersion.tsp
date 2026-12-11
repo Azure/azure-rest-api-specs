@@ -79,6 +79,7 @@ interface WorkflowVersions {
   /**
    * Gets a workflow version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is WorkflowVersionsOps.Read<
     WorkflowVersion,
     OverrideErrorType = ErrorResponse
@@ -87,6 +88,7 @@ interface WorkflowVersions {
   /**
    * Gets a list of workflow versions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is WorkflowVersionsOps.List<
     WorkflowVersion,
     Parameters = {

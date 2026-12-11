@@ -54,12 +54,14 @@ interface VaultSettings {
   /**
    * Gets the vault setting. This includes the Migration Hub connection settings.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the vault setting.")
   get is ArmResourceRead<VaultSetting, Error = never>;
 
   /**
    * The operation to configure vault setting.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates vault setting. A vault setting object is a singleton per vault and it is always present by default.")
   create is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
@@ -75,6 +77,7 @@ interface VaultSettings {
   /**
    * Gets the list of vault setting. This includes the Migration Hub connection settings.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of vault setting.")
   @action("replicationVaultSettings")
   @list

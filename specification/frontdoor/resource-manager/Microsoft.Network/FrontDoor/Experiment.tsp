@@ -35,6 +35,7 @@ interface Experiments {
   /**
    * Gets an Experiment by ExperimentName
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @summary("Gets an Experiment by ExperimentName")
   @tag("Experiments")
   get is ArmResourceRead<Experiment, Error = ErrorResponse>;
@@ -42,6 +43,7 @@ interface Experiments {
   /**
    * Creates or updates an Experiment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates or updates an Experiment")
@@ -65,6 +67,7 @@ interface Experiments {
   /**
    * Updates an Experiment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates an Experiment by Experiment id")
   @patch(#{ implicitOptionality: false })
@@ -85,6 +88,7 @@ interface Experiments {
   /**
    * Deletes an Experiment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes an Experiment")
   @tag("Experiments")
@@ -100,6 +104,7 @@ interface Experiments {
   /**
    * Gets a list of Experiments
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @summary("Gets a list of Experiments")
   @tag("Experiments")
   listByProfile is ArmResourceListByParent<
@@ -111,6 +116,7 @@ interface Experiments {
   /**
    * Gets a Latency Scorecard for a given Experiment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @get
   @action("LatencyScorecard")
   @summary("Gets a Latency Scorecard for a given Experiment")
@@ -126,6 +132,7 @@ interface Experiments {
   /**
    * Gets a Timeseries for a given Experiment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @summary("Gets a Timeseries for a given Experiment")
   @get
   @action("Timeseries")

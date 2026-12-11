@@ -67,6 +67,7 @@ interface WebJobs {
   /**
    * Description for Get webjob information for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get webjob information for an app, or a deployment slot.")
   getWebJobSlot is WebJobOps.Read<
     WebJob,
@@ -76,6 +77,7 @@ interface WebJobs {
   /**
    * Description for List webjobs for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List webjobs for an app, or a deployment slot.")
   listWebJobsSlot is WebJobOps.List<
     WebJob,
@@ -114,6 +116,7 @@ interface WebJobOperationGroup {
   /**
    * Description for Get webjob information for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get webjob information for an app, or a deployment slot.")
   getWebJob is WebJobOperationGroupOps.Read<
     WebJob,
@@ -123,6 +126,7 @@ interface WebJobOperationGroup {
   /**
    * Description for List webjobs for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List webjobs for an app, or a deployment slot.")
   listWebJobs is WebJobOperationGroupOps.List<
     WebJob,

@@ -63,6 +63,7 @@ interface SiteContainers {
   /**
    * Gets a site container of a site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets a site container of a site, or a deployment slot.")
   getSiteContainer is SiteContainerOps.Read<
     SiteContainer,
@@ -72,6 +73,7 @@ interface SiteContainers {
   /**
    * Creates or Updates a site container for a site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Creates or Updates a site container for a site, or a deployment slot.")
   createOrUpdateSiteContainer is SiteContainerOps.CreateOrUpdateSync<
     SiteContainer,
@@ -81,6 +83,7 @@ interface SiteContainers {
   /**
    * Deletes a site container for a site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Deletes a site container for a site, or a deployment slot.")
   deleteSiteContainer is SiteContainerOps.DeleteSync<
     SiteContainer,
@@ -90,6 +93,7 @@ interface SiteContainers {
   /**
    * Lists all the site containers of a site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Lists all the site containers of a site, or a deployment slot.")
   listSiteContainers is SiteContainerOps.List<
     SiteContainer,
@@ -135,6 +139,7 @@ interface SiteContainerOperationGroup {
   /**
    * Gets a site container of a site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets a site container of a site, or a deployment slot.")
   getSiteContainerSlot is SiteContainerOperationGroupOps.Read<
     SiteContainer,
@@ -144,6 +149,7 @@ interface SiteContainerOperationGroup {
   /**
    * Creates or Updates a site container for a site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Creates or Updates a site container for a site, or a deployment slot.")
   createOrUpdateSiteContainerSlot is SiteContainerOperationGroupOps.CreateOrUpdateSync<
     SiteContainer,
@@ -153,6 +159,7 @@ interface SiteContainerOperationGroup {
   /**
    * Deletes a site container for a site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Deletes a site container for a site, or a deployment slot.")
   deleteSiteContainerSlot is SiteContainerOperationGroupOps.DeleteSync<
     SiteContainer,
@@ -162,6 +169,7 @@ interface SiteContainerOperationGroup {
   /**
    * Lists all the site containers of a site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Lists all the site containers of a site, or a deployment slot.")
   listSiteContainersSlot is SiteContainerOperationGroupOps.List<
     SiteContainer,

@@ -31,6 +31,7 @@ interface GalleryInVMAccessControlProfiles {
   /**
    * Retrieves information about a gallery inVMAccessControlProfile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("GalleryInVMAccessControlProfiles_Get")
   get is ComputeResourceRead<GalleryInVMAccessControlProfile>;
@@ -38,6 +39,7 @@ interface GalleryInVMAccessControlProfiles {
   /**
    * Create or update a gallery inVMAccessControlProfile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("GalleryInVMAccessControlProfiles_CreateOrUpdate")
   createOrUpdate is ComputeResourceCreateOrReplaceAsync<
@@ -49,6 +51,7 @@ interface GalleryInVMAccessControlProfiles {
   /**
    * Update a gallery inVMAccessControlProfile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @patch(#{ implicitOptionality: false })
   @operationId("GalleryInVMAccessControlProfiles_Update")
@@ -63,6 +66,7 @@ interface GalleryInVMAccessControlProfiles {
   /**
    * Delete a gallery inVMAccessControlProfile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   @operationId("GalleryInVMAccessControlProfiles_Delete")
@@ -77,6 +81,7 @@ interface GalleryInVMAccessControlProfiles {
   /**
    * List gallery inVMAccessControlProfiles in a gallery.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("GalleryInVMAccessControlProfiles_ListByGallery")
   listByGallery is ComputeResourceListByParent<

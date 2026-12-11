@@ -42,6 +42,7 @@ interface PrivateEndpoints {
   /**
    * Gets the specified private endpoint by resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @tag("PrivateEndpoints")
   @autoRoute
   get is ArmResourceRead<
@@ -60,6 +61,7 @@ interface PrivateEndpoints {
   /**
    * Creates or updates an private endpoint in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @tag("PrivateEndpoints")
   @autoRoute
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
@@ -70,6 +72,7 @@ interface PrivateEndpoints {
   /**
    * Deletes the specified private endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("PrivateEndpoints")
   @autoRoute
@@ -85,6 +88,7 @@ interface PrivateEndpoints {
   /**
    * Gets all private endpoints in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @tag("PrivateEndpoints")
   @autoRoute
   list is ArmResourceListByParent<PrivateEndpoint, Error = Error>;
@@ -92,6 +96,7 @@ interface PrivateEndpoints {
   /**
    * Gets all private endpoints in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @tag("PrivateEndpoints")
   @autoRoute
   listBySubscription is ArmListBySubscriptionWithResourceName<
@@ -103,6 +108,7 @@ interface PrivateEndpoints {
   /**
    * Deletes the specified private dns zone group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PrivateDnsZoneGroups")
   @delete
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateEndpoints/{privateEndpointName}/privateDnsZoneGroups/{privateDnsZoneGroupName}")
@@ -123,6 +129,7 @@ interface PrivateEndpoints {
   /**
    * Gets the private dns zone group resource by specified private dns zone group name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PrivateDnsZoneGroups")
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateEndpoints/{privateEndpointName}/privateDnsZoneGroups/{privateDnsZoneGroupName}")
@@ -136,6 +143,7 @@ interface PrivateEndpoints {
   /**
    * Creates or updates a private dns zone group in the specified private endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("PrivateDnsZoneGroups")
   @put
@@ -158,6 +166,7 @@ interface PrivateEndpoints {
   /**
    * Gets all private dns zone groups in a private endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PrivateDnsZoneGroups")
   @list
   @get

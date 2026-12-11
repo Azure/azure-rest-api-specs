@@ -33,6 +33,7 @@ interface GalleryImageVersions {
   /**
    * Retrieves information about a gallery image version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ComputeResourceRead<
     GalleryImageVersion,
     Parameters = {
@@ -48,6 +49,7 @@ interface GalleryImageVersions {
   /**
    * Create or update a gallery image version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "For backward compatibility"
   createOrUpdate is ComputeResourceCreateOrReplaceAsync<
@@ -69,6 +71,7 @@ interface GalleryImageVersions {
   /**
    * Update a gallery image version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ComputeCustomPatchAsync<
     GalleryImageVersion,
@@ -81,6 +84,7 @@ interface GalleryImageVersions {
   /**
    * Delete a gallery image version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   delete is ComputeResourceDeleteAsync<
     GalleryImageVersion,
@@ -102,6 +106,7 @@ interface GalleryImageVersions {
   /**
    * List gallery image versions in a gallery image definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByGalleryImage is ComputeResourceListByParent<
     GalleryImageVersion,
     Response = ArmResponse<GalleryImageVersionList>

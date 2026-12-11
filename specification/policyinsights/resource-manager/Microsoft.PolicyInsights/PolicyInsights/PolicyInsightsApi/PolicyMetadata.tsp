@@ -41,6 +41,7 @@ interface PolicyMetadataOperationGroup {
   /**
    * Get policy metadata resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getResource is PolicyMetadataOps.Read<
     PolicyMetadata,
     Response = PolicyMetadata

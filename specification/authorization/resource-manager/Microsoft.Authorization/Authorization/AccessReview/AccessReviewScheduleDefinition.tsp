@@ -70,6 +70,7 @@ interface AccessReviewScheduleDefinitions {
   /**
    * Get single access review definition
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("GetAccessReviewScheduleDefinition")
   getById is AccessReviewScheduleDefinitionOps.Read<
     AccessReviewScheduleDefinition,
@@ -79,6 +80,7 @@ interface AccessReviewScheduleDefinitions {
   /**
    * Create or Update access review schedule definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("PutAccessReviewScheduleDefinition")
   createOrUpdateById is AccessReviewScheduleDefinitionOps.CreateOrUpdateSync<
@@ -91,6 +93,7 @@ interface AccessReviewScheduleDefinitions {
   /**
    * Delete access review schedule definition
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("DeleteAccessReviewScheduleDefinition")
   deleteById is AccessReviewScheduleDefinitionOps.DeleteSync<
     AccessReviewScheduleDefinition,
@@ -100,6 +103,7 @@ interface AccessReviewScheduleDefinitions {
   /**
    * Get access review schedule definitions
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("GetAccessReviewScheduleDefinitions")
   list is AccessReviewScheduleDefinitionOps.List<
     AccessReviewScheduleDefinition,
@@ -116,6 +120,7 @@ interface AccessReviewScheduleDefinitions {
   /**
    * Stop access review definition
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("AccessReviewScheduleDefinitionStop")
   stop is AccessReviewScheduleDefinitionOps.ActionSync<
     AccessReviewScheduleDefinition,
@@ -155,6 +160,7 @@ interface ScopeAccessReviewScheduleDefinitions {
   /**
    * Get single access review definition
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("GetAccessReviewScheduleDefinition")
   getById is ScopeAccessReviewScheduleDefinitionOps.Read<
     AccessReviewScheduleDefinition,
@@ -164,6 +170,7 @@ interface ScopeAccessReviewScheduleDefinitions {
   /**
    * Create or Update access review schedule definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("PutAccessReviewScheduleDefinition")
   createOrUpdateById is ScopeAccessReviewScheduleDefinitionOps.CreateOrUpdateSync<
@@ -176,6 +183,7 @@ interface ScopeAccessReviewScheduleDefinitions {
   /**
    * Delete access review schedule definition
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("DeleteAccessReviewScheduleDefinition")
   deleteById is ScopeAccessReviewScheduleDefinitionOps.DeleteSync<
     AccessReviewScheduleDefinition,
@@ -185,6 +193,7 @@ interface ScopeAccessReviewScheduleDefinitions {
   /**
    * Get access review schedule definitions
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("GetAccessReviewScheduleDefinitions")
   list is ScopeAccessReviewScheduleDefinitionOps.List<
     AccessReviewScheduleDefinition,
@@ -201,6 +210,7 @@ interface ScopeAccessReviewScheduleDefinitions {
   /**
    * Stop access review definition
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("AccessReviewScheduleDefinitionStop")
   stop is ScopeAccessReviewScheduleDefinitionOps.ActionSync<
     AccessReviewScheduleDefinition,
@@ -212,6 +222,7 @@ interface ScopeAccessReviewScheduleDefinitions {
   /**
    * Get access review instances assigned for my approval.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("GetAccessReviewScheduleDefinitionsAssignedForMyApproval")
   listForMyApproval is AccessReviewScheduleDefinitionAssignedOps.List<
     AccessReviewScheduleDefinition,

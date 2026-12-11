@@ -38,6 +38,7 @@ interface AddressResponses {
   /**
    * Description for Get IP addresses assigned to an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get IP addresses assigned to an App Service Environment.")
   getVipInfo is ArmResourceRead<AddressResponse, Error = DefaultErrorResponse>;
 }

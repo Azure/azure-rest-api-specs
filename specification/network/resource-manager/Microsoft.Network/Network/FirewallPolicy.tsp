@@ -43,6 +43,7 @@ interface FirewallPolicies {
   /**
    * Gets the specified Firewall Policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("FirewallPolicies")
   get is ArmResourceRead<
     FirewallPolicy,
@@ -60,6 +61,7 @@ interface FirewallPolicies {
   /**
    * Creates or updates the specified Firewall Policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("FirewallPolicies")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     FirewallPolicy,
@@ -78,6 +80,7 @@ interface FirewallPolicies {
   /**
    * Updates tags of a Azure Firewall Policy resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("FirewallPolicies")
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
@@ -89,6 +92,7 @@ interface FirewallPolicies {
   /**
    * Deletes the specified Firewall Policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("FirewallPolicies")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -103,12 +107,14 @@ interface FirewallPolicies {
   /**
    * Lists all Firewall Policies in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("FirewallPolicies")
   list is ArmResourceListByParent<FirewallPolicy, Error = CloudError>;
 
   /**
    * Gets all the Firewall Policies in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("FirewallPolicies")
   listAll is ArmListBySubscriptionWithResourceName<
     FirewallPolicy,
@@ -119,6 +125,7 @@ interface FirewallPolicies {
   /**
    * Retrieves the current status of IDPS signatures for the relevant policy. Maximal amount of returned signatures is 1000.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("listIdpsSignatures")
   firewallPolicyIdpsSignaturesList is ArmResourceActionSync<
     FirewallPolicy,
@@ -130,6 +137,7 @@ interface FirewallPolicies {
   /**
    * Retrieves the current filter values for the signatures overrides
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("listIdpsFilterOptions")
   firewallPolicyIdpsSignaturesFilterValuesList is ArmResourceActionSync<
     FirewallPolicy,
@@ -141,6 +149,7 @@ interface FirewallPolicies {
   /**
    * Deploys the firewall policy draft and child rule collection group drafts.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @Azure.Core.useFinalStateVia("azure-async-operation")
   deploy is ArmResourceActionAsyncBase<
     FirewallPolicy,

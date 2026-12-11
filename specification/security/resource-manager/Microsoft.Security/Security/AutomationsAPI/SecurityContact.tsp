@@ -33,6 +33,7 @@ interface SecurityContacts {
   /**
    * Get Default Security contact configurations for the subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     SecurityContact,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters,
@@ -42,6 +43,7 @@ interface SecurityContacts {
   /**
    * Create security contact configurations for the subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   create is ArmResourceCreateOrReplaceSync<
     SecurityContact,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters,
@@ -51,6 +53,7 @@ interface SecurityContacts {
   /**
    * Delete security contact configurations for the subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<
     SecurityContact,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters,
@@ -60,6 +63,7 @@ interface SecurityContacts {
   /**
    * List all security contact configurations for the subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     SecurityContact,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters,

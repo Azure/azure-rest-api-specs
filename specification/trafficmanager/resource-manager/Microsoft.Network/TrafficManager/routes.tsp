@@ -18,6 +18,7 @@ interface ProfilesOperationGroup {
   /**
    * Checks the availability of a Traffic Manager Relative DNS name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @action("checkTrafficManagerNameAvailability")
   checkTrafficManagerRelativeDnsNameAvailability is ArmProviderActionSync<
@@ -28,6 +29,7 @@ interface ProfilesOperationGroup {
   /**
    * Checks the availability of a Traffic Manager Relative DNS name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("Profiles_checkTrafficManagerNameAvailabilityV2")
   @autoRoute

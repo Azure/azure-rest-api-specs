@@ -29,6 +29,7 @@ interface BaseBackupPolicyResources {
   /**
    * Gets a backup policy belonging to a backup vault
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     Resource = BaseBackupPolicyResource,
     Error = CloudError
@@ -37,6 +38,7 @@ interface BaseBackupPolicyResources {
   /**
    * Creates or Updates a backup policy belonging to a backup vault
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     BaseBackupPolicyResource,
@@ -47,6 +49,7 @@ interface BaseBackupPolicyResources {
   /**
    * Deletes a backup policy belonging to a backup vault
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<
     Resource = BaseBackupPolicyResource,
     Error = CloudError
@@ -55,6 +58,7 @@ interface BaseBackupPolicyResources {
   /**
    * Returns list of backup policies belonging to a backup vault
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   list is ArmResourceListByParent<
     BaseBackupPolicyResource,

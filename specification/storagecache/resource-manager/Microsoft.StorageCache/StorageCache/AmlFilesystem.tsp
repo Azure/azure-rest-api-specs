@@ -43,6 +43,7 @@ interface AmlFilesystems {
   /**
    * Returns an AML file system.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("amlFilesystems_Get")
   @tag("amlFilesystems")
@@ -51,6 +52,7 @@ interface AmlFilesystems {
   /**
    * Create or update an AML file system.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("amlFilesystems_CreateOrUpdate")
   @tag("amlFilesystems")
@@ -62,6 +64,7 @@ interface AmlFilesystems {
   /**
    * Update an AML file system instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @Azure.Core.useFinalStateVia("azure-async-operation")
   @operationId("amlFilesystems_Update")
@@ -78,6 +81,7 @@ interface AmlFilesystems {
   /**
    * Schedules an AML file system for deletion.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("amlFilesystems_Delete")
@@ -95,6 +99,7 @@ interface AmlFilesystems {
   /**
    * Returns all AML file systems the user has access to under a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("amlFilesystems_ListByResourceGroup")
   @tag("amlFilesystems")
@@ -107,6 +112,7 @@ interface AmlFilesystems {
   /**
    * Returns all AML file systems the user has access to under a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("amlFilesystems_List")
   @tag("amlFilesystems")
@@ -119,6 +125,7 @@ interface AmlFilesystems {
   /**
    * Archive data from the AML file system.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published amlFilesystems_Archive POST response is HTTP 200 without a body."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("amlFilesystems_Archive")
@@ -134,6 +141,7 @@ interface AmlFilesystems {
   /**
    * Cancel archiving data from the AML file system.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published amlFilesystems_CancelArchive POST response is HTTP 200 without a body."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("amlFilesystems_CancelArchive")

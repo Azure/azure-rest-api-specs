@@ -30,6 +30,7 @@ interface MongoUserDefinitionGetResultsOperationGroup {
   /**
    * Retrieves the properties of an existing Azure Cosmos DB Mongo User Definition with the given Id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getMongoUserDefinition is ArmResourceRead<
     MongoUserDefinitionGetResults,
     Error = CloudError
@@ -38,6 +39,7 @@ interface MongoUserDefinitionGetResultsOperationGroup {
   /**
    * Creates or updates an Azure Cosmos DB Mongo User Definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createUpdateMongoUserDefinition is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     MongoUserDefinitionGetResults,
@@ -52,6 +54,7 @@ interface MongoUserDefinitionGetResultsOperationGroup {
   /**
    * Deletes an existing Azure Cosmos DB Mongo User Definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   deleteMongoUserDefinition is ArmResourceDeleteWithoutOkAsync<
     MongoUserDefinitionGetResults,
@@ -65,6 +68,7 @@ interface MongoUserDefinitionGetResultsOperationGroup {
   /**
    * Retrieves the list of all Azure Cosmos DB Mongo User Definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listMongoUserDefinitions is ArmResourceListByParent<
     MongoUserDefinitionGetResults,
     Response = ArmResponse<MongoUserDefinitionListResult>,

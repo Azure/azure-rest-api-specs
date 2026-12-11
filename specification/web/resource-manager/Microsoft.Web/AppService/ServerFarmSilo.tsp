@@ -37,6 +37,7 @@ interface ServerFarmSiloResources {
   /**
    * Gets all silos for an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   listServerFarmSilos is ArmResourceListByParent<
     ServerFarmSilo,
     Response = ArmResponse<ServerFarmSiloCollection>,
@@ -46,6 +47,7 @@ interface ServerFarmSiloResources {
   /**
    * Gets a specific silo for an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   getServerFarmSilo is ArmResourceRead<
     ServerFarmSilo,
     Error = DefaultErrorResponse
@@ -54,6 +56,7 @@ interface ServerFarmSiloResources {
   /**
    * Creates or updates a silo for an App Service plan. Returns 202 with polling headers when background work is queued, or 200 when no update is needed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "The implemented silo PUT returns 202 with a resource body and polling headers when work is queued, or 200 when no update is needed. It does not return 201; this exception requires ARM approval."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "CsmHelper.CreateAsyncResponse includes the silo resource body in the implemented 202 response."
   @Azure.Core.useFinalStateVia("azure-async-operation")
@@ -72,6 +75,7 @@ interface ServerFarmSiloResources {
   /**
    * Updates only the tags of an App Service plan silo. Silo configuration and provisioning state are not modified.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @patch(#{ implicitOptionality: false })
   updateServerFarmSilo is ArmCustomPatchSync<
     ServerFarmSilo,
@@ -82,6 +86,7 @@ interface ServerFarmSiloResources {
   /**
    * Deletes a silo for an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   deleteServerFarmSilo is ArmResourceDeleteWithoutOkAsync<
     ServerFarmSilo,
     Error = DefaultErrorResponse
@@ -90,6 +95,7 @@ interface ServerFarmSiloResources {
   /**
    * Gets the virtual network integrations associated with an App Service plan silo.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @get
   @action("virtualNetworkIntegrations")
   getServerFarmSiloVnetIntegrations is ArmResourceActionSync<

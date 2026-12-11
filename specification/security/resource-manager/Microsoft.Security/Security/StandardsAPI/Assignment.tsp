@@ -51,11 +51,13 @@ interface Assignments {
   /**
    * Get a specific standard assignment for the requested scope by resourceId
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<Assignment, Error = CloudError>;
 
   /**
    * Create a security assignment on the given scope. Will create/update the required standard assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     Assignment,
     Error = CloudError
@@ -64,11 +66,13 @@ interface Assignments {
   /**
    * Delete a standard assignment over a given scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<Assignment, Error = CloudError>;
 
   /**
    * Get a list of all relevant standardAssignments available for scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     Assignment,
     Response = ArmResponse<AssignmentList>,
@@ -78,6 +82,7 @@ interface Assignments {
   /**
    * Get a list of all relevant standardAssignments over a subscription level scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listBySubscription is ArmListBySubscription<
     Assignment,
     Response = ArmResponse<AssignmentList>,

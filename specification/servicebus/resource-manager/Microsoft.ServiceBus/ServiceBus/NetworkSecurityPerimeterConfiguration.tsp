@@ -37,6 +37,7 @@ interface NetworkSecurityPerimeterConfigurations {
   /**
    * Return a NetworkSecurityPerimeterConfigurations resourceAssociationName
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getResourceAssociationName is ArmResourceRead<
     NetworkSecurityPerimeterConfiguration,
     Error = ErrorResponse
@@ -45,6 +46,7 @@ interface NetworkSecurityPerimeterConfigurations {
   /**
    * Gets list of current NetworkSecurityPerimeterConfiguration for Namespace
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("NetworkSecurityPerimeterConfiguration_List")
   list is ArmResourceListByParent<
@@ -56,6 +58,7 @@ interface NetworkSecurityPerimeterConfigurations {
   /**
    * Refreshes any information about the association.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published NetworkSecurityPerimeterConfigurations_Reconcile POST response is HTTP 200 without a body."
   reconcile is ArmResourceActionSync<
     NetworkSecurityPerimeterConfiguration,

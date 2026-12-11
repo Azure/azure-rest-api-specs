@@ -29,11 +29,13 @@ interface Collections {
   /**
    * Gets private store collection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<Collection, Error = ErrorResponse>;
 
   /**
    * Create or update private store collection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is Azure.ResourceManager.Legacy.CreateOrReplaceSync<
     Collection,
@@ -46,11 +48,13 @@ interface Collections {
   /**
    * Delete a collection from the given private store.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   delete is ArmResourceDeleteSync<Collection, Error = ErrorResponse>;
 
   /**
    * Gets private store collections list
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
     Collection,
     Response = ArmResponse<CollectionsList>,
@@ -60,6 +64,7 @@ interface Collections {
   /**
    * Set rule for specific private store and collection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published SetCollectionRules POST response is HTTP 200 without a body."
   @action("setRules")
   setCollectionRules is ArmResourceActionSync<
@@ -73,6 +78,7 @@ interface Collections {
   /**
    * Get a list of all private store rules in the given private store and collection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   queryRules is ArmResourceActionSync<
     Collection,
     void,
@@ -83,6 +89,7 @@ interface Collections {
   /**
    * transferring offers (copy or move) from source collection to target collection(s)
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   transferOffers is ArmResourceActionSync<
     Collection,
     TransferOffersProperties,
@@ -94,6 +101,7 @@ interface Collections {
   /**
    * Delete all existing offers from the collection and enable approve all items.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   approveAllItems is ArmResourceActionSync<
     Collection,
     void,
@@ -104,6 +112,7 @@ interface Collections {
   /**
    * Disable approve all items for the collection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   disableApproveAllItems is ArmResourceActionSync<
     Collection,
     void,
@@ -114,6 +123,7 @@ interface Collections {
   /**
    * Get a list of all offers in the given collection according to the required contexts.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @action("mapOffersToContexts")
   @list
   listByContexts is ArmResourceActionSync<

@@ -31,16 +31,19 @@ interface EncryptionScopes {
   /**
    * Returns the properties for the specified encryption scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<EncryptionScope, Error = ErrorResponse>;
 
   /**
    * Synchronously creates or updates an encryption scope under the specified storage account. If an encryption scope is already created and a subsequent request is issued with different properties, the encryption scope properties will be updated per the specified request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   put is ArmResourceCreateOrReplaceSync<EncryptionScope, Error = ErrorResponse>;
 
   /**
    * Update encryption scope properties as specified in the request body. Update fails if the specified encryption scope does not already exist.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @patch(#{ implicitOptionality: false })
   patch is ArmCustomPatchSync<
     EncryptionScope,
@@ -51,6 +54,7 @@ interface EncryptionScopes {
   /**
    * Lists all the encryption scopes available under the specified storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is ArmResourceListByParent<
     EncryptionScope,
     Parameters = {

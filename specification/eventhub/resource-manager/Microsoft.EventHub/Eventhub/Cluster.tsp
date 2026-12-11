@@ -43,11 +43,13 @@ interface Clusters {
   /**
    * Gets the resource description of the specified Event Hubs Cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<Cluster, Error = ErrorResponse>;
 
   /**
    * Creates or updates an instance of an Event Hubs Cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "Existing PUT operation response codes match the original OpenAPI specification. Changing would be a breaking change for existing clients."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     Cluster,
@@ -62,6 +64,7 @@ interface Clusters {
   /**
    * Modifies mutable properties on the Event Hubs Cluster. This operation is idempotent.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     Cluster,
@@ -77,6 +80,7 @@ interface Clusters {
   /**
    * Deletes an existing Event Hubs Cluster. This operation is idempotent.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "Existing DELETE operation response codes match the original OpenAPI specification. Changing would be a breaking change for existing clients."
   delete is ArmResourceDeleteWithoutOkAsync<
     Cluster,
@@ -90,6 +94,7 @@ interface Clusters {
   /**
    * Lists the available Event Hubs Clusters within an ARM resource group
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listByResourceGroup is ArmResourceListByParent<
     Cluster,
     Error = ErrorResponse
@@ -98,11 +103,13 @@ interface Clusters {
   /**
    * Lists the available Event Hubs Clusters within an ARM resource group
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listBySubscription is ArmListBySubscription<Cluster, Error = ErrorResponse>;
 
   /**
    * List all Event Hubs Namespace IDs in an Event Hubs Dedicated Cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @get
   @action("namespaces")
   listNamespaces is ArmResourceActionSync<
@@ -115,6 +122,7 @@ interface Clusters {
   /**
    * Replace all specified Event Hubs Cluster settings with those contained in the request body. Leaves the settings not specified in the request body unmodified.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@typespec/http/patch-implicit-optional" "PATCH operation properties are explicitly defined as required/optional matching the original OpenAPI specification."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "Existing long-running operation does not use the standard location header pattern as defined in the original OpenAPI specification."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: The published quota configuration PATCH returns 202 without polling headers or an LRO extension."
@@ -132,6 +140,7 @@ interface Clusters {
   /**
    * Get all Event Hubs Cluster settings - a collection of key/value pairs which represent the quotas and settings imposed on the cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @get
   @action("quotaConfiguration/default")
   configurationGet is ArmResourceActionSync<

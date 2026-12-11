@@ -38,11 +38,13 @@ interface WebApplicationFirewallPolicies {
   /**
    * Retrieve protection policy with specified name within a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<WebApplicationFirewallPolicy, Error = CloudError>;
 
   /**
    * Creates or update policy with specified rule set name within a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     WebApplicationFirewallPolicy,
     Error = CloudError
@@ -51,6 +53,7 @@ interface WebApplicationFirewallPolicies {
   /**
    * Deletes Policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     WebApplicationFirewallPolicy,
@@ -64,6 +67,7 @@ interface WebApplicationFirewallPolicies {
   /**
    * Lists all of the protection policies within a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     WebApplicationFirewallPolicy,
     Response = WebApplicationFirewallPolicyListResult,
@@ -73,6 +77,7 @@ interface WebApplicationFirewallPolicies {
   /**
    * Gets all the WAF policies in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listAll is ArmListBySubscriptionWithResourceName<
     WebApplicationFirewallPolicy,
     OverrideResourceName = "WebApplicationFirewallPolicy",

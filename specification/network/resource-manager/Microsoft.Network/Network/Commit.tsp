@@ -99,16 +99,19 @@ interface Commits {
   /**
    * Gets the specified commit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<Commit, Error = CloudError>;
 
   /**
    * Creates or updates a commit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<Commit, Error = CloudError>;
 
   /**
    * Deletes a commit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "Delete returns 202/204 for async deletion, matching the pattern used by other Network Manager child resources (e.g., AdminRuleCollection, NetworkManagerRoutingConfiguration)"
   delete is ArmResourceDeleteWithoutOkAsync<
     Commit,
@@ -119,6 +122,7 @@ interface Commits {
   /**
    * Lists all commits for the specified network manager.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     Commit,
     Parameters = {

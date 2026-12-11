@@ -29,11 +29,13 @@ interface Tables {
   /**
    * Gets the table with the specified table name, under the specified account if it exists.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<Table, Error = CloudError>;
 
   /**
    * Creates a new table with the specified table name, under the specified account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   create is Azure.ResourceManager.Legacy.CreateOrReplaceSync<
     Table,
@@ -44,6 +46,7 @@ interface Tables {
   /**
    * Creates a new table with the specified table name, under the specified account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is Azure.ResourceManager.Legacy.CustomPatchSync<
     Table,
@@ -56,6 +59,7 @@ interface Tables {
   /**
    * Deletes the table with the specified table name, under the specified account if it exists.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteSync<
     Table,
@@ -66,6 +70,7 @@ interface Tables {
   /**
    * Gets a list of all the tables under the specified storage account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     Table,
     Response = ArmResponse<ListTableResource>,

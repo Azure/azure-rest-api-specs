@@ -18,6 +18,7 @@ interface ServiceEndpointPolicies {
   /**
    * Gets the specified service Endpoint Policies in a specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     ServiceEndpointPolicy,
     Parameters = {
@@ -34,6 +35,7 @@ interface ServiceEndpointPolicies {
   /**
    * Creates or updates a service Endpoint Policies.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     ServiceEndpointPolicy,
     Error = CloudError
@@ -42,6 +44,7 @@ interface ServiceEndpointPolicies {
   /**
    * Updates tags of a service endpoint policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
     ServiceEndpointPolicy,
@@ -52,6 +55,7 @@ interface ServiceEndpointPolicies {
   /**
    * Deletes the specified service endpoint policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     ServiceEndpointPolicy,
@@ -65,6 +69,7 @@ interface ServiceEndpointPolicies {
   /**
    * Gets all service endpoint Policies in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     ServiceEndpointPolicy,
     Error = CloudError
@@ -73,6 +78,7 @@ interface ServiceEndpointPolicies {
   /**
    * Gets all the service endpoint policies in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmListBySubscriptionWithResourceName<
     ServiceEndpointPolicy,
     OverrideResourceName = "ServiceEndpointPolicy",

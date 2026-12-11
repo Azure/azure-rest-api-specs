@@ -18,6 +18,7 @@ interface DomainsOperationGroup {
   /**
    * Description for Check if a domain is available for registration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Check if a domain is available for registration.")
   @autoRoute
   @action("checkDomainAvailability")
@@ -32,6 +33,7 @@ interface DomainsOperationGroup {
   /**
    * Description for Generate a single sign-on request for the domain management portal.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Generate a single sign-on request for the domain management portal.")
   @autoRoute
   @action("generateSsoRequest")
@@ -45,6 +47,7 @@ interface DomainsOperationGroup {
   /**
    * Description for Get domain name recommendations based on keywords.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get domain name recommendations based on keywords.")
   @autoRoute
   @action("listDomainRecommendations")
