@@ -12175,8 +12175,7 @@ model ExpressRouteCircuitAttachedPort {
   /**
    * The optional authorization key used to attach the port to the circuit.
    */
-  @secret
-  @visibility(Lifecycle.Create, Lifecycle.Update)
+  #suppress "@azure-tools/typespec-azure-resource-manager/secret-prop" "The service contract returns attached-port authorization keys in circuit responses, consistent with the existing circuit-level authorizationKey contract."
   authorizationKey?: string;
 
   /**
