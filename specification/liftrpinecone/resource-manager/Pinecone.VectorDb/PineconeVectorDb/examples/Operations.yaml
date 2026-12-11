@@ -1,0 +1,26 @@
+$namespace: Pinecone.VectorDb
+
+Operations.list:
+  - title: Operations_List_MaximumSet
+    id: Operations_List_MaximumSet_Gen
+    request: {}
+    responses:
+      200:
+        body:
+          value:
+            - name: example-operation-name
+              isDataAction: true
+              display:
+                provider: Pinecone.Management
+                resource: organization
+                operation: Organizations_CreateOrUpdate
+                description: Example operation description
+              origin: user
+              actionType: Internal
+          nextLink: https://microsoft.com/a
+  - title: Operations_List_MinimumSet
+    id: Operations_List_MinimumSet_Gen
+    request: {}
+    responses:
+      200:
+        body: {}
