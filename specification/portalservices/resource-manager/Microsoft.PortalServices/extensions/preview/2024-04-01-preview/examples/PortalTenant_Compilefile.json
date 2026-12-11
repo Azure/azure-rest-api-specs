@@ -1,7 +1,12 @@
 {
+  "title": "Compiles a file using inline content.",
+  "operationId": "PortalTenant_Compilefile",
   "parameters": {
-    "portalExtensionName": "testPortalTenant",
     "api-version": "2024-04-01-preview",
+    "portalExtensionName": "testPortalTenant",
+    "resource": {
+      "location": "eastus"
+    },
     "portalTenantCompileFile": {
       "contents": {
         "$schema": "../../Definitions/dx.schema.json#",
@@ -24,9 +29,6 @@
           "contentField": true
         }
       }
-    },
-    "resource": {
-      "location": "eastus"
     }
   },
   "responses": {
@@ -35,7 +37,5 @@
         "location": "eastus"
       }
     }
-  },
-  "operationId": "PortalTenant_Compilefile",
-  "title": "Compiles a file using inline content."
+  }
 }
