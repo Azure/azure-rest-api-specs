@@ -155,7 +155,7 @@ using Azure.ClientGenerator.Core;
 
 @@clientName(
   Microsoft.CloudHealth.HealthIntelligence.DataPlane.EntityDiagnosisSignalHistory.value,
-  "Points",
+  "Entries",
   "csharp"
 );
 
