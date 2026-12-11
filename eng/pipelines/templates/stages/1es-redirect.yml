@@ -13,30 +13,18 @@ parameters:
   - name: stages
     type: stageList
     default: []
-  # Official pipelines are classified as production in Product Catalog / Component Governance.
-  # Entrypoints extending eng/common archetypes can select Unofficial through the root variable
-  # `Use1ESOfficial: false` when the archetype does not forward this parameter.
   - name: Use1ESOfficial
     type: boolean
     default: true
-  - name: AllowAzureStorage
-    # Explicit pipeline-wide Azure Storage egress opt-in for Official pipelines.
-    type: boolean
-    default: false
 
 extends:
-  ${{ if and(parameters.Use1ESOfficial, ne(variables['Use1ESOfficial'], 'false'), eq(variables['System.TeamProject'], 'internal')) }}:
+  ${{ if and(parameters.Use1ESOfficial, eq(variables['System.TeamProject'], 'internal')) }}:
     template: v1/1ES.Official.PipelineTemplate.yml@1ESPipelineTemplates
   ${{ else }}:
     template: v1/1ES.Unofficial.PipelineTemplate.yml@1ESPipelineTemplates
   parameters:
     settings:
       skipBuildTagsForGitHubPullRequests: true
-      ${{ if and(parameters.AllowAzureStorage, parameters.Use1ESOfficial, ne(variables['Use1ESOfficial'], 'false'), eq(variables['System.TeamProject'], 'internal'), ne(variables['Build.Reason'], 'PullRequest'), not(startsWith(variables['Build.SourceBranch'], 'refs/pull/'))) }}:
-        networkIsolationPolicy: DefaultDeny, CFSClean, CFSClean2, CFSClean3, AzureStorage
-      ${{ elseif and(eq(variables['System.TeamProject'], 'internal'), or(not(parameters.Use1ESOfficial), eq(variables['Use1ESOfficial'], 'false'))) }}:
-        # Unofficial template policy allows the eval's existing Blob dashboard upload.
-        networkIsolationPolicy: Permissive, CFSClean
     sdl:
       # Every azure-sdk-for-* repo's 1es-redirect.yml points sourceAnalysisPool at Windows
       # regardless of the main build's OS - it's a separate job, and Windows-only SDL tools

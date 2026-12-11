@@ -28,7 +28,7 @@ parameters:
     type: number
     default: 1
   - name: publishDashboardResults
-    displayName: "Publish trusted main results to Blob (includes pipeline-wide Azure Storage egress)"
+    displayName: Publish trusted main results to Blob
     type: boolean
     default: true
 
@@ -40,31 +40,11 @@ variables:
     value: ${{ parameters.Mode }}
   - name: AZSDK_EVAL_MCP_KIND
     value: ${{ parameters.McpKind }}
-  # Benchmark, not production: run on the 1ES Unofficial template (see 1es-redirect.yml).
-  - name: Use1ESOfficial
-    value: false
 
 extends:
-  template: /eng/common/pipelines/templates/stages/archetype-eval.yml
+  template: /eng/pipelines/templates/stages/typespec-author-benchmark.yml
   parameters:
-    createDashboardBundle: true
+    mode: ${{ parameters.Mode }}
+    mcpKind: ${{ parameters.McpKind }}
+    runs: ${{ parameters.Runs }}
     publishDashboardResults: ${{ parameters.publishDashboardResults }}
-    vallyRoot: .github/skills/azure-typespec-author/evaluate
-    evalGlobs:
-      - "evals/*.eval.yaml"
-    mcpSetupTemplate: /eng/pipelines/templates/steps/eval-mcp-setup.yml
-    TestType: ${{ parameters.McpKind }}
-    vallyArguments:
-      - --tag
-      - ${{ format('mode={0}', parameters.Mode) }}
-      - --runs
-      - ${{ format('{0}', parameters.Runs) }}
-    UseAzSdkAuthentication: ${{ eq(parameters.McpKind, 'live') }}
-    azureSubscription: azuresdkqabot-dev
-    preEvalTemplate: /.github/skills/azure-typespec-author/evaluate/pipeline/typespec-author-preeval.yml
-    failOnFailedTests: false
-    # Keep each shard below the installation token's one-hour lifetime.
-    ${{ if eq(parameters.Runs, 1) }}:
-      shardTimeoutInMinutes: 50
-    ${{ if ne(parameters.Runs, 1) }}:
-      shardTimeoutInMinutes: 55

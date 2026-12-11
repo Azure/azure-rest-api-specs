@@ -1,0 +1,81 @@
+parameters:
+  - name: mode
+    type: string
+    values:
+      - forced
+      - trigger
+      - no-skill
+  - name: mcpKind
+    type: string
+    values:
+      - live
+      - mock
+  - name: runs
+    type: number
+  - name: publishDashboardResults
+    type: boolean
+
+resources:
+  repositories:
+    - repository: 1ESPipelineTemplates
+      type: git
+      name: 1ESPipelineTemplates/1ESPipelineTemplates
+      ref: refs/tags/release
+
+extends:
+  template: v1/1ES.Unofficial.PipelineTemplate.yml@1ESPipelineTemplates
+  parameters:
+    settings:
+      skipBuildTagsForGitHubPullRequests: true
+      # Use the same trust gate as eval-publish-results.yml for Blob egress.
+      ${{ if and(parameters.publishDashboardResults, eq(variables['System.CollectionUri'], 'https://dev.azure.com/azure-sdk/'), eq(variables['System.TeamProject'], 'internal'), startsWith(variables['Build.Repository.Name'], 'Azure/'), not(endsWith(variables['Build.Repository.Name'], '-pr')), eq(variables['Build.SourceBranch'], 'refs/heads/main'), in(variables['Build.Reason'], 'IndividualCI', 'BatchedCI', 'Schedule', 'Manual')) }}:
+        networkIsolationPolicy: Permissive, CFSClean
+    sdl:
+      sourceAnalysisPool:
+        name: $(WINDOWSPOOL)
+        image: $(WINDOWSVMIMAGE)
+        os: windows
+    stages:
+      - stage: Prepare
+        displayName: Build MCP
+        jobs:
+          - template: /eng/common/pipelines/templates/jobs/build-mcp.yml
+            parameters:
+              mcpSetupTemplate: /eng/pipelines/templates/steps/eval-mcp-setup.yml
+              TestType: ${{ parameters.mcpKind }}
+          - template: /eng/common/pipelines/templates/jobs/generate-eval-matrix.yml
+            parameters:
+              vallyRoot: .github/skills/azure-typespec-author/evaluate
+              evalGlobs:
+                - "evals/*.eval.yaml"
+
+      - stage: Eval
+        displayName: Run eval shards
+        dependsOn: Prepare
+        jobs:
+          - template: /eng/common/pipelines/templates/jobs/eval-shard.yml
+            parameters:
+              vallyRoot: .github/skills/azure-typespec-author/evaluate
+              UseAzSdkAuthentication: ${{ eq(parameters.mcpKind, 'live') }}
+              azureSubscription: azuresdkqabot-dev
+              vallyArguments:
+                - --tag
+                - ${{ format('mode={0}', parameters.mode) }}
+                - --runs
+                - ${{ format('{0}', parameters.runs) }}
+              preEvalTemplate: /.github/skills/azure-typespec-author/evaluate/pipeline/typespec-author-preeval.yml
+              # Keep each shard below the installation token's one-hour lifetime.
+              ${{ if eq(parameters.runs, 1) }}:
+                shardTimeoutInMinutes: 50
+              ${{ else }}:
+                shardTimeoutInMinutes: 55
+
+      - stage: Summary
+        displayName: Summarize results
+        dependsOn: [Prepare, Eval]
+        condition: always()
+        jobs:
+          - template: /eng/common/pipelines/templates/jobs/eval-summarize.yml
+            parameters:
+              createDashboardBundle: true
+              publishDashboardResults: ${{ parameters.publishDashboardResults }}
