@@ -1966,3 +1966,28 @@ union BlobAuditingPolicyNameType {
 }
 @@alternateType(BlobAuditingPolicyName, BlobAuditingPolicyNameType, "csharp");
 @@clientName(BlobAuditingPolicyNameType, "BlobAuditingPolicyName", "csharp");
+
+// 2026-11-01-preview C# customizations
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Avoid colliding with the live-database ManagedBackupShortTermRetentionPolicy resource name in C#."
+@@clientOption(
+  ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies.get,
+  "resource-name",
+  "ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicy",
+  "csharp"
+);
+@@clientName(Queries.listByDatabase, "GetTopQueries", "csharp");
+@@clientName(
+  ReaderEndpointsList.listByDatabase,
+  "GetReaderEndpoints",
+  "csharp"
+);
+@@clientName(TopQueriesQueryText.listByQuery, "GetQueryTexts", "csharp");
+@@clientName(TopQueryStatistics.listByQuery, "GetQueryStatistics", "csharp");
+@@alternateType(ReaderEndpoint.location, azureLocation, "csharp");
+@@clientName(
+  RestorableDroppedManagedInstanceProperties.zoneRedundant,
+  "IsZoneRedundant",
+  "csharp"
+);
+@@alternateType(QueryTextDatabase.type, armResourceType, "csharp");
+@@alternateType(TopQueriesDatabase.type, armResourceType, "csharp");
