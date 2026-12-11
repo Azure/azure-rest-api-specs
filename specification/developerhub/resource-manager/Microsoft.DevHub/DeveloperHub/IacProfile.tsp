@@ -96,6 +96,7 @@ interface IacProfiles {
   /**
    * Sync template
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published IacProfiles_Sync POST response is HTTP 200 without a body."
   @summary("Sync template")
   @tag("IacProfile")
   sync is ArmResourceActionSync<IacProfile, void, OkResponse>;

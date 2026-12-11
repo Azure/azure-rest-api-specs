@@ -71,6 +71,7 @@ interface ProjectFiles {
   /**
    * The files resource is a nested, proxy-only resource representing a file stored under the project resource. This method retrieves information about a file.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Files_Get path uses the resource-group parameter {groupName}."
   @summary("Get file information")
   @tag("File resource")
   @tag("Standard operation")
@@ -80,6 +81,7 @@ interface ProjectFiles {
   /**
    * The PUT method creates a new file or updates an existing one.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Files_CreateOrUpdate path uses the resource-group parameter {groupName}."
   @summary("Create a file resource")
   @tag("Fie resource")
   @tag("Standard operation")
@@ -89,6 +91,7 @@ interface ProjectFiles {
   /**
    * This method updates an existing file.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Files_Update path uses the resource-group parameter {groupName}."
   @summary("Update a file")
   @tag("File resource")
   @tag("Standard operation")
@@ -102,6 +105,7 @@ interface ProjectFiles {
   /**
    * This method deletes a file.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Files_Delete path uses the resource-group parameter {groupName}."
   @summary("Delete file")
   @tag("File resource")
   @tag("Standard operation")
@@ -111,6 +115,7 @@ interface ProjectFiles {
   /**
    * The project resource is a nested resource representing a stored migration project. This method returns a list of files owned by a project resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Files_List path uses the resource-group parameter {groupName}."
   @summary("Get files in a project")
   @tag("File resource")
   @tag("Standard operation")

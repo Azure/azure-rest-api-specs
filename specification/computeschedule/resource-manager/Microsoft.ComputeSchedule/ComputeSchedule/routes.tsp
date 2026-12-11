@@ -276,9 +276,11 @@ interface ScheduledActions {
     ResourceOperationResponse
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published ScheduledActions_Disable POST response is HTTP 200 without a body."
   @added(Microsoft.ComputeSchedule.Versions.`2025-04-15-preview`)
   disable is ArmResourceActionSync<ScheduledAction, void, OkResponse>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published ScheduledActions_Enable POST response is HTTP 200 without a body."
   @added(Microsoft.ComputeSchedule.Versions.`2025-04-15-preview`)
   enable is ArmResourceActionSync<ScheduledAction, void, OkResponse>;
 

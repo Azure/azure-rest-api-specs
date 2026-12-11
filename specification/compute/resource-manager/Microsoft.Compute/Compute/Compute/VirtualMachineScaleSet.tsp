@@ -193,6 +193,7 @@ interface VirtualMachineScaleSets {
   /**
    * Converts SinglePlacementGroup property to false for a existing virtual machine scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published VirtualMachineScaleSets_ConvertToSinglePlacementGroup POST response is HTTP 200 without a body."
   @tag("VirtualMachineScaleSets")
   convertToSinglePlacementGroup is ComputeResourceActionSync<
     VirtualMachineScaleSet,
