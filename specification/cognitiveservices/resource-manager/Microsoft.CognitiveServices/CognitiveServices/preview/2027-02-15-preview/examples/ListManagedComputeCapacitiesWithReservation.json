@@ -1,0 +1,47 @@
+{
+  "operationId": "ManagedComputeCapacities_List",
+  "title": "List Managed Compute Capacities For Reservation",
+  "parameters": {
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "api-version": "2027-02-15-preview",
+    "offer": "",
+    "reservationId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/managedComputeCapacityReservations/h100-eu"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "value": [
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.CognitiveServices/managedComputeCapacities/H100_80GB.DataZone.EU",
+            "name": "H100_80GB.DataZone.EU",
+            "type": "Microsoft.CognitiveServices/managedComputeCapacities",
+            "properties": {
+              "acceleratorType": "H100_80GB",
+              "offerScope": "DataZone",
+              "scopeId": "EU",
+              "availableAccelerators": 16,
+              "totalAvailableAccelerators": 16,
+              "deploymentSizeCapacities": [
+                {
+                  "modelInstanceAcceleratorCount": 1,
+                  "totalAvailableCapacity": 16,
+                  "largestDeploymentCapacity": 16
+                },
+                {
+                  "modelInstanceAcceleratorCount": 4,
+                  "totalAvailableCapacity": 4,
+                  "largestDeploymentCapacity": 4
+                },
+                {
+                  "modelInstanceAcceleratorCount": 8,
+                  "totalAvailableCapacity": 2,
+                  "largestDeploymentCapacity": 2
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -7199,6 +7199,30 @@ model ManagedComputeDeploymentProperties {
    */
   @visibility(Lifecycle.Read)
   routes?: ManagedComputeDeploymentRoutes;
+
+  /**
+   * ARM resource ID of a fulfilled managed compute capacity reservation in the same subscription to attach
+   * the deployment to. Applies only to `GlobalManagedCompute` and `DataZoneManagedCompute`. Set
+   * only with PUT (create or replace), either at create or on an unattached deployment; once
+   * attached it cannot be changed or cleared. The deployment must match the reservation's
+   * `acceleratorType`, `sku.name`, and `scopeId`, and only a `Succeeded` reservation can be
+   * attached. Errors: `404 ReservationNotFound`, `400 ReservationScopeMismatch`,
+   * `409 ReservationNotReady`, `409 ReservationCapacityExceeded`, and
+   * `409 ReservationPlacementUnavailable`.
+   *
+   * Scaling an attached deployment with PATCH consumes only the additional GPUs beyond its current
+   * allocation. If they exceed the reservation's `availableCapacity`, PATCH returns
+   * `409 ReservationCapacityExceeded` and neither the deployment nor the reservation changes (the
+   * same as PUT with `growReservation=false`); if per-instance placement is unavailable, it returns
+   * `409 ReservationPlacementUnavailable`. Scaling in returns the released GPUs to the reservation.
+   * To grow the reservation while scaling, use PUT with `growReservation=true`.
+   */
+  @added(Versions.v2027_02_15_preview)
+  reservationId?: Azure.Core.armResourceIdentifier<[
+    {
+      type: "Microsoft.CognitiveServices/managedComputeCapacityReservations";
+    }
+  ]>;
 }
 
 /**
@@ -7941,6 +7965,16 @@ model ManagedComputeDeploymentInfo {
    * Number of instances for this deployment.
    */
   instanceCount?: int32;
+
+  /**
+   * Full ARM resource ID of the managed compute capacity reservation the deployment is attached to, if any.
+   */
+  @added(Versions.v2027_02_15_preview)
+  reservationId?: Azure.Core.armResourceIdentifier<[
+    {
+      type: "Microsoft.CognitiveServices/managedComputeCapacityReservations";
+    }
+  ]>;
 }
 
 /**
@@ -8020,6 +8054,55 @@ model ManagedComputeUsage {
    */
   @identifiers(#["deploymentId"])
   deployments?: ManagedComputeDeploymentInfo[];
+
+  /**
+   * The accelerators held by fulfilled managed compute capacity reservations for this scope. Held
+   * accelerators are included in `currentValue` whether or not they are used, so `currentValue`
+   * equals `reservedLimit` plus the usage of standalone deployments; accelerators used by
+   * reservation-backed deployments are not counted again. Reservations in `Requested` hold no
+   * quota. Satisfies `0 <= reservedCurrentValue <= reservedLimit <= currentValue <= limit`.
+   */
+  @added(Versions.v2027_02_15_preview)
+  reservedLimit?: float64;
+
+  /**
+   * The portion of `reservedLimit` used by deployments attached to reservations. Unused reserved
+   * quota is `reservedLimit - reservedCurrentValue`.
+   */
+  @added(Versions.v2027_02_15_preview)
+  reservedCurrentValue?: float64;
+
+  /**
+   * Managed compute capacity reservations holding quota for this scope.
+   */
+  @added(Versions.v2027_02_15_preview)
+  @identifiers(#["reservationId"])
+  reservations?: ManagedComputeCapacityReservationInfo[];
+}
+
+/**
+ * Managed compute capacity reservation detail within a managed compute usage entry.
+ */
+@added(Versions.v2027_02_15_preview)
+model ManagedComputeCapacityReservationInfo {
+  /**
+   * Full ARM resource ID of the reservation.
+   */
+  reservationId: Azure.Core.armResourceIdentifier<[
+    {
+      type: "Microsoft.CognitiveServices/managedComputeCapacityReservations";
+    }
+  ]>;
+
+  /**
+   * Number of accelerators held by the reservation.
+   */
+  acceleratorCount?: int64;
+
+  /**
+   * Number of held accelerators used by attached deployments.
+   */
+  usedAcceleratorCount?: int64;
 }
 
 /**

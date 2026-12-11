@@ -1,0 +1,52 @@
+{
+  "operationId": "ManagedComputeCapacityReservations_Get",
+  "title": "Get a managed compute capacity reservation",
+  "parameters": {
+    "api-version": "2027-02-15-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myRG",
+    "reservationName": "h100-prod"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/managedComputeCapacityReservations/h100-prod",
+        "name": "h100-prod",
+        "type": "Microsoft.CognitiveServices/managedComputeCapacityReservations",
+        "location": "eastus",
+        "sku": {
+          "name": "GlobalManagedCompute",
+          "capacity": 10
+        },
+        "properties": {
+          "scopeId": "",
+          "requestExpiresAt": "2026-12-10T16:00:00Z",
+          "usedCapacity": 8,
+          "availableCapacity": 2,
+          "provisioningState": "Succeeded",
+          "provisioningDetails": {
+            "code": "ReservationCreateSucceeded",
+            "message": "The requested accelerator capacity is reserved.",
+            "lastOperationTimestamp": "2026-12-03T16:02:00Z"
+          },
+          "deploymentTypeProperties": {
+            "acceleratorType": "H100_80GB",
+            "capacityAllocation": "Flexible",
+            "attachedDeployments": {
+              "count": 1,
+              "value": [
+                {
+                  "deploymentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/accounts/myAccount/managedComputeDeployments/gpt-oss-120b-global",
+                  "projectId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/accounts/myAccount",
+                  "modelId": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/2",
+                  "acceleratorCount": 8,
+                  "instanceCount": 1
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

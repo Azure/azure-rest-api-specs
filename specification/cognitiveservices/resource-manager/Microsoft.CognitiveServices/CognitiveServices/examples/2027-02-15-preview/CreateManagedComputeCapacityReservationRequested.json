@@ -1,0 +1,61 @@
+{
+  "operationId": "ManagedComputeCapacityReservations_CreateOrUpdate",
+  "title": "Create a managed compute capacity reservation that waits for capacity",
+  "parameters": {
+    "api-version": "2027-02-15-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myRG",
+    "reservationName": "h100-eu-pending",
+    "resource": {
+      "location": "westeurope",
+      "sku": {
+        "name": "DataZoneManagedCompute",
+        "capacity": 16
+      },
+      "properties": {
+        "scopeId": "EU",
+        "requestExpiresAt": "2026-12-10T16:00:00Z",
+        "deploymentTypeProperties": {
+          "acceleratorType": "H100_80GB",
+          "capacityAllocation": "Contiguous"
+        }
+      }
+    }
+  },
+  "responses": {
+    "201": {
+      "headers": {
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.CognitiveServices/locations/westeurope/operationResults/00000000-0000-0000-0000-000000000000?api-version=2027-02-15-preview",
+        "Retry-After": "30"
+      },
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/managedComputeCapacityReservations/h100-eu-pending",
+        "name": "h100-eu-pending",
+        "type": "Microsoft.CognitiveServices/managedComputeCapacityReservations",
+        "location": "westeurope",
+        "sku": {
+          "name": "DataZoneManagedCompute",
+          "capacity": 16
+        },
+        "properties": {
+          "scopeId": "EU",
+          "requestExpiresAt": "2026-12-10T16:00:00Z",
+          "provisioningState": "Accepted",
+          "provisioningDetails": {
+            "code": "ReservationCreateAccepted",
+            "message": "The reservation request is being validated.",
+            "lastOperationTimestamp": "2026-12-03T16:00:00Z"
+          },
+          "deploymentTypeProperties": {
+            "acceleratorType": "H100_80GB",
+            "capacityAllocation": "Contiguous",
+            "attachedDeployments": {
+              "count": 0,
+              "value": []
+            }
+          }
+        }
+      }
+    }
+  }
+}
