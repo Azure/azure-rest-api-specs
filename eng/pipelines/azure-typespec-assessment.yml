@@ -23,9 +23,6 @@ extends:
       - "*.eval.yaml"
     mcpSetupTemplate: /eng/pipelines/templates/steps/eval-mcp-setup.yml
     TestType: mock # TODO: Skip MCP setup once the shared eval template supports it.
-    vallyArguments:
-      - --skill-dir
-      - ../..
     threshold: 1
     preEvalTemplate: /.github/skills/azure-typespec-assessment/evals/pipeline/typespec-assessment-preeval.yml
     failOnFailedTests: false
