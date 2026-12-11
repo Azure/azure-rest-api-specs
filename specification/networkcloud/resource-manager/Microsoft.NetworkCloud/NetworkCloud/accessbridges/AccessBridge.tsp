@@ -77,7 +77,7 @@ interface AccessBridges {
       ...IfNoneMatchParameter;
     },
     Response =
-      | ArmDeleteAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = OperationStatusResult>>
+      | ArmDeleteAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = void>>
       | ArmDeletedNoContentResponse
   >;
 
