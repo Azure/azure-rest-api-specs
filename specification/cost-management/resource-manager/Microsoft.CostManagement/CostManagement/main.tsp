@@ -38,7 +38,6 @@ using TypeSpec.Versioning;
 @armProviderNamespace
 @service(#{ title: "CostManagementClient" })
 @versioned(Versions)
-@armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
 namespace Microsoft.CostManagement;
 
 /**
@@ -48,12 +47,20 @@ enum Versions {
   /**
    * The 2025-03-01 API version.
    */
+  @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
   v2025_03_01: "2025-03-01",
 
   /**
    * The 2026-06-01 API version.
    */
+  @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
   v2026_06_01: "2026-06-01",
+
+  /**
+   * The 2026-08-01 API version.
+   */
+  @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
+  v2026_08_01: "2026-08-01",
 }
 
 interface Operations
