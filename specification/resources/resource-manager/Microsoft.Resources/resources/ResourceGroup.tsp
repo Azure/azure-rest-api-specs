@@ -53,6 +53,7 @@ interface ResourceGroups {
   /**
    * Creates or updates a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: resource groups use the existing subscription-scoped resourcegroups PUT path."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   @tag("ResourceGroups")
   createOrUpdate is ArmResourceCreateOrReplaceSync<

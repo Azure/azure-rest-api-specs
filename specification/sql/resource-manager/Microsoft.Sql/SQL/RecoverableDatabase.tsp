@@ -40,12 +40,14 @@ interface RecoverableDatabases {
       /**
        * The child resources to include in the response.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing RecoverableDatabases.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
 
       /**
        * An OData filter expression that filters elements in the collection.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing RecoverableDatabases.get.$filter retains the $filter query parameter for GET operations; preserve wire compatibility."
       @query("$filter")
       $filter?: string;
     }

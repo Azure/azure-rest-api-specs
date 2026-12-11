@@ -48,6 +48,7 @@ options:
   "@azure-tools/typespec-client-generator-cli":
     additionalDirectories:
       - "specification/ai-foundry/data-plane/Foundry/src/agents/"
+      - "specification/ai-foundry/data-plane/Foundry/src/agents-egress-credential-rules/"
       - "specification/ai-foundry/data-plane/Foundry/src/agents-optimization/"
       - "specification/ai-foundry/data-plane/Foundry/src/agents-session-files/"
       - "specification/ai-foundry/data-plane/Foundry/src/agents-microsoft365/"
@@ -84,6 +85,7 @@ options:
     output-file: beta-annotations.csv
     emitter-output-dir: "{cwd}/../customizations" # run npx tsp compile from within `TempTypeSpecFiles` folder
     namespace: com.azure.ai.agents
+    manual-entries: "AgentEndpointAuthorizationSchemeType::ACCESS_BOUNDARY"
 imports:
   - "@azure-tools/typespec-azure-core"
   - "@azure-tools/typespec-azure-core/experimental"

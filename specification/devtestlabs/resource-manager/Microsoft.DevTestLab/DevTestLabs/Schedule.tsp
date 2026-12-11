@@ -63,6 +63,7 @@ interface GlobalSchedules {
       /**
        * Specify the $expand query. Example: 'properties($select=status)'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing GlobalSchedules.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     }
@@ -219,6 +220,7 @@ interface Schedules {
       /**
        * Specify the $expand query. Example: 'properties($select=status)'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Schedules.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     }
@@ -341,6 +343,7 @@ interface ServiceFabricSchedules {
       /**
        * Specify the $expand query. Example: 'properties($select=status)'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ServiceFabricSchedules.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     }
@@ -446,6 +449,7 @@ interface VirtualMachineSchedules {
       /**
        * Specify the $expand query. Example: 'properties($select=status)'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing VirtualMachineSchedules.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     }

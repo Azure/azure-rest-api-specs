@@ -70,6 +70,7 @@ interface PrivateEndpointConnections {
   /**
    * Update a specific private endpoint connection under a topic, domain or partner namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: private endpoint connections use the existing path with a variable parentType resource segment."
   @put
   @summary("Update a specific private endpoint connection.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/{parentType}/{parentName}/privateEndpointConnections/{privateEndpointConnectionName}")
