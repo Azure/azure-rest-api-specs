@@ -103,6 +103,29 @@ namespace Azure.AI.Projects {
     "The model deployment to use for the compaction of this response."
   );
 
+  // Documentation for OpenAI types and properties that are undocumented upstream.
+  @@doc(
+    OpenAI.ResponseUsageInputTokensDetails.cache_write_tokens_details,
+    "The number of input tokens written to the cache, broken down by retention period."
+  );
+  @@doc(
+    OpenAI.CacheWriteTokensDetails,
+    "Counts of input tokens written to the cache for each retention period."
+  );
+  @@doc(OpenAI.SvgParam, "Settings for the model that produces SVG output.");
+  @@doc(
+    OpenAI.SvgParam.`model`,
+    "Overrides the SVG author model when model selection is enabled."
+  );
+  @@doc(
+    OpenAI.SvgParam.reasoning,
+    "Controls the SVG author's reasoning independently of reference image generation."
+  );
+  @@doc(
+    OpenAI.ReasoningEffortEnum,
+    "Supported reasoning effort levels for the SVG author model."
+  );
+
   @@copyProperties(
     OpenAI.CreateResponse,
     {
@@ -410,7 +433,9 @@ namespace Azure.AI.Projects {
     conversation_id?: string;
   };
 
+  @doc("Identifies an agent by name and, optionally, a specific version.")
   model AgentReference {
+    @doc("Identifies this object as an agent reference.")
     type: "agent_reference";
 
     @doc("The name of the agent.")

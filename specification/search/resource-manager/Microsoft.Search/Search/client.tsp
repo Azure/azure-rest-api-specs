@@ -189,6 +189,7 @@ op searchGetCustomization(
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-action-verb" "Client-only override: retains existing action verb."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: the SDK-only search service customization uses a synthetic PUT action route."
 @autoRoute
 @put
 @action("searchCreateOrUpdateCustomization")
@@ -460,6 +461,7 @@ op privateEndpointConnectionsGetCustomization(
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: the SDK-only private endpoint update retains its custom client route."
 @autoRoute
 @put
 op privateEndpointConnectionsUpdateCustomization(
@@ -658,6 +660,7 @@ op SharedPrivateLinkResourcesGetCustomization(
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "Client-only override: retains async operation headers."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: the SDK-only shared private link update retains its custom client route."
 @autoRoute
 @put
 op SharedPrivateLinkResourcesCreateOrUpdateCustomization(
