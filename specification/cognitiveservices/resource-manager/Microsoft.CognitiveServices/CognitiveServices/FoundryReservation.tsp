@@ -26,7 +26,7 @@ model FoundryReservation is TrackedResource<
     Resource = FoundryReservation,
     KeyName = "reservationName",
     SegmentName = "FoundryReservations",
-    NamePattern = "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+    NamePattern = "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$"
   >;
 
   /** The reservation SKU. */
