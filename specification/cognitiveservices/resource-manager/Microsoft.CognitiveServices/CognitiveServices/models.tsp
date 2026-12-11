@@ -6081,6 +6081,53 @@ model ManagedIdentityAuthTypeConnectionProperties
   authType: "ManagedIdentity";
 }
 
+/** Connection properties for authentication using the project's managed identity. */
+model ProjectManagedIdentityAuthTypeConnectionProperties
+  extends ConnectionPropertiesV2 {
+  /** Authenticates using the project's managed identity without connection credentials. */
+  authType: "ProjectManagedIdentity";
+}
+
+/** Connection properties for authentication using the account's managed identity. */
+model AccountManagedIdentityAuthTypeConnectionProperties
+  extends ConnectionPropertiesV2 {
+  /** Uses the account's managed identity without caller-supplied connection credentials. */
+  authType: "AccountManagedIdentity";
+}
+
+/** Connection properties for delegated shared access signature authentication. */
+model DelegatedSasAuthTypeConnectionProperties extends ConnectionPropertiesV2 {
+  /** Uses delegated shared access signature authentication without caller-supplied connection credentials. */
+  authType: "DelegatedSAS";
+}
+
+/** Connection properties for user Microsoft Entra token authentication. */
+model UserEntraTokenAuthTypeConnectionProperties
+  extends ConnectionPropertiesV2 {
+  /** Uses a user's Microsoft Entra token without storing it as a connection credential. */
+  authType: "UserEntraToken";
+}
+
+/** Connection properties for agent user impersonation authentication. */
+model AgentUserImpersonationAuthTypeConnectionProperties
+  extends ConnectionPropertiesV2 {
+  /** Uses agent user impersonation without caller-supplied connection credentials. */
+  authType: "AgentUserImpersonation";
+}
+
+/** Connection properties for agentic identity token authentication. */
+model AgenticIdentityTokenAuthTypeConnectionProperties
+  extends ConnectionPropertiesV2 {
+  /** Uses an agentic identity token without storing it as a connection credential. */
+  authType: "AgenticIdentityToken";
+}
+
+/** Connection properties for agentic user authentication. */
+model AgenticUserAuthTypeConnectionProperties extends ConnectionPropertiesV2 {
+  /** Uses agentic user authentication without caller-supplied connection credentials. */
+  authType: "AgenticUser";
+}
+
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "Credential model containing managed identity client ID and resource ID"
 model ConnectionManagedIdentity {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "The client id for ConnectionManagedIdentity"
