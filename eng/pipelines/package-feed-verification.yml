@@ -40,9 +40,6 @@ jobs:
           CustomCondition: >-
             and(
               succeeded(),
-              eq(variables['System.TeamProject'], 'internal'),
-              ne(variables['Build.Reason'], 'PullRequest'),
-              eq(variables['Build.SourceBranch'], 'refs/heads/main'),
               eq(variables['RegistryUrl'], 'https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/')
             )
 
