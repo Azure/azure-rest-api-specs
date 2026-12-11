@@ -259,6 +259,7 @@ interface TagsOperationGroup {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "non-standard operations"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: predefined tag values use the existing subscription-scoped tagValues PUT path."
   @tag("Tags")
   @summary("Creates a predefined value for a predefined tag name.")
   @route("/subscriptions/{subscriptionId}/tagNames/{tagName}/tagValues/{tagValue}")
@@ -290,6 +291,7 @@ interface TagsOperationGroup {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "non-standard operations"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: predefined tag names use the existing subscription-scoped tagNames PUT path."
   @tag("Tags")
   @summary("Creates a predefined tag name.")
   @route("/subscriptions/{subscriptionId}/tagNames/{tagName}")

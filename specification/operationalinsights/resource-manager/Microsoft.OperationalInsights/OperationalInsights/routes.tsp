@@ -43,6 +43,7 @@ interface QueryPacksOperationGroup {
   /**
    * Creates a Log Analytics QueryPack. Note: You cannot specify a different value for InstrumentationKey nor AppId in the Put operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: creating a query pack without a name uses the existing collection PUT route."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.OperationalInsights.QueryPacksOperationGroup.createOrUpdateWithoutName and its existing wire contract while ARM operation registration is migrated."
   @autoRoute
   @put

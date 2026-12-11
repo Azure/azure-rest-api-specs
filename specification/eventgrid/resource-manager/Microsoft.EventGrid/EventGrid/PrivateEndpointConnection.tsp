@@ -70,6 +70,7 @@ interface PrivateEndpointConnections {
   /**
    * Update a specific private endpoint connection under a topic, domain or partner namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: private endpoint connections use the existing path with a variable parentType resource segment."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.EventGrid.PrivateEndpointConnections.update and its existing wire contract while ARM operation registration is migrated."
   @put
   @summary("Update a specific private endpoint connection.")

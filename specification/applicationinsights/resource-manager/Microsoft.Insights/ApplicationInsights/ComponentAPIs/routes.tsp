@@ -49,6 +49,7 @@ interface AnnotationsOperationGroup {
   /**
    * Create an Annotation of an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: creating annotations uses the existing Annotations collection PUT path."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation ComponentAPIs.AnnotationsOperationGroup.create and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/Annotations")
   @put
@@ -368,6 +369,7 @@ interface ComponentCurrentBillingFeaturesOperationGroup {
   /**
    * Update current billing features for an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: billing features use the existing currentbillingfeatures PUT path."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation ComponentAPIs.ComponentCurrentBillingFeaturesOperationGroup.update and its existing wire contract while ARM operation registration is migrated."
   @autoRoute
   @put

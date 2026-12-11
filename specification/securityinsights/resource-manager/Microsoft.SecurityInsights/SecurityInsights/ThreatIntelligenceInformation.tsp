@@ -49,6 +49,7 @@ interface ThreatIntelligenceInformationOperations {
   /**
    * Update a threat Intelligence indicator.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: threat indicators use the existing threatIntelligence/main parent resource in the PUT path."
   @tag("ThreatIntelligence")
   create is Extension.CreateOrReplaceSync<
     OperationalInsights,
