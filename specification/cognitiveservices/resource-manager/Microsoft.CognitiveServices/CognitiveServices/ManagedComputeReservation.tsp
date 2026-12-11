@@ -18,28 +18,28 @@ namespace Microsoft.CognitiveServices;
  * deployments in a subscription.
  */
 @added(Versions.v2027_02_15_preview)
-model FoundryReservation is TrackedResource<
-  FoundryReservationProperties,
+model ManagedComputeReservation is TrackedResource<
+  ManagedComputeReservationProperties,
   PropertiesOptional = false
 > {
   ...ResourceNameParameter<
-    Resource = FoundryReservation,
+    Resource = ManagedComputeReservation,
     KeyName = "reservationName",
-    SegmentName = "FoundryReservations",
+    SegmentName = "managedComputeReservations",
     NamePattern = "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$"
   >;
 
   /** The reservation SKU. */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "Reservations need a dedicated SKU with a create-only name and a required positive capacity; the shared Sku model allows neither."
-  sku: FoundryReservationSku;
+  sku: ManagedComputeReservationSku;
 }
 
 /** The SKU of a managed compute reservation. */
 @added(Versions.v2027_02_15_preview)
-model FoundryReservationSku {
+model ManagedComputeReservationSku {
   /** The managed compute offer of the reservation. Immutable after creation. */
   @visibility(Lifecycle.Read, Lifecycle.Create)
-  name: FoundryReservationSkuName;
+  name: ManagedComputeReservationSkuName;
 
   /**
    * The number of accelerators (GPUs) to hold. While the reservation is `Requested`, this is the
@@ -52,7 +52,7 @@ model FoundryReservationSku {
 
 /** The managed compute offer of a reservation. */
 @added(Versions.v2027_02_15_preview)
-union FoundryReservationSkuName {
+union ManagedComputeReservationSkuName {
   string,
 
   /** Capacity may be placed in any eligible region. */
@@ -64,7 +64,7 @@ union FoundryReservationSkuName {
 
 /** Properties of a managed compute reservation. */
 @added(Versions.v2027_02_15_preview)
-model FoundryReservationProperties {
+model ManagedComputeReservationProperties {
   /**
    * The reservation scope: `""` (empty) for `GlobalManagedCompute`, or the data zone (`US` or
    * `EU`) for `DataZoneManagedCompute`. Required on create; immutable after creation.
@@ -107,35 +107,35 @@ model FoundryReservationProperties {
    * reached.
    */
   @visibility(Lifecycle.Read)
-  provisioningState?: FoundryReservationProvisioningState;
+  provisioningState?: ManagedComputeReservationProvisioningState;
 
   /** Details about the latest provisioning operation on the reservation. */
   @visibility(Lifecycle.Read)
-  provisioningDetails?: FoundryReservationProvisioningDetails;
+  provisioningDetails?: ManagedComputeReservationProvisioningDetails;
 
   /** Deployment type specific properties of the reservation. */
-  deploymentTypeProperties: FoundryReservationDeploymentTypeProperties;
+  deploymentTypeProperties: ManagedComputeReservationDeploymentTypeProperties;
 }
 
 /** Deployment type specific properties of a managed compute reservation. */
 @added(Versions.v2027_02_15_preview)
-model FoundryReservationDeploymentTypeProperties {
+model ManagedComputeReservationDeploymentTypeProperties {
   /** The accelerator type to hold, for example `H100_80GB`. Immutable after creation. */
   @visibility(Lifecycle.Read, Lifecycle.Create)
   acceleratorType: string;
 
   /** How held accelerators are allocated. Immutable after creation. */
   @visibility(Lifecycle.Read, Lifecycle.Create)
-  capacityAllocation: FoundryReservationCapacityAllocation;
+  capacityAllocation: ManagedComputeReservationCapacityAllocation;
 
   /** The managed compute deployments attached to the reservation. */
   @visibility(Lifecycle.Read)
-  attachedDeployments?: FoundryReservationAttachedDeployments;
+  attachedDeployments?: ManagedComputeReservationAttachedDeployments;
 }
 
 /** How held accelerators are allocated for a managed compute reservation. */
 @added(Versions.v2027_02_15_preview)
-union FoundryReservationCapacityAllocation {
+union ManagedComputeReservationCapacityAllocation {
   string,
 
   /** All held accelerators are allocated in a single dedicated cluster. */
@@ -147,7 +147,7 @@ union FoundryReservationCapacityAllocation {
 
 /** The provisioning state of a managed compute reservation. */
 @added(Versions.v2027_02_15_preview)
-union FoundryReservationProvisioningState {
+union ManagedComputeReservationProvisioningState {
   string,
   ResourceProvisioningState,
 
@@ -169,7 +169,7 @@ union FoundryReservationProvisioningState {
 
 /** Details about the latest provisioning operation on a managed compute reservation. */
 @added(Versions.v2027_02_15_preview)
-model FoundryReservationProvisioningDetails {
+model ManagedComputeReservationProvisioningDetails {
   /** A machine-readable code describing the provisioning status. */
   code?: string;
 
@@ -182,18 +182,18 @@ model FoundryReservationProvisioningDetails {
 
 /** The managed compute deployments attached to a reservation. */
 @added(Versions.v2027_02_15_preview)
-model FoundryReservationAttachedDeployments {
+model ManagedComputeReservationAttachedDeployments {
   /** The number of attached deployments. */
   count: int32;
 
   /** The attached deployments. Returned on single-resource reads. */
   @identifiers(#["deploymentId"])
-  value?: FoundryReservationAttachedDeployment[];
+  value?: ManagedComputeReservationAttachedDeployment[];
 }
 
 /** A managed compute deployment attached to a reservation. */
 @added(Versions.v2027_02_15_preview)
-model FoundryReservationAttachedDeployment {
+model ManagedComputeReservationAttachedDeployment {
   /** The ARM resource ID of the deployment. */
   deploymentId: string;
 
@@ -212,18 +212,18 @@ model FoundryReservationAttachedDeployment {
 
 /** The patch model for a managed compute reservation. */
 @added(Versions.v2027_02_15_preview)
-model FoundryReservationUpdate {
+model ManagedComputeReservationUpdate {
   ...Azure.ResourceManager.Foundations.ArmTagsProperty;
 
   /**
    * The reservation SKU update. Only `capacity` can be changed; omit `sku` for a tags-only update.
    */
-  sku?: FoundryReservationSkuUpdate;
+  sku?: ManagedComputeReservationSkuUpdate;
 }
 
 /** The SKU update for a managed compute reservation. */
 @added(Versions.v2027_02_15_preview)
-model FoundryReservationSkuUpdate {
+model ManagedComputeReservationSkuUpdate {
   /** The new number of accelerators to hold. */
   @minValue(1)
   capacity: int32;
@@ -231,7 +231,7 @@ model FoundryReservationSkuUpdate {
 
 /** Optional parameters for deleting a managed compute reservation. */
 @added(Versions.v2027_02_15_preview)
-model FoundryReservationDeleteParameters {
+model ManagedComputeReservationDeleteParameters {
   /**
    * When `true`, attached deployments are detached and kept as standalone pay-as-you-go
    * deployments, and only unused capacity and quota are released. If the service cannot safely
@@ -245,11 +245,11 @@ model FoundryReservationDeleteParameters {
 
 @added(Versions.v2027_02_15_preview)
 @armResourceOperations
-interface FoundryReservations {
+interface ManagedComputeReservations {
   /**
    * Gets the specified managed compute reservation.
    */
-  get is ArmResourceRead<FoundryReservation>;
+  get is ArmResourceRead<ManagedComputeReservation>;
 
   /**
    * Creates or replaces a managed compute reservation. Creation is a long-running operation that
@@ -258,7 +258,7 @@ interface FoundryReservations {
    * recorded, and the final resource has `provisioningState` set to `Requested`; capacity
    * fulfillment is then tracked through the resource's `provisioningState`, not the operation.
    */
-  createOrUpdate is ArmResourceCreateOrReplaceAsync<FoundryReservation>;
+  createOrUpdate is ArmResourceCreateOrReplaceAsync<ManagedComputeReservation>;
 
   /**
    * Updates the tags or capacity of the specified managed compute reservation. If the additional
@@ -268,15 +268,15 @@ interface FoundryReservations {
    */
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
-    FoundryReservation,
+    ManagedComputeReservation,
     LroHeaders = ArmLroLocationHeader<
       Azure.Core.StatusMonitorPollingOptions<ArmOperationStatus>,
-      FoundryReservation,
+      ManagedComputeReservation,
       string
     > &
       Azure.Core.Foundations.RetryAfterHeader &
       ArmAsyncOperationHeader,
-    PatchModel = FoundryReservationUpdate
+    PatchModel = ManagedComputeReservationUpdate
   >;
 
   /**
@@ -285,8 +285,8 @@ interface FoundryReservations {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "Reservation delete can complete synchronously with 200 OK, or asynchronously with 202 Accepted and LRO headers."
   delete is ArmResourceDeleteWithoutOkAsync<
-    FoundryReservation,
-    Parameters = FoundryReservationDeleteParameters,
+    ManagedComputeReservation,
+    Parameters = ManagedComputeReservationDeleteParameters,
     LroHeaders = ArmCombinedLroHeaders<ArmOperationStatus, void> &
       Azure.Core.Foundations.RetryAfterHeader,
     Response =
@@ -302,24 +302,27 @@ interface FoundryReservations {
   /**
    * Lists the managed compute reservations in a resource group.
    */
-  listByResourceGroup is ArmResourceListByParent<FoundryReservation>;
+  listByResourceGroup is ArmResourceListByParent<ManagedComputeReservation>;
 
   /**
    * Lists the managed compute reservations in a subscription.
    */
-  listBySubscription is ArmListBySubscription<FoundryReservation>;
+  listBySubscription is ArmListBySubscription<ManagedComputeReservation>;
 }
 
-@@doc(FoundryReservation.name, "The name of the managed compute reservation.");
 @@doc(
-  FoundryReservation.properties,
+  ManagedComputeReservation.name,
+  "The name of the managed compute reservation."
+);
+@@doc(
+  ManagedComputeReservation.properties,
   "Properties of the managed compute reservation."
 );
 @@doc(
-  FoundryReservations.createOrUpdate::parameters.resource,
+  ManagedComputeReservations.createOrUpdate::parameters.resource,
   "The managed compute reservation to create or replace."
 );
 @@doc(
-  FoundryReservations.update::parameters.properties,
+  ManagedComputeReservations.update::parameters.properties,
   "The managed compute reservation patch properties."
 );

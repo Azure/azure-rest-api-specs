@@ -7220,7 +7220,7 @@ model ManagedComputeDeploymentProperties {
   @added(Versions.v2027_02_15_preview)
   reservationId?: Azure.Core.armResourceIdentifier<[
     {
-      type: "Microsoft.CognitiveServices/FoundryReservations";
+      type: "Microsoft.CognitiveServices/managedComputeReservations";
     }
   ]>;
 }
@@ -7972,7 +7972,7 @@ model ManagedComputeDeploymentInfo {
   @added(Versions.v2027_02_15_preview)
   reservationId?: Azure.Core.armResourceIdentifier<[
     {
-      type: "Microsoft.CognitiveServices/FoundryReservations";
+      type: "Microsoft.CognitiveServices/managedComputeReservations";
     }
   ]>;
 }
@@ -8090,7 +8090,7 @@ model ManagedComputeReservationInfo {
    */
   reservationId: Azure.Core.armResourceIdentifier<[
     {
-      type: "Microsoft.CognitiveServices/FoundryReservations";
+      type: "Microsoft.CognitiveServices/managedComputeReservations";
     }
   ]>;
 

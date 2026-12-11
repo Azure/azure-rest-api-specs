@@ -92,7 +92,7 @@ model ManagedComputeCapacityListParameters {
   @query("reservationId")
   reservationId?: Azure.Core.armResourceIdentifier<[
     {
-      type: "Microsoft.CognitiveServices/FoundryReservations";
+      type: "Microsoft.CognitiveServices/managedComputeReservations";
     }
   ]>;
 }
