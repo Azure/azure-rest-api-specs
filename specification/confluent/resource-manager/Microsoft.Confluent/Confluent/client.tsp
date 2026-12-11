@@ -351,6 +351,7 @@ using Microsoft.Confluent;
 @@clientName(LogRules, "ConfluentLogRules", "csharp");
 @@clientName(MonitoringStatus, "ConfluentMonitorStatus", "csharp");
 @@clientName(MonitorProperties, "ConfluentMonitorProperties", "csharp");
+@@clientName(MonitorProperties.dictionary, "KeyValuePairs", "csharp");
 @@clientName(LogRules.sendAadLogs, "IsAadLogSendingEnabled", "csharp");
 @@clientName(
   LogRules.sendSubscriptionLogs,
