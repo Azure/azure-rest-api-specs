@@ -13,3 +13,168 @@ using Azure.ClientGenerator.Core;
   "GuestConfigurationInventoryMgmtClient",
   "python"
 );
+
+// Scope generic shared inventory models with GuestConfigurationInventory prefix
+// and remove redundant Resource infix from FirmwareResource for C#.
+@@clientName(
+  Microsoft.GuestConfiguration.Application,
+  "GuestConfigurationInventoryApplication",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.ApplicationProperties,
+  "GuestConfigurationInventoryApplicationProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.Certificate,
+  "GuestConfigurationInventoryCertificate",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.CertificateProperties,
+  "GuestConfigurationInventoryCertificateProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.DeviceInfo,
+  "GuestConfigurationInventoryDeviceInfo",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.DeviceInfoProperties,
+  "GuestConfigurationInventoryDeviceInfoProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.FirmwareResource,
+  "GuestConfigurationInventoryFirmware",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.FirmwareResourceProperties,
+  "GuestConfigurationInventoryFirmwareProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.VmFirmwareResources,
+  "VmFirmwares",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.ArcFirmwareResources,
+  "ArcFirmwares",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.Group,
+  "GuestConfigurationInventoryGroup",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.GroupProperties,
+  "GuestConfigurationInventoryGroupProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.Service,
+  "GuestConfigurationInventoryService",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.ServiceProperties,
+  "GuestConfigurationInventoryServiceProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.User,
+  "GuestConfigurationInventoryUser",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.UserProperties,
+  "GuestConfigurationInventoryUserProperties",
+  "csharp"
+);
+
+// Boolean and timestamp naming conventions for C#.
+@@clientName(
+  Microsoft.GuestConfiguration.CertificateProperties.notBefore,
+  "NotBeforeOn",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.CertificateProperties.notAfter,
+  "NotAfterOn",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.GroupProperties.localAccount,
+  "IsLocalAccount",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.ServiceProperties.acceptPause,
+  "CanPause",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.ServiceProperties.acceptStop,
+  "CanStop",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.ServiceProperties.delayedAutoStart,
+  "IsAutoStartDelayed",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.ServiceProperties.started,
+  "IsStarted",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.ServiceProperties.desktopInteract,
+  "CanInteractWithDesktop",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.UserProperties.enabled,
+  "IsEnabled",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.UserProperties.lockout,
+  "IsLockedOut",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.UserProperties.passwordExpires,
+  "DoesPasswordExpire",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.UserProperties.passwordRequired,
+  "IsPasswordRequired",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.UserProperties.userPasswordChangePermission,
+  "CanChangePassword",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.UserProperties.passwordExpiresInUTC,
+  "PasswordExpiresOn",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.UserProperties.passwordLastSet,
+  "PasswordLastSetOn",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.UserProperties.accountExpires,
+  "AccountExpiresOn",
+  "csharp"
+);
