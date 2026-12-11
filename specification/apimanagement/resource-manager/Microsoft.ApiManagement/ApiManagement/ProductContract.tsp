@@ -329,6 +329,7 @@ interface ProductContracts {
   /**
    * Checks that API entity specified by identifier is associated with the Product entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published HEAD operation Microsoft.ApiManagement.ProductContracts.checkEntityExists and its existing wire contract while ARM operation registration is migrated."
   @head
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis/{apiId}")
   checkEntityExists is ProductApiOps.ActionSync<
@@ -411,6 +412,7 @@ interface ProductContracts {
   /**
    * Checks that Group entity specified by identifier is associated with the Product entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published HEAD operation Microsoft.ApiManagement.ProductContracts.productGroupCheckEntityExists and its existing wire contract while ARM operation registration is migrated."
   @head
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups/{groupId}")
   productGroupCheckEntityExists is ProductGroupOps.ActionSync<

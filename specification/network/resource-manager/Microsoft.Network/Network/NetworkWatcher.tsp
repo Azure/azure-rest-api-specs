@@ -368,6 +368,7 @@ interface NetworkWatchers {
   /**
    * Create and start a packet capture on the specified VM.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Network.NetworkWatchers.create and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("PacketCaptures")
   @Azure.Core.useFinalStateVia("azure-async-operation")
@@ -401,6 +402,7 @@ interface NetworkWatchers {
   /**
    * Deletes the specified packet capture session.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.Network.NetworkWatchers.packetCapturesDelete and its existing wire contract while ARM operation registration is migrated."
   @tag("PacketCaptures")
   @delete
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkWatchers/{networkWatcherName}/packetCaptures/{packetCaptureName}")
@@ -469,6 +471,7 @@ interface NetworkWatchers {
   /**
    * Creates or updates a connection analyzer in the specified network watcher.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Network.NetworkWatchers.connectionAnalyzersCreate and its existing wire contract while ARM operation registration is migrated."
   @added(Versions.v2025_09_01)
   @tag("ConnectionAnalyzers")
   @Azure.Core.useFinalStateVia("azure-async-operation")
@@ -505,6 +508,7 @@ interface NetworkWatchers {
   /**
    * Deletes the specified connection analyzer.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.Network.NetworkWatchers.connectionAnalyzersDelete and its existing wire contract while ARM operation registration is migrated."
   @added(Versions.v2025_09_01)
   @tag("ConnectionAnalyzers")
   @delete
@@ -520,6 +524,7 @@ interface NetworkWatchers {
   /**
    * Updates the tags of the specified connection analyzer.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PATCH operation Microsoft.Network.NetworkWatchers.connectionAnalyzersUpdateTags and its existing wire contract while ARM operation registration is migrated."
   @added(Versions.v2025_09_01)
   @tag("ConnectionAnalyzers")
   @patch(#{ implicitOptionality: false })
@@ -534,6 +539,7 @@ interface NetworkWatchers {
   /**
    * Lists all connection analyzers in the specified network watcher.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Network.NetworkWatchers.connectionAnalyzersList and its existing wire contract while ARM operation registration is migrated."
   @added(Versions.v2025_09_01)
   @tag("ConnectionAnalyzers")
   @list

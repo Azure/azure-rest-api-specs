@@ -74,6 +74,7 @@ interface OperationStatusOperationGroup {
   /**
    * Get Operation status
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.StorageSync.OperationStatusOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/locations/{locationName}/workflows/{workflowId}/operations/{operationId}")
   @get
   get(

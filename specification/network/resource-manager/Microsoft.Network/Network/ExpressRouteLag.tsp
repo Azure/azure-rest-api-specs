@@ -247,6 +247,7 @@ interface ExpressRouteLags {
   /**
    * Retrieve the ExpressRouteLagMember sub-resources of the specified ExpressRouteLagLink resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Network.ExpressRouteLags.membersList and its existing wire contract while ARM operation registration is migrated."
   @tag("ExpressRouteLagMembers")
   @list
   @get

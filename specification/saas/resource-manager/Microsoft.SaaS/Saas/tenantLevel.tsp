@@ -59,6 +59,7 @@ interface SaasTenantLevel {
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Custom operation status routes"
 interface SaasOperationStatuses {
   /** Gets the status of a long-running SaaS operation at the tenant scope. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.SaaS.SaasOperationStatuses.getTenantOperationStatus and its existing wire contract while ARM operation registration is migrated."
   @get
   @route("/providers/Microsoft.SaaS/operationStatuses/{operationId}")
   getTenantOperationStatus(
@@ -69,6 +70,7 @@ interface SaasOperationStatuses {
     | ErrorResponse;
 
   /** Gets the status of a long-running SaaS operation at the subscription scope. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.SaaS.SaasOperationStatuses.getSubscriptionOperationStatus and its existing wire contract while ARM operation registration is migrated."
   @get
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.SaaS/operationStatuses/{operationId}")
   getSubscriptionOperationStatus(

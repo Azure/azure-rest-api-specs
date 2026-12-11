@@ -201,6 +201,7 @@ interface FunctionEnvelopes {
   /**
    * Description for Add or update a function secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.FunctionEnvelopes.createOrUpdateFunctionSecret and its existing wire contract while ARM operation registration is migrated."
   @summary("Add or update a function secret.")
   @put
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/functions/{functionName}/keys/{keyName}")
@@ -218,6 +219,7 @@ interface FunctionEnvelopes {
   /**
    * Description for Delete a function secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.Web.FunctionEnvelopes.deleteFunctionSecret and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete a function secret.")
   @delete

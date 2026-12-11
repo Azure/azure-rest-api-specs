@@ -156,6 +156,7 @@ interface ExpressRouteGateways {
   /**
    * Creates a connection between an ExpressRoute gateway and an ExpressRoute circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Network.ExpressRouteGateways.expressRouteConnectionsCreateOrUpdate and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ExpressRouteConnections")
   @put
@@ -191,6 +192,7 @@ interface ExpressRouteGateways {
   /**
    * Deletes a connection to a ExpressRoute circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.Network.ExpressRouteGateways.expressRouteConnectionsDelete and its existing wire contract while ARM operation registration is migrated."
   @tag("ExpressRouteConnections")
   @delete
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteGateways/{expressRouteGatewayName}/expressRouteConnections/{connectionName}")

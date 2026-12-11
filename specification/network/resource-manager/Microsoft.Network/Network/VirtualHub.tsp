@@ -192,6 +192,7 @@ interface VirtualHubs {
   /**
    * Creates a hub virtual network connection if it doesn't exist else updates the existing one.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Network.VirtualHubs.hubVirtualNetworkConnectionsCreateOrUpdate and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @put
   @Azure.Core.useFinalStateVia("azure-async-operation")
@@ -213,6 +214,7 @@ interface VirtualHubs {
   /**
    * Deletes a HubVirtualNetworkConnection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.Network.VirtualHubs.hubVirtualNetworkConnectionsDelete and its existing wire contract while ARM operation registration is migrated."
   @delete
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualHubs/{virtualHubName}/hubVirtualNetworkConnections/{connectionName}")
   hubVirtualNetworkConnectionsDelete is HubVirtualNetworkConnectionOps.ActionAsync<
@@ -270,6 +272,7 @@ interface VirtualHubs {
   /**
    * Creates a VirtualHubRouteTableV2 resource if it doesn't exist else updates the existing VirtualHubRouteTableV2.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Network.VirtualHubs.virtualHubRouteTableV2sCreateOrUpdate and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @put
   @Azure.Core.useFinalStateVia("azure-async-operation")
@@ -291,6 +294,7 @@ interface VirtualHubs {
   /**
    * Deletes a VirtualHubRouteTableV2.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.Network.VirtualHubs.virtualHubRouteTableV2sDelete and its existing wire contract while ARM operation registration is migrated."
   @delete
   virtualHubRouteTableV2sDelete is VirtualHubRouteTableV2Ops.ActionAsync<
     VirtualHub,

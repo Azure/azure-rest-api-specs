@@ -79,6 +79,7 @@ interface MetricNamespacesOperationGroup {
   /**
    * Lists the metric namespaces for the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation MetricsApi.MetricNamespacesOperationGroup.list and its existing wire contract while ARM operation registration is migrated."
   @get
   @action("metricNamespaces")
   @tag("metricNamespaces")

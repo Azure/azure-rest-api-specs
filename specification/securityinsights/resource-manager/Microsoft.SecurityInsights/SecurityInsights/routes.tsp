@@ -32,6 +32,7 @@ interface DataConnectorsCheckRequirementsOperationGroup {
   /**
    * Get requirements state for a data connector type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.SecurityInsights.DataConnectorsCheckRequirementsOperationGroup.post and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/dataConnectorsCheckRequirements")
   @post
   @tag("Check Data Connector Requirements")
@@ -249,6 +250,7 @@ interface ThreatIntelligenceOperationGroup {
   /**
    * Gets the count of all TI objects for the workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.SecurityInsights.ThreatIntelligenceOperationGroup.count and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/threatIntelligence/{tiType}/count")
   @post
   @tag("ThreatIntelligence")
@@ -282,6 +284,7 @@ interface ThreatIntelligenceOperationGroup {
   /**
    * Gets all TI objects for the workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.SecurityInsights.ThreatIntelligenceOperationGroup.query and its existing wire contract while ARM operation registration is migrated."
   @list
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/threatIntelligence/{tiType}/query")
   @post

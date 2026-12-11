@@ -16,6 +16,7 @@ namespace Microsoft.Resources;
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "For backward compatibility"
 interface ProvidersOperationGroup {
   /** Gets all resource providers for the tenant. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Resources.ProvidersOperationGroup.listAtTenantScope and its existing wire contract while ARM operation registration is migrated."
   @tag("Providers")
   @route("/providers")
   @list
@@ -31,6 +32,7 @@ interface ProvidersOperationGroup {
   /**
    * Unregisters a subscription from a resource provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.Resources.ProvidersOperationGroup.unregister and its existing wire contract while ARM operation registration is migrated."
   @tag("Providers")
   @route("/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/unregister")
   @post
@@ -45,6 +47,7 @@ interface ProvidersOperationGroup {
   /**
    * Registers a management group with a resource provider. Use this operation to register a resource provider with resource types that can be deployed at the management group scope. It does not recursively register subscriptions within the management group. Instead, you must register subscriptions individually.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.Resources.ProvidersOperationGroup.registerAtManagementGroupScope and its existing wire contract while ARM operation registration is migrated."
   @tag("Providers")
   @route("/providers/Microsoft.Management/managementGroups/{groupId}/providers/{resourceProviderNamespace}/register")
   @post
@@ -65,6 +68,7 @@ interface ProvidersOperationGroup {
   /**
    * Get the provider permissions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Resources.ProvidersOperationGroup.providerPermissions and its existing wire contract while ARM operation registration is migrated."
   @tag("Providers")
   @route("/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/providerPermissions")
   @get
@@ -79,6 +83,7 @@ interface ProvidersOperationGroup {
   /**
    * Registers a subscription with a resource provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.Resources.ProvidersOperationGroup.register and its existing wire contract while ARM operation registration is migrated."
   @tag("Providers")
   @route("/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/register")
   @post
@@ -146,6 +151,7 @@ interface ProvidersOperationGroup {
   /**
    * Gets the specified resource provider at the tenant level.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Resources.ProvidersOperationGroup.getAtTenantScope and its existing wire contract while ARM operation registration is migrated."
   @tag("Providers")
   @route("/providers/{resourceProviderNamespace}")
   @get
@@ -171,6 +177,7 @@ interface ProviderResourceTypesOperationGroup {
   /**
    * List the resource types for a specified resource provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Resources.ProviderResourceTypesOperationGroup.list and its existing wire contract while ARM operation registration is migrated."
   @tag("Providers")
   @route("/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/resourceTypes")
   @get
@@ -193,6 +200,7 @@ interface ResourcesOperationGroup {
   /**
    * Get all the resources in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Resources.ResourcesOperationGroup.list and its existing wire contract while ARM operation registration is migrated."
   @tag("Resources")
   @route("/subscriptions/{subscriptionId}/resources")
   @get

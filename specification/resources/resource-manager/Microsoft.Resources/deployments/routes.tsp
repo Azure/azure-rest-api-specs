@@ -64,6 +64,7 @@ interface DeploymentOperationsOperationGroup {
   /**
    * Gets all deployments operations for a deployment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Resources.DeploymentOperationsOperationGroup.list and its existing wire contract while ARM operation registration is migrated."
   @tag("DeploymentOperations")
   @route("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/deployments/{deploymentName}/operations")
   @get

@@ -26,6 +26,7 @@ model ApiDefinition is ProxyResource<ApiDefinitionProperties> {
 interface ApiDefinitions {
   @doc("Returns details of the API definition.")
   get is ArmResourceRead<ApiDefinition>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published HEAD operation Microsoft.ApiCenter.ApiDefinitions.head and its existing wire contract while ARM operation registration is migrated."
   @doc("Checks if specified API definition exists.")
   @head
   head(

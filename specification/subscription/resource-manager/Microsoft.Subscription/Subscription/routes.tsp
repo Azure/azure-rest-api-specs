@@ -84,6 +84,7 @@ interface SubscriptionOperationOperationGroup {
   /**
    * Get the status of the pending Microsoft.Subscription API operations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Subscription.SubscriptionOperationOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   @route("/providers/Microsoft.Subscription/subscriptionOperations/{operationId}")
   @get
   get(

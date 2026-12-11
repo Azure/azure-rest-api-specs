@@ -304,6 +304,7 @@ interface SearchServices {
   /**
    * Generates a new query key for the specified search service. You can create up to 50 query keys per service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.Search.SearchServices.create and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Pre-existing API contract: retains externalDocs."
   @post
   @externalDocs("https://aka.ms/search-manage")
@@ -354,6 +355,7 @@ interface SearchServices {
    * Returns 200 (OK) on successful deletion, 204 (No Content) if the service exists but the query keys not found, or 404 (Not Found) if the service is not found.
    * NOTE: The behavior of returning 404 is inconsistent with ARM guidelines. Clients should expect a 204 response in future versions and avoid new dependencies on the 404 response.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.Search.SearchServices.queryKeysDelete and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Pre-existing API contract: retains externalDocs."
   @delete
   @externalDocs("https://aka.ms/search-manage")

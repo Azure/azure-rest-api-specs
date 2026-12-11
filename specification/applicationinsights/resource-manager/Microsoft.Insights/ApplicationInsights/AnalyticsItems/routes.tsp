@@ -15,6 +15,7 @@ interface AnalyticsItemsOperationGroup {
   /**
    * Gets a list of Analytics Items defined within an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation AnalyticsItems.AnalyticsItemsOperationGroup.list and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.insights/components/{resourceName}/{scopePath}")
   @get
   list(
@@ -56,6 +57,7 @@ interface AnalyticsItemsOperationGroup {
   /**
    * Gets a specific Analytics Items defined within an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation AnalyticsItems.AnalyticsItemsOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.insights/components/{resourceName}/{scopePath}/item")
   @get
   get(
@@ -91,6 +93,7 @@ interface AnalyticsItemsOperationGroup {
    * Adds or Updates a specific Analytics Item within an Application Insights component.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: analytics items use the existing PUT path ending in {scopePath}/item."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation AnalyticsItems.AnalyticsItemsOperationGroup.put and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.insights/components/{resourceName}/{scopePath}/item")
   @put
   put(
@@ -125,6 +128,7 @@ interface AnalyticsItemsOperationGroup {
   /**
    * Deletes a specific Analytics Items defined within an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation AnalyticsItems.AnalyticsItemsOperationGroup.delete and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.insights/components/{resourceName}/{scopePath}/item")
   @delete
   delete(

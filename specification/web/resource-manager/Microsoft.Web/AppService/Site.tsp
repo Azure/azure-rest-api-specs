@@ -241,6 +241,7 @@ interface Sites {
    * Description for Replaces the application settings of an app.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateApplicationSettings retains the existing App Service PUT path sites/{name}/config/appsettings."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.Sites.updateApplicationSettings and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Replaces the application settings of an app.")
   @put
@@ -268,6 +269,7 @@ interface Sites {
    * Description for Updates the Authentication / Authorization settings associated with web app.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateAuthSettings retains the existing App Service PUT path sites/{name}/config/authsettings."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.Sites.updateAuthSettings and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the Authentication / Authorization settings associated with web app.")
   @put
@@ -295,6 +297,7 @@ interface Sites {
    * Description for Updates the Azure storage account configurations of an app.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateAzureStorageAccounts retains the existing App Service PUT path sites/{name}/config/azurestorageaccounts."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.Sites.updateAzureStorageAccounts and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the Azure storage account configurations of an app.")
   @put
@@ -322,6 +325,7 @@ interface Sites {
    * Description for Updates the backup configuration of an app.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateBackupConfiguration retains the existing App Service PUT path sites/{name}/config/backup."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.Sites.updateBackupConfiguration and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the backup configuration of an app.")
   @put
@@ -336,6 +340,7 @@ interface Sites {
   /**
    * Description for Deletes the backup configuration of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.Web.Sites.deleteBackupConfiguration and its existing wire contract while ARM operation registration is migrated."
   @summary("Deletes the backup configuration of an app.")
   @delete
   @action("config/backup")
@@ -364,6 +369,7 @@ interface Sites {
    * Description for Replaces the connection strings of an app.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateConnectionStrings retains the existing App Service PUT path sites/{name}/config/connectionstrings."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.Sites.updateConnectionStrings and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Replaces the connection strings of an app.")
   @put
@@ -391,6 +397,7 @@ interface Sites {
    * Description for Replaces the metadata of an app.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateMetadata retains the existing App Service PUT path sites/{name}/config/metadata."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.Sites.updateMetadata and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Replaces the metadata of an app.")
   @put
@@ -432,6 +439,7 @@ interface Sites {
    * Description for Updates the Push settings associated with web app.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateSitePushSettings retains the existing App Service PUT path sites/{name}/config/pushsettings."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.Sites.updateSitePushSettings and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the Push settings associated with web app.")
   @put
@@ -526,6 +534,7 @@ interface Sites {
    * Description for Invoke the OneDeploy publish web app extension.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOneDeployOperation retains the existing App Service PUT path sites/{name}/extensions/onedeploy."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.Sites.createOneDeployOperation and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Invoke the OneDeploy publish web app extension.")
   @put
@@ -590,6 +599,7 @@ interface Sites {
    * Description for Add or update a host level secret.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateHostSecret retains the existing App Service PUT path sites/{name}/host/default/{keyType}/{keyName}."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.Sites.createOrUpdateHostSecret and its existing wire contract while ARM operation registration is migrated."
   @summary("Add or update a host level secret.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/host/default/{keyType}/{keyName}")
   @put
@@ -615,6 +625,7 @@ interface Sites {
   /**
    * Description for Delete a host level secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.Web.Sites.deleteHostSecret and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete a host level secret.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/host/default/{keyType}/{keyName}")
@@ -719,6 +730,7 @@ interface Sites {
   /**
    * Description for Restores a web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.Sites.migrateStorage and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: web app storage migration uses its existing PUT action route."
   @summary("Restores a web app.")
@@ -1726,6 +1738,7 @@ interface WebApps {
    * Description for Replaces the application settings of an app.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateApplicationSettingsSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/appsettings."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.WebApps.updateApplicationSettingsSlot and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Replaces the application settings of an app.")
   @put
@@ -1753,6 +1766,7 @@ interface WebApps {
    * Description for Updates the Authentication / Authorization settings associated with web app.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateAuthSettingsSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/authsettings."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.WebApps.updateAuthSettingsSlot and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the Authentication / Authorization settings associated with web app.")
   @put
@@ -1780,6 +1794,7 @@ interface WebApps {
    * Description for Updates the Azure storage account configurations of an app.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateAzureStorageAccountsSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/azurestorageaccounts."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.WebApps.updateAzureStorageAccountsSlot and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the Azure storage account configurations of an app.")
   @put
@@ -1807,6 +1822,7 @@ interface WebApps {
    * Description for Updates the backup configuration of an app.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateBackupConfigurationSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/backup."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.WebApps.updateBackupConfigurationSlot and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the backup configuration of an app.")
   @put
@@ -1821,6 +1837,7 @@ interface WebApps {
   /**
    * Description for Deletes the backup configuration of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.Web.WebApps.deleteBackupConfigurationSlot and its existing wire contract while ARM operation registration is migrated."
   @summary("Deletes the backup configuration of an app.")
   @delete
   @action("config/backup")
@@ -1849,6 +1866,7 @@ interface WebApps {
    * Description for Replaces the connection strings of an app.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateConnectionStringsSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/connectionstrings."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.WebApps.updateConnectionStringsSlot and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Replaces the connection strings of an app.")
   @put
@@ -1876,6 +1894,7 @@ interface WebApps {
    * Description for Replaces the metadata of an app.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateMetadataSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/metadata."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.WebApps.updateMetadataSlot and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Replaces the metadata of an app.")
   @put
@@ -1925,6 +1944,7 @@ interface WebApps {
    * Description for Updates the Push settings associated with web app.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateSitePushSettingsSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/pushsettings."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.WebApps.updateSitePushSettingsSlot and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the Push settings associated with web app.")
   @put
@@ -2057,6 +2077,7 @@ interface WebApps {
    * Description for Add or update a host level secret.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateHostSecretSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/host/default/{keyType}/{keyName}."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.WebApps.createOrUpdateHostSecretSlot and its existing wire contract while ARM operation registration is migrated."
   @summary("Add or update a host level secret.")
   @put
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/host/default/{keyType}/{keyName}")
@@ -2086,6 +2107,7 @@ interface WebApps {
   /**
    * Description for Delete a host level secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.Web.WebApps.deleteHostSecretSlot and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete a host level secret.")
   @delete

@@ -39,6 +39,7 @@ interface Operations extends Azure.ResourceManager.Operations {}
 @tag("DataCollectionRuleConfigurationMetadata")
 interface DataCollectionRuleConfigurationMetadata {
   /** Fetches configuration metadata for data collection rules. When withStreamMetadata is true, returns detailed stream information. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.Insights.DataCollectionRuleConfigurationMetadata.fetch and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Insights/locations/{location}/fetchDataCollectionRuleConfigurationMetadata")
   @post
   fetch(

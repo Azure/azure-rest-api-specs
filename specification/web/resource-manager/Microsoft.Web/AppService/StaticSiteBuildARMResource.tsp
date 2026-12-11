@@ -73,6 +73,7 @@ interface StaticSiteBuildARMResources {
    * Description for Creates or updates the app settings of a static site build.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateStaticSiteBuildAppSettings retains the existing App Service PUT path staticSites/{name}/builds/{environmentName}/config/appsettings."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.StaticSiteBuildARMResources.createOrUpdateStaticSiteBuildAppSettings and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates or updates the app settings of a static site build.")
   @put
@@ -88,6 +89,7 @@ interface StaticSiteBuildARMResources {
    * Description for Creates or updates the function app settings of a static site build.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateStaticSiteBuildFunctionAppSettings retains the existing App Service PUT path staticSites/{name}/builds/{environmentName}/config/functionappsettings."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.StaticSiteBuildARMResources.createOrUpdateStaticSiteBuildFunctionAppSettings and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates or updates the function app settings of a static site build.")
   @put

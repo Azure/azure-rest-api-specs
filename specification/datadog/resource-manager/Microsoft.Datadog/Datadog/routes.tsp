@@ -31,6 +31,7 @@ interface MarketplaceAgreementsOperationGroup {
   /**
    * Create Datadog marketplace agreement in the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Datadog.MarketplaceAgreementsOperationGroup.createOrUpdate and its existing wire contract while ARM operation registration is migrated."
   @summary("Create Datadog marketplace agreement in the subscription.")
   @autoRoute
   @put

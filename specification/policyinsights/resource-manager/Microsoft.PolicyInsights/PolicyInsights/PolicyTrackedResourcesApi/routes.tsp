@@ -15,6 +15,7 @@ interface PolicyTrackedResourcesOperationGroup {
   /**
    * Queries policy tracked resources under the management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyTrackedResourcesApi.PolicyTrackedResourcesOperationGroup.listQueryResultsForManagementGroup and its existing wire contract while ARM operation registration is migrated."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupName}/providers/Microsoft.PolicyInsights/policyTrackedResources/{policyTrackedResourcesResource}/queryResults")
   @list
   @post
@@ -131,6 +132,7 @@ interface PolicyTrackedResourcesOperationGroup {
   /**
    * Queries policy tracked resources under the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyTrackedResourcesApi.PolicyTrackedResourcesOperationGroup.listQueryResultsForResource and its existing wire contract while ARM operation registration is migrated."
   @route("/{+resourceId}/providers/Microsoft.PolicyInsights/policyTrackedResources/{policyTrackedResourcesResource}/queryResults")
   @list
   @post

@@ -102,6 +102,7 @@ interface NetAppResourceUsagesOperationGroup {
   /**
    * Get current subscription usage of the specific type
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.NetApp.NetAppResourceUsagesOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   @summary("Get specific type of usage")
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.NetApp/locations/{location}/usages/{usageType}")
   @get

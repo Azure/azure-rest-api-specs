@@ -63,6 +63,7 @@ interface FavoritesOperationGroup {
   /**
    * Get a single favorite by its FavoriteId, defined within an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Favorites.FavoritesOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/favorites/{favoriteId}")
   @get
   get(
@@ -86,6 +87,7 @@ interface FavoritesOperationGroup {
   /**
    * Adds a new favorites to an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Favorites.FavoritesOperationGroup.add and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/favorites/{favoriteId}")
   @put
   add(
@@ -115,6 +117,7 @@ interface FavoritesOperationGroup {
   /**
    * Updates a favorite that has already been added to an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PATCH operation Favorites.FavoritesOperationGroup.update and its existing wire contract while ARM operation registration is migrated."
   #suppress "@typespec/http/deprecated-implicit-optionality" "Legacy implicit optionality - DO NOT COPY"
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/favorites/{favoriteId}")
   @patch(#{ implicitOptionality: true })
@@ -145,6 +148,7 @@ interface FavoritesOperationGroup {
   /**
    * Remove a favorite that is associated to an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Favorites.FavoritesOperationGroup.delete and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/favorites/{favoriteId}")
   @delete
   delete(

@@ -62,6 +62,7 @@ interface SaasSubscriptionLevelGlobal {
   checkNameAvailability is checkGlobalNameAvailability;
 
   /** Validates a proposed SaaS purchase within a resource group without creating the resource. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.SaaS.SaasSubscriptionLevelGlobal.validatePurchase and its existing wire contract while ARM operation registration is migrated."
   @post
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SaaS/validate")
   validatePurchase(
@@ -75,6 +76,7 @@ interface SaasSubscriptionLevelGlobal {
   ): ArmResponse<ResourceValidationResult> | ErrorResponse;
 
   /** Validates a proposed SaaS purchase at subscription scope before a resource group is selected. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.SaaS.SaasSubscriptionLevelGlobal.validatePurchaseBySubscription and its existing wire contract while ARM operation registration is migrated."
   @post
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.SaaS/validate")
   validatePurchaseBySubscription(

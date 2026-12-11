@@ -26,6 +26,7 @@ model Workspace is ProxyResource<WorkspaceProperties> {
 interface Workspaces {
   @doc("Returns details of the workspace.")
   get is ArmResourceRead<Workspace>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published HEAD operation Microsoft.ApiCenter.Workspaces.head and its existing wire contract while ARM operation registration is migrated."
   @doc("Checks if specified workspace exists.")
   @head
   head(

@@ -218,6 +218,7 @@ interface VpnGateways {
   /**
    * Creates a vpn connection to a scalable vpn gateway if it doesn't exist else updates the existing connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Network.VpnGateways.vpnConnectionsCreateOrUpdate and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @put
   @Azure.Core.useFinalStateVia("azure-async-operation")
@@ -239,6 +240,7 @@ interface VpnGateways {
   /**
    * Deletes a vpn connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.Network.VpnGateways.vpnConnectionsDelete and its existing wire contract while ARM operation registration is migrated."
   @delete
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/vpnGateways/{gatewayName}/vpnConnections/{connectionName}")
   vpnConnectionsDelete is VpnConnectionOps.ActionAsync<

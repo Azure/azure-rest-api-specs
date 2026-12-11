@@ -586,6 +586,7 @@ interface ReservationRecommendationDetailsOperationGroup {
   /**
    * Details of a reservation recommendation for what-if analysis of reserved instances.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Consumption.ReservationRecommendationDetailsOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/consumption/")
   @autoRoute

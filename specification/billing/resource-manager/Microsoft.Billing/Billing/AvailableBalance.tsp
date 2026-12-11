@@ -47,6 +47,7 @@ interface AvailableBalances {
   /**
    * The Available Credit or Payment on Account Balance for a billing account. The credit balance can be used to settle due or past due invoices and is supported for billing accounts with agreement type Microsoft Customer Agreement. The payment on account balance is supported for billing accounts with agreement type Microsoft Customer Agreement or Microsoft Online Services Program.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Billing.AvailableBalances.getByBillingAccount and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Preserves the singleton request-path-is-non-resource GET used to maintain GA SDK method shape."
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/billing/")
   @tag("AvailableBalance")
@@ -69,6 +70,7 @@ interface AvailableBalanceOperationGroup {
   /**
    * The Available Credit or Payment on Account Balance for a billing profile. The credit balance can be used to settle due or past due invoices and is supported for billing accounts with agreement type Microsoft Customer Agreement. The payment on account balance is supported for billing accounts with agreement type Microsoft Customer Agreement.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Billing.AvailableBalanceOperationGroup.getByBillingProfile and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Preserves the singleton request-path-is-non-resource GET used to maintain GA SDK method shape."
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/billing/")
   @tag("AvailableBalance")

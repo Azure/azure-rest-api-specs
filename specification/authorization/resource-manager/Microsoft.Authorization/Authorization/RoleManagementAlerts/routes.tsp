@@ -41,6 +41,7 @@ interface AlertOperationOperationGroup {
   /**
    * Get the specified alert operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.RoleManagementAlerts.AlertOperationOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   @tag("AlertOperations")
   @route("/{+scope}/providers/Microsoft.Authorization/roleManagementAlertOperations/{+operationId}")
   @get

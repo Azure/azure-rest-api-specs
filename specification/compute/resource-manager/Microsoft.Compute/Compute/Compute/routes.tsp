@@ -463,6 +463,7 @@ interface VirtualMachineImagesOperationGroup {
     }
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Compute.VirtualMachineImagesOperationGroup.listWithProperties and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/documentation-required"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineImages_ListWithProperties")

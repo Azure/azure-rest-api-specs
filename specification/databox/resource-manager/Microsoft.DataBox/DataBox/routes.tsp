@@ -56,6 +56,7 @@ interface ServiceOperationGroup {
   /**
    * This method provides the list of available skus for the given subscription, resource group and location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.DataBox.ServiceOperationGroup.listAvailableSkusByResourceGroup and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBox/locations/{location}/availableSkus")
   @post
   @list
@@ -75,6 +76,7 @@ interface ServiceOperationGroup {
   /**
    * This API provides configuration details specific to given region/location at Resource group level.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.DataBox.ServiceOperationGroup.regionConfigurationByResourceGroup and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBox/locations/{location}/regionConfiguration")
   @post
   regionConfigurationByResourceGroup(
@@ -93,6 +95,7 @@ interface ServiceOperationGroup {
   /**
    * This method does all necessary pre-job creation validation under resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.DataBox.ServiceOperationGroup.validateInputsByResourceGroup and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBox/locations/{location}/validateInputs")
   @post
   validateInputsByResourceGroup(

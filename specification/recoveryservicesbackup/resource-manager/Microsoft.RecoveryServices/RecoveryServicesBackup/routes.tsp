@@ -20,6 +20,7 @@ interface ProtectionIntentOperationGroup {
    * 2. VM is already protected
    * 3. Any VM related configuration passed in properties.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.RecoveryServices.ProtectionIntentOperationGroup.validate and its existing wire contract while ARM operation registration is migrated."
   @summary("""
     It will validate followings
     1. Vault capacity
@@ -53,6 +54,7 @@ interface BackupStatus {
   /**
    * Get the container backup status
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.RecoveryServices.BackupStatus.get and its existing wire contract while ARM operation registration is migrated."
   @summary("Get the container backup status")
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.RecoveryServices/locations/{azureRegion}/backupStatus")
   @post
@@ -81,6 +83,7 @@ interface FeatureSupport {
   /**
    * It will validate if given feature with resource properties is supported in service
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.RecoveryServices.FeatureSupport.validate and its existing wire contract while ARM operation registration is migrated."
   @summary("It will validate if given feature with resource properties is supported in service")
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.RecoveryServices/locations/{azureRegion}/backupValidateFeatures")
   @post
@@ -109,6 +112,7 @@ interface BackupProtectionIntent {
   /**
    * Provides a pageable list of all intents that are present within a vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.RecoveryServices.BackupProtectionIntent.list and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupProtectionIntents")
   @get
   @list
@@ -144,6 +148,7 @@ interface BackupUsageSummaries {
   /**
    * Fetches the backup management usage summaries of the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.RecoveryServices.BackupUsageSummaries.list and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupUsageSummaries")
   @get
   @list
@@ -179,6 +184,7 @@ interface Jobs {
   /**
    * Triggers export of jobs specified by filters and returns an OperationID to track.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.RecoveryServices.Jobs.export and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupJobsExport")
   @post
@@ -209,6 +215,7 @@ interface BackupProtectedItems {
   /**
    * Provides a pageable list of all items that are backed up within a vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.RecoveryServices.BackupProtectedItems.list and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupProtectedItems")
   @get
   @list
@@ -244,6 +251,7 @@ interface OperationOperationGroup {
   /**
    * Validate operation for specified backed up item. This is a synchronous operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.RecoveryServices.OperationOperationGroup.validate and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupValidateOperation")
   @post
   @tag("Operation")
@@ -272,6 +280,7 @@ interface ValidateOperation {
   /**
    * Validate operation for specified backed up item in the form of an asynchronous operation. Returns tracking headers which can be tracked using GetValidateOperationResult API.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.RecoveryServices.ValidateOperation.trigger and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupTriggerValidateOperation")
   @post
   @tag("ValidateOperation")
@@ -305,6 +314,7 @@ interface ValidateOperationResults {
   /**
    * Fetches the result of a triggered validate operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.RecoveryServices.ValidateOperationResults.get and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupValidateOperationResults/{operationId}")
   @get
@@ -339,6 +349,7 @@ interface ValidateOperationStatuses {
    * or failed. You can refer to the OperationStatus enum for all the possible states of the operation.
    * If operation has completed, this method returns the list of errors obtained while validating the operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.RecoveryServices.ValidateOperationStatuses.get and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupValidateOperationsStatuses/{operationId}")
   @get
   @tag("ValidateOperationStatuses")
@@ -367,6 +378,7 @@ interface ProtectionContainerRefreshOperationResults {
   /**
    * Provides the result of the refresh operation triggered by the BeginRefresh operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.RecoveryServices.ProtectionContainerRefreshOperationResults.get and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/operationResults/{operationId}")
   @get
@@ -405,6 +417,7 @@ interface ProtectableContainers {
   /**
    * Lists the containers that can be registered to Recovery Services Vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.RecoveryServices.ProtectableContainers.list and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectableContainers")
   @get
   @list
@@ -439,6 +452,7 @@ interface ProtectionContainersOperationGroup {
    * Discovers all the containers in the subscription that can be backed up to Recovery Services Vault. This is an
    * asynchronous operation. To know the status of the operation, call GetRefreshOperationResult API.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.RecoveryServices.ProtectionContainersOperationGroup.refresh and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/refreshContainers")
   @post
@@ -478,6 +492,7 @@ interface BackupOperationResults {
    * successful completion, the status code will be OK. This method expects OperationID as an argument. OperationID is
    * part of the Location header of the operation response.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.RecoveryServices.BackupOperationResults.get and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupOperationResults/{operationId}")
@@ -514,6 +529,7 @@ interface BackupOperationStatuses {
    * or failed. You can refer to the OperationStatus enum for all the possible states of an operation. Some operations
    * create jobs. This method returns the list of jobs when the operation is complete.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.RecoveryServices.BackupOperationStatuses.get and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupOperations/{operationId}")
   @get
   @tag("BackupOperationStatuses")
@@ -543,6 +559,7 @@ interface BackupProtectableItems {
    * Provides a pageable list of protectable objects within your subscription according to the query filter and the
    * pagination parameters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.RecoveryServices.BackupProtectableItems.list and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupProtectableItems")
   @get
   @list
@@ -578,6 +595,7 @@ interface BackupProtectionContainers {
   /**
    * Lists the containers registered to Recovery Services Vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.RecoveryServices.BackupProtectionContainers.list and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupProtectionContainers")
   @get
   @list
@@ -607,6 +625,7 @@ interface DeletedProtectionContainers {
   /**
    * Lists the soft deleted containers registered to Recovery Services Vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.RecoveryServices.DeletedProtectionContainers.list and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupDeletedProtectionContainers")
   @get
   @list
@@ -636,6 +655,7 @@ interface SecurityPINs {
   /**
    * Get the security PIN.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.RecoveryServices.SecurityPINs.get and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupSecurityPIN")
   @post
   @tag("SecurityPINs")
@@ -670,6 +690,7 @@ interface FetchTieringCost {
    * Provides the details of the tiering related sizes and cost.
    * Status of the operation can be fetched using GetTieringCostOperationStatus API and result using GetTieringCostOperationResult API.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.RecoveryServices.FetchTieringCost.post and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupTieringCost/default/fetchTieringCost")
   @post
   @tag("FetchTieringCost")
@@ -711,6 +732,7 @@ interface GetTieringCostOperationResult {
   /**
    * Gets the result of async operation for tiering cost
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.RecoveryServices.GetTieringCostOperationResult.get and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupTieringCost/default/operationResults/{operationId}")
   @get
   @tag("GetTieringCostOperationResult")
@@ -739,6 +761,7 @@ interface TieringCostOperationStatus {
   /**
    * Gets the status of async operations of tiering cost
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.RecoveryServices.TieringCostOperationStatus.get and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupTieringCost/default/operationsStatus/{operationId}")
   @get
   @tag("TieringCostOperationStatus")
@@ -770,6 +793,7 @@ interface RecoveryPointsExtendedInfo {
    * API. This is an asynchronous operation. Returns tracking headers which can be tracked using the
    * GetRPExtendedInfoOperationResult API.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.RecoveryServices.RecoveryPointsExtendedInfo.getRPExtendedInfo and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "RP is an established acronym in the BMS contract; the operation name matches the service operation id."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/getRPExtendedInfo")
   @post
@@ -816,6 +840,7 @@ interface RecoveryPointsExtendedInfo {
    * Returns the additional details of the recovery points fetched by a prior getRPExtendedInfo operation. Returns
    * 202 Accepted while the operation is still running.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.RecoveryServices.RecoveryPointsExtendedInfo.getRPExtendedInfoOperationResult and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "RP is an established acronym in the BMS contract; the operation name matches the service operation id."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/getRPExtendedInfoOperationResult/{operationId}")
   @get
@@ -874,6 +899,7 @@ interface ProtectionContainerRefreshOperationStatuses {
    * an operation. This is the endpoint reported in the Azure-AsyncOperation header of the fabric level operations
    * that start one, such as RefreshContainers and GetRPExtendedInfo.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.RecoveryServices.ProtectionContainerRefreshOperationStatuses.get and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/operationsStatus/{operationId}")
   @get
   @tag("ProtectionContainerRefreshOperationStatuses")
