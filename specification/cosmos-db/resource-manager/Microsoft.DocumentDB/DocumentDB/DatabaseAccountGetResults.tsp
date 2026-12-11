@@ -54,6 +54,7 @@ interface DatabaseAccounts {
   /**
    * Creates or updates an Azure Cosmos DB database account. The "Update" method is preferred when performing updates on an account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.DocumentDB.DatabaseAccounts.createOrUpdate and its existing wire contract while ARM operation registration is migrated."
   @put
   createOrUpdate is Azure.ResourceManager.Foundations.ArmCreateOperation<
     ResourceInstanceParameters<DatabaseAccountGetResults>,

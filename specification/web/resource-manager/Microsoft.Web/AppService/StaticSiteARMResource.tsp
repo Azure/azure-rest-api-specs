@@ -164,6 +164,7 @@ interface StaticSiteARMResources {
   /**
    * Description for Deletes the user entry from the static site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.Web.StaticSiteARMResources.deleteStaticSiteUser and its existing wire contract while ARM operation registration is migrated."
   @summary("Deletes the user entry from the static site.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/staticSites/{name}/authproviders/{authprovider}/users/{userid}")
   @delete
@@ -188,6 +189,7 @@ interface StaticSiteARMResources {
   /**
    * Description for Updates a user entry with the listed roles
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PATCH operation Microsoft.Web.StaticSiteARMResources.updateStaticSiteUser and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-path-casing-conflicts" "Legacy"
   @summary("Updates a user entry with the listed roles")
   @patch(#{ implicitOptionality: false })
@@ -211,6 +213,7 @@ interface StaticSiteARMResources {
   /**
    * Description for Creates or updates the app settings of a static site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.StaticSiteARMResources.createOrUpdateStaticSiteAppSettings and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates or updates the app settings of a static site.")
   @put
@@ -225,6 +228,7 @@ interface StaticSiteARMResources {
   /**
    * Description for Creates or updates the function app settings of a static site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Web.StaticSiteARMResources.createOrUpdateStaticSiteFunctionAppSettings and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates or updates the function app settings of a static site.")
   @put

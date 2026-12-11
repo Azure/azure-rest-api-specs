@@ -334,6 +334,7 @@ interface BulkCreateCustom {
     Response = ArmResponse<LocationBasedBulkCreateCustom>
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Compute.BulkCreateCustom.getAsyncOperationStatus and its existing wire contract while ARM operation registration is migrated."
   @doc("Get the status of an async operation of a BulkCreateCustom.")
   @get
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/bulkCreateCustom/asyncOperations/{asyncOperationId}")

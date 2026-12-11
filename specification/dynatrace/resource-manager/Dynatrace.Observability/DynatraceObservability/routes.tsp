@@ -43,6 +43,7 @@ interface CreationSupportedOperationGroup {
   /**
    * Informs if the current subscription is being already monitored for selected Dynatrace environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Dynatrace.Observability.CreationSupportedOperationGroup.list and its existing wire contract while ARM operation registration is migrated."
   @summary("Informs if the current subscription is being already monitored for selected Dynatrace environment.")
   @route("/subscriptions/{subscriptionId}/providers/Dynatrace.Observability/subscriptionStatuses/{dynatraceEnvironmentId}")
   @get

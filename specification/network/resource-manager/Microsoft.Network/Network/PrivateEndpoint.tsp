@@ -102,6 +102,7 @@ interface PrivateEndpoints {
   /**
    * Deletes the specified private dns zone group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.Network.PrivateEndpoints.privateDnsZoneGroupsDelete and its existing wire contract while ARM operation registration is migrated."
   @tag("PrivateDnsZoneGroups")
   @delete
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateEndpoints/{privateEndpointName}/privateDnsZoneGroups/{privateDnsZoneGroupName}")
@@ -135,6 +136,7 @@ interface PrivateEndpoints {
   /**
    * Creates or updates a private dns zone group in the specified private endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Network.PrivateEndpoints.privateDnsZoneGroupsCreateOrUpdate and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("PrivateDnsZoneGroups")
   @put

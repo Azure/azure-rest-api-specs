@@ -55,6 +55,7 @@ interface NetworkSecurityPerimeterConfigurations {
   /**
    * Refreshes any information about the association.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.EventHub.NetworkSecurityPerimeterConfigurations.createOrUpdate and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "Existing long-running operation does not use the standard location header pattern as defined in the original OpenAPI specification."
   @post
   @action("reconcile")

@@ -323,6 +323,7 @@ interface IntegrationRuntimeResources {
   /**
    * Deletes a self-hosted integration runtime node.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.DataFactory.IntegrationRuntimeResources.integrationRuntimeNodesDelete and its existing wire contract while ARM operation registration is migrated."
   @tag("integrationRuntimeNodes")
   @delete
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/nodes/{nodeName}")
@@ -346,6 +347,7 @@ interface IntegrationRuntimeResources {
   /**
    * Updates a self-hosted integration runtime node.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PATCH operation Microsoft.DataFactory.IntegrationRuntimeResources.integrationRuntimeNodesUpdate and its existing wire contract while ARM operation registration is migrated."
   @tag("integrationRuntimeNodes")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/nodes/{nodeName}")
   @patch(#{ implicitOptionality: false })

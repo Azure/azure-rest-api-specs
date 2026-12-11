@@ -927,6 +927,7 @@ interface ScheduledActionExtension {
 @removed(Versions.`2026-10-16`)
 @armResourceOperations(#{ allowStaticRoutes: true })
 interface ScheduledActionOperationStatus {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Compute.ScheduledActionOperationStatus.get and its existing wire contract while ARM operation registration is migrated."
   @doc("Gets the status of the specified recurring bulk action operation.")
   @get
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/scheduledActionsOperationStatuses/{operationId}")

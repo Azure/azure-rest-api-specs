@@ -319,6 +319,7 @@ interface GroupContracts {
   /**
    * Checks that user entity specified by identifier is associated with the group entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published HEAD operation Microsoft.ApiManagement.GroupContracts.checkEntityExists and its existing wire contract while ARM operation registration is migrated."
   @head
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}/users/{userId}")
   checkEntityExists is GroupUserOps.ActionSync<
@@ -569,6 +570,7 @@ interface WorkspaceGroup {
   /**
    * Checks that user entity specified by identifier is associated with the group entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published HEAD operation Microsoft.ApiManagement.WorkspaceGroup.checkEntityExists and its existing wire contract while ARM operation registration is migrated."
   @head
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}/users/{userId}")
   checkEntityExists is WorkspaceGroupUserOps.ActionSync<

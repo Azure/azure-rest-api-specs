@@ -18,6 +18,7 @@ interface BackupVaultsOperationGroup {
   /**
    * API to check for resource name availability
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.DataProtection.BackupVaultsOperationGroup.checkNameAvailability and its existing wire contract while ARM operation registration is migrated."
   @summary("API to check for resource name availability")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/checkNameAvailability")
   @post
@@ -78,6 +79,7 @@ interface OperationStatusOperationGroup {
   /**
    * Gets the operation status for a resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.DataProtection.OperationStatusOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   @summary("Gets the operation status for a resource.")
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.DataProtection/locations/{location}/operationStatus/{operationId}")
   @get
@@ -97,6 +99,7 @@ interface OperationStatusResourceGroupContextOperationGroup {
   /**
    * Gets the operation status for an operation over a ResourceGroup's context.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.DataProtection.OperationStatusResourceGroupContextOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   @summary("Gets the operation status for an operation over a ResourceGroup's context.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/operationStatus/{operationId}")
   @get
@@ -132,6 +135,7 @@ interface BackupInstancesOperationGroup {
   /**
    * Triggers Cross Region Restore for BackupInstance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.DataProtection.BackupInstancesOperationGroup.triggerCrossRegionRestore and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/crossRegionRestore")
   @post
   triggerCrossRegionRestore(
@@ -153,6 +157,7 @@ interface BackupInstancesOperationGroup {
   /**
    * Validates whether Cross Region Restore can be triggered for DataSource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.DataProtection.BackupInstancesOperationGroup.validateCrossRegionRestore and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/validateCrossRegionRestore")
   @post
   validateCrossRegionRestore(
@@ -177,6 +182,7 @@ interface FetchSecondaryRecoveryPointsOperationGroup {
   /**
    * Returns a list of Secondary Recovery Points for a DataSource in a vault, that can be used for Cross Region Restore.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.DataProtection.FetchSecondaryRecoveryPointsOperationGroup.list and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/fetchSecondaryRecoveryPoints")
   @post
   @list
@@ -213,6 +219,7 @@ interface FetchCrossRegionRestoreJobOperationGroup {
   /**
    * Fetches the Cross Region Restore Job
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.DataProtection.FetchCrossRegionRestoreJobOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/fetchCrossRegionRestoreJob")
   @post
   get(
@@ -234,6 +241,7 @@ interface FetchCrossRegionRestoreJobsOperationGroup {
   /**
    * Fetches list of Cross Region Restore job belonging to the vault
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.DataProtection.FetchCrossRegionRestoreJobsOperationGroup.list and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/fetchCrossRegionRestoreJobs")
   @post
   @list
@@ -263,6 +271,7 @@ interface BackupInstancesExtensionRoutingOperationGroup {
   /**
    * Gets a list of backup instances associated with a tracked resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.DataProtection.BackupInstancesExtensionRoutingOperationGroup.list and its existing wire contract while ARM operation registration is migrated."
   @route("/{+resourceId}/providers/Microsoft.DataProtection/backupInstances")
   @get
   @list

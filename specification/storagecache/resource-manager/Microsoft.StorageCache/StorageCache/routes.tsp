@@ -85,6 +85,7 @@ interface AscOperationsOperationGroup {
   /**
    * Gets the status of an asynchronous operation for the Azure HPC Cache
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.StorageCache.AscOperationsOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   @tag("AscOperations")
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.StorageCache/locations/{location}/ascOperations/{operationId}")
   @get

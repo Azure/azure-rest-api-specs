@@ -141,6 +141,7 @@ interface Vaults {
   /**
    * Update access policies in a key vault in the specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.KeyVault.Vaults.updateAccessPolicy and its existing wire contract while ARM operation registration is migrated."
   @put
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/accessPolicies/{operationKind}")
   updateAccessPolicy is VaultsOps.ActionSync<

@@ -46,6 +46,7 @@ interface NetworkSecurityPerimeterConfigurations {
   /**
    * Reconciles the specified NSP configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.Batch.NetworkSecurityPerimeterConfigurations.reconcileConfiguration and its existing wire contract while ARM operation registration is migrated."
   @post
   @action("reconcile")
   reconcileConfiguration is NspConfigurationOperations.Read<

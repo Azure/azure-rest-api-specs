@@ -339,6 +339,7 @@ interface LaunchBulkInstancesOperation {
     Response = ArmResponse<LocationBasedLaunchBulkInstancesOperation>
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Compute.LaunchBulkInstancesOperation.getOperationStatus and its existing wire contract while ARM operation registration is migrated."
   @doc("Get the status of a LaunchBulkInstancesOperation.")
   @get
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/launchBulkInstancesOperations/asyncOperations/{asyncOperationId}")

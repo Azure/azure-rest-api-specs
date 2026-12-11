@@ -61,6 +61,7 @@ interface OperationsResultsOperationGroup {
   /**
    * Returns operation results.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Kusto.OperationsResultsOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   @tag("OperationResults")
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Kusto/locations/{location}/operationResults/{operationId}")
   @get
@@ -81,6 +82,7 @@ interface OperationsResultsOperationGroup {
   /**
    * Returns operation results.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Kusto.OperationsResultsOperationGroup.getLocation and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("OperationResults")

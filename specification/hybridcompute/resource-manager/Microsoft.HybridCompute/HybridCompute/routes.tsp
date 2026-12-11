@@ -87,6 +87,7 @@ interface PrivateLinkScopesOperationGroup {
   /**
    * Returns a Azure Arc PrivateLinkScope's validation details.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.HybridCompute.PrivateLinkScopesOperationGroup.getValidationDetails and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.HybridCompute/locations/{location}/privateLinkScopes/{privateLinkScopeId}")
   @get
   getValidationDetails(

@@ -19,6 +19,7 @@ interface OperationResultsOperationGroup {
   /**
    * Returns operation results for long running operations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation OperationsAPI.OperationResultsOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("OperationResults")
@@ -53,6 +54,7 @@ interface OperationStatusesOperationGroup {
   /**
    * Get the status of a long running azure asynchronous operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation OperationsAPI.OperationStatusesOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   @tag("OperationStatuses")
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{location}/operationStatuses/{operationId}")
   @get

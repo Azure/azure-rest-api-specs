@@ -33,6 +33,7 @@ interface OperationResultsOperationGroup {
   /**
    * Get the operation result for a long running operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.HealthcareApis.OperationResultsOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   @tag("Proxy")
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.HealthcareApis/locations/{locationName}/operationresults/{operationResultId}")
   @get

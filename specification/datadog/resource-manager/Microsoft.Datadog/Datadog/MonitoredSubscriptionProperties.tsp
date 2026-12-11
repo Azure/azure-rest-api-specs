@@ -54,6 +54,7 @@ interface MonitoredSubscriptions {
   /**
    * Updates the subscriptions that are being monitored by the Datadog monitor resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PATCH operation Microsoft.Datadog.MonitoredSubscriptions.update and its existing wire contract while ARM operation registration is migrated."
   @summary("Updates the subscriptions that are being monitored by the Datadog monitor resource")
   @patch(#{ implicitOptionality: false })
   update is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<

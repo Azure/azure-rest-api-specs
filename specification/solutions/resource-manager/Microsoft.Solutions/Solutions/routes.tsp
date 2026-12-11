@@ -29,6 +29,7 @@ interface ApplicationsOperationGroup {
   /**
    * Gets the managed application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Solutions.ApplicationsOperationGroup.getById and its existing wire contract while ARM operation registration is migrated."
   @route("/{+applicationId}")
   @get
   @tag("Applications")
@@ -45,6 +46,7 @@ interface ApplicationsOperationGroup {
   /**
    * Creates or updates a managed application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Solutions.ApplicationsOperationGroup.createOrUpdateById and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @route("/{+applicationId}")
   @put
@@ -75,6 +77,7 @@ interface ApplicationsOperationGroup {
   /**
    * Updates an existing managed application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PATCH operation Microsoft.Solutions.ApplicationsOperationGroup.updateById and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-patch" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -107,6 +110,7 @@ interface ApplicationsOperationGroup {
   /**
    * Deletes the managed application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.Solutions.ApplicationsOperationGroup.deleteById and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @route("/{+applicationId}")

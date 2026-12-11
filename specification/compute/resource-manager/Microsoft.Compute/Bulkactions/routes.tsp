@@ -260,6 +260,7 @@ interface VirtualMachineBulkOperations {
   ): ArmResponse<ReimageResourceOperationResponse> | ErrorResponse;
 
   /** List recent errors for operations in a resource group. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Compute.VirtualMachineBulkOperations.bulkListOperationErrors and its existing wire contract while ARM operation registration is migrated."
   @added(Versions.`2026-07-06-preview`)
   @removed(Versions.`2026-09-06-preview`)
   @added(Versions.`2026-10-06-preview`)

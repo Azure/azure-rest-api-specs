@@ -51,6 +51,7 @@ interface ServiceEntitlements {
   listBySubscription is ArmListBySubscription<ServiceEntitlement>;
 
   /** Gets the result of a long-running operation performed on a service entitlement. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation ServiceEntitlementsApi.ServiceEntitlements.getOperationResult and its existing wire contract while ARM operation registration is migrated."
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/serviceEntitlements/{serviceEntitlementName}/operationResults/{operationId}")
   getOperationResult(

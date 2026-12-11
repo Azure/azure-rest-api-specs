@@ -489,6 +489,7 @@ model GenerateAwsTemplateResponse {}
 @added(Versions.v2027_01_01)
 @route("/subscriptions/{subscriptionId}/providers/Microsoft.HybridConnectivity/")
 interface GenerateGcpTemplate {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.HybridConnectivity.GenerateGcpTemplate.post and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation" "Need to remove autoroute"
   @route("generateGcpTemplate")
   @post

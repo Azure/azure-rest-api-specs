@@ -194,6 +194,7 @@ interface CreditsOperationGroup {
   /**
    * List applicable credits for the provided scope. Currently supported scopes: BillingAccountResourceId
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.BillingBenefits.CreditsOperationGroup.listApplicable and its existing wire contract while ARM operation registration is migrated."
   @route("/{scope}/providers/Microsoft.BillingBenefits/applicableCredits")
   @get
   @list
@@ -213,6 +214,7 @@ interface ConditionalCreditsOperationGroup {
   /**
    * List conditional credits that are applicable for a given scope. Currently supported scopes: billing accounts
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.BillingBenefits.ConditionalCreditsOperationGroup.scopeList and its existing wire contract while ARM operation registration is migrated."
   @route("/{scope}/providers/Microsoft.BillingBenefits/applicableConditionalCredits")
   @get
   @list

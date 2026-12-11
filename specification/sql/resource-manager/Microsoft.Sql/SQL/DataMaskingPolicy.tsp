@@ -136,6 +136,7 @@ interface DataMaskingPolicies {
   /**
    * Creates or updates a database data masking rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Sql.DataMaskingPolicies.dataMaskingRulesCreateOrUpdate and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("DataMaskingRules")
   @put

@@ -70,6 +70,7 @@ interface PrivateEndpointConnections {
   /**
    * Update a specific private endpoint connection under a topic, domain or partner namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.EventGrid.PrivateEndpointConnections.update and its existing wire contract while ARM operation registration is migrated."
   @put
   @summary("Update a specific private endpoint connection.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/{parentType}/{parentName}/privateEndpointConnections/{privateEndpointConnectionName}")
@@ -98,6 +99,7 @@ interface PrivateEndpointConnections {
   /**
    * Delete a specific private endpoint connection under a topic, domain, or partner namespace or namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.EventGrid.PrivateEndpointConnections.delete and its existing wire contract while ARM operation registration is migrated."
   @summary("Delete a specific private endpoint connection.")
   @delete
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/{parentType}/{parentName}/privateEndpointConnections/{privateEndpointConnectionName}")

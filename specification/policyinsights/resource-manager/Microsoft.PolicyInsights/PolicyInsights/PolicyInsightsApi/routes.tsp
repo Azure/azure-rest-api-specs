@@ -15,6 +15,7 @@ interface RemediationsOperationGroup {
   /**
    * Gets all deployments for a remediation at management group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.RemediationsOperationGroup.listDeploymentsAtManagementGroup and its existing wire contract while ARM operation registration is migrated."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/listDeployments")
   @list
   @post
@@ -51,6 +52,7 @@ interface RemediationsOperationGroup {
   /**
    * Cancels a remediation at management group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.RemediationsOperationGroup.cancelAtManagementGroup and its existing wire contract while ARM operation registration is migrated."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/cancel")
   @post
   cancelAtManagementGroup(
@@ -93,6 +95,7 @@ interface PolicyEventsOperationGroup {
   /**
    * Queries policy events for the resources under the management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.PolicyEventsOperationGroup.listQueryResultsForManagementGroup and its existing wire contract while ARM operation registration is migrated."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")
   @list
   @post
@@ -353,6 +356,7 @@ interface PolicyEventsOperationGroup {
   /**
    * Queries policy events for the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.PolicyEventsOperationGroup.listQueryResultsForResource and its existing wire contract while ARM operation registration is migrated."
   @route("/{+resourceId}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")
   @list
   @post
@@ -447,6 +451,7 @@ interface PolicyEventsOperationGroup {
   /**
    * Queries policy events for the subscription level policy set definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.PolicyEventsOperationGroup.listQueryResultsForPolicySetDefinition and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policySetDefinitions/{policySetDefinitionName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")
   @list
   @post
@@ -540,6 +545,7 @@ interface PolicyEventsOperationGroup {
   /**
    * Queries policy events for the subscription level policy definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.PolicyEventsOperationGroup.listQueryResultsForPolicyDefinition and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyDefinitions/{policyDefinitionName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")
   @list
   @post
@@ -633,6 +639,7 @@ interface PolicyEventsOperationGroup {
   /**
    * Queries policy events for the subscription level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.PolicyEventsOperationGroup.listQueryResultsForSubscriptionLevelPolicyAssignment and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")
   @list
   @post
@@ -726,6 +733,7 @@ interface PolicyEventsOperationGroup {
   /**
    * Queries policy events for the resource group level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.PolicyEventsOperationGroup.listQueryResultsForResourceGroupLevelPolicyAssignment and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")
   @list
   @post
@@ -853,6 +861,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Queries policy states for the resources under the management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.PolicyStatesOperationGroup.listQueryResultsForManagementGroup and its existing wire contract while ARM operation registration is migrated."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")
   @list
   @post
@@ -945,6 +954,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Summarizes policy states for the resources under the management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.PolicyStatesOperationGroup.summarizeForManagementGroup and its existing wire contract while ARM operation registration is migrated."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")
   @post
   summarizeForManagementGroup(
@@ -1274,6 +1284,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Queries policy states for the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.PolicyStatesOperationGroup.listQueryResultsForResource and its existing wire contract while ARM operation registration is migrated."
   @route("/{+resourceId}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")
   @list
   @post
@@ -1368,6 +1379,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Summarizes policy states for the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.PolicyStatesOperationGroup.summarizeForResource and its existing wire contract while ARM operation registration is migrated."
   @route("/{+resourceId}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")
   @post
   summarizeForResource(
@@ -1449,6 +1461,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Triggers a policy evaluation scan for all the resources under the resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.PolicyStatesOperationGroup.triggerResourceGroupEvaluation and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/policyStates/latest/triggerEvaluation")
   @post
   triggerResourceGroupEvaluation(
@@ -1479,6 +1492,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Queries policy states for the subscription level policy set definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.PolicyStatesOperationGroup.listQueryResultsForPolicySetDefinition and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policySetDefinitions/{policySetDefinitionName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")
   @list
   @post
@@ -1573,6 +1587,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Summarizes policy states for the subscription level policy set definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.PolicyStatesOperationGroup.summarizeForPolicySetDefinition and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policySetDefinitions/{policySetDefinitionName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")
   @post
   summarizeForPolicySetDefinition(
@@ -1634,6 +1649,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Queries policy states for the subscription level policy definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.PolicyStatesOperationGroup.listQueryResultsForPolicyDefinition and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyDefinitions/{policyDefinitionName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")
   @list
   @post
@@ -1728,6 +1744,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Summarizes policy states for the subscription level policy definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.PolicyStatesOperationGroup.summarizeForPolicyDefinition and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyDefinitions/{policyDefinitionName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")
   @post
   summarizeForPolicyDefinition(
@@ -1789,6 +1806,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Queries policy states for the subscription level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.PolicyStatesOperationGroup.listQueryResultsForSubscriptionLevelPolicyAssignment and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")
   @list
   @post
@@ -1883,6 +1901,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Summarizes policy states for the subscription level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.PolicyStatesOperationGroup.summarizeForSubscriptionLevelPolicyAssignment and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")
   @post
   summarizeForSubscriptionLevelPolicyAssignment(
@@ -1944,6 +1963,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Queries policy states for the resource group level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.PolicyStatesOperationGroup.listQueryResultsForResourceGroupLevelPolicyAssignment and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")
   @list
   @post
@@ -2044,6 +2064,7 @@ interface PolicyStatesOperationGroup {
   /**
    * Summarizes policy states for the resource group level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.PolicyStatesOperationGroup.summarizeForResourceGroupLevelPolicyAssignment and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")
   @post
   summarizeForResourceGroupLevelPolicyAssignment(
@@ -2160,6 +2181,7 @@ interface PolicyRestrictionsOperationGroup {
   /**
    * Checks what restrictions Azure Policy will place on resources within a management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.PolicyRestrictionsOperationGroup.checkAtManagementGroupScope and its existing wire contract while ARM operation registration is migrated."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/checkPolicyRestrictions")
   @post
   checkAtManagementGroupScope(
@@ -2286,6 +2308,7 @@ interface ComponentPolicyStatesOperationGroup {
   /**
    * Queries component policy states for the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.ComponentPolicyStatesOperationGroup.listQueryResultsForResource and its existing wire contract while ARM operation registration is migrated."
   @route("/{+resourceId}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults")
   @post
   listQueryResultsForResource(
@@ -2371,6 +2394,7 @@ interface ComponentPolicyStatesOperationGroup {
   /**
    * Queries component policy states for the subscription level policy definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.ComponentPolicyStatesOperationGroup.listQueryResultsForPolicyDefinition and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyDefinitions/{policyDefinitionName}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults")
   @post
   listQueryResultsForPolicyDefinition(
@@ -2458,6 +2482,7 @@ interface ComponentPolicyStatesOperationGroup {
   /**
    * Queries component policy states for the subscription level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.ComponentPolicyStatesOperationGroup.listQueryResultsForSubscriptionLevelPolicyAssignment and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults")
   @post
   listQueryResultsForSubscriptionLevelPolicyAssignment(
@@ -2545,6 +2570,7 @@ interface ComponentPolicyStatesOperationGroup {
   /**
    * Queries component policy states for the resource group level policy assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyInsightsApi.ComponentPolicyStatesOperationGroup.listQueryResultsForResourceGroupLevelPolicyAssignment and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults")
   @post
   listQueryResultsForResourceGroupLevelPolicyAssignment(

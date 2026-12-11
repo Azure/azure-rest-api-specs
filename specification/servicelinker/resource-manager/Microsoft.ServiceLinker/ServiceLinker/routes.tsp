@@ -17,6 +17,7 @@ interface LinkersOperationGroup {
   /**
    * List the dapr configuration supported by Service Connector.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.ServiceLinker.LinkersOperationGroup.listDaprConfigurations and its existing wire contract while ARM operation registration is migrated."
   @route("/{+resourceUri}/providers/Microsoft.ServiceLinker/daprConfigurations")
   @get
   @list

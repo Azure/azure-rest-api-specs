@@ -39,6 +39,7 @@ interface PrivilegedResources {
    * Clients follow `nextLink` verbatim — do not parse, mutate, or append
    * query parameters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.PrivilegedAccess.PrivilegedResources.list and its existing wire contract while ARM operation registration is migrated."
   @route("/providers/Microsoft.Authorization/privilegedResources")
   @get
   @list
@@ -158,6 +159,7 @@ interface PrivilegedResources {
    * Returns an empty page when the privileged resource has no connect-enablement
    * dependencies.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.PrivilegedAccess.PrivilegedResources.listRelatedResources and its existing wire contract while ARM operation registration is migrated."
   @route("/providers/Microsoft.Authorization/privilegedResources/{privilegedResourceId}/relatedResources")
   @get
   @list
@@ -193,6 +195,7 @@ interface PrivilegedResourceFavorites {
    * from the request. There is no API surface for one user to list another
    * user's favorites — favorites are partitioned per caller.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.PrivilegedAccess.PrivilegedResourceFavorites.list and its existing wire contract while ARM operation registration is migrated."
   @route("/providers/Microsoft.Authorization/privilegedResourceFavorites")
   @get
   @list
@@ -206,6 +209,7 @@ interface PrivilegedResourceFavorites {
    * Returns `404` if the calling user has not favorited this resource, even
    * if another user has.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.PrivilegedAccess.PrivilegedResourceFavorites.get and its existing wire contract while ARM operation registration is migrated."
   @route("/providers/Microsoft.Authorization/privilegedResourceFavorites/{favoriteId}")
   @get
   get(
@@ -231,6 +235,7 @@ interface PrivilegedResourceFavorites {
    * (`400 InvalidRequest` on mismatch) and that the caller has read
    * permission on the resource (`403 Forbidden` otherwise).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.PrivilegedAccess.PrivilegedResourceFavorites.createOrUpdate and its existing wire contract while ARM operation registration is migrated."
   @route("/providers/Microsoft.Authorization/privilegedResourceFavorites/{favoriteId}")
   @put
   createOrUpdate(
@@ -261,6 +266,7 @@ interface PrivilegedResourceFavorites {
    * Idempotent. Returns `200 OK` when an existing favorite was removed and
    * `204 No Content` when no matching favorite existed for the caller.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.PrivilegedAccess.PrivilegedResourceFavorites.delete and its existing wire contract while ARM operation registration is migrated."
   @route("/providers/Microsoft.Authorization/privilegedResourceFavorites/{favoriteId}")
   @delete
   delete(
