@@ -699,6 +699,12 @@
                 "x-ms-client-name": "FileChangeFeedEnabled",
                 "type": "boolean",
                 "description": "Whether change feed is enabled for the share."
+              },
+              "x-ms-file-change-feed-last-enabled-time": {
+                "x-ms-client-name": "ChangeFeedLastEnabledTime",
+                "type": "string",
+                "format": "date-time-rfc1123",
+                "description": "The time at which change feed was last enabled on the share. If change feed has been enabled multiple times, this reflects the most recent time it was enabled."
               }
             }
           },
