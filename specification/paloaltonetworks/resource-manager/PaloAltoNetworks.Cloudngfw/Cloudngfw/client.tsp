@@ -215,6 +215,7 @@ using PaloAltoNetworks.Cloudngfw;
 @@clientName(LogType.DLP, "Dlp", "csharp");
 @@clientName(LogDestinationV2, "PaloAltoNetworksDcrLogDestination", "csharp");
 @@clientName(MarketplaceDetails, "PanFirewallMarketplaceDetails", "csharp");
+@@clientName(MarketplacePlanInfo, "PaloAltoNetworksMarketplacePlan", "csharp");
 @@clientName(MonitorLog, "MonitorLogConfiguration", "csharp");
 @@alternateType(MonitorLog.id, Azure.Core.armResourceIdentifier, "csharp");
 @@clientName(MonitorLogV2, "PaloAltoNetworksMonitorDcrLog", "csharp");
