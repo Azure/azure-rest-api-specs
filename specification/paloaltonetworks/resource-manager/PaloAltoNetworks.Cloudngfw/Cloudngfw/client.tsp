@@ -45,7 +45,31 @@ using PaloAltoNetworks.Cloudngfw;
   "csharp"
 );
 @@clientName(LogIngestionSettingsResource, "LogIngestionSettings", "csharp");
-@@clientName(AiGatewayLogSettingsResource, "AiGatewayLogSettings", "csharp");
+@@clientName(AiGatewayLogSettingsResource, "AIGatewayLogSettings", "csharp");
+@@clientName(AiGatewayConfig, "AIGatewayConfiguration", "csharp");
+@@clientName(AiGatewayConfigUpdate, "AIGatewayConfigurationPatch", "csharp");
+@@clientName(
+  AiGatewayLogSettingsProperties,
+  "AIGatewayLogSettingsProperties",
+  "csharp"
+);
+@@clientName(
+  AiGatewayLogStorageAccount,
+  "AIGatewayLogStorageAccount",
+  "csharp"
+);
+@@clientName(AiGatewayLogStorageAccount.armId, "Id", "csharp");
+@@clientName(AiGatewayLogTargetType, "AIGatewayLogTargetType", "csharp");
+@@clientName(
+  FirewallDeploymentProperties.aigwConfig,
+  "AIGatewayConfiguration",
+  "csharp"
+);
+@@clientName(
+  FirewallResourceUpdateProperties.aigwConfig,
+  "AIGatewayConfiguration",
+  "csharp"
+);
 @@clientName(
   FirewallStatusResource,
   "PaloAltoNetworksFirewallStatus",
@@ -201,6 +225,7 @@ using PaloAltoNetworks.Cloudngfw;
   "StrataCloudManagerConfiguration",
   "csharp"
 );
+@@clientName(StrataCloudManagerConfig.scmLinkCode, "LinkCode", "csharp");
 @@clientName(
   FirewallDeploymentProperties.strataCloudManagerConfig,
   "StrataCloudManagerConfiguration",
@@ -238,7 +263,8 @@ using PaloAltoNetworks.Cloudngfw;
   Azure.Core.armResourceIdentifier,
   "csharp"
 );
-@@clientName(ScmLinkCodeRequest, "ScmLinkCodeContent", "csharp");
+@@clientName(ScmLinkCodeRequest, "StrataCloudManagerLinkCodeContent", "csharp");
+@@clientName(ScmLinkCodeRequest.scmLinkCode, "LinkCode", "csharp");
 @@clientName(ScopeType, "RulestackScopeType", "csharp");
 @@clientName(ScopeType.LOCAL, "Local", "csharp");
 @@clientName(ScopeType.GLOBAL, "Global", "csharp");
