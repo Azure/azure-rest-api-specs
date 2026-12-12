@@ -27,6 +27,7 @@ using Microsoft.DeviceRegistry;
 
 // CSharp Client configuration
 @@scope(OperationStatus.get, "!csharp");
+@@scope(AsyncOperationStatus.get, "!csharp");
 
 @@clientName(Asset, "DeviceRegistryAsset", "csharp");
 @@clientName(AssetProperties.enabled, "IsEnabled", "csharp");
@@ -220,6 +221,38 @@ using Microsoft.DeviceRegistry;
   "GetDeviceAuthenticationProfileKeysResult",
   "csharp"
 );
+@@clientName(
+  NamespaceAssetExecuteActionRequest,
+  "NamespaceAssetExecuteActionContent",
+  "csharp"
+);
+
+// C# API review naming, typing, and doc fixes for 2026-11-01
+@@clientName(HealthState, "DeviceRegistryHealthState", "csharp");
+@@clientName(HealthStatus, "DeviceRegistryHealthStatus", "csharp");
+@@alternateType(HealthState.lastTransitionTime, utcDateTime, "csharp");
+@@clientName(HealthState.lastTransitionTime, "LastTransitionOn", "csharp");
+@@alternateType(HealthState.lastUpdateTime, utcDateTime, "csharp");
+@@clientName(HealthState.lastUpdateTime, "LastUpdatedOn", "csharp");
+@@alternateType(
+  ManagementEndpoint.resourceId,
+  Azure.Core.armResourceIdentifier,
+  "csharp"
+);
+@@doc(
+  ManagementEndpoint.resourceId,
+  "The management endpoint Azure resource Id."
+);
+@@alternateType(
+  MessagingEndpoint.resourceId,
+  Azure.Core.armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(RegistryDevice.etag, Azure.Core.eTag, "csharp");
+@@clientName(RegistryDevice.etag, "ETag", "csharp");
+@@clientName(CertificateAuthorityKeyType.ECC, "Ecc", "csharp");
+@@clientName(ProvisioningEndpointType.DPS, "Dps", "csharp");
+@@clientName(Format.JsonLD_1_1, exact("JsonLd1_1"), "csharp");
 
 // JavaScript Client configuration
 @@clientName(
