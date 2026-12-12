@@ -35,6 +35,7 @@ interface Skus {
       /**
        * Specify $expand=content,contentVersion to populate additional fields related to the marketplace offer.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing SKU GET requests use $expand to include marketplace content and content versions."
       @query("$expand")
       $expand?: string;
     }

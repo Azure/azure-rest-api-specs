@@ -114,6 +114,12 @@ that repository rather than editing the synchronized copies here.
 `.github/CODEOWNERS` and non-synchronized `.github/skills/` files are exempt from
 this check. Their normal code-owner review requirements still apply.
 
+## `Eng Common Sync`
+
+`eng/common/` may only be changed by the automated sync PRs. Make changes in
+[Azure/azure-sdk-tools](https://github.com/Azure/azure-sdk-tools/tree/main/eng/common)
+and let the sync process propagate them instead.
+
 ## `SDK Validation *` checks, like `SDK Validation - Go`
 
 > [!IMPORTANT]

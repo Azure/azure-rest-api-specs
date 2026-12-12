@@ -45,12 +45,14 @@ interface BackupEngines {
       /**
        * OData filter options.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing BackupEngines.get.$filter retains the $filter query parameter for GET operations; preserve wire compatibility."
       @query("$filter")
       $filter?: string;
 
       /**
        * skipToken Filter.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing BackupEngines.get.$skipToken retains the $skipToken query parameter for GET operations; preserve wire compatibility."
       @query("$skipToken")
       $skipToken?: string;
     }
