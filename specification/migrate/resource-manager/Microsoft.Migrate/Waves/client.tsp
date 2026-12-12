@@ -202,6 +202,9 @@ namespace Microsoft.Migrate {
 // Resolve CS0102 collision caused by safe-flattening TaskStatusCounts.statusCounts onto TaskSummaryItem.
 @@clientName(TaskSummaryItem.statusCounts, "StatusCountsInternal", "csharp");
 
+// Avoid stuttering MigrateRunbookExecutionPatchStatus when safe-flattening RunbookExecutionPatch.properties.
+@@clientName(RunbookExecutionPatch.properties, "StatusProperties", "csharp");
+
 // Fix typo in TaskProperties.displayName doc comment.
 @@clientDoc(
   TaskProperties.displayName,
