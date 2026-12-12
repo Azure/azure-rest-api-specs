@@ -83,3 +83,7 @@ using Microsoft.App;
   "csharp"
 );
 @@clientName(UpgradeChannel, "AgentUpgradeChannel", "csharp");
+
+// Set Python management client name to match azure-mgmt-appservicesreagent and
+// satisfy Python [CLIENT-NAME] validation.
+@@clientName(Microsoft.App, "AppServiceSreAgentMgmtClient", "python");
