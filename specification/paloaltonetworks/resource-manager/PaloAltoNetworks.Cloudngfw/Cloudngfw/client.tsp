@@ -80,6 +80,12 @@ using PaloAltoNetworks.Cloudngfw;
 @@clientName(GlobalRulestackResource, "GlobalRulestack", "csharp");
 @@clientName(LocalRulesResource, "LocalRulestackRule", "csharp");
 @@clientName(LocalRulestackResource, "LocalRulestack", "csharp");
+@@clientName(OfferPlanGroup, "PaloAltoNetworksMarketplaceOffer", "csharp");
+@@clientName(
+  OfferPlanGroupProperties,
+  "PaloAltoNetworksMarketplaceOfferProperties",
+  "csharp"
+);
 @@clientName(PostRulesResource, "PostRulestackRule", "csharp");
 @@clientName(
   PrefixListGlobalRulestackResource,
