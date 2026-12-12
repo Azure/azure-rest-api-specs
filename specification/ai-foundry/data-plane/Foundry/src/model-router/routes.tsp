@@ -30,6 +30,7 @@ interface ModelRouter {
 
   /** Lists the canonical model IDs that Rank supports for the project, with the model version Rank uses. */
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing inline paged response schema and SDK surface for this preview operation."
   @summary("List Model Router models")
   @operationId("listModelRouterModels")
   @get
