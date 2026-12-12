@@ -14,7 +14,7 @@ namespace Microsoft.AzureStackHCI;
 /**
  * EdgeMachine details.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachine
   is Azure.ResourceManager.TrackedResource<EdgeMachineProperties> {
   ...ResourceNameParameter<
@@ -26,7 +26,7 @@ model EdgeMachine
   ...ManagedServiceIdentityProperty;
 }
 
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 @armResourceOperations
 interface EdgeMachines {
   /**
@@ -63,11 +63,68 @@ interface EdgeMachines {
   /**
    * A long-running resource action to validate the edge machine.
    */
-  @added(Versions.v2026_05_01_preview)
+  @added(Versions.v2026_10_01)
   validate is ArmResourceActionAsync<
     EdgeMachine,
     EdgeMachineValidateRequest,
     EdgeMachineValidateResponse
+  >;
+
+  /**
+   * Request an SSH authorization proof with the Administrator role selected by the endpoint.
+   * HTTP 200 describes the intended production contract. The current implementation
+   * validates required public-key and duration fields, then returns HTTP 501 without a body.
+   * Certificate issuance and role-specific authorization are not implemented yet.
+   */
+  @added(Versions.v2027_01_15_preview)
+  issueSshCertificateForAdmin is ArmResourceActionSync<
+    EdgeMachine,
+    EdgeMachineSshCertificateRequest,
+    EdgeMachineSshCertificateResponse
+  >;
+
+  /**
+   * Request an SSH authorization proof with the Contributor role selected by the endpoint.
+   * HTTP 200 describes the intended production contract. The current implementation
+   * validates required public-key and duration fields, then returns HTTP 501 without a body.
+   * Certificate issuance and role-specific authorization are not implemented yet.
+   */
+  @added(Versions.v2027_01_15_preview)
+  issueSshCertificateForContributor is ArmResourceActionSync<
+    EdgeMachine,
+    EdgeMachineSshCertificateRequest,
+    EdgeMachineSshCertificateResponse
+  >;
+
+  /**
+   * Retrieve the SSH trust anchor public keys for an edge machine.
+   * HTTP 200 describes the approved eventual success contract. Key retrieval is
+   * not implemented yet; the current implementation returns HTTP 501 without a body.
+   */
+  @added(Versions.v2027_01_15_preview)
+  getSshTrustAnchor is ArmResourceActionSync<
+    EdgeMachine,
+    void,
+    EdgeMachineSshTrustAnchorResponse
+  >;
+
+  /**
+   * Trigger an on-demand sync of edge machine security settings from Guest Configuration.
+   * Creates the default security settings child resource if it does not already exist.
+   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "The final response has no content, so 204 is returned."
+  @added(Versions.v2026_10_01)
+  refreshSecuritySettings is ArmResourceActionNoContentAsync<EdgeMachine, void>;
+
+  /**
+   * Trigger an on-demand refresh of applicable updates for the edge machine.
+   * Creates or updates the default EdgeMachineUpdate child resource with the latest set of applicable updates.
+   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "The final response has no content, so 204 is returned."
+  @added(Versions.v2026_10_01)
+  refreshApplicableUpdates is ArmResourceActionNoContentAsync<
+    EdgeMachine,
+    void
   >;
 }
 

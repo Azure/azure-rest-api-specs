@@ -1,0 +1,40 @@
+import { createTypeSpecLibrary, defineLinter } from "@typespec/compiler";
+
+export const $lib = createTypeSpecLibrary({
+  name: "@azure-tools/typespec-azure-rulesets",
+  diagnostics: {},
+});
+
+export const $linter = defineLinter({
+  rules: [],
+  ruleSets: {
+    "data-plane": {
+      extends: ["@azure-tools/typespec-azure-rulesets-original/data-plane"],
+      enable: {
+        "@azure-tools/typespec-azure-core/no-request-body": true,
+        "@azure-tools/typespec-azure-core/list-operation-missing-200-response": true,
+        "@azure-tools/typespec-azure-core/use-known-enum-default": true,
+      },
+    },
+    "resource-manager": {
+      extends: ["@azure-tools/typespec-azure-rulesets-original/resource-manager"],
+      enable: {
+        "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name": true,
+        "@azure-tools/typespec-azure-core/no-request-body": true,
+        "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info": true,
+        "@azure-tools/typespec-azure-core/list-operation-missing-200-response": true,
+        "@azure-tools/typespec-azure-resource-manager/no-empty-post-response": true,
+        "@azure-tools/typespec-azure-core/use-known-enum-default": true,
+        "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put": true,
+        "@azure-tools/typespec-azure-resource-manager/no-resource-duplicates": true,
+        "@azure-tools/typespec-azure-resource-manager/use-model-request-body": true,
+        "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op": true,
+        "@azure-tools/typespec-azure-resource-manager/no-query-in-post": true,
+        "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata": true,
+      },
+    },
+    "client-sdk": {
+      extends: ["@azure-tools/typespec-azure-rulesets-original/client-sdk"],
+    },
+  },
+});

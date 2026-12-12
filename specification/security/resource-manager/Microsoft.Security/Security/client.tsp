@@ -5,6 +5,7 @@ import "./ApplicationsAPI/main.tsp";
 import "./AssessmentAPI/main.tsp";
 import "./ATPSettingsAPI/main.tsp";
 import "./AutomationsAPI/main.tsp";
+import "./BatchPricingsAPI/main.tsp";
 import "./ComplianceResultsAPI/main.tsp";
 import "./DefenderForStorageAPI/main.tsp";
 import "./GovernanceAPI/main.tsp";
@@ -69,6 +70,7 @@ using StandardsAPI;
     AssessmentAPI,
     ATPSettingsAPI,
     AutomationsAPI,
+    BatchPricingsAPI,
     ComplianceResultsAPI,
     DefenderForStorageAPI,
     GovernanceAPI,
@@ -796,6 +798,11 @@ op privateLinkResourcesGetCustomization(
 @@clientName(AutomationsAPI.EventSource, "SecurityEventSource", "csharp");
 @@clientName(LocationsAPI.AscLocation, "SecurityCenterLocation", "csharp");
 @@clientName(PricingsAPI.Pricing, "SecurityCenterPricing", "csharp");
+@@clientName(
+  PrivateLinksAPI.PrivateLinkResource,
+  "SecurityCenterPrivateLinkResource",
+  "csharp"
+);
 @@clientName(LegacySettingsAPI.Compliance, "SecurityCompliance", "csharp");
 @@clientName(LegacySettingsAPI.Rank, "SensitivityLabelRank", "csharp");
 @@clientName(ApplicationsAPI.Application, "SecurityApplication", "csharp");
@@ -2311,20 +2318,21 @@ op sqlVulnerabilityAssessmentScanResultsGet(
 op alertsListResourceGroupLevelByRegionCustomized(
   ...ApiVersionParameter,
   ...SubscriptionIdParameter,
-  ...ResourceGroupParameter,
-  ...Azure.ResourceManager.Legacy.Provider,
 
   /** The location where ASC stores the data of the subscription. can be retrieved from Get locations */
   @path
   @segment("locations")
   @key
   ascLocation: Azure.Core.azureLocation,
+
+  ...ResourceGroupParameter,
+  ...Azure.ResourceManager.Legacy.Provider,
 ): ArmResponse<AlertList> | ErrorResponse;
 
 @@override(
   AlertOperationGroup.listResourceGroupLevelByRegion,
   alertsListResourceGroupLevelByRegionCustomized,
-  "python,go,java"
+  "python,go,java,javascript"
 );
 
 @@alternateType(
@@ -2441,4 +2449,156 @@ model JitNetworkAccessPolicyCreate {
   JitNetworkAccessPolicies.createOrUpdate::parameters.resource,
   JitNetworkAccessPolicyCreate,
   "javascript"
+);
+
+// The OpenAPI reference has no TypeSpec fields; reuse the pricing model for C# batch payloads.
+@@alternateType(
+  BatchPricingsAPI.PricingPropertiesReference,
+  PricingsAPI.PricingProperties,
+  "csharp"
+);
+@@clientName(
+  PricingsAPI.PricingProperties,
+  "SecurityCenterPricingConfiguration",
+  "csharp"
+);
+@@clientName(
+  BatchPricingsAPI.PricingBatchProperties,
+  "PlanConfigurationsProperties",
+  "csharp"
+);
+@@clientName(
+  BatchPricingsAPI.PricingBatchProperties.plansConfigurations,
+  "PlanConfigurations",
+  "csharp"
+);
+
+@@alternateType(
+  PricingsAPI.PricingProperties.securityOperatorResourceId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  PricingsAPI.Extension.securityOperatorResourceId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@clientName(
+  PricingsAPI.OriginatedFrom,
+  "SecurityCenterPricingChangeOrigin",
+  "csharp"
+);
+
+@@clientName(
+  DefenderForStorageAPI.StartMalwareScanRequest,
+  "StartMalwareScanContent",
+  "csharp"
+);
+// The nested model name determines the promoted property's prefix during ARM flattening.
+@@clientName(
+  DefenderForStorageAPI.StartMalwareScanRequestProperties,
+  "FiltersProperties",
+  "csharp"
+);
+@@clientName(
+  DefenderForStorageAPI.ManagedByType,
+  "DefenderForStorageManagedByType",
+  "csharp"
+);
+@@clientName(
+  DefenderForStorageAPI.ManagedByType.MicrosoftDefenderXDR,
+  "MicrosoftDefenderXdr",
+  "csharp"
+);
+@@clientName(
+  DefenderForStorageAPI.MatchFilter,
+  "MalwareScanMatchFilter",
+  "csharp"
+);
+@@clientName(DefenderForStorageAPI.MatchType, "MalwareScanMatchType", "csharp");
+@@clientName(
+  DefenderForStorageAPI.MalwareScanProperties.scanStartTime,
+  "ScanStartedOn",
+  "csharp"
+);
+@@clientName(
+  DefenderForStorageAPI.MalwareScanProperties.scanEndTime,
+  "ScanEndedOn",
+  "csharp"
+);
+@@clientName(
+  DefenderForStorageAPI.DefenderForStorageSettings.cancelMalwareScan,
+  "Cancel",
+  "csharp"
+);
+
+@@clientName(
+  SecurityConnectorsAPI.InstallationMethod,
+  "DefenderForContainersInstallationMethod",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.defenderForContainersAwsOffering.securityGatingEnabled,
+  "IsSecurityGatingEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.defenderForContainersAwsOffering.containerAntiMalwareEnabled,
+  "IsContainerAntiMalwareEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.defenderForContainersGcpOffering.securityGatingEnabled,
+  "IsSecurityGatingEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.defenderForContainersGcpOffering.containerAntiMalwareEnabled,
+  "IsContainerAntiMalwareEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.DefenderForContainersAwsOfferingMdcContainersImageAssessment.securityFindingsEnabled,
+  "IsSecurityFindingsEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.DefenderForContainersGcpOfferingMdcContainersImageAssessment.securityFindingsEnabled,
+  "IsSecurityFindingsEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.DefenderCspmAwsOfferingMdcContainersImageAssessment.securityFindingsEnabled,
+  "IsSecurityFindingsEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.DefenderCspmGcpOfferingMdcContainersImageAssessment.securityFindingsEnabled,
+  "IsSecurityFindingsEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.DefenderCspmAwsOfferingServerlessContainers.enabled,
+  "IsServerlessContainersEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.DefenderCspmAwsOfferingAgentlessServerlessPosture.enabled,
+  "IsEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.DefenderCspmGcpOfferingCiemDiscovery.enableAuditLogIngestion,
+  "IsAuditLogIngestionEnabled",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.AwsCloudTrailConfiguration.cloudTrailResourceSets,
+  "ResourceSets",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.DefenderCspmGcpOfferingCiem.gcpAuditLogIngestion,
+  "AuditLogIngestion",
+  "csharp"
 );

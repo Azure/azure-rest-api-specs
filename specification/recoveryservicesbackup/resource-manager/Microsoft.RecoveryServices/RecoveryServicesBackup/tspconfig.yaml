@@ -15,7 +15,6 @@ options:
   "@azure-typespec/http-client-csharp-provisioning":
     namespace: "Azure.Provisioning.RecoveryServicesBackup"
     emitter-output-dir: "{output-dir}/sdk/recoveryservices-backup/{namespace}"
-    api-version: "2026-01-01"
   "@azure-tools/typespec-python":
     service-dir: "sdk/recoveryservices"
     emitter-output-dir: "{output-dir}/{service-dir}/azure-mgmt-recoveryservicesbackup"
@@ -29,6 +28,9 @@ options:
     service-name: "Recovery Services Backup"
     flavor: azure
     use-object-for-unknown: true
+    remove-inner:
+      - InstantItemRecoveryTarget
+      - OperationStatusProvisionIlrExtendedInfo
   "@azure-tools/typespec-ts":
     compatibility-lro: true
     emitter-output-dir: "{output-dir}/{service-dir}/arm-recoveryservicesbackup"

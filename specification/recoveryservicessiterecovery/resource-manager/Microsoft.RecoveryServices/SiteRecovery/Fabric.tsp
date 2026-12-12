@@ -54,10 +54,9 @@ alias FabricOps = Azure.ResourceManager.Legacy.LegacyOperations<
 >;
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
-model FabricAcceptedLroResponse<FinalResult extends
-  | TypeSpec.Reflection.Model
-  | unknown
-  | void = Fabric>
+model FabricAcceptedLroResponse<
+  FinalResult extends TypeSpec.Reflection.Model | unknown | void = Fabric
+>
   is ArmAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = FinalResult> &
     Azure.Core.Foundations.RetryAfterHeader>;
 
@@ -74,6 +73,7 @@ interface Fabrics {
       /**
        * OData filter options.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Fabrics.get.$filter retains the $filter query parameter for GET operations; preserve wire compatibility."
       @query("$filter")
       $filter?: string;
     },

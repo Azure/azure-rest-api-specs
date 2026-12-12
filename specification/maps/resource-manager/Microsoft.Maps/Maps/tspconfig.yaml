@@ -11,6 +11,7 @@ options:
     arm-types-dir: "{project-root}/../../../../common-types/resource-management"
     emit-lro-options: "all"
     examples-dir: "{project-root}/examples"
+    use-read-only-status-schema: true
   "@azure-tools/typespec-python":
     emitter-output-dir: "{output-dir}/{service-dir}/azure-mgmt-maps"
     namespace: "azure.mgmt.maps"
@@ -42,6 +43,9 @@ options:
     inject-spans: true
   "@azure-typespec/http-client-csharp-mgmt":
     namespace: "Azure.ResourceManager.Maps"
+    emitter-output-dir: "{output-dir}/{service-dir}/{namespace}"
+  "@azure-typespec/http-client-csharp-provisioning":
+    namespace: "Azure.Provisioning.Maps"
     emitter-output-dir: "{output-dir}/{service-dir}/{namespace}"
 linter:
   extends:

@@ -46,6 +46,7 @@ interface ContainerAppsSourceControls {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       @removed(Versions.v2026_01_01)
+      @removed(Versions.v2026_07_01)
       @header
       `x-ms-github-auxiliary`?: string;
     },
@@ -67,20 +68,25 @@ interface ContainerAppsSourceControls {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       @removed(Versions.v2026_01_01)
+      @removed(Versions.v2026_07_01)
       @header
       `x-ms-github-auxiliary`?: string;
 
       /**
        * Ignore Workflow Deletion Failure.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ContainerAppsSourceControls.delete.ignoreWorkflowDeletionFailure retains the ignoreWorkflowDeletionFailure query parameter for DELETE operations; preserve wire compatibility."
       @removed(Versions.v2026_01_01)
+      @removed(Versions.v2026_07_01)
       @query("ignoreWorkflowDeletionFailure")
       ignoreWorkflowDeletionFailure?: boolean;
 
       /**
        * Delete workflow.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ContainerAppsSourceControls.delete.deleteWorkflow retains the deleteWorkflow query parameter for DELETE operations; preserve wire compatibility."
       @removed(Versions.v2026_01_01)
+      @removed(Versions.v2026_07_01)
       @query("deleteWorkflow")
       deleteWorkflow?: boolean;
     },

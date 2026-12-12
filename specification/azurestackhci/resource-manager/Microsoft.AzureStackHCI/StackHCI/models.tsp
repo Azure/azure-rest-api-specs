@@ -12,7 +12,7 @@ namespace Microsoft.AzureStackHCI;
 /**
  * ClusterJob Type supported.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union HciJobType {
   string,
 
@@ -22,15 +22,30 @@ union HciJobType {
   /** Job to repair a server in the cluster. */
   RepairServer: "RepairServer",
 
+  /** Job to synchronize the cluster volumes. */
+  @added(Versions.v2027_01_15_preview)
+  SyncVolume: "SyncVolume",
+
+  /** Job to enable AKS Arc deployment during a subsequent solution update. */
+  @added(Versions.v2027_01_15_preview)
+  EnableAksArcDeployment: "EnableAksArcDeployment",
+
+  /** Job to configure Arc Gateway for the cluster. */
+  @added(Versions.v2027_01_15_preview)
+  ConfigureArcGateway: "ConfigureArcGateway",
+
   /** Job to create GPU partitions for the cluster. */
+  @added(Versions.v2027_01_01)
   GpuCreatePartition: "GpuCreatePartition",
 
-  /** Job to switch GPU mode for the cluster. */
-  GpuSwitchMode: "GpuSwitchMode",
+  /** Job to configure the confidential computing mode for the GPUs in the cluster. */
+  @added(Versions.v2027_01_15_preview)
+  ConfigureGpuConfidentialComputeMode: "ConfigureGpuConfidentialComputeMode",
 
   /**
    * Job to CVM  intent for the cluster.
    */
+  @added(Versions.v2027_01_01)
   ConfigureCVM: "ConfigureCVM",
 
   /**
@@ -39,10 +54,16 @@ union HciJobType {
   ConfigureSdnIntegration: "ConfigureSdnIntegration",
 
   /** Job to open port to enable RDP Connection */
+  @added(Versions.v2027_01_15_preview)
   VmConnectProvision: "VmConnectProvision",
 
   /** Job to close port to disable RDP Connection */
+  @added(Versions.v2027_01_15_preview)
   VmConnectRemove: "VmConnectRemove",
+
+  /** Job to configure local availability zones for the cluster. */
+  @added(Versions.v2027_01_01)
+  ConfigureLocalAvailabilityZone: "ConfigureLocalAvailabilityZone",
 }
 
 /**
@@ -441,6 +462,24 @@ union ConnectivityStatus {
 }
 
 /**
+ * Status of the Azure Arc Gateway on the cluster.
+ */
+@added(Versions.v2027_01_15_preview)
+union ArcGatewayStatus {
+  string,
+
+  /**
+   * Azure Arc Gateway is enabled on the cluster.
+   */
+  Enabled: "Enabled",
+
+  /**
+   * Azure Arc Gateway is disabled on the cluster.
+   */
+  Disabled: "Disabled",
+}
+
+/**
  * Status of the Software Assurance for the cluster.
  */
 union SoftwareAssuranceStatus {
@@ -580,6 +619,12 @@ union RemoteSupportProvisioningState {
   Succeeded: "Succeeded",
 
   /**
+   * The last operation succeeded on some nodes but failed on others.
+   */
+  @added(Versions.v2027_01_01)
+  PartiallySucceeded: "PartiallySucceeded",
+
+  /**
    * The last operation failed.
    */
   Failed: "Failed",
@@ -642,6 +687,39 @@ union ClusterNodeType {
 }
 
 /**
+ * Failover cluster membership state of a node, as reported by the cluster agent. Mirrors the Windows failover cluster node state.
+ */
+@added(Versions.v2027_01_01)
+union ClusterNodeState {
+  string,
+
+  /**
+   * The cluster agent did not report a state, or reported a state that is not recognized by the service.
+   */
+  Unknown: "Unknown",
+
+  /**
+   * The node is up and participating in the cluster.
+   */
+  NodeUp: "NodeUp",
+
+  /**
+   * The node is down and not participating in the cluster.
+   */
+  NodeDown: "NodeDown",
+
+  /**
+   * The node is paused and is not hosting workloads.
+   */
+  NodePaused: "NodePaused",
+
+  /**
+   * The node is in the process of joining the cluster.
+   */
+  NodeJoining: "NodeJoining",
+}
+
+/**
  * OEM activation status of the cluster.
  */
 union OemActivation {
@@ -700,7 +778,7 @@ union HardwareClass {
 /**
  * Witness type for an Azure Stack HCI cluster.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_01)
 union WitnessType {
   string,
 
@@ -709,6 +787,9 @@ union WitnessType {
 
   /** File-share witness on a local SMB share. */
   FileShare: "FileShare",
+
+  /** Cluster witness disk for RAC SAN clusters. */
+  ClusterWitnessDisk: "ClusterWitnessDisk",
 }
 
 /**
@@ -833,6 +914,18 @@ union EceSecrets {
    * WitnessStorageKey used for setting up a cloud witness for AzureStackHCI cluster.
    */
   WitnessStorageKey: "WitnessStorageKey",
+
+  /**
+   * chapCredential used for iSCSI CHAP authentication during edge machine node preparation.
+   */
+  @added(Versions.v2026_10_01)
+  chapCredential: "chapCredential",
+
+  /**
+   * mutualChapCredential used for iSCSI mutual (bidirectional) CHAP authentication during edge machine node preparation.
+   */
+  @added(Versions.v2026_10_01)
+  mutualChapCredential: "mutualChapCredential",
 }
 
 /**
@@ -1154,6 +1247,34 @@ union UpdateRunPropertiesState {
 }
 
 /**
+ * Differentiates the purpose of an update run so that clients can represent it correctly.
+ */
+@added(Versions.v2027_01_15_preview)
+union UpdateRunType {
+  string,
+
+  /**
+   * The update run type is unknown.
+   */
+  Unknown: "Unknown",
+
+  /**
+   * Preparation run that will transition into installation if it completes successfully.
+   */
+  PrepareIntoInstall: "PrepareIntoInstall",
+
+  /**
+   * Preparation-only run that will not transition into installation.
+   */
+  PrepareOnly: "PrepareOnly",
+
+  /**
+   * Installation run.
+   */
+  Install: "Install",
+}
+
+/**
  * Represents the current state of the update as it relates to this stamp. This includes phases such as preparation, installation, scanning, and error handling, providing insight into the update's progress and any issues encountered.
  */
 union State {
@@ -1265,6 +1386,18 @@ union State {
    */
   @added(Versions.v2026_04_30)
   PendingOEMValidation: "PendingOEMValidation",
+
+  /**
+   * The update is scheduled to be installed at a later time.
+   */
+  @added(Versions.v2027_01_15_preview)
+  ScheduledToInstall: "ScheduledToInstall",
+
+  /**
+   * The update is currently being installed as part of a scheduled installation.
+   */
+  @added(Versions.v2027_01_15_preview)
+  InstallingPerSchedule: "InstallingPerSchedule",
 }
 
 /**
@@ -1736,7 +1869,7 @@ union EdgeSolutionType {
 /**
  * Lifecycle status of an Edge Machine.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union EdgeMachineLifecycleStatus {
   string,
 
@@ -1774,7 +1907,7 @@ union EdgeMachineLifecycleStatus {
 /**
  * Status of an operation. Maps to Steps.Status / SubSteps.Status.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union LifecycleOperationStatus {
   string,
 
@@ -1786,6 +1919,10 @@ union LifecycleOperationStatus {
 
   /** Operation has completed successfully. */
   Completed: "Completed",
+
+  /** Operation was skipped. */
+  @added(Versions.v2027_01_01)
+  Skipped: "Skipped",
 
   /** Operation has failed. */
   Failed: "Failed",
@@ -1991,6 +2128,18 @@ model ReconcileArcSettingsRequestProperties {
  */
 model ClusterList is Azure.Core.Page<Cluster>;
 
+/** Management cluster type. */
+@added(Versions.v2027_01_15_preview)
+union ManagementClusterType {
+  string,
+
+  /** ALDO management cluster type. */
+  ALDO: "ALDO",
+
+  /** ALDOMC management cluster type. */
+  ALDOMC: "ALDOMC",
+}
+
 /**
  * Cluster properties.
  */
@@ -2023,7 +2172,7 @@ model ClusterProperties {
    * The ring to which this cluster belongs to.
    */
   @visibility(Lifecycle.Read)
-  @added(Versions.v2026_05_01_preview)
+  @added(Versions.v2027_01_15_preview)
   ring?: string;
 
   /**
@@ -2061,6 +2210,11 @@ model ClusterProperties {
    */
   @visibility(Lifecycle.Read)
   isManagementCluster?: boolean;
+
+  /** Management cluster type. */
+  @added(Versions.v2027_01_15_preview)
+  @visibility(Lifecycle.Read)
+  managementClusterType?: ManagementClusterType;
 
   /**
    * Log Collection properties of the cluster.
@@ -2156,16 +2310,23 @@ model ClusterProperties {
   /**
    * Represents the Confidential Virtual Machine (CVM) support intent and current status for the cluster resource.
    */
-  @added(Versions.v2026_05_01_preview)
+  @added(Versions.v2027_01_01)
   @visibility(Lifecycle.Read)
   confidentialVmProperties?: ConfidentialVmProperties;
 
   /**
    * Software Defined Networking Properties of the cluster
    */
-  @added(Versions.v2026_05_01_preview)
+  @added(Versions.v2026_10_01)
   @visibility(Lifecycle.Read)
   sdnProperties?: ClusterSdnProperties;
+
+  /**
+   * Azure Arc Gateway properties of the cluster.
+   */
+  @added(Versions.v2027_01_15_preview)
+  @visibility(Lifecycle.Read)
+  arcGatewayProperties?: ArcGatewayProperties;
 
   /**
    * Local Availability Zone information for HCI cluster
@@ -2185,6 +2346,32 @@ model ClusterProperties {
   @added(Versions.v2026_04_30)
   @visibility(Lifecycle.Read)
   storageType?: StorageType;
+
+  /**
+   * Indicates this cluster uses a managed identity (MSI / passwordless) cloud witness rather than a storage account access key.
+   */
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
+  useManagedIdentityForWitness?: boolean;
+
+  /**
+   * Indicates whether to deploy AKS enabled by Azure Arc for the cluster. After an EnableAksArcDeployment job succeeds, this reflects the deployment intent acknowledged by the device, not whether AKS Arc is installed.
+   */
+  @added(Versions.v2027_01_15_preview)
+  @visibility(Lifecycle.Read)
+  deployAksArc?: boolean;
+}
+
+/**
+ * Azure Arc Gateway properties of the cluster.
+ */
+@added(Versions.v2027_01_15_preview)
+model ArcGatewayProperties {
+  /**
+   * Status of the Azure Arc Gateway on the cluster.
+   */
+  @visibility(Lifecycle.Read)
+  arcGatewayStatus?: ArcGatewayStatus = ArcGatewayStatus.Disabled;
 }
 
 /**
@@ -2552,6 +2739,13 @@ model ClusterReportedProperties {
    */
   @visibility(Lifecycle.Read)
   hardwareClass?: HardwareClass = HardwareClass.Medium;
+
+  /**
+   * Number of local availability zones configured in the cluster.
+   */
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
+  localAvailabilityZoneCount?: int32;
 }
 
 /**
@@ -2648,6 +2842,13 @@ model ClusterNode {
    */
   @visibility(Lifecycle.Read)
   oemActivation?: OemActivation;
+
+  /**
+   * Failover cluster membership state of the node, as most recently reported by the cluster agent. This reflects the last reported state and is not a live health probe. The value is `Unknown` when the cluster agent does not report a state or reports an unrecognized state.
+   */
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
+  nodeState?: ClusterNodeState;
 }
 
 /**
@@ -2843,7 +3044,7 @@ model SoftwareAssuranceChangeRequestProperties {
 /**
  * Request body for the change-ring action on a cluster.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_15_preview)
 model ChangeRingRequest {
   /** Properties of the change-ring request. */
   properties: ChangeRingRequestProperties;
@@ -2852,7 +3053,7 @@ model ChangeRingRequest {
 /**
  * Properties for the change-ring request.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_15_preview)
 model ChangeRingRequestProperties {
   /**
    * The target ring for the cluster.
@@ -3059,6 +3260,10 @@ model DeploymentData {
    */
   isManagementCluster?: boolean;
 
+  /** Management cluster type. */
+  @added(Versions.v2027_01_15_preview)
+  managementClusterType?: ManagementClusterType;
+
   /**
    * The path to the Active Directory Organizational Unit container object prepared for the deployment.
    */
@@ -3206,6 +3411,18 @@ model DeploymentCluster {
    * Cluster Pattern supported.
    */
   clusterPattern?: ClusterPattern;
+
+  /**
+   * Witness volume LUN ID (e.g. PURE1234567890ABCDEF). Required when witnessType is ClusterWitnessDisk. Minimum LUN size is 1 GB.
+   */
+  @added(Versions.v2027_01_01)
+  witnessLunId?: string;
+
+  /**
+   * Indicates the cluster's cloud witness authenticates using each node's managed identity (MSI) instead of a storage account access key. Set by the resource provider from the Validated Solution Recipe; read by the device to configure the witness in identity (passwordless) mode.
+   */
+  @added(Versions.v2027_01_01)
+  useManagedIdentityForWitness?: boolean;
 }
 
 /**
@@ -3723,6 +3940,231 @@ model EceDeploymentSecrets {
   secretLocation?: url;
 }
 
+////////////////////////////////////////////////////////////////
+////////// Edge Machine Deployment Setting /////////////////////
+////////////////////////////////////////////////////////////////
+
+/**
+ * The properties of an Edge Machine Deployment Setting.
+ */
+@added(Versions.v2026_10_01)
+model EdgeMachineDeploymentSettingProperties {
+  /**
+   * The provisioning state of the deployment setting resource.
+   */
+  @visibility(Lifecycle.Read)
+  provisioningState?: ProvisioningState;
+
+  /**
+   * The deployment configuration for the edge machine.
+   */
+  deploymentConfiguration: EdgeMachineDeploymentConfiguration;
+
+  /**
+   * Deployment status reported from the edge machine.
+   */
+  @visibility(Lifecycle.Read)
+  reportedProperties?: EceReportedProperties;
+}
+
+/**
+ * Edge Machine Deployment Configuration.
+ */
+@added(Versions.v2026_10_01)
+model EdgeMachineDeploymentConfiguration {
+  /**
+   * Deployment template version.
+   */
+  version?: string;
+
+  /**
+   * The list of deployment data.
+   */
+  @identifiers(#[])
+  scaleUnits: EdgeMachineScaleUnits[];
+}
+
+/**
+ * A scale unit containing deployment data.
+ */
+@added(Versions.v2026_10_01)
+model EdgeMachineScaleUnits {
+  /**
+   * Deployment data to configure the edge machine.
+   */
+  deploymentData: EdgeMachineDeploymentData;
+}
+
+/**
+ * The deployment data of an edge machine.
+ */
+@added(Versions.v2026_10_01)
+model EdgeMachineDeploymentData {
+  /**
+   * Storage type for the edge machine node.
+   */
+  storageType: NodeStorageType;
+
+  /**
+   * iSCSI configuration for the edge machine.
+   */
+  iScsiConfig?: IscsiConfig;
+
+  /**
+   * Protected parameters stored in Key Vault and applied during edge machine node preparation.
+   */
+  @identifiers(#[])
+  secrets?: EceDeploymentSecrets[];
+}
+
+/**
+ * Node storage type for an edge machine.
+ */
+@added(Versions.v2026_10_01)
+union NodeStorageType {
+  string,
+
+  /** Storage Spaces Direct (S2D) storage type. */
+  S2D: "S2D",
+
+  /** SAN iSCSI storage type. */
+  SanIscsi: "SANISCSI",
+
+  /** SAN Fibre Channel storage type. */
+  SanFc: "SANFC",
+}
+
+/**
+ * iSCSI configuration.
+ */
+@added(Versions.v2026_10_01)
+model IscsiConfig {
+  /**
+   * iSCSI network configuration.
+   */
+  iScsiNetworkConfig?: IscsiNetworkConfig;
+
+  /**
+   * CHAP authentication settings.
+   */
+  chapSettings?: IscsiChapSettings;
+
+  /**
+   * iSCSI Qualified Name of the initiator.
+   */
+  initiatorIqn?: string;
+}
+
+/**
+ * iSCSI network configuration.
+ */
+@added(Versions.v2026_10_01)
+model IscsiNetworkConfig {
+  /**
+   * Common adapter properties applied to all iSCSI network adapters.
+   */
+  adapterProperties?: IscsiAdapterProperties;
+
+  /**
+   * Per-adapter IP configuration for the iSCSI network adapters.
+   */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Property name matches the iSCSI network configuration wire format."
+  @identifiers(#["networkAdapterName"])
+  adapterIPConfig?: IscsiAdapterIPConfig[];
+}
+
+/**
+ * Common properties applied to iSCSI network adapters.
+ */
+@added(Versions.v2026_10_01)
+model IscsiAdapterProperties {
+  /**
+   * 802.1p priority value for iSCSI traffic.
+   */
+  priorityValue8021ActionIscsi?: int32;
+
+  /**
+   * iSCSI bandwidth percentage.
+   */
+  bandwidthPercentageIscsi?: int32;
+
+  /**
+   * Jumbo frame size in bytes.
+   */
+  jumboPacket?: int32;
+}
+
+/**
+ * IP configuration for a single iSCSI network adapter.
+ */
+@added(Versions.v2026_10_01)
+model IscsiAdapterIPConfig {
+  /**
+   * Name of the iSCSI network adapter.
+   */
+  networkAdapterName?: string;
+
+  /**
+   * VLAN ID associated with the iSCSI network adapter.
+   */
+  vlanId?: int32;
+
+  /**
+   * Address prefix in CIDR notation.
+   */
+  addressPrefix?: string;
+
+  /**
+   * Target portal addresses reachable through this adapter.
+   */
+  @identifiers(#["ipAddress"])
+  targetPortalAddresses?: IscsiTargetPortalAddress[];
+}
+
+/**
+ * iSCSI target portal address.
+ */
+@added(Versions.v2026_10_01)
+model IscsiTargetPortalAddress {
+  /**
+   * IP address of the iSCSI target portal.
+   */
+  ipAddress?: string;
+
+  /**
+   * Next hop IP address used to reach the target portal.
+   */
+  nextHop?: string;
+}
+
+/**
+ * CHAP authentication settings for an iSCSI connection.
+ */
+@added(Versions.v2026_10_01)
+model IscsiChapSettings {
+  /**
+   * The CHAP authentication mode to use.
+   */
+  chapType?: IscsiChapType;
+}
+
+/**
+ * The CHAP authentication mode for an iSCSI connection.
+ */
+@added(Versions.v2026_10_01)
+union IscsiChapType {
+  string,
+
+  /** No CHAP authentication is used. */
+  NoChap: "NoChap",
+
+  /** The target authenticates the initiator. */
+  OneWay: "OneWay",
+
+  /** The initiator and target authenticate each other. */
+  Bidirectional: "Bidirectional",
+}
+
 /**
  * The OptionalServices of AzureStackHCI Cluster.
  */
@@ -3733,10 +4175,24 @@ model OptionalServices {
   customLocation?: string;
 
   /**
+   * Optional Day Zero capacity policy used to seed the cluster's Capacity Settings
+   * singleton during deployment. When omitted, the service uses its own defaults.
+   */
+  @added(Versions.v2027_01_01)
+  capacityPolicy?: DeploymentCapacityPolicy;
+
+  /**
    * Captures the customer's intent to enable or disable Confidential VM (CVM) support on the AzureStackHCI Cluster.
    */
-  @added(Versions.v2026_05_01_preview)
+  @added(Versions.v2027_01_01)
   confidentialVmIntent?: ConfidentialVmIntent = ConfidentialVmIntent.Disable;
+
+  /**
+   * Indicates whether to deploy AKS enabled by Azure Arc for the cluster. After an EnableAksArcDeployment job succeeds, this reflects the deployment intent acknowledged by the device, not whether AKS Arc is installed.
+   */
+  @added(Versions.v2027_01_15_preview)
+  @visibility(Lifecycle.Read)
+  deployAksArc?: boolean;
 }
 
 /**
@@ -3965,9 +4421,49 @@ model DeploymentStep {
   /**
    * error details.
    */
-  @added(Versions.v2026_05_01_preview)
+  @added(Versions.v2026_10_01)
   @visibility(Lifecycle.Read)
   error?: Azure.ResourceManager.Foundations.ErrorDetail;
+
+  /**
+   * The progress percentage of the step.
+   */
+  @added(Versions.v2026_10_01)
+  @visibility(Lifecycle.Read)
+  @minValue(0)
+  @maxValue(100)
+  percentComplete?: int32;
+
+  /**
+   * Additional metadata associated with the step.
+   */
+  @added(Versions.v2026_10_01)
+  @visibility(Lifecycle.Read)
+  @identifiers(#["key"])
+  additionalData?: Metadata[];
+
+  /**
+   * Recommended steps to resolve failures in this step.
+   */
+  @added(Versions.v2026_10_01)
+  @visibility(Lifecycle.Read)
+  recommendedSteps?: string[];
+}
+
+/**
+ * Metadata associated with a deployment step.
+ */
+@added(Versions.v2026_10_01)
+model Metadata {
+  /**
+   * The key of the metadata entry.
+   */
+  key: string;
+
+  /**
+   * The value of the metadata entry.
+   */
+  value: string;
 }
 
 /**
@@ -4459,6 +4955,12 @@ model UpdateRunProperties {
    * Progress representation of the update run steps.
    */
   progress?: Step;
+
+  /**
+   * Differentiates the purpose of an update run so that clients can represent it correctly.
+   */
+  @added(Versions.v2027_01_15_preview)
+  updateRunType?: UpdateRunType;
 }
 
 /**
@@ -5797,7 +6299,7 @@ model HciNetworkProfile {
 
   /** Software Defined Networking Properties of the device. */
   @visibility(Lifecycle.Read)
-  @added(Versions.v2026_05_01_preview)
+  @added(Versions.v2026_10_01)
   sdnProperties?: SdnProperties;
 }
 
@@ -6294,7 +6796,7 @@ model ReportedProperties {
   /**
    * CVM support details for edge device.
    */
-  @added(Versions.v2026_05_01_preview)
+  @added(Versions.v2027_01_01)
   @visibility(Lifecycle.Read)
   confidentialVmProfile?: ConfidentialVmProfile;
 }
@@ -6306,7 +6808,7 @@ model ReportedProperties {
 /**
  * Represents the Confidential Virtual Machine (CVM) support intent and current status for the cluster resource.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_01)
 model ConfidentialVmProperties {
   /**
    * Captures the customer's intent to enable or disable CVM support on the cluster, either during initial deployment (Day-0) or at a later stage (Day-N).
@@ -6330,7 +6832,7 @@ model ConfidentialVmProperties {
 /**
  * Captures the customer's intent to enable or disable Confidential Virtual Machine (CVM) support on the cluster, either during initial deployment (Day-0) or at a later stage (Day-N).
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_01)
 union ConfidentialVmIntent {
   string,
 
@@ -6348,7 +6850,7 @@ union ConfidentialVmIntent {
 /**
  * Captures the current status of Confidential Virtual Machine (CVM) support on the cluster.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_01)
 union ConfidentialVmStatus {
   string,
 
@@ -6371,7 +6873,7 @@ union ConfidentialVmStatus {
 /**
  * Represents the Confidential Virtual Machine (CVM) configuration status for an edge device. It includes the current IGVM support state and detailed component-level status information.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_01)
 model ConfidentialVmProfile {
   /**
    * Indicates whether Independent Guest Virtual Machine (IGVM) support is available on the device. This will be 'Enabled' if the device supports CVMs, 'Disabled' if not, and 'Unknown' if the status cannot be determined.
@@ -6389,7 +6891,7 @@ model ConfidentialVmProfile {
 /**
  * Provides component-level status information related to IGVM enablement on the device.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_01)
 model IgvmStatusDetail {
   /**
    * A machine-readable status code indicating the result or condition of a specific IGVM-related check or operation.
@@ -6407,7 +6909,7 @@ model IgvmStatusDetail {
 /**
  * Represents the IGVM support status for the device.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_01)
 union IgvmStatus {
   string,
 
@@ -6434,7 +6936,7 @@ union IgvmStatus {
 /**
  * Represents the Software Defined Networking (SDN) configuration state of the Azure Stack HCI cluster.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model ClusterSdnProperties {
   ...SdnProperties;
 
@@ -6448,7 +6950,7 @@ model ClusterSdnProperties {
 /**
  * Indicates whether Software Defined Networking (SDN) integration should be enabled or disabled for this deployment.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union SdnIntegrationIntent {
   string,
 
@@ -6466,7 +6968,7 @@ union SdnIntegrationIntent {
 /**
  * Represents the Software Defined Networking (SDN) configuration state.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model SdnProperties {
   /**
    * Indicates the current Software Defined Networking (SDN) status of the resource, which may be an individual device or a cluster.
@@ -6490,7 +6992,7 @@ model SdnProperties {
 /**
  * Indicates the current Software Defined Networking (SDN) status of the resource, which may be an individual device or a cluster.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union SdnStatus {
   string,
 
@@ -6513,7 +7015,7 @@ union SdnStatus {
 /**
  * Properties for configuring SDN integration intent for the cluster.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model HciConfigureSdnIntegrationJobProperties extends ClusterJobProperties {
   /** ClusterJob Type to support polymorphic resource. */
   jobType: HciJobType.ConfigureSdnIntegration;
@@ -6534,7 +7036,7 @@ model HciConfigureSdnIntegrationJobProperties extends ClusterJobProperties {
 /**
  * Defines the customer's intent for updating confidential VM properties
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_01)
 model HciConfigureCvmJobProperties extends ClusterJobProperties {
   /** ClusterJob Type to support polymorphic resource. */
   jobType: HciJobType.ConfigureCVM;
@@ -6550,7 +7052,7 @@ model HciConfigureCvmJobProperties extends ClusterJobProperties {
 ////////////////////////////////////////////////////////////////
 
 /** Details of servers to be added to the cluster. */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model AddServerJobServerDetails {
   /** Name of server to be added to cluster. */
   serverName: string;
@@ -6566,7 +7068,7 @@ model AddServerJobServerDetails {
 }
 
 /** Properties for adding a server in the cluster. */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model HciAddServerJobProperties extends ClusterJobProperties {
   /** ClusterJob Type to support polymorphic resource. */
   jobType: HciJobType.AddServer;
@@ -6578,15 +7080,6 @@ model HciAddServerJobProperties extends ClusterJobProperties {
   /** List of protected parameters to pass to trigger the job for the cluster. */
   @Azure.ResourceManager.identifiers(#["secretName"])
   secrets?: EceDeploymentSecrets[];
-
-  /** Use a cloud witness if you have internet access and if you use an Azure Storage account to provide a vote on cluster quorum. A cloud witness uses Azure Blob Storage to read or write a blob file and then uses it to arbitrate in split-brain resolution. */
-  witnessType?: WitnessType;
-
-  /** Specify the fileshare path for the local witness for your Azure Stack HCI cluster. */
-  witnessPath?: string;
-
-  /** Specify the Azure Storage account name for cloud witness for your Azure Stack HCI cluster. */
-  cloudAccountName?: string;
 }
 
 ////////////////////////////////////////////////////////////////
@@ -6594,7 +7087,7 @@ model HciAddServerJobProperties extends ClusterJobProperties {
 ////////////////////////////////////////////////////////////////
 
 /** Details of servers to be repaired in the cluster. */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model RepairServerJobServerDetails {
   /** Name of server to be repaired in cluster. */
   serverName: string;
@@ -6604,7 +7097,7 @@ model RepairServerJobServerDetails {
 }
 
 /** Properties for repairing a server in the cluster. */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model HciRepairServerJobProperties extends ClusterJobProperties {
   /** ClusterJob Type to support polymorphic resource. */
   jobType: HciJobType.RepairServer;
@@ -6618,6 +7111,13 @@ model HciRepairServerJobProperties extends ClusterJobProperties {
   secrets?: EceDeploymentSecrets[];
 }
 
+/** Properties for synchronizing the cluster volumes. */
+@added(Versions.v2027_01_15_preview)
+model HciSyncVolumeJobProperties extends ClusterJobProperties {
+  /** Cluster job type for synchronizing the cluster volumes. */
+  jobType: HciJobType.SyncVolume;
+}
+
 ////////////////////////////////////////////////////////////////
 ////////////////////// Device Pool Models //////////////////////
 ////////////////////////////////////////////////////////////////
@@ -6626,7 +7126,7 @@ model HciRepairServerJobProperties extends ClusterJobProperties {
  * Request for Add/Remove Devices to the pool.
  */
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_15_preview)
 model ListOfDevicesRequest {
   /**
    * List of resource ids of the devices to be modified
@@ -6637,7 +7137,7 @@ model ListOfDevicesRequest {
 /**
  * Request for claiming devices of the pool.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_15_preview)
 model ClaimDeviceRequest {
   /**
    * List of resource ids of the devices to be modified
@@ -6653,7 +7153,7 @@ model ClaimDeviceRequest {
 /**
  * Request for releasing devices of the pool.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_15_preview)
 model ReleaseDeviceRequest {
   /**
    * List of resource ids of the devices to be modified
@@ -6664,7 +7164,7 @@ model ReleaseDeviceRequest {
 /**
  * Properties for device pool.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_15_preview)
 model DevicePoolProperties {
   /**
    * The provisioning state of a resource.
@@ -6711,7 +7211,7 @@ model DevicePoolProperties {
 /**
  * Properties for patching Device Pool.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_15_preview)
 model DevicePoolPatch {
   ...Azure.ResourceManager.Foundations.ArmTagsProperty;
   ...Azure.ResourceManager.ManagedServiceIdentityProperty;
@@ -6720,7 +7220,7 @@ model DevicePoolPatch {
 /**
  * Device details.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_15_preview)
 model DeviceDetail {
   /**
    * Resource Id of the device.
@@ -6741,7 +7241,7 @@ model DeviceDetail {
 /**
  * Edge Machine Kind.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union EdgeMachineKind {
   string,
 
@@ -6759,7 +7259,7 @@ union EdgeMachineKind {
 /**
  * Properties for edge machine.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineProperties {
   /**
    * Edge Machine type.
@@ -6879,7 +7379,7 @@ model EdgeMachineProperties {
 /**
  * Model for patching edge machine.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachinePatch {
   ...Azure.ResourceManager.Foundations.ArmTagsProperty;
   ...Azure.ResourceManager.ManagedServiceIdentityProperty;
@@ -6888,7 +7388,7 @@ model EdgeMachinePatch {
 /**
  * The validate request for Edge Machine.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineValidateRequest {
   /**
    * Machine Ids against which, current machine has to be validated.
@@ -6908,7 +7408,7 @@ model EdgeMachineValidateRequest {
 /**
  * The validate response for Edge Machine.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineValidateResponse {
   /**
    * Edge machine validation status.
@@ -6920,7 +7420,7 @@ model EdgeMachineValidateResponse {
 /**
  * Details for device provisioning.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model ProvisioningDetails {
   /**
    * Operating system profile.
@@ -6936,10 +7436,89 @@ model ProvisioningDetails {
   userDetails?: UserDetails[];
 }
 
+////////////////////////////////////////////////////////////////
+//////////////// Edge Machine SSH Certificate Models ////////////
+////////////////////////////////////////////////////////////////
+
+/**
+ * Shared request for the role-specific SSH actions. The endpoint selects the role.
+ * The current placeholder implementation validates only the required nonblank public
+ * key and the duration range; username derivation and validity defaults describe
+ * intended issuance behavior and are not implemented yet.
+ */
+@added(Versions.v2027_01_15_preview)
+model EdgeMachineSshCertificateRequest {
+  /** Required nonblank SSH public key in OpenSSH format. */
+  userPublicKey: string;
+
+  /**
+   * Requested SSH username. Intended to be derived from the public-key comment
+   * when omitted; derivation is not implemented in the placeholder endpoints.
+   */
+  username?: string;
+
+  /** Requested validity duration in hours. */
+  @minValue(1)
+  @maxValue(8)
+  durationInHours: int32;
+
+  /**
+   * Requested validity start. Intended to default to current UTC time when omitted;
+   * this default is not implemented in the placeholder endpoints.
+   */
+  validFrom?: utcDateTime;
+
+  /**
+   * Requested expiry. Intended to be derived from durationInHours when omitted;
+   * this default is not implemented in the placeholder endpoints.
+   */
+  validTo?: utcDateTime;
+}
+
+/**
+ * Intended success response for the role-specific SSH certificate actions.
+ * Issuance is not implemented; the current endpoints return HTTP 501 without a body.
+ */
+@added(Versions.v2027_01_15_preview)
+model EdgeMachineSshCertificateResponse {
+  /** SSH username authorized by the signatures. */
+  @visibility(Lifecycle.Read)
+  username: string;
+
+  /** SSH role selected by the certificate action. */
+  @visibility(Lifecycle.Read)
+  role: string;
+
+  /** Start of the issued authorization validity period. */
+  @visibility(Lifecycle.Read)
+  validFrom: utcDateTime;
+
+  /** Expiry of the issued authorization validity period. */
+  @visibility(Lifecycle.Read)
+  validTo: utcDateTime;
+
+  /** User SSH authorization signatures in JSON Web Signature format. */
+  @secret
+  @visibility(Lifecycle.Read)
+  userSshJsonWebSignature: string[];
+}
+
+////////////////////////////////////////////////////////////////
+//////////// Edge Machine SSH Trust Anchor Models ///////////////
+////////////////////////////////////////////////////////////////
+
+/** SSH trust anchor public keys for an edge machine. */
+@added(Versions.v2027_01_15_preview)
+model EdgeMachineSshTrustAnchorResponse {
+  /** SSH public keys in OpenSSH public-key format. Multiple key algorithms are supported. */
+  @visibility(Lifecycle.Read)
+  publicKeys: string[];
+}
+
 /**
  * Details for ownership voucher.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model OwnershipVoucherDetails {
   /**
    * Ownership voucher in base64 encoded format
@@ -6962,7 +7541,7 @@ model OwnershipVoucherDetails {
 /**
  * Type of owner key in the voucher
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union OwnerKeyType {
   string,
 
@@ -6975,7 +7554,7 @@ union OwnerKeyType {
 /**
  * operation detail.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model OperationDetail {
   /**
    * operation name.
@@ -7023,7 +7602,7 @@ model OperationDetail {
 /**
  * Overall connectivity status for the machine resource.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union EdgeMachineConnectivityStatus {
   string,
 
@@ -7046,7 +7625,7 @@ union EdgeMachineConnectivityStatus {
 /**
  * Summary lifecycle status for a resource.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model LifecycleStatus {
   /**
    * Overall lifecycle status of the edge machine.
@@ -7082,7 +7661,7 @@ model LifecycleStatus {
 /**
  * Lifecycle stage details for a resource.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model LifecycleStage {
   /**
    * Name of the stage.
@@ -7137,7 +7716,7 @@ model LifecycleStage {
 /**
  * Overall Lifecycle details for a resource.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model LifecycleDetails {
   /**
    * Overall lifecycle status of the edge machine.
@@ -7156,7 +7735,7 @@ model LifecycleDetails {
 /**
  * Site Details consists of common configurations.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model SiteDetails {
   /**
    * Site resource Id to be set during Edge Machine resource creation.
@@ -7176,7 +7755,7 @@ model SiteDetails {
 /**
  * OS State
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union EdgeMachineState {
   string,
 
@@ -7229,7 +7808,7 @@ union EdgeMachineState {
 /**
  * Reported properties for edge machine.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineReportedProperties {
   /**
    * Last time data reported.
@@ -7277,6 +7856,7 @@ model EdgeMachineReportedProperties {
   /**
    * CVM (Confidential VM) support details for the edge machine.
    */
+  @added(Versions.v2027_01_01)
   @visibility(Lifecycle.Read)
   confidentialVmProfile?: ConfidentialVmProfile;
 
@@ -7292,12 +7872,85 @@ model EdgeMachineReportedProperties {
    */
   @visibility(Lifecycle.Read)
   workloadInventoryLastUpdated?: utcDateTime;
+
+  /**
+   * Storage fabric initiator ports (iSCSI or Fibre Channel) discovered on the edge machine.
+   */
+  @added(Versions.v2026_10_01)
+  @visibility(Lifecycle.Read)
+  @Azure.ResourceManager.identifiers(#[])
+  storageInitiators?: StorageInitiator[];
+}
+
+/**
+ * A storage fabric initiator port (iSCSI or Fibre Channel) discovered on the edge machine.
+ */
+@added(Versions.v2026_10_01)
+model StorageInitiator {
+  /**
+   * Transport type of the initiator port.
+   */
+  @visibility(Lifecycle.Read)
+  initiatorType: StorageInitiatorType;
+
+  /**
+   * Node identifier of the initiator. IQN for iSCSI or node WWN (WWNN) for Fibre Channel. Corresponds to the NodeAddress reported by Get-InitiatorPort.
+   */
+  @visibility(Lifecycle.Read)
+  initiatorIdentifier: string;
+
+  /**
+   * Fibre Channel port World Wide Name (WWPN). Populated for FibreChannel initiators only; corresponds to the PortAddress reported by Get-InitiatorPort.
+   */
+  @visibility(Lifecycle.Read)
+  portWorldWideName?: string;
+
+  /**
+   * Name of the Ethernet adapter the iSCSI initiator is bound to. Populated for iSCSI initiators only; matches EdgeMachineNicDetail.adapterName.
+   */
+  @visibility(Lifecycle.Read)
+  ethernetAdapterName?: string;
+
+  /**
+   * MAC address of the Ethernet adapter the iSCSI initiator is bound to. Populated for iSCSI initiators only; matches EdgeMachineNicDetail.macAddress.
+   */
+  @visibility(Lifecycle.Read)
+  ethernetAdapterMacAddress?: string;
+
+  /**
+   * Operational status of the initiator port as reported by the host. Corresponds to OperationalStatus from Get-InitiatorPort.
+   */
+  @visibility(Lifecycle.Read)
+  operationalStatus?: string;
+}
+
+/**
+ * Transport type of a storage fabric initiator port on the edge machine.
+ */
+@added(Versions.v2026_10_01)
+union StorageInitiatorType {
+  string,
+
+  /**
+   * iSCSI initiator. The initiator identifier is an IQN (iSCSI Qualified Name).
+   */
+  iSCSI: "iSCSI",
+
+  /**
+   * Fibre Channel initiator. The initiator identifier is the node WWN (WWNN); the port is identified by its WWPN.
+   */
+  FibreChannel: "FibreChannel",
+
+  /**
+   * The initiator transport type could not be determined.
+   */
+  Unknown: "Unknown",
 }
 
 /**
  * Represents a single workload (Hyper-V VM) inventory entry reported by the device management extension running on the edge machine.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineWorkloadInventoryItem {
   /**
    * Stable device-reported workload identifier, such as the Hyper-V VM ID when available.
@@ -7345,7 +7998,7 @@ model EdgeMachineWorkloadInventoryItem {
 /**
  * NetworkProfile of edge machine.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineNetworkProfile {
   /**
    * List of Network Interface Card (NIC) Details of edge machine.
@@ -7377,7 +8030,7 @@ model EdgeMachineNetworkProfile {
 /**
  * Network Interface Card (NIC) Details of edge machine.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineNicDetail {
   /**
    * Adapter Name of NIC
@@ -7480,7 +8133,7 @@ model EdgeMachineNicDetail {
 /**
  * OS configurations for HCI device.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model OsProfile {
   /**
    * The boot type of the device. e.g. UEFI, Legacy etc
@@ -7537,7 +8190,7 @@ model OsProfile {
 /**
  * Hardware profile for the machine
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model HardwareProfile {
   /**
    * Number of cpu cores in the machine
@@ -7580,12 +8233,26 @@ model HardwareProfile {
    */
   @visibility(Lifecycle.Read)
   processorType?: string;
+
+  /**
+   * CPU architecture of the machine, for example amd64 or arm64.
+   */
+  @added(Versions.v2026_10_01)
+  @visibility(Lifecycle.Read)
+  architecture?: Architecture;
+
+  /**
+   * Number of logical (SMT/hyper-threaded) cores in the machine, synchronized from Arc Machine DetectedProperties.
+   */
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
+  logicalCoreCount?: int64;
 }
 
 /**
  * StorageProfile of edge machine.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model StorageProfile {
   /**
    * Number of storage disks in the device with $CanPool as true.
@@ -7594,17 +8261,17 @@ model StorageProfile {
   poolableDisksCount?: int64;
 
   /**
-   * List of storage disks on the edge machine.
+   * Local availability zone name assigned to this edge machine after a ConfigureLocalAvailabilityZone job succeeds.
    */
+  @added(Versions.v2027_01_01)
   @visibility(Lifecycle.Read)
-  @Azure.ResourceManager.identifiers(#["id"])
-  disks?: EdgeMachineDiskInfo[];
+  localAvailabilityZoneName?: string;
 }
 
 /**
  * HostNetwork configuration reported for the edge machine.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineHostNetwork {
   /**
    * The network intents assigned to the network reference pattern used for the deployment. Each intent will define its own name, traffic type, adapter names, and overrides as recommended by your OEM.
@@ -7637,7 +8304,7 @@ model EdgeMachineHostNetwork {
 /**
  * The network intent reported for the edge machine.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineHostNetworkIntent {
   /**
    * Scope for host network intent.
@@ -7745,7 +8412,7 @@ model EdgeMachineHostNetworkIntent {
 /**
  * The VirtualSwitchConfigurationOverrides reported for the edge machine.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineVirtualSwitchConfigurationOverrides {
   /**
    * Enable IoV for Virtual Switch
@@ -7763,7 +8430,7 @@ model EdgeMachineVirtualSwitchConfigurationOverrides {
 /**
  * The AdapterPropertyOverrides reported for the edge machine.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineAdapterPropertyOverrides {
   /**
    * This parameter should only be modified based on your OEM guidance. Do not modify this parameter without OEM validation.
@@ -7787,7 +8454,7 @@ model EdgeMachineAdapterPropertyOverrides {
 /**
  * The StorageNetworks reported for the edge machine.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineStorageNetwork {
   /**
    * Name of the storage network.
@@ -7820,7 +8487,7 @@ model EdgeMachineStorageNetwork {
  * The StorageAdapter physical nodes reported for the edge machine.
  */
 #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineStorageAdapterIpInfo {
   /**
    * storage adapter physical node name.
@@ -7842,44 +8509,9 @@ model EdgeMachineStorageAdapterIpInfo {
 }
 
 /**
- * Represents a storage disk reported for the edge machine.
- */
-@added(Versions.v2026_05_01_preview)
-model EdgeMachineDiskInfo {
-  /**
-   * The unique identifier of the disk.
-   */
-  @visibility(Lifecycle.Read)
-  id: string;
-
-  /**
-   * The size of the disk in bytes.
-   */
-  @visibility(Lifecycle.Read)
-  sizeInBytes?: string;
-
-  /**
-   * The type of the disk. For example, S2D or SAN.
-   */
-  @visibility(Lifecycle.Read)
-  type?: string;
-
-  /** Model number of the hardware. */
-  @visibility(Lifecycle.Read)
-  `model`?: string;
-
-  /** The manufacturer of the disk. */
-  @visibility(Lifecycle.Read)
-  manufacturer?: string;
-
-  /** Indicates whether the manufacturer is supported. */
-  @visibility(Lifecycle.Read)
-  isSupported?: boolean;
-}
-/**
  * details of validation failure
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model ErrorDetailModel {
   /**
    * Exception details while installing extension.
@@ -7895,7 +8527,7 @@ model ErrorDetailModel {
 /**
  * EdgeMachine Job properties
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 @discriminator("jobType")
 model EdgeMachineJobProperties {
   /**
@@ -7949,7 +8581,7 @@ model EdgeMachineJobProperties {
 /**
  * Job Type supported.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union EdgeMachineJobType {
   string,
 
@@ -7977,7 +8609,7 @@ union EdgeMachineJobType {
 /**
  * Properties for adding a server in the cluster.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineRemoteSupportJobProperties extends EdgeMachineJobProperties {
   /**
    * Job Type to support polymorphic resource.
@@ -8010,7 +8642,7 @@ model EdgeMachineRemoteSupportJobProperties extends EdgeMachineJobProperties {
  * Represents the properties of an Azure Linux restricted operating environment Provision Os job.
  */
 #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model ProvisionOsJobProperties extends EdgeMachineJobProperties {
   /**
    * Job Type to support polymorphic resource.
@@ -8031,7 +8663,7 @@ model ProvisionOsJobProperties extends EdgeMachineJobProperties {
 /**
  * Download Request properties
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model DownloadRequest {
   /**
    * Target operating system to support polymorphic resource.
@@ -8050,7 +8682,7 @@ model DownloadRequest {
  * Represents the properties of Download Os job.
  */
 #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model DownloadOsJobProperties extends EdgeMachineJobProperties {
   /**
    * Job Type to support polymorphic resource.
@@ -8072,7 +8704,7 @@ model DownloadOsJobProperties extends EdgeMachineJobProperties {
  * Reported Properties for Provision Os job
  */
 #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model ProvisionOsReportedProperties {
   ...JobReportedProperties;
 }
@@ -8080,7 +8712,7 @@ model ProvisionOsReportedProperties {
 /**
  * Represents a provisioning request.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model ProvisioningRequest {
   /**
    * Target operating system to support polymorphic resource.
@@ -8119,7 +8751,7 @@ model ProvisioningRequest {
 /**
  * Represents the provisioning operating system type.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union ProvisioningOsType {
   string,
 
@@ -8137,7 +8769,7 @@ union ProvisioningOsType {
 /**
  * Represents the reported properties of a remote support job.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineRemoteSupportJobReportedProperties {
   ...EdgeMachineJobReportedProperties;
 
@@ -8158,7 +8790,7 @@ model EdgeMachineRemoteSupportJobReportedProperties {
 /**
  * Represents the settings of a remote support node.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineRemoteSupportNodeSettings {
   /**
    * The state of the remote support node.
@@ -8194,7 +8826,7 @@ model EdgeMachineRemoteSupportNodeSettings {
 /**
  * Properties for pausing a server in the cluster.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineCollectLogJobProperties extends EdgeMachineJobProperties {
   /**
    * ClusterJob Type to support polymorphic resource.
@@ -8227,7 +8859,7 @@ model EdgeMachineCollectLogJobProperties extends EdgeMachineJobProperties {
 /**
  * Represents the reported properties of a log collection job.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineCollectLogJobReportedProperties {
   ...JobReportedProperties;
 
@@ -8242,7 +8874,7 @@ model EdgeMachineCollectLogJobReportedProperties {
 /**
  * Reported Properties for job triggered from cloud.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineJobReportedProperties {
   /**
    * The percentage of the job that is complete.
@@ -8267,7 +8899,7 @@ model EdgeMachineJobReportedProperties {
  * Operating system profile.
  */
 #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model OsProvisionProfile {
   /**
    * Name of the operating system.
@@ -8319,7 +8951,7 @@ model OsProvisionProfile {
  * Operating system profile.
  */
 #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model DownloadOsProfile {
   /**
    * Name of the operating system.
@@ -8365,7 +8997,7 @@ model DownloadOsProfile {
 /**
  * OS Provision Operation type
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union OSOperationType {
   string,
 
@@ -8383,12 +9015,54 @@ union OSOperationType {
    * OS ReImage operation
    */
   ReImage: "ReImage",
+
+  /**
+   * OS Reset operation
+   */
+  @added(Versions.v2026_10_01)
+  Reset: "Reset",
+}
+
+/**
+ * Represents the CPU architecture of a machine or an OS image.
+ */
+@added(Versions.v2026_10_01)
+union Architecture {
+  string,
+
+  /**
+   * 64-bit x86 architecture.
+   */
+  Amd64: "amd64",
+
+  /**
+   * 64-bit Arm architecture.
+   */
+  Arm64: "arm64",
+}
+
+/**
+ * Represents the solution type (OS family) of an OS image.
+ */
+@added(Versions.v2026_10_01)
+union SolutionType {
+  string,
+
+  /**
+   * AzureLinux OS.
+   */
+  AzureLinux: "AzureLinux",
+
+  /**
+   * HCI OS.
+   */
+  HCI: "HCI",
 }
 
 /**
  * Type of secret used for authentication.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union SecretType {
   string,
 
@@ -8406,7 +9080,7 @@ union SecretType {
 /**
  * User configuration.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model UserDetails {
   /**
    * Name of the user.
@@ -8432,7 +9106,7 @@ model UserDetails {
 /**
  * Onboarding resource type.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union OnboardingResourceType {
   string,
 
@@ -8445,7 +9119,7 @@ union OnboardingResourceType {
 /**
  * Onboarding configuration.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model OnboardingConfiguration {
   /**
    * Type of the onboarding resource to support polymorphic resource.
@@ -8478,7 +9152,7 @@ model OnboardingConfiguration {
 /**
  * Device configuration.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model TargetDeviceConfiguration {
   /**
    * Network configuration.
@@ -8504,12 +9178,18 @@ model TargetDeviceConfiguration {
    * Storage configuration.
    */
   storage?: StorageConfiguration;
+
+  /**
+   * Volume configuration.
+   */
+  @added(Versions.v2027_01_15_preview)
+  volume?: ProvisionOsVolumeConfiguration;
 }
 
 /**
  * Network configuration.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model NetworkConfiguration {
   /**
    * List of network adapters.
@@ -8521,7 +9201,7 @@ model NetworkConfiguration {
 /**
  * Storage configuration.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model StorageConfiguration {
   /**
    * Partition size.
@@ -8530,9 +9210,52 @@ model StorageConfiguration {
 }
 
 /**
+ * Volume configuration for device provisioning.
+ */
+@added(Versions.v2027_01_15_preview)
+model ProvisionOsVolumeConfiguration {
+  /**
+   * List of volume details.
+   */
+  @Azure.ResourceManager.identifiers(#[])
+  configuration?: VolumeDetails[];
+}
+
+/**
+ * Details of a volume to be configured on the device.
+ */
+@added(Versions.v2027_01_15_preview)
+model VolumeDetails {
+  /**
+   * Size of the volume in bytes.
+   */
+  sizeInBytes?: string;
+
+  /**
+   * Mount path for the volume.
+   */
+  path?: string;
+
+  /**
+   * File system type to format the volume with.
+   */
+  fileSystem?: DiskFileSystemType;
+
+  /**
+   * Name of the volume.
+   */
+  name?: string;
+
+  /**
+   * Name of the disk on which the volume resides.
+   */
+  diskName?: string;
+}
+
+/**
  * Network adapter configuration.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model NetworkAdapter {
   /**
    * Type of IP assignment.
@@ -8586,7 +9309,7 @@ model NetworkAdapter {
 /**
  * IP assignment types
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union IpAssignmentType {
   string,
 
@@ -8604,7 +9327,7 @@ union IpAssignmentType {
 /**
  * IP address range configuration.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model IpAddressRange {
   /**
    * Start IP address.
@@ -8622,7 +9345,7 @@ model IpAddressRange {
 /**
  * Web proxy configuration.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model WebProxyConfiguration {
   /**
    * Connection URI of the web proxy.
@@ -8644,7 +9367,7 @@ model WebProxyConfiguration {
 /**
  * Time configuration.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model TimeConfiguration {
   /**
    * Primary NTP server.
@@ -8670,7 +9393,7 @@ model TimeConfiguration {
  * Represents properties of a kubernetes version.
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "KubernetesVersion is a read-only catalog proxy resource exposing available versions; it has no lifecycle and therefore no provisioningState."
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_15_preview)
 model KubernetesVersionProperties {
   /**
    * Represents kubernetes version.
@@ -8683,7 +9406,7 @@ model KubernetesVersionProperties {
 ////////////////////////////////////////////////////////////////
 
 /** Cluster Job properties */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 @discriminator("jobType")
 model ClusterJobProperties {
   /** Job Type to support polymorphic resource. */
@@ -8721,8 +9444,28 @@ model ClusterJobProperties {
 /**
  * List of Cluster Job resources for the HCI cluster.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model ClusterJobListResult is Azure.Core.Page<ClusterJob>;
+
+/** Properties for configuring Arc Gateway for a cluster. */
+@added(Versions.v2027_01_15_preview)
+model HciConfigureArcGatewayJobProperties extends ClusterJobProperties {
+  /** ClusterJob Type to support polymorphic resource. */
+  jobType: HciJobType.ConfigureArcGateway;
+}
+
+/**
+ * Enables AKS Arc deployment intent on the device. Only Deploy mode is supported, enforced by service-side validation. This job does not install AKS Arc or start a solution update; a subsequent applicable solution update installs AKS Arc if it is absent.
+ */
+@added(Versions.v2027_01_15_preview)
+model HciEnableAksArcDeploymentJobProperties extends ClusterJobProperties {
+  /** Cluster job type for enabling AKS Arc deployment intent. */
+  @visibility(Lifecycle.Create, Lifecycle.Read)
+  jobType: HciJobType.EnableAksArcDeployment;
+
+  /** Deployment intent. Only true is currently supported, enforced by service-side validation. Repeated execution preserves enabled intent; disabling or uninstalling AKS Arc is not supported. */
+  deployAksArc: boolean;
+}
 
 ////////////////////////////////////////////////////////////////
 ////////////////////// OS Image Models //////////////////////
@@ -8733,7 +9476,7 @@ model ClusterJobListResult is Azure.Core.Page<ClusterJob>;
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "OsImage is a read-only catalog proxy resource exposing available OS images; it has no lifecycle and therefore no provisioningState."
 #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model OsImageProperties {
   /**
    * Represents validated solution recipe version of a os image.
@@ -8755,6 +9498,18 @@ model OsImageProperties {
    * Represents composed image iso hash of a os image.
    */
   composedImageIsoHash?: string;
+
+  /**
+   * Represents the CPU architecture of an OS image, for example amd64 or arm64.
+   */
+  @added(Versions.v2026_10_01)
+  architecture?: Architecture;
+
+  /**
+   * The solution type (OS family) of the OS image, for example AzureLinux or HCI.
+   */
+  @added(Versions.v2026_10_01)
+  solutionType?: SolutionType;
 }
 
 ////////////////////////////////////////////////////////////////
@@ -8765,7 +9520,7 @@ model OsImageProperties {
  * Represents properties of a platform update resource.
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "PlatformUpdate is a read-only catalog proxy resource exposing available platform updates; it has no lifecycle and therefore no provisioningState."
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_15_preview)
 model PlatformUpdateProperties {
   /**
    * Represents applicable platform updates.
@@ -8777,7 +9532,7 @@ model PlatformUpdateProperties {
 /**
  * Represents details of a specific platform update.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_15_preview)
 model PlatformUpdateDetails {
   /**
    * Represents validated solution recipe version of a platform update.
@@ -8799,7 +9554,7 @@ model PlatformUpdateDetails {
 /**
  * Represents details of a specific platform update payload.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_15_preview)
 model PlatformPayload {
   /**
    * Represents url of a platform update payload.
@@ -8830,7 +9585,7 @@ model PlatformPayload {
 /**
  * Validate Ownership Voucher Request
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model ValidateOwnershipVouchersRequest {
   /**
    * Ownership Voucher Details.
@@ -8843,7 +9598,7 @@ model ValidateOwnershipVouchersRequest {
 /**
  * Validate Ownership Voucher Response
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model ValidateOwnershipVouchersResponse {
   /**
    * Ownership Voucher Validation Details.
@@ -8855,7 +9610,7 @@ model ValidateOwnershipVouchersResponse {
 /**
  * Ownership Voucher Validation Details
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model OwnershipVoucherValidationDetails {
   /**
    * The ownership voucher validation status.
@@ -8893,6 +9648,12 @@ model OwnershipVoucherValidationDetails {
   azureMachineId?: string;
 
   /**
+   * CPU architecture of the device, for example amd64 or arm64.
+   */
+  @added(Versions.v2026_10_01)
+  architecture?: Architecture;
+
+  /**
    * Error details if the validation failed.
    */
   error?: Azure.ResourceManager.CommonTypes.ErrorDetail;
@@ -8901,7 +9662,7 @@ model OwnershipVoucherValidationDetails {
 /**
  * Ownership Voucher validation Status.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union OwnershipVoucherValidationStatus {
   string,
 
@@ -8924,7 +9685,7 @@ union OwnershipVoucherValidationStatus {
  * Represents properties of a update content resource.
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "UpdateContent is a read-only catalog proxy resource exposing update payloads; it has no lifecycle and therefore no provisioningState."
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_15_preview)
 model UpdateContentProperties {
   /**
    * Represents the payloads of a update content resource.
@@ -8936,7 +9697,7 @@ model UpdateContentProperties {
 /**
  * Represents details of a specific update content payload.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_15_preview)
 model ContentPayload {
   /**
    * Represents url of a update payload.
@@ -8975,7 +9736,7 @@ model ContentPayload {
 }
 
 /** Represents an available update for an edge machine. */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_15_preview)
 model EdgeMachineUpdateInfo {
   /** The VSR version of the update. */
   vsrVersion: string;
@@ -9003,7 +9764,7 @@ model EdgeMachineUpdateInfo {
 }
 
 /** Properties for EdgeMachineUpdate resource. */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_15_preview)
 model EdgeMachineUpdateProperties {
   /** The solution type for the available updates. */
   solutionType?: ProvisioningOsType;
@@ -9028,7 +9789,7 @@ model EdgeMachineUpdateProperties {
 /**
  * Properties for creating GPU partitions for virtualization and workload isolation.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_01)
 model GpuCreatePartitionJobProperties extends ClusterJobProperties {
   /** ClusterJob Type to support polymorphic resource. */
   jobType: HciJobType.GpuCreatePartition;
@@ -9040,23 +9801,24 @@ model GpuCreatePartitionJobProperties extends ClusterJobProperties {
 }
 
 /**
- * Properties for switching GPU mode between DDA and GPU-P for different workload requirements.
+ * Properties for configuring the confidential computing mode for the GPUs in the cluster.
  */
-@added(Versions.v2026_05_01_preview)
-model GpuSwitchModeJobProperties extends ClusterJobProperties {
+@added(Versions.v2027_01_15_preview)
+model ConfigureGpuConfidentialComputeModeClusterJobProperties
+  extends ClusterJobProperties {
   /** ClusterJob Type to support polymorphic resource. */
-  jobType: HciJobType.GpuSwitchMode;
+  jobType: HciJobType.ConfigureGpuConfidentialComputeMode;
 
   /**
-   * Desired GPU mode to switch to.
+   * Desired confidential computing mode to set for the GPUs in the cluster.
    */
-  mode: GpuMode;
+  mode: ConfidentialComputingMode;
 }
 
 /**
  * GPU modes supported.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_01)
 union GpuMode {
   string,
 
@@ -9076,13 +9838,13 @@ union GpuMode {
  * List of GPUs in Edge Machine.
  */
 #suppress "@azure-tools/typespec-azure-core/casing-style" "model nomenclature"
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_01)
 model GpuList is Azure.Core.Page<EdgeMachineGpu>;
 
 /**
  * GPU resource properties
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_01)
 model EdgeMachineGpuProperties {
   /**
    * The provisioning state of the GPU.
@@ -9131,6 +9893,13 @@ model EdgeMachineGpuProperties {
    */
   @visibility(Lifecycle.Read)
   partitionable?: boolean;
+
+  /**
+   * The confidential computing status of the GPU. Reports Unsupported when the GPU does not support confidential computing, otherwise the mode the GPU is currently in.
+   */
+  @added(Versions.v2027_01_15_preview)
+  @visibility(Lifecycle.Read)
+  confidentialComputingModeStatus?: ConfidentialComputingModeStatus;
 
   /**
    * This is the host driver for the host on which GPU is assigned, only for DDA
@@ -9184,7 +9953,7 @@ model EdgeMachineGpuProperties {
 /**
  * GPU Vendor Type supported.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_01)
 union GpuVendorType {
   string,
 
@@ -9201,7 +9970,7 @@ union GpuVendorType {
 /**
  * Represents the details of a workload.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_01)
 model WorkloadDetails {
   /**
    * workload Id to which GPU is assigned.
@@ -9237,7 +10006,7 @@ model WorkloadDetails {
 /**
  * Represents the details of the GPU specifically in DDA mode.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_01)
 model DdaDetails {
   /**
    * It is a resource pool on each server containing the clustered GPU resources.
@@ -9255,7 +10024,7 @@ model DdaDetails {
 /**
  * Represents the details of the GPU specifically in GPU-P mode.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_01)
 model GpuPartitionDetails {
   /**
    * The name used by Hyper-V commandlets for GPU partitioning
@@ -9327,7 +10096,7 @@ model GpuPartitionDetails {
 /**
  * Represents the GPU partition details
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_01)
 model PartitionDetails {
   /**
    * Unique identifier for the partition
@@ -9371,7 +10140,7 @@ model PartitionDetails {
 /**
  *EdgeMachine GPU Job properties
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_01)
 @discriminator("jobType")
 model EdgeMachineGpuJobProperties {
   /**
@@ -9437,7 +10206,7 @@ model EdgeMachineGpuJobProperties {
 /**
  * GPU Job Type supported for Edge Machine GPU operations.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_01)
 union EdgeMachineGpuJobType {
   string,
 
@@ -9447,25 +10216,67 @@ union EdgeMachineGpuJobType {
   CreatePartition: "CreatePartition",
 
   /**
-   * Switch GPU mode between DDA and GPU-P for different workload requirements.
+   * Configure the confidential computing mode on the GPU.
    */
-  SwitchMode: "SwitchMode",
+  @added(Versions.v2027_01_15_preview)
+  ConfigureConfidentialComputeMode: "ConfigureConfidentialComputeMode",
+}
+
+/**
+ * Confidential computing modes supported on a GPU.
+ */
+@added(Versions.v2027_01_15_preview)
+union ConfidentialComputingMode {
+  string,
 
   /**
-   * Assign GPU partition to a specific workload or virtual machine.
+   * Confidential computing is disabled on the GPU.
    */
-  AssignPartition: "AssignPartition",
+  Off: "Off",
 
   /**
-   * Remove GPU partition and free up resources for other workloads.
+   * Confidential computing is enabled on the GPU in developer tools mode, which permits debugging and profiling tools that are blocked when confidential computing is fully enabled.
    */
-  RemovePartition: "RemovePartition",
+  DevTools: "DevTools",
+
+  /**
+   * Confidential computing is enabled on the GPU.
+   */
+  On: "On",
+}
+
+/**
+ * Confidential computing status of a GPU, reporting either that the GPU cannot support confidential computing or the mode it is currently in.
+ */
+@added(Versions.v2027_01_15_preview)
+union ConfidentialComputingModeStatus {
+  string,
+
+  /**
+   * The GPU does not support confidential computing.
+   */
+  Unsupported: "Unsupported",
+
+  /**
+   * Confidential computing is disabled on the GPU.
+   */
+  Off: "Off",
+
+  /**
+   * Confidential computing is enabled on the GPU in developer tools mode, which permits debugging and profiling tools that are blocked when confidential computing is fully enabled.
+   */
+  DevTools: "DevTools",
+
+  /**
+   * Confidential computing is enabled on the GPU.
+   */
+  On: "On",
 }
 
 /**
  * Properties for creating GPU partitions for virtualization and workload isolation.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_01)
 model CreatePartitionGpuJobProperties extends EdgeMachineGpuJobProperties {
   /**
    * Type of GPU job to be performed.
@@ -9479,57 +10290,26 @@ model CreatePartitionGpuJobProperties extends EdgeMachineGpuJobProperties {
 }
 
 /**
- * Properties for switching GPU mode between DDA and GPU-P for different workload requirements.
+ * Properties for configuring the confidential computing mode on the GPU.
  */
-@added(Versions.v2026_05_01_preview)
-model SwitchModeGpuJobProperties extends EdgeMachineGpuJobProperties {
+@added(Versions.v2027_01_15_preview)
+model ConfigureConfidentialComputeModeGpuJobProperties
+  extends EdgeMachineGpuJobProperties {
   /**
    * Type of GPU job to be performed.
    */
-  jobType: EdgeMachineGpuJobType.SwitchMode;
+  jobType: EdgeMachineGpuJobType.ConfigureConfidentialComputeMode;
 
   /**
-   * Desired GPU mode to switch to.
+   * Desired confidential computing mode to set on the GPU.
    */
-  mode: GpuMode;
-}
-
-/**
- * Properties for assigning GPU partition to a specific workload or virtual machine.
- */
-@added(Versions.v2026_05_01_preview)
-model AssignPartitionGpuJobProperties extends EdgeMachineGpuJobProperties {
-  /**
-   * Type of GPU job to be performed.
-   */
-  jobType: EdgeMachineGpuJobType.AssignPartition;
-
-  /**
-   * Virtual machine ID to which the GPU partition is assigned.
-   */
-  vmId: string;
-}
-
-/**
- * Properties for removing GPU partition and freeing up resources for other workloads.
- */
-@added(Versions.v2026_05_01_preview)
-model RemovePartitionGpuJobProperties extends EdgeMachineGpuJobProperties {
-  /**
-   * Type of GPU job to be performed.
-   */
-  jobType: EdgeMachineGpuJobType.RemovePartition;
-
-  /**
-   * Virtual machine ID from which the GPU partition is removed.
-   */
-  vmId: string;
+  mode: ConfidentialComputingMode;
 }
 
 /**
  * Details of vm connect job.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_15_preview)
 model VmConnectJobDetails {
   /** Name of the VM. */
   vmName: string;
@@ -9542,7 +10322,7 @@ model VmConnectJobDetails {
 }
 
 /** Properties for enabling VM Connect. */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_15_preview)
 model VmConnectProvisionJobProperties extends ClusterJobProperties {
   /** ClusterJob Type to support polymorphic resource. */
   jobType: HciJobType.VmConnectProvision;
@@ -9553,7 +10333,7 @@ model VmConnectProvisionJobProperties extends ClusterJobProperties {
 }
 
 /** Properties for disabling VM Connect. */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2027_01_15_preview)
 model VmConnectRemoveJobProperties extends ClusterJobProperties {
   /** ClusterJob Type to support polymorphic resource. */
   jobType: HciJobType.VmConnectRemove;
@@ -9566,7 +10346,7 @@ model VmConnectRemoveJobProperties extends ClusterJobProperties {
 /**
  * Properties of the Network Adapter resource.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineNetworkAdapterProperties {
   /** The authoritative desired configuration for this specific interface. */
   networkConfiguration?: NetworkAdapterConfiguration;
@@ -9583,7 +10363,7 @@ model EdgeMachineNetworkAdapterProperties {
 /**
  * Network adapter configuration.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model NetworkAdapterConfiguration {
   /** Adapter name. */
   adapterName?: string;
@@ -9618,7 +10398,7 @@ model NetworkAdapterConfiguration {
 /**
  * Reported properties of a network adapter.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model NetworkAdapterReportedProperties {
   /** Adapter name. */
   adapterName?: string;
@@ -9715,7 +10495,7 @@ model NetworkAdapterReportedProperties {
 /**
  * Type of network interface.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union NetworkInterfaceType {
   string,
 
@@ -9729,7 +10509,7 @@ union NetworkInterfaceType {
 /**
  * Current state of the interface.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union InterfaceState {
   string,
 
@@ -9743,7 +10523,7 @@ union InterfaceState {
 /**
  * IP configuration type.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union IpInterfaceType {
   string,
 
@@ -9757,7 +10537,7 @@ union IpInterfaceType {
 /**
  * The observed state of network adapters.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model NetworkAdapterStatus {
   /** Network adapter provisioning error code. */
   @visibility(Lifecycle.Read)
@@ -9775,7 +10555,7 @@ model NetworkAdapterStatus {
 /**
  * Network adapter provisioning status.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model NetworkAdapterProvisioningStatus {
   /** The ID of the operation performed on the network adapter. */
   @visibility(Lifecycle.Read)
@@ -9791,7 +10571,7 @@ model NetworkAdapterProvisioningStatus {
 /**
  * WiFi configuration desired properties.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model WifiConfigurationDesiredProperties {
   /** WiFi SSID. */
   ssid?: string;
@@ -9812,7 +10592,7 @@ model WifiConfigurationDesiredProperties {
 /**
  * WiFi secret reference for storing credentials.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model WifiSecret {
   /** Name of the secret. */
   secretName?: string;
@@ -9827,7 +10607,7 @@ model WifiSecret {
 /**
  * Type of WiFi secret.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union WifiSecretType {
   string,
 
@@ -9844,7 +10624,7 @@ union WifiSecretType {
 /**
  * WiFi configuration reported properties.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model WifiConfigurationReportedProperties {
   /** WiFi SSID. */
   ssid?: string;
@@ -9874,7 +10654,7 @@ model WifiConfigurationReportedProperties {
 /**
  * WiFi connection state.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union ConnectionState {
   string,
 
@@ -9900,7 +10680,7 @@ union ConnectionState {
 /**
  * WiFi authentication type.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union AuthenticationType {
   string,
 
@@ -9923,7 +10703,7 @@ union AuthenticationType {
 /**
  * EAP authentication method.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union EAPMethod {
   string,
 
@@ -9943,7 +10723,7 @@ union EAPMethod {
 /**
  * Status of network adapter operation.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union NetworkAdapterOperationStatus {
   string,
 
@@ -9960,7 +10740,7 @@ union NetworkAdapterOperationStatus {
 /**
  * Properties of the Network Adapter Job.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 @discriminator("jobType")
 model EdgeMachineNetworkAdapterJobProperties {
   /** Type of operation. */
@@ -10002,7 +10782,7 @@ model EdgeMachineNetworkAdapterJobProperties {
 /**
  * Type of network adapter job operation.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union NetworkAdapterJobType {
   string,
 
@@ -10019,7 +10799,7 @@ union NetworkAdapterJobType {
 /**
  * Properties for applying network adapter configuration.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model ApplyConfigurationNetworkAdapterJobProperties
   extends EdgeMachineNetworkAdapterJobProperties {
   /** Job type. */
@@ -10032,7 +10812,7 @@ model ApplyConfigurationNetworkAdapterJobProperties
 /**
  * Properties for force push of network adapter configuration.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model ForcePushNetworkAdapterJobProperties
   extends EdgeMachineNetworkAdapterJobProperties {
   /** Job type. */
@@ -10042,7 +10822,7 @@ model ForcePushNetworkAdapterJobProperties
 /**
  * Properties for resolving network adapter configuration drift.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model SyncConfigurationNetworkAdapterJobProperties
   extends EdgeMachineNetworkAdapterJobProperties {
   /** Job type. */
@@ -10056,7 +10836,7 @@ model SyncConfigurationNetworkAdapterJobProperties
 /**
  * Reported properties for Network Adapter Job.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model NetworkAdapterJobReportedProperties {
   /**
    * The percentage of the job that is complete.
@@ -10076,7 +10856,7 @@ model NetworkAdapterJobReportedProperties {
 /**
  * The action plan deployment status for Network Adapter Job.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model NetworkAdapterActionStatus {
   /** Status of ECE action Network Adapter Job. */
   @visibility(Lifecycle.Read)
@@ -10091,7 +10871,7 @@ model NetworkAdapterActionStatus {
 /**
  * The Step of Network Adapter Job.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model NetworkAdapterDeploymentStep {
   /** Name of step. */
   @visibility(Lifecycle.Read)
@@ -10132,9 +10912,55 @@ model NetworkAdapterDeploymentStep {
 ////////////////////////////////////////////////////////////////
 
 /**
+ * Read-only properties of a storage pool on an Edge Machine.
+ */
+@added(Versions.v2027_01_15_preview)
+model EdgeMachineStoragePoolProperties {
+  /** Type of the storage pool reported by the device. */
+  @visibility(Lifecycle.Read)
+  poolType?: EdgeMachineStoragePoolType;
+
+  /** Actual state of the storage pool reported by the device. */
+  @visibility(Lifecycle.Read)
+  reportedProperties?: EdgeMachineStoragePoolReportedProperties;
+
+  /** Provisioning state of the storage pool resource. */
+  @visibility(Lifecycle.Read)
+  provisioningState?: ProvisioningState;
+}
+
+/** Actual state of a storage pool reported by the device. */
+@added(Versions.v2027_01_15_preview)
+model EdgeMachineStoragePoolReportedProperties {
+  /** OS-level pool name, which is the volume group name on Linux. This may differ from the ARM resource name. */
+  @visibility(Lifecycle.Read)
+  name?: string;
+
+  /** Total pool capacity in bytes, equal to the sum of member physical volume sizes on Linux. */
+  @visibility(Lifecycle.Read)
+  sizeInBytes?: int64;
+
+  /** Capacity not yet allocated to any volume, in bytes. This is the free space in the volume group on Linux and is used by the resource provider to validate volume creation. */
+  @visibility(Lifecycle.Read)
+  availableSizeInBytes?: int64;
+}
+
+/** Storage pool technologies for Edge Machines. */
+@added(Versions.v2027_01_15_preview)
+union EdgeMachineStoragePoolType {
+  string,
+
+  /** Logical Volume Manager storage pool. */
+  LVM: "LVM",
+
+  /** Storage Spaces storage pool. */
+  StorageSpaces: "StorageSpaces",
+}
+
+/**
  * Properties of a disk.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineDiskProperties {
   /** The authoritative desired configuration for this disk. */
   diskConfiguration?: DiskConfiguration;
@@ -10151,7 +10977,7 @@ model EdgeMachineDiskProperties {
 /**
  * Desired configuration for a disk.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model DiskConfiguration {
   /** List of desired volumes on this disk. */
   @identifiers(#["path"])
@@ -10161,7 +10987,7 @@ model DiskConfiguration {
 /**
  * Configuration for a volume on a disk.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model DiskVolumeConfiguration {
   /** Size of the volume in bytes. */
   sizeInBytes: string;
@@ -10176,7 +11002,7 @@ model DiskVolumeConfiguration {
 /**
  * File system types supported for volumes.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union DiskFileSystemType {
   string,
 
@@ -10205,7 +11031,7 @@ union DiskFileSystemType {
 /**
  * The actual state of the disk as reported by the device.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model DiskReportedProperties {
   /** The actual disk name as reported by the OS. */
   @visibility(Lifecycle.Read)
@@ -10235,6 +11061,11 @@ model DiskReportedProperties {
   @visibility(Lifecycle.Read)
   sizeInBytes?: string;
 
+  /** Storage type of the disk. */
+  @added(Versions.v2026_10_01)
+  @visibility(Lifecycle.Read)
+  storageType?: DiskStorageType;
+
   /** Type of the disk. */
   @visibility(Lifecycle.Read)
   diskType?: DiskType;
@@ -10260,7 +11091,7 @@ model DiskReportedProperties {
 /**
  * Type of disk.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union DiskType {
   string,
 
@@ -10290,9 +11121,23 @@ union DiskType {
 }
 
 /**
+ * Storage type of the disk.
+ */
+@added(Versions.v2026_10_01)
+union DiskStorageType {
+  string,
+
+  /** SAN storage. */
+  SAN: "SAN",
+
+  /** Storage Spaces Direct storage. */
+  S2D: "S2D",
+}
+
+/**
  * State of the disk.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union DiskState {
   string,
 
@@ -10315,7 +11160,7 @@ union DiskState {
 /**
  * Reported properties of a volume on the disk.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model DiskVolumeReportedProperties {
   /** Size of the volume in bytes. */
   @visibility(Lifecycle.Read)
@@ -10361,7 +11206,7 @@ model DiskVolumeReportedProperties {
 /**
  * Properties of a volume.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineVolumeProperties {
   /** Desired configuration for this volume. */
   volumeConfiguration?: VolumeConfiguration;
@@ -10378,7 +11223,7 @@ model EdgeMachineVolumeProperties {
 /**
  * Desired configuration for a volume. Reserved for future use.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model VolumeConfiguration {
   /** Reserved for future volume configuration options. */
   reserved?: string;
@@ -10387,7 +11232,7 @@ model VolumeConfiguration {
 /**
  * The actual state of the volume as reported by the device.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model VolumeReportedProperties {
   /** Unique identifier for the partition. */
   @visibility(Lifecycle.Read)
@@ -10429,7 +11274,7 @@ model VolumeReportedProperties {
 /**
  * Base properties shared by all disk job types.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineDiskJobBaseProperties {
   /** Deployment mode to trigger job. */
   deploymentMode?: DeploymentMode;
@@ -10466,7 +11311,7 @@ model EdgeMachineDiskJobBaseProperties {
 /**
  * Disk Job properties.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 @discriminator("jobType")
 model EdgeMachineDiskJobProperties {
   /** Job Type to support polymorphic resource. */
@@ -10479,7 +11324,7 @@ model EdgeMachineDiskJobProperties {
 /**
  * Job Type supported for disk operations.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union DiskJobType {
   string,
 
@@ -10493,7 +11338,7 @@ union DiskJobType {
 /**
  * Reported properties of a disk job.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model DiskJobReportedProperties {
   /** Percentage of job completion. */
   @visibility(Lifecycle.Read)
@@ -10511,7 +11356,7 @@ model DiskJobReportedProperties {
 /**
  * The action plan deployment status for Disk Job.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model DiskActionStatus {
   /** Status of ECE action Disk Job. */
   @visibility(Lifecycle.Read)
@@ -10526,7 +11371,7 @@ model DiskActionStatus {
 /**
  * The Step of Disk Job.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model DiskDeploymentStep {
   /** Name of step. */
   @visibility(Lifecycle.Read)
@@ -10565,7 +11410,7 @@ model DiskDeploymentStep {
 /**
  * Properties for creating a volume on a disk.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model CreateVolumeJobProperties extends EdgeMachineDiskJobProperties {
   /** Job type. */
   jobType: DiskJobType.CreateVolume;
@@ -10588,7 +11433,7 @@ model CreateVolumeJobProperties extends EdgeMachineDiskJobProperties {
 /**
  * Properties for deleting a volume from a disk.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model DeleteVolumeJobProperties extends EdgeMachineDiskPrivilegedJobProperties {
   /** Job type. */
   jobType: PrivilegedJobType.DeleteVolume;
@@ -10603,7 +11448,7 @@ model DeleteVolumeJobProperties extends EdgeMachineDiskPrivilegedJobProperties {
 /**
  * Properties for resolving configuration drift.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model SyncConfigurationJobProperties extends EdgeMachineDiskJobProperties {
   /** Job type. */
   jobType: DiskJobType.SyncConfiguration;
@@ -10616,7 +11461,7 @@ model SyncConfigurationJobProperties extends EdgeMachineDiskJobProperties {
 /**
  * Strategy for resolving configuration drift.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union ResolutionStrategy {
   string,
 
@@ -10630,7 +11475,7 @@ union ResolutionStrategy {
 /**
  * Describes a single drift discrepancy between desired and reported state.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model DriftDetail {
   /** The type of drift detected. */
   @visibility(Lifecycle.Read)
@@ -10652,7 +11497,7 @@ model DriftDetail {
 /**
  * Type of drift detected.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union DriftType {
   string,
 
@@ -10673,7 +11518,7 @@ union DriftType {
 /**
  * Disk Privileged Job properties.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 @discriminator("jobType")
 model EdgeMachineDiskPrivilegedJobProperties {
   /** Privileged Job Type to support polymorphic resource. */
@@ -10686,7 +11531,7 @@ model EdgeMachineDiskPrivilegedJobProperties {
 /**
  * Job Type supported for disk privileged operations.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 union PrivilegedJobType {
   string,
 
@@ -10697,6 +11542,1977 @@ union PrivilegedJobType {
 /**
  * List of Disk Privileged Job resources.
  */
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01)
 model EdgeMachineDiskPrivilegedJobListResult
   is Azure.Core.Page<EdgeMachineDiskPrivilegedJob>;
+
+////////////////////////////////////////////////////////////////
+////// EdgeMachineSecuritySettings Models /////////////////////
+////////////////////////////////////////////////////////////////
+
+/**
+ * Properties of an Edge Machine Security Settings resource.
+ */
+@added(Versions.v2026_10_01)
+model EdgeMachineSecurityProperties {
+  /**
+   * The provisioning state of the resource.
+   */
+  @visibility(Lifecycle.Read)
+  provisioningState?: ProvisioningState;
+
+  /**
+   * Compliance status values synchronized from Guest Configuration.
+   */
+  @visibility(Lifecycle.Read)
+  securityComplianceStatus?: EdgeMachineSecurityComplianceStatus;
+
+  /**
+   * First synchronization timestamp in UTC.
+   */
+  @visibility(Lifecycle.Read)
+  registrationTimestamp?: utcDateTime;
+
+  /**
+   * Most recent synchronization timestamp in UTC.
+   */
+  @visibility(Lifecycle.Read)
+  lastSyncTimestamp?: utcDateTime;
+}
+
+/**
+ * Compliance status payload for edge machine security settings.
+ */
+@added(Versions.v2026_10_01)
+model EdgeMachineSecurityComplianceStatus {
+  /**
+   * FIPS compliance status.
+   */
+  @visibility(Lifecycle.Read)
+  fipsStatus?: ComplianceStatus;
+
+  /**
+   * Secure Boot compliance status.
+   */
+  @visibility(Lifecycle.Read)
+  secureBootStatus?: ComplianceStatus;
+
+  /**
+   * Encryption at rest compliance status.
+   */
+  @visibility(Lifecycle.Read)
+  encryptionAtRestStatus?: ComplianceStatus;
+
+  /**
+   * SELinux policy compliance status.
+   */
+  @visibility(Lifecycle.Read)
+  seLinuxPolicyStatus?: ComplianceStatus;
+
+  /**
+   * Security baseline compliance status.
+   */
+  @visibility(Lifecycle.Read)
+  securityBaselineStatus?: ComplianceStatus;
+}
+
+////////////////////////////////////////////////////////////////
+////////// Local Availability Zone Config Job Models ///////////
+////////////////////////////////////////////////////////////////
+
+/** A single local availability zone entry containing the list of nodes belonging to it. */
+@added(Versions.v2027_01_01)
+model LocalAvailabilityZoneEntry {
+  /** List of node names assigned to this local availability zone. All cluster nodes must appear exactly once across all zone entries. */
+  nodes: string[];
+}
+
+/** Configuration for local availability zones, including the naming prefix and zone-to-node mappings. */
+@added(Versions.v2027_01_01)
+model LocalAvailabilityZoneConfiguration {
+  /** Naming prefix used to generate local availability zone names (Prefix1..PrefixN). */
+  @pattern("^[a-zA-Z0-9-]{1,8}$")
+  prefix: string;
+
+  /** Array of zone-to-node mappings. Each entry specifies the nodes belonging to one local availability zone. Maximum 8 zones allowed. Each zone must contain at least one node. Every cluster node must be assigned to exactly one zone. */
+  @minItems(1)
+  @maxItems(8)
+  @Azure.ResourceManager.identifiers(#[])
+  zones: LocalAvailabilityZoneEntry[];
+}
+
+/** Properties for configuring local availability zones in the cluster. */
+@added(Versions.v2027_01_01)
+model HciConfigureLocalAvailabilityZoneJobProperties
+  extends ClusterJobProperties {
+  /** ClusterJob Type to support polymorphic resource. */
+  jobType: HciJobType.ConfigureLocalAvailabilityZone;
+
+  /** Configuration for local availability zones including naming prefix and zone-to-node mappings. */
+  localAvailabilityZoneConfiguration: LocalAvailabilityZoneConfiguration;
+}
+
+////////////////////////////////////////////////////////////////
+//////////////// Cluster Volume Models //////////////////////////
+////////////////////////////////////////////////////////////////
+
+/** Properties of a cluster volume. */
+@added(Versions.v2027_01_15_preview)
+model ClusterVolumeProperties {
+  /** The authoritative desired configuration for the cluster volume. Contains only the properties that can be set by the caller. */
+  configuration?: ClusterVolumeConfiguration;
+
+  /** The actual state of the cluster volume as reported by the cluster. */
+  @visibility(Lifecycle.Read)
+  reportedProperties?: ClusterVolumeReportedProperties;
+
+  /** Provisioning state of the cluster volume resource. */
+  @visibility(Lifecycle.Read)
+  provisioningState?: ProvisioningState;
+}
+
+/** The writable configuration for a cluster volume. */
+@added(Versions.v2027_01_15_preview)
+model ClusterVolumeConfiguration {
+  /** Placement mode for the volume. */
+  placementMode?: ClusterVolumePlacementMode;
+}
+
+/** Properties of the cluster volume job. */
+@added(Versions.v2027_01_15_preview)
+@discriminator("jobType")
+model ClusterVolumeJobProperties {
+  /** Type of operation. */
+  @visibility(Lifecycle.Create, Lifecycle.Read)
+  jobType: ClusterVolumeJobType;
+
+  /** Deployment mode to trigger the job. */
+  deploymentMode?: DeploymentMode;
+
+  /** Provisioning state of the job. */
+  @visibility(Lifecycle.Read)
+  provisioningState?: ProvisioningState;
+
+  /** Unique, immutable job identifier. */
+  @visibility(Lifecycle.Read)
+  jobId?: string;
+
+  /** The UTC date and time at which the job started. */
+  @visibility(Lifecycle.Read)
+  startTimeUtc?: utcDateTime;
+
+  /** The UTC date and time at which the job completed. */
+  @visibility(Lifecycle.Read)
+  endTimeUtc?: utcDateTime;
+
+  /** Status of the cluster volume job. */
+  @visibility(Lifecycle.Read)
+  status?: JobStatus;
+
+  /** Error details if the job failed. */
+  @visibility(Lifecycle.Read)
+  error?: Azure.ResourceManager.Foundations.ErrorDetail;
+
+  /** Reported properties for the cluster volume job. */
+  @visibility(Lifecycle.Read)
+  reportedProperties?: ClusterVolumeJobReportedProperties;
+}
+
+/** Type of cluster volume job operation. */
+@added(Versions.v2027_01_15_preview)
+union ClusterVolumeJobType {
+  string,
+
+  /** Job to apply the desired configuration to the cluster volume. */
+  ApplyVolumeConfiguration: "ApplyVolumeConfiguration",
+}
+
+/** Properties for applying the desired configuration to the cluster volume. */
+@added(Versions.v2027_01_15_preview)
+model ApplyVolumeConfigurationClusterVolumeJobProperties
+  extends ClusterVolumeJobProperties {
+  /** Job type. */
+  @visibility(Lifecycle.Create, Lifecycle.Read)
+  jobType: ClusterVolumeJobType.ApplyVolumeConfiguration;
+
+  /** The desired cluster volume configuration to apply. */
+  targetConfiguration: ClusterVolumeConfiguration;
+}
+
+/** Reported properties for the cluster volume job. */
+@added(Versions.v2027_01_15_preview)
+model ClusterVolumeJobReportedProperties {
+  /** The percentage of the job that is complete. */
+  @visibility(Lifecycle.Read)
+  percentComplete?: int32;
+
+  /** Deployment status reported by the device for the cluster volume job. */
+  @visibility(Lifecycle.Read)
+  deploymentStatus?: EceActionStatus;
+}
+
+/** The actual state of the cluster volume as reported by the cluster. */
+@added(Versions.v2027_01_15_preview)
+model ClusterVolumeReportedProperties {
+  /** Volume GUID. Primary identifier for the cluster volume. */
+  @visibility(Lifecycle.Read)
+  id?: string;
+
+  /** User-visible volume label. */
+  @visibility(Lifecycle.Read)
+  name?: string;
+
+  /** Cluster volume mount path. This can be a CSV path or device path depending on the backing storage. */
+  @visibility(Lifecycle.Read)
+  path?: string;
+
+  /** Volume GUID. Primary identifier for the cluster volume. */
+  @visibility(Lifecycle.Read)
+  volumeId?: string;
+
+  /** Cluster resource GUID for a PDR-backed volume when applicable. */
+  @visibility(Lifecycle.Read)
+  clusterResourceId?: string;
+
+  /** Health roll-up reported by Windows Health Service. */
+  @visibility(Lifecycle.Read)
+  statusCategory?: ClusterVolumeStatusCategory;
+
+  /** Operational status codes for the volume. */
+  @visibility(Lifecycle.Read)
+  status?: int32[];
+
+  /** Total cluster volume size in bytes. */
+  @visibility(Lifecycle.Read)
+  sizeInBytes?: int64;
+
+  /** Free space in bytes. */
+  @visibility(Lifecycle.Read)
+  sizeRemainingInBytes?: int64;
+
+  /** Filesystem type (NTFS, ReFS, CSVFS_NTFS, CSVFS_ReFS). */
+  @visibility(Lifecycle.Read)
+  fileSystem?: string;
+
+  /** Volume resiliency type. */
+  @visibility(Lifecycle.Read)
+  resiliency?: ClusterVolumeResiliency;
+
+  /** Dominant media type for the volume. */
+  @visibility(Lifecycle.Read)
+  media?: ClusterVolumeMediaType;
+
+  /** Fault domain level for placement. */
+  @visibility(Lifecycle.Read)
+  faultDomainAwareness?: ClusterVolumeFaultDomainAwareness;
+
+  /** Provisioning mode for the volume. */
+  @visibility(Lifecycle.Read)
+  provisioningType?: ClusterVolumeProvisioningType;
+
+  /** Placement mode for the volume. */
+  @visibility(Lifecycle.Read)
+  placementMode?: ClusterVolumePlacementMode;
+
+  /** Name of the containing storage pool. */
+  @visibility(Lifecycle.Read)
+  storagePoolName?: string;
+
+  /** Current owner node for the cluster volume when applicable. */
+  @visibility(Lifecycle.Read)
+  server?: string;
+
+  /** Whether data deduplication is enabled. */
+  @visibility(Lifecycle.Read)
+  isDedupEnabled?: boolean;
+
+  /** Whether BitLocker encryption is enabled. */
+  @visibility(Lifecycle.Read)
+  isEncrypted?: boolean;
+
+  /** Whether ReFS integrity streams are enabled. */
+  @visibility(Lifecycle.Read)
+  isIntegrityEnabled?: boolean;
+}
+
+/** Health roll-up status category for a cluster volume. */
+@added(Versions.v2027_01_15_preview)
+union ClusterVolumeStatusCategory {
+  string,
+
+  /** Volume is healthy. */
+  Healthy: "Healthy",
+
+  /** Volume has a warning. */
+  Warning: "Warning",
+
+  /** Volume is unhealthy. */
+  Unhealthy: "Unhealthy",
+
+  /** Volume is missing. */
+  Missing: "Missing",
+
+  /** Other status. */
+  Others: "Others",
+}
+
+/** Volume resiliency type. */
+@added(Versions.v2027_01_15_preview)
+union ClusterVolumeResiliency {
+  string,
+
+  /** Unknown resiliency. */
+  Unknown: "Unknown",
+
+  /** Simple (no resiliency). */
+  Simple: "Simple",
+
+  /** Single parity. */
+  SingleParity: "SingleParity",
+
+  /** Dual parity. */
+  DualParity: "DualParity",
+
+  /** Two-way mirror. */
+  TwoWayMirror: "TwoWayMirror",
+
+  /** Three-way mirror. */
+  ThreeWayMirror: "ThreeWayMirror",
+
+  /** Mirror-accelerated parity (MRT). */
+  MRT: "MRT",
+}
+
+/** Dominant media type for a cluster volume. */
+@added(Versions.v2027_01_15_preview)
+union ClusterVolumeMediaType {
+  string,
+
+  /** Unknown media type. */
+  Unknown: "Unknown",
+
+  /** Hard disk drive. */
+  Disk: "Disk",
+
+  /** Solid-state drive. */
+  SSD: "SSD",
+
+  /** Journal device. */
+  Journal: "Journal",
+
+  /** Storage-class memory. */
+  SCM: "SCM",
+}
+
+/** Fault domain awareness level for a cluster volume. */
+@added(Versions.v2027_01_15_preview)
+union ClusterVolumeFaultDomainAwareness {
+  string,
+
+  /** Unknown fault domain. */
+  Unknown: "Unknown",
+
+  /** Drive-level fault domain. */
+  Drive: "Drive",
+
+  /** Enclosure-level fault domain. */
+  Enclosure: "Enclosure",
+
+  /** Server-level fault domain. */
+  Server: "Server",
+
+  /** Chassis-level fault domain. */
+  Chassis: "Chassis",
+
+  /** Rack-level fault domain. */
+  Rack: "Rack",
+}
+
+/** Provisioning type for a cluster volume. */
+@added(Versions.v2027_01_15_preview)
+union ClusterVolumeProvisioningType {
+  string,
+
+  /** Thin provisioning. */
+  Thin: "Thin",
+
+  /** Fixed provisioning. */
+  Fixed: "Fixed",
+}
+
+/** Placement mode for a cluster volume. */
+@added(Versions.v2027_01_15_preview)
+union ClusterVolumePlacementMode {
+  string,
+
+  /** Infrastructure-managed placement. */
+  Infrastructure: "infrastructure",
+
+  /** Automatic placement. */
+  Auto: "auto",
+
+  /** Manual placement. */
+  Manual: "manual",
+
+  /** Reserved placement. */
+  Reserved: "reserved",
+}
+
+/** The desired proxy configuration captured in a network profile snapshot. */
+@added(Versions.v2027_01_15_preview)
+model ProxyConfigurationDetail {
+  /** Connection URI of the proxy server. Required when isEnabled is true. */
+  connectionUri?: string;
+
+  /** Port number of the proxy server. Required when isEnabled is true. */
+  port?: string;
+
+  /** List of addresses or patterns that should bypass the proxy. */
+  bypassList?: string[];
+
+  /** Whether the proxy should be active on the device. */
+  isEnabled?: boolean;
+}
+
+/** Properties of a proxy configuration resource. */
+@added(Versions.v2027_01_15_preview)
+model ProxyConfigurationProperties {
+  /**
+   * The intended proxy configuration as set from the cloud.
+   * Updated at Apply job creation time. Seeded from webProxy in
+   * TargetDeviceConfiguration when the EdgeMachine first reaches Purposed.
+   */
+  @visibility(Lifecycle.Read)
+  desiredConfiguration?: ProxyConfigurationDetail;
+
+  /** The actual proxy configuration last reported by the device via the RP data path. */
+  @visibility(Lifecycle.Read)
+  reportedConfiguration?: ProxyConfigurationReportedDetail;
+
+  /** Indicates whether desiredConfiguration and reportedConfiguration are in sync. */
+  @visibility(Lifecycle.Read)
+  configurationState?: ProxyConfigurationState;
+
+  /** Provisioning state of the proxy configuration resource. */
+  @visibility(Lifecycle.Read)
+  provisioningState?: ProvisioningState;
+}
+
+/**
+ * The actual proxy configuration as last reported by the device.
+ * Written by the RP data path; read-only for customers.
+ */
+@added(Versions.v2027_01_15_preview)
+model ProxyConfigurationReportedDetail {
+  /** Connection URI as reported by the device. */
+  @visibility(Lifecycle.Read)
+  connectionUri?: string;
+
+  /** Port number as reported by the device. */
+  @visibility(Lifecycle.Read)
+  port?: string;
+
+  /** Bypass list as reported by the device. */
+  @visibility(Lifecycle.Read)
+  bypassList?: string[];
+
+  /** Whether the proxy is currently active on the device, as reported. */
+  @visibility(Lifecycle.Read)
+  isEnabled?: boolean;
+
+  /** UTC timestamp of the last device report received by the RP. */
+  @visibility(Lifecycle.Read)
+  lastReportedTimestamp?: utcDateTime;
+}
+
+/** Indicates whether the desired and reported proxy configurations are in sync. */
+@added(Versions.v2027_01_15_preview)
+union ProxyConfigurationState {
+  string,
+
+  /** Desired and reported configurations match. */
+  InSync: "InSync",
+
+  /** Desired and reported configurations diverge. A Sync job must be submitted before a new Apply job is accepted. */
+  Drifted: "Drifted",
+}
+
+/**
+ * Base properties for a proxy configuration job.
+ */
+@added(Versions.v2027_01_15_preview)
+@discriminator("jobType")
+model ProxyConfigurationJobProperties {
+  /** Type of proxy configuration job. Determines the polymorphic subtype. */
+  @visibility(Lifecycle.Create, Lifecycle.Read)
+  jobType: ProxyConfigurationJobType;
+
+  /** Provisioning state of the proxy configuration job resource. */
+  @visibility(Lifecycle.Read)
+  provisioningState?: ProvisioningState;
+
+  /** Unique, immutable job identifier. */
+  @visibility(Lifecycle.Read)
+  jobId?: string;
+
+  /** UTC time at which the job started. */
+  @visibility(Lifecycle.Read)
+  startTimeUtc?: utcDateTime;
+
+  /** UTC time at which the job completed. */
+  @visibility(Lifecycle.Read)
+  endTimeUtc?: utcDateTime;
+
+  /** Status of the job. */
+  @visibility(Lifecycle.Read)
+  status?: JobStatus;
+
+  /** Error details. */
+  @visibility(Lifecycle.Read)
+  error?: Azure.ResourceManager.Foundations.ErrorDetail;
+}
+
+/**
+ * Type of proxy configuration job.
+ */
+@added(Versions.v2027_01_15_preview)
+union ProxyConfigurationJobType {
+  string,
+
+  /** Push a new proxy configuration to the device. Updates desiredConfiguration on the proxy resource at job creation time. Rejected if configurationState is Drifted or if a ConfigureNetworking, ProvisionOs, or DownloadOs EdgeMachine job is in-flight. */
+  Apply: "Apply",
+
+  /** Reconcile a configuration drift. Does not require a clean configurationState — this is the intended remediation path. Sub-typed by syncDirection. */
+  Sync: "Sync",
+}
+
+/**
+ * Properties for an Apply job that pushes a new proxy configuration to the device.
+ */
+@added(Versions.v2027_01_15_preview)
+model ApplyProxyConfigurationJobProperties
+  extends ProxyConfigurationJobProperties {
+  /** Type of proxy configuration job. */
+  jobType: ProxyConfigurationJobType.Apply;
+
+  /** Whether to enable or disable the proxy on the device. When false, the proxy is disabled on the device but connectionUri and port are preserved in desiredConfiguration. */
+  isEnabled: boolean;
+
+  /** Connection URI of the proxy server. Required when isEnabled is true. */
+  connectionUri?: string;
+
+  /** Port number of the proxy server. Required when isEnabled is true. */
+  port?: string;
+
+  /** List of addresses or patterns that should bypass the proxy. */
+  bypassList?: string[];
+}
+
+/**
+ * Properties for a Sync job that reconciles configuration drift.
+ */
+@added(Versions.v2027_01_15_preview)
+model SyncProxyConfigurationJobProperties
+  extends ProxyConfigurationJobProperties {
+  /** Type of proxy configuration job. */
+  jobType: ProxyConfigurationJobType.Sync;
+
+  /** Direction of the sync operation. */
+  syncDirection: ProxySyncDirection;
+}
+
+/**
+ * Direction of a proxy configuration sync operation.
+ */
+@added(Versions.v2027_01_15_preview)
+union ProxySyncDirection {
+  string,
+
+  /** Re-push the current desiredConfiguration to the device. Use to recover after a failed Apply or to override an unwanted local device change. */
+  SyncToDevice: "SyncToDevice",
+
+  /** Copy reportedConfiguration into desiredConfiguration. Use to acknowledge and canonicalize a locally-made change on the device, clearing the Drifted state. */
+  AcceptReported: "AcceptReported",
+}
+
+////////////////////////////////////////////////////////////////
+/////////// PRIVATE PREVIEW - Network Profile Models ///////////
+////////////////////////////////////////////////////////////////
+
+/**
+ * Network Profile properties. The resource is a service hydrated projection that merges the
+ * desired networking configuration of the cluster with the state observed on the nodes.
+ */
+@added(Versions.v2027_01_15_preview)
+model NetworkProfileProperties {
+  /**
+   * Lifecycle state of the network profile projection.
+   */
+  @visibility(Lifecycle.Read)
+  provisioningState?: ProvisioningState;
+
+  /**
+   * Last time the reconciled snapshot was refreshed across all sections.
+   */
+  @visibility(Lifecycle.Read)
+  lastSyncTimestamp?: utcDateTime;
+
+  /**
+   * Outcome of the last reconciliation pass.
+   */
+  @visibility(Lifecycle.Read)
+  lastSyncStatus?: NetworkProfileSyncStatus;
+
+  /**
+   * Reconciled cluster uniform networking snapshot. Contains only values that are identical on
+   * every node because Network ATC enforces network symmetry.
+   */
+  @visibility(Lifecycle.Read)
+  reportedProperties?: NetworkProfileReportedProperties;
+
+  /**
+   * Snapshot of the desired networking configuration captured from the deployment settings of the
+   * cluster together with the cluster wide proxy settings.
+   */
+  @visibility(Lifecycle.Read)
+  desiredSnapshot?: NetworkProfileDesiredSnapshot;
+}
+
+/**
+ * Network Profile properties reported by the cluster. Every value in this section is cluster
+ * uniform. Per node varying data such as NIC MAC and IP addresses, storage adapter IP addresses,
+ * and node heartbeat lives on the edgeDevices resource and is intentionally omitted here.
+ */
+@added(Versions.v2027_01_15_preview)
+model NetworkProfileReportedProperties {
+  /**
+   * Cluster identity, management IP and subnet, topology pattern, and live migration policy.
+   */
+  @visibility(Lifecycle.Read)
+  cluster?: NetworkProfileClusterIdentity;
+
+  /**
+   * Network ATC intents applied identically on every node.
+   */
+  @visibility(Lifecycle.Read)
+  @identifiers(#["name"])
+  intents?: NetworkProfileIntent[];
+
+  /**
+   * Management network adapter name, VLAN, and MAC address per management adapter.
+   */
+  @visibility(Lifecycle.Read)
+  @identifiers(#["nicName"])
+  managementNetworks?: NetworkProfileManagementNetwork[];
+
+  /**
+   * Storage VLAN and RDMA technology per storage adapter.
+   */
+  @visibility(Lifecycle.Read)
+  @identifiers(#["networkAdapterName"])
+  storageNetworks?: NetworkProfileStorageNetwork[];
+
+  /**
+   * Whether the storage adapters between nodes are connected without a switch.
+   */
+  @visibility(Lifecycle.Read)
+  storageConnectivitySwitchless?: boolean;
+
+  /**
+   * Whether automatic storage IP assignment is enabled across the cluster.
+   */
+  @visibility(Lifecycle.Read)
+  enableStorageAutoIp?: boolean;
+
+  /**
+   * Cluster wide infrastructure networking: subnet mask, gateway, DNS servers and zones, DHCP
+   * mode, and static IP pools.
+   */
+  @visibility(Lifecycle.Read)
+  infrastructureNetwork?: NetworkProfileInfrastructureNetwork;
+
+  /**
+   * Fleet wide Arc gateway connectivity policy.
+   */
+  @visibility(Lifecycle.Read)
+  arcGateway?: NetworkProfileArcGateway;
+}
+
+/**
+ * Cluster identity values that are identical regardless of which node reports them.
+ */
+@added(Versions.v2027_01_15_preview)
+model NetworkProfileClusterIdentity {
+  /**
+   * Cluster name.
+   */
+  clusterName?: string;
+
+  /**
+   * Cluster management IP address.
+   */
+  clusterIpAddress?: string;
+
+  /**
+   * Name of the Network ATC intent that carries the cluster IP.
+   */
+  clusterIpIntentName?: string;
+
+  /**
+   * Management subnet expressed in CIDR notation.
+   */
+  subnet?: string;
+
+  /**
+   * Cluster topology pattern, for example Standard or HyperConverged.
+   */
+  clusterPattern?: string;
+
+  /**
+   * Live migration policy configured at cluster scope.
+   */
+  liveMigrationPolicy?: NetworkProfileLiveMigrationPolicy;
+}
+
+/**
+ * Live migration policy configured at cluster scope and applied uniformly to every node.
+ */
+@added(Versions.v2027_01_15_preview)
+model NetworkProfileLiveMigrationPolicy {
+  /**
+   * Whether the network used for virtual machine live migration is selected automatically.
+   */
+  autoSelectMigrationNetwork?: boolean;
+
+  /**
+   * Whether the performance option used for virtual machine live migration is selected
+   * automatically.
+   */
+  autoSelectVmMigrationPerformance?: boolean;
+
+  /**
+   * Maximum number of simultaneous virtual machine live migrations allowed on the cluster.
+   */
+  maxVmMigration?: int32;
+
+  /**
+   * Performance option used for virtual machine live migration, for example SMB or Compression.
+   */
+  vmMigrationPerformance?: string;
+
+  /**
+   * Maximum bandwidth available for SMB live migration traffic.
+   */
+  maxSmbMigrationBandwidth?: string;
+}
+
+/**
+ * A Network ATC intent applied identically on every node of the cluster.
+ */
+@added(Versions.v2027_01_15_preview)
+model NetworkProfileIntent {
+  /**
+   * Name of the network intent, for example Management_Compute or Storage.
+   */
+  name?: string;
+
+  /**
+   * Network traffic types carried by the intent.
+   */
+  trafficType?: NetworkProfileTrafficType[];
+
+  /**
+   * Names of the physical adapters bound to the intent.
+   */
+  memberAdapters?: string[];
+
+  /**
+   * Whether the intent carries management traffic.
+   */
+  isManagementType?: boolean;
+
+  /**
+   * Whether the intent carries compute traffic.
+   */
+  isComputeType?: boolean;
+
+  /**
+   * Whether the intent carries storage traffic.
+   */
+  isStorageType?: boolean;
+
+  /**
+   * Whether adapter property overrides apply to the intent.
+   */
+  overrideAdapterProperty?: boolean;
+
+  /**
+   * Adapter property overrides applied to the intent. Not set when the intent is not overridden.
+   */
+  adapterPropertyOverrides?: DeploymentSettingAdapterPropertyOverrides;
+
+  /**
+   * Whether QoS policy overrides apply to the intent.
+   */
+  overrideQosPolicy?: boolean;
+
+  /**
+   * QoS policy overrides applied to the intent. Not set when the intent is not overridden.
+   */
+  qosPolicyOverrides?: QosPolicyOverrides;
+
+  /**
+   * Whether virtual switch configuration overrides apply to the intent.
+   */
+  overrideVirtualSwitchConfiguration?: boolean;
+
+  /**
+   * Virtual switch configuration overrides applied to the intent. Not set when the intent is not
+   * overridden.
+   */
+  virtualSwitchConfigurationOverrides?: DeploymentSettingVirtualSwitchConfigurationOverrides;
+}
+
+/**
+ * Management network adapter details reported by the cluster.
+ */
+@added(Versions.v2027_01_15_preview)
+model NetworkProfileManagementNetwork {
+  /**
+   * Name of the management network adapter.
+   */
+  nicName?: string;
+
+  /**
+   * ID specified for the management VLAN.
+   */
+  vlanId?: string;
+
+  /**
+   * MAC address of the management network adapter.
+   */
+  macAddress?: string;
+}
+
+/**
+ * Storage network details reported by the cluster. Per adapter storage IP addresses differ per
+ * node and live on the edgeDevices resource.
+ */
+@added(Versions.v2027_01_15_preview)
+model NetworkProfileStorageNetwork {
+  /**
+   * Name of the storage network adapter bound to the storage network, for example SMB1.
+   */
+  networkAdapterName?: string;
+
+  /**
+   * ID specified for the VLAN storage network.
+   */
+  vlanId?: string;
+
+  /**
+   * RDMA technology used by the storage network. Expected values are 'iWARP', 'RoCEv2', 'RoCE'.
+   */
+  rdmaTechnology?: string;
+}
+
+/**
+ * Cluster wide infrastructure networking reported by the cluster.
+ */
+@added(Versions.v2027_01_15_preview)
+model NetworkProfileInfrastructureNetwork {
+  /**
+   * Subnet mask that matches the management IP address space.
+   */
+  subnetMask?: string;
+
+  /**
+   * ID specified for the management network VLAN.
+   */
+  vlanId?: string;
+
+  /**
+   * Default gateway used for the management IP address space.
+   */
+  gateway?: string;
+
+  /**
+   * Whether DHCP is used for hosts and cluster IPs instead of static IP pools.
+   */
+  useDhcp?: boolean;
+
+  /**
+   * IP addresses of the DNS servers configured for the cluster.
+   */
+  dnsServers?: string[];
+
+  /**
+   * Specifies how DNS servers are configured for the infrastructure network.
+   */
+  dnsServerConfig?: DnsServerConfig;
+
+  /**
+   * Names of the DNS zones configured for the cluster.
+   */
+  dnsZones?: string[];
+
+  /**
+   * Ranges of IP addresses from which addresses are allocated for nodes within the management
+   * subnet.
+   */
+  @identifiers(#["startingAddress"])
+  ipPools?: IpPools[];
+}
+
+/**
+ * Arc gateway connectivity policy applied uniformly across the cluster.
+ */
+@added(Versions.v2027_01_15_preview)
+model NetworkProfileArcGateway {
+  /**
+   * Azure resource ID of the Arc gateway.
+   */
+  gatewayResourceId?: Azure.Core.armResourceIdentifier<[
+    {
+      type: "Microsoft.HybridCompute/gateways";
+    }
+  ]>;
+
+  /**
+   * Public endpoint URL of the Arc gateway.
+   */
+  gatewayEndpoint?: url;
+
+  /**
+   * Type of the Arc gateway, for example Public.
+   */
+  gatewayType?: string;
+
+  /**
+   * Features allowed through the Arc gateway. An asterisk indicates that all features are allowed.
+   */
+  allowedFeatures?: string[];
+}
+
+/**
+ * Snapshot of the desired networking configuration used as the baseline for drift detection.
+ */
+@added(Versions.v2027_01_15_preview)
+model NetworkProfileDesiredSnapshot {
+  /**
+   * Host network configuration captured from the deployment settings of the cluster.
+   */
+  hostNetwork?: DeploymentSettingHostNetwork;
+
+  /**
+   * Infrastructure network configuration captured from the deployment settings of the cluster.
+   */
+  infrastructureNetwork?: InfrastructureNetwork;
+
+  /**
+   * Proxy configuration desired on every node of the cluster.
+   */
+  proxy?: ProxyConfigurationDetail;
+
+  /**
+   * Time at which the desired configuration snapshot was captured.
+   */
+  capturedAt?: utcDateTime;
+}
+
+/**
+ * Outcome of the last network profile reconciliation pass.
+ */
+@added(Versions.v2027_01_15_preview)
+union NetworkProfileSyncStatus {
+  string,
+
+  /** The last reconciliation pass completed successfully. */
+  Succeeded: "Succeeded",
+
+  /** The last reconciliation pass failed. */
+  Failed: "Failed",
+
+  /** The last reconciliation pass refreshed only part of the snapshot. */
+  Partial: "Partial",
+}
+
+/**
+ * Network traffic type carried by a Network ATC intent.
+ */
+@added(Versions.v2027_01_15_preview)
+union NetworkProfileTrafficType {
+  string,
+
+  /** The intent carries management traffic. */
+  Management: "Management",
+
+  /** The intent carries compute traffic. */
+  Compute: "Compute",
+
+  /** The intent carries storage traffic. */
+  Storage: "Storage",
+}
+
+////////////////////////////////////////////////////////////////
+//////// Capacity Settings Models ////////////
+////////////////////////////////////////////////////////////////
+
+/**
+ * Properties of the Capacity Settings singleton child resource. Capacity Settings
+ * is hydrated by the service during cluster deployment and surfaces the applied
+ * capacity policy plus the latest reported capacity snapshot collated from cluster
+ * services and edge machines.
+ */
+@added(Versions.v2027_01_01)
+model CapacitySettingProperties {
+  /**
+   * Placement settings currently applied to capacity calculations. Service-hydrated
+   * during cluster deployment and updatable through PATCH for Day N edits.
+   */
+  appliedPolicy?: AppliedCapacityPolicy;
+
+  /**
+   * The latest aggregate capacity snapshot reported by the cluster, with effective
+   * availability already adjusted by the applied policy. Read-only.
+   */
+  @visibility(Lifecycle.Read)
+  reportedCapacity?: ReportedCapacitySnapshot;
+
+  /**
+   * Provisioning state of the Capacity Settings resource.
+   */
+  @visibility(Lifecycle.Read)
+  provisioningState?: ProvisioningState;
+
+  /**
+   * Last time the top-level Capacity Settings projection was refreshed by the service.
+   */
+  @visibility(Lifecycle.Read)
+  lastUpdated?: utcDateTime;
+}
+
+/**
+ * Day Zero capacity placement policy supplied via Deployment Settings. Mirrors the
+ * patchable shape of AppliedCapacityPolicy so the values can be plumbed into the
+ * Capacity Settings singleton at cluster creation time.
+ */
+@added(Versions.v2027_01_01)
+model DeploymentCapacityPolicy {
+  /**
+   * Cluster-wide CPU overcommit ratio used to calculate effective vCPU capacity.
+   */
+  @minValue(1.0)
+  cpuOvercommitRatio?: float32;
+
+  /**
+   * Cluster-wide system reservation ratio that holds back a fraction of effective
+   * capacity for platform and system overhead. Default: 0.05.
+   */
+  @minValue(0.05)
+  systemReservationRatio?: float32;
+
+  /**
+   * Number of failure domains to reserve for n+1/n+2 style placement planning.
+   */
+  @minValue(0)
+  failureDomainReservationCount?: int32;
+
+  /**
+   * Explicit node names held back from placement for upgrade or maintenance.
+   */
+  reservedNodes?: string[];
+}
+
+/**
+ * Cluster-wide placement policy used by capacity calculations. Day Zero values are
+ * hydrated from Deployment Settings; missing values are filled in with service defaults.
+ * Day N updates use PATCH on the Capacity Settings singleton.
+ */
+@added(Versions.v2027_01_01)
+model AppliedCapacityPolicy {
+  /**
+   * Cluster-wide CPU overcommit ratio used to calculate effective vCPU capacity. Default: 1.0.
+   */
+  @minValue(1.0)
+  cpuOvercommitRatio?: float32;
+
+  /**
+   * Cluster-wide system reservation ratio that holds back a fraction of effective
+   * capacity for platform and system overhead. Default: 0.05.
+   */
+  @minValue(0.05)
+  systemReservationRatio?: float32;
+
+  /**
+   * Number of failure domains to reserve for n+1/n+2 style placement planning. Default: 0.
+   */
+  @minValue(0)
+  failureDomainReservationCount?: int32;
+
+  /**
+   * Explicit node names or machine references held back from placement for upgrade or
+   * maintenance. Empty by default.
+   */
+  reservedNodes?: string[];
+}
+
+/**
+ * Aggregate, placement-oriented capacity snapshot reported by the cluster. All
+ * properties are read-only and reflect the latest service-collated view.
+ */
+@added(Versions.v2027_01_01)
+model ReportedCapacitySnapshot {
+  /**
+   * Last time the aggregate snapshot was updated.
+   */
+  @visibility(Lifecycle.Read)
+  lastUpdated?: utcDateTime;
+
+  /**
+   * Storage capacity aggregated from eligible user Cluster Volume resources.
+   * Infrastructure volumes are excluded.
+   */
+  @visibility(Lifecycle.Read)
+  storage?: CapacityStorageSnapshot;
+
+  /**
+   * CPU capacity summary including P-core, L-core, policy-adjusted vCPU, and consumption.
+   */
+  @visibility(Lifecycle.Read)
+  cpu?: CapacityCpuSnapshot;
+
+  /**
+   * Memory capacity summary including supply, allocation, and policy reservation.
+   */
+  @visibility(Lifecycle.Read)
+  memory?: CapacityMemorySnapshot;
+
+  /**
+   * GPU capacity summary including device, mode, partition, and assignment data.
+   */
+  @visibility(Lifecycle.Read)
+  gpu?: CapacityGpuSnapshot;
+
+  /**
+   * Workload networking capacity summary covering workload logical networks and
+   * static IP address pools. Infrastructure logical networks are excluded.
+   */
+  @visibility(Lifecycle.Read)
+  networking?: CapacityNetworkingSnapshot;
+
+  /**
+   * Per-machine capacity breakdown for cluster nodes. Upper-layer placement systems
+   * should use this list, with workload-specific constraints, to evaluate VM fit.
+   */
+  @visibility(Lifecycle.Read)
+  @Azure.ResourceManager.identifiers(#["machineName"])
+  machines?: CapacityMachineSnapshot[];
+
+  /**
+   * Placement-relevant workload allocation records collated from EdgeMachine
+   * workload inventory across the cluster.
+   */
+  @visibility(Lifecycle.Read)
+  @Azure.ResourceManager.identifiers(#["workloadId"])
+  workloads?: CapacityWorkloadConsumption[];
+}
+
+/**
+ * Cluster-wide storage capacity aggregate derived from eligible user volumes
+ * projected by the Cluster Volume resource.
+ */
+@added(Versions.v2027_01_01)
+model CapacityStorageSnapshot {
+  /**
+   * Sum of reportedProperties.sizeInBytes across user volumes.
+   */
+  @visibility(Lifecycle.Read)
+  totalBytes?: int64;
+
+  /**
+   * Sum of sizeInBytes minus sizeRemainingInBytes across user volumes.
+   */
+  @visibility(Lifecycle.Read)
+  consumedBytes?: int64;
+
+  /**
+   * Sum of reportedProperties.sizeRemainingInBytes across user volumes.
+   */
+  @visibility(Lifecycle.Read)
+  effectiveAvailableBytes?: int64;
+
+  /**
+   * Capacity details for volumes reported by the cluster.
+   */
+  @visibility(Lifecycle.Read)
+  @Azure.ResourceManager.identifiers(#["id"])
+  volumes?: CapacityVolumeSnapshot[];
+
+  /**
+   * Last storage update time.
+   */
+  @visibility(Lifecycle.Read)
+  lastUpdated?: utcDateTime;
+}
+
+/**
+ * Capacity details for a volume reported by the cluster.
+ */
+@added(Versions.v2027_01_01)
+model CapacityVolumeSnapshot {
+  /**
+   * Unique identifier of the volume.
+   */
+  @visibility(Lifecycle.Read)
+  id?: string;
+
+  /**
+   * Path of the volume.
+   */
+  @visibility(Lifecycle.Read)
+  path?: string;
+
+  /**
+   * Total size of the volume in bytes, represented as a decimal string.
+   */
+  @visibility(Lifecycle.Read)
+  sizeInBytes?: string;
+
+  /**
+   * Remaining size of the volume in bytes, represented as a decimal string.
+   */
+  @visibility(Lifecycle.Read)
+  sizeRemainingInBytes?: string;
+
+  /**
+   * Consumed size of the volume in bytes, represented as a decimal string.
+   */
+  @visibility(Lifecycle.Read)
+  sizeConsumedInBytes?: string;
+}
+
+/**
+ * Cluster-wide CPU capacity summary. Useful for fleet reporting and coarse filtering;
+ * not a single-workload fit signal. Final placement must evaluate machines[] with
+ * workload-specific constraints.
+ */
+@added(Versions.v2027_01_01)
+model CapacityCpuSnapshot {
+  /**
+   * Physical CPU core count (P-core count) aggregated across cluster machines.
+   */
+  @visibility(Lifecycle.Read)
+  physicalCoreCount?: int32;
+
+  /**
+   * Logical CPU core count (L-core count) aggregated across cluster machines.
+   */
+  @visibility(Lifecycle.Read)
+  logicalCoreCount?: int32;
+
+  /**
+   * Processor package count aggregated across cluster machines.
+   */
+  @visibility(Lifecycle.Read)
+  processorCount?: int32;
+
+  /**
+   * CPU socket count aggregated across cluster machines.
+   */
+  @visibility(Lifecycle.Read)
+  socketCount?: int32;
+
+  /**
+   * Effective cluster policy value mirrored from appliedPolicy.cpuOvercommitRatio.
+   */
+  @visibility(Lifecycle.Read)
+  cpuOvercommitRatio?: float32;
+
+  /**
+   * Total cluster vCPU supply after applying cpuOvercommitRatio, before allocation
+   * and reservation. For v1 this is calculated from logicalCoreCount * cpuOvercommitRatio.
+   */
+  @visibility(Lifecycle.Read)
+  totalEffectiveVirtualCpuCapacity?: int32;
+
+  /**
+   * vCPU already allocated to workloads. This is not runtime CPU utilization.
+   */
+  @visibility(Lifecycle.Read)
+  workloadAllocatedVirtualCpu?: int32;
+
+  /**
+   * vCPU withheld by reserved nodes, failure-domain reservation policy, upgrade, or
+   * maintenance policy.
+   */
+  @visibility(Lifecycle.Read)
+  policyReservedVirtualCpu?: int32;
+
+  /**
+   * vCPU reserved at the machine level for the host OS and Azure Local platform
+   * services before workload allocation and policy reservation.
+   */
+  @visibility(Lifecycle.Read)
+  systemReservedVirtualCpu?: int64;
+
+  /**
+   * Total remaining vCPU across nodes, derived from node-level availability after
+   * machine-level system reserve, workload allocation, and policy reservation. This
+   * is a summed value and must not be treated as the largest VM that can fit.
+   */
+  @visibility(Lifecycle.Read)
+  aggregateAvailableVirtualCpu?: int32;
+
+  /**
+   * Last CPU inventory or consumption update.
+   */
+  @visibility(Lifecycle.Read)
+  lastUpdated?: utcDateTime;
+}
+
+/**
+ * Cluster-wide memory capacity summary. Useful for reporting and coarse filtering;
+ * not a single-workload fit guarantee.
+ */
+@added(Versions.v2027_01_01)
+model CapacityMemorySnapshot {
+  /**
+   * Total memory across cluster machines, in bytes.
+   */
+  @visibility(Lifecycle.Read)
+  totalBytes?: int64;
+
+  /**
+   * Memory allocated to workloads across the cluster. This is not runtime memory pressure.
+   */
+  @visibility(Lifecycle.Read)
+  workloadAllocatedBytes?: int64;
+
+  /**
+   * Memory withheld for host OS, Azure Local platform services, reserved nodes,
+   * failure-domain reservation policy, upgrade, or maintenance policy.
+   */
+  @visibility(Lifecycle.Read)
+  policyReservedBytes?: int64;
+
+  /**
+   * Memory reserved at the machine level for the host OS and Azure Local platform
+   * services before workload allocation as well as policy reservation, in bytes.
+   */
+  @visibility(Lifecycle.Read)
+  systemReservedBytes?: int64;
+
+  /**
+   * Total remaining memory across nodes after workload allocation and
+   * policy/platform reservation. Summed value; not a per-node fit guarantee.
+   */
+  @visibility(Lifecycle.Read)
+  aggregateAvailableBytes?: int64;
+
+  /**
+   * Last memory update time.
+   */
+  @visibility(Lifecycle.Read)
+  lastUpdated?: utcDateTime;
+}
+
+/**
+ * Cluster-wide GPU capacity summary. Per-GPU details remain available through the
+ * EdgeMachineGpu resource tree.
+ */
+@added(Versions.v2027_01_01)
+model CapacityGpuSnapshot {
+  /**
+   * Total GPU resources discovered across edge machines.
+   */
+  @visibility(Lifecycle.Read)
+  totalGpuCount?: int32;
+
+  /**
+   * Count of GPUs where properties.assignable is true.
+   */
+  @visibility(Lifecycle.Read)
+  assignableGpuCount?: int32;
+
+  /**
+   * Count of GPUs assigned in DDA mode or otherwise consumed by workloads.
+   */
+  @visibility(Lifecycle.Read)
+  consumedGpuCount?: int32;
+
+  /**
+   * Sum of GPU-P partitionDetails.totalPartitions across GPUs in partitioned mode.
+   */
+  @visibility(Lifecycle.Read)
+  totalPartitionCount?: int32;
+
+  /**
+   * Sum of GPU-P partitionDetails.assignedPartitions across GPUs in partitioned mode.
+   */
+  @visibility(Lifecycle.Read)
+  consumedPartitionCount?: int32;
+
+  /**
+   * GPU-P partitions available for placement after assignments and reservation policy.
+   */
+  @visibility(Lifecycle.Read)
+  effectiveAvailablePartitionCount?: int32;
+
+  /**
+   * GPU capacity grouped by type, mode, and partition size.
+   */
+  @visibility(Lifecycle.Read)
+  @Azure.ResourceManager.identifiers(#["type", "mode", "partitionSizeInMB"])
+  groups?: CapacityGpuGroup[];
+
+  /**
+   * Last GPU inventory update time.
+   */
+  @visibility(Lifecycle.Read)
+  lastUpdated?: utcDateTime;
+}
+
+/**
+ * GPU capacity for devices grouped by type, mode, and partition size.
+ */
+@added(Versions.v2027_01_01)
+model CapacityGpuGroup {
+  /**
+   * GPU type represented by the group.
+   */
+  @visibility(Lifecycle.Read)
+  type?: string;
+
+  /**
+   * GPU assignment mode represented by the group.
+   */
+  @visibility(Lifecycle.Read)
+  mode?: string;
+
+  /**
+   * Partition size in megabytes, represented as a decimal string.
+   */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Property name matches the capacity response wire format."
+  @visibility(Lifecycle.Read)
+  partitionSizeInMB?: string;
+
+  /**
+   * Total number of assignable GPUs, represented as a decimal string.
+   */
+  @visibility(Lifecycle.Read)
+  totalAssignableGpuCount?: string;
+
+  /**
+   * Number of assignable GPUs reserved by policy, represented as a decimal string.
+   */
+  @visibility(Lifecycle.Read)
+  reservedAssignableGpuCount?: string;
+
+  /**
+   * Number of assignable GPUs consumed by workloads, represented as a decimal string.
+   */
+  @visibility(Lifecycle.Read)
+  consumedAssignableGpuCount?: string;
+
+  /**
+   * Total number of partitionable GPUs, represented as a decimal string.
+   */
+  @visibility(Lifecycle.Read)
+  totalPartitionableGpuCount?: string;
+
+  /**
+   * Number of partitionable GPUs reserved by policy, represented as a decimal string.
+   */
+  @visibility(Lifecycle.Read)
+  reservedPartitionableGpuCount?: string;
+
+  /**
+   * Number of partitionable GPUs consumed by workloads, represented as a decimal string.
+   */
+  @visibility(Lifecycle.Read)
+  consumedPartitionableGpuCount?: string;
+}
+
+/**
+ * Cluster-wide workload networking capacity summary. Represents workload logical
+ * networks and the static IP address pools VMs can attach to. Infrastructure logical
+ * networks are excluded.
+ */
+@added(Versions.v2027_01_01)
+model CapacityNetworkingSnapshot {
+  /**
+   * Count of workload logical networks known to the cluster. Infrastructure logical
+   * networks are excluded.
+   */
+  @visibility(Lifecycle.Read)
+  totalLogicalNetworkCount?: int32;
+
+  /**
+   * Count of workload logical networks that can accept new VM network interfaces.
+   * For static IP networks, this requires at least one available static IP address.
+   */
+  @visibility(Lifecycle.Read)
+  availableLogicalNetworkCount?: int32;
+
+  /**
+   * Count of workload logical networks using static IP address pools.
+   */
+  @visibility(Lifecycle.Read)
+  staticLogicalNetworkCount?: int32;
+
+  /**
+   * Count of workload logical networks using DHCP address assignment. DHCP IP pool
+   * capacity is not calculated in v1.
+   */
+  @visibility(Lifecycle.Read)
+  dhcpLogicalNetworkCount?: int32;
+
+  /**
+   * Total allocatable static IP addresses across workload logical network IP pools.
+   */
+  @visibility(Lifecycle.Read)
+  totalStaticIpAddressCount?: int32;
+
+  /**
+   * Static IP addresses already assigned or reserved for VM network interfaces across
+   * workload logical networks.
+   */
+  @visibility(Lifecycle.Read)
+  allocatedStaticIpAddressCount?: int32;
+
+  /**
+   * Remaining allocatable static IP addresses across workload logical networks after
+   * assignments and reservations.
+   */
+  @visibility(Lifecycle.Read)
+  effectiveAvailableStaticIpAddressCount?: int32;
+
+  /**
+   * Last logical network or IP pool capacity update time.
+   */
+  @visibility(Lifecycle.Read)
+  lastUpdated?: utcDateTime;
+}
+
+/**
+ * Per-machine capacity breakdown. Includes identifiers, node state, connectivity, and
+ * the CPU, memory, and GPU facts upper-layer placement systems need for fit-aware
+ * decisions.
+ */
+@added(Versions.v2027_01_01)
+model CapacityMachineSnapshot {
+  /**
+   * Cluster node name as reported by Arc (properties.displayName).
+   */
+  @visibility(Lifecycle.Read)
+  machineName?: string;
+
+  /**
+   * ARM resource ID of the corresponding EdgeMachine resource when available.
+   */
+  @visibility(Lifecycle.Read)
+  edgeMachineResourceId?: Azure.Core.armResourceIdentifier<[
+    {
+      type: "Microsoft.AzureStackHCI/edgeMachines";
+    }
+  ]>;
+
+  /**
+   * ARM resource ID of the corresponding Arc for Server machine resource when available.
+   */
+  @visibility(Lifecycle.Read)
+  arcMachineResourceId?: Azure.Core.armResourceIdentifier<[
+    {
+      type: "Microsoft.HybridCompute/machines";
+    }
+  ]>;
+
+  /**
+   * Cluster-perspective state of the machine, such as whether it is active, reserved,
+   * draining, or excluded from placement.
+   */
+  @visibility(Lifecycle.Read)
+  machineState?: CapacityMachineState;
+
+  /**
+   * Connectivity status reported by Arc for the underlying machine.
+   */
+  @visibility(Lifecycle.Read)
+  connectivityStatus?: CapacityMachineConnectivityStatus;
+
+  /**
+   * Node-local CPU capacity breakdown.
+   */
+  @visibility(Lifecycle.Read)
+  cpu?: MachineCpuCapacity;
+
+  /**
+   * Node-local memory capacity breakdown.
+   */
+  @visibility(Lifecycle.Read)
+  memory?: MachineMemoryCapacity;
+
+  /**
+   * Node-local GPU capacity breakdown.
+   */
+  @visibility(Lifecycle.Read)
+  gpu?: MachineGpuCapacity;
+}
+
+/**
+ * Cluster-perspective state of a machine for capacity and placement.
+ */
+@added(Versions.v2027_01_01)
+union CapacityMachineState {
+  string,
+
+  /** The machine is an active placement target. */
+  Active: "Active",
+
+  /** The machine is explicitly reserved (for example, listed in appliedPolicy.reservedNodes). */
+  Reserved: "Reserved",
+
+  /** The machine is being drained for maintenance or upgrade. */
+  Draining: "Draining",
+
+  /** The machine is in maintenance and not a placement target. */
+  Maintenance: "Maintenance",
+
+  /** The machine is excluded from placement for another reason. */
+  Excluded: "Excluded",
+
+  /** The machine is in an unknown state. */
+  Unknown: "Unknown",
+}
+
+/**
+ * Connectivity status reported by Arc for a cluster machine.
+ */
+@added(Versions.v2027_01_01)
+union CapacityMachineConnectivityStatus {
+  string,
+
+  /** The machine is connected to Arc. */
+  Connected: "Connected",
+
+  /** The machine is disconnected from Arc. */
+  Disconnected: "Disconnected",
+
+  /** The machine has expired Arc credentials. */
+  Expired: "Expired",
+
+  /** The connectivity status is unknown. */
+  Unknown: "Unknown",
+}
+
+/**
+ * Node-local CPU capacity values used for fit-aware placement. CPU overcommit
+ * remains a cluster-level policy and is not exposed per machine; effective vCPU
+ * values here already reflect that policy.
+ */
+@added(Versions.v2027_01_01)
+model MachineCpuCapacity {
+  /**
+   * Physical CPU core count on the machine.
+   */
+  @visibility(Lifecycle.Read)
+  physicalCoreCount?: int32;
+
+  /**
+   * Logical CPU core count on the machine.
+   */
+  @visibility(Lifecycle.Read)
+  logicalCoreCount?: int32;
+
+  /**
+   * Processor package count on the machine.
+   */
+  @visibility(Lifecycle.Read)
+  processorCount?: int32;
+
+  /**
+   * CPU socket count on the machine.
+   */
+  @visibility(Lifecycle.Read)
+  socketCount?: int32;
+
+  /**
+   * Node-local vCPU supply after applying the cluster-level CPU overcommit policy.
+   */
+  @visibility(Lifecycle.Read)
+  effectiveVirtualCpuCapacity?: int32;
+
+  /**
+   * Service-computed vCPU-equivalent host and platform reserve on this machine. The
+   * initial implementation may compute this as a percentage of the machine's effective
+   * vCPU capacity; later implementations can replace the rule with CPU model-aware
+   * calculation while preserving this field.
+   */
+  @visibility(Lifecycle.Read)
+  systemReservedVirtualCpu?: int32;
+
+  /**
+   * vCPU already allocated to workloads on this machine.
+   */
+  @visibility(Lifecycle.Read)
+  workloadAllocatedVirtualCpu?: int32;
+
+  /**
+   * vCPU withheld from this machine because the node or its failure domain is reserved.
+   */
+  @visibility(Lifecycle.Read)
+  policyReservedVirtualCpu?: int32;
+
+  /**
+   * Node-local vCPU available for placement after system reserve, workload allocation,
+   * and policy reservation. Upper-layer systems should use this value with memory and
+   * other constraints to evaluate VM fit.
+   */
+  @visibility(Lifecycle.Read)
+  availableVirtualCpu?: int32;
+}
+
+/**
+ * Node-local memory capacity values used for fit-aware placement.
+ */
+@added(Versions.v2027_01_01)
+model MachineMemoryCapacity {
+  /**
+   * Total memory on the machine, in bytes.
+   */
+  @visibility(Lifecycle.Read)
+  totalBytes?: int64;
+
+  /**
+   * Memory withheld for host OS and Azure Local platform services on this machine.
+   */
+  @visibility(Lifecycle.Read)
+  systemReservedBytes?: int64;
+
+  /**
+   * Memory allocated to workloads on this machine.
+   */
+  @visibility(Lifecycle.Read)
+  workloadAllocatedBytes?: int64;
+
+  /**
+   * Memory withheld from this machine because the node or its failure domain is reserved.
+   */
+  @visibility(Lifecycle.Read)
+  policyReservedBytes?: int64;
+
+  /**
+   * Node-local memory available for placement after system reserve, workload allocation,
+   * and policy reservation.
+   */
+  @visibility(Lifecycle.Read)
+  availableBytes?: int64;
+}
+
+/**
+ * Node-local GPU capacity values used for placement. Per-GPU details remain available
+ * through the EdgeMachineGpu resource tree under each machine.
+ */
+@added(Versions.v2027_01_01)
+model MachineGpuCapacity {
+  /**
+   * Total GPUs on this machine.
+   */
+  @visibility(Lifecycle.Read)
+  totalGpuCount?: int32;
+
+  /**
+   * Count of GPUs on this machine where properties.assignable is true.
+   */
+  @visibility(Lifecycle.Read)
+  assignableGpuCount?: int32;
+
+  /**
+   * Count of GPUs on this machine assigned in DDA mode or otherwise consumed by workloads.
+   */
+  @visibility(Lifecycle.Read)
+  consumedGpuCount?: int32;
+
+  /**
+   * Sum of GPU-P partitionDetails.totalPartitions across GPUs on this machine in
+   * partitioned mode.
+   */
+  @visibility(Lifecycle.Read)
+  totalPartitionCount?: int32;
+
+  /**
+   * Sum of GPU-P partitionDetails.assignedPartitions across GPUs on this machine in
+   * partitioned mode.
+   */
+  @visibility(Lifecycle.Read)
+  consumedPartitionCount?: int32;
+
+  /**
+   * GPU-P partitions available for placement on this machine after assignments and
+   * reservation policy.
+   */
+  @visibility(Lifecycle.Read)
+  effectiveAvailablePartitionCount?: int32;
+
+  /**
+   * GPU capacity on this machine grouped by type, mode, and partition size.
+   */
+  @visibility(Lifecycle.Read)
+  @Azure.ResourceManager.identifiers(#["type", "mode", "partitionSizeInMB"])
+  groups?: CapacityGpuGroup[];
+}
+
+/**
+ * Placement-relevant workload allocation record, collated from EdgeMachine workload
+ * inventory reported by the device management extension. For v1 this is intentionally
+ * VM-shaped and does not distinguish between standalone Hyper-V VMs, Azure-created VMs,
+ * or VMs that back AKS nodes.
+ */
+@added(Versions.v2027_01_01)
+model CapacityWorkloadConsumption {
+  /**
+   * Stable device-reported workload identifier, such as the Hyper-V VM ID when available.
+   */
+  @visibility(Lifecycle.Read)
+  workloadId?: string;
+
+  /**
+   * Hyper-V VM name reported by the node.
+   */
+  @visibility(Lifecycle.Read)
+  workloadName?: string;
+
+  /**
+   * Optional ARM resource ID when the service can map the local VM to an ARM resource.
+   */
+  @visibility(Lifecycle.Read)
+  resourceId?: Azure.Core.armResourceIdentifier;
+
+  /**
+   * Workload type. For v1 this should be VirtualMachine.
+   */
+  @visibility(Lifecycle.Read)
+  workloadType?: string;
+
+  /**
+   * Cluster node name that currently hosts the workload.
+   */
+  @visibility(Lifecycle.Read)
+  machineName?: string;
+
+  /**
+   * Hyper-V VM state reported by the node.
+   */
+  @visibility(Lifecycle.Read)
+  workloadState?: string;
+
+  /**
+   * Configured virtual processor count from Hyper-V used for vCPU allocation accounting.
+   */
+  @visibility(Lifecycle.Read)
+  virtualCpu?: int32;
+
+  /**
+   * Maximum memory the VM can consume, in bytes, used for memory allocation accounting.
+   * For a dynamic memory VM this is the Hyper-V maximum memory value; for a fixed
+   * memory VM this is the configured startup memory.
+   */
+  @visibility(Lifecycle.Read)
+  memoryBytes?: int64;
+}
+
+/**
+ * Patch shape for Day N edits to Capacity Settings. Only appliedPolicy fields are
+ * updatable; reportedCapacity, provisioningState, and lastUpdated remain service-owned.
+ */
+@added(Versions.v2027_01_01)
+model CapacitySettingPatch {
+  /**
+   * The patchable properties of the Capacity Settings resource.
+   */
+  properties?: CapacitySettingPatchProperties;
+}
+
+/**
+ * Patchable properties of the Capacity Settings resource for Day N edits.
+ */
+@added(Versions.v2027_01_01)
+model CapacitySettingPatchProperties {
+  /**
+   * Updated placement policy to apply to capacity calculations.
+   */
+  appliedPolicy?: AppliedCapacityPolicy;
+}
+
+/** A page of provision OS job resources. */
+@added(Versions.v2027_01_15_preview)
+model ProvisionOsJobListResult is Azure.Core.Page<ProvisionOsJobs>;
+
+/** Type of operation performed by provision OS jobs. */
+@added(Versions.v2027_01_15_preview)
+union ProvisionOsJobOperationType {
+  string,
+
+  /** Update the operating system. */
+  Update: "Update",
+
+  /** Reset the operating system. */
+  Reset: "Reset",
+
+  /** Provision the operating system. */
+  Provision: "Provision",
+}
+
+/** Final status of a provision OS job. */
+@added(Versions.v2027_01_15_preview)
+union ProvisionOsJobStatus {
+  string,
+
+  /** The job completed successfully. */
+  Completed: "Completed",
+
+  /** The job failed. */
+  Failed: "Failed",
+}
+
+/** Target operating system type of the provision OS job. */
+@added(Versions.v2027_01_15_preview)
+union TargetOsType {
+  string,
+
+  /** AzureLinux OS. */
+  AzureLinux: "AzureLinux",
+
+  /** HCI OS. */
+  HCI: "HCI",
+
+  /** Azure Linux restricted operating environment OS. */
+  AzureLinuxROE: "AzureLinuxROE",
+}
+
+/** Properties of the provision OS jobs resource. */
+@added(Versions.v2027_01_15_preview)
+model EdgeMachineProvisionOsJobProperties {
+  /** The UTC date and time at which the job started. */
+  startedAt?: utcDateTime;
+
+  /** The UTC date and time at which the job completed. */
+  completedAt?: utcDateTime;
+
+  /** Type of operation performed by the job. */
+  operationType?: ProvisionOsJobOperationType;
+
+  /** Status of the job. */
+  status?: ProvisionOsJobStatus;
+
+  /** Target operating system type of the job. */
+  targetOsType?: TargetOsType;
+
+  /** Provisioning state of the latest Azure Resource Manager operation on the resource. */
+  @visibility(Lifecycle.Read)
+  provisioningState?: ProvisioningState;
+
+  /** Job details included in GET and list responses. */
+  jobProperties?: ProvisionOsJobProperties;
+}

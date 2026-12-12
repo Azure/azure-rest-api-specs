@@ -65,6 +65,7 @@ interface Endpoints {
   /**
    * Create or update a Traffic Manager endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: Traffic Manager endpoints use the existing path with a variable endpointType resource segment."
   createOrUpdate is EndpointsOps.CreateOrUpdateSync<Endpoint>;
 
   /**
@@ -76,6 +77,7 @@ interface Endpoints {
   /**
    * Deletes a Traffic Manager endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   delete is EndpointsOps.DeleteSync<
     Endpoint,
     Response = ArmResponse<DeleteOperationResult> | ArmDeletedNoContentResponse

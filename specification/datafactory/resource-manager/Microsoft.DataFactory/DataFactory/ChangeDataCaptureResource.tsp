@@ -53,6 +53,7 @@ interface ChangeDataCaptureResources {
    * Creates or updates a change data capture resource.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-model-request-body" "Back compat: Existing createOrUpdate retains its request-body shape; preserve wire compatibility."
   @tag("changeDataCapture")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     ChangeDataCaptureResource,
@@ -90,6 +91,7 @@ interface ChangeDataCaptureResources {
   /**
    * Starts a change data capture.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published ChangeDataCapture_Start POST response is HTTP 200 without a body."
   @tag("changeDataCapture")
   start is ArmResourceActionSync<
     ChangeDataCaptureResource,
@@ -101,6 +103,7 @@ interface ChangeDataCaptureResources {
   /**
    * Stops a change data capture.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published ChangeDataCapture_Stop POST response is HTTP 200 without a body."
   @tag("changeDataCapture")
   stop is ArmResourceActionSync<
     ChangeDataCaptureResource,

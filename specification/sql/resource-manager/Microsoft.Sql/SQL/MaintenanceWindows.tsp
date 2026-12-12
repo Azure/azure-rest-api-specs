@@ -53,6 +53,7 @@ interface MaintenanceWindowsOperationGroup {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: database maintenance settings use the existing maintenanceWindows/current singleton PUT path."
   @tag("MaintenanceWindows")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     MaintenanceWindows,

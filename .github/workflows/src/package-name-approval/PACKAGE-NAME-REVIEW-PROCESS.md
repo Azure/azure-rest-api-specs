@@ -25,20 +25,42 @@ When a PR modifies any `tspconfig.yaml` file, the analyze-code workflow:
 
 1. Identifies which languages have package name configuration
 2. Runs `tsp compile --emit @azure-tools/typespec-metadata` to extract package names and namespaces
-3. Determines if the service is data-plane or management-plane (from the emitter metadata)
-4. For management-plane PRs, validates package name format against language-specific naming rules (defined in `.github/package-name-format-rules.yml`)
-5. Uploads results for the status workflow
+3. Compares against the base branch to detect only **changed** package names
+4. Determines if the service is data-plane or management-plane (from the emitter metadata)
+5. For management-plane PRs, validates package name format against language-specific naming rules (defined in `.github/package-name-format-rules.yml`)
+6. Uploads results for the status workflow
+
+### Tier 1 Language Requirement
+
+When any package name change is detected (even for a single language), **all Tier 1 language architects** are notified and must approve. This ensures cross-language naming alignment.
+
+- **Data plane Tier 1:** .NET, Java, Python, TypeScript
+- **Management plane Tier 1:** .NET, Java, Python, TypeScript, Go
+
+Languages with configuration in `tspconfig.yaml` show their proposed package name. Languages without configuration show "(not yet configured)" — architects still approve to confirm naming alignment.
 
 ### Status + Approval
 
-The status workflow posts the package name review comment (showing both package name and namespace per language), applies `package-name-<lang>-pending` labels, and validates architect approval labels.
+The status workflow posts the package name review comment (showing both package name and namespace per language), applies `package-name-<lang>-pending` labels for all Tier 1 languages, and validates architect approval labels.
 
 - **Data plane:** Each language architect approves their language by applying `package-name-<lang>-approved`
 - **Management plane:** ArthurMa1978 or m-nash can apply `package-name-approved-all` to approve all languages at once
 
+### Multiple Projects
+
+A PR can propose package names for multiple TypeSpec projects in the same plane. The bot keeps one review comment, with a separate table for each project and the existing Pending / Approved statuses. A single-project PR has one table.
+
+A `package-name-<lang>-approved` label approves that language across **all projects currently shown**. Review every proposed name before applying it. The management-plane shortcut applies to all displayed projects and languages. Labels do not select individual projects.
+
+Approvals are retained by project path and package name. Adding or renaming a project requires review for that project; it does not inherit another project's approvals. Removing a project drops its table. Merge remains blocked until every required language is approved for every remaining project. Management-plane and data-plane proposals must be split into separate PRs.
+
+If analysis reports outdated results, update the PR branch from `main` to generate fresh analysis. Rerunning the old workflow run uses its original code and may produce the same outdated results. Existing review comments without project identifiers require fresh approval once; the bot cannot safely assign their approvals to a project.
+
+Invalid or outdated results replace the review tables with an analysis-required notice. Approval labels cannot clear this block. Fresh analysis for the current PR head must regenerate the project tables or confirm that package-name configuration was reverted.
+
 ### Status Check
 
-A required status check (`Package Name Approval`) blocks merge until all pending package names are approved. The check:
+A required status check (`Package Name Approval`) blocks merge until all Tier 1 pending package names are approved. The check:
 
 - Passes when all `package-name-*-pending` labels have corresponding `package-name-*-approved` labels
 - Fails when any pending package name lacks approval
@@ -46,13 +68,9 @@ A required status check (`Package Name Approval`) blocks merge until all pending
 
 ### Reset on Change
 
-If a service team pushes a commit that changes package name configuration, only the **affected languages** are reset:
+Changing an existing proposed package name resets that project's required language approvals so architects can re-confirm cross-language naming alignment. Approvals for unchanged projects are retained in their tables.
 
-- Only languages whose package name actually changed have their `package-name-<lang>-approved` label removed
-- Languages with unchanged package names keep their approval
-- The `package-name-<lang>-pending` label is re-applied for reset languages
-- The status check fails again until re-approved
-- The bot comment names which specific languages were reset
+Configuring a previously unconfigured language requires approval for that language without resetting other languages. Aggregate pending labels remain until that language is approved in every project. The bot comment identifies reset languages, and a separate notice alerts the previous approvers.
 
 ### Next Steps to Merge Integration
 

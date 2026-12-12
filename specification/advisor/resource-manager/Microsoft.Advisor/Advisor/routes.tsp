@@ -56,6 +56,7 @@ interface ConfigurationsOperationGroup {
   /**
    * Retrieve Azure Advisor configurations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Configurations_ListByResourceGroup path uses the resource-group parameter {resourceGroup}."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Retrieve Azure Advisor configurations.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Advisor/configurations")
@@ -75,6 +76,7 @@ interface ConfigurationsOperationGroup {
   /**
    * Create/Overwrite Azure Advisor configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Configurations_CreateInResourceGroup path uses the resource-group parameter {resourceGroup}."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Create/Overwrite Azure Advisor configuration.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Advisor/configurations/{configurationName}")
@@ -110,6 +112,7 @@ interface RecommendationsOperationGroup {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: Recommendation generation exposes Location for a separate status GET but has no LRO extension in the published API."
   @summary("Initiates the recommendation generation or computation process for a subscription. This operation is asynchronous. The generated recommendations are stored in a cache in the Advisor service.")
   @autoRoute
   @action("generateRecommendations")
@@ -200,6 +203,7 @@ interface AssessmentTypesOperationGroup {
   @list
   @get
   @action("assessmentTypes")
+  @removed(Versions.v2026_10_01)
   list is ArmProviderActionSync<
     Response = AssessmentTypeListResult,
     Scope = SubscriptionActionScope,
@@ -217,6 +221,7 @@ interface WorkloadsOperationGroup {
   @list
   @get
   @action("workloads")
+  @removed(Versions.v2026_10_01)
   list is ArmProviderActionSync<
     Response = WorkloadListResult,
     Scope = SubscriptionActionScope,

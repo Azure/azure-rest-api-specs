@@ -1,6 +1,11 @@
-import { join } from "path";
+import { join } from "node:path";
 import { expect, test } from "vitest";
-import { type Suppression, getSuppressions, getSuppressionsForTools } from "../src/suppressions.ts";
+import {
+  type Suppression,
+  type SuppressionOptions,
+  getSuppressions,
+  getSuppressionsForTools,
+} from "../src/index.ts";
 
 /**
  * Returns the suppressions for a tool (default "TestTool") applicable to a path under folder "e2e".
@@ -24,6 +29,14 @@ test.concurrent("no suppressions.yaml", async () => {
 test.concurrent("empty suppressions.yaml", async () => {
   const suppressions: Suppression[] = await getTestSuppressions("emptySuppressionsYaml");
   expect(suppressions).toEqual([]);
+  expect(
+    await getSuppressions(
+      "TestTool",
+      join(__dirname, "e2e", "emptySuppressionsYaml"),
+      {},
+      { includeSource: true },
+    ),
+  ).toEqual([]);
 });
 
 test.concurrent("suppress foo.json, get foo.json", async () => {
@@ -72,6 +85,68 @@ test.concurrent("get suppressions for multiple tools", async () => {
       reason: "test",
     },
   ]);
+});
+
+test.concurrent("source locations identify entries from ancestor files", async () => {
+  const fixture = join(__dirname, "e2e", "merge");
+  const suppressions = await getSuppressions(
+    "TestTool",
+    join(fixture, "foo", "bar", "bar.json"),
+    {},
+    { includeSource: true },
+  );
+
+  expect(suppressions.every((suppression) => suppression.source !== undefined)).toBe(true);
+  expect(
+    suppressions
+      .filter(({ reason }) =>
+        ["bar-globstar", "foo-bar-exact", "root-foo-bar-star"].includes(reason),
+      )
+      .map(({ reason, source }) => ({ reason, source })),
+  ).toEqual([
+    {
+      reason: "bar-globstar",
+      source: { path: join(fixture, "foo", "bar", "suppressions.yaml"), line: 1, column: 3 },
+    },
+    {
+      reason: "foo-bar-exact",
+      source: { path: join(fixture, "foo", "suppressions.yaml"), line: 21, column: 3 },
+    },
+    {
+      reason: "root-foo-bar-star",
+      source: { path: join(fixture, "suppressions.yaml"), line: 17, column: 3 },
+    },
+  ]);
+});
+
+test.concurrent("multiple tools retain context and opt-in source locations", async () => {
+  const fixture = join(__dirname, "e2e", "suppressFooJson");
+  const options: SuppressionOptions = { includeSource: true };
+  const tools = ["ConditionalTool", "TestTool", "ConditionalTool"];
+  const suppressions = await getSuppressionsForTools(
+    tools,
+    join(fixture, "foo.json"),
+    { enabled: true },
+    options,
+  );
+
+  expect(suppressions.map(({ tool, source }) => ({ tool, source }))).toEqual([
+    {
+      tool: "ConditionalTool",
+      source: { path: join(fixture, "suppressions.yaml"), line: 9, column: 3 },
+    },
+    {
+      tool: "TestTool",
+      source: { path: join(fixture, "suppressions.yaml"), line: 1, column: 3 },
+    },
+  ]);
+  const disabled = await getSuppressionsForTools(
+    tools,
+    join(fixture, "foo.json"),
+    { enabled: false },
+    options,
+  );
+  expect(disabled.map(({ tool }) => tool)).toEqual(["TestTool"]);
 });
 
 test.concurrent("merge, get bar.json", async () => {

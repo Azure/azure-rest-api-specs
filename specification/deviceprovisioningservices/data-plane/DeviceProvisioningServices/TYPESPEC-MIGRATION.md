@@ -57,10 +57,12 @@ Each TypeSpec project is **versioned** — a single compile emits both the stabl
 
 ### Tool Used
 
-The initial conversion was performed using the official Azure SDK converter:
+The initial conversion used the AutoRest OpenAPI-to-TypeSpec plugin. An equivalent direct invocation using the recorded converter version is:
 
 ```bash
-npx @autorest/openapi-to-typespec --swagger-readme <path-to-readme>
+npx autorest --openapi-to-typespec --csharp=false \
+  --use=@autorest/openapi-to-typespec@0.11.13 \
+  --output-folder="<output-dir>" "<path-to-readme>"
 ```
 
 - **Package:** `@autorest/openapi-to-typespec` v0.11.13
@@ -448,7 +450,11 @@ constraint now makes that behavior explicit in the spec.
 
 ## API Versions
 
-Both TypeSpec projects emit two API versions from a single source:
+Both TypeSpec projects emit multiple API versions from a single source:
 
 - **`2021-10-01` (stable):** All features. `registerDevice` is available. No `credentialPolicyName`.
 - **`2025-07-01-preview`:** Adds `registerDeviceAndIssueCertificate` (replaces `registerDevice`), `credentialPolicyName` on enrollments, `issuedCertificateChain` and `csr` on device registration models.
+- **`2026-11-01` (stable):** Adds Azure Device Registry (ADR) certificate policy references on enrollments (`namespaceName`, `certificateAuthorityName`, `certificatePolicyName`, replacing the preview-only `credentialPolicyName`). Does not include the ADU device operations or MQTT5 `connectionProfile` (those are preview-only in `2026-11-02-preview`).
+- **`2026-11-02-preview`:** Everything in `2026-11-01`, plus Azure Device Update (ADU) device operations on the device API (`requestSoftwareUpdates`, `requestOnboardingUpdates`, `reportUpdateStatus`) and the MQTT5 `connectionProfile` field on the device/service registration models.
+
+> **Note:** The tables and counts elsewhere in this document are a historical snapshot of the original stable → TypeSpec migration (2021-10-01 + 2025-07-01-preview) and are not updated for later preview versions.

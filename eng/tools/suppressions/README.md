@@ -42,15 +42,15 @@ Each entry supports the following properties:
 Example `suppressions.yaml`:
 
 ```yaml
-- tool: TypeSpecRequirement
-  paths: ["data-plane/Foo/stable/2023-01-01/*.json"]
-  reason: Legacy API version predates the TypeSpec requirement.
-
 - tool: TypeSpecValidation
   reason: Specs added as folder structure v1, not yet converted to v2
   rules: [FolderStructure]
   paths: [Automation.Management]
 ```
+
+`TypeSpecRequirement` cannot be suppressed. Spec Change Policies ignores `TypeSpecRequirement`
+suppressions, so new handwritten API versions always fail. See
+[TypeSpec Requirement](../../../documentation/validation/typespec-requirement.md).
 
 ### Command line
 
@@ -58,14 +58,14 @@ Build the package (see [contributing](#folder-structure--contributing)), then qu
 with the `get-suppressions` CLI:
 
 ```
-npx get-suppressions <tool-name> <path-to-file-or-directory>
+pnpm exec get-suppressions <tool-name> <path-to-file-or-directory>
 ```
 
 It prints a JSON array of the suppressions (which may be empty) for the given tool that apply to the
 given file or directory:
 
 ```
-npx get-suppressions TypeSpecRequirement specification/foo/data-plane/Foo/stable/2023-01-01/Foo.json
+pnpm exec get-suppressions TypeSpecRequirement specification/foo/data-plane/Foo/stable/2023-01-01/Foo.json
 [{"tool":"TypeSpecRequirement","paths":["data-plane/Foo/stable/2023-01-01/*.json"],"reason":"foo"}]
 ```
 
@@ -99,6 +99,24 @@ const suppressions = await getSuppressionsForTools(
 The function checks unique tool names in the order provided and returns all matching entries.
 Callers remain responsible for interpreting rule-scoped suppressions.
 
+To include source locations, pass `{ includeSource: true }` as the fourth argument to either
+function. The third argument remains the context for conditional suppressions:
+
+```ts
+const suppressions = await getSuppressions(
+  "TypeSpecValidation",
+  "specification/foo/Microsoft.Foo",
+  {},
+  { includeSource: true },
+);
+// Each suppression has a source, e.g.
+// { path: "/absolute/path/to/suppressions.yaml", line: 12, column: 3 }
+```
+
+`source.path` is absolute; `source.line` and `source.column` are one-based positions of the YAML
+entry's value (usually the first key of a block mapping). Locations are absent by default,
+including in CLI output.
+
 A directory glob can suppress every Swagger file below an API-version folder:
 
 ```yaml
@@ -125,7 +143,6 @@ eng/tools/suppressions
 ├── test/     # Vitest unit + end-to-end tests and fixtures
 ├── package.json        # "bin", scripts, dependencies
 ├── tsconfig.json       # Type-checking / build config
-├── eslint.config.js    # ESLint config
 └── vitest.config.ts    # Test + coverage config
 ```
 
@@ -140,7 +157,7 @@ eng/tools/suppressions
 ### `cmd`
 
 CLI entry point exposed via `package.json` `"bin"`.
-[`cmd/get-suppressions.js`](./cmd/get-suppressions.js) backs `npx get-suppressions` by running the
+[`cmd/get-suppressions.js`](./cmd/get-suppressions.js) backs `pnpm exec get-suppressions` by running the
 built `dist/src/index.js`.
 
 ### `test`
@@ -160,12 +177,12 @@ from `dist/`), then add or update tests under `test/`.
 
 Useful scripts (run from `eng/tools/suppressions`):
 
-| Command                | Description                                               |
-| ---------------------- | --------------------------------------------------------- |
-| `npm run build`        | Compile TypeScript to `dist/`.                            |
-| `npm test`             | Run tests in watch mode (vitest).                         |
-| `npm run test:ci`      | Run tests once with coverage.                             |
-| `npm run lint`         | Run ESLint.                                               |
-| `npm run format`       | Auto-format with prettier.                                |
-| `npm run format:check` | Check formatting without writing.                         |
-| `npm run check`        | Run build, lint, format check, and tests (the full gate). |
+| Command                 | Description                                               |
+| ----------------------- | --------------------------------------------------------- |
+| `pnpm run build`        | Compile TypeScript to `dist/`.                            |
+| `pnpm test`             | Run tests in watch mode (vitest).                         |
+| `pnpm run test:ci`      | Run tests once with coverage.                             |
+| `pnpm run lint`         | Run oxlint with the repository-root configuration.        |
+| `pnpm run format`       | Format with the repository-root Oxfmt configuration.      |
+| `pnpm run format:check` | Check formatting without writing.                         |
+| `pnpm run check`        | Run build, lint, format check, and tests (the full gate). |

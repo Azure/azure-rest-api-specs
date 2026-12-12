@@ -66,6 +66,16 @@ using Microsoft.Confluent;
 @@clientName(OrganizationResource, "ConfluentOrganization", "csharp");
 @@clientName(OrganizationResources, "ConfluentOrganization", "csharp");
 @@clientName(ConnectorResource, "ConfluentConnector", "csharp");
+@@clientName(ConnectorClass, "ConfluentConnectorClass", "csharp");
+@@clientName(ConnectorStatus, "ConfluentConnectorStatus", "csharp");
+@@clientName(ConnectorType, "ConfluentConnectorType", "csharp");
+@@clientName(ConnectorInfoBase, "ConfluentConnectorInfo", "csharp");
+@@clientName(
+  ConnectorServiceTypeInfoBase,
+  "ConfluentConnectorServiceTypeInfo",
+  "csharp"
+);
+@@clientName(PartnerInfoBase, "ConfluentPartnerConnectorInfo", "csharp");
 @@alternateType(OrganizationResourceProperties.organizationId, uuid, "csharp");
 @@clientName(ConfluentAgreementResource, "ConfluentAgreement", "csharp");
 @@clientName(ConfluentAgreementProperties.accepted, "IsAccepted", "csharp");
@@ -276,5 +286,79 @@ using Microsoft.Confluent;
 @@hierarchyBuilding(
   ConfluentAgreementResource,
   Azure.ResourceManager.Foundations.ProxyResource,
+  "csharp"
+);
+
+@@clientName(AccessPointResource, "ConfluentAccessPoint", "csharp");
+@@clientName(AccessPointProperties, "ConfluentAccessPointProperties", "csharp");
+@@clientName(NetworkGatewayResource, "ConfluentNetworkGateway", "csharp");
+@@clientName(
+  NetworkGatewayProperties,
+  "ConfluentNetworkGatewayProperties",
+  "csharp"
+);
+@@clientName(LatestLinkedSaaSResponse, "LatestLinkedSaaSResult", "csharp");
+@@clientName(
+  ActivateSaaSParameterRequest,
+  "ActivateSaaSParameterContent",
+  "csharp"
+);
+@@alternateType(ActivateSaaSParameterRequest.saasGuid, uuid, "csharp");
+@@clientName(
+  SaaSResourceDetailsResponse,
+  "SaaSResourceDetailsResult",
+  "csharp"
+);
+@@clientName(SaaSData, "ConfluentSaaSInfo", "csharp");
+@@clientName(KeyValuePair, "ConfluentKeyValuePair", "csharp");
+@@clientName(LiftrBase.VnetInjectionDetails, "VNetInjectionDetails", "csharp");
+@@alternateType(
+  LiftrBase.VnetInjectionDetails.virtualNetworkResourceId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  LiftrBase.VnetInjectionDetails.subnetResourceId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@clientName(
+  AzureCosmosDBSourceConnectorServiceInfo.cosmosMessageKeyEnabled,
+  "IsCosmosMessageKeyEnabled",
+  "csharp"
+);
+@@alternateType(SaaSData.saaSResourceId, armResourceIdentifier, "csharp");
+@@alternateType(
+  LatestLinkedSaaSResponse.saaSResourceId,
+  armResourceIdentifier,
+  "csharp"
+);
+
+@@clientName(MonitorResource, "ConfluentMonitor", "csharp");
+@@clientName(
+  MonitorResourceUpdateParameters,
+  "ConfluentMonitorPatch",
+  "csharp"
+);
+@@clientName(MonitorTagRule, "ConfluentMonitorTagRule", "csharp");
+@@clientName(
+  MonitorTagRuleProperties,
+  "ConfluentMonitorTagRuleProperties",
+  "csharp"
+);
+@@clientName(TagAction, "ConfluentLogFilterAction", "csharp");
+@@clientName(FilteringTag, "ConfluentLogFilteringTag", "csharp");
+@@clientName(LogRules, "ConfluentLogRules", "csharp");
+@@clientName(MonitoringStatus, "ConfluentMonitorStatus", "csharp");
+@@clientName(MonitorProperties, "ConfluentMonitorProperties", "csharp");
+@@clientName(LogRules.sendAadLogs, "IsAadLogSendingEnabled", "csharp");
+@@clientName(
+  LogRules.sendSubscriptionLogs,
+  "IsSubscriptionLogSendingEnabled",
+  "csharp"
+);
+@@clientName(
+  LogRules.sendActivityLogs,
+  "IsActivityLogSendingEnabled",
   "csharp"
 );

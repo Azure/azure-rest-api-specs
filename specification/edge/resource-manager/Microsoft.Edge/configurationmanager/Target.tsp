@@ -168,7 +168,8 @@ model TargetProperties {
   #suppress "@azure-tools/typespec-azure-core/no-unknown" "Suppress no-unknown to handle the datatype object used in dependent service"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Suppress arm-no-record to handle the datatype object used in dependent service"
   @doc("target spec")
-  targetSpecification: Record<unknown>;
+  @madeOptional(Versions.v2026_05_01_preview)
+  targetSpecification?: Record<unknown>;
 
   @doc("List of capabilities")
   capabilities: string[];
@@ -237,6 +238,7 @@ model TargetUpdate {
 
 @doc("Param that indicates if the delete should be forced")
 model ForceDeleteParameter {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing target DELETE requests use forceDelete to control forced deletion."
   @doc("Force delete")
   @query
   forceDelete?: boolean = false;

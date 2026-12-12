@@ -64,6 +64,7 @@ interface AgentPools {
        * ignore-pod-disruption-budget=true to delete those pods on a node without considering Pod Disruption Budget
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Property name maintained for backward compatibility with existing API versions"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing AgentPools.delete.ignore-pod-disruption-budget retains the ignore-pod-disruption-budget query parameter for DELETE operations; preserve wire compatibility."
       @query("ignore-pod-disruption-budget")
       `ignore-pod-disruption-budget`?: boolean;
 
@@ -98,7 +99,7 @@ interface AgentPools {
    * Completes the upgrade operation for the specified agent pool.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "Keeping both 202 and 204 responses for passing the lintdiff validator. See https://github.com/Azure/azure-openapi-validator/issues/809"
-  @added(Versions.v2026_06_02_preview)
+  @added(Versions.v2026_09_02_preview)
   @summary("Completes the upgrade of an agent pool.")
   completeUpgrade is ArmResourceActionAsync<
     AgentPool,
@@ -122,6 +123,7 @@ interface AgentPools {
   /**
    * Upgrading the node image version of an agent pool applies the newest OS and runtime updates to the nodes. AKS provides one new image per week with the latest updates. For more details on node image versions, see: https://docs.microsoft.com/azure/aks/node-image-upgrade
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing POST 202 response body is retained for backward compatibility."
   @summary("Upgrades the node image version of an agent pool to the latest.")
   upgradeNodeImageVersion is ArmResourceActionAsyncBase<
     AgentPool,
@@ -141,19 +143,19 @@ interface AgentPools {
   /**
    * Returns pool-level bootstrap configuration for FlexNode machines.
    */
-  @added(Versions.v2026_06_02_preview)
+  @added(Versions.v2026_09_02_preview)
   @action("listBootstrapData")
   @summary("Lists bootstrap data for a FlexNode agent pool.")
   listBootstrapData is ArmResourceActionSync<
     AgentPool,
-    ListBootstrapDataRequest,
+    void,
     ArmResponse<PoolBootstrapData>
   >;
 
   /**
    * Updates an agent pool in the specified managed cluster. Visit https://aka.ms/aks/concurrent-node-operations for more information.
    */
-  @added(Versions.v2026_06_02_preview)
+  @added(Versions.v2026_09_02_preview)
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     AgentPool,
@@ -175,7 +177,7 @@ interface AgentPools {
   @list
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/agentPools/{agentPoolName}/operations")
-  @added(Versions.v2026_06_02_preview)
+  @added(Versions.v2026_09_02_preview)
   listByAgentPool is AgentPoolsOps.ActionSync<
     AgentPool,
     void,
@@ -194,7 +196,7 @@ interface AgentPools {
    */
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/agentPools/{agentPoolName}/operations/{operationId}")
-  @added(Versions.v2026_06_02_preview)
+  @added(Versions.v2026_09_02_preview)
   getByAgentPool is AgentPoolsOps.ActionSync<
     AgentPool,
     void,
@@ -210,7 +212,7 @@ interface AgentPools {
   >;
 }
 
-#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator"
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Legacy routing helper consumed by the decorated AgentPools resource interface; it does not expose independent resource operations."
 interface AgentPoolsOps
   extends Azure.ResourceManager.Legacy.RoutedOperations<
       {

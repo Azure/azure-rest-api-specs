@@ -54,6 +54,11 @@ namespace Azure.AI.Projects {
   // OpenAI's OpenAI.Conversations.* types directly.
 
   @@clientNamespace(Azure.AI.Projects, "Azure.AI.Extensions.OpenAI", "csharp");
+  @@clientNamespace(
+    Azure.AI.ProjectsInternal,
+    "Azure.AI.Extensions.OpenAI",
+    "csharp"
+  );
 
   @@clientName(CreatedBy, "AgentResponseItemSource");
 
@@ -545,6 +550,15 @@ namespace Azure.AI.Projects {
     "csharp"
   );
   @@alternateType(
+    OpenAI.RankingOptions,
+    {
+      identity: "OpenAI.Responses.FileSearchToolRankingOptions",
+      package: "OpenAI",
+      minVersion: "2.12.0",
+    },
+    "csharp"
+  );
+  @@alternateType(
     OpenAI.AutoCodeInterpreterToolParam,
     {
       identity: "OpenAI.Responses.AutomaticCodeInterpreterToolContainerConfiguration",
@@ -553,7 +567,15 @@ namespace Azure.AI.Projects {
     },
     "csharp"
   );
-
+  @@alternateType(
+    OpenAI.ComputerAction,
+    {
+      identity: "OpenAI.Responses.ComputerCallAction",
+      package: "OpenAI",
+      minVersion: "2.15.0",
+    },
+    "csharp"
+  );
   // And now drop classes that aren't referenced, and aren't pruned.
   @@alternateType(
     OpenAI.InputTextContent,
@@ -591,13 +613,6 @@ namespace Azure.AI.Projects {
     "csharp"
   );
   @@alternateType(
-    OpenAI.RankingOptions,
-    {
-      identity: "System.Object",
-    },
-    "csharp"
-  );
-  @@alternateType(
     OpenAI.InputImageContentParamAutoParam,
     {
       identity: "System.Object",
@@ -606,6 +621,27 @@ namespace Azure.AI.Projects {
   );
   @@alternateType(
     OpenAI.InputFileContent,
+    {
+      identity: "System.Object",
+    },
+    "csharp"
+  );
+  @@alternateType(
+    OpenAI.ImageOptionsParam,
+    {
+      identity: "System.Object",
+    },
+    "csharp"
+  );
+  // GAP (FD-2): The Foundry service accepts `memory_limit` and `network_policy` on the code-interpreter
+  // "auto" container config (see AutoCodeInterpreterToolParam in the compiled openapi3), but OpenAI's
+  // .NET type `OpenAI.Responses.AutomaticCodeInterpreterToolContainerConfiguration` (2.12.0) models only
+  // `file_ids`. This is an upstream source-of-truth lag: openai-dotnet/specification's CodeInterpreterToolAuto
+  // omits these fields while openai-openapi-pr defines them, so no richer OpenAI type exists to map to.
+  // Dropping to System.Object intentionally leaves the gap unfilled (file_ids and container-id selection are
+  // unaffected). Revisit once the OpenAI .NET SDK models memory_limit/network_policy. See CHANGELOG 3.0.0-beta.1.
+  @@alternateType(
+    OpenAI.AutoCodeInterpreterToolParam,
     {
       identity: "System.Object",
     },
@@ -682,7 +718,6 @@ namespace Azure.AI.Projects {
     },
     "csharp"
   );
-
   //@@alternateType(OpenAI.CompactResource, { identity: "System.Object" }, "csharp");
 
   // --------------------------------------------------------------------------------
@@ -835,6 +870,7 @@ namespace Azure.AI.Projects {
 
   @@usage(BingGroundingTool, Usage.input | Usage.output);
   @@usage(BrowserAutomationPreviewTool, Usage.input | Usage.output);
+  @@usage(BrowserAutomationTool, Usage.input | Usage.output);
   @@usage(
     BrowserAutomationToolConnectionParameters,
     Usage.input | Usage.output
@@ -890,6 +926,8 @@ namespace Azure.AI.Projects {
   @@clientName(BingGroundingSearchConfiguration.set_lang, "Language");
 
   @@clientName(MemorySearchPreviewTool.update_delay, "UpdateDelayInSeconds");
+  @@clientName(MemorySearchOptions, "MemorySearchResultOptions");
+  @@alternateType(Azure.AI.Projects.OpenApiFunctionDefinition.spec, unknown);
   @@clientName(OpenApiFunctionDefinition.spec, "Specification");
   @@usage(OpenApiFunctionDefinition, Usage.input | Usage.output);
 
@@ -911,7 +949,7 @@ namespace Azure.AI.Projects {
 
   @@usage(FabricIQPreviewTool, Usage.input | Usage.output);
   @@clientName(FabricIQPreviewTool.server_url, "ServerUri");
-  //@@clientName(WebIQPreviewTool.server_url, "ServerUri");
+  @@usage(WebIQPreviewTool, Usage.input | Usage.output);
   @@clientName(
     CaptureStructuredOutputsTool.outputs,
     "OutputDefinition",
