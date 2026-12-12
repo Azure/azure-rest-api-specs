@@ -420,3 +420,15 @@ scalar DurationInSeconds extends duration;
 );
 @@clientName(Anyscale.Platform.JobProperties.url, "ConsoleUri", "csharp");
 @@clientName(Anyscale.Platform.ProjectProperties.url, "ConsoleUri", "csharp");
+
+// Align resource key parameter names with the renamed C# resource types.
+@@clientName(
+  Anyscale.Platform.ComputeConfig.name,
+  "computeConfigurationName",
+  "csharp"
+);
+@@clientName(
+  Anyscale.Platform.CloudResource.name,
+  "computeResourceName",
+  "csharp"
+);
