@@ -170,3 +170,58 @@ using Microsoft.Carbon;
   utcDateTime,
   "csharp"
 );
+@@clientName(
+  BillingAccountQueryFilter,
+  "BillingAccountCarbonEmissionQueryFilter",
+  "csharp"
+);
+@@clientName(
+  BillingAccountCategoryTypeEnum,
+  "BillingAccountCarbonEmissionCategoryType",
+  "csharp"
+);
+@@clientName(
+  BillingAccountOrderByColumnEnum,
+  "BillingAccountCarbonEmissionQueryOrderByColumn",
+  "csharp"
+);
+@@alternateType(
+  BillingAccountQueryFilter.locationList,
+  azureLocation[],
+  "csharp"
+);
+@@alternateType(
+  BillingAccountQueryFilter.resourceTypeList,
+  armResourceType[],
+  "csharp"
+);
+@@clientDoc(
+  BillingAccountOrderByColumnEnum.ItemName,
+  "The itemName field in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information.",
+  DocumentationMode.replace,
+  "csharp"
+);
+@@clientDoc(
+  BillingAccountOrderByColumnEnum.LatestMonthEmissions,
+  "The latestMonthEmissions field in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information.",
+  DocumentationMode.replace,
+  "csharp"
+);
+@@clientDoc(
+  BillingAccountOrderByColumnEnum.PreviousMonthEmissions,
+  "The previousMonthEmissions field in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information.",
+  DocumentationMode.replace,
+  "csharp"
+);
+@@clientDoc(
+  BillingAccountOrderByColumnEnum.MonthOverMonthEmissionsChangeRatio,
+  "The monthOverMonthEmissionsChangeRatio field in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information.",
+  DocumentationMode.replace,
+  "csharp"
+);
+@@clientDoc(
+  BillingAccountOrderByColumnEnum.MonthlyEmissionsChangeValue,
+  "The monthlyEmissionsChangeValue field in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information.",
+  DocumentationMode.replace,
+  "csharp"
+);
