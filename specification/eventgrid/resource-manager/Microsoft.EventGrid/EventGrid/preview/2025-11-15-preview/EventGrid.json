@@ -12207,12 +12207,12 @@
         "minimumThroughputUnits": {
           "type": "integer",
           "format": "int32",
-          "description": "Minimum number of Throughput Units for auto-scaling. Valid only when EnableAutoScale is true."
+          "description": "Minimum number of Throughput Units for auto-scaling. Valid only when auto-scaling is enabled."
         },
         "maximumThroughputUnits": {
           "type": "integer",
           "format": "int32",
-          "description": "Maximum number of Throughput Units for auto-scaling. Valid only when EnableAutoScale is true."
+          "description": "Maximum number of Throughput Units for auto-scaling. Valid only when auto-scaling is enabled."
         }
       }
     },
@@ -20004,7 +20004,7 @@
     },
     "UpdateAutoScaleConfiguration": {
       "type": "object",
-      "description": "UpdateAutoScaleConfiguration definition.",
+      "description": "Auto-scale settings to update on the namespace resource.",
       "properties": {
         "enableAutoScale": {
           "type": "boolean",
@@ -20013,12 +20013,12 @@
         "minimumThroughputUnits": {
           "type": "integer",
           "format": "int32",
-          "description": "Minimum number of Throughput Units for auto-scaling. Valid only when EnableAutoScale is true."
+          "description": "Minimum number of Throughput Units for auto-scaling. Valid only when auto-scaling is enabled."
         },
         "maximumThroughputUnits": {
           "type": "integer",
           "format": "int32",
-          "description": "Maximum number of Throughput Units for auto-scaling. Valid only when EnableAutoScale is true."
+          "description": "Maximum number of Throughput Units for auto-scaling. Valid only when auto-scaling is enabled."
         }
       }
     },

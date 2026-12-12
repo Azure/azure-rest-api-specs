@@ -3626,18 +3626,18 @@ model AutoScaleConfiguration {
   enableAutoScale?: boolean;
 
   /**
-   * Minimum number of Throughput Units for auto-scaling. Valid only when EnableAutoScale is true.
+   * Minimum number of Throughput Units for auto-scaling. Valid only when auto-scaling is enabled.
    */
   minimumThroughputUnits?: int32;
 
   /**
-   * Maximum number of Throughput Units for auto-scaling. Valid only when EnableAutoScale is true.
+   * Maximum number of Throughput Units for auto-scaling. Valid only when auto-scaling is enabled.
    */
   maximumThroughputUnits?: int32;
 }
 
 /**
- * UpdateAutoScaleConfiguration definition.
+ * Auto-scale settings to update on the namespace resource.
  */
 model UpdateAutoScaleConfiguration {
   /**
@@ -3647,12 +3647,12 @@ model UpdateAutoScaleConfiguration {
   enableAutoScale?: boolean;
 
   /**
-   * Minimum number of Throughput Units for auto-scaling. Valid only when EnableAutoScale is true.
+   * Minimum number of Throughput Units for auto-scaling. Valid only when auto-scaling is enabled.
    */
   minimumThroughputUnits?: int32;
 
   /**
-   * Maximum number of Throughput Units for auto-scaling. Valid only when EnableAutoScale is true.
+   * Maximum number of Throughput Units for auto-scaling. Valid only when auto-scaling is enabled.
    */
   maximumThroughputUnits?: int32;
 }
