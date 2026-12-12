@@ -288,7 +288,7 @@ using TypeSpec.Versioning;
   "csharp"
 );
 
-// The SDK preserves its flattened compatibility getters over these distinct objects.
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "The SDK preserves its flattened compatibility getters over these distinct objects."
 @@clientOption(
   UnifiedResilienceItemGoalRequirement,
   "disable-safe-flatten",
