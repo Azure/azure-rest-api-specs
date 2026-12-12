@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import {
-  readResponseBytesWithLimit,
+  downloadLatestRunArtifactText,
   type RunArtifactMetadata,
 } from "@azure-tools/github-core/artifacts";
 import {
@@ -138,32 +138,6 @@ function parseTimestampMs(timestamp: string | null | undefined): number | undefi
   return Number.isNaN(parsed) ? undefined : parsed;
 }
 
-function pickLatestArtifact(
-  artifacts: ReadonlyArray<RunArtifactMetadata>,
-  name: string,
-  minCreatedAtMs?: number,
-): RunArtifactMetadata | undefined {
-  return artifacts
-    .filter((item) => {
-      if (item.name !== name || item.expired) {
-        return false;
-      }
-      if (minCreatedAtMs !== undefined) {
-        const createdAtMs = parseTimestampMs(item.created_at);
-        if (createdAtMs === undefined || createdAtMs < minCreatedAtMs) {
-          return false;
-        }
-      }
-      return true;
-    })
-    .sort((left, right) => {
-      const dateDiff =
-        (parseTimestampMs(right.updated_at ?? right.created_at) ?? 0) -
-        (parseTimestampMs(left.updated_at ?? left.created_at) ?? 0);
-      return dateDiff !== 0 ? dateDiff : (right.id ?? 0) - (left.id ?? 0);
-    })[0];
-}
-
 function parseSuppressionsReport(rawJson: string): TypeSpecSuppressionsReport {
   const parsed: unknown = JSON.parse(rawJson);
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
@@ -195,65 +169,18 @@ export async function downloadSuppressionsReport(
   listRunArtifacts: (runId: number) => Promise<ReadonlyArray<RunArtifactMetadata>>,
   options?: { minCreatedAtMs?: number },
 ): Promise<TypeSpecSuppressionsReport | undefined> {
-  const artifacts = await listRunArtifacts(runId);
-
-  const artifact = pickLatestArtifact(
-    artifacts,
-    TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME,
-    options?.minCreatedAtMs,
-  );
-
-  if (!artifact?.id) {
-    return undefined;
-  }
-
-  if (
-    typeof artifact.size_in_bytes === "number" &&
-    artifact.size_in_bytes > MAX_SUPPRESSIONS_REPORT_JSON_BYTES
-  ) {
-    throw new Error(
-      `Artifact '${artifact.name}' (${artifact.size_in_bytes} bytes) exceeds maximum size of ${MAX_SUPPRESSIONS_REPORT_JSON_BYTES} bytes`,
-    );
-  }
-
-  const download = await github.rest.actions.downloadArtifact({
+  const rawJson = await downloadLatestRunArtifactText({
+    github,
+    core,
     owner,
     repo,
-    artifact_id: artifact.id,
-    // The REST API uses "zip" as archive_format even for single-file (archive: false) artifacts.
-    archive_format: "zip",
-    request: { parseSuccessResponseBody: false },
+    runId,
+    artifactName: TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME,
+    maxBytes: MAX_SUPPRESSIONS_REPORT_JSON_BYTES,
+    listRunArtifacts,
+    minCreatedAtMs: options?.minCreatedAtMs,
   });
-
-  let payloadBytes: Uint8Array;
-  if (download.data instanceof Uint8Array) {
-    if (download.data.byteLength > MAX_SUPPRESSIONS_REPORT_JSON_BYTES) {
-      throw new Error(
-        `Artifact '${artifact.name}' (${download.data.byteLength} bytes) exceeds maximum size of ${MAX_SUPPRESSIONS_REPORT_JSON_BYTES} bytes`,
-      );
-    }
-    payloadBytes = download.data;
-  } else if (download.data instanceof ArrayBuffer) {
-    if (download.data.byteLength > MAX_SUPPRESSIONS_REPORT_JSON_BYTES) {
-      throw new Error(
-        `Artifact '${artifact.name}' (${download.data.byteLength} bytes) exceeds maximum size of ${MAX_SUPPRESSIONS_REPORT_JSON_BYTES} bytes`,
-      );
-    }
-    payloadBytes = new Uint8Array(download.data);
-  } else if (download.data instanceof ReadableStream) {
-    payloadBytes = await readResponseBytesWithLimit(
-      new Response(download.data),
-      MAX_SUPPRESSIONS_REPORT_JSON_BYTES,
-    );
-  } else {
-    throw new Error(`Unexpected download payload for artifact ID: ${artifact.id}`);
-  }
-
-  core.info(
-    `Downloaded ${artifact.name} artifact ID: ${artifact.id} (${payloadBytes.byteLength} bytes)`,
-  );
-
-  return parseSuppressionsReport(new TextDecoder("utf-8", { fatal: true }).decode(payloadBytes));
+  return rawJson === undefined ? undefined : parseSuppressionsReport(rawJson);
 }
 
 function escapeHtml(value: string): string {

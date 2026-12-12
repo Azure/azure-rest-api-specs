@@ -16,6 +16,14 @@ import summarizeChecks from "../../src/summarize-checks/summarize-checks.ts";
 import { createMockCore, createMockGithub } from "@azure-tools/github-core/test/mocks";
 import { fullGitSha } from "../../../shared/test/examples.ts";
 import { ImpactAssessmentSchema } from "../../src/summarize-checks/labelling.ts";
+import {
+  TYPESPEC_BREAKING_CHANGE_REVIEW_REQUIRED_LABEL,
+  TYPESPEC_UNVERSIONED_CHANGE_REVIEW_REQUIRED_LABEL,
+} from "../../src/label.ts";
+import {
+  TYPESPEC_BREAKING_CHANGE_REPORT_ARTIFACT_NAME,
+  TYPESPEC_BREAKING_CHANGE_WORKFLOW_NAME,
+} from "../../src/typespec-breaking-change/breaking-change-comment.ts";
 
 export type CheckRunData = import("../../src/summarize-checks/summarize-checks.ts").CheckRunData;
 
@@ -886,6 +894,154 @@ describe("ARM review label handoff", () => {
       );
       expect(core.setOutput).toHaveBeenCalledWith("arm_signoff_recheck_needed", true);
       expect(github.rest.issues.createComment).toHaveBeenCalledTimes(1);
+    });
+
+    describe("TypeSpec breaking change reconciliation", () => {
+      const breakingChangeContext = {
+        eventName: "workflow_run",
+        runId: 999,
+        repo: { owner: "Azure", repo: "azure-rest-api-specs" },
+        payload: {
+          action: "completed",
+          workflow_run: {
+            id: 820,
+            name: TYPESPEC_BREAKING_CHANGE_WORKFLOW_NAME,
+            event: "pull_request",
+            head_sha: fullGitSha,
+            conclusion: "success",
+            pull_requests: [{ number: 123 }],
+            repository: { owner: { login: "Azure" }, name: "azure-rest-api-specs" },
+          },
+        },
+      } as unknown as Parameters<typeof summarizeChecks>[0]["context"];
+
+      function setup(labels: string[] = [], comments: unknown[] = []) {
+        const github = createMockGithub();
+        const core = createMockCore();
+        github.rest.pulls.get.mockResolvedValue({
+          data: {
+            state: "open",
+            head: { sha: fullGitSha },
+            base: { ref: "main", repo: { private: false } },
+            draft: false,
+            labels: labels.map((name) => ({ name })),
+          },
+        });
+        github.rest.issues.listComments.mockResolvedValue({ data: comments });
+        github.rest.issues.createComment.mockResolvedValue({ data: { id: 10 } });
+        github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+          data: {
+            workflow_runs: [
+              {
+                id: 820,
+                run_attempt: 1,
+                name: TYPESPEC_BREAKING_CHANGE_WORKFLOW_NAME,
+                event: "pull_request",
+                status: "completed",
+                conclusion: "success",
+                updated_at: "2026-01-01T00:00:00Z",
+                html_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/820",
+              },
+            ],
+          },
+        });
+        return { github, core };
+      }
+
+      function useReport(github: ReturnType<typeof createMockGithub>) {
+        const finding = {
+          specPath: "specification/demo/Demo",
+          kind: "property-removed",
+          rule: "r",
+          message: "removed",
+          baseVersion: "2025-01-01",
+          headVersion: "2026-01-01",
+          justified: false,
+        };
+        const report = {
+          schemaVersion: 1,
+          baseRevision: "base",
+          headRevision: fullGitSha,
+          projects: [{ specPath: "specification/demo/Demo", status: "analyzed" }],
+          findings: [
+            { ...finding, phase: "cross-version" },
+            { ...finding, phase: "same-version", headVersion: "2025-01-01" },
+          ],
+        };
+        github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
+          data: {
+            artifacts: [
+              {
+                id: 9,
+                name: TYPESPEC_BREAKING_CHANGE_REPORT_ARTIFACT_NAME,
+                expired: false,
+                size_in_bytes: 100,
+                created_at: "2026-01-01T00:01:00Z",
+              },
+            ],
+          },
+        });
+        github.rest.actions.downloadArtifact.mockResolvedValue({
+          data: Buffer.from(JSON.stringify(report)),
+        });
+      }
+
+      function nextStepsBody(github: ReturnType<typeof createMockGithub>): string | undefined {
+        return github.rest.issues.createComment.mock.calls
+          .map((call) => (call[0] as { body: string }).body)
+          .find((body) => body.includes("## Next Steps to Merge"));
+      }
+
+      it("adds review-required labels in one call and points Next Steps to the comment", async () => {
+        const { github, core } = setup();
+        useReport(github);
+
+        await summarizeChecks({ github, core, context: breakingChangeContext });
+
+        expect(github.rest.issues.addLabels).toHaveBeenCalledTimes(1);
+        expect(github.rest.issues.addLabels).toHaveBeenCalledWith(
+          expect.objectContaining({
+            labels: [
+              TYPESPEC_BREAKING_CHANGE_REVIEW_REQUIRED_LABEL,
+              TYPESPEC_UNVERSIONED_CHANGE_REVIEW_REQUIRED_LABEL,
+            ],
+          }),
+        );
+        expect(nextStepsBody(github)).toContain(
+          "[TypeSpec Breaking Change Analysis](https://github.com/Azure/azure-rest-api-specs/pull/123#issuecomment-10) comment (informational",
+        );
+      });
+
+      it("still publishes Next Steps before rejecting when adding labels fails", async () => {
+        const { github, core } = setup();
+        useReport(github);
+        github.rest.issues.addLabels.mockRejectedValue(new Error("label API error"));
+
+        await expect(
+          summarizeChecks({ github, core, context: breakingChangeContext }),
+        ).rejects.toThrow(/label API error/);
+
+        expect(nextStepsBody(github)).toBeDefined();
+      });
+
+      it("lists the run's artifacts once and makes no writes for a clean PR", async () => {
+        const { github, core } = setup();
+        github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
+          data: { artifacts: [] },
+        });
+
+        await summarizeChecks({ github, core, context: breakingChangeContext });
+
+        expect(github.rest.actions.listWorkflowRunArtifacts).toHaveBeenCalledTimes(1);
+        expect(github.rest.actions.listWorkflowRunArtifacts).toHaveBeenCalledWith(
+          expect.objectContaining({ run_id: 820 }),
+        );
+        expect(github.rest.actions.downloadArtifact).not.toHaveBeenCalled();
+        expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+        expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+        expect(github.rest.issues.updateComment).not.toHaveBeenCalled();
+        expect(nextStepsBody(github)).not.toContain("TypeSpec Breaking Change Analysis");
+      });
     });
   });
 });

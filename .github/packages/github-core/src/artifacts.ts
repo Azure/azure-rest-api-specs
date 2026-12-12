@@ -1,4 +1,4 @@
-import type { Core } from "./github.ts";
+import type { Core, GitHub } from "./github.ts";
 import { fetchWithRetry } from "./retries.ts";
 
 /** Subset of GitHub Actions workflow-run artifact metadata shared across workflow helpers. */
@@ -715,4 +715,113 @@ export async function fetchFailedArtifact({
     retryOptions,
     fetchImpl,
   );
+}
+
+function parseTimestampMs(timestamp: string | null | undefined): number | undefined {
+  if (!timestamp) {
+    return undefined;
+  }
+  const parsed = Date.parse(timestamp);
+  return Number.isNaN(parsed) ? undefined : parsed;
+}
+
+/**
+ * Picks the most recently updated non-expired artifact named `name`, optionally ignoring artifacts
+ * created before `minCreatedAtMs` (reruns keep artifacts from earlier attempts of the same run).
+ */
+export function pickLatestRunArtifact(
+  artifacts: ReadonlyArray<RunArtifactMetadata>,
+  name: string,
+  minCreatedAtMs?: number,
+): RunArtifactMetadata | undefined {
+  return artifacts
+    .filter((item) => {
+      if (item.name !== name || item.expired) {
+        return false;
+      }
+      if (minCreatedAtMs !== undefined) {
+        const createdAtMs = parseTimestampMs(item.created_at);
+        if (createdAtMs === undefined || createdAtMs < minCreatedAtMs) {
+          return false;
+        }
+      }
+      return true;
+    })
+    .sort((left, right) => {
+      const dateDiff =
+        (parseTimestampMs(right.updated_at ?? right.created_at) ?? 0) -
+        (parseTimestampMs(left.updated_at ?? left.created_at) ?? 0);
+      return dateDiff !== 0 ? dateDiff : (right.id ?? 0) - (left.id ?? 0);
+    })[0];
+}
+
+/**
+ * Downloads the latest raw (`archive: false`) single-file artifact named `artifactName` from a
+ * workflow run and decodes it as strict UTF-8, rejecting payloads larger than `maxBytes`.
+ * Returns `undefined` when the run has no matching non-expired artifact.
+ */
+export async function downloadLatestRunArtifactText({
+  github,
+  core,
+  owner,
+  repo,
+  runId,
+  artifactName,
+  maxBytes,
+  listRunArtifacts,
+  minCreatedAtMs,
+}: {
+  github: GitHub;
+  core: Core;
+  owner: string;
+  repo: string;
+  runId: number;
+  artifactName: string;
+  maxBytes: number;
+  listRunArtifacts: (runId: number) => Promise<ReadonlyArray<RunArtifactMetadata>>;
+  minCreatedAtMs?: number;
+}): Promise<string | undefined> {
+  const artifact = pickLatestRunArtifact(
+    await listRunArtifacts(runId),
+    artifactName,
+    minCreatedAtMs,
+  );
+  if (!artifact?.id) {
+    return undefined;
+  }
+
+  const tooLarge = (bytes: number) =>
+    new Error(
+      `Artifact '${artifact.name}' (${bytes} bytes) exceeds maximum size of ${maxBytes} bytes`,
+    );
+  if (typeof artifact.size_in_bytes === "number" && artifact.size_in_bytes > maxBytes) {
+    throw tooLarge(artifact.size_in_bytes);
+  }
+
+  const download = await github.rest.actions.downloadArtifact({
+    owner,
+    repo,
+    artifact_id: artifact.id,
+    // The REST API uses "zip" as archive_format even for single-file (archive: false) artifacts.
+    archive_format: "zip",
+    request: { parseSuccessResponseBody: false },
+  });
+
+  const data: unknown = download.data;
+  let payloadBytes: Uint8Array;
+  if (data instanceof Uint8Array || data instanceof ArrayBuffer) {
+    payloadBytes = data instanceof Uint8Array ? data : new Uint8Array(data);
+    if (payloadBytes.byteLength > maxBytes) {
+      throw tooLarge(payloadBytes.byteLength);
+    }
+  } else if (data instanceof ReadableStream) {
+    payloadBytes = await readResponseBytesWithLimit(new Response(data), maxBytes);
+  } else {
+    throw new Error(`Unexpected download payload for artifact ID: ${artifact.id}`);
+  }
+
+  core.info(
+    `Downloaded ${artifact.name} artifact ID: ${artifact.id} (${payloadBytes.byteLength} bytes)`,
+  );
+  return new TextDecoder("utf-8", { fatal: true }).decode(payloadBytes);
 }
