@@ -65,7 +65,7 @@ export async function readTspConfig(folder: string) {
 }
 
 export async function getSuppressions(path: string): Promise<Suppression[]> {
-  return getSuppressionsImpl("TypeSpecValidation", path, context);
+  return getSuppressionsImpl("TypeSpecValidation", path, context, { includeSource: true });
 }
 
 export function getStructureVersion(relativePath: string): 1 | 2 {

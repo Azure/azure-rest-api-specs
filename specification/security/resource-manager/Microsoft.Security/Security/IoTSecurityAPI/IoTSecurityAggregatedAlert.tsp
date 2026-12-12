@@ -64,6 +64,7 @@ interface IoTSecurityAggregatedAlerts {
   /**
    * Use this method to dismiss an aggregated IoT Security Solution Alert.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published IotSecuritySolutionsAnalyticsAggregatedAlert_Dismiss POST response is HTTP 200 without a body."
   @tag("Aggregated Alert")
   dismiss is ArmResourceActionSync<
     IoTSecurityAggregatedAlert,

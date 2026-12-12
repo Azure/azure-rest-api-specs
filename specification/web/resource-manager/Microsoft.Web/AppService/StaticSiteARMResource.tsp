@@ -211,6 +211,7 @@ interface StaticSiteARMResources {
   /**
    * Description for Creates or updates the app settings of a static site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateStaticSiteAppSettings retains the existing App Service PUT path staticSites/{name}/config/appsettings."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates or updates the app settings of a static site.")
   @put
@@ -225,6 +226,7 @@ interface StaticSiteARMResources {
   /**
    * Description for Creates or updates the function app settings of a static site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateStaticSiteFunctionAppSettings retains the existing App Service PUT path staticSites/{name}/config/functionappsettings."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates or updates the function app settings of a static site.")
   @put
@@ -342,6 +344,7 @@ interface StaticSiteARMResources {
   /**
    * Description for Resets the api key for an existing static site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published StaticSites_ResetStaticSiteApiKey POST response is HTTP 200 without a body."
   @summary("Resets the api key for an existing static site.")
   @action("resetapikey")
   resetStaticSiteApiKey is ArmResourceActionSync<
