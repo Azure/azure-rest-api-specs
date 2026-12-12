@@ -564,6 +564,27 @@ union PrivateEndpointConnectionsParentTypeCsharp {
   "EventGridCustomerManagedKeyEncryption",
   "csharp"
 );
+@@clientName(
+  AutoScaleConfiguration,
+  "EventGridNamespaceAutoScaleConfiguration",
+  "csharp"
+);
+@@clientName(
+  AutoScaleConfiguration.enableAutoScale,
+  "IsAutoScaleEnabled",
+  "csharp"
+);
+@@clientName(
+  UpdateAutoScaleConfiguration,
+  "EventGridNamespaceAutoScalePatch",
+  "csharp"
+);
+@@clientName(
+  UpdateAutoScaleConfiguration.enableAutoScale,
+  "IsAutoScaleEnabled",
+  "csharp"
+);
+@@clientName(IpAddressType, "EventGridNamespaceIPAddressType", "csharp");
 @@alternateType(
   WebhookAuthenticationSettings.azureActiveDirectoryApplicationIdOrUri,
   url,
