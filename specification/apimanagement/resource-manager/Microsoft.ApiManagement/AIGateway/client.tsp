@@ -40,7 +40,11 @@ using Azure.ClientGenerator.Core;
   "baseUri",
   "csharp"
 );
-@@clientName(Microsoft.ApiManagement.AiGatewayResource, "AIGateway", "csharp");
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayResource,
+  "ApiManagementAIGateway",
+  "csharp"
+);
 @@clientName(
   Microsoft.ApiManagement.AiGatewayProperties,
   "AIGatewayProperties",
@@ -53,7 +57,7 @@ using Azure.ClientGenerator.Core;
 );
 @@clientName(
   Microsoft.ApiManagement.AiGatewayUpdateParameters,
-  "AIGatewayPatch",
+  "ApiManagementAIGatewayPatch",
   "csharp"
 );
 @@clientName(
