@@ -84,6 +84,7 @@ interface VirtualMachines {
       /**
        * The expand expression to apply on the operation. 'InstanceView' retrieves a snapshot of the runtime properties of the virtual machine that is managed by the platform and can change outside of control plane operations. 'UserData' retrieves the UserData property as part of the VM model view that was provided by the user during the VM Create/Update operation.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing VirtualMachines.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: InstanceViewTypes;
     }
@@ -149,6 +150,7 @@ interface VirtualMachines {
       /**
        * Optional parameter to force delete virtual machines.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing VirtualMachines.delete.forceDeletion retains the forceDeletion query parameter for DELETE operations; preserve wire compatibility."
       @query("forceDeletion")
       forceDeletion?: boolean;
     }
@@ -212,7 +214,7 @@ interface VirtualMachines {
   >;
 
   /**
-   * Attach and detach data disks to/from the virtual machine.
+   * [Preview Feature] Attach and detach data disks to/from the virtual machine.
    */
   attachDetachDataDisks is ComputeResourceActionAsync<
     VirtualMachine,
@@ -250,12 +252,14 @@ interface VirtualMachines {
       /**
        * Optional parameter to hibernate a virtual machine.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing deallocate POST contract uses hibernate in the query; preserve wire compatibility."
       @query("hibernate")
       hibernate?: boolean;
 
       /**
        * Optional parameter to force deallocate a virtual machine. Default is false.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing deallocate POST contract uses forceDeallocate in the query; preserve wire compatibility."
       @added(Versions.v2025_11_01)
       @query("forceDeallocate")
       forceDeallocate?: boolean;
@@ -266,6 +270,7 @@ interface VirtualMachines {
   /**
    * Sets the OS state of the virtual machine to generalized. It is recommended to sysprep the virtual machine before performing this operation. For Windows, please refer to [Create a managed image of a generalized VM in Azure](https://docs.microsoft.com/azure/virtual-machines/windows/capture-image-resource). For Linux, please refer to [How to create an image of a virtual machine or VHD](https://docs.microsoft.com/azure/virtual-machines/linux/capture-image).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published VirtualMachines_Generalize POST response is HTTP 200 without a body."
   generalize is ComputeResourceActionSync<VirtualMachine, void, OkResponse>;
 
   /**
@@ -309,6 +314,7 @@ interface VirtualMachines {
       /**
        * The parameter to request non-graceful VM shutdown. True value for this flag indicates non-graceful shutdown whereas false indicates otherwise. Default value for this flag is false if not specified
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing powerOff POST contract uses skipShutdown in the query; preserve wire compatibility."
       @query("skipShutdown")
       skipShutdown?: boolean;
     },
@@ -368,6 +374,7 @@ interface VirtualMachines {
       /**
        * Expiration duration in minutes for the SAS URIs with a value between 1 to 1440 minutes. **Note:** If not specified, SAS URIs will be generated with a default expiration duration of 120 minutes.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing retrieveBootDiagnosticsData POST contract uses sasUriExpirationTimeInMinutes in the query; preserve wire compatibility."
       @query("sasUriExpirationTimeInMinutes")
       sasUriExpirationTimeInMinutes?: int32;
     }

@@ -127,7 +127,7 @@ as license to recommend deletion.
    jsonpath, shape, or grep the author should run (e.g., for
    `ProvisioningStateMustBeReadOnly`: confirm no `provisioningState`
    property in the emitted swagger is shaped as `{ "$ref": "...",
-"readOnly": true }`, because `readOnly` siblings of `$ref` are
+   "readOnly": true }`, because `readOnly` siblings of `$ref` are
    ignored per JSON Schema). For TypeSpec projects, the preferred remedy is the emitter option `use-read-only-status-schema: true` in `tspconfig.yaml` -- recommend it over keeping the suppression; see [`provisioning-state.md`](./provisioning-state.md), section "`ProvisioningStateMustBeReadOnly` -- Emitter Workaround".
 3. **Name the safe alternative explicitly.** If the rule still fires
    on the emitted artifact, the alternatives are (a) fix the source so
@@ -183,8 +183,8 @@ Starting in 2024, suppressions can also be specified in a YAML file at
   reason: <string>
 ```
 
-- **`tool`**: The CI check being suppressed (e.g., `TypeSpecRequirement`,
-  `LintDiff`, `BreakingChange`).
+- **`tool`**: The CI check being suppressed (e.g., `LintDiff`,
+  `BreakingChange`). `TypeSpecRequirement` cannot be suppressed.
 - **`path`**: A glob pattern scoping the suppression. **MUST** be
   narrow and version-scoped (e.g., `stable/2025-01-01/**`). Broad
   patterns like `data-plane/**` are not acceptable.

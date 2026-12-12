@@ -55,19 +55,18 @@ VS Code agent manually.
 
 | Trigger                          | Condition                                                                                                                                                          |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| PR opened                        | PR carries the `WaitForARMFeedback` label; triggered by a user with write access or above; touches `specification/**` files; does not have `skip-arm-review` label |
-| PR synchronized (new push)       | Same conditions as opened; prior in-progress run is cancelled automatically (debounce). External-author pushes require a maintainer to run `/arm-review` again     |
-| PR marked ready for review       | Same conditions as opened; no additional push is needed                                                                                                            |
-| `WaitForARMFeedback` label added | Applying the label triggers a review directly when added by a write-access user or the trusted `github-actions[bot]` repository automation                         |
+| Initial review handoff           | Summarize Checks establishes readiness and explicitly dispatches the first review for an eligible non-draft ARM PR                                               |
+| `WaitForARMFeedback` label added | Applying the label triggers a review directly when added by a user with write access or above to a non-draft PR                                                  |
+| `ARMChangesRequested` label removed | Removing the label requests a fresh review on a non-draft PR; requires write access or above, but does not require `WaitForARMFeedback`                       |
 | `/arm-review` comment            | On-demand: posted by a user with write access or above; runs on drafts and without `WaitForARMFeedback`, unless `skip-arm-review` is present                       |
 | `workflow_dispatch`              | On-demand: repository maintainer triggers manually with a PR number; skipped when `skip-arm-review` is present                                                     |
 
-> **Automated vs. on-demand:** The automated triggers (`opened` /
-> `synchronize` / `labeled` / `ready_for_review`) only run when the PR is not a
-> draft and carries the `WaitForARMFeedback` label -- this keeps automated
-> reviews scoped to PRs that are actually awaiting ARM feedback. Adding the
-> label is itself a trigger, so a review starts as soon as a maintainer applies
-> it to a non-draft PR. The on-demand triggers (`/arm-review`,
+> **Re-review after fixes:** Remove `ARMChangesRequested` to request a fresh AI
+> review. The reviewer does not wait for Summarize Checks to restore
+> `WaitForARMFeedback`; queue labels are reconciled independently.
+> Label-triggered reviews require a non-draft PR. Label changes made using
+> `GITHUB_TOKEN` do not trigger another workflow.
+> The on-demand triggers (`/arm-review`,
 > `workflow_dispatch`) do not require `WaitForARMFeedback` and can run on drafts,
 > but all GitHub Actions triggers honor `skip-arm-review`.
 
@@ -75,10 +74,10 @@ VS Code agent manually.
 (`forks: ["*"]`), matching the other PR workflows in this repo. gh-aw's
 built-in role check only lets users with **write access or above** trigger it,
 with one explicit exception for `github-actions[bot]`, which lets the trusted
-summarize-checks automation trigger the review when it applies
-`WaitForARMFeedback`. An externally-authored fork PR is reviewed only after a
-maintainer applies the label or runs `/arm-review`; later pushes by the external
-author require another maintainer-triggered review. Fork PRs are handled safely
+Summarize Checks automation explicitly dispatch the initial review.
+An externally-authored fork PR can also be reviewed when a maintainer adds
+`WaitForARMFeedback`, removes `ARMChangesRequested`, or posts `/arm-review`;
+later pushes alone do not request a fresh review. Fork PRs are handled safely
 because the agent never checks out untrusted PR head code (`checkout: false`),
 reads spec files only through the read-only GitHub MCP toolset (which
 additionally runs at `approved` integrity for defense in depth), and writes only
@@ -679,6 +678,51 @@ as well as unjustified new suppressions that mask real compliance issues.
 - **Suppressions** -- `readme.md` and `suppressions.yaml` continuity across API versions
   (carried-over, dropped, and new suppressions)
 
+## Reporting a Reviewer Concern
+
+Use `/arm-api-reviewer-issue` to describe a concern about the ARM API Reviewer
+in ordinary language. The skill covers reviewer behavior, API-guidance
+interpretation, review process, and supporting repository workflows.
+
+1. Describe what you saw and what you expected. Share a public example if you
+   have one. You do not need a rule ID or detailed process knowledge.
+2. The skill researches relevant guidance and checks existing
+   [ARM API Reviewer issues](https://github.com/Azure/azure-rest-api-specs/issues?q=is%3Aissue+state%3Aopen+label%3A%22ARM+API+Reviewer+agent%22).
+   An exact duplicate returns the existing link without creating or changing
+   an issue.
+3. Review the complete proposed issue in the main chat, then use the separate
+   approval prompt. The preview includes the title, body, destination, labels,
+   and assignee, not just a file link or a copy hidden in the approval dialog.
+   The skill files only in public `Azure/azure-rest-api-specs`; do not provide
+   private evidence.
+   When it says **"Awaiting your approval. No issue has been created."**, the
+   draft is ready and needs your decision. Approve it, request edits, or cancel;
+   there is no need to wait for more preparation or use a special approval phrase.
+4. GitHub applies labels and assignees to a new issue only when the author has
+   push access to the repository. Without it, the preview says that a maintainer
+   needs to add the `ARM API Reviewer agent` label; the `ARM API Reviewer agent:`
+   title prefix keeps the issue discoverable.
+5. With push access, when Copilot is assignable and the draft is
+   implementation-ready, the skill proposes assigning Copilot. Assignment starts
+   Copilot cloud agent work toward a pull request that still needs human review.
+   Copilot sees the issue title, description, and existing comments at assignment
+   time, not comments added later. Put follow-up information on the pull request,
+   as described in [GitHub's assignment guidance](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/kick-off-a-task).
+   Remove the assignee before approving if you do not want that.
+6. After publication, the skill verifies the issue and returns its URL. Labels
+   or comments added by repository automation, such as Issue Triage, are reported
+   but are not treated as a mismatch. A missing approval, blocked check, or
+   uncertain result is not reported as successful creation.
+
+Example requests:
+
+1. "The ARM reviewer did not start for my PR. Help me report it."
+2. "The reviewer flagged a pattern that I believe our guidance allows."
+3. "I would like clearer instructions for retrying a failed ARM review."
+
+See the [issue-submission skill](../.github/skills/arm-api-reviewer-issue/SKILL.md)
+for the scope, public-safety rules, and approval workflow.
+
 ## Tips
 
 - **Be specific.** Include the PR number or URL in your request. This produces
@@ -720,9 +764,9 @@ The agent **does not**:
 - [Azure Resource Provider Contract (RPC)](https://eng.ms/docs/products/arm/api_contracts/resource-provider-contract/v10)
 - [Getting Started with OpenAPI Specifications](Getting%20started%20with%20OpenAPI%20specifications.md)
 - [Getting Started with TypeSpec Specifications](Getting-started-with-TypeSpec-specifications.md)
-- [Breaking Changes Guidelines](Breaking%20changes%20guidelines.md)
+- [Azure Breaking Changes Policy](https://aka.ms/AzBreakingChangesPolicy)
 - [CI Fix Guide](ci-fix.md)
-- [Directory Structure](directory-structure.md)
+- [Directory Structure](https://aka.ms/azsdk/spec-dirs)
 
 ### Agent Files (under `.github/`)
 

@@ -71,7 +71,7 @@ catalog, grader types, running instructions, and contribution guide.
 ### Quick start
 
 ```bash
-# Prerequisites: Node.js >= 20, npm >= 11.11.1
+# Prerequisites: Node.js >= 22.14.0, npm >= 11.11.1
 # Clone and build vally
 git clone https://github.com/microsoft/vally.git
 cd vally && npm install && npm run build && cd -
@@ -100,6 +100,18 @@ Changes to any of these files should pass the eval suite before merging:
 - `.github/skills/azure-api-review/**`
 - `.github/skills/evals/arm-api-reviewer/**`
 
+### Reporting reviewer issues
+
+The **arm-api-reviewer-issue** skill
+([`skills/arm-api-reviewer-issue/`](arm-api-reviewer-issue/)) helps users
+report concerns about the ARM API Reviewer as public issues in
+`Azure/azure-rest-api-specs`. It checks open ARM API Reviewer issues for
+duplicates, drafts a plain-language issue, shows the complete draft with its
+labels and assignee, and creates the issue only after explicit approval. When
+the user has push access and the draft is implementation-ready, it can propose
+assigning Copilot. Changes to this skill should pass its Waza suites; see
+[`arm-api-reviewer-issue/evals/README.md`](arm-api-reviewer-issue/evals/README.md).
+
 ---
 
 ## Data-Plane API Reviewer
@@ -125,8 +137,12 @@ invented coverage status.
 
 The unattended entry point is the gh-aw workflow
 [`.github/workflows/data-plane-api-review.md`](../workflows/data-plane-api-review.md),
-which normally runs when a maintainer applies the
-`data-plane-api-review-needed` label. `workflow_dispatch` with a PR number is
+which runs while a non-draft PR carries the
+`data-plane-review-requested` label (auto-applied on new-api-version data-plane
+PRs, or added by a maintainer): it fires on `opened` / `synchronize` /
+`ready_for_review` with the label present, or when the label is applied
+directly. It re-runs while the label is present (for example on each push), and
+skips drafts. `workflow_dispatch` with a PR number is
 retained for testing workflow changes from a branch. The reviewer has no
 mutating GitHub tools; `safe-outputs` is the only write channel.
 

@@ -48,6 +48,14 @@ enum Versions {
 
   @doc("Version 5 preview with Volume Group Snapshot support.")
   v2026_05_01_preview: "2026-05-01-preview",
+
+  @doc("Version 6 stable.")
+  @useDependency(LiftrBase.Versions.v2026_10_01)
+  @useDependency(LiftrBase.Storage.Versions.v1_preview)
+  v2026_10_01: "2026-10-01",
+
+  @doc("Preview version with customer-managed key encryption and telemetry support.")
+  v2026_11_01_preview: "2026-11-01-preview",
 }
 
 interface Operations extends Azure.ResourceManager.Operations {}
@@ -266,6 +274,127 @@ model StoragePoolProperties {
   @added(Versions.v2026_05_01_preview)
   @doc("Platform console access settings for the storage pool")
   platformConsoleSettings?: PlatformConsoleSettings;
+
+  @added(Versions.v2026_11_01_preview)
+  @doc("Encryption settings for the storage pool. On creation (PUT), omit this property to use MicrosoftManaged keys. Creating a pool with CustomerManaged encryption requires keyUrl and exactly one user-assigned managed identity on the storage pool with permission to access the key. PUT requests targeting an existing storage pool are rejected; use PATCH to update it. In PATCH requests, omitting encryption or identity preserves its existing configuration. For a pool already using CustomerManaged encryption, keyUrl and the managed identity can be updated separately or together. Requests to change CustomerManaged encryption to MicrosoftManaged or remove the managed identity while CustomerManaged encryption is configured are rejected.")
+  encryption?: StoragePoolEncryption;
+}
+
+@doc("A telemetry export target managed independently of its storage pool.")
+@added(Versions.v2026_11_01_preview)
+@parentResource(StoragePool)
+model TelemetryTarget is ProxyResource<TelemetryTargetProperties> {
+  ...ResourceNameParameter<
+    TelemetryTarget,
+    "telemetryTargetName",
+    "telemetryTargets",
+    NamePattern = "^[a-zA-Z0-9\\-_]{1,127}$"
+  >;
+}
+@@minLength(TelemetryTarget.name, 1);
+@@maxLength(TelemetryTarget.name, 127);
+@@doc(TelemetryTarget.name, "The name of the telemetry target.");
+
+@doc("Configuration and service-reported state of a telemetry export target.")
+@added(Versions.v2026_11_01_preview)
+model TelemetryTargetProperties {
+  @doc("The Azure resource ID of the destination. For ApplicationInsights, this must identify a Microsoft.Insights/components resource.")
+  @visibility(Lifecycle.Create, Lifecycle.Read, Lifecycle.Update)
+  telemetryTargetResourceId: Azure.Core.armResourceIdentifier;
+
+  @doc("The destination technology used to receive telemetry from the storage pool.")
+  @visibility(Lifecycle.Create, Lifecycle.Read, Lifecycle.Update)
+  targetType: TelemetryTargetType;
+
+  @doc("The client-provided HTTPS endpoint to which the storage pool exports logs.")
+  @visibility(Lifecycle.Create, Lifecycle.Read, Lifecycle.Update)
+  @pattern("^https://")
+  logIngestionUrl: url;
+
+  @doc("The client-provided HTTPS endpoint to which the storage pool exports metrics.")
+  @visibility(Lifecycle.Create, Lifecycle.Read, Lifecycle.Update)
+  @pattern("^https://")
+  metricIngestionUrl: url;
+
+  @doc("The service-reported health of telemetry export, when available. This is separate from provisioning state.")
+  @visibility(Lifecycle.Read)
+  status?: TelemetryTargetStatus;
+
+  @doc("The state of the latest provisioning operation on the telemetry target.")
+  @visibility(Lifecycle.Read)
+  provisioningState?: ProvisioningState;
+}
+
+@doc("Destination technologies supported by telemetry export targets.")
+@added(Versions.v2026_11_01_preview)
+union TelemetryTargetType {
+  @doc("Export telemetry to Azure Application Insights.")
+  ApplicationInsights: "ApplicationInsights",
+
+  string,
+}
+
+@doc("Service-reported health states of telemetry export.")
+@added(Versions.v2026_11_01_preview)
+union TelemetryTargetStatus {
+  @doc("Telemetry export is operating successfully.")
+  Healthy: "Healthy",
+
+  @doc("The service has detected a failure in telemetry export.")
+  Unhealthy: "Unhealthy",
+
+  @doc("Telemetry export is inactive while the target is being provisioned, deprovisioned, or updated.")
+  Inactive: "Inactive",
+
+  string,
+}
+
+@doc("Operations for managing storage pool telemetry export targets.")
+@added(Versions.v2026_11_01_preview)
+@armResourceOperations
+interface TelemetryTargets {
+  @doc("Creates or replaces a telemetry target.")
+  create is ArmResourceCreateOrReplaceAsync<TelemetryTarget>;
+
+  @doc("Updates a telemetry target. Omitted properties retain their existing values.")
+  update is ArmCustomPatchAsync<
+    TelemetryTarget,
+    Azure.ResourceManager.Foundations.ResourceUpdateModel<
+      TelemetryTarget,
+      TelemetryTargetProperties
+    >
+  >;
+
+  @doc("Gets a telemetry target and its service-reported state.")
+  get is ArmResourceRead<TelemetryTarget>;
+
+  @doc("Lists the telemetry targets belonging to a storage pool.")
+  listByStoragePool is ArmResourceListByParent<TelemetryTarget>;
+
+  @doc("Deletes a telemetry target and stops its telemetry export without deleting the destination resource.")
+  delete is ArmResourceDeleteWithoutOkAsync<TelemetryTarget>;
+}
+
+@added(Versions.v2026_11_01_preview)
+@doc("Encryption settings for a storage pool")
+model StoragePoolEncryption {
+  @doc("The type of key management used to encrypt the storage pool. In PATCH requests for a pool already using CustomerManaged encryption, omit this property to retain the existing encryption type when updating keyUrl. Changing CustomerManaged to MicrosoftManaged is not supported.")
+  encryptionType: StoragePoolEncryptionType;
+
+  @doc("Versioned Azure Key Vault key URL. Required when creating a storage pool with CustomerManaged encryption. In PATCH requests for a pool already using CustomerManaged encryption, omit this property to retain the existing key. A keyUrl-only PATCH updates the key without changing the encryption type or managed identity.")
+  keyUrl?: url;
+}
+
+@added(Versions.v2026_11_01_preview)
+@doc("Supported key management types for storage pool encryption")
+union StoragePoolEncryptionType {
+  @doc("Encrypt using Microsoft-managed keys")
+  MicrosoftManaged: "MicrosoftManaged",
+
+  @doc("Encrypt using a customer-managed Azure Key Vault key")
+  CustomerManaged: "CustomerManaged",
+
+  string,
 }
 
 @added(Versions.v2026_05_01_preview)
@@ -384,89 +513,53 @@ interface StoragePools {
     | ArmResponse<AvsStatus>
     | ErrorResponse;
 
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "TODO - Migrate to LRO pattern"
-  #suppress "@azure-tools/typespec-azure-core/no-openapi-client-extensions" "Existing use of the 'x-ms-long-running-operation', 'x-ms-long-running-operation-options' OpenAPI extension(s) predates the no-openapi-client-extensions rule; suppressed pending migration to first-class TypeSpec constructs."
   @doc("Initiate a connection between the storage pool and a specified AVS SDDC resource")
-  @armResourceAction(StoragePool)
-  @action("enableAvsConnection")
-  @extension("x-ms-long-running-operation", true)
-  @extension(
-    "x-ms-long-running-operation-options",
-    #{ `final-state-via`: "azure-async-operation" }
-  )
-  @post
-  enableAvsConnection(
-    ...ResourceInstanceParameters<StoragePool>,
+  @Azure.Core.useFinalStateVia("azure-async-operation")
+  enableAvsConnection is ArmResourceActionAsyncBase<
+    StoragePool,
+    StoragePoolEnableAvsConnectionPost,
+    ArmAcceptedLroResponse<
+      "Resource Operation accepted",
+      ArmCombinedLroHeaders & Azure.Core.Foundations.RetryAfterHeader
+    >,
+    Azure.ResourceManager.Foundations.DefaultBaseParameters<StoragePool>
+  >;
 
-    @doc("Storage pool EnableAvsConnection properties")
-    @body
-    properties: StoragePoolEnableAvsConnectionPost,
-  ):
-    | ArmAcceptedLroResponse<
-        "Resource Operation accepted",
-        ArmCombinedLroHeaders & Azure.Core.Foundations.RetryAfterHeader
-      >
-    | ErrorResponse;
-
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "TODO - Migrate to LRO pattern"
-  #suppress "@azure-tools/typespec-azure-core/no-openapi-client-extensions" "Existing use of the 'x-ms-long-running-operation', 'x-ms-long-running-operation-options' OpenAPI extension(s) predates the no-openapi-client-extensions rule; suppressed pending migration to first-class TypeSpec constructs."
   @doc("Disable the existing AVS connection")
-  @armResourceAction(StoragePool)
-  @action("disableAvsConnection")
-  @extension("x-ms-long-running-operation", true)
-  @extension(
-    "x-ms-long-running-operation-options",
-    #{ `final-state-via`: "azure-async-operation" }
-  )
-  @post
-  disableAvsConnection(...ResourceInstanceParameters<StoragePool>):
-    | ArmAcceptedLroResponse<
-        "Resource Operation accepted",
-        ArmCombinedLroHeaders & Azure.Core.Foundations.RetryAfterHeader
-      >
-    | ErrorResponse;
+  @Azure.Core.useFinalStateVia("azure-async-operation")
+  disableAvsConnection is ArmResourceActionAsyncBase<
+    StoragePool,
+    void,
+    ArmAcceptedLroResponse<
+      "Resource Operation accepted",
+      ArmCombinedLroHeaders & Azure.Core.Foundations.RetryAfterHeader
+    >,
+    Azure.ResourceManager.Foundations.DefaultBaseParameters<StoragePool>
+  >;
 
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "TODO - Migrate to LRO pattern"
-  #suppress "@azure-tools/typespec-azure-core/no-openapi-client-extensions" "Existing use of the 'x-ms-long-running-operation', 'x-ms-long-running-operation-options' OpenAPI extension(s) predates the no-openapi-client-extensions rule; suppressed pending migration to first-class TypeSpec constructs."
   @doc("Finalize an already started AVS connection to a specific AVS SDDC")
-  @armResourceAction(StoragePool)
-  @action("finalizeAvsConnection")
-  @extension("x-ms-long-running-operation", true)
-  @extension(
-    "x-ms-long-running-operation-options",
-    #{ `final-state-via`: "azure-async-operation" }
-  )
-  @post
-  finalizeAvsConnection(
-    ...ResourceInstanceParameters<StoragePool>,
+  @Azure.Core.useFinalStateVia("azure-async-operation")
+  finalizeAvsConnection is ArmResourceActionAsyncBase<
+    StoragePool,
+    StoragePoolFinalizeAvsConnectionPost,
+    ArmAcceptedLroResponse<
+      "Resource Operation accepted",
+      ArmCombinedLroHeaders & Azure.Core.Foundations.RetryAfterHeader
+    >,
+    Azure.ResourceManager.Foundations.DefaultBaseParameters<StoragePool>
+  >;
 
-    @doc("Storage pool FinalizeAvsConnection properties")
-    @body
-    properties: StoragePoolFinalizeAvsConnectionPost,
-  ):
-    | ArmAcceptedLroResponse<
-        "Resource Operation accepted",
-        ArmCombinedLroHeaders & Azure.Core.Foundations.RetryAfterHeader
-      >
-    | ErrorResponse;
-
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "TODO - Migrate to LRO pattern"
-  #suppress "@azure-tools/typespec-azure-core/no-openapi-client-extensions" "Existing use of the 'x-ms-long-running-operation', 'x-ms-long-running-operation-options' OpenAPI extension(s) predates the no-openapi-client-extensions rule; suppressed pending migration to first-class TypeSpec constructs."
   @doc("Test and repair, if needed, all configuration elements of the storage pool connection to the AVS instance")
-  @armResourceAction(StoragePool)
-  @action("repairAvsConnection")
-  @extension("x-ms-long-running-operation", true)
-  @extension(
-    "x-ms-long-running-operation-options",
-    #{ `final-state-via`: "azure-async-operation" }
-  )
-  @post
-  repairAvsConnection(...ResourceInstanceParameters<StoragePool>):
-    | ArmAcceptedLroResponse<
-        "Resource Operation accepted",
-        ArmCombinedLroHeaders & Azure.Core.Foundations.RetryAfterHeader
-      >
-    | ErrorResponse;
+  @Azure.Core.useFinalStateVia("azure-async-operation")
+  repairAvsConnection is ArmResourceActionAsyncBase<
+    StoragePool,
+    void,
+    ArmAcceptedLroResponse<
+      "Resource Operation accepted",
+      ArmCombinedLroHeaders & Azure.Core.Foundations.RetryAfterHeader
+    >,
+    Azure.ResourceManager.Foundations.DefaultBaseParameters<StoragePool>
+  >;
 
   @added(Versions.v2026_05_01_preview)
   @doc("Returns a one-time activation code for platform console access to the storage pool")
@@ -724,6 +817,7 @@ model AvsConnection {
   serviceInitializationCompleted: boolean;
 
   @doc("Encoded service account credentials alongside connection information")
+  @secret
   serviceInitializationHandleEnc?: string;
 
   @doc("Explicit service account credentials")
@@ -1715,6 +1809,24 @@ model VolumeGroupSnapshotListRequest {
   skip?: int32;
 }
 
+alias VolumeGroupSnapshotsListParameters = {
+  @doc("OData filter expression (e.g. $filter=substringof('sna', name) and space/unique gt 1000)")
+  @query("$filter")
+  filter?: string;
+
+  @doc("OData order-by expression (e.g. $orderby=name asc)")
+  @query("$orderby")
+  orderby?: string;
+
+  @doc("Maximum number of results to return per page")
+  @query("$top")
+  top?: int32;
+
+  @doc("Number of results to skip (page offset)")
+  @query("$skip")
+  skip?: int32;
+};
+
 @added(Versions.v2026_05_01_preview)
 @armResourceOperations
 interface VolumeGroupSnapshots {
@@ -1734,23 +1846,7 @@ interface VolumeGroupSnapshots {
   @doc("List all snapshots for a given volume group")
   listByVolumeGroup is ArmResourceListByParent<
     VolumeGroupSnapshot,
-    Parameters = {
-      @doc("OData filter expression (e.g. $filter=substringof('sna', name) and space/unique gt 1000)")
-      @query("$filter")
-      filter?: string;
-
-      @doc("OData order-by expression (e.g. $orderby=name asc)")
-      @query("$orderby")
-      orderby?: string;
-
-      @doc("Maximum number of results to return per page")
-      @query("$top")
-      top?: int32;
-
-      @doc("Number of results to skip (page offset)")
-      @query("$skip")
-      skip?: int32;
-    },
+    Parameters = VolumeGroupSnapshotsListParameters,
     Response = ArmResponse<VolumeGroupSnapshotListResult>
   >;
 

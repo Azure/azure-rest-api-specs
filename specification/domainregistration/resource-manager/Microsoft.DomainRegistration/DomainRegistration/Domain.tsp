@@ -58,6 +58,7 @@ interface Domains {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: The published domain PATCH returns 202 without polling headers or an LRO extension."
   @patch(#{ implicitOptionality: false })
   @summary("Creates or updates a domain.")
   update is ArmCustomPatchSync<
@@ -82,6 +83,7 @@ interface Domains {
       /**
        * Specify <code>true</code> to delete the domain immediately. The default is <code>false</code> which deletes the domain after 24 hours.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Domains.delete.forceHardDeleteDomain retains the forceHardDeleteDomain query parameter for DELETE operations; preserve wire compatibility."
       @query("forceHardDeleteDomain")
       forceHardDeleteDomain?: boolean;
     },
@@ -111,6 +113,7 @@ interface Domains {
   /**
    * Description for Renew a domain.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Domains_Renew POST response is HTTP 200 without a body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Renew a domain.")
@@ -125,6 +128,7 @@ interface Domains {
    * Transfer out domain to another registrar
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: transferring a domain uses the existing transferOut PUT action path."
   @put
   @summary("Transfer out domain to another registrar")
   transferOut is ArmResourceActionSync<

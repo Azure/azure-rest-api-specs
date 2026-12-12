@@ -56,6 +56,7 @@ interface NetworkSecurityPerimeterConfigurations {
   /**
    * Refreshes any information about the association.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published NetworkSecurityPerimeterConfigurations_Reconcile POST response is HTTP 200 without a body."
   reconcile is ArmResourceActionSync<
     NetworkSecurityPerimeterConfiguration,
     void,

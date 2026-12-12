@@ -23,6 +23,14 @@ enum Versions {
   /** 2025-08-01-preview version */
   @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
   v2025_08_01_preview: "2025-08-01-preview",
+
+  /** 2026-08-01-preview version */
+  @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
+  v2026_08_01_preview: "2026-08-01-preview",
+
+  /** 2026-11-01 version */
+  @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
+  v2026_11_01: "2026-11-01",
 }
 
 interface Operations extends Azure.ResourceManager.Operations {}

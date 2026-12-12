@@ -19,17 +19,40 @@ words:
   - logprobs
   - dedup
 overrides:
+  # Microsoft 365 publishing terms
+  - filename:
+    - '**/specification/ai-foundry/data-plane/Foundry/README.md'
+    - '**/specification/ai-foundry/data-plane/Foundry/src/agents-microsoft365/**'
+    - '**/specification/ai-foundry/data-plane/Foundry/openapi3/**/microsoft-foundry-openapi3.*'
+    words:
+      - unpublishing
+  # Fine-tuning algorithms, SDK tooling, and preserved preview documentation.
+  - filename:
+    - '**/specification/ai-foundry/data-plane/Foundry/src/session-finetuning/**'
+    - '**/specification/ai-foundry/data-plane/Foundry/src/sdk-python-azure-ai-finetuningsessions/**'
+    - '**/specification/ai-foundry/data-plane/Foundry/openapi3/**/microsoft-foundry-openapi3.*'
+    words:
+      - CISPO # Clipped Importance-Sampled Policy Optimization
+      - initialisation
+      - regularisation
+      - SAPO # Soft Adaptive Policy Optimization
+      - serialised
+      - TCGC # TypeSpec Client Generator Core
+      - Tokenised
+      - topk
   # OpenAI related terms
   - filename:
     - '**/specification/ai-foundry/data-plane/Foundry/src/openai/**'
-    - '**/specification/ai-foundry/data-plane/Foundry/openapi3'
+    - '**/specification/ai-foundry/data-plane/Foundry/openapi3/**/microsoft-foundry-openapi3.*'
     - '**/specification/ai-foundry/data-plane/Foundry/stable'
     - '**/specification/ai-foundry/data-plane/Foundry/preview'
     words:
       - acemeco
       - ahrenheit
+      - azidentity
       - Buffett
       - dall
+      - destello
       - egroup
       - erun
       - FDOC
@@ -39,6 +62,7 @@ overrides:
       - Hsqc
       - Jwfo
       - Liegl
+      - luciernaga
       - mpga
       - msid
       - notificiation
@@ -68,6 +92,7 @@ overrides:
       - UPIA # Injected prompt attack
   # Evaluation related terms
   - filename:
+    - '**/specification/ai-foundry/data-plane/Foundry/src/evaluators'
     - '**/specification/ai-foundry/data-plane/Foundry/src/openai/evaluations'
     - '**/specification/ai-foundry/data-plane/Foundry/openapi3'
     - '**/specification/ai-foundry/data-plane/Foundry/stable'
@@ -82,6 +107,7 @@ overrides:
     - ifeval # Instruction-Following Evaluation benchmark
     - inspectai # inspect_ai evaluation framework
     - telecom # Telecommunications domain benchmark
+    - tfidf # Term-frequency/inverse-document-frequency provider token
   # Audio/realtime related terms
   - filename:
     - '**/specification/ai-foundry/data-plane/Foundry/src/agents'
@@ -90,28 +116,39 @@ overrides:
     - '**/specification/ai-foundry/data-plane/Foundry/stable'
     - '**/specification/ai-foundry/data-plane/Foundry/preview'
     words:
+    - AACAAIAAAIAAAP # Prefix from the upstream Live audio example
     - BYOM # Bring your own model
     - flac # Lossless audio format
     - kbps # Audio bitrate unit
     - nmcp # CSpell joins an escaped newline with the following MCP identifier in generated JSON
     - pcma # Audio codec
     - pcmu # Audio codec
+    - pstn # Public switched telephone network
     - viseme # Visual representation of a speech sound
     - webrtc # Web Real-Time Communication
+    - orgid
   # Voice agent terms
   - filename:
     - '**/specification/ai-foundry/data-plane/Foundry/src/voice-agents/agents.tsp'
     - '**/specification/ai-foundry/data-plane/Foundry/openapi3'
     words:
     - aarti
+    - brise
     - dalia
     - diya
+    - flitz
+    - harema
     - hyunsu
+    - juni
     - keita
     - meera
+    - nira
     - niwat
+    - noeul
+    - nuri
     - premwadee
     - remy
+    - shida
     - ssml
     - sunhi
     - thierry
@@ -140,6 +177,7 @@ overrides:
     - '**/specification/ai-foundry/data-plane/Foundry/src'
     words:
       - byot # Bring your own thread
+      - Likert # Likert scale - common evaluation methodology
       - mcphttp # MCP over HTTP transport
       - xhigh # Image generation quality level
       - inpainting # Image generation concept
@@ -165,6 +203,6 @@ overrides:
     words:
       - fdoc
       - reemits
-  - filename: '**/specification/ai-foundry/data-plane/Foundry/src/sdk-python-js-azure-ai-projects/sdk-validation.yaml'
+  - filename: '**/specification/ai-foundry/data-plane/Foundry/src/*/sdk-validation.yaml'
     words:
       - vnext

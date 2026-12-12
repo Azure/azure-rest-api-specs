@@ -52,6 +52,7 @@ interface ManagedInstances {
       /**
        * The child resources to include in the response.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ManagedInstances.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     }
@@ -167,6 +168,7 @@ interface ManagedInstances {
       /**
        * The type of replica to be failed over.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing failover POST contract uses replicaType in the query; preserve wire compatibility."
       @query("replicaType")
       replicaType?: ReplicaType;
     }

@@ -725,15 +725,6 @@ using Microsoft.DesktopVirtualization;
   "csharp"
 );
 
-#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" ""
-@@Azure.ClientGenerator.Core.Legacy.markAsPageable(
-  SessionHosts.listSingleSessionHostRegistrationTokens
-);
-#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" ""
-@@Azure.ClientGenerator.Core.Legacy.markAsPageable(
-  HostPools.listRegistrationTokens
-);
-
 @@clientName(type, "DesktopVirtualizationImageType", "csharp");
 @@clientName(
   updateStatus,
@@ -742,6 +733,7 @@ using Microsoft.DesktopVirtualization;
 );
 @@clientName(CanaryPolicy, "DesktopVirtualizationCanaryPolicy", "csharp");
 @@clientName(DeploymentScope, "DesktopVirtualizationDeploymentScope", "csharp");
+@@alternateType(ReadOnlyDeploymentScope, DeploymentScope, "csharp");
 @@clientName(
   CreateDeleteProperties,
   "DesktopVirtualizationCreateDeleteProperties",
@@ -898,6 +890,11 @@ using Microsoft.DesktopVirtualization;
 @@clientName(
   HostPoolUpdateConfigurationPatchProperties.deleteOriginalVm,
   "ShouldDeleteOriginalVm",
+  "csharp"
+);
+@@clientName(
+  ShortcutsExtension.putShortcutOnDesktop,
+  "ShouldPutShortcutOnDesktop",
   "csharp"
 );
 

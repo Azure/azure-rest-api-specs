@@ -1,11 +1,12 @@
-import { Stats } from "fs";
-import { access, constants, lstat, readFile } from "fs/promises";
+import { Stats } from "node:fs";
+import { access, constants, lstat, readFile } from "node:fs/promises";
 import { minimatch } from "minimatch";
-import { createRequire } from "module";
-import { dirname, join, resolve, sep } from "path";
-import { sep as posixSep } from "path/posix";
-import vm from "vm";
-import { parse as yamlParse } from "yaml";
+import { createRequire } from "node:module";
+import { dirname, join, resolve, sep } from "node:path";
+import { sep as posixSep } from "node:path/posix";
+import process from "node:process";
+import vm from "node:vm";
+import { isSeq, LineCounter, parse as yamlParse, parseDocument } from "yaml";
 import * as z from "zod";
 
 export interface Suppression {
@@ -17,6 +18,13 @@ export interface Suppression {
   rules?: string[];
   subRules?: string[];
   reason: string;
+  /** Present when includeSource is enabled. The path is absolute and positions are one-based. */
+  source?: { path: string; line: number; column: number };
+}
+
+export interface SuppressionOptions {
+  /** Include the YAML entry's source location. */
+  includeSource?: boolean;
 }
 
 const suppressionSchema = z.array(
@@ -59,6 +67,8 @@ const suppressionSchema = z.array(
  *
  * @param tool Name of tool. Matched against property "tool" in suppressions.yaml.
  * @param path Path to file or directory under analysis.
+ * @param context Values made available to conditional suppressions.
+ * @param options Options for the returned suppressions.
  * @returns Array of suppressions matching tool and path (may be empty).
  *
  * @example
@@ -79,6 +89,7 @@ export async function getSuppressions(
   tool: string,
   path: string,
   context: Record<string, unknown> = {},
+  options: SuppressionOptions = {},
 ): Promise<Suppression[]> {
   path = resolve(path);
 
@@ -96,6 +107,7 @@ export async function getSuppressions(
         suppressionsFile,
         await readFile(suppressionsFile, { encoding: "utf8" }),
         context,
+        options,
       ),
     );
   }
@@ -111,16 +123,18 @@ export async function getSuppressions(
  * @param tools Names of tools. Matched against property "tool" in suppressions.yaml.
  * @param path Path to file or directory under analysis.
  * @param context Values made available to conditional suppressions.
+ * @param options Options for the returned suppressions.
  * @returns Array of suppressions matching any tool and path (may be empty).
  */
 export async function getSuppressionsForTools(
   tools: readonly string[],
   path: string,
   context: Record<string, unknown> = {},
+  options: SuppressionOptions = {},
 ): Promise<Suppression[]> {
   return (
     await Promise.all(
-      [...new Set(tools)].map(async (tool) => await getSuppressions(tool, path, context)),
+      [...new Set(tools)].map(async (tool) => await getSuppressions(tool, path, context, options)),
     )
   ).flat();
 }
@@ -135,6 +149,8 @@ export async function getSuppressionsForTools(
  * @param path Path to file under analysis.
  * @param suppressionsFile Path to suppressions.yaml file.
  * @param suppressionsYaml Content of suppressions.yaml file.
+ * @param context Values made available to conditional suppressions.
+ * @param options Options for the returned suppressions.
  * @returns Array of suppressions matching tool and path (may be empty).
  * @example
  * ```
@@ -158,12 +174,25 @@ export function getSuppressionsFromYaml(
   suppressionsFile: string,
   suppressionsYaml: string,
   context: Record<string, unknown> = {},
+  options: SuppressionOptions = {},
 ): Suppression[] {
   path = resolve(path);
   suppressionsFile = resolve(suppressionsFile);
 
+  const lineCounter = options.includeSource ? new LineCounter() : undefined;
+  const document = lineCounter ? parseDocument(suppressionsYaml, { lineCounter }) : undefined;
+  if (document) {
+    // parseDocument collects warnings instead of emitting them as yamlParse does.
+    for (const warning of document.warnings) {
+      process.emitWarning(warning);
+    }
+    if (document.errors.length > 0) {
+      throw document.errors[0];
+    }
+  }
+
   // Treat empty yaml as empty array
-  const parsedYaml: unknown = yamlParse(suppressionsYaml) ?? [];
+  const parsedYaml: unknown = (document ? document.toJS() : yamlParse(suppressionsYaml)) ?? [];
 
   let suppressions: Suppression[];
   try {
@@ -175,6 +204,21 @@ export function getSuppressionsFromYaml(
       finalErr = new Error(z.prettifyError(err), { cause: err });
     }
     throw finalErr;
+  }
+
+  if (document && lineCounter && suppressions.length > 0) {
+    if (!isSeq(document.contents)) {
+      throw new Error(`Cannot locate suppression entries in ${suppressionsFile}`);
+    }
+    const entries = document.contents.items;
+    suppressions.forEach((suppression, index) => {
+      const offset = entries[index]?.range?.[0];
+      if (offset === undefined) {
+        throw new Error(`Cannot locate suppression entry ${index + 1} in ${suppressionsFile}`);
+      }
+      const { line, col } = lineCounter.linePos(offset);
+      suppression.source = { path: suppressionsFile, line, column: col };
+    });
   }
 
   // Make "require" available inside sandbox for CJS imports
