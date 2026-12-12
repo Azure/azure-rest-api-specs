@@ -163,6 +163,14 @@ using TypeSpec.Versioning;
   azureLocation[],
   "csharp"
 );
+@@alternateType(ProtectedItemDetails.location, azureLocation, "csharp");
+@@alternateType(
+  ProtectedItemDetails.recoveryLocations,
+  azureLocation[],
+  "csharp"
+);
+@@alternateType(TargetEnvironment.targetLocations, azureLocation[], "csharp");
+@@alternateType(TargetScope.location, azureLocation, "csharp");
 @@clientName(
   ForceInclusionAndUpdate,
   "DrillResourceForceInclusionState",
@@ -270,8 +278,21 @@ using TypeSpec.Versioning;
   "csharp"
 );
 @@clientName(
+  GoalAssignmentProperties.requireRegionalResiliency,
+  "IsRegionalResiliencyRequired",
+  "csharp"
+);
+@@clientName(
   UnifiedResilienceItemGoalRequirement.required,
   "IsZonalResiliencyRequired",
+  "csharp"
+);
+
+// The SDK preserves its flattened compatibility getters over these distinct objects.
+@@clientOption(
+  UnifiedResilienceItemGoalRequirement,
+  "disable-safe-flatten",
+  true,
   "csharp"
 );
 
@@ -370,3 +391,20 @@ model RecoveryConfigProfileUpdate {
   RecoveryConfigProfileUpdate,
   "javascript"
 );
+
+@@alternateType(
+  Microsoft.AzureResilienceManagement.RecoveryConfigProfiles.update::parameters.properties,
+  RecoveryConfigProfileUpdate,
+  "csharp"
+);
+
+// Include multi-level discriminated database workload configs for C# generation.
+@@usage(DatabaseRecoveryConfig, Usage.input | Usage.output, "csharp");
+@@usage(
+  SqlDatabaseInAzureVmRecoveryConfig,
+  Usage.input | Usage.output,
+  "csharp"
+);
+@@usage(SapHanaInAzureVmRecoveryConfig, Usage.input | Usage.output, "csharp");
+@@usage(SapAseInAzureVmRecoveryConfig, Usage.input | Usage.output, "csharp");
+@@usage(OracleInAzureVmRecoveryConfig, Usage.input | Usage.output, "csharp");
