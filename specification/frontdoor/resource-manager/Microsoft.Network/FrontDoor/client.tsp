@@ -277,6 +277,7 @@ interface ProfilesOverrides {
 @@clientName(RuleGroupScope, "FrontDoorRuleGroupScope", "csharp");
 @@clientName(RuleScope, "FrontDoorRuleScope", "csharp");
 @@clientName(SensitivityType, "FrontDoorSensitivityType", "csharp");
+@@clientName(ParanoiaLevel, "FrontDoorParanoiaLevel", "csharp");
 @@clientName(LatencyMetric.endDateTimeUTC, "EndOn", "csharp");
 @@clientName(
   AggregationInterval,
@@ -299,6 +300,7 @@ interface ProfilesOverrides {
   "FrontDoorWebApplicationFirewallPolicyGroupByVariableName",
   "csharp"
 );
+@@clientName(VariableName.Ja4, "JA4", "csharp");
 @@clientName(
   GroupByVariable,
   "FrontDoorWebApplicationFirewallPolicyGroupByVariable",
