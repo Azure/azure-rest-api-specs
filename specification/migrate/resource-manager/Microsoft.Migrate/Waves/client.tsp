@@ -194,6 +194,9 @@ namespace Microsoft.Migrate {
 
 @@alternateType(Tasks.create::parameters.resource, TaskCreate, "javascript");
 
+// Python SDK client naming customization.
+@@clientName(Microsoft.Migrate, "MigrateMgmtClient", "python");
+
 // ===== C# client customizations =====
 
 // Resolve CS0102 collision caused by safe-flattening TaskStatusCounts.statusCounts onto TaskSummaryItem.
