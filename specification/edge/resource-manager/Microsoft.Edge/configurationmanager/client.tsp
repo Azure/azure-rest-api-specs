@@ -182,6 +182,12 @@ using Microsoft.Edge;
   "BulkReviewSolutionContent",
   "csharp"
 );
+@@doc(BulkReviewSolutionParameter, "Bulk review solution parameter");
+@@doc(
+  BulkReviewSolutionParameter.targets,
+  "Targets to which solution needs to be reviewed"
+);
+@@doc(BulkReviewTargetDetails, "Bulk review target details");
 @@clientName(InstallSolutionParameter, "InstallSolutionContent", "csharp");
 @@clientName(
   BulkDeploySolutionParameter,
