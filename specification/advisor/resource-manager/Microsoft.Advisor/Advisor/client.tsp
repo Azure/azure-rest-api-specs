@@ -62,7 +62,6 @@ using Microsoft.Advisor;
 @@clientName(Microsoft.Advisor.CpuThreshold.`20`, "TWENTY", "python");
 
 @@scope(ResourceRecommendationBases.list, "!csharp");
-@@scope(ResourceRecommendationBases.listWithMode, "!csharp");
 @@scope(Operations.list, "!csharp");
 @@clientName(PredictionResponse, "AdvisorPredictionResult", "csharp");
 @@clientName(
@@ -193,7 +192,7 @@ using Microsoft.Advisor;
   "csharp"
 );
 @@clientName(
-  TrackedRecommendationPropertiesPayload,
+  RecommendationPatchPayload,
   "AdvisorRecommendationPatch",
   "csharp"
 );
@@ -260,5 +259,73 @@ using Microsoft.Advisor;
 @@clientName(
   SuppressionsOperationGroup.list,
   "GetAdvisorSuppressionContracts",
+  "csharp"
+);
+
+namespace Customizations {
+  /**
+   * The type of recommendation completion.
+   */
+  union RecommendationCompletionType {
+    string,
+
+    /** Marked by user. */
+    MarkedByUser: "MarkedByUser",
+
+    /** System verified. */
+    SystemVerified: "SystemVerified",
+  }
+}
+
+@@clientName(
+  RecommendationProperties.scoreChangedAt,
+  "ScoreChangedOn",
+  "csharp"
+);
+@@alternateType(RecommendationProperties.scoreChangedAt, utcDateTime, "csharp");
+@@clientName(
+  RecommendationProperties.lastRefreshed,
+  "LastRefreshedOn",
+  "csharp"
+);
+@@alternateType(
+  RecommendationProperties.completionType,
+  Customizations.RecommendationCompletionType,
+  "csharp"
+);
+@@alternateType(
+  RecommendationProperties.serviceGroupId,
+  Azure.Core.armResourceIdentifier,
+  "csharp"
+);
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Flatten patch properties for C# SDK usability"
+@@Azure.ClientGenerator.Core.Legacy.flattenProperty(
+  RecommendationPatchPayload.properties,
+  "csharp"
+);
+@@clientName(
+  ResourceRecommendationBases.update,
+  "UpdateAdvisorRecommendation",
+  "csharp"
+);
+@@clientName(
+  ResourceRecommendationBases.listWithMode,
+  "GetAdvisorRecommendations",
+  "csharp"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Preserve AdvisorRecommendation resource name"
+#suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "Preserve AdvisorRecommendation resource name"
+@@clientOption(
+  ResourceRecommendationBases.get,
+  "resource-name",
+  "AdvisorRecommendation",
+  "csharp"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Use AdvisorServiceGroupRecommendation resource name"
+#suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "Use AdvisorServiceGroupRecommendation resource name"
+@@clientOption(
+  ServiceGroupRecommendations.get,
+  "resource-name",
+  "AdvisorServiceGroupRecommendation",
   "csharp"
 );
