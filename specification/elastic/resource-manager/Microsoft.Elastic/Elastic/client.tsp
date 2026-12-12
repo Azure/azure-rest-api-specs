@@ -315,8 +315,10 @@ using Microsoft.Elastic;
 /**
  * Delete an existing Elastic monitor resource from your Azure subscription, removing its observability and monitoring capabilities.
  */
-op elasticMonitorResourcesDeleteForCsharp is Azure.ResourceManager.ArmResourceDeleteWithoutOkAsync<
+op elasticMonitorResourcesDeleteForCsharp is Azure.ResourceManager.ArmResourceActionSync<
   ElasticMonitorResource,
+  void,
+  Azure.ResourceManager.ArmResponse<ElasticMonitorResource>,
   Parameters = {
     /**
      * Indicates whether to perform a soft delete. When set to true, the Azure resource (Liftr integration) only is deleted and not the Partner Cloud resource. When set to false (default), the resource is permanently deleted from both Azure and the Partner Cloud.
