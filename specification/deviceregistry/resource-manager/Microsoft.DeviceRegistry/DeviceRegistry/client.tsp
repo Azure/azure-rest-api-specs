@@ -239,9 +239,11 @@ using Microsoft.DeviceRegistry;
   Azure.Core.armResourceIdentifier,
   "csharp"
 );
-@@doc(
+@@clientDoc(
   ManagementEndpoint.resourceId,
-  "The management endpoint Azure resource Id."
+  "The management endpoint Azure resource Id.",
+  DocumentationMode.replace,
+  "csharp"
 );
 @@alternateType(
   MessagingEndpoint.resourceId,
