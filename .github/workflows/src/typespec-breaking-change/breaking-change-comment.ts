@@ -1,14 +1,26 @@
 import {
-  readResponseBytesWithLimit,
+  downloadLatestRunArtifactText,
   type RunArtifactMetadata,
 } from "@azure-tools/github-core/artifacts";
 import {
   commentOrUpdate,
   parseExistingComments,
+  type IssueComment,
   type IssueCommentsCache,
 } from "@azure-tools/github-core/comment";
 import type { Core, GitHub, WorkflowRuns } from "@azure-tools/github-core/github";
 import { removeLabelIfPresent } from "@azure-tools/github-core/label";
+import {
+  escapeHtml,
+  escapeMarkdown,
+  inlineCode,
+  link,
+  renderMarkdownDoc,
+  section,
+  table,
+  unorderedList,
+  type MarkdownDoc,
+} from "@azure-tools/specs-shared/markdown";
 import { CheckConclusion, CheckStatus } from "../../../shared/src/github.ts";
 import {
   TYPESPEC_BREAKING_CHANGE_APPROVED_LABEL,
@@ -20,7 +32,7 @@ import { findLatestWorkflowRun } from "../set-status.ts";
 import { statusBadge, type CommentStatus } from "../summarize-checks/comment-status.ts";
 import {
   evaluateReport,
-  isTypeSpecBreakingChangeReport,
+  TypeSpecBreakingChangeReportSchema,
   type BreakingChangeFinding,
   type PhaseEvaluation,
   type ReportEvaluation,
@@ -136,76 +148,42 @@ export async function downloadBreakingChangeReport(
   listRunArtifacts: (runId: number) => Promise<ReadonlyArray<RunArtifactMetadata>>,
   minCreatedAtMs?: number,
 ): Promise<TypeSpecBreakingChangeReport | undefined> {
-  const artifact = (await listRunArtifacts(runId))
-    .filter((item) => {
-      if (item.name !== TYPESPEC_BREAKING_CHANGE_REPORT_ARTIFACT_NAME || item.expired) {
-        return false;
-      }
-      if (minCreatedAtMs === undefined) {
-        return true;
-      }
-      const createdAtMs = parseTimestampMs(item.created_at);
-      return createdAtMs !== undefined && createdAtMs >= minCreatedAtMs;
-    })
-    .sort((left, right) => (right.id ?? 0) - (left.id ?? 0))[0];
-
-  if (!artifact?.id) {
-    return undefined;
-  }
-  if (
-    typeof artifact.size_in_bytes === "number" &&
-    artifact.size_in_bytes > MAX_BREAKING_CHANGE_REPORT_JSON_BYTES
-  ) {
-    throw new Error(
-      `Artifact '${artifact.name}' (${artifact.size_in_bytes} bytes) exceeds maximum size of ${MAX_BREAKING_CHANGE_REPORT_JSON_BYTES} bytes`,
-    );
-  }
-
-  const download = await github.rest.actions.downloadArtifact({
+  const rawJson = await downloadLatestRunArtifactText({
+    github,
+    core,
     owner,
     repo,
-    artifact_id: artifact.id,
-    // The REST API uses "zip" as archive_format even for single-file (archive: false) artifacts.
-    archive_format: "zip",
-    request: { parseSuccessResponseBody: false },
+    runId,
+    artifactName: TYPESPEC_BREAKING_CHANGE_REPORT_ARTIFACT_NAME,
+    maxBytes: MAX_BREAKING_CHANGE_REPORT_JSON_BYTES,
+    listRunArtifacts,
+    minCreatedAtMs,
   });
-
-  let payloadBytes: Uint8Array;
-  if (download.data instanceof ReadableStream) {
-    payloadBytes = await readResponseBytesWithLimit(
-      new Response(download.data),
-      MAX_BREAKING_CHANGE_REPORT_JSON_BYTES,
+  if (rawJson === undefined) {
+    return undefined;
+  }
+  const parsed = TypeSpecBreakingChangeReportSchema.safeParse(JSON.parse(rawJson));
+  if (!parsed.success) {
+    throw new Error(
+      `TypeSpec breaking change report does not match the expected schema: ${parsed.error.message}`,
     );
-  } else if (download.data instanceof Uint8Array || download.data instanceof ArrayBuffer) {
-    payloadBytes =
-      download.data instanceof Uint8Array ? download.data : new Uint8Array(download.data);
-    if (payloadBytes.byteLength > MAX_BREAKING_CHANGE_REPORT_JSON_BYTES) {
-      throw new Error(
-        `Artifact '${artifact.name}' (${payloadBytes.byteLength} bytes) exceeds maximum size of ${MAX_BREAKING_CHANGE_REPORT_JSON_BYTES} bytes`,
-      );
-    }
-  } else {
-    throw new Error(`Unexpected download payload for artifact ID: ${artifact.id}`);
   }
-
-  core.info(
-    `Downloaded ${artifact.name} artifact ID: ${artifact.id} (${payloadBytes.byteLength} bytes)`,
-  );
-  const parsed: unknown = JSON.parse(
-    new TextDecoder("utf-8", { fatal: true }).decode(payloadBytes),
-  );
-  if (!isTypeSpecBreakingChangeReport(parsed)) {
-    throw new Error("TypeSpec breaking change report does not match the expected schema");
-  }
-  return parsed;
+  return parsed.data;
 }
 
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
+const WORKFLOW_RUN_URL_REGEX =
+  /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/actions\/runs\/\d+(?:\/attempts\/\d+)?$/;
+
+/** Only trusts GitHub Actions run URLs; anything else falls back to the constructed run URL. */
+export function getSafeRunUrl(
+  htmlUrl: string | null | undefined,
+  owner: string,
+  repo: string,
+  runId: number,
+): string {
+  return htmlUrl && WORKFLOW_RUN_URL_REGEX.test(htmlUrl)
+    ? htmlUrl
+    : `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/actions/runs/${runId}`;
 }
 
 function truncate(value: string): string {
@@ -214,6 +192,10 @@ function truncate(value: string): string {
 
 function pluralize(count: number, singular: string, plural = `${singular}s`): string {
   return `${count} ${count === 1 ? singular : plural}`;
+}
+
+function code(value: string): string {
+  return value ? inlineCode(value) : "";
 }
 
 function renderSource(
@@ -228,14 +210,16 @@ function renderSource(
   }
   const sha = location.revision === "base" ? report.baseRevision : report.headRevision;
   if (!/^[0-9a-f]{40}$/.test(sha)) {
-    return escapeHtml(`${location.file}#L${location.line}`);
+    return escapeMarkdown(`${location.file}#L${location.line}`);
   }
-  const label = `${location.file.split("/").pop()}#L${location.line}`;
-  const prefix = location.revision === "base" ? "base: " : "";
-  return `<a href="https://github.com/${owner}/${repo}/blob/${sha}/${location.file}#L${location.line}">${prefix}${escapeHtml(label)}</a>`;
+  const label = `${location.revision === "base" ? "base: " : ""}${location.file.split("/").pop()}#L${location.line}`;
+  return link(
+    escapeMarkdown(label),
+    `https://github.com/${owner}/${repo}/blob/${sha}/${location.file}#L${location.line}`,
+  );
 }
 
-function renderFindingsTable(
+function renderFindingsSection(
   heading: string,
   findings: readonly BreakingChangeFinding[],
   detailColumn: "suggestedFix" | "justification" | undefined,
@@ -243,57 +227,45 @@ function renderFindingsTable(
   repo: string,
   report: TypeSpecBreakingChangeReport,
   runUrl: string,
-): string[] {
+): MarkdownDoc {
   if (findings.length === 0) {
-    return [];
+    return undefined;
   }
-  const detailHeader =
-    detailColumn === "suggestedFix"
-      ? "<th>Suggested fix</th>"
-      : detailColumn === "justification"
-        ? "<th>Justification</th>"
-        : "";
+  const header = ["Change", "Project", "Version", "Source"];
+  if (detailColumn === "suggestedFix") {
+    header.push("Suggested fix");
+  } else if (detailColumn === "justification") {
+    header.push("Justification");
+  }
   const rows = findings.slice(0, MAX_FINDINGS_SHOWN).map((finding) => {
-    const detail = detailColumn ? finding[detailColumn] : undefined;
-    const detailCell = !detailColumn
-      ? ""
-      : `<td>${
-          !detail
-            ? ""
-            : detailColumn === "suggestedFix"
-              ? `<pre>${escapeHtml(truncate(detail))}</pre>`
-              : escapeHtml(truncate(detail))
-        }</td>`;
     const versions =
       finding.baseVersion === finding.headVersion
-        ? escapeHtml(finding.headVersion)
-        : `${escapeHtml(finding.baseVersion)} → ${escapeHtml(finding.headVersion)}`;
-    return (
-      `<tr><td><code>${escapeHtml(finding.kind)}</code><br/>${escapeHtml(truncate(finding.message))}</td>` +
-      `<td><code>${escapeHtml(finding.specPath)}</code></td>` +
-      `<td>${versions}</td>` +
-      `<td>${renderSource(finding, owner, repo, report)}</td>` +
-      `${detailCell}</tr>`
-    );
+        ? escapeMarkdown(finding.headVersion)
+        : `${escapeMarkdown(finding.baseVersion)} → ${escapeMarkdown(finding.headVersion)}`;
+    const row = [
+      `${code(finding.kind)}<br />${escapeMarkdown(truncate(finding.message))}`,
+      code(finding.specPath),
+      versions,
+      renderSource(finding, owner, repo, report),
+    ];
+    if (detailColumn) {
+      const detail = finding[detailColumn];
+      row.push(
+        !detail
+          ? ""
+          : detailColumn === "suggestedFix"
+            ? `<code>${escapeHtml(truncate(detail))}</code>`
+            : escapeMarkdown(truncate(detail)),
+      );
+    }
+    return row;
   });
-  const lines = [
-    `<strong>${heading} (${findings.length})</strong>`,
-    "",
-    "<table>",
-    `<thead><tr><th>Change</th><th>Project</th><th>Version</th><th>Source</th>${detailHeader}</tr></thead>`,
-    "<tbody>",
-    ...rows,
-    "</tbody>",
-    "</table>",
-    "",
-  ];
-  if (findings.length > MAX_FINDINGS_SHOWN) {
-    lines.push(
-      `<em>Showing ${MAX_FINDINGS_SHOWN} of ${findings.length}. See the <a href="${runUrl}">full analysis</a> for the complete list.</em>`,
-      "",
-    );
-  }
-  return lines;
+  return section(`${heading} (${findings.length})`, [
+    table([header, ...rows]),
+    findings.length > MAX_FINDINGS_SHOWN
+      ? `_Showing ${MAX_FINDINGS_SHOWN} of ${findings.length}. See the ${link("full analysis", runUrl)} for the complete list._`
+      : undefined,
+  ]);
 }
 
 type PhaseSummary = { status: CommentStatus; details: string };
@@ -309,18 +281,18 @@ function summarizeVersioned(
   if (phase.findings.length > 0) {
     return {
       status: "action-required",
-      details: `${pluralize(phase.findings.length, "breaking change")} must be fixed or justified with <code>@breakingChangeJustification</code>.`,
+      details: `${pluralize(phase.findings.length, "breaking change")} must be fixed or justified with ${inlineCode("@breakingChangeJustification")}.`,
     };
   }
   if (phase.justified.length > 0) {
     return approved
       ? {
           status: "passed",
-          details: `Justifications approved with <code>${TYPESPEC_BREAKING_CHANGE_APPROVED_LABEL}</code>.`,
+          details: `Justifications approved with ${inlineCode(TYPESPEC_BREAKING_CHANGE_APPROVED_LABEL)}.`,
         }
       : {
           status: "awaiting-review",
-          details: `${pluralize(phase.justified.length, "justified breaking change")} ${phase.justified.length === 1 ? "needs" : "need"} reviewer approval with <code>${TYPESPEC_BREAKING_CHANGE_APPROVED_LABEL}</code>.`,
+          details: `${pluralize(phase.justified.length, "justified breaking change")} ${phase.justified.length === 1 ? "needs" : "need"} reviewer approval with ${inlineCode(TYPESPEC_BREAKING_CHANGE_APPROVED_LABEL)}.`,
         };
   }
   return { status: "passed", details: "No breaking changes between API versions." };
@@ -338,11 +310,11 @@ function summarizeUnversioned(
     return approved
       ? {
           status: "passed",
-          details: `Exception approved with <code>${TYPESPEC_UNVERSIONED_CHANGE_APPROVED_LABEL}</code>.`,
+          details: `Exception approved with ${inlineCode(TYPESPEC_UNVERSIONED_CHANGE_APPROVED_LABEL)}.`,
         }
       : {
           status: "awaiting-review",
-          details: `${pluralize(phase.findings.length, "change")} to existing API versions ${phase.findings.length === 1 ? "needs" : "need"} to be reverted or approved with <code>${TYPESPEC_UNVERSIONED_CHANGE_APPROVED_LABEL}</code>.`,
+          details: `${pluralize(phase.findings.length, "change")} to existing API versions ${phase.findings.length === 1 ? "needs" : "need"} to be reverted or approved with ${inlineCode(TYPESPEC_UNVERSIONED_CHANGE_APPROVED_LABEL)}.`,
         };
   }
   return { status: "passed", details: "No changes to existing API versions." };
@@ -370,34 +342,8 @@ export function renderBreakingChangeCommentBody(
   const versioned = summarizeVersioned(evaluation.versioned, failed, versionedApproved);
   const unversioned = summarizeUnversioned(evaluation.unversioned, failed, unversionedApproved);
 
-  const lines = [
-    `## ${TYPESPEC_BREAKING_CHANGE_COMMENT_TITLE}`,
-    "",
-    TEST_MODE_NOTE,
-    "",
-    "| Check | Status | Details |",
-    "| --- | --- | --- |",
-    `| ${VERSIONED_CHECK_NAME} | ${statusBadge(versioned.status)} | ${versioned.details} |`,
-    `| ${UNVERSIONED_CHECK_NAME} | ${statusBadge(unversioned.status)} | ${unversioned.details} |`,
-    "",
-  ];
-
-  if (failed) {
-    lines.push(
-      `<strong>Projects that couldn't be analyzed (${evaluation.failedProjects.length})</strong>`,
-      "",
-      ...evaluation.failedProjects
-        .slice(0, MAX_FINDINGS_SHOWN)
-        .map(
-          (project) =>
-            `- <code>${escapeHtml(project.specPath)}</code>: ${escapeHtml(truncate(project.error ?? "Unknown error"))}`,
-        ),
-      "",
-    );
-  }
-
-  lines.push(
-    ...renderFindingsTable(
+  const findingsSections = [
+    renderFindingsSection(
       "Breaking changes between API versions",
       evaluation.versioned.findings,
       "suggestedFix",
@@ -406,7 +352,7 @@ export function renderBreakingChangeCommentBody(
       report,
       runUrl,
     ),
-    ...renderFindingsTable(
+    renderFindingsSection(
       "Justified breaking changes",
       evaluation.versioned.justified,
       "justification",
@@ -415,7 +361,7 @@ export function renderBreakingChangeCommentBody(
       report,
       runUrl,
     ),
-    ...renderFindingsTable(
+    renderFindingsSection(
       "Changes to existing API versions",
       evaluation.unversioned.findings,
       undefined,
@@ -424,18 +370,67 @@ export function renderBreakingChangeCommentBody(
       report,
       runUrl,
     ),
-    `See the <a href="${runUrl}">analysis run</a> for the full report.`,
+  ];
+
+  return renderMarkdownDoc(
+    section(TYPESPEC_BREAKING_CHANGE_COMMENT_TITLE, [
+      TEST_MODE_NOTE,
+      table([
+        ["Check", "Status", "Details"],
+        [VERSIONED_CHECK_NAME, statusBadge(versioned.status), versioned.details],
+        [UNVERSIONED_CHECK_NAME, statusBadge(unversioned.status), unversioned.details],
+      ]),
+      failed
+        ? section(
+            `Projects that couldn't be analyzed (${evaluation.failedProjects.length})`,
+            unorderedList(
+              evaluation.failedProjects
+                .slice(0, MAX_FINDINGS_SHOWN)
+                .map(
+                  (project) =>
+                    `${code(project.specPath)}: ${escapeMarkdown(truncate(project.error ?? "Unknown error"))}`,
+                ),
+            ),
+          )
+        : undefined,
+      ...findingsSections,
+      `See the ${link("analysis run", runUrl)} for the full report.`,
+    ]),
+    2,
   );
-  return lines.join("\n");
 }
 
-export const TYPESPEC_BREAKING_CHANGE_RESOLVED_COMMENT_BODY = [
-  `## ${TYPESPEC_BREAKING_CHANGE_COMMENT_TITLE}`,
-  "",
-  TEST_MODE_NOTE,
-  "",
-  "✅ No TypeSpec breaking changes were found for the latest commit.",
-].join("\n");
+export const TYPESPEC_BREAKING_CHANGE_RESOLVED_COMMENT_BODY = renderMarkdownDoc(
+  section(TYPESPEC_BREAKING_CHANGE_COMMENT_TITLE, [
+    TEST_MODE_NOTE,
+    "✅ No TypeSpec breaking changes were found for the latest commit.",
+  ]),
+  2,
+);
+
+/**
+ * Returns the URL of the bot's TypeSpec breaking change comment when it reports something other
+ * than a clean result, so other comments (e.g. Next Steps to Merge) can point to it.
+ */
+export function getTypeSpecBreakingChangeCommentUrl(
+  comments: readonly IssueComment[],
+  owner: string,
+  repo: string,
+  issueNumber: number,
+): string | undefined {
+  const [commentId, body] = parseExistingComments(
+    comments.filter((comment) => comment.user?.login === GITHUB_ACTIONS_BOT_LOGIN),
+    TYPESPEC_BREAKING_CHANGE_COMMENT_IDENTIFIER,
+  );
+  if (
+    commentId === undefined ||
+    !body ||
+    body.startsWith(TYPESPEC_BREAKING_CHANGE_RESOLVED_COMMENT_BODY)
+  ) {
+    return undefined;
+  }
+  return `https://github.com/${owner}/${repo}/pull/${issueNumber}#issuecomment-${commentId}`;
+}
 
 type LabelPlan = {
   reviewRequiredLabel: string;
@@ -595,8 +590,11 @@ export async function reconcileTypeSpecBreakingChanges({
 
   const sameRunAttempt =
     priorState?.runId === latestRun.id && priorState.attempt === currentAttempt;
+  // A failed project can't prove the approved content changed, so keep approvals until a complete
+  // analysis confirms it.
   const staleApprovals = plans.filter(
     (plan) =>
+      analysisComplete &&
       has(plan.approvedLabel) &&
       (priorState === undefined || (!sameRunAttempt && plan.priorDigest !== plan.digest)),
   );
@@ -630,20 +628,32 @@ export async function reconcileTypeSpecBreakingChanges({
     }
   }
 
-  for (const plan of plans) {
+  const labelsToAdd = plans
+    .filter((plan) => plan.reviewRequired && !has(plan.reviewRequiredLabel))
+    .map((plan) => plan.reviewRequiredLabel);
+  if (labelsToAdd.length > 0) {
     try {
-      if (plan.reviewRequired && !has(plan.reviewRequiredLabel)) {
-        await github.rest.issues.addLabels({
-          owner,
-          repo,
-          issue_number: issueNumber,
-          labels: [plan.reviewRequiredLabel],
-        });
-        labels.push(plan.reviewRequiredLabel);
-      } else if (!plan.reviewRequired && analysisComplete && has(plan.reviewRequiredLabel)) {
-        await removeLabelIfPresent(github, owner, repo, issueNumber, plan.reviewRequiredLabel);
-        labels.splice(labels.indexOf(plan.reviewRequiredLabel), 1);
-      }
+      await github.rest.issues.addLabels({
+        owner,
+        repo,
+        issue_number: issueNumber,
+        labels: labelsToAdd,
+      });
+      labels.push(...labelsToAdd);
+    } catch (error) {
+      const err = toError(error);
+      core.error(`Failed to add ${labelsToAdd.join(", ")}: ${err.message}`);
+      errors.push(err);
+    }
+  }
+
+  for (const plan of plans) {
+    if (plan.reviewRequired || !analysisComplete || !has(plan.reviewRequiredLabel)) {
+      continue;
+    }
+    try {
+      await removeLabelIfPresent(github, owner, repo, issueNumber, plan.reviewRequiredLabel);
+      labels.splice(labels.indexOf(plan.reviewRequiredLabel), 1);
     } catch (error) {
       const err = toError(error);
       core.error(`Failed to update ${plan.reviewRequiredLabel}: ${err.message}`);
@@ -653,13 +663,20 @@ export async function reconcileTypeSpecBreakingChanges({
 
   const versionedApproved = has(TYPESPEC_BREAKING_CHANGE_APPROVED_LABEL);
   const unversionedApproved = has(TYPESPEC_UNVERSIONED_CHANGE_APPROVED_LABEL);
-  const runUrl =
-    latestRun.html_url ?? `https://github.com/${owner}/${repo}/actions/runs/${latestRun.id}`;
+  const runUrl = getSafeRunUrl(latestRun.html_url, owner, repo, latestRun.id);
   const state = formatBreakingChangeState({
     runId: latestRun.id,
     attempt: currentAttempt,
-    versionedDigest: evaluation.versioned.approvalDigest,
-    unversionedDigest: evaluation.unversioned.approvalDigest,
+    // Keep the last complete analysis's digests so a partial analysis can't move the baseline that
+    // approvals are compared against.
+    versionedDigest:
+      analysisComplete || !priorState
+        ? evaluation.versioned.approvalDigest
+        : priorState.versionedDigest,
+    unversionedDigest:
+      analysisComplete || !priorState
+        ? evaluation.unversioned.approvalDigest
+        : priorState.unversionedDigest,
     versionedReviewRequired: has(TYPESPEC_BREAKING_CHANGE_REVIEW_REQUIRED_LABEL),
     unversionedReviewRequired: has(TYPESPEC_UNVERSIONED_CHANGE_REVIEW_REQUIRED_LABEL),
     versionedApproved,

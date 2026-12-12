@@ -37,49 +37,19 @@ jobs:
       - name: Setup Node and install deps
         uses: ./.github/actions/setup-node-install-deps
 
-      - name: Get impacted TypeSpec folders
-        shell: pwsh
-        env:
-          BASE_REVISION: ${{ steps.revisions.outputs.base }}
-          HEAD_REVISION: ${{ steps.revisions.outputs.head }}
-        run: |
-          $typespecFolders, $checkedAll = & "./eng/scripts/Get-TypeSpec-Folders.ps1" `
-            -BaseCommitish:$env:BASE_REVISION `
-            -HeadCommitish:$env:HEAD_REVISION `
-            -IgnoreCoreFiles:$true
-
-          $typespecFolders | Set-Content -Path typespec-folders.txt
-
-          Write-Host "Found $($typespecFolders.Count) impacted TypeSpec folders."
-          foreach ($typespecFolder in $typespecFolders) {
-            Write-Host "  $typespecFolder"
-          }
-
       # Test mode: the analysis never fails this job. Results are surfaced as an informational PR
       # comment and labels by Summarize Checks.
       - name: Run TypeSpec breaking change analysis
-        id: analysis
         shell: bash
         env:
           BASE_REVISION: ${{ steps.revisions.outputs.base }}
           HEAD_REVISION: ${{ steps.revisions.outputs.head }}
         run: |
-          echo "summary=$GITHUB_STEP_SUMMARY" >> "$GITHUB_OUTPUT"
           node .github/workflows/src/typespec-breaking-change/analyze.ts \
             --base "$BASE_REVISION" \
             --head "$HEAD_REVISION" \
-            --folders-file typespec-folders.txt \
             --output typespec-breaking-change-report.json \
             --summary "$GITHUB_STEP_SUMMARY"
-
-      # Used by Summarize Checks
-      - name: Set job-summary artifact
-        if: ${{ always() && steps.analysis.outputs.summary }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: job-summary
-          path: ${{ steps.analysis.outputs.summary }}
-          if-no-files-found: ignore
 
       # Only written when there are findings or analysis failures to surface.
       - name: Upload report artifact

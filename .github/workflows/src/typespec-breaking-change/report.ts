@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import * as z from "zod";
 
 /*
   Report contract between the unprivileged "TypeSpec Breaking Change - Analyze Code" workflow and
@@ -7,51 +8,56 @@ import { createHash } from "node:crypto";
   analyzer's job summary.
 */
 
-export type BreakingChangePhase = "same-version" | "cross-version";
+export const BreakingChangePhaseSchema = z.enum(["same-version", "cross-version"]);
+export type BreakingChangePhase = z.infer<typeof BreakingChangePhaseSchema>;
 
-export type BreakingChangeLocation = {
+export const BreakingChangeLocationSchema = z.object({
   /** Repository-relative path using forward slashes. */
-  file: string;
-  line: number;
+  file: z.string(),
+  line: z.number().int(),
   /** Whether the location refers to the base or head revision of the PR. */
-  revision: "base" | "head";
-};
+  revision: z.enum(["base", "head"]),
+});
+export type BreakingChangeLocation = z.infer<typeof BreakingChangeLocationSchema>;
 
-export type BreakingChangeFinding = {
+export const BreakingChangeFindingSchema = z.object({
   /** Repository-relative TypeSpec project folder. */
-  specPath: string;
-  phase: BreakingChangePhase;
-  kind: string;
-  rule: string;
-  message: string;
-  baseVersion: string;
-  headVersion: string;
+  specPath: z.string(),
+  phase: BreakingChangePhaseSchema,
+  kind: z.string(),
+  rule: z.string(),
+  message: z.string(),
+  baseVersion: z.string(),
+  headVersion: z.string(),
   /** True when a matching `@breakingChangeJustification` covers the finding. */
-  justified: boolean;
-  justification?: string;
-  element?: string;
-  sourceElementPath?: string;
-  operation?: { method: string; path: string };
-  location?: BreakingChangeLocation;
+  justified: z.boolean(),
+  justification: z.string().optional(),
+  element: z.string().optional(),
+  sourceElementPath: z.string().optional(),
+  operation: z.object({ method: z.string(), path: z.string() }).optional(),
+  location: BreakingChangeLocationSchema.optional(),
   /** Example decorator suggested by the tool for unjustified findings. */
-  suggestedFix?: string;
-};
+  suggestedFix: z.string().optional(),
+});
+export type BreakingChangeFinding = z.infer<typeof BreakingChangeFindingSchema>;
 
-export type BreakingChangeProjectResult = {
-  specPath: string;
-  status: "analyzed" | "failed";
-  error?: string;
-  comparisonsPerformed?: number;
-  noComparisonReason?: string;
-};
+export const BreakingChangeProjectResultSchema = z.object({
+  specPath: z.string(),
+  status: z.enum(["analyzed", "failed"]),
+  error: z.string().optional(),
+  comparisonsPerformed: z.number().int().nonnegative().optional(),
+  noComparisonReason: z.string().optional(),
+});
+export type BreakingChangeProjectResult = z.infer<typeof BreakingChangeProjectResultSchema>;
 
-export type TypeSpecBreakingChangeReport = {
-  schemaVersion: 1;
-  baseRevision: string;
-  headRevision: string;
-  projects: BreakingChangeProjectResult[];
-  findings: BreakingChangeFinding[];
-};
+export const TypeSpecBreakingChangeReportSchema = z.object({
+  schemaVersion: z.literal(1),
+  baseRevision: z.string(),
+  headRevision: z.string(),
+  projects: z.array(BreakingChangeProjectResultSchema),
+  findings: z.array(BreakingChangeFindingSchema),
+});
+export type TypeSpecBreakingChangeReport = z.infer<typeof TypeSpecBreakingChangeReportSchema>;
 
 export type PhaseEvaluation = {
   /** Findings that need a fix (versioned) or reviewer approval (unversioned). */
@@ -69,32 +75,6 @@ export type ReportEvaluation = {
   unversioned: PhaseEvaluation;
   failedProjects: BreakingChangeProjectResult[];
 };
-
-export function isTypeSpecBreakingChangeReport(
-  value: unknown,
-): value is TypeSpecBreakingChangeReport {
-  if (!value || typeof value !== "object" || Array.isArray(value)) {
-    return false;
-  }
-  const report = value as Partial<TypeSpecBreakingChangeReport>;
-  return (
-    report.schemaVersion === 1 &&
-    typeof report.baseRevision === "string" &&
-    typeof report.headRevision === "string" &&
-    Array.isArray(report.projects) &&
-    Array.isArray(report.findings) &&
-    report.findings.every(
-      (finding) =>
-        !!finding &&
-        typeof finding === "object" &&
-        (finding.phase === "same-version" || finding.phase === "cross-version") &&
-        typeof finding.specPath === "string" &&
-        typeof finding.kind === "string" &&
-        typeof finding.message === "string" &&
-        typeof finding.justified === "boolean",
-    )
-  );
-}
 
 /** True when the analyzer found something that should be surfaced on the PR. */
 export function reportNeedsAttention(report: TypeSpecBreakingChangeReport): boolean {
@@ -131,9 +111,9 @@ export function getApprovalDigest(findings: readonly BreakingChangeFinding[]): s
  * Splits findings into the versioned (cross-version) and unversioned (same-version) checks.
  *
  * - Versioned: unjustified findings must be fixed or justified; the approval label never clears
- *   them. Justified findings need reviewer approval through `TypeSpec-BreakingChange-Approved`.
+ *   them. Justified findings need reviewer approval through `typespec-breaking-change-approved`.
  * - Unversioned: every finding needs reviewer approval through
- *   `TypeSpec-UnversionedChange-Approved`; justifications don't apply to existing API versions.
+ *   `typespec-unversioned-change-approved`; justifications don't apply to existing API versions.
  */
 export function evaluateReport(report: TypeSpecBreakingChangeReport): ReportEvaluation {
   const versionedFindings = report.findings.filter(

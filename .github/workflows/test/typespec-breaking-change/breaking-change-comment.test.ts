@@ -16,11 +16,14 @@ import {
 } from "../../src/label.ts";
 import {
   formatBreakingChangeState,
+  getSafeRunUrl,
+  getTypeSpecBreakingChangeCommentUrl,
   parseBreakingChangeState,
   reconcileTypeSpecBreakingChanges,
   TYPESPEC_BREAKING_CHANGE_COMMENT_IDENTIFIER,
   TYPESPEC_BREAKING_CHANGE_COMMENT_TITLE,
   TYPESPEC_BREAKING_CHANGE_REPORT_ARTIFACT_NAME,
+  TYPESPEC_BREAKING_CHANGE_RESOLVED_COMMENT_BODY,
   TYPESPEC_BREAKING_CHANGE_WORKFLOW_NAME,
 } from "../../src/typespec-breaking-change/breaking-change-comment.ts";
 import {
@@ -159,6 +162,42 @@ describe("parseBreakingChangeState", () => {
   });
 });
 
+describe("getSafeRunUrl", () => {
+  it("accepts GitHub Actions run URLs and falls back for anything else", () => {
+    expect(getSafeRunUrl("https://github.com/o/r/actions/runs/400/attempts/2", "o", "r", 400)).toBe(
+      "https://github.com/o/r/actions/runs/400/attempts/2",
+    );
+    for (const url of [
+      undefined,
+      "javascript:alert(1)",
+      "https://evil.example/o/r/actions/runs/400",
+      'https://github.com/o/r/actions/runs/400" onclick="x',
+    ]) {
+      expect(getSafeRunUrl(url, "o", "r", 400)).toBe("https://github.com/o/r/actions/runs/400");
+    }
+  });
+});
+
+describe("getTypeSpecBreakingChangeCommentUrl", () => {
+  const comments = (body: string) =>
+    [botComment(`${body}\n<!-- ${TYPESPEC_BREAKING_CHANGE_COMMENT_IDENTIFIER} -->`, 71)] as never;
+
+  it("links to a comment with findings but not to a resolved or missing comment", () => {
+    expect(getTypeSpecBreakingChangeCommentUrl(comments("findings"), "o", "r", 5)).toBe(
+      "https://github.com/o/r/pull/5#issuecomment-71",
+    );
+    expect(
+      getTypeSpecBreakingChangeCommentUrl(
+        comments(TYPESPEC_BREAKING_CHANGE_RESOLVED_COMMENT_BODY),
+        "o",
+        "r",
+        5,
+      ),
+    ).toBeUndefined();
+    expect(getTypeSpecBreakingChangeCommentUrl([], "o", "r", 5)).toBeUndefined();
+  });
+});
+
 describe("reconcileTypeSpecBreakingChanges", () => {
   let github: MockGithub;
   let artifacts: RunArtifactMetadata[];
@@ -219,6 +258,15 @@ describe("reconcileTypeSpecBreakingChanges", () => {
       TYPESPEC_BREAKING_CHANGE_REVIEW_REQUIRED_LABEL,
       TYPESPEC_UNVERSIONED_CHANGE_REVIEW_REQUIRED_LABEL,
     ]);
+    expect(github.rest.issues.addLabels).toHaveBeenCalledTimes(1);
+    expect(github.rest.issues.addLabels).toHaveBeenCalledWith(
+      expect.objectContaining({
+        labels: [
+          TYPESPEC_BREAKING_CHANGE_REVIEW_REQUIRED_LABEL,
+          TYPESPEC_UNVERSIONED_CHANGE_REVIEW_REQUIRED_LABEL,
+        ],
+      }),
+    );
     const body = (github.rest.issues.createComment.mock.calls[0][0] as { body: string }).body;
     expect(body).toContain(`## ${TYPESPEC_BREAKING_CHANGE_COMMENT_TITLE}`);
     expect(body).toContain("don't block merging");
@@ -245,7 +293,7 @@ describe("reconcileTypeSpecBreakingChanges", () => {
     expect(result.labels).toContain(TYPESPEC_BREAKING_CHANGE_APPROVED_LABEL);
     const body = (github.rest.issues.updateComment.mock.calls[0][0] as { body: string }).body;
     expect(body).toContain(
-      `Justifications approved with <code>${TYPESPEC_BREAKING_CHANGE_APPROVED_LABEL}`,
+      `Justifications approved with \`${TYPESPEC_BREAKING_CHANGE_APPROVED_LABEL}\``,
     );
   });
 
@@ -325,6 +373,66 @@ describe("reconcileTypeSpecBreakingChanges", () => {
     expect(result.labels).toEqual([TYPESPEC_BREAKING_CHANGE_REVIEW_REQUIRED_LABEL]);
     const body = (github.rest.issues.createComment.mock.calls[0][0] as { body: string }).body;
     expect(body).toContain("compile error");
+  });
+
+  it("keeps approval labels when a project failed to analyze", async () => {
+    const previous = makeReport([makeFinding({ justified: true, justification: "reason" })]);
+    useReport(
+      makeReport(
+        [],
+        [{ specPath: "specification/demo/Demo", status: "failed", error: "compile error" }],
+      ),
+    );
+
+    const result = await reconcile(
+      [TYPESPEC_BREAKING_CHANGE_REVIEW_REQUIRED_LABEL, TYPESPEC_BREAKING_CHANGE_APPROVED_LABEL],
+      [botComment(stateFor(previous))],
+    );
+
+    expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+    expect(result.labels).toEqual([
+      TYPESPEC_BREAKING_CHANGE_REVIEW_REQUIRED_LABEL,
+      TYPESPEC_BREAKING_CHANGE_APPROVED_LABEL,
+    ]);
+    // The partial analysis must not replace the digest that approvals are compared against.
+    const body = (github.rest.issues.updateComment.mock.calls[0][0] as { body: string }).body;
+    expect(parseBreakingChangeState(body)?.versionedDigest).toBe(
+      evaluateReport(previous).versioned.approvalDigest,
+    );
+  });
+
+  it("falls back to the constructed run URL for an unexpected html_url", async () => {
+    useReport(makeReport([makeFinding()]));
+    github.rest.issues.listComments.mockResolvedValue({ data: [] });
+
+    await reconcileTypeSpecBreakingChanges({
+      github,
+      core: mockCore,
+      owner: "o",
+      repo: "r",
+      issueNumber: 5,
+      headSha: HEAD_SHA,
+      workflowRuns: [makeRun({ html_url: "javascript:alert(1)" })],
+      currentLabels: [],
+      commentsCache: createIssueCommentsCache(github, "o", "r", 5),
+      listRunArtifacts,
+    });
+
+    const body = (github.rest.issues.createComment.mock.calls[0][0] as { body: string }).body;
+    expect(body).not.toContain("javascript:");
+    expect(body).toContain("(https://github.com/o/r/actions/runs/400)");
+  });
+
+  it("reports a schema error for a malformed report artifact", async () => {
+    const finding: Partial<BreakingChangeFinding> = makeFinding();
+    delete finding.baseVersion;
+    useReport(makeReport([finding as BreakingChangeFinding]));
+
+    const result = await reconcile([]);
+
+    expect(result.errors).toHaveLength(1);
+    expect(result.errors[0].message).toContain("does not match the expected schema");
+    expect(github.rest.issues.createComment).not.toHaveBeenCalled();
   });
 
   it("skips the download when the run was already reconciled with the same labels", async () => {

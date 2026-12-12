@@ -67,7 +67,10 @@ import {
   syncMonitoredStatuses,
 } from "../set-status.ts";
 import { reconcileTypeSpecSuppressions } from "../typespec-suppressions/suppressions-comment.ts";
-import { reconcileTypeSpecBreakingChanges } from "../typespec-breaking-change/breaking-change-comment.ts";
+import {
+  getTypeSpecBreakingChangeCommentUrl,
+  reconcileTypeSpecBreakingChanges,
+} from "../typespec-breaking-change/breaking-change-comment.ts";
 import {
   ImpactAssessmentSchema,
   brChRevApproval,
@@ -667,6 +670,14 @@ export async function summarizeChecksImpl(
       );
     }
 
+    // Informational pointer only; the TypeSpec breaking change check doesn't affect merge status.
+    const typeSpecBreakingChangeCommentUrl = getTypeSpecBreakingChangeCommentUrl(
+      await commentsCache.get(),
+      owner,
+      repo,
+      issue_number,
+    );
+
     const [commentBody, automatedChecksMet] = createNextStepsComment(
       core,
       repo,
@@ -678,6 +689,7 @@ export async function summarizeChecksImpl(
       target_url,
       sdkBreakingChangesSummary,
       privateFork,
+      typeSpecBreakingChangeCommentUrl,
     );
 
     automatedChecksMet.target_url = target_url;
@@ -1135,6 +1147,7 @@ export function createNextStepsComment(
   target_url: string,
   sdkBreakingChangesSummary: string = "",
   privateFork: boolean = false,
+  typeSpecBreakingChangeCommentUrl?: string,
 ): [string, CheckRunResult] {
   const aggregateRequiredRuns = requiredRuns.filter(
     (run) => !GITHUB_ENFORCED_CHECK_NAMES.has(run.name),
@@ -1175,6 +1188,7 @@ export function createNextStepsComment(
     target_url,
     sdkBreakingChangesSummary,
     privateFork,
+    typeSpecBreakingChangeCommentUrl,
   );
 
   return [commentBody, automatedChecksMet];
@@ -1196,6 +1210,7 @@ function buildNextStepsToMergeCommentBody(
   target_url: string,
   sdkBreakingChangesSummary: string,
   privateFork: boolean,
+  typeSpecBreakingChangeCommentUrl: string | undefined,
 ): [string, CheckRunResult] {
   const violatedReqLabelsRules = getViolatedRequiredLabelsRules(core, labels, targetBranch);
   const githubEnforcedRequirements = buildGitHubEnforcedCheckSummaries(
@@ -1228,6 +1243,7 @@ function buildNextStepsToMergeCommentBody(
     target_url,
     sdkBreakingChangesSummary,
     privateFork,
+    typeSpecBreakingChangeCommentUrl,
   );
 
   return [renderMarkdownDoc(section("Next Steps to Merge", commentBody), 2), automatedChecksMet];
@@ -1280,6 +1296,7 @@ function buildPendingRequirements(
  * @param githubEnforcedRequirements - Required checks whose status is enforced by GitHub
  * @param completedChecks - Successful monitored checks
  * @param target_url - The target URL for the automated checks met run which will be set at the outset of summarize-checks
+ * @param typeSpecBreakingChangeCommentUrl - Link to the informational TypeSpec breaking change comment, if it has findings
  * @returns The Markdown body and the automated merging requirements status.
  */
 function getCommentBody(
@@ -1295,6 +1312,7 @@ function getCommentBody(
   target_url: string,
   sdkBreakingChangesSummary: string,
   privateFork: boolean,
+  typeSpecBreakingChangeCommentUrl: string | undefined,
 ): [MarkdownDoc, CheckRunResult] {
   let status: "pending" | keyof typeof CheckConclusion = "pending";
   let summaryData = "The requirements for merging this PR are still being evaluated. Please wait.";
@@ -1404,6 +1422,9 @@ function getCommentBody(
       : undefined,
     sdkBreakingChangesSummary
       ? details("SDK breaking-change reports", sdkBreakingChangesSummary)
+      : undefined,
+    typeSpecBreakingChangeCommentUrl
+      ? `ℹ️ See the ${link("TypeSpec Breaking Change Analysis", typeSpecBreakingChangeCommentUrl)} comment (informational; in testing and doesn't affect merge requirements).`
       : undefined,
     paragraph(
       link("Merge guide", "https://aka.ms/azsdk/specreview/merge"),

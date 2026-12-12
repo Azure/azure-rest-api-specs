@@ -1,8 +1,18 @@
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { analyze, normalizeLocation } from "../../src/typespec-breaking-change/analyze.ts";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import {
+  analyze,
+  findChangedTypeSpecProjects,
+  normalizeLocation,
+} from "../../src/typespec-breaking-change/analyze.ts";
+
+const { getChangedFiles } = vi.hoisted(() => ({ getChangedFiles: vi.fn() }));
+vi.mock("@azure-tools/specs-shared/changed-files", async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  getChangedFiles,
+}));
 
 // Stand-in for the CLI: writes the JSON/Markdown reports, then exits with the code encoded in the
 // project folder name (e.g. "exit-2").
@@ -104,5 +114,43 @@ describe("normalizeLocation", () => {
     expect(normalizeLocation({ file: "/tmp/lib/intrinsics.tsp", line: 1 }, "/work/repo")).toBe(
       undefined,
     );
+    // A sibling directory sharing the root's prefix isn't inside the repo.
+    expect(normalizeLocation({ file: "/work/repo2/lib/main.tsp", line: 1 }, "/work/repo")).toBe(
+      undefined,
+    );
+  });
+});
+
+describe("findChangedTypeSpecProjects", () => {
+  let root: string;
+
+  beforeAll(async () => {
+    root = await mkdtemp(join(tmpdir(), "bc-projects-test-"));
+    for (const project of ["specification/a/A", "specification/a/B", "specification/b/C"]) {
+      await mkdir(join(root, project), { recursive: true });
+      await writeFile(join(root, project, "tspconfig.yaml"), "");
+    }
+  });
+
+  afterAll(async () => {
+    await rm(root, { recursive: true, force: true });
+  });
+
+  it("returns every project in changed services as repository-relative paths", async () => {
+    getChangedFiles.mockResolvedValue(["specification/a/Shared/models.tsp", "README.md"]);
+
+    await expect(findChangedTypeSpecProjects(root, "base", "head")).resolves.toEqual([
+      "specification/a/A",
+      "specification/a/B",
+    ]);
+    expect(getChangedFiles).toHaveBeenCalledWith(
+      expect.objectContaining({ cwd: root, baseCommitish: "base", headCommitish: "head" }),
+    );
+  });
+
+  it("returns no projects when no specification files changed", async () => {
+    getChangedFiles.mockResolvedValue([".github/workflows/x.yaml"]);
+
+    await expect(findChangedTypeSpecProjects(root, "base", "head")).resolves.toEqual([]);
   });
 });
