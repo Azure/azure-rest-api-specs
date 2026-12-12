@@ -62,7 +62,6 @@ using Microsoft.Advisor;
 @@clientName(Microsoft.Advisor.CpuThreshold.`20`, "TWENTY", "python");
 
 @@scope(ResourceRecommendationBases.list, "!csharp");
-@@scope(ResourceRecommendationBases.listWithMode, "!csharp");
 @@scope(Operations.list, "!csharp");
 @@clientName(PredictionResponse, "AdvisorPredictionResult", "csharp");
 @@clientName(
@@ -294,6 +293,11 @@ namespace Customizations {
   Customizations.RecommendationCompletionType,
   "csharp"
 );
+@@alternateType(
+  RecommendationProperties.serviceGroupId,
+  Azure.Core.armResourceIdentifier,
+  "csharp"
+);
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Flatten patch properties for C# SDK usability"
 @@Azure.ClientGenerator.Core.Legacy.flattenProperty(
   RecommendationPatchPayload.properties,
@@ -302,6 +306,11 @@ namespace Customizations {
 @@clientName(
   ResourceRecommendationBases.update,
   "UpdateAdvisorRecommendation",
+  "csharp"
+);
+@@clientName(
+  ResourceRecommendationBases.listWithMode,
+  "GetAdvisorRecommendations",
   "csharp"
 );
 #suppress "@azure-tools/typespec-client-generator-core/client-option" "Preserve AdvisorRecommendation resource name"
