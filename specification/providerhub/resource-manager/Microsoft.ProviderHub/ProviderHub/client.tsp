@@ -892,3 +892,66 @@ using Microsoft.ProviderHub;
 );
 @@alternateType(SkuResourceProperties, ResourceTypeSku, "csharp");
 @@alternateType(SkuSettingCapacity, SkuCapacity, "csharp");
+
+@@clientName(IsolationType, "ResourceProviderIsolationType", "csharp");
+@@clientName(LifecycleStage, "ProviderHubLifecycleStage", "csharp");
+@@clientName(PartnerCategory, "ResourceProviderPartnerCategory", "csharp");
+@@clientName(
+  ResourceProviderLifecycleInfo,
+  "ResourceProviderLifecycle",
+  "csharp"
+);
+@@clientName(
+  ProviderRegistrationProperties.lifecycleInfo,
+  "Lifecycle",
+  "csharp"
+);
+
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Disambiguate multi-path resource names for C#"
+#suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "Disambiguate multi-path resource names for C#"
+@@clientOption(
+  ResourceTypeRegistrations.get,
+  "resource-name",
+  "ResourceTypeRegistration",
+  "csharp"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Disambiguate multi-path resource names for C#"
+#suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "Disambiguate multi-path resource names for C#"
+@@clientOption(
+  ResourceTypeRegistrations.getNestedResourceTypeFirst,
+  "resource-name",
+  "NestedResourceTypeFirstRegistration",
+  "csharp"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Disambiguate multi-path resource names for C#"
+#suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "Disambiguate multi-path resource names for C#"
+@@clientOption(
+  EndpointRegistrations.get,
+  "resource-name",
+  "EndpointRegistration",
+  "csharp"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Disambiguate multi-path resource names for C#"
+#suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "Disambiguate multi-path resource names for C#"
+@@clientOption(
+  EndpointRegistrations.getNestedResourceTypeFirst,
+  "resource-name",
+  "NestedResourceTypeFirstEndpointRegistration",
+  "csharp"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Disambiguate multi-path resource names for C#"
+#suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "Disambiguate multi-path resource names for C#"
+@@clientOption(
+  EndpointRegistrations.getNestedResourceTypeSecond,
+  "resource-name",
+  "NestedResourceTypeSecondEndpointRegistration",
+  "csharp"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Disambiguate multi-path resource names for C#"
+#suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "Disambiguate multi-path resource names for C#"
+@@clientOption(
+  EndpointRegistrations.getNestedResourceTypeThird,
+  "resource-name",
+  "NestedResourceTypeThirdEndpointRegistration",
+  "csharp"
+);
