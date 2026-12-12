@@ -147,6 +147,11 @@ using TypeSpec.Versioning;
   "IsAttentionRequired",
   "csharp"
 );
+@@clientName(
+  RecoveryConfigProfileProperties.needsAttention,
+  "IsAttentionRequired",
+  "csharp"
+);
 @@clientName(DrillRunAddNotesRequest.timestamp, "RecordedOn", "csharp");
 @@alternateType(
   RecoveryResourceProperties.resourceLocation,
@@ -408,3 +413,11 @@ model RecoveryConfigProfileUpdate {
 @@usage(SapHanaInAzureVmRecoveryConfig, Usage.input | Usage.output, "csharp");
 @@usage(SapAseInAzureVmRecoveryConfig, Usage.input | Usage.output, "csharp");
 @@usage(OracleInAzureVmRecoveryConfig, Usage.input | Usage.output, "csharp");
+
+// C#-scoped naming adjustments for 2026-11-30-preview recovery config profile types.
+@@clientName(RecoveryType.CreateNewVM, "CreateNewVm", "csharp");
+@@clientName(CopyOptions, "FileShareCopyOption", "csharp");
+@@clientName(FileShareRecoveryConfig.copyOptions, "CopyOption", "csharp");
+@@clientName(OverwriteOptions, "DatabaseOverwriteOption", "csharp");
+@@clientName(RecoveryPointPolicy.backupType, "backupTypes", "csharp");
+@@clientName(TargetResourceSpec, "TargetResourceSpecification", "csharp");
