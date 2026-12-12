@@ -19,6 +19,21 @@ using Microsoft.Edge;
   "EdgeConfigTemplateProperties",
   "csharp"
 );
+@@clientName(
+  ConfigTemplates.unLinkFromHierarchies,
+  "UnlinkFromHierarchies",
+  "csharp"
+);
+@@clientName(
+  ConfigTemplateMetadataProperties.unLinkedHierarchies,
+  "UnlinkedHierarchies",
+  "csharp"
+);
+@@clientName(
+  ConfigTemplateMetadataUpdateProperties.unLinkedHierarchies,
+  "UnlinkedHierarchies",
+  "csharp"
+);
 @@clientName(ConfigTemplateVersion, "EdgeConfigTemplateVersion", "csharp");
 @@clientName(
   ConfigTemplateVersionProperties,
