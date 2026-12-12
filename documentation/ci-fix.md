@@ -13,6 +13,7 @@ If you need help with your specs PR, please first thoroughly read the [aka.ms/az
 - [Table of Contents](#table-of-contents)
 - [Prerequisites](#prerequisites)
 - [Checks troubleshooting guides](#checks-troubleshooting-guides)
+  - [Transient fetch failures](#transient-fetch-failures)
   - [`Format`](#format)
   - [`CredScan`](#credscan)
   - [`PoliCheck`](#policheck)
@@ -27,12 +28,14 @@ If you need help with your specs PR, please first thoroughly read the [aka.ms/az
   - [`Swagger BreakingChange` and `BreakingChange(Cross-Version)`](#swagger-breakingchange-and-breakingchangecross-version)
     - [Run `oad` locally](#run-oad-locally)
   - [`Swagger LintDiff` and `Swagger Lint(RPaaS)`](#swagger-lintdiff-and-swagger-lintrpaas)
+    - [Choose between direct validation and full LintDiff](#choose-between-direct-validation-and-full-lintdiff)
   - [`Swagger LintDiff` for TypeSpec: troubleshooting guides](#swagger-lintdiff-for-typespec-troubleshooting-guides)
   - [`Swagger ModelValidation`](#swagger-modelvalidation)
   - [`Swagger PrettierCheck`](#swagger-prettiercheck)
     - [Prettier reference](#prettier-reference)
   - [`Swagger SemanticValidation`](#swagger-semanticvalidation)
   - [Spell Check](#spell-check)
+  - [`Summarize PR Impact`](#summarize-pr-impact)
   - [`TypeSpec Validation`](#typespec-validation)
   - [`TypeSpec Suppressions`](#typespec-suppressions)
   - [`license/cla`](#licensecla)
@@ -45,6 +48,26 @@ If you need help with your specs PR, please first thoroughly read the [aka.ms/az
 Most guides here require for you to have `npm` installed, which you can get by installing [Node.js](https://nodejs.org/en/download).
 
 # Checks troubleshooting guides
+
+## Transient fetch failures
+
+If a PR pipeline fails with a fetch-related error and the logs do not identify
+an actionable problem in the submitted changes, retry the failed run once
+before starting a deeper specification or pipeline investigation.
+For example, the CI run reported the following annotation:
+
+```
+Unhandled error: HttpError: fetch failed
+```
+
+This message indicates that a fetch operation failed, but does not by itself 
+identify the cause or establish that the submitted specification caused the failure.
+
+If the retry succeeds, ensure all required CI checks pass before requesting or
+re-requesting review. If the same fetch-related failure occurs again,
+investigate it as a persistent CI or repository issue. This guidance applies
+only to fetch-related errors without an actionable diagnostic and is not a
+general retry policy for all CI failures.
 
 ## `Format`
 
@@ -70,7 +93,9 @@ This check is owned by One Engineering System. See [1ES PoliCheck] for help.
 ## `Protected Files`
 
 Only allowlisted repository maintainers and trusted automation accounts may change
-protected tooling and configuration files. If you are not allowlisted, remove
+files outside `specification/`, except for the CODEOWNERS and skill exemptions below.
+This includes root files, documentation, tooling, and files in newly added directories.
+If you are not allowlisted, remove
 the changes listed in the check's errors from your PR, including any deletions or
 renames. If a tooling change is needed, open an issue for the repository maintainers.
 
@@ -89,6 +114,12 @@ that repository rather than editing the synchronized copies here.
 `.github/CODEOWNERS` and non-synchronized `.github/skills/` files are exempt from
 this check. Their normal code-owner review requirements still apply.
 
+## `Eng Common Sync`
+
+`eng/common/` may only be changed by the automated sync PRs. Make changes in
+[Azure/azure-sdk-tools](https://github.com/Azure/azure-sdk-tools/tree/main/eng/common)
+and let the sync process propagate them instead.
+
 ## `SDK Validation *` checks, like `SDK Validation - Go`
 
 > [!IMPORTANT]
@@ -106,7 +137,7 @@ If you have an issue or with any of checks listed in the first column of the tab
 |-----------------------------------|----------------| ------------------------------------------------------------- |
 | `SDK Validation - Go`            | Chenjie Shi     | [tadelesh](https://github.com/tadelesh)                       |
 | `SDK Validation - Java`          | Weidong Xu      | [weidongxu-microsoft](https://github.com/weidongxu-microsoft) |
-| `SDK Validation - JS`            | Qiaoqiao Zhang  | [qiaozha](https://github.com/qiaozha)                         |
+| `SDK Validation - JS`            | Jialin Huang    | [JialinHuang803](https://github.com/JialinHuang803)           |
 | `SDK Validation - .NET`          | Wei Hu          | [live1206](https://github.com/live1206)                       |
 | `SDK Validation - Python`        | Yuchao Yan      | [msyyc](https://github.com/msyyc)                             |
 
@@ -141,7 +172,7 @@ reviewer:
 | Language        | Reviewer        | GitHub login                                                  |
 |-----------------|-----------------| ------------------------------------------------------------- |
 | `Go`            | Chenjie Shi     | [tadelesh](https://github.com/tadelesh)                       |
-| `JS`            | Qiaoqiao Zhang  | [qiaozha](https://github.com/qiaozha)                         |
+| `JS`            | Jialin Huang    | [JialinHuang803](https://github.com/JialinHuang803)           |
 | `Python`        | Yuchao Yan      | [msyyc](https://github.com/msyyc)                             |
 
 ## `Swagger APIView`
@@ -177,7 +208,7 @@ Refer to [troubleshooting REST API documentation](https://eng.ms/docs/products/a
 
 ## `Swagger Avocado`
 
-Moved to https://github.com/Azure/azure-rest-api-specs/wiki/Swagger-Avocado
+See the [Swagger Avocado guide](./validation/swagger-avocado.md).
 
 ## `Swagger BreakingChange` and `BreakingChange(Cross-Version)`
 
@@ -205,9 +236,16 @@ If that guidance is not enough, please also refer to the [LintDiff rules.md doc]
 
 To reproduce LintDiff failures locally, see [CONTRIBUTING.md / How to locally reproduce a LintDiff failure occurring on a PR](https://github.com/Azure/azure-openapi-validator/blob/main/CONTRIBUTING.md#how-to-locally-reproduce-a-lintdiff-failure-occurring-on-a-pr).
 
+### Choose between direct validation and full LintDiff
+
+- To quickly see validation errors and warnings in the new state of your spec, run [`azure-openapi-validator`](https://github.com/Azure/azure-openapi-validator/wiki#usage) directly. It validates only the current state and does not compare it with the state before your PR.
+- To get results closer to the `Swagger LintDiff` PR check, run the full LintDiff process by following [`eng/tools/lint-diff/README.md`](https://github.com/Azure/azure-rest-api-specs/blob/main/eng/tools/lint-diff/README.md). It compares the validation results of the spec before and after your changes, just like the PR check.
+
+Results from the two approaches can differ, because only the full LintDiff process reports issues based on that before-and-after comparison.
+
 ## `Swagger LintDiff` for TypeSpec: troubleshooting guides
 
-https://github.com/Azure/azure-rest-api-specs/wiki/Swagger-LintDiff-for-TypeSpec
+See [Swagger LintDiff for TypeSpec](./validation/swagger-lintdiff.md#typespec).
 
 ## `Swagger ModelValidation`
 
@@ -221,6 +259,8 @@ oav validate-example <openapi-spec-path>
 Please see [readme](https://github.com/Azure/oav/blob/bd04e228b4181c53769ed88e561dec5212e77253/README.md) for how to install or run tool in details.
 Refer to [Semantic and Model Violations Reference](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/Semantic-and-Model-Violations-Reference.md) for detailed description of validations and how-to-fix guidance.
 Refer to [Swagger-Example-Generation](https://github.com/Azure/oav/blob/develop/documentation/example-generation.md) for example automatic generation.
+
+When ModelValidation reports an example/schema mismatch, review the reported example and schema together. A validation error does not by itself establish whether the example or the specification is incorrect; check the actual service behavior and intended API contract before deciding what to change. For `OBJECT_ADDITIONAL_PROPERTIES`, determine whether the reported property is accepted by the service and belongs to the intended API contract. Correct the example or schema as appropriate, then rerun validation.
 
 ## `Swagger PrettierCheck`
 
@@ -297,13 +337,19 @@ Spell checking is *case-insensitive* so you only need to add a word once in lowe
 
 For more information see [cspell configuration](https://cspell.org/configuration/).
 
+## `Summarize PR Impact`
+
+If the check fails with `pnpm: command not found`, an outdated PR branch may be the cause even when the spec changes are unrelated. The workflow loads the setup action from the PR head at `after/.github/actions/setup-node-install-deps`. An older copy of that action may run `npm ci` without installing `pnpm`, while the current workflow runs `pnpm exec summarize-impact`.
+
+Update the PR branch with the latest changes from its target branch (`main` or `RPSaaSMaster`), then rerun the check from the updated PR head. Rerunning the check on the old branch state can repeat the failure. This does not require changing spec files.
+
 ## `TypeSpec Validation`
 
 For failed batch validation, run the `pnpm install` and per-project `pnpm tsv`
 commands from the final failure summary at the repository root. In GitHub Actions,
 each failed project's error annotation also includes these reproduction instructions.
 
-https://github.com/Azure/azure-rest-api-specs/wiki/TypeSpec-Validation
+See the [TypeSpec validation guide](./validation/typespec-validation.md).
 
 ## `TypeSpec Suppressions`
 
@@ -326,8 +372,8 @@ by other validations in this repo):
 
 | Check name | Purpose |
 |------------|---------|
-| `TypeSpec Suppressions - Analyze Code` | Computes the impacted TypeSpec folders, runs the analyzer, writes the markdown summary + a JSON report artifact (`typespec-suppressions-report`), and emits inline `::warning` annotations anchored to each suppression on the PR diff. |
-| `TypeSpec Suppressions - Set Status` | Reports the check status; approval is granted by applying the `typespec-suppressions-approved` label. |
+| `TypeSpec Suppressions - Analyze Code` | Computes the impacted TypeSpec folders, runs the analyzer, writes the markdown summary + a JSON report artifact (`typespec-suppressions-report.json`), and emits inline `::warning` annotations anchored to each suppression on the PR diff. |
+| `Summarize Checks` | Reports the `TypeSpec Suppressions` check status and review comment; approval is granted by applying the `typespec-suppressions-approved` label. |
 | `TypeSpec Suppressions - Test` | Runs the analyzer tool's own test suite. |
 
 ### Where to see the results
@@ -337,7 +383,7 @@ by other validations in this repo):
   justification.
 - **Inline `::warning` annotations** appear on the PR diff at each suppression's
   source location.
-- The full structured report is uploaded as the `typespec-suppressions-report`
+- The full structured report is uploaded as the `typespec-suppressions-report.json`
   build artifact.
 
 ### What to do
@@ -356,10 +402,13 @@ suppression, prefer fixing the underlying issue:
    string explaining why the rule cannot be satisfied; suppressions with no
    justification are flagged.
 3. **If the suppression is legitimate and requires approval**, ask the
-   appropriate reviewer (ARM spec PRs: only the ARM reviewer can apply the
-   label) to apply the `typespec-suppressions-approved` label. The
-   `TypeSpec Suppressions` check remains blocking until the suppression is
-   resolved or the label is applied.
+   suppressions as part of the ARM review for management-plane (ARM) PRs. For
+   data-plane PRs, ask a data-plane API reviewer
+   (`azure-data-plane-api-reviewers`) to review them. The reviewer can apply the
+   `typespec-suppressions-approved` label after reviewing every justification.
+   The [protected-label policy](../.github/protected-labels.yml) lists all
+   authorized teams and users. The `TypeSpec Suppressions` check remains
+   blocking until the suppression is resolved or the label is applied.
 
 ### Reproduce locally
 

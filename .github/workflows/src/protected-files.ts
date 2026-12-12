@@ -1,8 +1,8 @@
 import { minimatch } from "minimatch";
 import { getChangedFiles } from "../../shared/src/changed-files.ts";
 import { inlineCode } from "../../shared/src/markdown.ts";
-import { CoreLogger } from "./core-logger.ts";
-import type { GitHubScriptArgs, WebhookEvent } from "./github.ts";
+import { CoreLogger } from "@azure-tools/github-core/core-logger";
+import type { GitHubScriptArgs, WebhookEvent } from "@azure-tools/github-core/github";
 
 // Maintainer entries are based on Azure/azure-rest-api-specs-maintainers; keep access up to date.
 const ALLOWED_AUTHORS = new Set(
@@ -34,17 +34,6 @@ const ALLOWED_AUTHORS = new Set(
     "xirzec",
   ].map((author) => author.toLowerCase()),
 );
-const PROTECTED_PATHS = [
-  ".gitignore",
-  "cspell.json",
-  "cspell.yaml",
-  "package.json",
-  "pnpm-lock.yaml",
-  "pnpm-workspace.yaml",
-  ".github/**",
-  ".vscode/**",
-  "eng/**",
-];
 const EXCLUDED_PATHS = [".github/CODEOWNERS", ".github/skills/*", ".github/skills/*/**"];
 const SYNCED_PATHS = [
   ".github/skills/azsdk-common-*",
@@ -96,7 +85,7 @@ export async function checkProtectedFiles({
   const protectedFiles = changedFiles.filter(
     (file) =>
       matchesAny(file, SYNCED_PATHS) ||
-      (matchesAny(file, PROTECTED_PATHS) && !matchesAny(file, EXCLUDED_PATHS)),
+      (!file.startsWith("specification/") && !matchesAny(file, EXCLUDED_PATHS)),
   );
 
   if (protectedFiles.length === 0) {

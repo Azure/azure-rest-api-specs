@@ -41,12 +41,14 @@ interface Galleries {
       /**
        * The select expression to apply on the operation.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Galleries.get.$select retains the $select query parameter for GET operations; preserve wire compatibility."
       @query("$select")
       $select?: SelectPermissions;
 
       /**
        * The expand query option to apply on the operation.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Galleries.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: GalleryExpandParams;
     }
@@ -147,7 +149,7 @@ interface Galleries {
       /**
        * The artifact name to be listed. If artifact type is Images, then the artifact name should be the gallery image name.
        */
-      @pattern("^[a-zA-Z0-9]+([_]?[a-zA-Z0-9]+)*$")
+      @pattern("^[^_\\W][\\w-._]{0,79}(?<![-.])$")
       @path
       @segment("artifacts")
       artifactName: string;

@@ -54,6 +54,11 @@ namespace Azure.AI.Projects {
   // OpenAI's OpenAI.Conversations.* types directly.
 
   @@clientNamespace(Azure.AI.Projects, "Azure.AI.Extensions.OpenAI", "csharp");
+  @@clientNamespace(
+    Azure.AI.ProjectsInternal,
+    "Azure.AI.Extensions.OpenAI",
+    "csharp"
+  );
 
   @@clientName(CreatedBy, "AgentResponseItemSource");
 
@@ -562,7 +567,15 @@ namespace Azure.AI.Projects {
     },
     "csharp"
   );
-
+  @@alternateType(
+    OpenAI.ComputerAction,
+    {
+      identity: "OpenAI.Responses.ComputerCallAction",
+      package: "OpenAI",
+      minVersion: "2.15.0",
+    },
+    "csharp"
+  );
   // And now drop classes that aren't referenced, and aren't pruned.
   @@alternateType(
     OpenAI.InputTextContent,
@@ -608,6 +621,13 @@ namespace Azure.AI.Projects {
   );
   @@alternateType(
     OpenAI.InputFileContent,
+    {
+      identity: "System.Object",
+    },
+    "csharp"
+  );
+  @@alternateType(
+    OpenAI.ImageOptionsParam,
     {
       identity: "System.Object",
     },
@@ -698,7 +718,6 @@ namespace Azure.AI.Projects {
     },
     "csharp"
   );
-
   //@@alternateType(OpenAI.CompactResource, { identity: "System.Object" }, "csharp");
 
   // --------------------------------------------------------------------------------

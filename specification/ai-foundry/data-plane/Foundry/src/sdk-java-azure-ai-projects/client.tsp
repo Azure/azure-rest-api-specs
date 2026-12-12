@@ -18,7 +18,6 @@ import "../routines/routes.tsp";
 import "../skills/routes.tsp";
 import "../data_generation_jobs/routes.tsp";
 
-import "../sdk-common/ops-relocation-agent-insights.tsp";
 import "../sdk-common/ops-relocation-projects.tsp";
 import "../sdk-common/ops-relocation-datasets.tsp";
 
@@ -26,8 +25,9 @@ using Azure.ClientGenerator.Core;
 namespace Azure.AI.Projects;
 
 // --------------------------------------------------------------------------------
-// Root client
+// Client structure and operation placement
 // --------------------------------------------------------------------------------
+
 @@clientName(Azure.AI.Projects, "AIProjectClient");
 
 // Java promotes the shared Foundry-Features header with @@clientLocation, not @@scope/@@clientInitialization.
@@ -36,9 +36,14 @@ namespace Azure.AI.Projects;
 // Moving the shared aliases keeps generated wire plumbing and automatically covers new operations using this pattern.
 @@scope(WithConditionalFoundryPreviewHeader.foundry_features, "!java");
 @@scope(WithRequiredFoundryPreviewHeader.foundry_features, "!java");
+@@clientLocation(EvaluatorGenerationJobs.create, Evaluators);
+@@clientLocation(EvaluatorGenerationJobs.get, Evaluators);
+@@clientLocation(EvaluatorGenerationJobs.list, Evaluators);
+@@clientLocation(EvaluatorGenerationJobs.cancel, Evaluators);
+@@clientLocation(EvaluatorGenerationJobs.delete, Evaluators);
 
 // --------------------------------------------------------------------------------
-// Renames - operations
+// Operation names and method behavior
 // --------------------------------------------------------------------------------
 
 // Connections
@@ -79,6 +84,7 @@ namespace Azure.AI.Projects;
 @@clientName(EvaluationTaxonomies.update, "updateEvaluationTaxonomy");
 
 // Evaluators
+@@clientName(Evaluators.listDiagnostics, "listEvaluatorDiagnostics");
 @@clientName(Evaluators.listVersions, "listEvaluatorVersions");
 @@clientName(Evaluators.getVersion, "getEvaluatorVersion");
 @@clientName(Evaluators.createVersion, "createEvaluatorVersion");
@@ -146,34 +152,218 @@ namespace Azure.AI.Projects;
 @@clientName(AgentInsightMonitors.getInsight, "getAgentInsight");
 @@clientName(AgentInsightMonitors.updateInsight, "updateAgentInsight");
 
+// Options bags for the SDK-written list convenience methods.
+/** Options for listing insights for an Agent Insights monitor. */
+model ListAgentInsightsOptions {
+  /** The identifier of the monitor. */
+  monitor_id: string;
+
+  ...TypeSpec.Http.PlainData<AgentInsightsPageQueryParameters>;
+  ...TypeSpec.Http.PlainData<AgentInsightListFilters>;
+  ...TypeSpec.Http.PlainData<AgentInsightReadOptions>;
+}
+
+/** Options for listing runs for an Agent Insights monitor. */
+model ListAgentInsightRunsOptions {
+  /** The identifier of the monitor. */
+  monitor_id: string;
+
+  ...TypeSpec.Http.PlainData<AgentInsightsPageQueryParameters>;
+  ...TypeSpec.Http.PlainData<AgentInsightRunFilters>;
+}
+@@usage(ListAgentInsightsOptions, Usage.input, "java");
+@@access(ListAgentInsightsOptions, Access.public, "java");
+@@usage(ListAgentInsightRunsOptions, Usage.input, "java");
+@@access(ListAgentInsightRunsOptions, Access.public, "java");
+@@convenientAPI(AgentInsightMonitors.listInsights, false, "java");
+@@convenientAPI(AgentInsightMonitors.listRuns, false, "java");
+
+// Make these two internal, since all SDKs hand-write a single public method with boolean "includeCredentials"
+// input parameter that calls either on these two.
+@@access(Connections.get, Access.internal);
+@@access(Connections.getWithCredentials, Access.internal);
+
+// Handwritten delete shims return void in place of these generated methods.
+@@convenientAPI(Skills.deleteSkill, false, "java");
+@@convenientAPI(Skills.deleteSkillVersion, false, "java");
+@@access(Skills.deleteSkill, Access.internal);
+@@clientName(Skills.deleteSkill, "internalDeleteSkill");
+@@access(Skills.deleteSkillVersion, Access.internal);
+@@clientName(Skills.deleteSkillVersion, "internalDeleteSkillVersion");
+
+// Preserve the existing Java paging overloads that accept an initial continuation token.
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Preserve the GA Java paging API."
+@@clientOption(
+  PageAfterQueryParameter.after,
+  "includeContinuationTokenParameter",
+  true,
+  "java"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Preserve the GA Java paging API."
+@@clientOption(
+  AgentInsightsPageQueryParameters.after,
+  "includeContinuationTokenParameter",
+  true,
+  "java"
+);
+
 // --------------------------------------------------------------------------------
-// Renames - models
+// Model, property, and enum-member names
 // --------------------------------------------------------------------------------
 
 // // Less generic names
 @@clientName(Sku, "ModelDeploymentSku");
 @@clientName(SasCredential, "BlobReferenceSasCredential"); // Not to be confused with class "SASCredentials"
-
 @@clientName(Skill, "SkillDetails");
 
 // // More accurate naming
 @@clientName(AssetCredentialResponse, "DatasetCredential");
 
+// Retain the existing public DatasetReference name.
+@@clientName(DatasetReference, "OptionalVersionDatasetReference", "java");
+@@clientName(VersionedDatasetReference, "DatasetReference", "java");
 @@clientName(EntraIDCredentials, "EntraIdCredentials");
-
 @@clientName(EvalResult, "EvaluationResult");
 @@clientName(EvalRun, "EvaluationRun");
 @@clientName(EvalRunDataSource, "EvaluationRunDataSource");
+@@clientName(
+  UserConversationSimulationEvalRunDataSource,
+  "UserConversationSimulationEvaluationRunDataSource",
+  "java"
+);
+@@clientName(
+  UserConversationSimulationPreviewEvalRunDataSource,
+  "UserConversationSimulationPreviewEvaluationRunDataSource",
+  "java"
+);
+@@clientName(
+  TraceSourceEvalRunDataSource,
+  "TraceSourceEvaluationRunDataSource",
+  "java"
+);
+@@clientName(
+  TraceSourcePreviewEvalRunDataSource,
+  "TraceSourcePreviewEvaluationRunDataSource",
+  "java"
+);
+@@clientName(CsvEvalRunDataSource, "CsvEvaluationRunDataSource", "java");
+@@clientName(EvalCsvFileIdSource, "EvaluationCsvFileIdSource", "java");
+@@clientName(TracesEvalRunDataSource, "TracesEvaluationRunDataSource", "java");
+@@clientName(
+  TracesPreviewEvalRunDataSource,
+  "TracesPreviewEvaluationRunDataSource",
+  "java"
+);
+@@clientName(
+  TargetCompletionEvalRunDataSource,
+  "TargetCompletionEvaluationRunDataSource",
+  "java"
+);
 @@clientName(EvalRunOutputItem, "EvaluationRunOutputItem");
 @@clientName(EvalRunOutputItemResult, "EvaluationRunOutputItemResult");
 @@clientName(EvalRunResultCompareItem, "EvaluationRunResultCompareItem");
 @@clientName(EvalRunResultComparison, "EvaluationRunResultComparison");
 @@clientName(EvalRunResultSummary, "EvaluationRunResultSummary");
-
+@@clientName(ItemGenerationParams, "ItemGenerationParameters", "java");
+@@clientName(ItemGenerationParamsType, "ItemGenerationParametersType", "java");
+@@clientName(
+  RedTeamItemGenerationParams,
+  "RedTeamItemGenerationParameters",
+  "java"
+);
+@@clientName(
+  RedTeamSeedPromptsItemGenerationParams,
+  "RedTeamSeedPromptsItemGenerationParameters",
+  "java"
+);
+@@clientName(
+  RedTeamTaxonomyItemGenerationParams,
+  "RedTeamTaxonomyItemGenerationParameters",
+  "java"
+);
+@@clientName(
+  ResponseRetrievalItemGenerationParams,
+  "ResponseRetrievalItemGenerationParameters",
+  "java"
+);
+@@clientName(
+  SyntheticDataGenerationItemGenerationParams,
+  "SyntheticDataGenerationItemGenerationParameters",
+  "java"
+);
+@@clientName(
+  TargetCompletionItemGenerationParams,
+  "TargetCompletionItemGenerationParameters",
+  "java"
+);
+@@clientName(
+  SyntheticDataGenItemGenerationParamsType,
+  "SyntheticDataGenerationItemGenerationParametersType",
+  "java"
+);
+@@clientName(
+  AgentInsightPrioritiesRead,
+  "AgentInsightPrioritiesDetails",
+  "java"
+);
+@@clientName(RedTeamItemGenerationParams.num_turns, "numberOfTurns", "java");
+@@clientName(
+  RedTeamSeedPromptsItemGenerationParams.num_turns,
+  "numberOfTurns",
+  "java"
+);
+@@clientName(
+  RedTeamTaxonomyItemGenerationParams.num_turns,
+  "numberOfTurns",
+  "java"
+);
+@@clientName(
+  UserConversationSimulationDefaultConfiguration.max_num_turns,
+  "maximumNumberOfTurns",
+  "java"
+);
+@@clientName(
+  UserConversationSimulationDefaultConfiguration.desired_num_turns,
+  "desiredNumberOfTurns",
+  "java"
+);
+@@clientName(
+  ResponseRetrievalItemGenerationParams.max_num_turns,
+  "maximumNumberOfTurns",
+  "java"
+);
+@@clientName(AgentFilterTraceSource.start_time, "startAt", "java");
+@@clientName(AgentFilterTraceSource.end_time, "endAt", "java");
+@@clientName(
+  AgentInsightDetails.recommended_actions,
+  "recommendedAction",
+  "java"
+);
+@@clientName(CronTrigger.startTime, "startAt", "java");
+@@clientName(CronTrigger.endTime, "endAt", "java");
+@@clientName(RecurrenceTrigger.startTime, "startAt", "java");
+@@clientName(RecurrenceTrigger.endTime, "endAt", "java");
+@@clientName(
+  TargetCompletionEvalRunDataSource.item_generation_params,
+  "itemGenerationParameters",
+  "java"
+);
+@@clientName(TracesEvalRunDataSource.end_time, "endAt", "java");
+@@clientName(
+  TracesEvalRunDataSource.ingestion_delay_seconds,
+  "ingestionDelay",
+  "java"
+);
+@@clientName(TracesPreviewEvalRunDataSource.end_time, "endAt", "java");
+@@clientName(
+  TracesPreviewEvalRunDataSource.ingestion_delay_seconds,
+  "ingestionDelay",
+  "java"
+);
+@@clientName(DatasetEvaluationRuleAction.evalId, "evaluationId", "java");
+@@clientName(TraceEvaluationRuleAction.evalId, "evaluationId", "java");
 @@clientName(Index, "AIProjectIndex", "java");
-
 @@clientName(Azure.Core.Foundations.ResourceBody.resource, "schedule");
-
 @@clientName(BlobReference.blobUri, "blobUrl");
 @@clientName(SasCredential.sasUri, "sasUrl");
 @@clientName(DatasetVersion.dataUri, "dataUrl");
@@ -187,7 +377,6 @@ namespace Azure.AI.Projects;
 // OpenAI.Error is the object type of the `error` properties in `ApiErrorResponse`
 // and `MemoryStoreUpdateResponse`.
 @@clientName(OpenAI.Error, "ApiError");
-
 @@clientName(RedTeamTargetConfig, "TargetConfig");
 
 // *Request → *Input renames for public body models
@@ -199,27 +388,50 @@ namespace Azure.AI.Projects;
 // *Response → *Result renames for public response models
 @@clientName(ModelPendingUploadResponse, "ModelPendingUploadResult");
 @@clientName(DispatchRoutineResponse, "DispatchRoutineResult");
-
 @@clientName(ContinuousEvaluationRuleAction.evalId, "evaluationId");
-
 @@clientName(EvaluatorDefinition.init_parameters, "initializationParameters");
-
 @@clientName(
   DataGenerationJobResult.generated_samples,
   "generatedSampleCount",
   "java"
 );
-
 @@clientName(AttackStrategy.Base64, "Base_64");
 @@clientName(AttackStrategy.ROT13, "ROT_13");
-
 @@clientName(AgentInsightHighlightedTrace.duration_ms, "Duration");
+@@clientName(EvaluatorHealthMetrics.n_dimensions, "numberOfDimensions", "java");
 
 // Preserve name on GA'd model
 @@clientName(FoundryEvaluationTarget, "Target");
 
+// Default name produces a style violation
+@@clientName(SASCredentials, "SasCredential", "java");
+
+// Singularize "Credentials" -> "Credential" for connection credential models
+@@clientName(BaseCredentials, "BaseCredential", "java");
+@@clientName(ApiKeyCredentials, "ApiKeyCredential", "java");
+@@clientName(EntraIDCredentials, "EntraIdCredential", "java");
+@@clientName(NoAuthenticationCredentials, "NoAuthenticationCredential", "java");
+@@clientName(
+  AgenticIdentityPreviewCredentials,
+  "AgenticIdentityPreviewCredential",
+  "java"
+);
+
+// Singularize "credentials" -> "credential" for Connection property accessor
+@@clientName(Connection.credentials, "credential", "java");
+
+// Enums variants
+@@clientName(ConnectionType.APIKey, "API_KEY", "java");
+@@clientName(ConnectionType.RemoteTool, "REMOTE_TOOL_PREVIEW", "java");
+
+// The fix for ambiguous import of OperationState
+@@clientName(Azure.Core.Foundations.OperationState, "operationStatus", "java");
+
+// is_primary -> primary so accessors become isPrimary()/setPrimary()
+@@clientName(EvaluatorMetric.is_primary, "primary", "java");
+
 // --------------------------------------------------------------------------------
-// Usage / Public accessibility overrides
+// Visibility and usage
 // --------------------------------------------------------------------------------
 
 // Keep preview opt-in enum internal to Java; public builders use allowPreview(boolean).
@@ -240,52 +452,244 @@ namespace Azure.AI.Projects;
 );
 @@access(TestingCriterionAzureAIEvaluator, Access.public, "java");
 
-// Default name produces a style violation
-@@clientName(SASCredentials, "SasCredential", "java");
-@@clientName(SasCredential, "BlobReferenceSasCredential");
-
-// Singularize "Credentials" -> "Credential" for connection credential models
-@@clientName(BaseCredentials, "BaseCredential", "java");
-@@clientName(ApiKeyCredentials, "ApiKeyCredential", "java");
-@@clientName(EntraIDCredentials, "EntraIdCredential", "java");
-@@clientName(NoAuthenticationCredentials, "NoAuthenticationCredential", "java");
-@@clientName(
-  AgenticIdentityPreviewCredentials,
-  "AgenticIdentityPreviewCredential",
+// Keep the handwritten union variants reachable after replacing the source properties.
+@@usage(CsvEvalRunDataSource, Usage.input | Usage.output, "java");
+@@access(CsvEvalRunDataSource, Access.public, "java");
+@@usage(TargetCompletionEvalRunDataSource, Usage.input | Usage.output, "java");
+@@access(TargetCompletionEvalRunDataSource, Access.public, "java");
+@@usage(
+  UserConversationSimulationEvalRunDataSource,
+  Usage.input | Usage.output,
+  "java"
+);
+@@access(UserConversationSimulationEvalRunDataSource, Access.public, "java");
+@@usage(
+  UserConversationSimulationPreviewEvalRunDataSource,
+  Usage.input | Usage.output,
+  "java"
+);
+@@access(
+  UserConversationSimulationPreviewEvalRunDataSource,
+  Access.public,
+  "java"
+);
+@@usage(TracesEvalRunDataSource, Usage.input | Usage.output, "java");
+@@access(TracesEvalRunDataSource, Access.public, "java");
+@@usage(TracesPreviewEvalRunDataSource, Usage.input | Usage.output, "java");
+@@access(TracesPreviewEvalRunDataSource, Access.public, "java");
+@@usage(TraceSourceEvalRunDataSource, Usage.input | Usage.output, "java");
+@@access(TraceSourceEvalRunDataSource, Access.public, "java");
+@@usage(
+  TraceSourcePreviewEvalRunDataSource,
+  Usage.input | Usage.output,
+  "java"
+);
+@@access(TraceSourcePreviewEvalRunDataSource, Access.public, "java");
+@@usage(
+  UserConversationSimulationInlineTestCasesSource,
+  Usage.input | Usage.output,
+  "java"
+);
+@@access(
+  UserConversationSimulationInlineTestCasesSource,
+  Access.public,
   "java"
 );
 
-// Singularize "credentials" -> "credential" for Connection property accessor
-@@clientName(Connection.credentials, "credential", "java");
+// --------------------------------------------------------------------------------
+// Type replacements and encodings
+// --------------------------------------------------------------------------------
 
-// Enums variants
-@@clientName(ConnectionType.APIKey, "API_KEY", "java");
-@@clientName(ConnectionType.RemoteTool, "REMOTE_TOOL_PREVIEW", "java");
+@alternateType(
+  {
+    identity: "com.azure.ai.projects.models.DatasetEvaluationSource",
+  },
+  "java"
+)
+model JavaDatasetEvaluationSource {}
+@alternateType(
+  {
+    identity: "com.azure.ai.projects.models.TraceEvaluationSource",
+  },
+  "java"
+)
+model JavaTraceEvaluationSource {}
+@alternateType(
+  {
+    identity: "com.azure.ai.projects.models.UserConversationSimulationSource",
+  },
+  "java"
+)
+model JavaUserConversationSimulationSource {}
+@@alternateType(
+  DatasetEvaluationRuleAction.source,
+  JavaDatasetEvaluationSource,
+  "java"
+);
+@@alternateType(
+  TraceEvaluationRuleAction.source,
+  JavaTraceEvaluationSource,
+  "java"
+);
+@@alternateType(
+  UserConversationSimulationEvalRunDataSource.source,
+  JavaUserConversationSimulationSource,
+  "java"
+);
+@@alternateType(
+  UserConversationSimulationPreviewEvalRunDataSource.source,
+  JavaUserConversationSimulationSource,
+  "java"
+);
 
-// Make these two internal, since all SDKs hand-write a single public method with boolean "includeCredentials"
-// input parameter that calls either on these two.
-@@access(Connections.get, Access.internal);
-@@access(Connections.getWithCredentials, Access.internal);
+// AzureAIModelTarget still uses the Projects sampling parameters independently.
+@alternateType(
+  {
+    identity: "com.azure.ai.agents.models.EvaluationModelConfiguration",
+  },
+  "java"
+)
+model AgentsEvaluationModelConfiguration {}
+@@alternateType(
+  EvaluationModelConfiguration,
+  AgentsEvaluationModelConfiguration,
+  "java"
+);
+@@alternateType(
+  UserConversationSimulationSimulatorType,
+  {
+    identity: "com.azure.ai.agents.models.UserConversationSimulationSimulatorType",
+  },
+  "java"
+);
+@@alternateType(
+  UserConversationSimulationAudioEffectsConfiguration,
+  {
+    identity: "com.azure.ai.agents.models.UserConversationSimulationAudioEffectsConfiguration",
+  },
+  "java"
+);
+@@alternateType(
+  UserConversationSimulationUserBehaviorConfiguration,
+  {
+    identity: "com.azure.ai.agents.models.UserConversationSimulationUserBehaviorConfiguration",
+  },
+  "java"
+);
+@@alternateType(
+  UserConversationSimulationTestCase,
+  {
+    identity: "com.azure.ai.agents.models.UserConversationSimulationTestCase",
+  },
+  "java"
+);
+@@alternateType(
+  DayOfWeek,
+  {
+    identity: "java.time.DayOfWeek",
+  },
+  "java"
+);
+@@alternateType(
+  PageOrder,
+  {
+    identity: "com.azure.ai.agents.models.PageOrder",
+  },
+  "java"
+);
 
-// The fix for ambiguous import of OperationState
-@@clientName(Azure.Core.Foundations.OperationState, "operationStatus", "java");
+// SasCredential (BlobReferenceSasCredential) type field should use the shared CredentialType enum
+@@alternateType(SasCredential.type, CredentialType, "java");
 
-// is_primary -> primary so accessors become isPrimary()/setPrimary()
-@@clientName(EvaluatorMetric.is_primary, "primary", "java");
+// EvaluatorVersion datetime fields are typed as string in the spec but carry ISO-8601 timestamps
+@@alternateType(EvaluatorVersion.created_at, utcDateTime, "java");
+@@alternateType(EvaluatorVersion.modified_at, utcDateTime, "java");
 
-// Disabled convenient API generation and make private to provide a custom shim returning `void` in the client
-@@convenientAPI(Skills.deleteSkill, false, "java");
-@@convenientAPI(Skills.deleteSkillVersion, false, "java");
+// Schedule trigger datetime fields are typed as string in the spec but carry ISO-8601 timestamps
+@@alternateType(RecurrenceTrigger.startTime, utcDateTime, "java");
+@@alternateType(RecurrenceTrigger.endTime, utcDateTime, "java");
+@@alternateType(OneTimeTrigger.triggerAt, utcDateTime, "java");
+@@alternateType(CronTrigger.startTime, utcDateTime, "java");
+@@alternateType(CronTrigger.endTime, utcDateTime, "java");
+@@alternateType(ScheduleRun.triggerTime, utcDateTime, "java");
 
-//making delete methods internal to add public shims that return void
-@@access(Skills.deleteSkill, Access.internal);
-@@clientName(Skills.deleteSkill, "internalDeleteSkill");
-@@access(Skills.deleteSkillVersion, Access.internal);
-@@clientName(Skills.deleteSkillVersion, "internalDeleteSkillVersion");
+// TimeZone property override via model indirection
+@alternateType(
+  {
+    identity: "java.util.TimeZone",
+  },
+  "java"
+)
+model TimeZoneType {}
+@@alternateType(RecurrenceTrigger.timeZone, TimeZoneType, "java");
+@@alternateType(CronTrigger.timeZone, TimeZoneType, "java");
+@@alternateType(OneTimeTrigger.timeZone, TimeZoneType, "java");
+@@alternateType(RoutineRunStatus, string, "java");
+@@alternateType(AgentInsightHighlightedTrace.total_tokens, int64, "java");
 
 // --------------------------------------------------------------------------------
-// Type replacements / encodings
+// OpenAI alternate types
 // --------------------------------------------------------------------------------
+
+@@alternateType(
+  OpenAI.CreateEvalJsonlRunDataSource,
+  {
+    identity: "com.openai.models.evals.runs.CreateEvalJsonlRunDataSource",
+  },
+  "java"
+);
+
+// Keep the unused input-message and response-format discriminator hierarchies opaque.
+@alternateType(
+  {
+    identity: "com.openai.models.evals.runs.CreateEvalCompletionsRunDataSource",
+  },
+  "java"
+)
+model OpenAICompletionsRunDataSource {}
+@alternateType(
+  {
+    identity: "com.openai.models.evals.runs.CreateEvalJsonlRunDataSource.Source",
+  },
+  "java"
+)
+model OpenAIJsonlRunDataSourceSource {}
+@@alternateType(
+  TargetCompletionEvalRunDataSource.source,
+  OpenAIJsonlRunDataSourceSource,
+  "java"
+);
+@@alternateType(
+  ResponseRetrievalItemGenerationParams.source,
+  OpenAIJsonlRunDataSourceSource,
+  "java"
+);
+@@alternateType(
+  OpenAI.CreateEvalCompletionsRunDataSource,
+  OpenAICompletionsRunDataSource,
+  "java"
+);
+@@alternateType(
+  OpenAI.EvalJsonlFileContentSource,
+  {
+    identity: "com.openai.models.evals.runs.CreateEvalJsonlRunDataSource.Source.FileContent",
+  },
+  "java"
+);
+@@alternateType(
+  OpenAI.EvalJsonlFileIdSource,
+  {
+    identity: "com.openai.models.evals.runs.CreateEvalJsonlRunDataSource.Source.FileId",
+  },
+  "java"
+);
+@@alternateType(
+  OpenAI.CreateEvalCompletionsRunDataSourceInputMessagesItemReference,
+  {
+    identity: "com.openai.models.evals.runs.CreateEvalCompletionsRunDataSource.InputMessages.ItemReference",
+  },
+  "java"
+);
 
 // OpenAI de-dup: suppress ComparisonFilter & CompoundFilter (and their anonymous
 // enum types FileSearchToolFiltersType / FileSearchToolFiltersType1) in favour of
@@ -312,6 +716,13 @@ namespace Azure.AI.Projects;
   "java"
 );
 
+//Suppress the OpenAI.Tool type to prevent from emitting entire tool model tree
+@@alternateType(OpenAI.Tool, unknown, "java");
+
+// --------------------------------------------------------------------------------
+// Expandable enums and unions
+// --------------------------------------------------------------------------------
+
 // GrammarSyntax1 → expandable GrammarSyntax enum
 // The OpenAI TypeSpec names this enum "GrammarSyntax1"; replace with an open union
 // so it generates as the extensible "GrammarSyntax" string enum in Java.
@@ -320,82 +731,5 @@ union GrammarSyntaxExpandable {
   lark: "lark",
   regex: "regex",
 }
-
 @@clientName(GrammarSyntaxExpandable, "GrammarSyntax", "java");
 @@alternateType(OpenAI.GrammarSyntax1, GrammarSyntaxExpandable, "java");
-
-@@alternateType(
-  DayOfWeek,
-  {
-    identity: "java.time.DayOfWeek",
-  },
-  "java"
-);
-
-@@alternateType(
-  PageOrder,
-  {
-    identity: "com.azure.ai.agents.models.PageOrder",
-  },
-  "java"
-);
-
-//Suppress the OpenAI.Tool type to prevent from emitting entire tool model tree
-@@alternateType(OpenAI.Tool, unknown, "java");
-
-// SasCredential (BlobReferenceSasCredential) type field should use the shared CredentialType enum
-@@alternateType(SasCredential.type, CredentialType, "java");
-
-// EvaluatorVersion datetime fields are typed as string in the spec but carry ISO-8601 timestamps
-@@alternateType(EvaluatorVersion.created_at, utcDateTime, "java");
-@@alternateType(EvaluatorVersion.modified_at, utcDateTime, "java");
-
-// Schedule trigger datetime fields are typed as string in the spec but carry ISO-8601 timestamps
-@@alternateType(RecurrenceTrigger.startTime, utcDateTime, "java");
-@@alternateType(RecurrenceTrigger.endTime, utcDateTime, "java");
-@@alternateType(OneTimeTrigger.triggerAt, utcDateTime, "java");
-@@alternateType(CronTrigger.startTime, utcDateTime, "java");
-@@alternateType(CronTrigger.endTime, utcDateTime, "java");
-@@alternateType(ScheduleRun.triggerTime, utcDateTime, "java");
-
-// TimeZone property override via model indirection
-@alternateType(
-  {
-    identity: "java.util.TimeZone",
-  },
-  "java"
-)
-model TimeZoneType {}
-
-@@alternateType(RecurrenceTrigger.timeZone, TimeZoneType, "java");
-
-@@alternateType(RoutineRunStatus, string, "java");
-
-@@alternateType(AgentInsightHighlightedTrace.total_tokens, int64, "java");
-
-// --------------------------------------------------------------------------------
-// Relocate EvaluatorGenerationJobs, EvaluationSuites, and
-// EvaluationSuiteGenerationJobs onto the Evaluators sub-client
-// --------------------------------------------------------------------------------
-
-@@clientLocation(EvaluatorGenerationJobs.create, Evaluators);
-@@clientLocation(EvaluatorGenerationJobs.get, Evaluators);
-@@clientLocation(EvaluatorGenerationJobs.list, Evaluators);
-@@clientLocation(EvaluatorGenerationJobs.cancel, Evaluators);
-@@clientLocation(EvaluatorGenerationJobs.delete, Evaluators);
-
-// Preserve the existing Java paging overloads that accept an initial continuation token.
-#suppress "@azure-tools/typespec-client-generator-core/client-option" "Preserve the GA Java paging API."
-@@clientOption(
-  PageAfterQueryParameter.after,
-  "includeContinuationTokenParameter",
-  true,
-  "java"
-);
-#suppress "@azure-tools/typespec-client-generator-core/client-option" "Preserve the GA Java paging API."
-@@clientOption(
-  AgentInsightsPageQueryParameters.after,
-  "includeContinuationTokenParameter",
-  true,
-  "java"
-);
