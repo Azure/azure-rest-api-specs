@@ -37,7 +37,7 @@ namespace Microsoft.Migrate {
     @doc("Task Stage")
     stage?: string;
 
-    @doc("Task Display Name")
+    @doc("Task Dislay Name ")
     displayName: string;
 
     @doc("Task Status")
@@ -65,61 +65,130 @@ namespace Microsoft.Migrate {
 }
 
 // C# client naming customizations.
-@@clientName(ArtifactUploadUrlRequest, "ArtifactUploadUrlContent", "csharp");
-@@clientName(ArtifactUploadUrlResponse, "ArtifactUploadUrlResult", "csharp");
+@@clientName(
+  ArtifactUploadUrlRequest,
+  "MigrateArtifactUploadUriContent",
+  "csharp"
+);
+@@clientName(
+  ArtifactUploadUrlResponse,
+  "MigrateArtifactUploadUriResult",
+  "csharp"
+);
 @@clientName(ArtifactUploadUrlResponse.uploadUrl, "uploadUri", "csharp");
+@@clientName(ArtifactUploadUrlResponse.expiresAt, "expiresOn", "csharp");
 @@clientName(
   ArtifactDownloadUrlRequest,
-  "ArtifactDownloadUrlContent",
+  "MigrateArtifactDownloadUriContent",
   "csharp"
 );
 @@clientName(
   ArtifactDirectoryDownloadUrlRequest,
-  "ArtifactDirectoryDownloadUrlContent",
+  "MigrateArtifactDirectoryDownloadUriContent",
   "csharp"
 );
 @@clientName(
   ArtifactFileDownloadUrlRequest,
-  "ArtifactFileDownloadUrlContent",
+  "MigrateArtifactFileDownloadUriContent",
   "csharp"
 );
 @@clientName(
   ArtifactDownloadUrlResponse,
-  "ArtifactDownloadUrlResult",
+  "MigrateArtifactDownloadUriResult",
   "csharp"
 );
 @@clientName(ArtifactDownloadUrlResponse.downloadUrl, "downloadUri", "csharp");
-@@clientName(RunbookStepAddRequest, "RunbookStepAddContent", "csharp");
+@@clientName(ArtifactDownloadUrlResponse.expiresAt, "expiresOn", "csharp");
+@@clientName(ArtifactDownloadMode, "MigrateArtifactDownloadMode", "csharp");
+@@clientName(Runbook, "MigrateRunbook", "csharp");
+@@clientName(RunbookProperties, "MigrateRunbookProperties", "csharp");
+@@clientName(RunbookScopeProperties, "MigrateRunbookScopeProperties", "csharp");
+@@clientName(
+  RunbookScopeWaveProperties,
+  "MigrateRunbookScopeWaveProperties",
+  "csharp"
+);
+@@clientName(RunbookScopeType, "MigrateRunbookScopeType", "csharp");
+@@clientName(RunbookExecution, "MigrateRunbookExecution", "csharp");
+@@clientName(
+  RunbookExecutionProperties,
+  "MigrateRunbookExecutionProperties",
+  "csharp"
+);
+@@clientName(RunbookExecutionProperties.startTime, "startedOn", "csharp");
+@@clientName(RunbookExecutionProperties.endTime, "endedOn", "csharp");
+@@clientName(RunbookExecutionPatch, "MigrateRunbookExecutionPatch", "csharp");
+@@clientName(
+  RunbookExecutionPatchProperties,
+  "MigrateRunbookExecutionPatchProperties",
+  "csharp"
+);
+@@clientName(RunbookStepAddRequest, "MigrateRunbookStepAddContent", "csharp");
 @@clientName(
   RunbookManualStepAddRequest,
-  "RunbookManualStepAddContent",
+  "MigrateRunbookManualStepAddContent",
   "csharp"
 );
 @@clientName(
   RunbookApprovalStepAddRequest,
-  "RunbookApprovalStepAddContent",
+  "MigrateRunbookApprovalStepAddContent",
   "csharp"
 );
 @@clientName(
   RunbookScriptStepAddRequest,
-  "RunbookScriptStepAddContent",
+  "MigrateRunbookScriptStepAddContent",
   "csharp"
 );
-@@clientName(RunbookStepUpdateRequest, "RunbookStepUpdateContent", "csharp");
-@@clientName(RunbookStepDeleteRequest, "RunbookStepDeleteContent", "csharp");
+@@clientName(
+  RunbookStepUpdateRequest,
+  "MigrateRunbookStepUpdateContent",
+  "csharp"
+);
+@@clientName(
+  RunbookStepDeleteRequest,
+  "MigrateRunbookStepDeleteContent",
+  "csharp"
+);
+@@clientName(RunbookStepDependency, "MigrateRunbookStepDependency", "csharp");
+@@clientName(RunbookStepEntityPair, "MigrateRunbookStepEntityPair", "csharp");
+@@clientName(
+  RunbookStepDependencyWaitFor,
+  "MigrateRunbookStepDependencyWaitFor",
+  "csharp"
+);
+@@clientName(RunbookStepRef, "MigrateRunbookStepReference", "csharp");
 @@clientName(
   RunbookWorkstreamsMergeRequest,
-  "RunbookWorkstreamsMergeContent",
+  "MigrateRunbookWorkstreamsMergeContent",
   "csharp"
 );
 @@clientName(
   RunbookWorkstreamSplitRequest,
-  "RunbookWorkstreamSplitContent",
+  "MigrateRunbookWorkstreamSplitContent",
   "csharp"
 );
 @@clientName(
   RunbookExecutionActionRequest,
-  "RunbookExecutionActionContent",
+  "MigrateRunbookExecutionActionContent",
+  "csharp"
+);
+@@clientName(RunbookExecutionAction, "MigrateRunbookExecutionAction", "csharp");
+@@clientName(
+  ScriptExecutionLocation,
+  "MigrateScriptExecutionLocation",
+  "csharp"
+);
+@@clientName(ScriptExecutionScope, "MigrateScriptExecutionScope", "csharp");
+@@clientName(Runbooks.generateUploadUrl, "generateUploadUri", "csharp");
+@@clientName(Runbooks.generateDownloadUrl, "generateDownloadUri", "csharp");
+@@clientName(
+  RunbookExecutions.generateUploadUrl,
+  "generateUploadUri",
+  "csharp"
+);
+@@clientName(
+  RunbookExecutions.generateDownloadUrl,
+  "generateDownloadUri",
   "csharp"
 );
 
@@ -208,6 +277,8 @@ namespace Microsoft.Migrate {
 @@alternateType(Task.eTag, Azure.Core.eTag, "csharp");
 @@alternateType(MigrationEntity.eTag, Azure.Core.eTag, "csharp");
 @@alternateType(MigrationEntityGroup.eTag, Azure.Core.eTag, "csharp");
+@@alternateType(Runbook.eTag, Azure.Core.eTag, "csharp");
+@@alternateType(RunbookExecution.eTag, Azure.Core.eTag, "csharp");
 
 // Use Azure.Core.ResourceIdentifier for ARM resource ID properties.
 @@alternateType(
@@ -275,7 +346,3 @@ namespace Microsoft.Migrate {
   Azure.Core.armResourceIdentifier,
   "csharp"
 );
-
-// Use System.Uri for SAS URI properties.
-@@alternateType(FetchSasUriResponse.sasUri, url, "csharp");
-@@alternateType(CreateWavesFromPlanResponse.sasUri, url, "csharp");
