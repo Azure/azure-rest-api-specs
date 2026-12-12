@@ -96,6 +96,7 @@ interface BgpConnections {
   /**
    * Retrieves a list of routes the virtual hub bgp connection has learned.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listLearnedRoutes response contract for backward compatibility."
   @action("learnedRoutes")
   listLearnedRoutes is VirtualHubBgpConnectionOps.ActionAsync<
     BgpConnection,
@@ -111,6 +112,7 @@ interface BgpConnections {
   /**
    * Retrieves a list of routes the virtual hub bgp connection is advertising to the specified peer.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAdvertisedRoutes response contract for backward compatibility."
   @action("advertisedRoutes")
   listAdvertisedRoutes is VirtualHubBgpConnectionOps.ActionAsync<
     BgpConnection,

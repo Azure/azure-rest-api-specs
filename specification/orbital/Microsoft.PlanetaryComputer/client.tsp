@@ -1044,9 +1044,11 @@ model GetItemPointOptions {
   itemId: string;
 
   /** Longitude. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @path longitude: float32;
 
   /** Latitude. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @path latitude: float32;
 
   ...AssetQueryParameters;
@@ -1315,9 +1317,11 @@ model GetCollectionPointOptions {
   collectionId: string;
 
   /** Longitude. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @path longitude: float32;
 
   /** Latitude. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @path latitude: float32;
 
   ...MosaicSearchQueryParameters;
@@ -1344,9 +1348,11 @@ model GetSearchPointOptions {
   searchId: string;
 
   /** Longitude. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @path longitude: float32;
 
   /** Latitude. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @path latitude: float32;
 
   ...MosaicSearchQueryParameters;
@@ -4428,12 +4434,14 @@ model GetCollectionPointAssetsOptions {
   /**
    * Longitude
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @path
   longitude: float32;
 
   /**
    * Latitude
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @path
   latitude: float32;
 
@@ -4534,12 +4542,14 @@ model GetSearchPointWithAssetsOptions {
   /**
    * Longitude
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @path
   longitude: float32;
 
   /**
    * Latitude
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @path
   latitude: float32;
 

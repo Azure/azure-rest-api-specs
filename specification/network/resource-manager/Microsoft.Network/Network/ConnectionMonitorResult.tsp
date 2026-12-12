@@ -42,6 +42,7 @@ interface ConnectionMonitorResults {
   /**
    * Create or update a connection monitor.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @tag("ConnectionMonitors")
   createOrUpdate is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     ConnectionMonitorResult,

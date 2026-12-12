@@ -21,6 +21,7 @@ interface Skills {
   /**
    * Returns the skills available in the current project.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listSkills response contract for backward compatibility."
   @summary("List skills")
   @route("/skills")
   @list
@@ -101,6 +102,7 @@ interface Skills {
    * Returns the available versions for the specified skill.
    */
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" ""
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listSkillVersions response contract for backward compatibility."
   @summary("List skill versions")
   @operationId("listSkillVersions")
   @get

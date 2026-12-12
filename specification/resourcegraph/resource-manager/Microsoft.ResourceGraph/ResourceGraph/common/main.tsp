@@ -69,11 +69,13 @@ enum ResultFormat {
   /**
    * table
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   table,
 
   /**
    * objectArray
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   objectArray,
 }
 

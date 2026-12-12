@@ -242,6 +242,7 @@ union AssestKind {
   /**
    * Synonyms.
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   synonyms: "synonyms",
 }
 
@@ -298,6 +299,7 @@ union sourceContentStructureKind {
   /**
    * Unstructured.
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   unstructured: "unstructured",
 }
 

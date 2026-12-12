@@ -376,12 +376,15 @@ namespace Microsoft.EventGrid.SystemEvents {
   /** The status for a LCM policy. */
   union StorageLifecycleCompletionStatus {
     /** Completed */
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     "Completed",
 
     /** CompletedWithError */
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     "CompletedWithError",
 
     /** Incomplete */
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     "Incomplete",
 
     string,
@@ -390,9 +393,11 @@ namespace Microsoft.EventGrid.SystemEvents {
   /** The status for a storage task. */
   union StorageTaskAssignmentCompletedStatus {
     /** Succeeded */
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     "Succeeded",
 
     /** Failed */
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     "Failed",
 
     string,
@@ -401,9 +406,11 @@ namespace Microsoft.EventGrid.SystemEvents {
   /** The status for a storage task. */
   union StorageTaskCompletedStatus {
     /** Succeeded */
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     "Succeeded",
 
     /** Failed */
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     "Failed",
 
     string,

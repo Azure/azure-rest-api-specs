@@ -406,6 +406,7 @@ union ReservationKind {
   /**
    * Microsoft.Compute.
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   MicrosoftCompute: "Microsoft.Compute",
 }
 @@alternateType(ReservationResponse.kind, ReservationKind, "csharp");

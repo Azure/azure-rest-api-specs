@@ -152,6 +152,7 @@ model StacLandingPage {
   /**
    * Type
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @minLength(1)
   type?: string = "Catalog";
 }
@@ -374,12 +375,14 @@ model StacCollection {
   /**
    * Type
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @minLength(1)
   type?: string = "Collection";
 
   /**
    * Assets
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   assets?: Record<StacAsset>;
 
   /**
@@ -705,6 +708,7 @@ model StacItem extends StacItemOrStacItemCollection {
   /**
    * Assets
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   assets: Record<StacAsset>;
 
   /**

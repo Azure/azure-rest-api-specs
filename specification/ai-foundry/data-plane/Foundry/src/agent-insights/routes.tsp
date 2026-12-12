@@ -66,6 +66,7 @@ alias AgentInsightMonitorCreatedResponse = ResourceCreatedResponse<AgentInsightM
 @tag("Agent Insight Monitors")
 interface AgentInsightMonitors {
   /** List Agent Insights monitors, optionally filtered by agent name. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing list response contract for backward compatibility."
   @get
   @list
   @route("/agent_insight_monitors")
@@ -187,6 +188,7 @@ interface AgentInsightMonitors {
   >;
 
   /** List Agent Insights runs for a monitor. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listRuns response contract for backward compatibility."
   @get
   @list
   @route("/agent_insight_monitors/{monitor_id}/runs")
@@ -230,6 +232,7 @@ interface AgentInsightMonitors {
   >;
 
   /** List current insights for a monitor. Filter types combine with AND; values within each list combine with OR. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listInsights response contract for backward compatibility."
   @get
   @list
   @route("/agent_insight_monitors/{monitor_id}/insights")

@@ -21,21 +21,25 @@ union Odatatype {
   /**
    * Microsoft.Azure.Monitor.SingleResourceMultipleMetricCriteria
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `Microsoft.Azure.Monitor.SingleResourceMultipleMetricCriteria`: "Microsoft.Azure.Monitor.SingleResourceMultipleMetricCriteria",
 
   /**
    * Microsoft.Azure.Monitor.MultipleResourceMultipleMetricCriteria
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `Microsoft.Azure.Monitor.MultipleResourceMultipleMetricCriteria`: "Microsoft.Azure.Monitor.MultipleResourceMultipleMetricCriteria",
 
   /**
    * Microsoft.Azure.Monitor.WebtestLocationAvailabilityCriteria
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `Microsoft.Azure.Monitor.WebtestLocationAvailabilityCriteria`: "Microsoft.Azure.Monitor.WebtestLocationAvailabilityCriteria",
 
   /**
    * Microsoft.Azure.Monitor.PromQLCriteria
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `Microsoft.Azure.Monitor.PromQLCriteria`: "Microsoft.Azure.Monitor.PromQLCriteria",
 }
 
@@ -48,26 +52,31 @@ union Operator {
   /**
    * Equals
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Equals: "Equals",
 
   /**
    * GreaterThan
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   GreaterThan: "GreaterThan",
 
   /**
    * GreaterThanOrEqual
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   GreaterThanOrEqual: "GreaterThanOrEqual",
 
   /**
    * LessThan
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   LessThan: "LessThan",
 
   /**
    * LessThanOrEqual
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   LessThanOrEqual: "LessThanOrEqual",
 }
 
@@ -80,26 +89,31 @@ union AggregationTypeEnum {
   /**
    * Average
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Average: "Average",
 
   /**
    * Count
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Count: "Count",
 
   /**
    * Minimum
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Minimum: "Minimum",
 
   /**
    * Maximum
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Maximum: "Maximum",
 
   /**
    * Total
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Total: "Total",
 }
 
@@ -112,16 +126,19 @@ union DynamicThresholdOperator {
   /**
    * GreaterThan
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   GreaterThan: "GreaterThan",
 
   /**
    * LessThan
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   LessThan: "LessThan",
 
   /**
    * GreaterOrLessThan
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   GreaterOrLessThan: "GreaterOrLessThan",
 }
 
@@ -134,16 +151,19 @@ union DynamicThresholdSensitivity {
   /**
    * Low
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Low: "Low",
 
   /**
    * Medium
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Medium: "Medium",
 
   /**
    * High
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   High: "High",
 }
 

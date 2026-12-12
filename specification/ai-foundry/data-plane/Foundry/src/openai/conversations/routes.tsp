@@ -81,6 +81,7 @@ interface Conversations {
   /**
    * Returns the conversations available in the current project.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listConversations response contract for backward compatibility."
   @summary("List conversations")
   @get
   @operationId("listConversations")
@@ -166,6 +167,7 @@ interface Conversations {
   /**
    * Returns the items belonging to the specified conversation.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listConversationItems response contract for backward compatibility."
   @summary("List conversation items")
   @route("{conversation_id}/items")
   @get

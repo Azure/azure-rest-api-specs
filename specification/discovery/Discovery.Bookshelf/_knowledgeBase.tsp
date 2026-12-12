@@ -22,17 +22,21 @@ union IndexingStatus {
   NotStarted: "NotStarted",
 
   /** Running */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Running: "Running",
 
   /** Succeeded */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @lroSucceeded
   Succeeded: "Succeeded",
 
   /** Canceled */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @lroCanceled
   Canceled: "Canceled",
 
   /** Failed */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @lroFailed
   Failed: "Failed",
 
@@ -95,6 +99,7 @@ model LastIndexingRun {
 
 /** Base knowledgeBase properties. */
 alias BaseKnowledgeBase = WithId & {
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @doc("Version.")
   @visibility(Lifecycle.Read)
   @removed(Versions.`2026-06-01`)

@@ -104,6 +104,7 @@ namespace Azure.AI.Projects {
 
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" ""
   #suppress "@azure-tools/typespec-azure-core/no-response-body" ""
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Response type is supplied by each concrete operation, which carries its own justification."
   op FoundryDataPlaneOperation<
     Params extends Reflection.Model,
     Response,
@@ -167,6 +168,7 @@ namespace Azure.AI.Projects {
 
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" ""
   #suppress "@azure-tools/typespec-azure-core/no-response-body" ""
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Response type is supplied by each concrete operation, which carries its own justification."
   op FoundryDataPlanePreviewOperation<
     AreaPreviewLabel extends
       | FoundryFeaturesOptInKeys
@@ -185,6 +187,7 @@ namespace Azure.AI.Projects {
 
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" ""
   #suppress "@azure-tools/typespec-azure-core/no-response-body" ""
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Response type is supplied by each concrete operation, which carries its own justification."
   op FoundryDataPlaneRequiredPreviewOperation<
     AreaPreviewLabel extends
       | FoundryFeaturesOptInKeys
@@ -520,6 +523,7 @@ namespace Azure.AI.Projects {
   > is FoundryDataPlaneOperation<TParams, TResponse>;
 
   /** List jobs with cursor-based pagination and optional filters. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Response type is supplied by each concrete operation, which carries its own justification."
   @get @list op listJobs<
     TJob extends TypeSpec.Reflection.Model,
     TFilterParams extends TypeSpec.Reflection.Model = {}
@@ -621,6 +625,7 @@ namespace Azure.AI.Projects {
   >;
 
   /** List jobs with cursor-based pagination (preview). Includes optional Foundry-Features header. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Response type is supplied by each concrete operation, which carries its own justification."
   @get @list op listJobsPreview<
     AreaPreviewLabel extends
       | FoundryFeaturesOptInKeys

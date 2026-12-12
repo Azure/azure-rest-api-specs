@@ -74,6 +74,7 @@ interface StaticSiteBuildARMResources {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateStaticSiteBuildAppSettings retains the existing App Service PUT path staticSites/{name}/builds/{environmentName}/config/appsettings."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Creates or updates the app settings of a static site build.")
   @put
   @action("config/appsettings")
@@ -89,6 +90,7 @@ interface StaticSiteBuildARMResources {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateStaticSiteBuildFunctionAppSettings retains the existing App Service PUT path staticSites/{name}/builds/{environmentName}/config/functionappsettings."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Creates or updates the function app settings of a static site build.")
   @put
   @action("config/functionappsettings")

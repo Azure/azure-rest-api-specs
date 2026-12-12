@@ -24,6 +24,7 @@ model AtlasApiVersionParameter {
 alias AtlasApiVersionParameterTraits = Azure.Core.Traits.VersionParameterTrait<AtlasApiVersionParameter>;
 
 #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "This is Atlas API, which does not require api version"
+#suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing AtlasOperation response contract for backward compatibility."
 @doc("The operation defined for Atlas APIs")
 op AtlasOperation<
   TParams extends TypeSpec.Reflection.Model,
@@ -1121,6 +1122,7 @@ interface Glossary {
     {}
   >;
 
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listRelatedCategories response contract for backward compatibility."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "This is Atlas API"
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "This is Atlas API, which does not require api version"
   @doc("""
@@ -1366,6 +1368,7 @@ interface Glossary {
     {}
   >;
 
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listRelatedTerms response contract for backward compatibility."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "This is Atlas API"
   @doc("""
     Get all related terms for a specific term by its GUID. Limit, offset, and sort
