@@ -112,6 +112,12 @@ using Azure.ClientGenerator.Core;
   "csharp"
 );
 
+// Hide the LRO polling GET endpoint; callers poll or rehydrate via estimatePrices.
+@@access(
+  Microsoft.CostManagement.PriceEstimation.getEstimatePricesOperationResult,
+  Access.internal
+);
+
 @@clientName(
   Microsoft.CostManagement,
   "CostManagementPriceEstimationMgmtClient",
