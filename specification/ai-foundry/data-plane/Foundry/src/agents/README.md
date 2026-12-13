@@ -21,3 +21,6 @@ them when [creating a later version](../../examples/v1/Agents_CreateAgentVersion
 the service reuses the saved target. Trying to change the bound cluster returns
 `409 Conflict`. Supplying target headers for a version that does not use the
 `edge_maf` harness returns `400 Bad Request`.
+
+The edge example uses `local/maintenance-model` (`<connection-name>/<model-name>`).
+The `local` Connection must already exist before creating this version.
