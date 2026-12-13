@@ -561,6 +561,12 @@ namespace Azure.AI.Projects {
     type: "github_copilot_preview";
   }
 
+  @doc("The managed Microsoft Agent Framework harness for running prompt agents at the edge.")
+  model EdgeMafHarness extends AgentHarness {
+    @doc("The type of managed harness. Always `edge_maf`.")
+    type: "edge_maf";
+  }
+
   @doc("A reference to a versioned Foundry skill.")
   @extension(
     "x-ms-foundry-meta",

@@ -41384,7 +41384,8 @@
           "propertyName": "type",
           "mapping": {
             "microsoft_copilot_preview": "#/components/schemas/MicrosoftCopilotHarness",
-            "github_copilot_preview": "#/components/schemas/GitHubCopilotHarness"
+            "github_copilot_preview": "#/components/schemas/GitHubCopilotHarness",
+            "edge_maf": "#/components/schemas/EdgeMafHarness"
           }
         },
         "description": "A managed runtime and agent loop used to execute a prompt agent.",
@@ -50405,6 +50406,27 @@
             "Routines=V2Preview"
           ]
         }
+      },
+      "EdgeMafHarness": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "edge_maf"
+            ],
+            "description": "The type of managed harness. Always `edge_maf`."
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AgentHarness"
+          }
+        ],
+        "description": "The managed Microsoft Agent Framework harness for running prompt agents at the edge."
       },
       "EgressPolicy": {
         "type": "object",
