@@ -28,6 +28,7 @@ interface CurrentUsagesBases {
   /**
    * Get the current usage of a resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ExceptionResponse for its error response."
   get is Extension.Read<
     Extension.ScopeParameter,
     CurrentUsagesBase,
@@ -38,6 +39,7 @@ interface CurrentUsagesBases {
   /**
    * Get a list of current usage for all resources for the scope specified.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ExceptionResponse for its error response."
   list is Extension.ListByTarget<
     Extension.ScopeParameter,
     CurrentUsagesBase,

@@ -28,6 +28,7 @@ interface ResourceRecommendationBases {
   /**
    * Obtains details of a cached recommendation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   get is ArmResourceRead<
     ResourceRecommendationBase,
@@ -38,6 +39,7 @@ interface ResourceRecommendationBases {
   /**
    * Update the tracked properties of a Recommendation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @added(Versions.v2025_05_01_preview)
   @removed(Versions.v2026_02_01_preview)
@@ -63,6 +65,7 @@ interface ResourceRecommendationBases {
   /**
    * Obtains cached recommendations for a subscription. The recommendations are generated or computed by invoking generateRecommendations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @removed(Versions.v2026_08_01_preview)
   @added(Versions.v2026_10_01)
@@ -102,6 +105,7 @@ interface ResourceRecommendationBases {
   /**
    * Obtains recommendations for a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @added(Versions.v2026_08_01_preview)
   @removed(Versions.v2026_10_01)
@@ -146,6 +150,7 @@ interface ResourceRecommendationBases {
   /**
    * Obtains cached recommendations for a subscription. The recommendations are generated or computed by invoking generateRecommendations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @removed(Versions.v2026_10_01)
   listByTenant is ArmResourceListByParent<
@@ -214,6 +219,7 @@ interface ServiceGroupRecommendations {
   /**
    * Obtains recommendations for a service group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "The operation uses the standard ARM default error response."
   list is Extension.ListByTarget<
     AdvisorServiceGroup,
@@ -254,6 +260,7 @@ interface ServiceGroupRecommendations {
   /**
    * Obtains details of a recommendation for a service group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "The operation uses the standard ARM default error response."
   get is Extension.Read<
     AdvisorServiceGroup,
@@ -264,6 +271,7 @@ interface ServiceGroupRecommendations {
   /**
    * Updates the state of a recommendation for a service group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "The operation uses the standard ARM default error response."
   update is Extension.CustomPatchSync<
     AdvisorServiceGroup,
