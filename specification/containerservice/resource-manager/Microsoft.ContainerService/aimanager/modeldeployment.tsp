@@ -179,15 +179,12 @@ model ModelDeploymentOverrides {
     its configuration) in place. While at zero replicas the endpoint
     returns errors for inference requests, and the deployment releases its
     GPU capacity.
-  - `autoscale` does not permit `minReplicas: 0`. Autoscaling decisions are
-    driven by serving-server runtime metrics (request rate, queue depth,
-    GPU utilization); at zero replicas there is no signal for the
-    autoscaler to scale back up from. Combined with GPU cold-start time
-    (on the order of minutes) and constrained regional GPU capacity, a
-    scale-from-zero event would produce unacceptable first-request latency
-    and a high risk of capacity unavailability. Callers that want
-    autoscaling with an idle state should delete the `ModelDeployment`
-    instead.
+  - `autoscale` permits `minReplicas: 0`. The deployment scales to zero
+    replicas while idle and releases its GPU capacity. Gateway request
+    metrics remain available at zero replicas, so the autoscaler scales
+    back up when traffic arrives. Scaling up from zero is subject to GPU
+    provisioning and model cold-start time (on the order of minutes) and
+    to regional GPU capacity availability.
   """)
 model ScalingProfile {
   @doc("Manual scaling configuration with a fixed replica count. Mutually exclusive with `autoscale`.")
@@ -206,8 +203,8 @@ model ManualScalingProfile {
 
 @doc("Autoscaling configuration: scale replica count between a minimum and maximum.")
 model AutoscaleProfile {
-  @doc("The minimum number of replicas. Must be at least `1`; scale-to-zero is not supported in autoscale mode (see `ScalingProfile`).")
-  @minValue(1)
+  @doc("The minimum number of replicas. May be `0` to scale to zero while idle (see `ScalingProfile`).")
+  @minValue(0)
   minReplicas: int32;
 
   @doc("The maximum number of replicas. If not specified, the service derives a default from the subscription GPU quota.")
