@@ -168,7 +168,7 @@ namespace Azure.AI.Projects {
   // ---------------------------------------------------------------------------
 
   // The imported Live MCP tool only declares its discriminator. Copy the Responses filters,
-  // not inline credentials, connector IDs or project connections, into persisted Live settings.
+  // and expose a connection reference in agent definitions, never the resolved credential.
   #suppress "@azure-tools/typespec-azure-core/experimental-feature" "Complete the imported Live MCP tool shape."
   @@copyProperties(
     OpenAI.LiveMCPToolInputParam,
@@ -183,9 +183,53 @@ namespace Azure.AI.Projects {
         "server_description" | "allowed_tools" | "require_approval"
       >,
 
-      @doc("Public HTTPS endpoint of the MCP server. Do not include credentials.")
-      server_url: url,
+      @doc("HTTPS endpoint, required unless the connection supplies it. Do not include credentials.")
+      server_url?: url,
+
+      @doc("Foundry project connection name or ID. Resolved at agent session startup, not in client session updates.")
+      project_connection_id?: string,
     }
+  );
+
+  @doc("A pinned Foundry toolbox exposed to the Live Responses backend as a single remote MCP server.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  model LiveToolboxToolInputParam {
+    @doc("Identifies a Foundry toolbox reference.")
+    type: "toolbox";
+
+    @doc("Toolbox in the agent's project. Also used as the MCP server label.")
+    @pattern("^[A-Za-z][A-Za-z0-9_-]*$")
+    @maxLength(128)
+    toolbox_name: string;
+
+    @doc("Immutable toolbox version to use for this session.")
+    @pattern("^[1-9][0-9]{0,19}$")
+    toolbox_version: string;
+
+    ...PickProperties<OpenAI.MCPTool, "allowed_tools" | "require_approval">;
+  }
+
+  // Keep the existing Live input union and add the agent-only toolbox reference. In particular,
+  // do not add it to LiveResponsesDelegationSettingsUpdateInputParam.tools.
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the anonymous union and existing SDK tool types of the imported Live property."
+  #suppress "@azure-tools/typespec-azure-core/experimental-feature" "Extend the imported anonymous Live tools union without changing client session updates."
+  @@changePropertyType(
+    OpenAI.LiveResponsesDelegationSettingsInputParam.tools,
+    (
+      | OpenAI.LiveFunctionToolInputParam
+      | OpenAI.LiveWebSearchToolInputParam
+      | OpenAI.LiveFileSearchToolInputParam
+      | OpenAI.LiveCodeInterpreterToolInputParam
+      | OpenAI.LiveHostedShellToolInputParam
+      | OpenAI.LiveImageGenerationToolInputParam
+      | OpenAI.LiveMCPToolInputParam
+      | OpenAI.LiveCustomToolInputParam
+      | OpenAI.LiveNamespaceToolInputParam
+      | OpenAI.LiveToolSearchToolInputParam
+      | OpenAI.LiveProgrammaticToolInputParam
+      | OpenAI.LiveComputerToolInputParam
+      | OpenAI.LiveApplyPatchToolInputParam
+      | LiveToolboxToolInputParam)[]
   );
 
   @doc("Persisted guidance accepted by Live. The service populates commentary, thinking, or both. Agent delegation section markers are removed before storage.")
