@@ -239,6 +239,19 @@ using Microsoft.NetApp;
   "csharp"
 );
 @@clientName(ReplicationSchedule, "NetAppReplicationSchedule", "csharp");
+@@clientName(
+  WorkloadApplicationType,
+  "NetAppVolumeWorkloadApplicationType",
+  "csharp"
+);
+@@clientName(
+  WorkloadApplicationType.DatabaseSAPHANA,
+  "DatabaseSapHana",
+  "csharp"
+);
+@@clientName(WorkloadApplicationType.AVDFSLogix, "AvdFsLogix", "csharp");
+@@clientName(WorkloadApplicationType.AVDOther, "AvdOther", "csharp");
+@@clientName(WorkloadApplicationType.CitrixFSLogix, "CitrixFsLogix", "csharp");
 
 // C# AZC0030/AZC0032 naming compliance: Request→Content, Response→Result
 @@clientName(
@@ -660,6 +673,76 @@ using Microsoft.NetApp;
 @@clientName(VolumeQuotaRulePatch, "NetAppVolumeQuotaRulePatch", "csharp");
 @@clientName(ChangeKeyVault, "NetAppChangeKeyVault", "csharp");
 
+@@clientName(ClusterPeer, "NetAppClusterPeer", "csharp");
+@@clientName(ClusterPeerProperties, "NetAppClusterPeerProperties", "csharp");
+@@clientName(ClusterPeerList, "NetAppClusterPeerList", "csharp");
+@@clientName(ClusterPeerStatus, "NetAppClusterPeerStatus", "csharp");
+@@clientName(ExternalCluster, "NetAppExternalCluster", "csharp");
+@@clientName(
+  ExternalClusterProperties,
+  "NetAppExternalClusterProperties",
+  "csharp"
+);
+@@clientName(
+  ExternalClusterPatchProperties,
+  "NetAppExternalClusterPatchProperties",
+  "csharp"
+);
+@@clientName(ExternalClusterList, "NetAppExternalClusterList", "csharp");
+@@clientName(
+  KeyVaultClusterPeerPassphraseProperties,
+  "NetAppKeyVaultClusterPeerPassphraseProperties",
+  "csharp"
+);
+@@clientName(
+  KeyVaultClusterPeerPassphrasePatchProperties,
+  "NetAppKeyVaultClusterPeerPassphrasePatchProperties",
+  "csharp"
+);
+@@clientName(ExternalCache, "NetAppExternalCache", "csharp");
+@@clientName(
+  ExternalCacheProperties,
+  "NetAppExternalCacheProperties",
+  "csharp"
+);
+@@clientName(ExternalCacheList, "NetAppExternalCacheList", "csharp");
+@@clientName(ExternalCacheState, "NetAppExternalCacheState", "csharp");
+@@clientName(
+  ExternalCacheConnection,
+  "NetAppExternalCacheConnection",
+  "csharp"
+);
+@@clientName(
+  ExternalCacheConnectionProperties,
+  "NetAppExternalCacheConnectionProperties",
+  "csharp"
+);
+@@clientName(
+  ExternalCacheConnectionList,
+  "NetAppExternalCacheConnectionList",
+  "csharp"
+);
+@@clientName(
+  ExternalCacheConnectionStatus,
+  "NetAppExternalCacheConnectionStatus",
+  "csharp"
+);
+@@clientName(
+  SetupInformation,
+  "NetAppExternalCacheConnectionSetupInfo",
+  "csharp"
+);
+@@clientName(
+  ExternalConnectionSetupState,
+  "NetAppExternalCacheConnectionSetupState",
+  "csharp"
+);
+@@clientName(
+  ExternalResourceNetworkInterfaces,
+  "NetAppExternalNetworkInterface",
+  "csharp"
+);
+
 // C# property name renames
 @@clientName(
   KeyVaultProperties.keyVaultResourceId,
@@ -686,6 +769,7 @@ using Microsoft.NetApp;
 // C# enum-member casing fixes (formerly exposed with these spellings)
 @@clientName(ApplicationType.`SAP-HANA`, "SapHana", "csharp");
 @@clientName(ApplicationType.ORACLE, "Oracle", "csharp");
+@@clientName(ApplicationType.CUSTOM, "Custom", "csharp");
 @@clientName(EndpointType.src, "Source", "csharp");
 @@clientName(EndpointType.dst, "Destination", "csharp");
 @@clientName(ServiceLevel.StandardZRS, "StandardZrs", "csharp");

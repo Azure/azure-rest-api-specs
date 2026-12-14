@@ -34,12 +34,14 @@ interface MetadataModels {
   /**
    * Get a Metadata.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Metadata")
   get is Extension.Read<OperationalInsights, MetadataModel, Error = CloudError>;
 
   /**
    * Create a Metadata.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Metadata")
   create is Extension.CreateOrReplaceSync<
     OperationalInsights,
@@ -50,6 +52,7 @@ interface MetadataModels {
   /**
    * Update an existing Metadata.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Metadata")
   @patch(#{ implicitOptionality: false })
   update is Extension.CustomPatchSync<
@@ -62,6 +65,7 @@ interface MetadataModels {
   /**
    * Delete a Metadata.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Metadata")
   delete is Extension.DeleteSync<
     OperationalInsights,
@@ -72,6 +76,7 @@ interface MetadataModels {
   /**
    * List of all metadata
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Metadata")
   list is Extension.ListByTarget<
     OperationalInsights,

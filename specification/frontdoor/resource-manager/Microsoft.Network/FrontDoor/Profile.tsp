@@ -39,6 +39,7 @@ interface Profiles {
   /**
    * Gets an NetworkExperiment Profile by ProfileName
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @summary("Gets an NetworkExperiment Profile by ProfileName")
   @tag("NetworkExperimentProfiles")
   get is ArmResourceRead<Profile, Error = ErrorResponse>;
@@ -46,6 +47,7 @@ interface Profiles {
   /**
    * Creates an NetworkExperiment Profile
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates an NetworkExperiment Profile")
@@ -69,6 +71,7 @@ interface Profiles {
   /**
    * Updates an NetworkExperimentProfiles
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates an NetworkExperimentProfiles by NetworkExperimentProfile name")
   @patch(#{ implicitOptionality: false })
@@ -89,6 +92,7 @@ interface Profiles {
   /**
    * Deletes an NetworkExperiment Profile by ProfileName
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes an NetworkExperiment Profile by ProfileName")
   @tag("NetworkExperimentProfiles")
@@ -104,6 +108,7 @@ interface Profiles {
   /**
    * Gets a list of Network Experiment Profiles within a resource group under a subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @summary("Gets a list of Network Experiment Profiles within a resource group under a subscription")
   @tag("NetworkExperimentProfiles")
   listByResourceGroup is ArmResourceListByParent<
@@ -115,6 +120,7 @@ interface Profiles {
   /**
    * Gets a list of Network Experiment Profiles under a subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @summary("Gets a list of Network Experiment Profiles under a subscription")
   @tag("NetworkExperimentProfiles")
   list is ArmListBySubscription<
@@ -126,6 +132,7 @@ interface Profiles {
   /**
    * Gets a list of Preconfigured Endpoints
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @summary("Gets a list of Preconfigured Endpoints")
   @list
   @get

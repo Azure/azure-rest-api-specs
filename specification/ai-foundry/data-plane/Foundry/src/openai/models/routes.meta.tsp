@@ -12,30 +12,44 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.OpenAIModels.listModels,
   "x-oaiMeta",
   #{
-    name: "List models",
     group: "models",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/models \\
-            -H "Authorization: Bearer $OPENAI_API_KEY"
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/models \\
+            -H "Authorization: Bearer $AZURE_API_KEY"
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          page = client.models.list()
-          page = page.data[0]
-          print(page.id)
+          
+          client.models.list()
+          
           """,
         javascript: """
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           async function main() {
             const list = await openai.models.list();
@@ -50,79 +64,32 @@ namespace Azure.AI.Projects;
           using System;
           
           using OpenAI.Models;
+          using Azure.Identity;
+          using OpenAI;
+          using System.ClientModel.Primitives;
+          
+          #pragma warning disable OPENAI001
+          
+          const string deploymentName = "<deployment-name>";
+          const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          
+          BearerTokenPolicy tokenPolicy = new(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
           
           OpenAIModelClient client = new(
-              apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-          );
+              model: deploymentName,
+              authenticationPolicy: tokenPolicy,
+              options: new OpenAIClientOptions()
+              {
+                  Endpoint = new Uri($"{endpoint}"),
+              });
           
           foreach (var model in client.GetModels().Value)
           {
               Console.WriteLine(model.Id);
           }
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          // Automatically fetches more pages as needed.
-          for await (const model of client.models.list()) {
-            console.log(model.id);
-          }
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	page, err := client.Models.List(context.TODO())
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", page)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.models.ModelListPage;
-          import com.openai.models.models.ModelListParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  ModelListPage page = client.models().list();
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          page = openai.models.list
-          
-          puts(page)
           """,
       },
       response: """
@@ -133,20 +100,23 @@ namespace Azure.AI.Projects;
               "id": "model-id-0",
               "object": "model",
               "created": 1686935002,
-              "owned_by": "organization-owner"
+              "owned_by": "organization-owner",
+              "shutdown_date": null
             },
             {
               "id": "model-id-1",
               "object": "model",
               "created": 1686935002,
               "owned_by": "organization-owner",
+              "shutdown_date": null
             },
             {
               "id": "model-id-2",
               "object": "model",
               "created": 1686935002,
-              "owned_by": "openai"
-            },
+              "owned_by": "openai",
+              "shutdown_date": "2026-10-23"
+            }
           ]
         }
         
@@ -161,32 +131,45 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.OpenAIModels.deleteModel,
   "x-oaiMeta",
   #{
-    name: "Delete a fine-tuned model",
     group: "models",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/models/ft:gpt-4o-mini:acemeco:suffix:abc123 \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/models/ft:gpt-4o-mini:acemeco:suffix:abc123 \\
             -X DELETE \\
-            -H "Authorization: Bearer $OPENAI_API_KEY"
+            -H "Authorization: Bearer $AZURE_API_KEY"
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          model_deleted = client.models.delete(
-              "ft:gpt-4o-mini:acemeco:suffix:abc123",
-          )
-          print(model_deleted.id)
+          
+          client.models.delete("ft:gpt-4o-mini:acemeco:suffix:abc123")
+          
           """,
         javascript: """
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           async function main() {
             const model = await openai.models.delete("ft:gpt-4o-mini:acemeco:suffix:abc123");
@@ -200,76 +183,30 @@ namespace Azure.AI.Projects;
           using System.ClientModel;
           
           using OpenAI.Models;
+          using Azure.Identity;
+          using OpenAI;
+          using System.ClientModel.Primitives;
+          
+          #pragma warning disable OPENAI001
+          
+          const string deploymentName = "<deployment-name>";
+          const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          
+          BearerTokenPolicy tokenPolicy = new(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
           
           OpenAIModelClient client = new(
-              apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-          );
+              model: deploymentName,
+              authenticationPolicy: tokenPolicy,
+              options: new OpenAIClientOptions()
+              {
+                  Endpoint = new Uri($"{endpoint}"),
+              });
           
           ClientResult success = client.DeleteModel("ft:gpt-4o-mini:acemeco:suffix:abc123");
           Console.WriteLine(success);
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const modelDeleted = await client.models.delete('ft:gpt-4o-mini:acemeco:suffix:abc123');
-          
-          console.log(modelDeleted.id);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	modelDeleted, err := client.Models.Delete(context.TODO(), "ft:gpt-4o-mini:acemeco:suffix:abc123")
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", modelDeleted.ID)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.models.ModelDeleteParams;
-          import com.openai.models.models.ModelDeleted;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  ModelDeleted modelDeleted = client.models().delete("ft:gpt-4o-mini:acemeco:suffix:abc123");
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          model_deleted = openai.models.delete("ft:gpt-4o-mini:acemeco:suffix:abc123")
-          
-          puts(model_deleted)
           """,
       },
       response: """
@@ -288,34 +225,47 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.OpenAIModels.retrieveModel,
   "x-oaiMeta",
   #{
-    name: "Retrieve model",
     group: "models",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/models/VAR_chat_model_id \\
-            -H "Authorization: Bearer $OPENAI_API_KEY"
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/models/gpt-6-astra \\
+            -H "Authorization: Bearer $AZURE_API_KEY"
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          model = client.models.retrieve(
-              "gpt-4o-mini",
-          )
-          print(model.id)
+          
+          client.models.retrieve("gpt-6-astra")
+          
           """,
         javascript: """
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           async function main() {
-            const model = await openai.models.retrieve("VAR_chat_model_id");
+            const model = await openai.models.retrieve("gpt-6-astra");
           
             console.log(model);
           }
@@ -327,84 +277,39 @@ namespace Azure.AI.Projects;
           using System.ClientModel;
           
           using OpenAI.Models;
+          using Azure.Identity;
+          using OpenAI;
+          using System.ClientModel.Primitives;
           
-            OpenAIModelClient client = new(
-              apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-          );
+            #pragma warning disable OPENAI001
+          
+          const string deploymentName = "<deployment-name>";
+          const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          
+          BearerTokenPolicy tokenPolicy = new(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          OpenAIModelClient client = new(
+              model: deploymentName,
+              authenticationPolicy: tokenPolicy,
+              options: new OpenAIClientOptions()
+              {
+                  Endpoint = new Uri($"{endpoint}"),
+              });
           
           ClientResult<OpenAIModel> model = client.GetModel("babbage-002");
           Console.WriteLine(model.Value.Id);
           
           """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const model = await client.models.retrieve('gpt-4o-mini');
-          
-          console.log(model.id);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	model, err := client.Models.Get(context.TODO(), "gpt-4o-mini")
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", model.ID)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.models.Model;
-          import com.openai.models.models.ModelRetrieveParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  Model model = client.models().retrieve("gpt-4o-mini");
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          model = openai.models.retrieve("gpt-4o-mini")
-          
-          puts(model)
-          """,
       },
       response: """
         {
-          "id": "VAR_chat_model_id",
+          "id": "gpt-6-astra",
           "object": "model",
           "created": 1686935002,
-          "owned_by": "openai"
+          "owned_by": "openai",
+          "shutdown_date": "2026-10-23"
         }
         
         """,

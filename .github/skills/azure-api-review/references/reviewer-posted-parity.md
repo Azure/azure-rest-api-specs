@@ -49,6 +49,22 @@ mode**. Mode is determined by execution context, not inferred ad hoc:
 **Default when unsure:** if an Actions/gh-aw context is present, treat
 the run as autonomous; otherwise treat it as interactive.
 
+## Single review-body summary
+
+Every posted ARM review uses exactly one non-empty review body as its public
+header and summary. That body contains the reviewed commit, Critic-verification
+disclosure, scope disclosure when applicable, approval-label inventory, finding
+counts, key themes, and summary telemetry marker. The specific findings follow
+as review comments in the same review; findings that cannot be anchored to the
+PR diff are included in a dedicated subsection of the review body.
+
+Do not post a separate top-level summary comment, including for a clean review.
+When there are no findings, the same review body says `No issues found.` This
+keeps the run visible without publishing a second, redundant summary surface.
+Top-level comments remain available only for content that is not the run
+summary, such as a consolidated contradiction clarification or an actionable
+publication failure diagnostic.
+
 ## Cross-session reconciliation
 
 The reconciliation contract is identical for every review entry point:
@@ -93,15 +109,65 @@ standalone finding. Line movement does not make the finding new, but it does
 select the reconciliation action. Choose exactly one action in this order:
 
 1. Materially incompatible guidance uses `CLARIFY-CONFLICT`.
-2. A matching inline anchor that shifted uses `RESOLVE-AND-REPOST` when trusted
+2. A verified addressed approval exception with unchanged scope uses
+   `SKIP-COVERED`, even when its inline anchor shifted.
+3. An active finding whose matching inline anchor shifted uses `RESOLVE-AND-REPOST` when trusted
    workflow ownership is proven; otherwise it uses `REPLY-LINE-SHIFT`.
-3. Other actionable coverage uses `SKIP-COVERED`.
-4. Only a finding with no actionable coverage or contradiction uses `POST-NEW`.
+4. Other actionable coverage uses `SKIP-COVERED`.
+5. Only a finding with no actionable coverage or contradiction uses `POST-NEW`.
 
-Therefore `SKIP-COVERED` applies only when no matching inline anchor shifted.
-Top-level comments and review bodies have no inline anchor and can use
-`SKIP-COVERED`. Resolved, outdated, or marker-free items still count as
-coverage and follow the same precedence.
+For active findings, `SKIP-COVERED` applies only when no matching inline anchor
+shifted. Top-level comments and review bodies have no inline anchor and can use
+`SKIP-COVERED`. Resolved, outdated, or marker-free items still count as coverage
+and follow the same precedence; resolution alone never establishes an addressed
+exception.
+
+### Active findings and addressed approval exceptions
+
+Posting action and active finding state are separate decisions. `SKIP-COVERED`
+means that prior discussion covers the finding; it does not mean that the
+finding still blocks the current head. Preserve the original finding body,
+severity, classification, and audit history when an exception is addressed.
+Do not count that historical finding as an active blocker merely because its
+original severity was Blocking.
+
+For each covered finding, record the current thread resolution state, the
+latest finding-specific author reply and its URL, the matching current approval
+labels, and the evidence that the finding remains active or is addressed.
+Evaluate the whole conversation, not only its original finding comment.
+
+An approval exception for a same-version or published-version change,
+cross-version breaking change, or OpenAPI or TypeSpec suppression is addressed
+only when all of the following are verified against the pinned review:
+
+- A current approval label in the applicable family covers this kind of
+  exception: `Versioning-Approved-*` for same-version or published-version
+  changes, `BreakingChange-Approved-*` for cross-version breaking changes,
+  `Approved-Suppression` for OpenAPI suppressions, or
+  `typespec-suppressions-approved` for TypeSpec suppressions. An unrelated
+  approval label is not sufficient.
+- The PR author explicitly confirmed that the approval covers this specific
+  API element and change. A broad label, generic preview rationale, or request
+  to ignore review is not finding-specific confirmation.
+- The corresponding conversation is resolved, and no later change or
+  contradictory evidence invalidates the confirmed scope at the current head.
+
+When these conditions hold, keep the prior finding as historical coverage,
+exclude it from the currently applicable Blocking count, and use `SKIP-COVERED`
+without asking for the same confirmation again. An unchanged-scope exception
+remains addressed when unrelated edits move its inline anchor; do not reopen,
+reply merely to relocate it, or repost it. Author confirmation supplies scope
+evidence for the existing approval; it does not grant approval or authorize an
+unrelated change. The Critic must independently verify each condition from the
+complete discussion inventory and current PR metadata.
+
+Resolution alone is not proof of a fix or approval. A resolved thread whose
+violation remains without an applicable confirmed exception still counts as
+active. If approval is missing, withdrawn, contradicted, or does not cover the
+current change, explain the concrete remaining gap. Apply `CLARIFY-CONFLICT`
+when current guidance contradicts a prior addressed conclusion; do not silently
+revive it as another standalone finding. Preserve the existing rules for
+human-owned threads and incomplete discussion retrieval.
 
 ### Contradiction handling
 
@@ -154,16 +220,34 @@ be fetched, reconciliation is incomplete and follows the existing
    - inline examples,
    - file path / line number / JSON path citations,
    - the trailing telemetry marker (including all required fields).
+     If a legitimate finding has no valid anchor in the PR diff, place that
+     same complete canonical body once in the review body's `Findings on
+     unchanged files` subsection. This includes unchanged lines outside the
+     diff hunks of a modified file, not just files absent from the diff. This
+     is a posting-surface exception, not
+     permission to replace the finding with a summary theme or shortened text.
 3. **No re-authoring during payload assembly.** Heredoc rebuilds,
    payload-time JSON-string escaping, multi-finding consolidation, or
    any step that involves "rewriting the body inline" is **forbidden**.
    Generate each comment body once, store it, and reference the stored
-   value when building the payload.
-4. **Exact one-to-one mapping.** Every finding that is posted **MUST**
-   map to exactly one inline comment in the posted review. In
+   value when building the payload. Lossless concatenation of separately
+   delimited canonical bodies in the unchanged-file subsection is allowed;
+   merging their content or rewriting them as one summarized finding is not.
+4. **Exact one-to-one mapping.** Every finding that is posted **MUST** map to
+   exactly one complete canonical entry: an inline review comment when its
+   path and line can be anchored to the PR diff, or a separately delimited
+   entry in the review body's unchanged-file subsection when they cannot.
+   Verify the path, side, and any line range against the diff at the pinned
+   base/head SHAs before queuing an inline entry. A changed filename alone is
+   not proof of a valid anchor. Added lines and unchanged context lines in a
+   hunk may be valid; unchanged lines outside the hunks are not. When a patch
+   is missing or truncated and anchor validity cannot be established, use the
+   full-body subsection rather than guessing or relying on publisher recovery.
+   Never invent an anchor or modify an unrelated file to obtain one. In
    interactive mode the human-approved subset **MUST** map one-to-one to
-   the posted comments; in autonomous mode every net-new finding in the
-   agreed set **MUST** map one-to-one to a posted comment. The consumer
+   these posted entries; in autonomous mode every net-new finding in the
+   agreed set **MUST** map one-to-one to a posted entry. Counts describe
+   findings, not the number of API comment objects. The consumer
    **MUST NOT** see N findings and the PR receive N-1 (something dropped)
    or N+1 (something added). Severity tags (`🔴 Blocking`,
    `🟠 Warning`, `🔵 Suggestion`) and `[NEW]` / `[EXISTING]`
@@ -179,7 +263,13 @@ be fetched, reconciliation is incomplete and follows the existing
      present in the posted body,
    - the telemetry marker containing `posted-by: arm-api-reviewer-agent`
      and the required marker fields is present.
-     Posting-mode handling:
+     For entries in the review body, fetch the published review body as well
+     and compare each separately delimited entry with its stored canonical
+     string. Each entry must be present exactly once and retain all of the
+     content and marker checks above; reviewing only the counts or themes is
+     not verification of those findings.
+
+   Posting-mode handling:
    - **Direct posting:** On any mismatch the agent **MUST** PATCH the affected
      comment(s) (`PATCH /repos/{owner}/{repo}/pulls/comments/{id}`) to restore
      the canonical text and re-verify before reporting completion to the user.

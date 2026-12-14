@@ -32,6 +32,7 @@ interface PrivateEndpointConnections {
   /**
    * Get a private endpoint connection properties for a workspace
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("PrivateEndpointConnections")
   @summary("Get private endpoint connection")
   get is ArmResourceRead<PrivateEndpointConnection, Error = ErrorResponse>;
@@ -39,6 +40,7 @@ interface PrivateEndpointConnections {
   /**
    * Update the status of a private endpoint connection with the specified name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "For backward compatibility"
   @tag("PUT")
@@ -59,6 +61,7 @@ interface PrivateEndpointConnections {
   /**
    * Remove private endpoint connection with the specified name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   @tag("DELETE")
   @tag("PrivateEndpointConnections")
@@ -75,6 +78,7 @@ interface PrivateEndpointConnections {
   /**
    * List private endpoint connections of the workspace
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("PrivateEndpointConnections")
   @summary("List private endpoint connections")
   list is ArmResourceListByParent<

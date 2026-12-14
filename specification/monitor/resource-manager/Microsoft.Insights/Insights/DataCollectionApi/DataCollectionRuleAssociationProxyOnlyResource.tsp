@@ -59,6 +59,7 @@ interface DataCollectionRuleAssociationProxyOnlyResources {
   /**
    * Returns the specified association.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseCommonV2 for its error response."
   @tag("DataCollectionRuleAssociations")
   @summary("Returns the specified association.")
   get is DataCollectionRuleAssociationProxyOnlyResourcesOps.Read<
@@ -69,6 +70,7 @@ interface DataCollectionRuleAssociationProxyOnlyResources {
   /**
    * Creates or updates an association.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseCommonV2 for its error response."
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("DataCollectionRuleAssociations")
   @summary("Creates or updates an association.")
@@ -84,6 +86,7 @@ interface DataCollectionRuleAssociationProxyOnlyResources {
   /**
    * Deletes an association.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseCommonV2 for its error response."
   @tag("DataCollectionRuleAssociations")
   @summary("Deletes an association.")
   delete is DataCollectionRuleAssociationProxyOnlyResourcesOps.DeleteSync<
@@ -94,6 +97,7 @@ interface DataCollectionRuleAssociationProxyOnlyResources {
   /**
    * Lists associations for the specified resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseCommonV2 for its error response."
   @tag("DataCollectionRuleAssociations")
   @summary("Lists associations for the specified resource.")
   listByResource is DataCollectionRuleAssociationProxyOnlyResourcesOps.List<
