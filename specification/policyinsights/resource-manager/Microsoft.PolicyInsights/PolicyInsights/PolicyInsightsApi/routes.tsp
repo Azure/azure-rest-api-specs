@@ -736,6 +736,7 @@ interface PolicyEventsOperationGroup {
    * Queries policy events for the resource group level policy assignment.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: this published policy assignment operation uses the resourcegroups path segment."
   @route("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")
   @list
   @post
@@ -1971,6 +1972,7 @@ interface PolicyStatesOperationGroup {
    * Queries policy states for the resource group level policy assignment.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: this published policy assignment operation uses the resourcegroups path segment."
   @route("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")
   @list
   @post
@@ -2072,6 +2074,7 @@ interface PolicyStatesOperationGroup {
    * Summarizes policy states for the resource group level policy assignment.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: this published policy assignment operation uses the resourcegroups path segment."
   @route("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")
   @post
   summarizeForResourceGroupLevelPolicyAssignment(

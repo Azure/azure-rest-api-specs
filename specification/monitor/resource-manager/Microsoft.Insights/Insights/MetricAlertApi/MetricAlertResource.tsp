@@ -68,6 +68,7 @@ interface MetricAlertResources {
    * Retrieve an alert rule definition.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MetricAlertErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @tag("MetricAlerts")
   get is ArmResourceRead<MetricAlertResource, Error = MetricAlertErrorResponse>;
 
@@ -75,6 +76,7 @@ interface MetricAlertResources {
    * Create or update an metric alert definition.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MetricAlertErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("MetricAlerts")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
@@ -87,6 +89,7 @@ interface MetricAlertResources {
    * Update an metric alert definition.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MetricAlertErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @patch(#{ implicitOptionality: false })
   @tag("MetricAlerts")
   update is ArmCustomPatchSync<
@@ -99,6 +102,7 @@ interface MetricAlertResources {
    * Delete an alert rule definition.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MetricAlertErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @tag("MetricAlerts")
   delete is ArmResourceDeleteSync<
     MetricAlertResource,
@@ -109,6 +113,7 @@ interface MetricAlertResources {
    * Retrieve alert rule definitions in a resource group.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MetricAlertErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @tag("MetricAlerts")
   listByResourceGroup is ArmResourceListByParent<
     MetricAlertResource,
@@ -131,6 +136,7 @@ interface MetricAlertResources {
    * Retrieve an alert rule status.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MetricAlertErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @action("status")
   @tag("MetricAlertsStatus")
   @segment("")
