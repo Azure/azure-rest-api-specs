@@ -1991,3 +1991,20 @@ union BlobAuditingPolicyNameType {
 );
 @@alternateType(QueryTextDatabase.type, armResourceType, "csharp");
 @@alternateType(TopQueriesDatabase.type, armResourceType, "csharp");
+@@clientName(
+  RestorableDroppedManagedInstanceProperties.reservedStorageSizeGb,
+  "ReservedStorageSizeGB",
+  "csharp"
+);
+@@clientName(ExecutionType, "QueryExecutionType", "csharp");
+@@clientName(MetricQuery, "QueryStatisticsMetric", "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Avoid repeating ServerProtection in the auto-flattened C# property name on ServerProtectionSettingsData."
+@@Azure.ClientGenerator.Core.Legacy.flattenProperty(
+  ServerProtectionSettings.properties,
+  "csharp"
+);
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Avoid repeating ServerProtection in the auto-flattened C# property name on ManagedInstanceServerProtectionSettingsData."
+@@Azure.ClientGenerator.Core.Legacy.flattenProperty(
+  ManagedInstanceServerProtectionSettings.properties,
+  "csharp"
+);
