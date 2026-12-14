@@ -216,7 +216,7 @@ union LoraAdapterState {
   @doc("The adapter is serving on some replicas but failed on others; see `error` for details.")
   Degraded: "Degraded",
 
-  @doc("The adapter is not serving on any replica, e.g. due to a name conflict, download failure, or load failure; see `error` for details.")
+  @doc("The adapter is not serving on any replica, e.g. due to a download or load failure; see `error` for details.")
   Failed: "Failed",
 }
 
