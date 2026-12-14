@@ -1195,9 +1195,6 @@
           }
         },
         "x-ms-examples": {
-          "ModelSources_CreateOrUpdate_ContainerRegistry": {
-            "$ref": "./examples/ModelSources_CreateOrUpdate_ContainerRegistry.json"
-          },
           "ModelSources_CreateOrUpdate_ManagedIdentity": {
             "$ref": "./examples/ModelSources_CreateOrUpdate_ManagedIdentity.json"
           },
@@ -2943,61 +2940,27 @@
     },
     "LoraAdapter": {
       "type": "object",
-      "description": "A LoRA adapter served by a model deployment. Exactly one of `image`,\n`persistentVolumeClaim`, or `url` must be set. This constraint is validated\nby the service, and a request that sets none or more than one is rejected\nwith HTTP 400 (Bad Request). The adapter must be compatible with the base\nmodel of the deployed model.",
+      "description": "A LoRA adapter produced by Microsoft Foundry fine-tuning. It must be compatible with the base model of the deployed model.",
       "properties": {
         "name": {
           "type": "string",
-          "description": "The adapter name. Must be unique across all model deployments in the AI Manager namespace.",
+          "description": "The adapter name, unique across all model deployments in the AI Manager namespace.",
           "maxLength": 31,
           "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
         },
-        "image": {
-          "$ref": "#/definitions/LoraAdapterImageSource",
-          "description": "An OCI image that contains the adapter files in its `/data` directory."
-        },
-        "persistentVolumeClaim": {
-          "$ref": "#/definitions/LoraAdapterPersistentVolumeClaimSource",
-          "description": "An existing PersistentVolumeClaim that contains the adapter files."
-        },
-        "url": {
-          "$ref": "#/definitions/LoraAdapterUrlSource",
-          "description": "A URL from which the adapter files are downloaded, such as a Microsoft Foundry model version produced by fine-tuning."
-        }
-      },
-      "required": [
-        "name"
-      ]
-    },
-    "LoraAdapterImageSource": {
-      "type": "object",
-      "description": "An OCI image source for a LoRA adapter.",
-      "properties": {
-        "reference": {
+        "modelId": {
           "type": "string",
-          "description": "The image reference, e.g. `contoso.azurecr.io/adapters/legal@sha256:<digest>`. A digest reference is recommended so that an upgrade is always explicit."
+          "description": "The Foundry model ID of the adapter in the form `modelName/version`, e.g. `llama-support-adapter/3`."
         },
         "modelSourceResourceId": {
           "$ref": "#/definitions/ModelSourceResourceId",
-          "description": "Azure resource ID of a `ContainerRegistry` ModelSource whose credential is used to pull the image. Omit for images in public registries."
+          "description": "Azure resource ID of the `MicrosoftFoundry` ModelSource used to download the adapter."
         }
       },
       "required": [
-        "reference"
-      ]
-    },
-    "LoraAdapterPersistentVolumeClaimSource": {
-      "type": "object",
-      "description": "A PersistentVolumeClaim source for a LoRA adapter. The claim is resolved by\nname in the AI Manager namespace of the deployment and is mounted read-only.",
-      "properties": {
-        "claimName": {
-          "type": "string",
-          "description": "The name of the PersistentVolumeClaim.",
-          "maxLength": 253,
-          "pattern": "^[a-z0-9]([-.a-z0-9]*[a-z0-9])?$"
-        }
-      },
-      "required": [
-        "claimName"
+        "name",
+        "modelId",
+        "modelSourceResourceId"
       ]
     },
     "LoraAdapterState": {
@@ -3009,7 +2972,7 @@
         "Loading",
         "Ready",
         "Failed",
-        "Removing"
+        "Unloading"
       ],
       "x-ms-enum": {
         "name": "LoraAdapterState",
@@ -3038,11 +3001,11 @@
           {
             "name": "Failed",
             "value": "Failed",
-            "description": "The adapter failed to download or load. See `error` for details."
+            "description": "The adapter failed to download or load; see `error` for details."
           },
           {
-            "name": "Removing",
-            "value": "Removing",
+            "name": "Unloading",
+            "value": "Unloading",
             "description": "The adapter is being unloaded after removal from `properties.loraAdapters`."
           }
         ]
@@ -3050,7 +3013,7 @@
     },
     "LoraAdapterStatus": {
       "type": "object",
-      "description": "The runtime status of a LoRA adapter, aggregated across the replicas of the\ndeployment: the adapter is `Ready` once it is loaded on every ready replica,\nand `Failed` if it fails to load on any replica.",
+      "description": "The runtime status of a LoRA adapter, aggregated across the replicas of the deployment.",
       "properties": {
         "name": {
           "type": "string",
@@ -3062,12 +3025,7 @@
           "description": "The current state of the adapter.",
           "readOnly": true
         },
-        "resolvedReference": {
-          "type": "string",
-          "description": "The adapter artifact currently loaded or being loaded: the image digest for `image` sources, or the model version URL for `url` sources.",
-          "readOnly": true
-        },
-        "lastTransitionTime": {
+        "lastTransitionAt": {
           "type": "string",
           "format": "date-time",
           "description": "The time at which the adapter last changed state.",
@@ -3082,25 +3040,6 @@
       "required": [
         "name",
         "state"
-      ]
-    },
-    "LoraAdapterUrlSource": {
-      "type": "object",
-      "description": "A URL source for a LoRA adapter.",
-      "properties": {
-        "url": {
-          "type": "string",
-          "format": "uri",
-          "description": "The URL of the adapter. Currently this must be the URL of a Microsoft\nFoundry model version whose weight type is `LoRA`, such as the output of a\nFoundry fine-tuning job, in the form\n`https://{account}.services.ai.azure.com/api/projects/{project}/models/{modelName}/versions/{version}`.\nThe account and project must match the project of the referenced\nModelSource."
-        },
-        "modelSourceResourceId": {
-          "$ref": "#/definitions/ModelSourceResourceId",
-          "description": "Azure resource ID of a `MicrosoftFoundry` ModelSource whose credential is used to download the adapter files."
-        }
-      },
-      "required": [
-        "url",
-        "modelSourceResourceId"
       ]
     },
     "ManagedIdentityCredential": {
@@ -3279,7 +3218,7 @@
         },
         "loraAdapters": {
           "type": "array",
-          "description": "LoRA adapters served together with the model of this deployment. Mutable:\nadapters are matched by `name`, so adding an entry loads a new adapter,\nremoving an entry unloads it, and changing the source of an existing entry\nupgrades it. While changes are applied `provisioningState` is `Updating`,\nand replicas may be restarted. If any adapter fails to load, the operation\nfails and `provisioningState` is `Failed`; the model keeps serving and the\nfailure details are reported in `status.loraAdapters`. Adapter names must\nbe unique across all model deployments in the AI Manager namespace, and\ncallers are responsible for ensuring this. A request with duplicate names\nwithin the deployment is rejected with HTTP 400 (Bad Request). An adapter\nwhose name is already used by another deployment in the namespace is not\nloaded and is reported as `Failed` in `status.loraAdapters`.",
+          "description": "LoRA adapters served with the model, matched by `name`: adding, removing, or changing an entry loads, unloads, or upgrades that adapter. Load failures are reported in `status.loraAdapters`.",
           "maxItems": 10,
           "items": {
             "$ref": "#/definitions/LoraAdapter"
@@ -3512,8 +3451,7 @@
       "description": "The type of a model source.",
       "enum": [
         "HuggingFace",
-        "MicrosoftFoundry",
-        "ContainerRegistry"
+        "MicrosoftFoundry"
       ],
       "x-ms-enum": {
         "name": "ModelSourceType",
@@ -3527,12 +3465,7 @@
           {
             "name": "MicrosoftFoundry",
             "value": "MicrosoftFoundry",
-            "description": "A Microsoft Foundry project. Tenant-private models produced by internal training pipelines, including LoRA adapters produced by Foundry fine-tuning (referenced by LoRA adapter `url` sources). Authenticated via a user-assigned managed identity (referenced in the credential and granted the `Foundry User` role on the project)."
-          },
-          {
-            "name": "ContainerRegistry",
-            "value": "ContainerRegistry",
-            "description": "An OCI container registry, such as Azure Container Registry, that hosts LoRA adapter images. Can be referenced only by LoRA adapter image sources. Authenticated via a user-assigned managed identity (referenced in the credential and granted the `AcrPull` role on the registry)."
+            "description": "A Microsoft Foundry project. Tenant-private models produced by internal training pipelines. Authenticated via a user-assigned managed identity (referenced in the credential and granted the `Foundry User` role on the project)."
           }
         ]
       }

@@ -20,23 +20,18 @@
         "loraAdapters": [
           {
             "name": "legal",
-            "image": {
-              "reference": "contoso.azurecr.io/adapters/legal@sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/acr"
-            }
+            "modelId": "legal-adapter/1",
+            "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
           },
           {
             "name": "finance",
-            "persistentVolumeClaim": {
-              "claimName": "finance-adapter"
-            }
+            "modelId": "finance-adapter/2",
+            "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
           },
           {
             "name": "support",
-            "url": {
-              "url": "https://test-account.services.ai.azure.com/api/projects/test-model-project/models/llama-support-adapter/versions/3",
-              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
-            }
+            "modelId": "llama-support-adapter/3",
+            "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
           }
         ]
       }
@@ -57,23 +52,18 @@
           "loraAdapters": [
             {
               "name": "legal",
-              "image": {
-                "reference": "contoso.azurecr.io/adapters/legal@sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-                "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/acr"
-              }
+              "modelId": "legal-adapter/1",
+              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
             },
             {
               "name": "finance",
-              "persistentVolumeClaim": {
-                "claimName": "finance-adapter"
-              }
+              "modelId": "finance-adapter/2",
+              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
             },
             {
               "name": "support",
-              "url": {
-                "url": "https://test-account.services.ai.azure.com/api/projects/test-model-project/models/llama-support-adapter/versions/3",
-                "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
-              }
+              "modelId": "llama-support-adapter/3",
+              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
             }
           ],
           "status": {
@@ -88,19 +78,17 @@
               {
                 "name": "legal",
                 "state": "Ready",
-                "resolvedReference": "contoso.azurecr.io/adapters/legal@sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-                "lastTransitionTime": "2026-12-01T08:12:30.000Z"
+                "lastTransitionAt": "2026-12-01T08:12:30.000Z"
               },
               {
                 "name": "finance",
                 "state": "Ready",
-                "lastTransitionTime": "2026-12-01T08:12:41.000Z"
+                "lastTransitionAt": "2026-12-01T08:12:41.000Z"
               },
               {
                 "name": "support",
                 "state": "Ready",
-                "resolvedReference": "https://test-account.services.ai.azure.com/api/projects/test-model-project/models/llama-support-adapter/versions/3",
-                "lastTransitionTime": "2026-12-01T08:13:05.000Z"
+                "lastTransitionAt": "2026-12-01T08:13:05.000Z"
               }
             ]
           }
@@ -136,23 +124,18 @@
           "loraAdapters": [
             {
               "name": "legal",
-              "image": {
-                "reference": "contoso.azurecr.io/adapters/legal@sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-                "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/acr"
-              }
+              "modelId": "legal-adapter/1",
+              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
             },
             {
               "name": "finance",
-              "persistentVolumeClaim": {
-                "claimName": "finance-adapter"
-              }
+              "modelId": "finance-adapter/2",
+              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
             },
             {
               "name": "support",
-              "url": {
-                "url": "https://test-account.services.ai.azure.com/api/projects/test-model-project/models/llama-support-adapter/versions/3",
-                "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
-              }
+              "modelId": "llama-support-adapter/3",
+              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
             }
           ],
           "status": {
@@ -160,17 +143,17 @@
               {
                 "name": "legal",
                 "state": "Pending",
-                "lastTransitionTime": "2026-12-01T08:00:00.000Z"
+                "lastTransitionAt": "2026-12-01T08:00:00.000Z"
               },
               {
                 "name": "finance",
                 "state": "Pending",
-                "lastTransitionTime": "2026-12-01T08:00:00.000Z"
+                "lastTransitionAt": "2026-12-01T08:00:00.000Z"
               },
               {
                 "name": "support",
                 "state": "Pending",
-                "lastTransitionTime": "2026-12-01T08:00:00.000Z"
+                "lastTransitionAt": "2026-12-01T08:00:00.000Z"
               }
             ]
           }
