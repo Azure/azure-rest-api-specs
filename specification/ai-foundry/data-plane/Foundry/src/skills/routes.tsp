@@ -7,8 +7,6 @@ using TypeSpec.OpenAPI;
 
 namespace Azure.AI.Projects;
 
-alias SkillsPreviewHeader = WithRequiredFoundryPreviewHeader<FoundryFeaturesOptInKeys.skills_v1_preview>;
-
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" ""
 @tag("Skills")
 interface Skills {
@@ -18,11 +16,7 @@ interface Skills {
   @summary("Retrieve a skill")
   @get
   @route("/skills/{name}")
-  @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
-  getSkill is FoundryDataPlaneOperation<
-    GetSkillRequest & SkillsPreviewHeader,
-    Skill
-  >;
+  getSkill is FoundryDataPlaneOperation<GetSkillRequest, Skill>;
 
   /**
    * Returns the skills available in the current project.
@@ -30,9 +24,8 @@ interface Skills {
   @summary("List skills")
   @route("/skills")
   @list
-  @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
   listSkills is FoundryDataPlaneOperation<
-    ListSkillsRequest & SkillsPreviewHeader,
+    ListSkillsRequest,
     AgentsPagedResult<Skill>
   >;
 
@@ -44,11 +37,7 @@ interface Skills {
   @operationId("updateSkill")
   @post
   @route("/skills/{name}")
-  @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
-  updateSkill is FoundryDataPlaneOperation<
-    UpdateSkillRequest & SkillsPreviewHeader,
-    Skill
-  >;
+  updateSkill is FoundryDataPlaneOperation<UpdateSkillRequest, Skill>;
 
   /**
    * Removes the specified skill and its associated versions.
@@ -57,9 +46,8 @@ interface Skills {
   @summary("Delete a skill")
   @delete
   @route("/skills/{name}")
-  @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
   deleteSkill is FoundryDataPlaneOperation<
-    DeleteSkillRequest & SkillsPreviewHeader,
+    DeleteSkillRequest,
     DeleteSkillResponse
   >;
 
@@ -74,14 +62,13 @@ interface Skills {
   @post
   @route("/skills/{name}/versions")
   @sharedRoute
-  @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
   @extension("x-ms-summary-override", "Create a new version of a skill")
   @extension(
     "x-ms-description-override",
     "Creates a new version of a skill. If the skill does not exist, it will be created."
   )
   createSkillVersion is FoundryDataPlaneOperation<
-    CreateSkillVersionRequest & SkillsPreviewHeader,
+    CreateSkillVersionRequest,
     SkillVersion
   >;
 
@@ -95,7 +82,6 @@ interface Skills {
   @post
   @route("/skills/{name}/versions")
   @sharedRoute
-  @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
   createSkillVersionFromFiles is FoundryDataPlaneOperation<
     {
       @doc("The name of the skill.")
@@ -107,7 +93,7 @@ interface Skills {
 
       /** The multipart request content. */
       @multipartBody content: CreateSkillVersionFromFilesBody;
-    } & SkillsPreviewHeader,
+    },
     SkillVersion
   >;
 
@@ -120,9 +106,8 @@ interface Skills {
   @get
   @list
   @route("/skills/{name}/versions")
-  @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
   listSkillVersions is FoundryDataPlaneOperation<
-    ListSkillVersionsRequest & SkillsPreviewHeader,
+    ListSkillVersionsRequest,
     AgentsPagedResult<SkillVersion>
   >;
 
@@ -134,9 +119,8 @@ interface Skills {
   @operationId("getSkillVersion")
   @get
   @route("/skills/{name}/versions/{version}")
-  @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
   getSkillVersion is FoundryDataPlaneOperation<
-    GetSkillVersionRequest & SkillsPreviewHeader,
+    GetSkillVersionRequest,
     SkillVersion
   >;
 
@@ -148,9 +132,8 @@ interface Skills {
   @operationId("getSkillContent")
   @get
   @route("/skills/{name}/content")
-  @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
   getSkillContent is FoundryDataPlaneOperation<
-    GetSkillContentRequest & SkillsPreviewHeader,
+    GetSkillContentRequest,
     DownloadSkillResponse
   >;
 
@@ -162,9 +145,8 @@ interface Skills {
   @operationId("getSkillVersionContent")
   @get
   @route("/skills/{name}/versions/{version}/content")
-  @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
   getSkillVersionContent is FoundryDataPlaneOperation<
-    GetSkillVersionContentRequest & SkillsPreviewHeader,
+    GetSkillVersionContentRequest,
     DownloadSkillResponse
   >;
 
@@ -176,9 +158,8 @@ interface Skills {
   @operationId("deleteSkillVersion")
   @delete
   @route("/skills/{name}/versions/{version}")
-  @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
   deleteSkillVersion is FoundryDataPlaneOperation<
-    DeleteSkillVersionRequest & SkillsPreviewHeader,
+    DeleteSkillVersionRequest,
     DeleteSkillVersionResponse
   >;
 }

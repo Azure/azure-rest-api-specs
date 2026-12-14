@@ -74,6 +74,7 @@ interface Projects {
   /**
    * The project resource is a nested resource representing a stored migration project. The GET method retrieves information about a project.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Projects_Get path uses the resource-group parameter {groupName}."
   @summary("Get project information")
   @tag("Project resource")
   @tag("Standard operation")
@@ -83,6 +84,7 @@ interface Projects {
   /**
    * The project resource is a nested resource representing a stored migration project. The PUT method creates a new project or updates an existing one.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Projects_CreateOrUpdate path uses the resource-group parameter {groupName}."
   @summary("Create or update project")
   @tag("Project resource")
   @tag("Standard operation")
@@ -92,6 +94,7 @@ interface Projects {
   /**
    * The project resource is a nested resource representing a stored migration project. The PATCH method updates an existing project.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Projects_Update path uses the resource-group parameter {groupName}."
   @summary("Update project")
   @tag("Project resource")
   @tag("Standard operation")
@@ -102,6 +105,7 @@ interface Projects {
   /**
    * The project resource is a nested resource representing a stored migration project. The DELETE method deletes a project.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Projects_Delete path uses the resource-group parameter {groupName}."
   @summary("Delete project")
   @tag("Project resource")
   @tag("Standard operation")
@@ -120,6 +124,7 @@ interface Projects {
   /**
    * The project resource is a nested resource representing a stored migration project. This method returns a list of projects owned by a service resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Projects_List path uses the resource-group parameter {groupName}."
   @summary("Get projects in a service")
   @tag("Project resource")
   @tag("Standard operation")

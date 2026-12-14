@@ -71,6 +71,7 @@ interface RequestApprovalResources {
   /**
    * Withdraw a user request approval on specific plan
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published PrivateStore_WithdrawPlan POST response is HTTP 200 without a body."
   withdrawPlan is ArmResourceActionSync<
     RequestApprovalResource,
     WithdrawProperties,

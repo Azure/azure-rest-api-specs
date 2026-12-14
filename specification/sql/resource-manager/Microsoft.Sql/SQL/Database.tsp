@@ -283,6 +283,7 @@ interface Databases {
   /**
    * Cancels the asynchronous operation on the database.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published DatabaseOperations_Cancel POST response is HTTP 200 without a body."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("DatabaseOperations")
   @Azure.ResourceManager.Legacy.feature(Features.DatabaseOperations)
@@ -350,6 +351,7 @@ interface Databases {
   /**
    * Renames a database.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Databases_Rename POST response is HTTP 200 without a body."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("move")
   @tag("Databases")

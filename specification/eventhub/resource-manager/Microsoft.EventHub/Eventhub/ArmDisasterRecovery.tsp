@@ -60,6 +60,7 @@ interface ArmDisasterRecoveries {
   /**
    * This operation disables the Disaster Recovery and stops replicating changes from primary to secondary namespaces
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published DisasterRecoveryConfigs_BreakPairing POST response is HTTP 200 without a body."
   breakPairing is ArmResourceActionSync<
     ArmDisasterRecovery,
     void,
@@ -70,6 +71,7 @@ interface ArmDisasterRecoveries {
   /**
    * Invokes GEO DR failover and reconfigure the alias to point to the secondary namespace
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published DisasterRecoveryConfigs_FailOver POST response is HTTP 200 without a body."
   @action("failover")
   failOver is ArmResourceActionSync<
     ArmDisasterRecovery,

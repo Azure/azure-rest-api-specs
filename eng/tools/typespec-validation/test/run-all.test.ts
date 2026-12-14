@@ -279,6 +279,20 @@ it("appends all failed projects to the GitHub job summary", async () => {
   );
 });
 
+it("propagates --check-unused-suppressions to workers and reproduction commands", async () => {
+  await addProject("specification/service/Project");
+  await simpleGit(root).init();
+  vi.mocked(spawn).mockImplementationOnce(() => exitingChild(1));
+
+  await expect(runAll(root, { checkUnusedSuppressions: true })).resolves.toBe(false);
+  expect(vi.mocked(spawn).mock.calls[0][1]).toContain("--check-unused-suppressions");
+  expect(console.error).toHaveBeenLastCalledWith(
+    expect.stringContaining(
+      " > pnpm tsv specification/service/Project --check-unused-suppressions\n",
+    ),
+  );
+});
+
 it("reports successful and suppressed project counts in the GitHub job summary", async () => {
   await addProject("specification/a");
   await addProject("specification/b");

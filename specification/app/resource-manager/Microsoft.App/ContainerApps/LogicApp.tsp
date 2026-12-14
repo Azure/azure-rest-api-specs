@@ -88,6 +88,7 @@ interface LogicApps {
   /**
    * Creates or updates the artifacts for the logic app
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published deployWorkflowArtifacts operation returns HTTP 200 without a response body."
   @removed(Versions.v2026_01_01)
   @added(Versions.v2026_03_02_preview)
   @removed(Versions.v2026_07_01)

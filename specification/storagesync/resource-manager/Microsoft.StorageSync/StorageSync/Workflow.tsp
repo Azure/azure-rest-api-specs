@@ -62,6 +62,7 @@ interface Workflows {
   /**
    * Abort the given workflow.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Workflows_Abort POST response is HTTP 200 without a body."
   abort is ArmResourceActionSync<
     Workflow,
     void,

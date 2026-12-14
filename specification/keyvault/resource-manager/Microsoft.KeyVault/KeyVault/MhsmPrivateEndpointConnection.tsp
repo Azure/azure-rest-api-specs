@@ -66,6 +66,7 @@ interface MhsmPrivateEndpointConnections {
    * Updates the specified private endpoint connection associated with the managed hsm pool.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: Managed HSM private endpoint PUT returns Azure-AsyncOperation on 200 without an LRO extension."
   put is ArmResourceCreateOrReplaceSync<
     MhsmPrivateEndpointConnection,
     Response = ArmResourceUpdatedResponse<MhsmPrivateEndpointConnection> &

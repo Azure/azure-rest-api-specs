@@ -617,6 +617,21 @@ op sqlResourcesGetSqlRoleDefinitionCustomized(
   "csharp"
 );
 @@clientName(
+  DatabaseAccountGetProperties.perPartitionAutomaticFailoverEnabled,
+  "IsPerPartitionAutomaticFailoverEnabled",
+  "csharp"
+);
+@@clientName(
+  DatabaseAccountCreateUpdateProperties.perPartitionAutomaticFailoverEnabled,
+  "IsPerPartitionAutomaticFailoverEnabled",
+  "csharp"
+);
+@@clientName(
+  DatabaseAccountUpdateProperties.perPartitionAutomaticFailoverEnabled,
+  "IsPerPartitionAutomaticFailoverEnabled",
+  "csharp"
+);
+@@clientName(
   DatabaseAccounts.collectionListMetrics,
   "GetMetricsCollections",
   "csharp"

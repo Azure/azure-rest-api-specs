@@ -111,6 +111,7 @@ interface SiteSourceControls {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: App slot source control PATCH returns 202 without polling headers or an LRO extension."
   @summary("Updates the source control configuration of an app.")
   @patch(#{ implicitOptionality: false })
   updateSourceControlSlot is SiteSourceControlOps.CustomPatchSync<
@@ -216,6 +217,7 @@ interface SiteSourceControlOperationGroup {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: App source control PATCH returns 202 without polling headers or an LRO extension."
   @summary("Updates the source control configuration of an app.")
   @patch(#{ implicitOptionality: false })
   updateSourceControl is SiteSourceControlOperationGroupOps.CustomPatchSync<
