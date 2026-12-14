@@ -1228,7 +1228,6 @@ model AadPropertiesResource
 
   /** The geo-location where the resource lives */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "The legacy CRR wrapper includes an optional location field."
-  @visibility(Lifecycle.Read, Lifecycle.Create)
   location?: Azure.Core.azureLocation;
 
   /**
@@ -1470,7 +1469,6 @@ model JobResource is Azure.ResourceManager.ProxyResource<Job> {
 
   /** The geo-location where the resource lives */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "Optional location"
-  @visibility(Lifecycle.Read, Lifecycle.Create)
   location?: Azure.Core.azureLocation;
 
   /**
@@ -1629,7 +1627,6 @@ model CrrAccessTokenResource
 
   /** The geo-location where the resource lives */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "The legacy CRR wrapper includes an optional location field."
-  @visibility(Lifecycle.Read, Lifecycle.Create)
   location?: Azure.Core.azureLocation;
 
   /**
@@ -1765,7 +1762,6 @@ model ProtectedItemResource
 
   /** The geo-location where the resource lives */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "Optional location"
-  @visibility(Lifecycle.Read, Lifecycle.Create)
   location?: Azure.Core.azureLocation;
 
   /**
@@ -3340,7 +3336,6 @@ model CrrJobRequestResource
 
   /** The geo-location where the resource lives */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "The legacy CRR wrapper includes an optional location field."
-  @visibility(Lifecycle.Read, Lifecycle.Create)
   location?: Azure.Core.azureLocation;
 
   /**
@@ -3394,7 +3389,6 @@ model CrossRegionRestoreRequestResource
 
   /** The geo-location where the resource lives */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "The legacy CRR wrapper includes an optional location field."
-  @visibility(Lifecycle.Read, Lifecycle.Create)
   location?: Azure.Core.azureLocation;
 
   /**

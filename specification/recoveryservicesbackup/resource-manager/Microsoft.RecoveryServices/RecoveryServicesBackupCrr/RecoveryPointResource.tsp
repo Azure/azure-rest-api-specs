@@ -24,7 +24,6 @@ model RecoveryPointResource is ProxyResource<RecoveryPoint> {
 
   /** The geo-location where the resource lives */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "Optional location"
-  @visibility(Lifecycle.Read, Lifecycle.Create)
   location?: Azure.Core.azureLocation;
 
   /**
