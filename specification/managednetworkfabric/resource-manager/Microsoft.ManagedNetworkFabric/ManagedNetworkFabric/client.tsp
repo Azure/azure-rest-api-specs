@@ -1966,6 +1966,11 @@ scalar NetworkFabricTimeoutDuration extends duration;
   "csharp"
 );
 @@clientName(
+  RefreshConfigurationRequestProperties.generateBaseConfiguration,
+  "BaseConfigurationGenerationState",
+  "csharp"
+);
+@@clientName(
   UpgradeProfileProperties,
   "NetworkFabricDeviceUpgradeProfile",
   "csharp"
