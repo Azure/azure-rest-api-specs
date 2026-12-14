@@ -35,6 +35,7 @@ interface AzureWebCategories {
   /**
    * Gets the specified Azure Web Category.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("WebCategories")
   get is ArmResourceRead<
     AzureWebCategory,
@@ -53,6 +54,7 @@ interface AzureWebCategories {
   /**
    * Gets all the Azure Web Categories in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("WebCategories")
   listBySubscription is ArmResourceListByParent<
     AzureWebCategory,

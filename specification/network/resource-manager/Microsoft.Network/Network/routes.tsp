@@ -21,6 +21,7 @@ interface ApplicationGatewaysOperationGroup {
   /**
    * Lists all available server variables.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @tag("ApplicationGateways")
   @autoRoute
   @get
@@ -34,6 +35,7 @@ interface ApplicationGatewaysOperationGroup {
   /**
    * Lists all available request headers.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @tag("ApplicationGateways")
   @autoRoute
   @get
@@ -47,6 +49,7 @@ interface ApplicationGatewaysOperationGroup {
   /**
    * Lists all available response headers.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @tag("ApplicationGateways")
   @autoRoute
   @get
@@ -60,6 +63,7 @@ interface ApplicationGatewaysOperationGroup {
   /**
    * Lists all available web application firewall rule sets.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ApplicationGateways")
   @autoRoute
   @get
@@ -77,6 +81,7 @@ interface AvailableDelegationsOperationGroup {
   /**
    * Gets all of the available subnet delegations for this subscription in this region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
   @get
@@ -95,6 +100,7 @@ interface AvailableResourceGroupDelegationsOperationGroup {
   /**
    * Gets all of the available subnet delegations for this resource group in this region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
   @get
@@ -113,6 +119,7 @@ interface AvailableServiceAliasesOperationGroup {
   /**
    * Gets all available service aliases for this subscription in this region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
   @get
@@ -127,6 +134,7 @@ interface AvailableServiceAliasesOperationGroup {
   /**
    * Gets all available service aliases for this resource group in this region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
   @get
@@ -146,6 +154,7 @@ interface AzureFirewallFqdnTagsOperationGroup {
   /**
    * Gets all the Azure Firewall FQDN Tags in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AzureFirewallFqdnTags")
   @autoRoute
   @get
@@ -164,6 +173,7 @@ interface CheckDnsNameAvailability {
   /**
    * Checks whether a domain name in the cloudapp.azure.com zone is available for use.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("CheckDnsNameAvailability")
@@ -245,6 +255,8 @@ interface NetworkInterfacesOperationGroup {
   /**
    * Gets all network interfaces in a cloud service.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method NetworkInterfaces.listCloudServiceNetworkInterfaces; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkInterfaces")
   @autoRoute
   @get
@@ -263,6 +275,8 @@ interface PublicIPAddressesOperationGroup {
   /**
    * Gets information about all public IP addresses on a cloud service level.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method PublicIPAddresses.listCloudServicePublicIPAddresses; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @autoRoute
   @get
@@ -280,6 +294,7 @@ interface AvailableEndpointServicesOperationGroup {
   /**
    * List what values of endpoint services are available for use.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
   @get
@@ -299,6 +314,7 @@ interface ExpressRouteServiceProvidersOperationGroup {
   /**
    * Gets all the available express route service providers.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteServiceProviders")
   @autoRoute
   @list
@@ -319,6 +335,7 @@ interface LoadBalancersOperationGroup {
    * Swaps VIPs between two load balancers.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.Network.LoadBalancersOperationGroup.swapPublicIpAddresses and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("LoadBalancers")
   @post
   @action("setLoadBalancerFrontendPublicIpAddresses")
@@ -339,6 +356,7 @@ interface NetworkSecurityPerimeterAssociableResourceTypesOperationGroup {
   /**
    * Gets the list of resources that are onboarded with NSP. These resources can be associated with a network security perimeter
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterAssociableResourceTypes")
   @autoRoute
   @list
@@ -359,6 +377,7 @@ interface NetworkSecurityPerimeterOperationStatusesOperationGroup {
   /**
    * Gets the operation status for the given operation id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterOperationStatuses")
   @get
   @armResourceRead(CommonTypes.OperationStatusResult)
@@ -384,6 +403,7 @@ interface NetworkSecurityPerimeterServiceTagsOperationGroup {
   /**
    * Gets the list of service tags supported by NSP. These service tags can be used to create access rules in NSP.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterServiceTags")
   @autoRoute
   @list
@@ -403,6 +423,7 @@ interface AvailablePrivateEndpointTypesOperationGroup {
   /**
    * Returns all of the resource types that can be linked to a Private Endpoint in this subscription in this region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
   @get
@@ -416,6 +437,7 @@ interface AvailablePrivateEndpointTypesOperationGroup {
   /**
    * Returns all of the resource types that can be linked to a Private Endpoint in this subscription in this region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
   @get
@@ -435,6 +457,8 @@ interface PrivateLinkServicesOperationGroup {
   /**
    * Checks whether the subscription is visible to private link service.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method PrivateLinkServices.checkPrivateLinkServiceVisibility; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PrivateLinkServices")
   @autoRoute
   checkPrivateLinkServiceVisibility is ArmProviderActionAsync<
@@ -447,6 +471,8 @@ interface PrivateLinkServicesOperationGroup {
   /**
    * Checks whether the subscription is visible to private link service in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method PrivateLinkServices.checkPrivateLinkServiceVisibilityByResourceGroup; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PrivateLinkServices")
   @autoRoute
   @action("checkPrivateLinkServiceVisibility")
@@ -460,6 +486,8 @@ interface PrivateLinkServicesOperationGroup {
   /**
    * Returns all of the private link service ids that can be linked to a Private Endpoint with auto approved in this subscription in this region.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method PrivateLinkServices.listAutoApprovedPrivateLinkServices; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PrivateLinkServices")
   @autoRoute
   @list
@@ -474,6 +502,8 @@ interface PrivateLinkServicesOperationGroup {
   /**
    * Returns all of the private link service ids that can be linked to a Private Endpoint with auto approved in this subscription in this region.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method PrivateLinkServices.listAutoApprovedPrivateLinkServicesByResourceGroup; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PrivateLinkServices")
   @autoRoute
   @list
@@ -494,6 +524,7 @@ interface BgpServiceCommunitiesOperationGroup {
   /**
    * Gets all the available bgp service communities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("BgpServiceCommunities")
   @autoRoute
   @list
@@ -512,6 +543,7 @@ interface ServiceTagsOperationGroup {
   /**
    * Gets a list of service tag information resources.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @get
   @action("serviceTags")
@@ -529,6 +561,7 @@ interface ServiceTagInformationOperationGroup {
   /**
    * Gets a list of service tag information resources with pagination.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
   @get
@@ -562,6 +595,7 @@ interface UsagesOperationGroup {
   /**
    * List network usages for a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Usages")
   @autoRoute
   @list

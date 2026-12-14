@@ -35,6 +35,7 @@ interface ActionResponses {
   /**
    * Gets the action of alert rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Actions")
   get is Extension.Read<
     OperationalInsights,
@@ -47,6 +48,7 @@ interface ActionResponses {
    */
   // Customized resource creation, since request body isn't the resource itself
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.SecurityInsights.ActionResponses.createOrUpdate and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @put
   @tag("Actions")
@@ -64,6 +66,7 @@ interface ActionResponses {
   /**
    * Delete the action of alert rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Actions")
   delete is Extension.DeleteSync<
     OperationalInsights,
@@ -74,6 +77,7 @@ interface ActionResponses {
   /**
    * Gets all actions of alert rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Actions")
   listByAlertRule is Extension.ListByTarget<
     OperationalInsights,

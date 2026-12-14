@@ -16,6 +16,7 @@ interface PolicyTrackedResourcesOperationGroup {
    * Queries policy tracked resources under the management group.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyTrackedResourcesApi.PolicyTrackedResourcesOperationGroup.listQueryResultsForManagementGroup and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupName}/providers/Microsoft.PolicyInsights/policyTrackedResources/{policyTrackedResourcesResource}/queryResults")
   @list
   @post
@@ -60,6 +61,7 @@ interface PolicyTrackedResourcesOperationGroup {
   /**
    * Queries policy tracked resources under the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @autoRoute
   @list
   @action("queryResults")
@@ -96,6 +98,7 @@ interface PolicyTrackedResourcesOperationGroup {
   /**
    * Queries policy tracked resources under the resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @autoRoute
   @list
   @action("queryResults")
@@ -133,6 +136,7 @@ interface PolicyTrackedResourcesOperationGroup {
    * Queries policy tracked resources under the resource.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation PolicyTrackedResourcesApi.PolicyTrackedResourcesOperationGroup.listQueryResultsForResource and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/{+resourceId}/providers/Microsoft.PolicyInsights/policyTrackedResources/{policyTrackedResourcesResource}/queryResults")
   @list
   @post

@@ -4,6 +4,22 @@ The `eng` directory contains source code for automated tooling running on this r
 
 For context on this directory, see [Design guidelines for spec repos validation tooling] (Microsoft-internal).
 
+## Package feed verification
+
+[Package feed verification](pipelines/package-feed-verification.yml) runs on PRs
+targeting `main` and pushes to `main` when `pnpm-lock.yaml` changes. Its two
+independent matrix jobs fetch the locked packages from the public
+`azure-sdk-for-js` feed and `https://packagefeedproxy.microsoft.io/npm/`,
+respectively. Like SDK validation, the `azure-sdk-for-js` job authenticates with
+`npmAuthenticate` so Azure Artifacts can save new upstream versions. Each job
+uses a fresh pnpm store so cached packages cannot mask missing downloads. No
+dependency build scripts are run.
+
+Register the YAML as a pipeline in the **public** Azure DevOps project, alongside
+SDK validation. Its build identity needs permission to save upstream packages in
+the `azure-sdk-for-js` feed. The proxy job requires an agent with network access
+to PackageFeedProxy.
+
 ## Skill Eval Dashboard
 
 [Skill eval](pipelines/skill-eval.yml) reuses the common build, shard and summary
@@ -550,9 +566,8 @@ independent 100% gate. The two integration-only packages retain their standalone
 coverage-free commands. `typespec-migration-validation` has no Vitest project
 and participates only in the root build.
 
-The full test run requires PowerShell (`pwsh`). The conversion smoke test uses a
-self-contained Swagger fixture under `eng/tools/tsp-client-tests/test/fixtures/`.
-CI's sparse checkout only needs `.github`, `eng`, and `libs`, along with the root configuration
+The full test run requires PowerShell (`pwsh`). CI's sparse checkout only needs
+`.github`, `eng`, and `libs`, along with the root configuration
 files. The ARM resource-provider tests retain their existing behavior when
 `specification/` is absent. Resolve test fixture paths from `import.meta.dirname`,
 not the invocation working directory, to support both modes.

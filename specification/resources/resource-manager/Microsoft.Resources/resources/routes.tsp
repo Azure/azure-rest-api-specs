@@ -17,6 +17,7 @@ namespace Microsoft.Resources;
 interface ProvidersOperationGroup {
   /** Gets all resource providers for the tenant. */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Resources.ProvidersOperationGroup.listAtTenantScope and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Providers")
   @route("/providers")
   @list
@@ -33,6 +34,7 @@ interface ProvidersOperationGroup {
    * Unregisters a subscription from a resource provider.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.Resources.ProvidersOperationGroup.unregister and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Providers")
   @route("/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/unregister")
   @post
@@ -48,6 +50,7 @@ interface ProvidersOperationGroup {
    * Registers a management group with a resource provider. Use this operation to register a resource provider with resource types that can be deployed at the management group scope. It does not recursively register subscriptions within the management group. Instead, you must register subscriptions individually.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.Resources.ProvidersOperationGroup.registerAtManagementGroupScope and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Providers")
   @route("/providers/Microsoft.Management/managementGroups/{groupId}/providers/{resourceProviderNamespace}/register")
   @post
@@ -69,6 +72,7 @@ interface ProvidersOperationGroup {
    * Get the provider permissions.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Resources.ProvidersOperationGroup.providerPermissions and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Providers")
   @route("/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/providerPermissions")
   @get
@@ -84,6 +88,7 @@ interface ProvidersOperationGroup {
    * Registers a subscription with a resource provider.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.Resources.ProvidersOperationGroup.register and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Providers")
   @route("/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/register")
   @post
@@ -102,6 +107,7 @@ interface ProvidersOperationGroup {
   /**
    * Gets all resource providers for a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "non-standard operations"
@@ -124,6 +130,7 @@ interface ProvidersOperationGroup {
   /**
    * Gets the specified resource provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "non-standard operations"
@@ -152,6 +159,7 @@ interface ProvidersOperationGroup {
    * Gets the specified resource provider at the tenant level.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Resources.ProvidersOperationGroup.getAtTenantScope and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Providers")
   @route("/providers/{resourceProviderNamespace}")
   @get
@@ -178,6 +186,7 @@ interface ProviderResourceTypesOperationGroup {
    * List the resource types for a specified resource provider.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Resources.ProviderResourceTypesOperationGroup.list and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Providers")
   @route("/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/resourceTypes")
   @get
@@ -201,6 +210,7 @@ interface ResourcesOperationGroup {
    * Get all the resources in a subscription.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Resources.ResourcesOperationGroup.list and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Resources")
   @route("/subscriptions/{subscriptionId}/resources")
   @get
@@ -228,6 +238,7 @@ interface TagsOperationGroup {
   /**
    * This operation allows deleting a value from the list of predefined values for an existing predefined tag name. The value being deleted must not be in use as a tag value for the given tag name for any resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "non-standard operations"
@@ -256,6 +267,7 @@ interface TagsOperationGroup {
   /**
    * This operation allows adding a value to the list of predefined values for an existing predefined tag name. A tag value can have a maximum of 256 characters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "non-standard operations"
@@ -288,6 +300,7 @@ interface TagsOperationGroup {
   /**
    * This operation allows adding a name to the list of predefined tag names for the given subscription. A tag name can have a maximum of 512 characters and is case-insensitive. Tag names cannot have the following prefixes which are reserved for Azure use: 'microsoft', 'azure', 'windows'.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "non-standard operations"
@@ -314,6 +327,7 @@ interface TagsOperationGroup {
   /**
    * This operation allows deleting a name from the list of predefined tag names for the given subscription. The name being deleted must not be in use as a tag name for any resource. All predefined values for the given name must have already been deleted.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "non-standard operations"
@@ -336,6 +350,7 @@ interface TagsOperationGroup {
   /**
    * This operation performs a union of predefined tags, resource tags, resource group tags and subscription tags, and returns a summary of usage for each tag name and value under the given subscription. In case of a large number of tags, this operation may return a previously cached result.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "non-standard operations"

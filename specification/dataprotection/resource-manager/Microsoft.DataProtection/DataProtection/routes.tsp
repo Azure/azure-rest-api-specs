@@ -19,6 +19,7 @@ interface BackupVaultsOperationGroup {
    * API to check for resource name availability
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.DataProtection.BackupVaultsOperationGroup.checkNameAvailability and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("API to check for resource name availability")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/checkNameAvailability")
   @post
@@ -41,6 +42,7 @@ interface OperationResultOperationGroup {
   /**
    * Gets the operation result for a resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -80,6 +82,7 @@ interface OperationStatusOperationGroup {
    * Gets the operation status for a resource.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.DataProtection.OperationStatusOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Gets the operation status for a resource.")
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.DataProtection/locations/{location}/operationStatus/{operationId}")
   @get
@@ -100,6 +103,7 @@ interface OperationStatusResourceGroupContextOperationGroup {
    * Gets the operation status for an operation over a ResourceGroup's context.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.DataProtection.OperationStatusResourceGroupContextOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Gets the operation status for an operation over a ResourceGroup's context.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/operationStatus/{operationId}")
   @get
@@ -119,6 +123,7 @@ interface DataProtectionOperationGroup {
   /**
    * Validates if a feature is supported
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Validates if a feature is supported")
   @autoRoute
   checkFeatureSupport is ArmProviderActionSync<
@@ -183,6 +188,7 @@ interface FetchSecondaryRecoveryPointsOperationGroup {
    * Returns a list of Secondary Recovery Points for a DataSource in a vault, that can be used for Cross Region Restore.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.DataProtection.FetchSecondaryRecoveryPointsOperationGroup.list and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/fetchSecondaryRecoveryPoints")
   @post
   @list
@@ -220,6 +226,7 @@ interface FetchCrossRegionRestoreJobOperationGroup {
    * Fetches the Cross Region Restore Job
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.DataProtection.FetchCrossRegionRestoreJobOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/fetchCrossRegionRestoreJob")
   @post
   get(
@@ -242,6 +249,7 @@ interface FetchCrossRegionRestoreJobsOperationGroup {
    * Fetches list of Cross Region Restore job belonging to the vault
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.DataProtection.FetchCrossRegionRestoreJobsOperationGroup.list and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/fetchCrossRegionRestoreJobs")
   @post
   @list
@@ -272,6 +280,7 @@ interface BackupInstancesExtensionRoutingOperationGroup {
    * Gets a list of backup instances associated with a tracked resource
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.DataProtection.BackupInstancesExtensionRoutingOperationGroup.list and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @route("/{+resourceId}/providers/Microsoft.DataProtection/backupInstances")
   @get
   @list

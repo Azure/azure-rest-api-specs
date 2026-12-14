@@ -18,6 +18,7 @@ interface ServicesOperationGroup {
   /**
    * Check if a service instance name is available.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @tag("Proxy")
   @autoRoute
   checkNameAvailability is ArmProviderActionSync<
@@ -34,6 +35,7 @@ interface OperationResultsOperationGroup {
    * Get the operation result for a long running operation.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.HealthcareApis.OperationResultsOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @tag("Proxy")
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.HealthcareApis/locations/{locationName}/operationresults/{operationResultId}")
   @get

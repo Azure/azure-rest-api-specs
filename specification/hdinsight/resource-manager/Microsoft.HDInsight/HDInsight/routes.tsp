@@ -19,6 +19,7 @@ interface LocationsOperationGroup {
   /**
    * Gets the capabilities for the specified location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @get
   @action("capabilities")
@@ -31,6 +32,7 @@ interface LocationsOperationGroup {
   /**
    * Lists the usages for the specified location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @get
   @action("usages")
@@ -43,6 +45,7 @@ interface LocationsOperationGroup {
   /**
    * Lists the billingSpecs for the specified subscription and location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @get
   @action("billingSpecs")
@@ -56,6 +59,7 @@ interface LocationsOperationGroup {
    * Get the async operation status.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.HDInsight.LocationsOperationGroup.getAzureAsyncOperationStatus and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.HDInsight/locations/{location}/azureasyncoperations/{operationId}")
   @get
   getAzureAsyncOperationStatus(
@@ -73,6 +77,7 @@ interface LocationsOperationGroup {
   /**
    * Check the cluster name is available or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   checkNameAvailability is ArmProviderActionSync<
     Request = NameAvailabilityCheckRequestParameters,
@@ -84,6 +89,7 @@ interface LocationsOperationGroup {
   /**
    * Validate the cluster create request spec is valid or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @action("validateCreateRequest")
   validateClusterCreateRequest is ArmProviderActionSync<
@@ -100,6 +106,7 @@ interface Configurations {
   /**
    * Gets all configuration information for an HDI cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @action("configurations")
   list is ArmResourceActionSync<
     Cluster,
@@ -112,6 +119,7 @@ interface Configurations {
    * Configures the HTTP settings on the specified cluster. This API is deprecated, please use UpdateGatewaySettings in cluster endpoint instead.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.HDInsight.Configurations.update and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #deprecated "This API is deprecated, please use UpdateGatewaySettings in cluster endpoint instead."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-model-request-body" "Back compat: Existing update retains its request-body shape; preserve wire compatibility."
@@ -135,6 +143,7 @@ interface Configurations {
   /**
    * The configuration object for the specified cluster. This API is not recommended and might be removed in the future. Please consider using List configurations API instead.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<
     Cluster,
     Response = ArmResponse<ClusterConfiguration>,
@@ -157,6 +166,7 @@ interface Extensions {
    * Enables the Operations Management Suite (OMS) on the HDInsight cluster.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.HDInsight.Extensions.enableMonitoring and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: cluster monitoring uses the existing extensions/clustermonitoring PUT path."
@@ -173,6 +183,7 @@ interface Extensions {
   /**
    * Gets the status of Operations Management Suite (OMS) on the HDInsight cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @get
   @action("extensions/clustermonitoring")
   getMonitoringStatus is ArmResourceActionSync<
@@ -186,6 +197,7 @@ interface Extensions {
    * Disables the Operations Management Suite (OMS) on the HDInsight cluster.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.HDInsight.Extensions.disableMonitoring and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @delete
   @action("extensions/clustermonitoring")
   disableMonitoring is ArmResourceActionAsyncBase<
@@ -200,6 +212,7 @@ interface Extensions {
    * Enables the Azure Monitor on the HDInsight cluster.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.HDInsight.Extensions.enableAzureMonitor and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: Azure Monitor uses the existing extensions/azureMonitor PUT path."
@@ -216,6 +229,7 @@ interface Extensions {
   /**
    * Gets the status of Azure Monitor on the HDInsight cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @get
   @action("extensions/azureMonitor")
   getAzureMonitorStatus is ArmResourceActionSync<
@@ -229,6 +243,7 @@ interface Extensions {
    * Disables the Azure Monitor on the HDInsight cluster.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.HDInsight.Extensions.disableAzureMonitor and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @delete
   @action("extensions/azureMonitor")
   disableAzureMonitor is ArmResourceActionAsyncBase<
@@ -243,6 +258,7 @@ interface Extensions {
    * Enables the Azure Monitor Agent on the HDInsight cluster.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.HDInsight.Extensions.enableAzureMonitorAgent and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: Azure Monitor Agent uses the existing extensions/azureMonitorAgent PUT path."
@@ -259,6 +275,7 @@ interface Extensions {
   /**
    * Gets the status of Azure Monitor Agent on the HDInsight cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @get
   @action("extensions/azureMonitorAgent")
   getAzureMonitorAgentStatus is ArmResourceActionSync<
@@ -272,6 +289,7 @@ interface Extensions {
    * Disables the Azure Monitor Agent on the HDInsight cluster.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.HDInsight.Extensions.disableAzureMonitorAgent and its existing wire contract while ARM operation registration is migrated."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @delete
   @action("extensions/azureMonitorAgent")
   disableAzureMonitorAgent is ArmResourceActionAsyncBase<
@@ -285,6 +303,7 @@ interface Extensions {
   /**
    * Creates an HDInsight cluster extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   create is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<
@@ -306,6 +325,7 @@ interface Extensions {
   /**
    * Gets the extension properties for the specified HDInsight cluster extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<
     Cluster,
     Response = ArmResponse<ClusterMonitoringResponse>,
@@ -324,6 +344,7 @@ interface Extensions {
   /**
    * Deletes the specified extension for HDInsight cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     Cluster,
@@ -346,6 +367,7 @@ interface Extensions {
   /**
    * Gets the async operation status.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getAzureAsyncOperationStatus is ArmResourceRead<
     Cluster,
     Response = ArmResponse<AsyncOperationResult>,
@@ -375,6 +397,7 @@ interface ScriptActions {
   /**
    * Deletes a specified persisted script action of the cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("ScriptActions")
   delete is ArmResourceDeleteSync<
     Cluster,
@@ -393,6 +416,7 @@ interface ScriptActions {
   /**
    * Lists all the persisted script actions for the specified cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @list
   @get
   @action("scriptActions")
@@ -407,6 +431,7 @@ interface ScriptActions {
   /**
    * Gets the async operation status of execution operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("ScriptActions")
   getExecutionAsyncOperationStatus is ArmResourceRead<
     Cluster,
@@ -426,6 +451,7 @@ interface ScriptActions {
   /**
    * Gets the script execution detail for the given script execution ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("ScriptExecutionHistory")
   getExecutionDetail is ArmResourceRead<
     Cluster,
@@ -448,6 +474,7 @@ interface ScriptExecutionHistory {
   /**
    * Lists all scripts' execution history for the specified cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @list
   @get
   @action("scriptExecutionHistory")
@@ -462,6 +489,7 @@ interface ScriptExecutionHistory {
   /**
    * Promotes the specified ad-hoc script execution to a persisted script.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published ScriptExecutionHistory_Promote POST response is HTTP 200 without a body."
   @tag("Promote")
   promote is ArmResourceActionSync<
@@ -486,6 +514,7 @@ interface VirtualMachines {
   /**
    * Lists the HDInsight clusters hosts
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listHosts is ArmResourceActionSync<
     Cluster,
     void,
@@ -496,6 +525,7 @@ interface VirtualMachines {
   /**
    * Restarts the specified HDInsight cluster hosts.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-model-request-body" "Back compat: Existing restartHosts retains its request-body shape; preserve wire compatibility."
   restartHosts is ArmResourceActionAsyncBase<
     Cluster,
@@ -508,6 +538,7 @@ interface VirtualMachines {
   /**
    * Gets the async operation status.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @get
   getAsyncOperationStatus is ArmResourceRead<
     Cluster,

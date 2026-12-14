@@ -26,6 +26,7 @@ interface AsyncOperations {
 
 interface RegistryManagementNonWorkspace {
   /** Get registry discovery information. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method RegistryManagementNonWorkspace.getRegistryManagementNonWorkspace; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Existing non-standard API."
   @route("/registrymanagement/v1.0/registries/{registryName}/discovery")
   @get
