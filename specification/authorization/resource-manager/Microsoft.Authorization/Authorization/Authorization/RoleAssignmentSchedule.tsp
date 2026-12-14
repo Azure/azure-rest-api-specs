@@ -32,6 +32,7 @@ interface RoleAssignmentSchedules {
   /**
    * Get the specified role assignment schedule for a resource scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("roleAssignmentSchedules")
   get is Extension.Read<
     Extension.ScopeParameter,
@@ -42,6 +43,7 @@ interface RoleAssignmentSchedules {
   /**
    * Gets role assignment schedules for a resource scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("roleAssignmentSchedules")
   listForScope is Extension.ListByTarget<
     Extension.ScopeParameter,

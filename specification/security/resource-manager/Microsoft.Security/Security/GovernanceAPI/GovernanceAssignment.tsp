@@ -81,6 +81,7 @@ interface GovernanceAssignments {
   /**
    * Get a specific governanceAssignment for the requested scope by AssignmentKey
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is GovernanceAssignmentsOps.Read<
     GovernanceAssignment,
     ErrorType = CloudError
@@ -89,6 +90,7 @@ interface GovernanceAssignments {
   /**
    * Creates or updates a governance assignment on the given subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is GovernanceAssignmentsOps.CreateOrUpdateSync<
     GovernanceAssignment,
     ErrorType = CloudError
@@ -97,6 +99,7 @@ interface GovernanceAssignments {
   /**
    * Delete a GovernanceAssignment over a given scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is GovernanceAssignmentsOps.DeleteSync<
     GovernanceAssignment,
     ErrorType = CloudError
@@ -105,6 +108,7 @@ interface GovernanceAssignments {
   /**
    * Get governance assignments on all of your resources inside a scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is GovernanceAssignmentsOps.List<
     GovernanceAssignment,
     Response = ArmResponse<GovernanceAssignmentsList>,

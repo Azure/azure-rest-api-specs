@@ -7729,6 +7729,7 @@ model DistributedAvailabilityGroupProperties {
   /**
    * Name of the distributed availability group
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only availability group name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   distributedAvailabilityGroupName?: string;
 
@@ -12343,18 +12344,21 @@ model SensitivityLabelProperties {
   /**
    * The schema name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only schema name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   schemaName?: string;
 
   /**
    * The table name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only table name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   tableName?: string;
 
   /**
    * The column name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only column name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   columnName?: string;
 
@@ -15460,6 +15464,7 @@ model ServerTrustCertificateProperties {
   /**
    * The certificate name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only certificate name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   certificateName?: string;
 }
@@ -16213,11 +16218,13 @@ model SyncMemberProperties {
   /**
    * Server name of the member database in the sync member
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published request identifies the member server in the body separately from the sync group server in the path."
   serverName?: string;
 
   /**
    * Database name of the member database in the sync member.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published request identifies the member database in the body separately from the sync group database in the path."
   databaseName?: string;
 
   /**

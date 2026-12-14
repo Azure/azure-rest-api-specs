@@ -18,6 +18,7 @@ interface AvailableSkusOperationGroup {
   /**
    * List all the available Skus and information related to them.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("List all the available Skus and information related to them.")
   @autoRoute
   @get

@@ -66,12 +66,14 @@ interface DaprComponentResiliencyPolicies {
   /**
    * Gets the details of a resiliency policy for a Dapr component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get a Dapr component resiliency policy.")
   get is DaprComponentResiliencyPolicyOps.Read<DaprComponentResiliencyPolicy>;
 
   /**
    * Creates or updates a resiliency policy for a Dapr component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Creates or updates a Dapr component resiliency policy.")
   createOrUpdate is DaprComponentResiliencyPolicyOps.CreateOrUpdateAsync<
     DaprComponentResiliencyPolicy,
@@ -85,12 +87,14 @@ interface DaprComponentResiliencyPolicies {
   /**
    * Delete a resiliency policy for a Dapr component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Delete a Dapr component resiliency policy.")
   delete is DaprComponentResiliencyPolicyOps.DeleteSync<DaprComponentResiliencyPolicy>;
 
   /**
    * Lists the resiliency policies configured for a Dapr component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the resiliency policies for a Dapr component.")
   list is DaprComponentResiliencyPolicyOps.List<
     DaprComponentResiliencyPolicy,
