@@ -19,6 +19,7 @@ interface AlertRuleIncidentsOperationGroup {
   /**
    * Gets an incident associated to an alert rule
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: this published Monitor operation uses the resourcegroups path segment."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -47,6 +48,7 @@ interface AlertRuleIncidentsOperationGroup {
   /**
    * Gets a list of incidents associated to an alert rule
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: this published Monitor operation uses the resourcegroups path segment."
   @autoRoute
   @get
   @action("incidents")
