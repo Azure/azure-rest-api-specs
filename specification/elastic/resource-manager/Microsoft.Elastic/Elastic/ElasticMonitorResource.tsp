@@ -105,7 +105,7 @@ interface ElasticMonitorResources {
        * Indicates whether to perform a soft delete. When set to true, the Azure resource (Liftr integration) only is deleted and not the Partner Cloud resource. When set to false (default), the resource is permanently deleted from both Azure and the Partner Cloud.
        */
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing monitor DELETE requests use softDelete to retain the partner cloud resource when deleting the Azure integration."
-      @added(Versions.v2026_03_15_preview)
+      @added(Versions.v2026_11_01_preview)
       @query("softDelete")
       softDelete?: boolean = false;
     },
@@ -456,6 +456,33 @@ interface ElasticMonitorResources {
     ResubscribeProperties,
     ElasticMonitorResource,
     OptionalRequestBody = true
+  >;
+
+  /**
+   * Get the Marketplace SaaS resource currently linked to the monitor's Elastic organization.
+   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "The latestLinkedSaaS endpoint returns the Elastic provider's existing error payload, ResourceProviderDefaultErrorResponse."
+  @added(Versions.v2026_11_01_preview)
+  @action("latestLinkedSaaS")
+  latestLinkedSaaS is ArmResourceActionSync<
+    ElasticMonitorResource,
+    void,
+    ArmResponse<LatestLinkedSaasResponse>,
+    Error = ResourceProviderDefaultErrorResponse
+  >;
+
+  /**
+   * Replace the Marketplace SaaS resource linked to the monitor's Elastic organization.
+   */
+  @added(Versions.v2026_11_01_preview)
+  @action("linkSaaS")
+  @Azure.Core.useFinalStateVia("azure-async-operation")
+  linkSaaS is ArmResourceActionAsync<
+    ElasticMonitorResource,
+    LinkSaasRequest,
+    ArmResponse<ElasticMonitorResource>,
+    LroHeaders = ArmCombinedLroHeaders<FinalResult = ElasticMonitorResource> &
+      Azure.Core.Foundations.RetryAfterHeader
   >;
 }
 
