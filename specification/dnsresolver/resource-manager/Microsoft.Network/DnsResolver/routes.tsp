@@ -32,6 +32,7 @@ interface DnsResolversOperationGroup {
   /**
    * Lists DNS resolver resource IDs linked to a virtual network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @action("listDnsResolvers")
   @list
@@ -56,6 +57,7 @@ interface DnsForwardingRulesetsOperationGroup {
   /**
    * Lists DNS forwarding ruleset resource IDs attached to a virtual network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @action("listDnsForwardingRulesets")
   @list
