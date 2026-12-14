@@ -32,23 +32,28 @@ export async function buildMitigationReport({
     ...context.repo,
     pull_number: result.prNumber,
   });
-  if (pull.head.sha !== result.headSha) {
+  if (
+    pull.head.sha !== result.headSha &&
+    !(result.suppression?.status === "success" && pull.head.sha === result.suppression.commitSha)
+  ) {
     const staleMessage = `Mitigation result for ${result.headSha} is stale; current PR head is ${pull.head.sha}.`;
     core.warning(staleMessage);
     return { report: `⚠️ ${staleMessage}`, result };
   }
   const projectMitigations = result.projects.flatMap((project) => {
-    const changes: string[][] = project.breakingChanges.map((change) => [
-      change.isResolved ? "✔️" : "❌",
-      `[${escapeMarkdown(change.id)}](${workflowSummaryUrl}#breaking-change-${escapeMarkdown(change.id)}-${MarkdownHeadingId.Mitigation} "How to Suppress")`,
-      escapeMarkdown(change.breakingChange),
-      change.resolutionStrategy === "suppression"
-        ? `Suppression selected: ${escapeMarkdown(change.resolutionReason ?? "SDK-owner review required")}`
-        : change.suggestedFix
-          ? escapeMarkdown(change.suggestedFix)
-          : "",
-      change.typespecChangesSummary?.[0] ? escapeMarkdown(change.typespecChangesSummary[0]) : "",
-    ]);
+    const changes: string[][] = project.breakingChanges
+      .filter((change) => change.status !== "suppressed")
+      .map((change) => [
+        change.isResolved ? "✔️" : "❌",
+        `[${escapeMarkdown(change.id)}](${workflowSummaryUrl}#breaking-change-${escapeMarkdown(change.id)}-${MarkdownHeadingId.Mitigation} "How to Suppress")`,
+        escapeMarkdown(change.breakingChange),
+        change.resolutionStrategy === "suppression"
+          ? `Suppression selected: ${escapeMarkdown(change.resolutionReason ?? "SDK-owner review required")}`
+          : change.suggestedFix
+            ? escapeMarkdown(change.suggestedFix)
+            : "",
+        change.typespecChangesSummary?.[0] ? escapeMarkdown(change.typespecChangesSummary[0]) : "",
+      ]);
     return [
       `**TypeSpec project:** ${project.typespecProject}`,
       "",
@@ -68,6 +73,23 @@ export async function buildMitigationReport({
         : "None",
       "",
     ];
+  });
+
+  const projectSuppressions = result.projects.flatMap((project) => {
+    const changes = project.breakingChanges
+      .filter((change) => change.status === "suppressed")
+      .map((change) => [
+        "Suppressed",
+        escapeMarkdown(change.id),
+        escapeMarkdown(change.breakingChange),
+      ]);
+    return changes.length > 0
+      ? [
+          `**TypeSpec project:** ${project.typespecProject}`,
+          `**SDK package:** ${project.sdkPackage}`,
+          table([["Status", "ID", "Breaking change"], ...changes]),
+        ]
+      : [];
   });
 
   const sdkBreakingChangeMitigationSection = section(
@@ -91,6 +113,14 @@ export async function buildMitigationReport({
       `${renderMarkdownDoc(sdkBreakingChangeMitigationSection, 2)}`,
       "",
       renderMarkdownDoc(projectSection, 3),
+      renderMarkdownDoc(
+        section(
+          "Suppressed Breaking Changes",
+          projectSuppressions.length > 0 ? projectSuppressions.join("\n\n") : "None",
+        ),
+        3,
+      ),
+      "",
       renderMarkdownDoc(customizedCodeSection, 3),
       "",
       `[View customization code in the workflow summary](${workflowSummaryUrl})`,

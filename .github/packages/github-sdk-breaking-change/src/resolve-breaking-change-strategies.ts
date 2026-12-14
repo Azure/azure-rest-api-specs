@@ -6,7 +6,7 @@ import type { GitHubScriptArgs } from "@azure-tools/github-core/github";
 import { execFile } from "@azure-tools/specs-shared/exec";
 import { isSafeRelativePosixPath, SdkName } from "@azure-tools/specs-shared/sdk-types";
 import { escapeMarkdown } from "@azure-tools/specs-shared/markdown";
-import { AnalysisResultSchema } from "./types.ts";
+import { AnalysisResultSchema, MitigationResultSchema, type MitigationResult } from "./types.ts";
 
 const DecisionsSchema = z.array(
   z.object({
@@ -138,15 +138,17 @@ const SuppressionsSchema = z
   })
   .passthrough();
 
-export async function commitBreakingChangeSuppressions({
+export async function SuppressBreakingChanges({
   github,
   context,
   core,
   analysisResultPath,
   strategyResultPath,
+  mitigationResultPath,
 }: GitHubScriptArgs & {
   analysisResultPath: string;
   strategyResultPath: string;
+  mitigationResultPath?: string;
 }): Promise<void> {
   const original = AnalysisResultSchema.parse(
     JSON.parse(await readFile(analysisResultPath, "utf8")),
@@ -163,114 +165,162 @@ export async function commitBreakingChangeSuppressions({
   ) {
     throw new Error("Resolution strategies do not match the upstream analysis.");
   }
-  const sdkRepository = SdkName[original.sdkLanguage as keyof typeof SdkName];
-  if (!sdkRepository) {
-    throw new Error(`Unsupported SDK language: ${original.sdkLanguage}`);
-  }
-  const { data: pull } = await github.rest.pulls.get({
-    ...context.repo,
-    pull_number: original.prNumber,
-  });
+  const result = mitigationResultPath
+    ? MitigationResultSchema.parse(JSON.parse(await readFile(mitigationResultPath, "utf8")))
+    : undefined;
   if (
-    pull.state !== "open" ||
-    pull.head.repo?.full_name !== `${context.repo.owner}/${context.repo.repo}` ||
-    pull.head.sha !== original.headSha
+    result &&
+    (result.prNumber !== original.prNumber ||
+      result.headSha !== original.headSha ||
+      result.sdkLanguage !== original.sdkLanguage)
   ) {
-    core.warning(
-      "Suppressions were not committed: PR is closed, forked, or no longer at the analyzed head.",
-    );
-    return;
+    throw new Error("Mitigation result does not match the upstream analysis.");
   }
-  const tree: { path: string; mode: "100644"; type: "blob"; content: string }[] = [];
-  for (const project of original.projects.filter((item) => item.analysisStatus === "success")) {
-    const selected = project.breakingChanges.filter((change) =>
-      strategy.projects.some(
-        (item) =>
-          item.typespecProject === project.typespecProject &&
-          item.breakingChanges.some(
-            (candidate) =>
-              candidate.id === change.id &&
-              candidate.resolutionStrategy === "suppression" &&
-              candidate.resolutionReason,
-          ),
-      ),
-    );
-    if (selected.length === 0) continue;
-    const projectPath = project.typespecProject;
-    if (!projectPath.startsWith("specification/") || !isSafeRelativePosixPath(projectPath)) {
-      throw new Error(`Invalid suppression project path: ${projectPath}`);
-    }
-    const path = `${projectPath}/sdk-suppressions.yaml`;
-    let existing = "suppressions: {}\n";
-    try {
-      const { data } = await github.rest.repos.getContent({
-        ...context.repo,
-        path,
-        ref: original.headSha,
-      });
-      if (Array.isArray(data) || data.type !== "file" || data.encoding !== "base64") {
-        throw new Error(`Invalid suppression file: ${path}`);
-      }
-      existing = Buffer.from(data.content, "base64").toString("utf8");
-    } catch (error) {
-      if (!(error && typeof error === "object" && "status" in error && error.status === 404))
-        throw error;
-    }
-    const document = parseDocument(existing);
-    if (document.errors.length > 0) throw new Error(`Invalid suppression YAML: ${path}`);
-    const suppressions = SuppressionsSchema.parse(document.toJS());
-    const packages = suppressions.suppressions[sdkRepository] ?? [];
-    let sdkPackage = packages.find((item) => item.package === project.sdkPackage);
-    if (!sdkPackage) {
-      sdkPackage = { package: project.sdkPackage, "breaking-changes": [] };
-      packages.push(sdkPackage);
-    }
-    let changed = false;
-    for (const change of selected) {
-      for (const entry of change.originBreaks) {
-        if (
-          !packages.some(
-            (item) =>
-              item.package === project.sdkPackage && item["breaking-changes"].includes(entry),
-          )
-        ) {
-          sdkPackage["breaking-changes"].push(entry);
-          changed = true;
+  const suppressedChanges = new Set<string>();
+  const saveResult = async (suppression: NonNullable<MitigationResult["suppression"]>) => {
+    if (!result || !mitigationResultPath) return;
+    result.suppression = suppression;
+    if (suppression.status === "success") {
+      for (const project of result.projects) {
+        for (const change of project.breakingChanges) {
+          if (suppressedChanges.has(JSON.stringify([project.typespecProject, change.id]))) {
+            change.status = "suppressed";
+            if (suppression.commitSha) {
+              change.resolutionCommitSha = suppression.commitSha;
+            }
+          }
         }
       }
     }
-    if (changed) {
-      document.setIn(["suppressions", sdkRepository], packages);
-      tree.push({ path, mode: "100644", type: "blob", content: document.toString() });
+    await writeFile(
+      mitigationResultPath,
+      `${JSON.stringify(MitigationResultSchema.parse(result), null, 2)}\n`,
+    );
+  };
+  try {
+    const sdkRepository = SdkName[original.sdkLanguage as keyof typeof SdkName];
+    if (!sdkRepository) {
+      throw new Error(`Unsupported SDK language: ${original.sdkLanguage}`);
     }
-  }
-  if (tree.length === 0) return;
-  const { data: parent } = await github.request(
-    "GET /repos/{owner}/{repo}/git/commits/{commit_sha}",
-    {
+    const { data: pull } = await github.rest.pulls.get({
       ...context.repo,
-      commit_sha: original.headSha,
-    },
-  );
-  const { data: nextTree } = await github.request("POST /repos/{owner}/{repo}/git/trees", {
-    ...context.repo,
-    base_tree: parent.tree.sha,
-    tree,
-  });
-  const { data: commit } = await github.request("POST /repos/{owner}/{repo}/git/commits", {
-    ...context.repo,
-    message: `Suppress accepted ${original.sdkLanguage} SDK breaking changes`,
-    tree: nextTree.sha,
-    parents: [original.headSha],
-  });
-  await github.request("PATCH /repos/{owner}/{repo}/git/refs/{ref}", {
-    ...context.repo,
-    ref: `heads/${pull.head.ref}`,
-    sha: commit.sha,
-    force: false,
-  });
-  core.setOutput("suppression-commit", commit.sha);
-  await core.summary
-    .addRaw(`\nSuppression commit: ${commit.sha}. SDK-owner review is still required.\n`)
-    .write();
+      pull_number: original.prNumber,
+    });
+    if (
+      pull.state !== "open" ||
+      pull.head.repo?.full_name !== `${context.repo.owner}/${context.repo.repo}` ||
+      pull.head.sha !== original.headSha
+    ) {
+      core.warning(
+        "Suppressions were not committed: PR is closed, forked, or no longer at the analyzed head.",
+      );
+      await saveResult({ status: "skipped" });
+      return;
+    }
+    const tree: { path: string; mode: "100644"; type: "blob"; content: string }[] = [];
+    for (const project of original.projects.filter((item) => item.analysisStatus === "success")) {
+      const selected = project.breakingChanges.filter((change) =>
+        strategy.projects.some(
+          (item) =>
+            item.typespecProject === project.typespecProject &&
+            item.breakingChanges.some(
+              (candidate) =>
+                candidate.id === change.id &&
+                candidate.resolutionStrategy === "suppression" &&
+                candidate.resolutionReason,
+            ),
+        ),
+      );
+      if (selected.length === 0) continue;
+      for (const change of selected) {
+        suppressedChanges.add(JSON.stringify([project.typespecProject, change.id]));
+      }
+      const projectPath = project.typespecProject;
+      if (!projectPath.startsWith("specification/") || !isSafeRelativePosixPath(projectPath)) {
+        throw new Error(`Invalid suppression project path: ${projectPath}`);
+      }
+      const path = `${projectPath}/sdk-suppressions.yaml`;
+      let existing = "suppressions: {}\n";
+      try {
+        const { data } = await github.rest.repos.getContent({
+          ...context.repo,
+          path,
+          ref: original.headSha,
+        });
+        if (Array.isArray(data) || data.type !== "file" || data.encoding !== "base64") {
+          throw new Error(`Invalid suppression file: ${path}`);
+        }
+        existing = Buffer.from(data.content, "base64").toString("utf8");
+      } catch (error) {
+        if (!(error && typeof error === "object" && "status" in error && error.status === 404))
+          throw error;
+      }
+      const document = parseDocument(existing);
+      if (document.errors.length > 0) throw new Error(`Invalid suppression YAML: ${path}`);
+      const suppressions = SuppressionsSchema.parse(document.toJS());
+      const packages = suppressions.suppressions[sdkRepository] ?? [];
+      let sdkPackage = packages.find((item) => item.package === project.sdkPackage);
+      if (!sdkPackage) {
+        sdkPackage = { package: project.sdkPackage, "breaking-changes": [] };
+        packages.push(sdkPackage);
+      }
+      let changed = false;
+      for (const change of selected) {
+        for (const entry of change.originBreaks) {
+          if (
+            !packages.some(
+              (item) =>
+                item.package === project.sdkPackage && item["breaking-changes"].includes(entry),
+            )
+          ) {
+            sdkPackage["breaking-changes"].push(entry);
+            changed = true;
+          }
+        }
+      }
+      if (changed) {
+        document.setIn(["suppressions", sdkRepository], packages);
+        tree.push({ path, mode: "100644", type: "blob", content: document.toString() });
+      }
+    }
+    if (tree.length === 0) {
+      await saveResult({ status: "success" });
+      return;
+    }
+    const { data: parent } = await github.request(
+      "GET /repos/{owner}/{repo}/git/commits/{commit_sha}",
+      {
+        ...context.repo,
+        commit_sha: original.headSha,
+      },
+    );
+    const { data: nextTree } = await github.request("POST /repos/{owner}/{repo}/git/trees", {
+      ...context.repo,
+      base_tree: parent.tree.sha,
+      tree,
+    });
+    const { data: commit } = await github.request("POST /repos/{owner}/{repo}/git/commits", {
+      ...context.repo,
+      message: `Suppress accepted ${original.sdkLanguage} SDK breaking changes`,
+      tree: nextTree.sha,
+      parents: [original.headSha],
+    });
+    await github.request("PATCH /repos/{owner}/{repo}/git/refs/{ref}", {
+      ...context.repo,
+      ref: `heads/${pull.head.ref}`,
+      sha: commit.sha,
+      force: false,
+    });
+    core.setOutput("suppression-commit", commit.sha);
+    await saveResult({ status: "success", commitSha: commit.sha });
+    await core.summary
+      .addRaw(`\nSuppression commit: ${commit.sha}. SDK-owner review is still required.\n`)
+      .write();
+  } catch (error) {
+    await saveResult({
+      status: "failure",
+      errorMessage: error instanceof Error ? error.message : String(error),
+    });
+    throw error;
+  }
 }

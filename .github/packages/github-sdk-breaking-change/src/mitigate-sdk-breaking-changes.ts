@@ -59,6 +59,7 @@ function BuildMigratedBreakingChange(
     breakingChange,
     suggestedFix,
     isResolved: customizedUpdateResult.success,
+    status: "mitigationProposed",
     ...(customizedUpdateResult.typeSpecChangesSummary == null
       ? {}
       : { typespecChangesSummary: customizedUpdateResult.typeSpecChangesSummary }),
@@ -140,6 +141,7 @@ export async function mitigateSdkBreakingChanges({
             isResolved: false,
             resolutionStrategy: "suppression",
             resolutionReason: change.resolutionReason,
+            status: "none",
           });
           blocks.push(
             renderMarkdownDoc(
@@ -162,6 +164,7 @@ export async function mitigateSdkBreakingChanges({
           breakingChange: change.breakingChange,
           suggestedFix: change.suggestedFix,
           isResolved: false,
+          status: "none",
         };
         try {
           const { stdout } = await execFile(
@@ -200,6 +203,7 @@ export async function mitigateSdkBreakingChanges({
               breakingChange: change.breakingChange,
               suggestedFix: change.suggestedFix,
               isResolved: false,
+              status: "none",
             };
           }
         } catch (error) {
@@ -212,6 +216,7 @@ export async function mitigateSdkBreakingChanges({
             breakingChange: change.breakingChange,
             suggestedFix: change.suggestedFix,
             isResolved: false,
+            status: "none",
           };
         }
         mitigationResult.projects[projectIndex].breakingChanges.push(mitigatedChange);

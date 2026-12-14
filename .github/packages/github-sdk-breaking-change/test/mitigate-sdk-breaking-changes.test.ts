@@ -19,7 +19,7 @@ import {
   createMockGithub,
 } from "@azure-tools/github-core/test/mocks";
 import {
-  commitBreakingChangeSuppressions,
+  SuppressBreakingChanges as commitBreakingChangeSuppressions,
   resolveBreakingChangeStrategies,
 } from "../src/resolve-breaking-change-strategies.ts";
 
@@ -140,6 +140,86 @@ describe("breaking-change resolution strategies", () => {
       strategyResultPath,
     });
   }
+
+  it.each(["committed", "already-present", "stale", "failed"])(
+    "combines %s suppression with mitigation results",
+    async (outcome) => {
+      await selectSuppression();
+      await mitigateSdkBreakingChanges({
+        core,
+        analysisResultPath: strategyResultPath,
+        mitigationResultPath,
+        mitigationWorkflowUrl: "https://github.com/owner/repo/actions/runs/456",
+        specificationRepositoryPath,
+        resultDirPath: temporaryDirectory,
+        azureSdkCliPath: "azsdk",
+      });
+      const result = MitigationResultSchema.parse(
+        JSON.parse(await readFile(mitigationResultPath, "utf8")),
+      );
+      result.customizationCode = "existing mitigation diff";
+      result.projects[0].breakingChanges.push({
+        id: "other-change",
+        breakingChange: "Other change",
+        suggestedFix: "Restore compatibility",
+        isResolved: true,
+        status: "mitigationProposed",
+      });
+      await writeFile(mitigationResultPath, JSON.stringify(result));
+      if (outcome === "already-present") {
+        github.rest.repos.getContent.mockResolvedValue({
+          data: {
+            type: "file",
+            encoding: "base64",
+            content: Buffer.from(
+              "suppressions:\n  azure-sdk-for-java:\n    - package: armwidget\n      breaking-changes:\n        - Model property removed\n        - Method signature changed\n",
+            ).toString("base64"),
+          },
+        });
+      } else if (outcome === "stale") {
+        github.rest.pulls.get.mockResolvedValue({
+          data: { state: "open", head: { sha: "c".repeat(40), repo: { full_name: "owner/repo" } } },
+        });
+      } else if (outcome === "failed") {
+        github.request.mockReset().mockRejectedValue(new Error("Push rejected"));
+      }
+      const pending = commitBreakingChangeSuppressions({
+        github,
+        context,
+        core,
+        analysisResultPath,
+        strategyResultPath,
+        mitigationResultPath,
+      });
+      if (outcome === "failed") await expect(pending).rejects.toThrow("Push rejected");
+      else await pending;
+      const combined = MitigationResultSchema.parse(
+        JSON.parse(await readFile(mitigationResultPath, "utf8")),
+      );
+      expect(combined.customizationCode).toBe("existing mitigation diff");
+      expect(combined.projects[0].breakingChanges[1]).toEqual(
+        result.projects[0].breakingChanges[1],
+      );
+      expect(combined.projects[0].breakingChanges[0]).toMatchObject({
+        status: outcome === "committed" || outcome === "already-present" ? "suppressed" : "none",
+        isResolved: false,
+      });
+      if (outcome === "committed") {
+        expect(combined.projects[0].breakingChanges[0].resolutionCommitSha).toBe("b".repeat(40));
+      } else {
+        expect(combined.projects[0].breakingChanges[0]).not.toHaveProperty("resolutionCommitSha");
+      }
+      expect(combined.suppression).toEqual(
+        outcome === "committed"
+          ? { status: "success", commitSha: "b".repeat(40) }
+          : outcome === "already-present"
+            ? { status: "success" }
+            : outcome === "stale"
+              ? { status: "skipped" }
+              : { status: "failure", errorMessage: "Push rejected" },
+      );
+    },
+  );
 
   it("records a complete strategy decision and its rationale", async () => {
     await selectSuppression();
@@ -460,6 +540,7 @@ describe("mitigateSdkBreakingChanges", () => {
         breakingChange: "Model changed",
         suggestedFix: "Restore compatibility",
         isResolved: true,
+        status: "mitigationProposed",
         typespecChangesSummary: ["Added client customization"],
       },
     ]);
@@ -511,6 +592,7 @@ describe("mitigateSdkBreakingChanges", () => {
         breakingChange: "Model changed",
         suggestedFix: "Restore compatibility",
         isResolved: false,
+        status: "none",
       },
     ]);
     expect(core.summary.addRaw).toHaveBeenCalledWith(
@@ -544,6 +626,7 @@ describe("mitigateSdkBreakingChanges", () => {
         breakingChange: "Model changed",
         suggestedFix: "Restore compatibility",
         isResolved: false,
+        status: "mitigationProposed",
       },
     ]);
   });
