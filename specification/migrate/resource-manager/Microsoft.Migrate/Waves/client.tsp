@@ -224,6 +224,7 @@ namespace Microsoft.Migrate {
   "plannedCompletedOn",
   "csharp"
 );
+@@clientName(WaveProperties.actualStartDate, "actualStartedOn", "csharp");
 @@clientName(WavePlanListItem, "MigrateWavePlanListItem", "csharp");
 @@clientName(WavePlanSummary, "MigrateWavePlanSummary", "csharp");
 @@clientName(WaveSelectionItem, "MigrateWaveSelectionItem", "csharp");
@@ -243,6 +244,16 @@ namespace Microsoft.Migrate {
 @@clientName(
   MigrationSpecificPropertiesBase,
   "MigrationSpecificProperties",
+  "csharp"
+);
+@@clientName(
+  MigrationEntityProperties.executionStartDate,
+  "executionStartedOn",
+  "csharp"
+);
+@@clientName(
+  MigrationEntityGroupProperties.executionStartDate,
+  "executionStartedOn",
   "csharp"
 );
 
