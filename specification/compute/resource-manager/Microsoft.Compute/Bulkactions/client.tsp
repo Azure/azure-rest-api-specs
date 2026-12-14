@@ -269,6 +269,32 @@ namespace Microsoft.Compute;
 );
 @@alternateType(VirtualHardDisk.uri, url, "csharp");
 @@alternateType(WinRMListener.certificateUrl, url, "csharp");
+
+/** C#-only bridge for OS disk creation options. Data disks still use DiskCreateOptionTypes. */
+union OsDiskCreateOptionReference {
+  string,
+  /** Create the disk from an image. */
+  FromImage: "FromImage",
+  /** Create an empty disk. */
+  Empty: "Empty",
+  /** Attach an existing disk. */
+  Attach: "Attach",
+  /** Copy an existing disk. */
+  Copy: "Copy",
+  /** Restore a disk from a restore point. */
+  Restore: "Restore",
+}
+
+@@alternateType(
+  OsDiskCreateOptionReference,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.DiskCreateOptionType",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(OSDisk.createOption, OsDiskCreateOptionReference, "csharp");
+
 @@alternateType(
   CapacityRecommendationParameters.desiredLocations,
   Azure.Core.azureLocation[],
