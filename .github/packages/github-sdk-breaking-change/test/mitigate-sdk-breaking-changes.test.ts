@@ -2,6 +2,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { ExecFileOptions, ExecResult } from "@azure-tools/specs-shared/exec";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { parse } from "yaml";
 
 const { execFileMock } = vi.hoisted(() => ({
   execFileMock:
@@ -12,19 +13,29 @@ vi.mock("@azure-tools/specs-shared/exec", () => ({ execFile: execFileMock }));
 
 import { AnalysisResultSchema, MitigationResultSchema } from "../src/types.ts";
 import { mitigateSdkBreakingChanges } from "../src/mitigate-sdk-breaking-changes.ts";
-import { createMockCore } from "@azure-tools/github-core/test/mocks";
+import {
+  createMockContext,
+  createMockCore,
+  createMockGithub,
+} from "@azure-tools/github-core/test/mocks";
+import {
+  commitBreakingChangeSuppressions,
+  resolveBreakingChangeStrategies,
+} from "../src/resolve-breaking-change-strategies.ts";
 
 let temporaryDirectory: string;
 let analysisResultPath: string;
 let mitigationResultPath: string;
 let specificationRepositoryPath: string;
 let core: ReturnType<typeof createMockCore>;
+let strategyResultPath: string;
 
 beforeEach(async () => {
   core = createMockCore();
   temporaryDirectory = join(import.meta.dirname, `mitigation-${crypto.randomUUID()}`);
   analysisResultPath = join(temporaryDirectory, "sdk-breaking-change-analysis.json");
   mitigationResultPath = join(temporaryDirectory, "results", "sdk-breaking-change-mitigation.json");
+  strategyResultPath = join(temporaryDirectory, "results", "sdk-breaking-change-strategies.json");
   specificationRepositoryPath = join(temporaryDirectory, "specs");
   await mkdir(join(specificationRepositoryPath, "specification", "service", "Widget.Service"), {
     recursive: true,
@@ -67,12 +78,332 @@ beforeEach(async () => {
   });
 });
 
+describe("breaking-change resolution strategies", () => {
+  let github: ReturnType<typeof createMockGithub>;
+  const context = createMockContext();
+
+  beforeEach(async () => {
+    const analysis = AnalysisResultSchema.parse(
+      JSON.parse(await readFile(analysisResultPath, "utf8")),
+    );
+    analysis.projects[0].breakingChanges[0].originBreaks = [
+      "Model property removed",
+      "Method signature changed",
+    ];
+    await writeFile(analysisResultPath, JSON.stringify(analysis));
+    github = createMockGithub();
+    github.rest.pulls.get.mockResolvedValue({
+      data: {
+        state: "open",
+        head: { sha: "a".repeat(40), ref: "feature", repo: { full_name: "owner/repo" } },
+      },
+    });
+    github.rest.repos.getContent.mockRejectedValue({ status: 404 });
+    github.request
+      .mockResolvedValueOnce({ data: { tree: { sha: "base-tree" } } })
+      .mockResolvedValueOnce({ data: { sha: "next-tree" } })
+      .mockResolvedValueOnce({ data: { sha: "b".repeat(40) } })
+      .mockResolvedValueOnce({});
+  });
+
+  async function resolveStrategies(stdout: string): Promise<void> {
+    execFileMock.mockResolvedValue({ stdout, stderr: "" });
+    await resolveBreakingChangeStrategies({
+      github,
+      context,
+      core,
+      analysisResultPath,
+      strategyResultPath,
+      copilotCliPath: "copilot",
+    });
+  }
+
+  async function selectSuppression(): Promise<void> {
+    await resolveStrategies(
+      JSON.stringify([
+        {
+          typespecProject: "specification/service/Widget.Service",
+          id: "model-change",
+          strategy: "suppression",
+          reason: "Intentionally accepted change without a compatible representation",
+        },
+      ]),
+    );
+  }
+
+  async function commitSuppressions(): Promise<void> {
+    await commitBreakingChangeSuppressions({
+      github,
+      context,
+      core,
+      analysisResultPath,
+      strategyResultPath,
+    });
+  }
+
+  it("records a complete strategy decision and its rationale", async () => {
+    await selectSuppression();
+    const result = AnalysisResultSchema.parse(
+      JSON.parse(await readFile(strategyResultPath, "utf8")),
+    );
+    expect(result.projects[0].breakingChanges[0]).toMatchObject({
+      resolutionStrategy: "suppression",
+      resolutionReason: "Intentionally accepted change without a compatible representation",
+    });
+    expect(execFileMock.mock.calls[0][1]).toEqual(expect.arrayContaining(["--deny-tool", "*"]));
+  });
+
+  it.each([
+    "not JSON",
+    "[]",
+    JSON.stringify([
+      {
+        typespecProject: "specification/service/Widget.Service",
+        id: "unknown",
+        strategy: "suppression",
+        reason: "Accepted",
+      },
+    ]),
+  ])("defaults to mitigation for invalid or incomplete strategies: %s", async (stdout) => {
+    await resolveStrategies(stdout);
+    const result = AnalysisResultSchema.parse(
+      JSON.parse(await readFile(strategyResultPath, "utf8")),
+    );
+    expect(result.projects[0].breakingChanges[0].resolutionStrategy).toBe("mitigation");
+    await commitSuppressions();
+    expect(github.request).not.toHaveBeenCalled();
+  });
+
+  it("commits only suppression files using original findings and a non-force branch update", async () => {
+    await selectSuppression();
+    const strategy = AnalysisResultSchema.parse(
+      JSON.parse(await readFile(strategyResultPath, "utf8")),
+    );
+    strategy.projects[0].sdkPackage = "untrusted-package";
+    strategy.projects[0].breakingChanges[0].originBreaks = ["Untrusted finding"];
+    await writeFile(strategyResultPath, JSON.stringify(strategy));
+    await commitSuppressions();
+    const treeCall = github.request.mock.calls.find(
+      ([route]) => route === "POST /repos/{owner}/{repo}/git/trees",
+    );
+    expect(treeCall?.[1]).toMatchObject({
+      base_tree: "base-tree",
+      tree: [
+        {
+          path: "specification/service/Widget.Service/sdk-suppressions.yaml",
+          mode: "100644",
+          type: "blob",
+        },
+      ],
+    });
+    const tree = treeCall?.[1] as { tree: { content: string }[] };
+    expect(parse(tree.tree[0].content)).toEqual({
+      suppressions: {
+        "azure-sdk-for-java": [
+          {
+            package: "armwidget",
+            "breaking-changes": ["Model property removed", "Method signature changed"],
+          },
+        ],
+      },
+    });
+    expect(github.request).toHaveBeenLastCalledWith("PATCH /repos/{owner}/{repo}/git/refs/{ref}", {
+      owner: "owner",
+      repo: "repo",
+      ref: "heads/feature",
+      sha: "b".repeat(40),
+      force: false,
+    });
+  });
+
+  it("preserves plain-text findings with YAML punctuation and newlines", async () => {
+    const originBreaks = [
+      "Property removed: Widget.name",
+      "Method changed # retain this text",
+      "[Widget] changed",
+      "First line\nSecond line",
+      "- A literal leading dash",
+    ];
+    const analysis = AnalysisResultSchema.parse(
+      JSON.parse(await readFile(analysisResultPath, "utf8")),
+    );
+    analysis.projects[0].breakingChanges[0].originBreaks = originBreaks;
+    await writeFile(analysisResultPath, JSON.stringify(analysis));
+    await selectSuppression();
+    await commitSuppressions();
+    const tree = github.request.mock.calls[1][1] as { tree: { content: string }[] };
+    expect(parse(tree.tree[0].content)).toEqual({
+      suppressions: {
+        "azure-sdk-for-java": [{ package: "armwidget", "breaking-changes": originBreaks }],
+      },
+    });
+  });
+
+  it("merges existing suppressions without duplicating entries or losing other languages", async () => {
+    await selectSuppression();
+    github.rest.repos.getContent.mockResolvedValue({
+      data: {
+        type: "file",
+        encoding: "base64",
+        content: Buffer.from(
+          JSON.stringify({
+            suppressions: {
+              "azure-sdk-for-java": [
+                { package: "armwidget", "breaking-changes": ["Model property removed"] },
+              ],
+              "azure-sdk-for-go": [{ package: "other", "breaking-changes": ["Keep me"] }],
+            },
+          }),
+        ).toString("base64"),
+      },
+    });
+    await commitSuppressions();
+    const tree = github.request.mock.calls[1][1] as { tree: { content: string }[] };
+    expect(parse(tree.tree[0].content)).toEqual({
+      suppressions: {
+        "azure-sdk-for-java": [
+          {
+            package: "armwidget",
+            "breaking-changes": ["Model property removed", "Method signature changed"],
+          },
+        ],
+        "azure-sdk-for-go": [{ package: "other", "breaking-changes": ["Keep me"] }],
+      },
+    });
+  });
+
+  it("does not create empty commits when suppressions already exist", async () => {
+    await selectSuppression();
+    github.rest.repos.getContent.mockResolvedValue({
+      data: {
+        type: "file",
+        encoding: "base64",
+        content: Buffer.from(
+          JSON.stringify({
+            suppressions: {
+              "azure-sdk-for-java": [
+                {
+                  package: "armwidget",
+                  "breaking-changes": ["Model property removed", "Method signature changed"],
+                },
+              ],
+            },
+          }),
+        ).toString("base64"),
+      },
+    });
+    await commitSuppressions();
+    expect(github.request).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { state: "closed", sha: "a".repeat(40), repository: "owner/repo" },
+    { state: "open", sha: "b".repeat(40), repository: "owner/repo" },
+    { state: "open", sha: "a".repeat(40), repository: "fork/repo" },
+  ])("does not write to closed, stale, or forked PRs: %j", async ({ state, sha, repository }) => {
+    await selectSuppression();
+    github.rest.pulls.get.mockResolvedValue({
+      data: { state, head: { sha, ref: "feature", repo: { full_name: repository } } },
+    });
+    await commitSuppressions();
+    expect(github.rest.repos.getContent).not.toHaveBeenCalled();
+    expect(github.request).not.toHaveBeenCalled();
+  });
+
+  it("rejects strategy artifacts for a different analyzed commit", async () => {
+    await selectSuppression();
+    const strategy = AnalysisResultSchema.parse(
+      JSON.parse(await readFile(strategyResultPath, "utf8")),
+    );
+    strategy.headSha = "b".repeat(40);
+    await writeFile(strategyResultPath, JSON.stringify(strategy));
+    await expect(commitSuppressions()).rejects.toThrow("do not match");
+    expect(github.request).not.toHaveBeenCalled();
+  });
+
+  it("rejects invalid YAML rather than replacing existing suppressions", async () => {
+    await selectSuppression();
+    github.rest.repos.getContent.mockResolvedValue({
+      data: {
+        type: "file",
+        encoding: "base64",
+        content: Buffer.from("suppressions: [").toString("base64"),
+      },
+    });
+    await expect(commitSuppressions()).rejects.toThrow("Invalid suppression YAML");
+    expect(github.request).not.toHaveBeenCalled();
+  });
+
+  it.each(["specification/../outside", "specification/service/../../outside"])(
+    "rejects unsafe suppression paths: %s",
+    async (typespecProject) => {
+      const analysis = AnalysisResultSchema.parse(
+        JSON.parse(await readFile(analysisResultPath, "utf8")),
+      );
+      analysis.projects[0].typespecProject = typespecProject;
+      await writeFile(analysisResultPath, JSON.stringify(analysis));
+      analysis.projects[0].breakingChanges[0].resolutionStrategy = "suppression";
+      analysis.projects[0].breakingChanges[0].resolutionReason = "Accepted change";
+      await mkdir(join(temporaryDirectory, "results"), { recursive: true });
+      await writeFile(strategyResultPath, JSON.stringify(analysis));
+      await expect(commitSuppressions()).rejects.toThrow("Invalid suppression project path");
+      expect(github.rest.repos.getContent).not.toHaveBeenCalled();
+      expect(github.request).not.toHaveBeenCalled();
+    },
+  );
+
+  it("does not retry or force a branch update rejected after a concurrent push", async () => {
+    await selectSuppression();
+    github.request
+      .mockReset()
+      .mockResolvedValueOnce({ data: { tree: { sha: "base-tree" } } })
+      .mockResolvedValueOnce({ data: { sha: "next-tree" } })
+      .mockResolvedValueOnce({ data: { sha: "b".repeat(40) } })
+      .mockRejectedValueOnce(new Error("Update is not a fast forward"));
+    await expect(commitSuppressions()).rejects.toThrow("not a fast forward");
+    expect(github.request).toHaveBeenCalledTimes(4);
+    expect(github.request).toHaveBeenLastCalledWith(
+      "PATCH /repos/{owner}/{repo}/git/refs/{ref}",
+      expect.objectContaining({ force: false }),
+    );
+  });
+});
+
 afterEach(async () => {
   vi.clearAllMocks();
   await rm(temporaryDirectory, { recursive: true, force: true });
 });
 
 describe("mitigateSdkBreakingChanges", () => {
+  it("does not customize changes selected for suppression", async () => {
+    const analysis = AnalysisResultSchema.parse(
+      JSON.parse(await readFile(analysisResultPath, "utf8")),
+    );
+    analysis.projects[0].breakingChanges[0].resolutionStrategy = "suppression";
+    analysis.projects[0].breakingChanges[0].resolutionReason = "Accepted preview change";
+    await writeFile(analysisResultPath, JSON.stringify(analysis));
+
+    await mitigateSdkBreakingChanges({
+      core,
+      analysisResultPath,
+      mitigationResultPath,
+      mitigationWorkflowUrl: "https://github.com/owner/repo/actions/runs/456",
+      specificationRepositoryPath,
+      resultDirPath: temporaryDirectory,
+      azureSdkCliPath: join(temporaryDirectory, "azsdk"),
+    });
+
+    expect(execFileMock).not.toHaveBeenCalled();
+    const result = MitigationResultSchema.parse(
+      JSON.parse(await readFile(mitigationResultPath, "utf8")),
+    );
+    expect(result.projects[0].breakingChanges[0]).toMatchObject({
+      resolutionStrategy: "suppression",
+      resolutionReason: "Accepted preview change",
+      isResolved: false,
+    });
+  });
+
   it.each(["skipped", "failure"] as const)(
     "ignores projects with analysis status %s while mitigating successful projects",
     async (analysisStatus) => {

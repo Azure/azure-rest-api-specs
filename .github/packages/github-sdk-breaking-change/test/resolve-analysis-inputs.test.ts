@@ -82,6 +82,42 @@ describe("resolveAnalysisTrigger", () => {
           head: { repo: { full_name: "owner/repo" }, sha: "a".repeat(40) },
         },
       });
+      github.rest.issues.listComments.mockResolvedValue({
+        data: [
+          {
+            id: 1,
+            body: `<!-- /azsdk sdk-breaking-analysis ${language} -->`,
+            user: { login: "github-actions[bot]" },
+          },
+          {
+            id: 2,
+            body: `<!-- /azsdk sdk-breaking-mitigate ${language} -->`,
+            user: { login: "github-actions[bot]" },
+          },
+          {
+            id: 3,
+            body: `<!-- /azsdk sdk-breaking-analysis ${language} -->`,
+            user: { login: "contributor" },
+          },
+          {
+            id: 4,
+            body: "<!-- /azsdk sdk-breaking-analysis Java -->",
+            user: { login: "github-actions[bot]" },
+          },
+          { id: 5, body: "Unrelated comment", user: { login: "github-actions[bot]" } },
+          {
+            id: 6,
+            body: `<!-- /azsdk sdk-breaking-analysis ${language}Extra -->`,
+            user: { login: "github-actions[bot]" },
+          },
+          { id: 7, user: null },
+          {
+            id: 8,
+            body: `<!-- /azsdk sdk-breaking-analysis ${language} -->`,
+            user: { login: "github-actions[bot]" },
+          },
+        ],
+      });
 
       const statusArtifactPath = createStatusArtifactPath();
       await resolveAnalysisTrigger({
@@ -99,6 +135,19 @@ describe("resolveAnalysisTrigger", () => {
       expect(core.setOutput).toHaveBeenCalledWith("should-run", labelValue);
       expect(core.setOutput).not.toHaveBeenCalledWith("tsp-config-paths", expect.anything());
       expect(readFileSync(statusArtifactPath, "utf8")).toBe(`${labelValue}\n`);
+      if (labelValue === "false") {
+        expect(github.rest.issues.deleteComment).toHaveBeenCalledTimes(3);
+        for (const commentId of [1, 2, 8]) {
+          expect(github.rest.issues.deleteComment).toHaveBeenCalledWith({
+            owner: "owner",
+            repo: "repo",
+            comment_id: commentId,
+          });
+        }
+      } else {
+        expect(github.rest.issues.listComments).not.toHaveBeenCalled();
+        expect(github.rest.issues.deleteComment).not.toHaveBeenCalled();
+      }
     },
   );
 
@@ -292,7 +341,7 @@ describe("resolveAnalysisTrigger", () => {
     ).rejects.toThrow("does not run for fork");
   });
 
-  it("rejects a stale workflow-run handoff SHA", async () => {
+  it("does not delete comments when none exist for a false label artifact", async () => {
     const github = createMockGithub();
     const context = createMockContext();
     const core = createMockCore();
@@ -305,25 +354,64 @@ describe("resolveAnalysisTrigger", () => {
         artifacts: [
           { name: "issue-number=42" },
           { name: `head-sha=${"a".repeat(40)}` },
-          { name: "label-BreakingChange-Go-Sdk=true" },
+          { name: "label-BreakingChange-Go-Sdk=false" },
         ],
       },
     });
     github.rest.pulls.get.mockResolvedValue({
       data: {
-        head: { repo: { full_name: "owner/repo" }, sha: "b".repeat(40) },
+        head: { repo: { full_name: "owner/repo" }, sha: "a".repeat(40) },
       },
     });
 
-    await expect(
-      resolveAnalysisTrigger({
-        github,
-        context,
-        core,
-        statusArtifactPath: createStatusArtifactPath(),
-      }),
-    ).rejects.toThrow("Pull request head changed");
+    await resolveAnalysisTrigger({
+      github,
+      context,
+      core,
+      statusArtifactPath: createStatusArtifactPath(),
+    });
+
+    expect(github.rest.issues.deleteComment).not.toHaveBeenCalled();
+    expect(core.setOutput).toHaveBeenCalledWith("should-run", "false");
   });
+
+  it.each(["true", "false"])(
+    "rejects a stale workflow-run handoff SHA (%s)",
+    async (labelValue) => {
+      const github = createMockGithub();
+      const context = createMockContext();
+      const core = createMockCore();
+      Object.assign(context, {
+        eventName: "workflow_run",
+        payload: { workflow_run: { id: 123, conclusion: "success" } },
+      });
+      github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
+        data: {
+          artifacts: [
+            { name: "issue-number=42" },
+            { name: `head-sha=${"a".repeat(40)}` },
+            { name: `label-BreakingChange-Go-Sdk=${labelValue}` },
+          ],
+        },
+      });
+      github.rest.pulls.get.mockResolvedValue({
+        data: {
+          head: { repo: { full_name: "owner/repo" }, sha: "b".repeat(40) },
+        },
+      });
+
+      await expect(
+        resolveAnalysisTrigger({
+          github,
+          context,
+          core,
+          statusArtifactPath: createStatusArtifactPath(),
+        }),
+      ).rejects.toThrow("Pull request head changed");
+      expect(github.rest.issues.listComments).not.toHaveBeenCalled();
+      expect(github.rest.issues.deleteComment).not.toHaveBeenCalled();
+    },
+  );
 });
 
 describe("validateAnalysisSource", () => {

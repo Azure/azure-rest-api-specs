@@ -132,6 +132,27 @@ export async function mitigateSdkBreakingChanges({
       }
 
       for (const [changeIndex, change] of project.breakingChanges.entries()) {
+        if (change.resolutionStrategy === "suppression") {
+          mitigationResult.projects[projectIndex].breakingChanges.push({
+            id: change.id,
+            breakingChange: change.breakingChange,
+            suggestedFix: change.suggestedFix,
+            isResolved: false,
+            resolutionStrategy: "suppression",
+            resolutionReason: change.resolutionReason,
+          });
+          blocks.push(
+            renderMarkdownDoc(
+              section(
+                `Breaking Change ${change.id}`,
+                `Suppression selected: ${escapeMarkdown(change.resolutionReason ?? "SDK review required.")}\n\nSuppressions are committed separately and still require SDK-owner review.`,
+                `breaking-change-${escapeMarkdown(change.id)}-${MarkdownHeadingId.Mitigation}`,
+              ),
+              2,
+            ),
+          );
+          continue;
+        }
         console.log(
           `Mitigating SDK breaking change ${changeIndex + 1} of ${project.breakingChanges.length} for ${project.typespecProject}.`,
         );

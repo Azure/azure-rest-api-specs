@@ -57,10 +57,10 @@ result schemas, and PR comment behavior.
 
 ### Workflow permissions and contracts
 
-| Workflow                                              | Permissions                                                                                                                                                                                                                 | Contract                                                                                                                                                                                           |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Analysis](../../sdk-breaking-change-analysis.yaml)   | `resolve`: `actions: read`, `contents: read`, `pull-requests: read`. `analyze`: `contents: read`, `copilot-requests: write`. `publish-results`: `actions: read`, `contents: read`, `issues: write`, `pull-requests: write`. | Resolve one PR/language, analyze affected projects, upload results, and publish the analysis comment in a separate job within the same run.                                                        |
-| [Mitigation](../../sdk-breaking-change-mitigate.yaml) | `resolve-trigger`: `actions: read`, `contents: read`. `mitigate`: `contents: read`, `copilot-requests: write`. `publish-results`: `actions: read`, `contents: read`, `issues: write`, `pull-requests: write`.               | Consume upstream analysis artifacts, validate eligibility and freshness, capture the specification diff, upload results, and publish the mitigation comment in a separate job within the same run. |
+| Workflow                                              | Permissions                                                                                                                                                                                                                           | Contract                                                                                                                                         |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Analysis](../../sdk-breaking-change-analysis.yaml)   | `resolve`: `actions: read`, `contents: read`, `pull-requests: read`. `analyze`: `contents: read`, `copilot-requests: write`. `publish-results`: `actions: read`, `contents: read`, `issues: write`, `pull-requests: write`.           | Resolve one PR/language, analyze affected projects, upload results, and publish the analysis comment in a separate job within the same run.      |
+| [Mitigation](../../sdk-breaking-change-mitigate.yaml) | `resolve-trigger`: `actions: read`, `contents: read`. `mitigate`: `contents: read`, `copilot-requests: write`, `pull-requests: read`. `publish-results`: `actions: read`, `contents: write`, `issues: write`, `pull-requests: write`. | Classify resolution strategies, propose mitigation edits, and publish results and selected suppression-only commits from a separate trusted job. |
 
 ### Trust boundaries and workflow-chain constraints
 
@@ -70,7 +70,8 @@ result schemas, and PR comment behavior.
 - Generation and mitigation consume PR specifications and run language tooling. Their execution
   jobs have `contents: read` and `copilot-requests: write`, but no issue or PR write permissions.
   A read-only repository token does not make the input specifications trusted.
-- Only the publisher jobs receive `issues: write` and `pull-requests: write`. They consume JSON and
+- Only the publisher jobs receive `issues: write` and `pull-requests: write`. The mitigation publisher
+  also receives `contents: write` to commit selected suppression files. They consume JSON and
   status data, not executable code from result artifacts. Never execute or apply the downloaded
   `customizationCode` diff in a publisher.
 - Within each workflow, `publish-results` downloads artifacts from the current run; omit `run-id`.
@@ -289,11 +290,27 @@ The resolver exposes the PR number, head repository and SHA, SDK language and re
 When eligible, the mitigation job:
 
 1. Identifies successfully analyzed TypeSpec projects from the analysis results.
-2. For each project, runs breaking change mitigation with customization tool.
-3. Writes the result JSON and a job summary.
-4. upload the result artifact.
+2. Analyzes each finding's resolution strategy using the PR diff and Copilot CLI with tools denied.
+   Mitigation is the default. Suppression requires evidence of an intentional accepted break that
+   cannot reasonably be mitigated in specification inputs; preview status alone is insufficient.
+   Failed, incomplete, or invalid strategy analysis falls back to mitigation for all findings.
+3. Runs customization only for findings selected for mitigation.
+4. Writes the result JSON, strategy decisions with rationales, and a job summary.
+5. Uploads the result artifact.
 
 After `mitigation` job completed, the same workflow's `publish-results` job publishes the PR comment.
+
+After successful mitigation execution, the trusted publisher merges selected findings into each
+project's `sdk-suppressions.yaml` and commits only those files to the PR branch. It derives paths,
+package names, and suppression entries from the original upstream analysis, not AI-generated edits.
+Existing suppressions are retained and duplicate entries do not create a commit. Closed, forked,
+or stale PRs are not modified; a concurrent branch update rejects the non-force push.
+Mitigation customizations remain proposals and are not auto-committed.
+
+Automatic suppression commits do not constitute SDK-owner approval or revalidation. Review the
+commit linked in the publisher job summary and obtain the usual suppression approval. Commits made
+with `GITHUB_TOKEN` do not trigger other GitHub Actions workflows; validation may require a new
+contributor push or an explicit workflow dispatch for the new head SHA.
 
 #### Concurrency control
 
@@ -311,6 +328,11 @@ retained for seven days:
 | ---------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `sdk-breaking-change-mitigate`           | `run`                                 | Diagnostic mitigation eligibility flag: plain-text `true` or `false` plus newline. The `mitigate` job is gated by resolver outputs, not by the publisher reading this file. |
 | `sdk-breaking-change-mitigation-results` | `sdk-breaking-change-mitigation.json` | Mitigation results and the captured specification diff consumed by the mitigation publisher.                                                                                |
+
+The mitigation results artifact also contains `sdk-breaking-change-strategies.json`, using the
+analysis schema with per-finding `resolutionStrategy` (`suppression` or `mitigation`) and
+`resolutionReason`. Suppression selections remain `isResolved: false` in mitigation results because
+they do not restore compatibility and still require review.
 
 The analysis schema is described above. The mitigation module validates its output against
 [MitigationResultSchema](./types.ts), and the publisher validates the downloaded result again.

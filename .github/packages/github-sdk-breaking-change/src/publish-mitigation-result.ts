@@ -42,7 +42,11 @@ export async function buildMitigationReport({
       change.isResolved ? "✔️" : "❌",
       `[${escapeMarkdown(change.id)}](${workflowSummaryUrl}#breaking-change-${escapeMarkdown(change.id)}-${MarkdownHeadingId.Mitigation} "How to Suppress")`,
       escapeMarkdown(change.breakingChange),
-      change.suggestedFix ? escapeMarkdown(change.suggestedFix) : "",
+      change.resolutionStrategy === "suppression"
+        ? `Suppression selected: ${escapeMarkdown(change.resolutionReason ?? "SDK-owner review required")}`
+        : change.suggestedFix
+          ? escapeMarkdown(change.suggestedFix)
+          : "",
       change.typespecChangesSummary?.[0] ? escapeMarkdown(change.typespecChangesSummary[0]) : "",
     ]);
     return [
