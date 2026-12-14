@@ -1998,6 +1998,24 @@ union BlobAuditingPolicyNameType {
 );
 @@clientName(ExecutionType, "QueryExecutionType", "csharp");
 @@clientName(MetricQuery, "QueryStatisticsMetric", "csharp");
+@@clientName(ExternalAdminStatus, "SqlExternalAdministratorStatus", "csharp");
+@@clientName(
+  RestorableDroppedManagedInstanceByLocation,
+  "RestorableDroppedManagedInstance",
+  "csharp"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Drop the ByLocation suffix from the RestorableDroppedManagedInstance resource and collection names in C#."
+@@clientOption(
+  RestorableDroppedManagedInstancesByLocation.get,
+  "resource-name",
+  "RestorableDroppedManagedInstance",
+  "csharp"
+);
+@@clientName(
+  ReaderEndpointProperties.readerEndpointPrimaryInfo,
+  "PrimaryInfo",
+  "csharp"
+);
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Avoid repeating ServerProtection in the auto-flattened C# property name on ServerProtectionSettingsData."
 @@Azure.ClientGenerator.Core.Legacy.flattenProperty(
   ServerProtectionSettings.properties,
