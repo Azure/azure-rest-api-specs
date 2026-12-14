@@ -84,7 +84,7 @@ model ModelDeploymentProperties {
   @doc("User overrides layered on top of profile resolution.")
   overrides?: ModelDeploymentOverrides;
 
-  @maxItems(10)
+  @maxItems(8)
   @identifiers(#["name"])
   @doc("LoRA adapters served with the model, matched by `name`: adding, removing, or changing an entry loads, unloads, or upgrades that adapter. Load failures are reported in `status.loraAdapters`.")
   loraAdapters?: LoraAdapter[];
@@ -169,7 +169,7 @@ model ModelDeploymentStatus {
 
 @doc("A LoRA adapter produced by Microsoft Foundry fine-tuning. It must be compatible with the base model of the deployed model.")
 model LoraAdapter {
-  @maxLength(31)
+  @maxLength(63)
   @pattern("^[a-z0-9]([-a-z0-9]*[a-z0-9])?$")
   @doc("The adapter name, unique across all model deployments in the AI Manager namespace.")
   name: string;
@@ -207,10 +207,7 @@ union LoraAdapterState {
   @doc("The adapter is accepted and waiting to be processed.")
   Pending: "Pending",
 
-  @doc("The adapter files are being downloaded.")
-  Downloading: "Downloading",
-
-  @doc("The adapter is being loaded into the inference engine.")
+  @doc("The adapter files are being downloaded and loaded into the inference engine.")
   Loading: "Loading",
 
   @doc("The adapter is loaded and serving requests.")
@@ -218,9 +215,6 @@ union LoraAdapterState {
 
   @doc("The adapter failed to download or load; see `error` for details.")
   Failed: "Failed",
-
-  @doc("The adapter is being unloaded after removal from `properties.loraAdapters`.")
-  Unloading: "Unloading",
 }
 
 @doc("User overrides for a model deployment.")

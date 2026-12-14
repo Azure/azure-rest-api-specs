@@ -2945,7 +2945,7 @@
         "name": {
           "type": "string",
           "description": "The adapter name, unique across all model deployments in the AI Manager namespace.",
-          "maxLength": 31,
+          "maxLength": 63,
           "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
         },
         "modelId": {
@@ -2968,11 +2968,9 @@
       "description": "The state of a LoRA adapter in a model deployment.",
       "enum": [
         "Pending",
-        "Downloading",
         "Loading",
         "Ready",
-        "Failed",
-        "Unloading"
+        "Failed"
       ],
       "x-ms-enum": {
         "name": "LoraAdapterState",
@@ -2984,14 +2982,9 @@
             "description": "The adapter is accepted and waiting to be processed."
           },
           {
-            "name": "Downloading",
-            "value": "Downloading",
-            "description": "The adapter files are being downloaded."
-          },
-          {
             "name": "Loading",
             "value": "Loading",
-            "description": "The adapter is being loaded into the inference engine."
+            "description": "The adapter files are being downloaded and loaded into the inference engine."
           },
           {
             "name": "Ready",
@@ -3002,11 +2995,6 @@
             "name": "Failed",
             "value": "Failed",
             "description": "The adapter failed to download or load; see `error` for details."
-          },
-          {
-            "name": "Unloading",
-            "value": "Unloading",
-            "description": "The adapter is being unloaded after removal from `properties.loraAdapters`."
           }
         ]
       }
@@ -3219,7 +3207,7 @@
         "loraAdapters": {
           "type": "array",
           "description": "LoRA adapters served with the model, matched by `name`: adding, removing, or changing an entry loads, unloads, or upgrades that adapter. Load failures are reported in `status.loraAdapters`.",
-          "maxItems": 10,
+          "maxItems": 8,
           "items": {
             "$ref": "#/definitions/LoraAdapter"
           },
