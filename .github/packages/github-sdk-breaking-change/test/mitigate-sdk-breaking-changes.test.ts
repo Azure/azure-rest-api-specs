@@ -131,6 +131,39 @@ describe("breaking-change resolution strategies", () => {
     );
   }
 
+  it.each(["stderr", "stdout"])(
+    "reports CLI %s instead of the command prompt when strategy execution fails",
+    async (stream) => {
+      execFileMock.mockRejectedValue(
+        Object.assign(
+          new Error(`Command failed: copilot --prompt private-diff\n${"x".repeat(10_000)}`),
+          {
+            code: 1,
+            stdout: "",
+            stderr: "",
+            [stream]: "CLI diagnostic: request rejected",
+          },
+        ),
+      );
+      await resolveBreakingChangeStrategies({
+        github,
+        context,
+        core,
+        analysisResultPath,
+        strategyResultPath,
+        copilotCliPath: "copilot",
+      });
+      expect(core.warning).toHaveBeenCalledWith(
+        "Strategy analysis failed (exit code 1); defaulting to none: CLI diagnostic: request rejected",
+      );
+      expect(core.warning.mock.calls.flat().join("\n")).not.toContain("private-diff");
+      const result = AnalysisResultSchema.parse(
+        JSON.parse(await readFile(strategyResultPath, "utf8")),
+      );
+      expect(result.projects[0].breakingChanges[0].resolutionStrategy).toBe("none");
+    },
+  );
+
   async function commitSuppressions(): Promise<void> {
     await commitBreakingChangeSuppressions({
       github,
@@ -244,13 +277,99 @@ describe("breaking-change resolution strategies", () => {
         reason: "Accepted",
       },
     ]),
-  ])("defaults to mitigation for invalid or incomplete strategies: %s", async (stdout) => {
+  ])("defaults to none for invalid or incomplete strategies: %s", async (stdout) => {
     await resolveStrategies(stdout);
     const result = AnalysisResultSchema.parse(
       JSON.parse(await readFile(strategyResultPath, "utf8")),
     );
-    expect(result.projects[0].breakingChanges[0].resolutionStrategy).toBe("mitigation");
+    expect(result.projects[0].breakingChanges[0].resolutionStrategy).toBe("none");
     await commitSuppressions();
+    expect(github.request).not.toHaveBeenCalled();
+  });
+
+  it.each(["mitigation", "proposalMitigation", "none"] as const)(
+    "honors the %s strategy when choosing automatic actions",
+    async (strategy) => {
+      await resolveStrategies(
+        JSON.stringify([
+          {
+            typespecProject: "specification/service/Widget.Service",
+            id: "model-change",
+            strategy,
+            reason:
+              strategy === "mitigation"
+                ? "Automatic mitigation is allowed"
+                : "Manual review required",
+          },
+        ]),
+      );
+      const analysis = AnalysisResultSchema.parse(
+        JSON.parse(await readFile(strategyResultPath, "utf8")),
+      );
+      expect(analysis.projects[0].breakingChanges[0].resolutionStrategy).toBe(strategy);
+      execFileMock
+        .mockClear()
+        .mockResolvedValue({ stdout: JSON.stringify({ success: true }), stderr: "" });
+      await mitigateSdkBreakingChanges({
+        core,
+        analysisResultPath: strategyResultPath,
+        mitigationResultPath,
+        mitigationWorkflowUrl: "https://github.com/owner/repo/actions/runs/456",
+        specificationRepositoryPath,
+        resultDirPath: temporaryDirectory,
+        azureSdkCliPath: "azsdk",
+      });
+      await commitSuppressions();
+      expect(github.request).not.toHaveBeenCalled();
+      const result = MitigationResultSchema.parse(
+        JSON.parse(await readFile(mitigationResultPath, "utf8")),
+      );
+      if (strategy === "none") {
+        expect(execFileMock).not.toHaveBeenCalled();
+        expect(result.projects[0].breakingChanges[0]).toMatchObject({
+          resolutionStrategy: "none",
+          resolutionReason: "Manual review required",
+          isResolved: false,
+          status: "none",
+        });
+      } else {
+        expect(execFileMock).toHaveBeenCalledOnce();
+        expect(result.projects[0].breakingChanges[0].status).toBe("mitigationProposed");
+      }
+    },
+  );
+
+  it("generates a mitigation proposal without committing suppression files", async () => {
+    const analysis = AnalysisResultSchema.parse(
+      JSON.parse(await readFile(analysisResultPath, "utf8")),
+    );
+    analysis.projects[0].breakingChanges[0].resolutionStrategy = "proposalMitigation";
+    analysis.projects[0].breakingChanges[0].resolutionReason =
+      "Review the proposal before applying it";
+    await mkdir(join(temporaryDirectory, "results"), { recursive: true });
+    await writeFile(strategyResultPath, JSON.stringify(analysis));
+
+    await mitigateSdkBreakingChanges({
+      core,
+      analysisResultPath: strategyResultPath,
+      mitigationResultPath,
+      mitigationWorkflowUrl: "https://github.com/owner/repo/actions/runs/456",
+      specificationRepositoryPath,
+      resultDirPath: temporaryDirectory,
+      azureSdkCliPath: "azsdk",
+    });
+    await commitSuppressions();
+
+    const result = MitigationResultSchema.parse(
+      JSON.parse(await readFile(mitigationResultPath, "utf8")),
+    );
+    expect(execFileMock).toHaveBeenCalledOnce();
+    expect(result.projects[0].breakingChanges[0]).toMatchObject({
+      id: "model-change",
+      status: "mitigationProposed",
+      typespecChangesSummary: ["Added client customization"],
+    });
+    expect(result.projects[0].breakingChanges[0]).not.toHaveProperty("resolutionCommitSha");
     expect(github.request).not.toHaveBeenCalled();
   });
 
