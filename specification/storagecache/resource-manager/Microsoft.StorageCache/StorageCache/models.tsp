@@ -1744,6 +1744,26 @@ model AmlFilesystemUpdateProperties {
    * Specifies root squash settings of the AML file system.
    */
   rootSquashSettings?: AmlFilesystemRootSquashSettings;
+
+  /**
+   * Hydration and archive settings to update.
+   */
+  @added(Versions.v2027_01_01)
+  hsm?: AmlFilesystemUpdatePropertiesHsm;
+}
+
+/** Hydration and archive settings to update. */
+@added(Versions.v2027_01_01)
+model AmlFilesystemUpdatePropertiesHsm {
+  /** HSM settings to update. */
+  settings?: AmlFilesystemUpdateHsmSettings;
+}
+
+/** Writable HSM settings for an AML file system update. */
+@added(Versions.v2027_01_01)
+model AmlFilesystemUpdateHsmSettings {
+  /** Controls whether file and directory renames and deletes in Lustre are propagated to the container during HSM export. */
+  exportAdditionalProperties?: AmlFilesystemExportAdditionalProperties;
 }
 
 /**

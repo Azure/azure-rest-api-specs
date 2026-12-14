@@ -58,6 +58,9 @@ union AutoReleaseJobAdminStatus {
 union AutoReleaseJobState {
   string,
 
+  /** AutoRelease is being disabled. */
+  Disabling: "Disabling",
+
   /** AutoRelease is disabled. */
   Disabled: "Disabled",
 

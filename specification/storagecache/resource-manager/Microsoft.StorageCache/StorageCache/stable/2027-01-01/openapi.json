@@ -5436,6 +5436,16 @@
         }
       }
     },
+    "AmlFilesystemUpdateHsmSettings": {
+      "type": "object",
+      "description": "Writable HSM settings for an AML file system update.",
+      "properties": {
+        "exportAdditionalProperties": {
+          "$ref": "#/definitions/AmlFilesystemExportAdditionalProperties",
+          "description": "Controls whether file and directory renames and deletes in Lustre are propagated to the container during HSM export."
+        }
+      }
+    },
     "AmlFilesystemUpdateProperties": {
       "type": "object",
       "description": "Properties of the AML file system.",
@@ -5451,6 +5461,20 @@
         "rootSquashSettings": {
           "$ref": "#/definitions/AmlFilesystemRootSquashSettings",
           "description": "Specifies root squash settings of the AML file system."
+        },
+        "hsm": {
+          "$ref": "#/definitions/AmlFilesystemUpdatePropertiesHsm",
+          "description": "Hydration and archive settings to update."
+        }
+      }
+    },
+    "AmlFilesystemUpdatePropertiesHsm": {
+      "type": "object",
+      "description": "Hydration and archive settings to update.",
+      "properties": {
+        "settings": {
+          "$ref": "#/definitions/AmlFilesystemUpdateHsmSettings",
+          "description": "HSM settings to update."
         }
       }
     },
@@ -6760,6 +6784,7 @@
       "type": "string",
       "description": "Operational state of an AutoRelease job.",
       "enum": [
+        "Disabling",
         "Disabled",
         "Enabled",
         "InProgress"
@@ -6768,6 +6793,11 @@
         "name": "AutoReleaseJobState",
         "modelAsString": true,
         "values": [
+          {
+            "name": "Disabling",
+            "value": "Disabling",
+            "description": "AutoRelease is being disabled."
+          },
           {
             "name": "Disabled",
             "value": "Disabled",
