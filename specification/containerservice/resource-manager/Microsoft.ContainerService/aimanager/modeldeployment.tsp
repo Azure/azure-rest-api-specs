@@ -196,7 +196,7 @@ model LoraAdapterStatus {
   lastTransitionAt?: utcDateTime;
 
   @visibility(Lifecycle.Read)
-  @doc("The details of the failure. Set only when `state` is `Failed`.")
+  @doc("The details of the failure. Set only when `state` is `Degraded` or `Failed`.")
   error?: Azure.ResourceManager.CommonTypes.ErrorDetail;
 }
 
@@ -210,10 +210,13 @@ union LoraAdapterState {
   @doc("The adapter files are being downloaded and loaded into the inference engine.")
   Loading: "Loading",
 
-  @doc("The adapter is loaded and serving requests.")
+  @doc("The adapter is loaded on every ready replica and serving requests.")
   Ready: "Ready",
 
-  @doc("The adapter failed to download or load; see `error` for details.")
+  @doc("The adapter is serving on some replicas but failed on others; see `error` for details.")
+  Degraded: "Degraded",
+
+  @doc("The adapter failed to download or load on every replica; see `error` for details.")
   Failed: "Failed",
 }
 

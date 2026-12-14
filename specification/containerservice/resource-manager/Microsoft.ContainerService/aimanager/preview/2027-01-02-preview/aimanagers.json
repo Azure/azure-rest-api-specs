@@ -2970,6 +2970,7 @@
         "Pending",
         "Loading",
         "Ready",
+        "Degraded",
         "Failed"
       ],
       "x-ms-enum": {
@@ -2989,12 +2990,17 @@
           {
             "name": "Ready",
             "value": "Ready",
-            "description": "The adapter is loaded and serving requests."
+            "description": "The adapter is loaded on every ready replica and serving requests."
+          },
+          {
+            "name": "Degraded",
+            "value": "Degraded",
+            "description": "The adapter is serving on some replicas but failed on others; see `error` for details."
           },
           {
             "name": "Failed",
             "value": "Failed",
-            "description": "The adapter failed to download or load; see `error` for details."
+            "description": "The adapter failed to download or load on every replica; see `error` for details."
           }
         ]
       }
@@ -3021,7 +3027,7 @@
         },
         "error": {
           "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorDetail",
-          "description": "The details of the failure. Set only when `state` is `Failed`.",
+          "description": "The details of the failure. Set only when `state` is `Degraded` or `Failed`.",
           "readOnly": true
         }
       },
