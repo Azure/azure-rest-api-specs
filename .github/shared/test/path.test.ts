@@ -1,8 +1,21 @@
 import { basename, resolve, sep } from "node:path";
 import { describe, expect, it } from "vitest";
-import { includesSegment, untilLastSegment, untilLastSegmentWithParent } from "../src/path.ts";
+import {
+  getLastFourPathSegments,
+  includesSegment,
+  untilLastSegment,
+  untilLastSegmentWithParent,
+} from "../src/path.ts";
 
 describe("path", () => {
+  it("returns the trailing four forward-slash-separated segments", () => {
+    expect(
+      getLastFourPathSegments(
+        "/specification/service/resource-manager/provider/stable/2025-01-01/service.json",
+      ),
+    ).toEqual("provider/stable/2025-01-01/service.json");
+  });
+
   it.each([
     ["/a/b/c/d.txt", "d.txt", true],
     ["/a/b/c/d.txt", "c", true],

@@ -1,4 +1,5 @@
 import { kebabCase } from "change-case";
+import { getLastFourPathSegments } from "@azure-tools/specs-shared/path";
 import { writeFile } from "node:fs/promises";
 import { relative } from "node:path";
 import { getViolations } from "./correlateResults.ts";
@@ -218,7 +219,7 @@ export function compareLintDiffViolations(a: LintDiffViolation, b: LintDiffViola
  * @returns
  */
 export function getPathSegment(path: string): string {
-  return path.split("/").slice(-4).join("/");
+  return getLastFourPathSegments(path);
 }
 
 export function getFileLink(

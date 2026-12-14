@@ -1,3 +1,4 @@
+import { getLastFourPathSegments } from "@azure-tools/specs-shared/path";
 import { type BrChMsgRecord, type JsonPath, type ResultMessageRecord } from "../types/message.ts";
 
 /**
@@ -87,7 +88,7 @@ function getLocation(msg: BrChMsgRecord): string {
  * Gets the last 4 segments of a path
  */
 function getPathSegment(path: string): string {
-  return path.split("/").slice(-4).join("/");
+  return getLastFourPathSegments(path);
 }
 
 /**
