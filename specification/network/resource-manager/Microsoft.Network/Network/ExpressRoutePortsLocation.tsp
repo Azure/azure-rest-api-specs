@@ -33,6 +33,7 @@ interface ExpressRoutePortsLocations {
   /**
    * Retrieves a single ExpressRoutePort peering location, including the list of available bandwidths available at said peering location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     ExpressRoutePortsLocation,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters,
@@ -42,6 +43,7 @@ interface ExpressRoutePortsLocations {
   /**
    * Retrieves all ExpressRoutePort peering locations. Does not return available bandwidths for each location. Available bandwidths can only be obtained when retrieving a specific peering location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     ExpressRoutePortsLocation,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters,

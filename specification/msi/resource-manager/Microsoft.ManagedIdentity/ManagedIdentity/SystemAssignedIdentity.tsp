@@ -37,6 +37,7 @@ interface SystemAssignedIdentities {
   /**
    * Gets the systemAssignedIdentity available under the specified RP scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getByScope is Extension.Read<
     Extension.ScopeParameter,
     SystemAssignedIdentity,

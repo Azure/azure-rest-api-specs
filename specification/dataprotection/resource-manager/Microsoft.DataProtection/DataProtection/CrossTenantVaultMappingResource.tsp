@@ -141,11 +141,13 @@ interface DppCrossTenantVaultMappings {
   /**
    * Gets a cross-tenant vault mapping by name from the target vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<CrossTenantVaultMapping, Error = CloudError>;
 
   /**
    * Creates or updates a cross-tenant vault mapping under the target vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     CrossTenantVaultMapping,
     Error = CloudError
@@ -154,6 +156,7 @@ interface DppCrossTenantVaultMappings {
   /**
    * Lists the cross-tenant vault mappings under the target vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   list is ArmResourceListByParent<
     CrossTenantVaultMapping,
@@ -164,6 +167,7 @@ interface DppCrossTenantVaultMappings {
   /**
    * Removes a cross-tenant vault mapping from the target vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("remove")
   remove is ArmResourceActionSync<
     CrossTenantVaultMapping,
@@ -180,6 +184,7 @@ interface DppCrossTenantVaultMappingStatus {
   /**
    * Gets the status (Active/Inactive) of a cross-tenant vault mapping from the source vault side.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("crossTenantVaultMappingStatus")
   check is ArmResourceActionSync<
     BackupVaultResource,
@@ -347,6 +352,7 @@ interface BackupInstancesFromDppCrossTenantVault {
   /**
    * Lists the backup instances of the mapped source vault in a different tenant.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is BackupInstanceFromCrossTenantVaultOps.List<
     CrossTenantBackupInstanceResource,
     Response = ArmResponse<CrossTenantBackupInstanceResourceList>,
@@ -360,6 +366,7 @@ interface BackupInstanceFromDppCrossTenantVault {
   /**
    * Gets a backup instance of the mapped source vault in a different tenant.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is BackupInstanceFromCrossTenantVaultOps.Read<
     CrossTenantBackupInstanceResource,
     OverrideErrorType = CloudError
@@ -406,6 +413,7 @@ interface RestorableTimeRangesFromDppCrossTenantVault {
   /**
    * Finds the restorable time ranges for a backup instance of the mapped source vault in a different tenant.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("findRestorableTimeRanges")
   find is BackupInstanceFromCrossTenantVaultOps.ActionSync<
     BackupInstanceResource,
@@ -457,6 +465,7 @@ interface RecoveryPointsFromDppCrossTenantVault {
   /**
    * Lists the vault-tier recovery points for a backup instance of the mapped source vault in a different tenant.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is RecoveryPointFromCrossTenantVaultOps.List<
     AzureBackupRecoveryPointResource,
     Parameters = {
@@ -477,6 +486,7 @@ interface RecoveryPointFromDppCrossTenantVault {
   /**
    * Gets a vault-tier recovery point for a backup instance of the mapped source vault in a different tenant.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is RecoveryPointFromCrossTenantVaultOps.Read<
     AzureBackupRecoveryPointResource,
     OverrideErrorType = CloudError
@@ -519,6 +529,7 @@ interface BackupJobsFromDppCrossTenantVault {
   /**
    * Lists the jobs of the mapped source vault in a different tenant.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is JobFromCrossTenantVaultOps.List<
     AzureBackupJobResource,
     Response = ArmResponse<AzureBackupJobResourceList>,
@@ -532,6 +543,7 @@ interface JobFromDppCrossTenantVault {
   /**
    * Gets a job of the mapped source vault in a different tenant.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is JobFromCrossTenantVaultOps.Read<
     AzureBackupJobResource,
     OverrideErrorType = CloudError
@@ -580,6 +592,7 @@ interface BackupInstanceOperationStatusFromDppCrossTenantVault {
   /**
    * Gets the status of a cross-tenant operation (e.g. a cross-tenant restore) for a backup instance of the mapped source vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is BackupInstanceOperationStatusFromCrossTenantVaultOps.Read<
     OperationResource,
     OverrideErrorType = CloudError
@@ -652,6 +665,7 @@ interface BackupInstanceOperationResultFromDppCrossTenantVault {
    * mapped source vault - the leg the restore's Location header points at. Returns 202 with Location/Retry-After
    * while pending, and 200 with the operation result body when complete.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is BackupInstanceOperationResultFromCrossTenantVaultOps.Read<
     OperationJobExtendedInfo,
     Response =

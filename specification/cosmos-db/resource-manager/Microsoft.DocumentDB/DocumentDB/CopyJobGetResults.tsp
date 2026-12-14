@@ -41,11 +41,13 @@ interface CopyJobs {
   /**
    * Get a Copy Job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<CopyJobGetResults, Error = CloudError>;
 
   /**
    * Creates a Copy Job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   create is ArmResourceCreateOrReplaceSync<
     CopyJobGetResults,
     Error = CloudError
@@ -54,6 +56,7 @@ interface CopyJobs {
   /**
    * Get a list of Copy jobs.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByDatabaseAccount is ArmResourceListByParent<
     CopyJobGetResults,
     Response = ArmResponse<CopyJobFeedResults>,
@@ -63,6 +66,7 @@ interface CopyJobs {
   /**
    * Pause a Copy Job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   pause is ArmResourceActionSync<
     CopyJobGetResults,
     void,
@@ -73,6 +77,7 @@ interface CopyJobs {
   /**
    * Resumes a Copy Job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   resume is ArmResourceActionSync<
     CopyJobGetResults,
     void,
@@ -83,6 +88,7 @@ interface CopyJobs {
   /**
    * Cancels a Copy Job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   cancel is ArmResourceActionSync<
     CopyJobGetResults,
     void,
@@ -93,6 +99,7 @@ interface CopyJobs {
   /**
    * Completes an Online Copy Job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   complete is ArmResourceActionSync<
     CopyJobGetResults,
     void,

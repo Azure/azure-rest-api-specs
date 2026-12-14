@@ -1,6 +1,6 @@
 name: "Summarize Checks"
 
-on: # zizmor: ignore[dangerous-triggers] Fork PR updates require this; only base/default-branch code runs.
+on: # zizmor: ignore[dangerous-triggers] Fork PR updates require this; only default-branch code runs.
   # ARM signoff only: Universal dispatches Update Labels, and a run started by a GITHUB_TOKEN
   # dispatch does not fire the "Update Labels" workflow_run trigger below when it completes. That
   # Update Labels run dispatches this one instead. All other routes are unchanged.
@@ -42,18 +42,10 @@ on: # zizmor: ignore[dangerous-triggers] Fork PR updates require this; only base
       - "SDK Breaking Change Analysis"
       - "SDK Breaking Change Mitigation"
       - "SDK Breaking Change Labels"
+      # PR events (labels, pushes, edits, draft state) relayed from an unprivileged pull_request workflow
+      - "Summarize Checks - Events"
     types:
       - completed
-  pull_request_target: # when a PR is labeled. NOT pull_request, because that would run on the PR branch, not the base branch.
-    types:
-      - labeled
-      - unlabeled
-      - opened
-      - synchronize
-      - reopened
-      - edited
-      - ready_for_review
-      - converted_to_draft
 
 permissions:
   contents: read # for actions/checkout
@@ -63,7 +55,6 @@ jobs:
     name: "Resolve PR Target"
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'pull_request_target' && github.event.pull_request.state == 'open') ||
       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'skipped')
     runs-on: ubuntu-slim
     timeout-minutes: 5
@@ -91,45 +82,15 @@ jobs:
               await import('${{ github.workspace }}/.github/workflows/src/summarize-checks/resolve-target.ts');
             await resolveSummarizeChecksTarget({ github, context, core });
 
-  post-typespec-suppressions-comment:
-    name: Post TypeSpec Suppressions Comment
-    # Runs before run-summarize-checks on TypeSpec Suppressions updates so stale
-    # typespec-suppressions-approved labels are invalidated before statuses and summary are written.
-    if: >-
-      (github.event_name == 'workflow_run' &&
-       github.event.workflow_run.conclusion != 'skipped' &&
-       (github.event.workflow_run.name == 'TypeSpec Suppressions - Analyze Code' ||
-        github.event.workflow_run.name == '[TEST-IGNORE] TypeSpec Suppressions - Analyze Code')) ||
-      (github.event_name == 'pull_request_target' &&
-       github.event.pull_request.state == 'open' &&
-       (github.event.action == 'labeled' || github.event.action == 'unlabeled') &&
-       (github.event.label.name == 'typespec-suppressions-approved' ||
-        github.event.label.name == 'typespec-suppressions-review-required'))
-    runs-on: ubuntu-24.04
-    permissions:
-      actions: read
-      contents: read
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            .github/
-
-      - name: Install dependencies for github-script actions
-        uses: ./.github/actions/install-deps-github-script
-
-      - name: Post TypeSpec suppressions review comment
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        with:
-          script: |
-            const { default: postSuppressionsResults } =
-              await import('${{ github.workspace }}/.github/workflows/src/typespec-suppressions/post-results.ts');
-            await postSuppressionsResults({ github, context, core });
-
   run-summarize-checks:
-    needs: [resolve-pr, post-typespec-suppressions-comment]
+    needs: resolve-pr
+    # Serialize per resolved PR number so default-branch workflow_run triggers (whose raw
+    # workflow_run.head_sha is `main`) never collide across unrelated PRs, and concurrent events
+    # on the same PR cannot race on sticky comments, labels, or commit statuses. Each surviving
+    # run reconciles PR feedback and all monitored statuses for the head SHA.
+    concurrency:
+      group: summarize-checks-pr-${{ needs.resolve-pr.outputs.issue_number || github.run_id }}
+      cancel-in-progress: false
     permissions:
       actions: read
       contents: read
@@ -138,45 +99,26 @@ jobs:
       issues: write
       pull-requests: write
     outputs:
-      issue_number: ${{ steps.summarize-checks.outputs.issue_number || steps.sync-statuses.outputs.issue_number }}
-      head_sha: ${{ steps.summarize-checks.outputs.head_sha || steps.sync-statuses.outputs.head_sha }}
+      issue_number: ${{ steps.summarize-checks.outputs.issue_number }}
+      head_sha: ${{ steps.summarize-checks.outputs.head_sha }}
       arm_review_ready: ${{ steps.summarize-checks.outputs.arm_review_ready }}
-      arm_signoff_recheck_needed: ${{ steps.sync-statuses.outputs.arm_signoff_recheck_needed }}
-    if: >-
-      !cancelled() &&
-      needs.resolve-pr.outputs.issue_number != ''
+      arm_signoff_recheck_needed: ${{ steps.summarize-checks.outputs.arm_signoff_recheck_needed }}
+    if: needs.resolve-pr.outputs.issue_number != ''
     name: "Summarize Checks"
     runs-on: ubuntu-slim
     timeout-minutes: 10
 
     steps:
       # *** IMPORTANT ***
-      # For workflows that are triggered by the pull_request_target event, the workflow runs in the
-      # context of the base of the pull request.  You should make sure that you do not check out,
-      # build, or run untrusted code from the head of the pull request.
+      # This workflow runs privileged from the default branch. Never check out, build, or run
+      # untrusted code from the head of the pull request.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # Only needs .github folder for automation, not the files in the PR (analyzed in a
-          # separate workflow).
-          #
-          # Uses the .github folder from the PR base branch (pull_request_target trigger),
-          # or the repo default branch (other triggers).
+          # Only needs the default branch .github folder for automation, not the files in the PR
+          # (analyzed in a separate workflow).
           sparse-checkout: |
             .github
-
-      # Update bypassable check statuses before installing npm dependencies so PR check badges
-      # refresh immediately and summarize-checks sees the updated statuses in the same run.
-      # Allow later summary steps to run after a partial sync failure, then fail the job at the end.
-      - id: sync-statuses
-        name: Sync Check Statuses
-        continue-on-error: true
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        with:
-          script: |
-            const { syncMonitoredStatuses } =
-              await import('${{ github.workspace }}/.github/workflows/src/set-status.ts');
-            await syncMonitoredStatuses({ github, context, core });
 
       - name: Install dependencies for github-script actions
         uses: ./.github/actions/install-deps-github-script
@@ -229,20 +171,9 @@ jobs:
           name: head-sha
           value: ${{ steps.summarize-checks.outputs.head_sha }}
 
-      - name: Report check status sync failure
-        if: ${{ steps.sync-statuses.outcome == 'failure' }}
-        run: |
-          echo "::error::One or more monitored check status updates failed in Sync Check Statuses."
-          exit 1
-
   dispatch-arm-review:
     needs: run-summarize-checks
-    # Explicit status function required because post-typespec-suppressions-comment is an ancestor
-    # job that is skipped on most events (actions/runner#2205).
-    if: >-
-      !cancelled() &&
-      needs.run-summarize-checks.result == 'success' &&
-      needs.run-summarize-checks.outputs.arm_review_ready == 'true'
+    if: needs.run-summarize-checks.outputs.arm_review_ready == 'true'
     runs-on: ubuntu-slim
     permissions:
       actions: write
@@ -271,8 +202,8 @@ jobs:
 
   dispatch-arm-signoff:
     needs: run-summarize-checks
-    # Run whenever Sync Check Statuses flagged an ARM signoff recheck, even if a later step in
-    # run-summarize-checks failed after statuses were already published.
+    # Run whenever status sync flagged an ARM signoff recheck, even if a later check status or
+    # summary step in run-summarize-checks failed after ARM statuses were already published.
     if: >-
       !cancelled() &&
       needs.run-summarize-checks.outputs.arm_signoff_recheck_needed == 'true' &&

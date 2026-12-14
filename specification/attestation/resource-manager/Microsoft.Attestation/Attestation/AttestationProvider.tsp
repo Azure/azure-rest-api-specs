@@ -53,11 +53,13 @@ interface AttestationProviders {
   /**
    * Get the status of Attestation Provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published CloudError response."
   get is ArmResourceRead<AttestationProvider, Error = CloudError>;
 
   /**
    * Creates or updates an Attestation Provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published CloudError response."
   create is Azure.ResourceManager.Legacy.CreateOrUpdateSync<
     AttestationProvider,
     Request = AttestationServiceCreationParams,
@@ -67,6 +69,7 @@ interface AttestationProviders {
   /**
    * Updates the Attestation Provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published CloudError response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     AttestationProvider,
@@ -77,6 +80,7 @@ interface AttestationProviders {
   /**
    * Delete Attestation Service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published CloudError response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteSync<
@@ -91,6 +95,7 @@ interface AttestationProviders {
   /**
    * Returns attestation providers list in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published CloudError response."
   listByResourceGroup is AttestationProvidersResourceGroupOps.ListSinglePage<
     AttestationProvider,
     Response = ArmResponse<AttestationProviderListResult>,
@@ -100,6 +105,7 @@ interface AttestationProviders {
   /**
    * Returns a list of attestation providers in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published CloudError response."
   list is AttestationProvidersOps.ListSinglePage<
     AttestationProvider,
     Response = ArmResponse<AttestationProviderListResult>,
@@ -109,6 +115,7 @@ interface AttestationProviders {
   /**
    * Gets the private link resources supported for the attestation provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published CloudError response."
   @get
   @action("privateLinkResources")
   listByProvider is ArmResourceActionSync<

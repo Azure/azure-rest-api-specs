@@ -37,12 +37,14 @@ interface DdosCustomPolicies {
   /**
    * Gets information about the specified DDoS custom policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ddosCustomPolicies")
   get is ArmResourceRead<DdosCustomPolicy, Error = CloudError>;
 
   /**
    * Creates or updates a DDoS custom policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ddosCustomPolicies")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     DdosCustomPolicy,
@@ -52,6 +54,7 @@ interface DdosCustomPolicies {
   /**
    * Update a DDoS custom policy tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ddosCustomPolicies")
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
@@ -63,6 +66,7 @@ interface DdosCustomPolicies {
   /**
    * Deletes the specified DDoS custom policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ddosCustomPolicies")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -77,6 +81,7 @@ interface DdosCustomPolicies {
   /**
    * Gets all the DDoS custom policies in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2025_07_01)
   @tag("ddosCustomPolicies")
   list is ArmResourceListByParent<DdosCustomPolicy, Error = CloudError>;
@@ -84,6 +89,7 @@ interface DdosCustomPolicies {
   /**
    * Gets all the DDoS custom policies in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2025_07_01)
   @tag("ddosCustomPolicies")
   listAll is ArmListBySubscriptionWithResourceName<

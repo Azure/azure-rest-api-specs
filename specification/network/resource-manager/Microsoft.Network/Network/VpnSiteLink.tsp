@@ -42,11 +42,13 @@ interface VpnSiteLinks {
   /**
    * Retrieves the details of a VPN site link.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<VpnSiteLink, Error = CloudError>;
 
   /**
    * Lists all the vpnSiteLinks in a resource group for a vpn site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByVpnSite is ArmResourceListByParent<
     VpnSiteLink,
     Response = ArmResponse<ListVpnSiteLinksResult>,
