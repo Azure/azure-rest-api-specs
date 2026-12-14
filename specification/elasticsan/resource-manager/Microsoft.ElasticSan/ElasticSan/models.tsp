@@ -235,7 +235,7 @@ union VolumeCreateOption {
   DiskRestorePoint: "DiskRestorePoint",
 
   /**
-   * Create a clone of an existing Elastic SAN volume. The source must be in the same volume group, which must be a Performance Critical volume group with the DirectAttach protocol. cloneDetails.replicaType selects a Thin or Full clone, and sizeGiB must equal the source volume's size. Clones and instant-access snapshots of a source volume count against one shared per-volume limit. A volume that is itself a clone can be used as a source only once its backfillStatus is Complete.
+   * Create a clone of an existing Elastic SAN volume. The source must be in the same volume group, which must be a Performance Critical volume group with the DirectAttach protocol. cloneDetails.replicaType selects a Thin or Full clone, and sizeGiB must equal the source volume's size. Clones and instant-access snapshots of a source volume count against one shared per-volume limit. A volume that is itself a clone can be used as a source only once its dataCopyStatus is Completed.
    */
   @added(Versions.v2027_02_01_preview)
   Volume: "Volume",
@@ -1098,32 +1098,32 @@ union ReplicaType {
   Thin: "Thin",
 
   /**
-   * The clone copies all data from its source volume and becomes independent of it once backfillStatus is Complete.
+   * The clone copies all data from its source volume and becomes independent of it once dataCopyStatus is Completed.
    */
   Full: "Full",
 }
 
 /**
- * The backfill (independence) status of a volume clone.
+ * The data copy status of a volume clone.
  */
 @added(Versions.v2027_02_01_preview)
-union BackfillStatus {
+union DataCopyStatus {
   string,
 
   /**
-   * The backfill has not been started.
+   * The data copy has not been started.
    */
   NotStarted: "NotStarted",
 
   /**
-   * The backfill is currently copying data from the source volume.
+   * The data copy from the source volume is in progress.
    */
   InProgress: "InProgress",
 
   /**
-   * The backfill has finished and the clone is fully independent of its source volume.
+   * The data copy has finished and the clone is fully independent of its source volume.
    */
-  Complete: "Complete",
+  Completed: "Completed",
 }
 
 /**
@@ -1132,34 +1132,34 @@ union BackfillStatus {
 @added(Versions.v2027_02_01_preview)
 model CloneDetails {
   /**
-   * Required when createSource is Volume: specify Thin or Full. On an existing clone, through either PUT or PATCH: omit this property for ordinary changes; repeating the clone's current value is accepted and changes nothing; Full promotes a Thin clone; Thin on a Full clone is rejected because promotion is one-way. A Thin clone may also become Full automatically (see ReplicaType). A promotion cannot be combined with a sizeGiB change.
+   * Required when createSource is Volume: specify Thin or Full. On an existing clone, through either PUT or PATCH: omit this property for ordinary changes; repeating the clone's current value is accepted and changes nothing; Full promotes a Thin clone; Thin on a Full clone is rejected because promotion is one-way. A Thin clone may also become Full automatically (see ReplicaType). A promotion must be the only change in the request: sizeGiB and managedBy cannot change at the same time.
    */
   replicaType?: ReplicaType;
 
   /**
-   * The backfill status of the clone. Independence is reached when this is Complete.
+   * The data copy status of the clone. The clone is independent of its source when this is Completed.
    */
   @visibility(Lifecycle.Read)
-  backfillStatus?: BackfillStatus;
+  dataCopyStatus?: DataCopyStatus;
 
   /**
-   * The time the data copy for the promote/backfill started. Null before promote, and may remain
+   * The time the data copy started. Null before promote, and may remain
    * null briefly after a promote is accepted until the underlying data copy begins.
    */
   @visibility(Lifecycle.Read)
-  backfillStartedAt?: utcDateTime;
+  dataCopyStartTime?: utcDateTime;
 
   /**
-   * The time the backfill completed. Null until backfillStatus is Complete.
+   * The time the data copy completed. Null until dataCopyStatus is Completed.
    */
   @visibility(Lifecycle.Read)
-  backfillCompletedAt?: utcDateTime;
+  dataCopyEndTime?: utcDateTime;
 
   /**
-   * The percentage of the backfill completed so far (0-100). Null until the data copy reports progress.
+   * The percentage of the data copy completed so far (0-100). Null until the data copy reports progress.
    */
   @visibility(Lifecycle.Read)
-  backfillPercentComplete?: float64;
+  dataCopyPercentComplete?: float64;
 }
 
 /**
@@ -1210,7 +1210,7 @@ model VolumeProperties {
   cloneDetails?: CloneDetails;
 
   /**
-   * The number of clones of this volume that still depend on it: Thin clones, and Full clones whose backfill has not completed. Together with the volume's instant-access snapshots this counts against the per-volume clone limit. While this is non-zero, deleting the volume requires the x-ms-delete-clones header. Reported on GET and List; omitted when cloning is not enabled for the subscription.
+   * The number of clones of this volume that still depend on it: Thin clones, and Full clones whose data copy has not completed. Together with the volume's instant-access snapshots this counts against the per-volume clone limit. While this is non-zero, deleting the volume requires the x-ms-delete-clones header. Reported on GET and List; omitted when cloning is not enabled for the subscription.
    */
   @added(Versions.v2027_02_01_preview)
   @visibility(Lifecycle.Read)
@@ -1341,7 +1341,7 @@ model VolumeUpdateProperties {
   managedBy?: ManagedByResources[];
 
   /**
-   * Clone details for the volume. Set replicaType to Full to promote a Thin clone; repeating the clone's current replicaType is accepted and changes nothing, and Thin on a Full clone is rejected. A promotion cannot be combined with a sizeGiB change; other writable properties follow normal update validation.
+   * Clone details for the volume. Set replicaType to Full to promote a Thin clone; repeating the clone's current replicaType is accepted and changes nothing, and Thin on a Full clone is rejected. A promotion must be the only change in the request: sizeGiB and managedBy cannot change at the same time.
    */
   @added(Versions.v2027_02_01_preview)
   cloneDetails?: CloneDetails;

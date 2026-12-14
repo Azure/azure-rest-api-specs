@@ -108,21 +108,6 @@ interface Volumes {
       @header
       @clientName("accessSoftDeletedResources", "csharp") // this could be temporary because we cannot reference this parameter through ::parameter syntax.
       `x-ms-access-soft-deleted-resources`?: `x-ms-access-soft-deleted-resources`;
-
-      /**
-       * Lists the dependent clones of a source volume: Thin clones, and Full clones whose backfill has not completed.
-       *
-       * The filter must be exactly
-       * $filter="creationData/sourceId eq '<source volume ARM id>' and creationData/createSource eq 'Volume'".
-       * Both clauses are required, values must be enclosed in single quotes, and 'Volume' is currently the
-       * only supported creationData/createSource value. The source volume must be in the same volume group
-       * as the listed scope. Any other property, operator, value or extra clause is rejected.
-       *
-       * Results are always live volumes: $filter cannot be combined with x-ms-access-soft-deleted-resources.
-       */
-      @added(Versions.v2027_02_01_preview)
-      @query("$filter")
-      $filter?: string;
     },
     Response = ArmResponse<VolumeList>
   >;
