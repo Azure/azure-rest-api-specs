@@ -45,11 +45,13 @@ interface PrivateLinkResources {
   /**
    * Gets information about the specified private link resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<PrivateLinkResource, Error = CloudError>;
 
   /**
    * Lists all of the private link resources in the specified account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByBatchAccount is ArmResourceListByParent<
     PrivateLinkResource,
     Parameters = {

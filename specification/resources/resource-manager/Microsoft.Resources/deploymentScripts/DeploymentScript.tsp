@@ -72,6 +72,7 @@ interface DeploymentScripts {
   /**
    * Creates a deployment script.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment script operations use the resourcegroups path segment."
   create is ArmResourceCreateOrReplaceAsync<
     DeploymentScript,
     BaseParameters = DeploymentScriptBaseParameters,
@@ -82,6 +83,7 @@ interface DeploymentScripts {
   /**
    * Updates deployment script tags with specified values.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment script operations use the resourcegroups path segment."
   @patch(#{ implicitOptionality: false })
   update is Azure.ResourceManager.Legacy.CustomPatchSync<
     DeploymentScript,
@@ -93,6 +95,7 @@ interface DeploymentScripts {
   /**
    * Gets a deployment script with a given name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment script operations use the resourcegroups path segment."
   get is ArmResourceRead<
     DeploymentScript,
     BaseParameters = DeploymentScriptBaseParameters
@@ -101,6 +104,7 @@ interface DeploymentScripts {
   /**
    * Deletes a deployment script. When operation completes, status code 200 returned without content.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment script operations use the resourcegroups path segment."
   delete is ArmResourceDeleteSync<
     DeploymentScript,
     BaseParameters = DeploymentScriptBaseParameters
@@ -109,6 +113,7 @@ interface DeploymentScripts {
   /**
    * Lists deployments scripts.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment script operations use the resourcegroups path segment."
   listByResourceGroup is ArmResourceListByParent<
     DeploymentScript,
     BaseParameters = DeploymentScriptBaseParameters,
@@ -126,6 +131,7 @@ interface DeploymentScripts {
   /**
    * Gets deployment script logs for a given deployment script name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment script operations use the resourcegroups path segment."
   @get
   @action("logs")
   getLogs is ArmResourceActionSync<
@@ -138,6 +144,7 @@ interface DeploymentScripts {
   /**
    * Gets deployment script logs for a given deployment script name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment script operations use the resourcegroups path segment."
   getLogsDefault is ArmResourceRead<
     ScriptLog,
     BaseParameters = DeploymentScriptBaseParameters,

@@ -60,6 +60,7 @@ interface NetworkManagerConnections {
   /**
    * Get a specified connection created by this subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is NetworkManagerConnectionOps.Read<
     NetworkManagerConnection,
     ErrorType = CloudError
@@ -68,6 +69,7 @@ interface NetworkManagerConnections {
   /**
    * Create a network manager connection on this subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is NetworkManagerConnectionOps.CreateOrUpdateSync<
     NetworkManagerConnection,
     ErrorType = CloudError
@@ -76,6 +78,7 @@ interface NetworkManagerConnections {
   /**
    * Delete specified connection created by this subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is NetworkManagerConnectionOps.DeleteSync<
     NetworkManagerConnection,
     ErrorType = CloudError
@@ -84,6 +87,7 @@ interface NetworkManagerConnections {
   /**
    * List all network manager connections created by this subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is NetworkManagerConnectionOps.List<
     NetworkManagerConnection,
     Parameters = {
@@ -111,6 +115,7 @@ interface ManagementGroupNetworkManagerConnections {
   /**
    * Get a specified connection created by this management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkManagerConnections")
   get is Extension.Read<
     Extension.ManagementGroup<"managementGroupId">,
@@ -121,6 +126,7 @@ interface ManagementGroupNetworkManagerConnections {
   /**
    * Create a network manager connection on this management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkManagerConnections")
   createOrUpdate is Extension.CreateOrReplaceSync<
     Extension.ManagementGroup<"managementGroupId">,
@@ -131,6 +137,7 @@ interface ManagementGroupNetworkManagerConnections {
   /**
    * Delete specified pending connection created by this management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkManagerConnections")
   delete is Extension.DeleteSync<
     Extension.ManagementGroup<"managementGroupId">,
@@ -141,6 +148,7 @@ interface ManagementGroupNetworkManagerConnections {
   /**
    * List all network manager connections created by this management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkManagerConnections")
   list is Extension.ListByTarget<
     Extension.ManagementGroup<"managementGroupId">,

@@ -139,6 +139,7 @@ interface ServerlessRuntimes
     ...ResourceInstanceParameters<InformaticaServerlessRuntimeResource>,
   ): ArmResponse<CheckDependenciesResponse> | ErrorResponse;
 
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method ServerlessRuntimes.startFailedServerlessRuntime; renaming it would change the client API."
   @doc("Starts a failed runtime resource")
   @armResourceAction(InformaticaServerlessRuntimeResource)
   @post

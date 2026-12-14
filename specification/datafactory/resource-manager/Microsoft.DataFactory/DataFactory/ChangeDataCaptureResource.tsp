@@ -35,6 +35,7 @@ interface ChangeDataCaptureResources {
   /**
    * Gets a change data capture.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("changeDataCapture")
   get is ArmResourceRead<
     ChangeDataCaptureResource,
@@ -52,6 +53,7 @@ interface ChangeDataCaptureResources {
   /**
    * Creates or updates a change data capture resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-model-request-body" "Back compat: Existing createOrUpdate retains its request-body shape; preserve wire compatibility."
   @tag("changeDataCapture")
@@ -72,6 +74,7 @@ interface ChangeDataCaptureResources {
   /**
    * Deletes a change data capture.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("changeDataCapture")
   delete is ArmResourceDeleteSync<
     ChangeDataCaptureResource,
@@ -81,6 +84,7 @@ interface ChangeDataCaptureResources {
   /**
    * Lists all resources of type change data capture.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("changeDataCapture")
   listByFactory is ArmResourceListByParent<
     ChangeDataCaptureResource,
@@ -91,6 +95,7 @@ interface ChangeDataCaptureResources {
   /**
    * Starts a change data capture.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published ChangeDataCapture_Start POST response is HTTP 200 without a body."
   @tag("changeDataCapture")
   start is ArmResourceActionSync<
@@ -103,6 +108,7 @@ interface ChangeDataCaptureResources {
   /**
    * Stops a change data capture.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published ChangeDataCapture_Stop POST response is HTTP 200 without a body."
   @tag("changeDataCapture")
   stop is ArmResourceActionSync<
@@ -115,6 +121,7 @@ interface ChangeDataCaptureResources {
   /**
    * Gets the current status for the change data capture resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("changeDataCapture")
   @get
   status is ArmResourceActionSync<

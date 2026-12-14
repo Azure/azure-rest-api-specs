@@ -156,11 +156,13 @@ interface Vaults {
   /**
    * Get the Vault details.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is VaultOps.Read<Vault, OverrideErrorType = CloudError>;
 
   /**
    * Creates or updates a Recovery Services vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is VaultCreateOps.CreateOrUpdateAsync<
     Vault,
     Parameters = {
@@ -177,6 +179,7 @@ interface Vaults {
   /**
    * Updates the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is VaultOps.CustomPatchAsync<
     Vault,
@@ -202,6 +205,7 @@ interface Vaults {
   /**
    * Fetches all the resources of the specified type in the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listBySubscriptionId is ArmListBySubscription<
     Vault,
     Response = ArmResponse<VaultList>,
@@ -293,6 +297,7 @@ interface GetOperationResult {
   /**
    * Retrieve a list of Vaults.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     Vault,
     Response = ArmResponse<VaultList>,
@@ -303,6 +308,7 @@ interface GetOperationResult {
 /**
  * Gets the operation status for a resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
 #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @get
 op getOperationStatus is VaultStatusOps.Read<
@@ -313,6 +319,7 @@ op getOperationStatus is VaultStatusOps.Read<
 /**
  * Gets the operation result for a resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
 #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @tag("Vaults")

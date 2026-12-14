@@ -40,11 +40,13 @@ interface RoutingRuleCollections {
   /**
    * Gets a network manager routing configuration rule collection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<RoutingRuleCollection, Error = CloudError>;
 
   /**
    * Creates or updates a routing rule collection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     RoutingRuleCollection,
     Error = CloudError
@@ -53,6 +55,7 @@ interface RoutingRuleCollections {
   /**
    * Deletes an routing rule collection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     RoutingRuleCollection,
@@ -74,6 +77,7 @@ interface RoutingRuleCollections {
   /**
    * Lists all the rule collections in a routing configuration, in a paginated format.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     RoutingRuleCollection,
     Parameters = {

@@ -33,6 +33,7 @@ interface ReservationOrderResponses {
   /**
    * Get the details of the `ReservationOrder`.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @summary("Get a specific `ReservationOrder`.")
   @tag("Reservation")
   get is ArmResourceRead<
@@ -52,6 +53,7 @@ interface ReservationOrderResponses {
   /**
    * Purchase `ReservationOrder` and create resource under the specified URI.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "For backward compatibility"
   @tag("Reservation, Purchase")
@@ -71,6 +73,7 @@ interface ReservationOrderResponses {
   /**
    * List of all the `ReservationOrder`s that the user has access to in the current tenant.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @summary("Get all `ReservationOrder`s.")
   @tag("Reservation")
   list is ArmResourceListByParent<
@@ -83,6 +86,7 @@ interface ReservationOrderResponses {
   /**
    * Split a `Reservation` into two `Reservation`s with specified quantity distribution.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @summary("Split the `Reservation`.")
   @tag("Reservation, Split")
   split is ArmResourceActionAsyncBase<
@@ -98,6 +102,7 @@ interface ReservationOrderResponses {
   /**
    * Merge the specified `Reservation`s into a new `Reservation`. The two `Reservation`s being merged must have same properties.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @summary("Merges two `Reservation`s.")
   @tag("Reservation, Merge")
   merge is ArmResourceActionAsyncBase<
@@ -113,6 +118,7 @@ interface ReservationOrderResponses {
   /**
    * Change directory (tenant) of `ReservationOrder` and all `Reservation` under it to specified tenant id
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @summary("Change directory of `ReservationOrder`.")
   @tag("ReservationOrder, ChangeDirectory")
   changeDirectory is ArmResourceActionSync<
@@ -127,6 +133,7 @@ interface ReservationOrderResponses {
    * Calculate price for returning `Reservations` if there are no policy errors.
    *
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @summary("Calculate the refund amount of a reservation order.")
   @tag("CalculateRefund")
   @action("calculateRefund")
@@ -141,6 +148,7 @@ interface ReservationOrderResponses {
   /**
    * Return a reservation and get refund information.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" ""
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" ""
   @summary("Return a reservation.")
