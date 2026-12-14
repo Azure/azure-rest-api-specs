@@ -124,6 +124,7 @@ namespace Microsoft.Migrate {
   "csharp"
 );
 @@clientName(RunbookStepAddRequest, "MigrateRunbookStepAddContent", "csharp");
+@@clientName(RunbookStepAddRequest.stepRef, "stepReference", "csharp");
 @@clientName(
   RunbookManualStepAddRequest,
   "MigrateRunbookManualStepAddContent",
@@ -178,6 +179,8 @@ namespace Microsoft.Migrate {
   "MigrateScriptExecutionLocation",
   "csharp"
 );
+@@clientName(ScriptExecutionLocation.AzureVM, "AzureVm", "csharp");
+@@clientName(ScriptExecutionLocation.SourceVM, "SourceVm", "csharp");
 @@clientName(ScriptExecutionScope, "MigrateScriptExecutionScope", "csharp");
 @@clientName(Runbooks.generateUploadUrl, "generateUploadUri", "csharp");
 @@clientName(Runbooks.generateDownloadUrl, "generateDownloadUri", "csharp");
@@ -216,6 +219,11 @@ namespace Microsoft.Migrate {
 // Rename single-word generic resource trios and associated models to include RP/domain context.
 @@clientName(Wave, "MigrateWave", "csharp");
 @@clientName(WaveProperties, "MigrateWaveProperties", "csharp");
+@@clientName(
+  WaveProperties.plannedCompletionDate,
+  "plannedCompletedOn",
+  "csharp"
+);
 @@clientName(WavePlanListItem, "MigrateWavePlanListItem", "csharp");
 @@clientName(WavePlanSummary, "MigrateWavePlanSummary", "csharp");
 @@clientName(WaveSelectionItem, "MigrateWaveSelectionItem", "csharp");
@@ -224,6 +232,7 @@ namespace Microsoft.Migrate {
 
 @@clientName(Task, "MigrateTask", "csharp");
 @@clientName(TaskProperties, "MigrateTaskProperties", "csharp");
+@@clientName(TaskProperties.completionDate, "completedOn", "csharp");
 @@clientName(TaskScope, "MigrateTaskScope", "csharp");
 @@clientName(TaskType, "MigrateTaskType", "csharp");
 @@clientName(TaskSummaryItem, "MigrateTaskSummaryItem", "csharp");
