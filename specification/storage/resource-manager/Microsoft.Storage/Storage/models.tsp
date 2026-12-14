@@ -560,7 +560,7 @@ union DnsEndpointType {
   AzureDnsZone: "AzureDnsZone",
 
   /** Endpoints bound to the storage account's tenant. */
-  @added(Versions.v2026_12_01)
+  @added(Versions.v2027_03_01)
   TenantBound: "TenantBound",
 }
 
@@ -4039,7 +4039,7 @@ model StorageAccountProperties {
 /**
  * Parameters for previewing a storage account's default regional TenantBound endpoints. Only name, kind, and sku are accepted; unsupported properties are rejected. The kind and SKU have no defaults, and their combination must be supported by the service.
  */
-@added(Versions.v2026_12_01)
+@added(Versions.v2027_03_01)
 model StorageAccountListEndpointsContent {
   /**
    * The storage account name to use in the projected endpoint URLs. The service validates the name without checking or reserving its availability.
@@ -4060,7 +4060,7 @@ model StorageAccountListEndpointsContent {
 /**
  * The projected default regional TenantBound endpoints, with the same service eligibility and omission of unavailable endpoints as storage account GET. Specialized routing and IP endpoint variants are not projected by this operation. The scope-bound label is included only in endpoint URLs.
  */
-@added(Versions.v2026_12_01)
+@added(Versions.v2027_03_01)
 model StorageAccountListEndpointsResult {
   /**
    * The primary service endpoints. Website endpoints are included only when supported for the account kind and enabled by the service.

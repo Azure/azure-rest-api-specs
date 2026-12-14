@@ -100,7 +100,7 @@ interface StorageAccounts {
    *
    * Invalid request values, unsupported request properties or account configurations, unavailable features, and unavailable tenant scope are reported using the standard Storage error response.
    */
-  @added(Versions.v2026_12_01)
+  @added(Versions.v2027_03_01)
   @autoRoute
   listEndpoints is ArmProviderActionSync<
     Request = StorageAccountListEndpointsContent,
