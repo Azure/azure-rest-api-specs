@@ -405,6 +405,34 @@ model ManagedClusterAgentPoolProfileProperties {
    */
   @added(Versions.v2026_10_02_preview)
   preparedImageSpecificationProfile?: PreparedImageSpecificationProfile;
+
+  /**
+   * FlexNode-only settings. Only valid when the pool type is FlexNodes.
+   */
+  @added(Versions.v2026_10_02_preview)
+  flexNodesProfile?: AgentPoolFlexNodesProfile;
+}
+
+/**
+ * Settings that apply only to FlexNodes agent pools.
+ */
+@added(Versions.v2026_10_02_preview)
+model AgentPoolFlexNodesProfile {
+  /**
+   * Disconnect-tolerance settings.
+   */
+  disconnectTolerance?: DisconnectToleranceProfile;
+}
+
+/**
+ * Disconnect-tolerance settings for FlexNode nodes.
+ */
+@added(Versions.v2026_10_02_preview)
+model DisconnectToleranceProfile {
+  /**
+   * Whether nodes keep running their local workloads when disconnected from the API server. The default is true for FlexNode agent pools. Turn it off to keep standard Kubernetes behavior, where pods on an unreachable node are evicted and rescheduled on other nodes.
+   */
+  enabled?: boolean;
 }
 
 /**

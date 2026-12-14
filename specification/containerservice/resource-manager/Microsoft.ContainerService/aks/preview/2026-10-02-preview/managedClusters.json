@@ -2184,6 +2184,9 @@
           "Create FlexNode Agent Pool": {
             "$ref": "./examples/AgentPoolsCreate_FlexNode.json"
           },
+          "Create FlexNode Agent Pool with disconnect tolerance disabled": {
+            "$ref": "./examples/AgentPoolsCreate_FlexNode_DisconnectToleranceDisabled.json"
+          },
           "Create Spot Agent Pool": {
             "$ref": "./examples/AgentPoolsCreate_Spot.json"
           },
@@ -2834,6 +2837,9 @@
           }
         },
         "x-ms-examples": {
+          "Get a FlexNode Machine": {
+            "$ref": "./examples/MachineGet_FlexNode.json"
+          },
           "Get a Machine in an Agent Pools by Managed Cluster": {
             "$ref": "./examples/MachineGet.json"
           }
@@ -8250,6 +8256,16 @@
         "machineNames"
       ]
     },
+    "AgentPoolFlexNodesProfile": {
+      "type": "object",
+      "description": "Settings that apply only to FlexNodes agent pools.",
+      "properties": {
+        "disconnectTolerance": {
+          "$ref": "#/definitions/DisconnectToleranceProfile",
+          "description": "Disconnect-tolerance settings."
+        }
+      }
+    },
     "AgentPoolGatewayProfile": {
       "type": "object",
       "description": "Profile of the managed cluster gateway agent pool.",
@@ -9440,6 +9456,11 @@
           "$ref": "#/definitions/BootstrapKubeletConfig",
           "description": "Kubelet configuration.",
           "readOnly": true
+        },
+        "disconnectTolerance": {
+          "$ref": "#/definitions/DisconnectToleranceProfile",
+          "description": "The effective disconnect-tolerance setting for nodes joining this FlexNode agent pool.",
+          "readOnly": true
         }
       }
     },
@@ -10413,6 +10434,16 @@
           },
           "readOnly": true,
           "x-ms-identifiers": []
+        }
+      }
+    },
+    "DisconnectToleranceProfile": {
+      "type": "object",
+      "description": "Disconnect-tolerance settings for FlexNode nodes.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether nodes keep running their local workloads when disconnected from the API server. The default is true for FlexNode agent pools. Turn it off to keep standard Kubernetes behavior, where pods on an unreachable node are evicted and rescheduled on other nodes."
         }
       }
     },
@@ -12223,6 +12254,16 @@
         }
       }
     },
+    "MachineFlexNodesProfile": {
+      "type": "object",
+      "description": "Effective FlexNode-only settings for a machine, set by AKS from its agent pool.",
+      "properties": {
+        "disconnectTolerance": {
+          "$ref": "#/definitions/DisconnectToleranceProfile",
+          "description": "Disconnect-tolerance settings."
+        }
+      }
+    },
     "MachineHardwareProfile": {
       "type": "object",
       "description": "The hardware and GPU settings of the machine.",
@@ -12615,6 +12656,11 @@
         "capacityReservation": {
           "$ref": "#/definitions/CapacityReservation",
           "description": "The Capacity Reservation Group to provide virtual machines from a reserved group of Machines"
+        },
+        "flexNodesProfile": {
+          "$ref": "#/definitions/MachineFlexNodesProfile",
+          "description": "The effective FlexNode-only settings for this machine. Returned only for FlexNode machines.",
+          "readOnly": true
         }
       }
     },
@@ -13493,6 +13539,10 @@
         "preparedImageSpecificationProfile": {
           "$ref": "#/definitions/PreparedImageSpecificationProfile",
           "description": "Settings to determine the prepared image specification used to provision nodes in a pool."
+        },
+        "flexNodesProfile": {
+          "$ref": "#/definitions/AgentPoolFlexNodesProfile",
+          "description": "FlexNode-only settings. Only valid when the pool type is FlexNodes."
         }
       }
     },

@@ -166,6 +166,13 @@ model BootstrapNodeConfig {
    */
   @visibility(Lifecycle.Read)
   kubelet?: BootstrapKubeletConfig;
+
+  /**
+   * The effective disconnect-tolerance setting for nodes joining this FlexNode agent pool.
+   */
+  @added(Versions.v2026_10_02_preview)
+  @visibility(Lifecycle.Read)
+  disconnectTolerance?: DisconnectToleranceProfile;
 }
 
 /**
