@@ -39,6 +39,7 @@ interface CapacityReservations {
   /**
    * The operation that retrieves information about the capacity reservation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("CapacityReservations")
   get is ComputeResourceRead<
     CapacityReservation,
@@ -55,6 +56,7 @@ interface CapacityReservations {
   /**
    * The operation to create or update a capacity reservation. Please note some properties can be set only during capacity reservation creation. Please refer to https://aka.ms/CapacityReservation for more details.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("CapacityReservations")
   createOrUpdate is ComputeResourceCreateOrReplaceAsync<
     CapacityReservation,
@@ -70,6 +72,7 @@ interface CapacityReservations {
   /**
    * The operation to update a capacity reservation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("CapacityReservations")
   @patch(#{ implicitOptionality: false })
   update is ComputeCustomPatchAsync<
@@ -82,6 +85,7 @@ interface CapacityReservations {
   /**
    * The operation to delete a capacity reservation. This operation is allowed only when all the associated resources are disassociated from the capacity reservation. Please refer to https://aka.ms/CapacityReservation for more details. Note: Block capacity reservations cannot be deleted after they have been successfully allocated until the schedule end time. Future capacity reservations (Minimum API version: 2026-04-01) can be deleted if their reservation state is one of: Pending, Declined, FulfillmentFailed, or Approved. Otherwise, Future capacity reservations in the Committed, Live, or PartiallyFulfilled state cannot be deleted until minimumCommitmentDays have elapsed since their scheduled start date.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "deprecated" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   @tag("CapacityReservations")
@@ -93,6 +97,7 @@ interface CapacityReservations {
   /**
    * Lists all of the capacity reservations in the specified capacity reservation group. Use the nextLink property in the response to get the next page of capacity reservations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("CapacityReservation")
   listByCapacityReservationGroup is ComputeResourceListByParent<
     CapacityReservation,

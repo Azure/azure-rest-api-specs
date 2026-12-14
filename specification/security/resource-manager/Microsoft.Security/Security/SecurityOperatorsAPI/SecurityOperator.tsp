@@ -66,6 +66,7 @@ interface SecurityOperators {
   /**
    * Get a specific security operator for the requested scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is SecurityOperatorOps.Read<
     SecurityOperator,
     OverrideErrorType = CloudError
@@ -74,6 +75,7 @@ interface SecurityOperators {
   /**
    * Creates Microsoft Defender for Cloud security operator on the given scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is SecurityOperatorOps.CreateOrUpdateSync<
     SecurityOperator,
@@ -84,11 +86,13 @@ interface SecurityOperators {
   /**
    * Delete Microsoft Defender for Cloud securityOperator in the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is SecurityOperatorOps.DeleteSync<SecurityOperator>;
 
   /**
    * Lists Microsoft Defender for Cloud securityOperators in the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is SecurityOperatorOps.List<
     SecurityOperator,
     Response = ArmResponse<SecurityOperatorList>,

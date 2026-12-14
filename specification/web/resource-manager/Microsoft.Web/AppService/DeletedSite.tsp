@@ -64,6 +64,7 @@ interface DeletedSites {
   /**
    * Description for Get deleted app for a subscription at location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get deleted app for a subscription at location.")
   getDeletedWebAppByLocation is DeletedSiteOps.Read<
     DeletedSite,
@@ -73,6 +74,7 @@ interface DeletedSites {
   /**
    * Description for Get all deleted apps for a subscription at location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all deleted apps for a subscription at location")
   listByLocation is DeletedSiteOps.List<
     DeletedSite,
@@ -110,6 +112,7 @@ interface GlobalDeletedWebApps {
   /**
    * Description for Get all deleted apps for a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all deleted apps for a subscription.")
   list is GlobalOps.List<
     DeletedSite,
@@ -124,6 +127,7 @@ interface Global {
   /**
    * Description for Get deleted app for a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get deleted app for a subscription.")
   getDeletedWebApp is GlobalOps.Read<
     DeletedSite,
@@ -133,6 +137,7 @@ interface Global {
   /**
    * Description for Get all deleted apps for a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @get
   @action("snapshots")
   @summary("Get all deleted apps for a subscription.")

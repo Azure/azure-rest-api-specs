@@ -53,11 +53,13 @@ interface DataBoxEdgeDevices {
   /**
    * Gets the properties of the Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<DataBoxEdgeDevice, Error = CloudError>;
 
   /**
    * Creates or updates a Data Box Edge/Data Box Gateway resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     DataBoxEdgeDevice,
@@ -68,6 +70,7 @@ interface DataBoxEdgeDevices {
   /**
    * Modifies a Data Box Edge/Data Box Gateway resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     DataBoxEdgeDevice,
@@ -78,6 +81,7 @@ interface DataBoxEdgeDevices {
   /**
    * Deletes the Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     DataBoxEdgeDevice,
@@ -91,6 +95,7 @@ interface DataBoxEdgeDevices {
   /**
    * Gets all the Data Box Edge/Data Box Gateway devices in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     DataBoxEdgeDevice,
     Parameters = {
@@ -107,6 +112,7 @@ interface DataBoxEdgeDevices {
   /**
    * Gets all the Data Box Edge/Data Box Gateway devices in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listBySubscription is ArmListBySubscription<
     DataBoxEdgeDevice,
     Parameters = {
@@ -123,6 +129,7 @@ interface DataBoxEdgeDevices {
   /**
    * Downloads the updates on a Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Downloads the updates on a Data Box Edge/Data Box Gateway device.")
   downloadUpdates is ArmResourceActionAsync<
     DataBoxEdgeDevice,
@@ -136,6 +143,7 @@ interface DataBoxEdgeDevices {
   /**
    * Generates certificate for activation key.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   generateCertificate is ArmResourceActionSync<
     DataBoxEdgeDevice,
     void,
@@ -146,6 +154,7 @@ interface DataBoxEdgeDevices {
   /**
    * Gets additional information for the specified Azure Stack Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getExtendedInformation is ArmResourceActionSync<
     DataBoxEdgeDevice,
     void,
@@ -156,6 +165,7 @@ interface DataBoxEdgeDevices {
   /**
    * Installs the updates on the Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Installs the updates on the Data Box Edge/Data Box Gateway device.")
   installUpdates is ArmResourceActionAsync<
     DataBoxEdgeDevice,
@@ -169,6 +179,7 @@ interface DataBoxEdgeDevices {
   /**
    * Scans for updates on a Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   scanForUpdates is ArmResourceActionAsync<
     DataBoxEdgeDevice,
     void,
@@ -181,6 +192,7 @@ interface DataBoxEdgeDevices {
   /**
    * Updates the security settings on a Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("securitySettings/default/update")
   createOrUpdateSecuritySettings is ArmResourceActionAsync<
@@ -195,6 +207,7 @@ interface DataBoxEdgeDevices {
   /**
    * Gets additional information for the specified Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("updateExtendedInformation")
   updateExtendedInformation is ArmResourceActionSync<
     DataBoxEdgeDevice,
@@ -206,6 +219,7 @@ interface DataBoxEdgeDevices {
   /**
    * Uploads registration certificate for the device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   uploadCertificate is ArmResourceActionSync<
     DataBoxEdgeDevice,
     UploadCertificateRequest,
@@ -216,6 +230,7 @@ interface DataBoxEdgeDevices {
   /**
    * Posts the device capacity request info to check feasibility.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("deviceCapacityCheck")
   checkResourceCreationFeasibility is ArmResourceActionAsync<
@@ -238,6 +253,7 @@ interface DataBoxEdgeDevices {
   /**
    * Gets all the nodes currently configured under this Data Box Edge device
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @get
   @action("nodes")
@@ -251,6 +267,7 @@ interface DataBoxEdgeDevices {
   /**
    * Triggers support package on the device
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Triggers support package on the device")
   triggerSupportPackage is ArmResourceActionAsync<
     DataBoxEdgeDevice,

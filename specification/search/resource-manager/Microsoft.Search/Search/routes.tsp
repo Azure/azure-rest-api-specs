@@ -20,6 +20,7 @@ interface ServicesOperationGroup {
   /**
    * Checks whether or not the given search service name is available for use. Search service names must be globally unique since they are part of the service URI (https://<name>.search.windows.net).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Pre-existing API contract: retains externalDocs."
   @externalDocs("https://aka.ms/search-manage")
   @autoRoute
@@ -46,6 +47,7 @@ interface UsagesOperationGroup {
   /**
    * Get a list of all Azure AI Search quota usages across the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Pre-existing API contract: retains externalDocs."
   @autoRoute
   @get
@@ -75,6 +77,7 @@ interface UsagesOperationGroup {
 /**
  * Gets the quota usage for a search SKU in the given subscription.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Pre-existing API contract: provider action group, not a resource interface."
 #suppress "@azure-tools/typespec-azure-core/no-openapi" "Pre-existing API contract: retains externalDocs."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
@@ -116,6 +119,7 @@ interface Offerings {
   /**
    * Lists all of the features and SKUs offered by the Azure AI Search service in each region. Note: This API returns a non-ARM resource collection and is not RPC-compliant. It will be replaced with an action-style API in the next preview as a breaking change. Customers should avoid taking new dependencies on the current shape.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @removed(Versions.v2026_09_01_preview)
   @autoRoute
   @get
@@ -133,6 +137,7 @@ interface Offerings {
   /**
    * Fetches the features and SKUs offered by the Azure AI Search service in each region, along with the recommended default region for creating new services.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_09_01_preview)
   @autoRoute
   @post
