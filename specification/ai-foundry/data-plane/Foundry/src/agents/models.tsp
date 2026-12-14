@@ -662,10 +662,9 @@ namespace Azure.AI.Projects {
   @doc("""
     The external agent definition. Represents a third-party agent hosted outside Foundry (for example, on GCP or AWS).
     Foundry records the agent definition to light up observability experiences (traces, evaluations)
-    over customer-emitted OpenTelemetry data. When `invocation` is provided, Foundry can also call the agent's
-    endpoint, for example to run evaluations against it. Declared `protocol_versions` select the hosted-agent
-    ingress contracts exposed by Foundry. External agents do not use Foundry-managed sessions, and Foundry
-    never hosts the external runtime.
+    over customer-emitted OpenTelemetry data. When `remote_endpoint` is provided, Foundry evaluations can also
+    call the agent through the referenced project connection, for example to run dataset evaluations with the
+    existing agent target. Foundry never hosts the external runtime.
     """)
   model ExternalAgentDefinition extends AgentDefinition {
     kind: AgentKind.external;
@@ -680,34 +679,47 @@ namespace Azure.AI.Projects {
     otel_agent_id?: string;
 
     @doc("""
-      The invocation protocols and versions exposed through the Foundry agent endpoint. Required when `invocation`
-      is configured. Use `responses` with version `v0.1.1` or `invocations` with version `2.0.0`.
+      Optional remote endpoint that Foundry can call to invoke the external agent, for example as an evaluation
+      target. When omitted, the agent is registered for trace-based experiences only and Foundry never calls it.
+      Evaluating an agent through its remote endpoint also requires the agent to export OpenTelemetry spans with
+      `gen_ai.agent.id = <otel_agent_id>` to the project's Application Insights connection.
       """)
-    @example(#[#{ protocol: "invocations", version: "2.0.0" }])
-    protocol_versions?: ProtocolVersionRecord[];
-
-    @doc("""
-      Optional configuration that allows Foundry to invoke the external agent. When omitted, the agent is
-      registered for trace-based experiences only and Foundry never calls it.
-      """)
-    invocation?: ExternalAgentInvocationConfiguration;
+    @example(#{ protocol: "a2a", connection_name: "returns-agent-a2a" })
+    remote_endpoint?: ExternalAgentRemoteEndpoint;
   }
 
-  @doc("Configuration that allows Foundry to invoke an external agent endpoint.")
-  model ExternalAgentInvocationConfiguration {
-    @doc("""
-      The id (or name) of the Foundry project connection that holds the endpoint URL, additional headers,
-      and authentication settings. Credentials are never part of the agent definition. A connection can be
-      shared by multiple external agents.
-      """)
-    connection_id: string;
+  @doc("The protocol used to invoke an external agent's remote endpoint.")
+  union ExternalAgentRemoteEndpointProtocol {
+    string,
+
+    @doc("The Agent2Agent (A2A) protocol. The referenced connection must be a `RemoteA2A` connection.")
+    a2a: "a2a",
+  }
+
+  @doc("""
+    A remote endpoint for an external agent. The endpoint URL and credentials live in the referenced project
+    connection; credentials are never part of the agent definition.
+    """)
+  @discriminator("protocol")
+  model ExternalAgentRemoteEndpoint {
+    @doc("The protocol used to invoke the external agent.")
+    protocol: ExternalAgentRemoteEndpointProtocol;
 
     @doc("""
-      The JSON Schema for the request body accepted by the external endpoint when `protocol_versions` declares
-      the `invocations` protocol. Required when `invocations` is declared. This schema is used to validate
-      external invocation request bodies; external agents do not expose the hosted-agent OpenAPI discovery route.
+      The name of a connection in the same project whose category matches `protocol`. The connection holds
+      the endpoint URL and authentication settings. A connection can be shared by multiple external agents.
       """)
-    request_body_schema?: Record<unknown>;
+    connection_name: string;
+  }
+
+  @doc("""
+    An Agent2Agent (A2A) remote endpoint for an external agent. The referenced connection must be a `RemoteA2A`
+    connection whose target is the A2A interface URL advertised in the agent's Agent Card. The A2A protocol
+    version and binding are read from the Agent Card at invocation time.
+    """)
+  model A2AExternalAgentRemoteEndpoint extends ExternalAgentRemoteEndpoint {
+    @doc("The protocol, always `a2a`.")
+    protocol: ExternalAgentRemoteEndpointProtocol.a2a;
   }
 
   @doc("The hosted agent definition.")

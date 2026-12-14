@@ -39701,6 +39701,27 @@
       }
     },
     "schemas": {
+      "A2AExternalAgentRemoteEndpoint": {
+        "type": "object",
+        "required": [
+          "protocol"
+        ],
+        "properties": {
+          "protocol": {
+            "type": "string",
+            "enum": [
+              "a2a"
+            ],
+            "description": "The protocol, always `a2a`."
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ExternalAgentRemoteEndpoint"
+          }
+        ],
+        "description": "An Agent2Agent (A2A) remote endpoint for an external agent. The referenced connection must be a `RemoteA2A`\nconnection whose target is the A2A interface URL advertised in the agent's Agent Card. The A2A protocol\nversion and binding are read from the Agent Card at invocation time."
+      },
       "A2APreviewTool": {
         "type": "object",
         "required": [
@@ -53145,24 +53166,15 @@
             "type": "string",
             "description": "The OpenTelemetry agent identifier used to attribute customer-emitted spans to this Foundry agent.\nSpans must include the attribute `gen_ai.agent.id = <otel_agent_id>` to appear under this registration.\nDefaults to the top-level agent name when omitted. Provide an explicit value only for migration scenarios\nwhere the running external agent already emits a stable id that differs from the Foundry agent name.\nThe resolved value is always echoed on read."
           },
-          "protocol_versions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ProtocolVersionRecord"
-            },
-            "description": "The invocation protocols and versions exposed through the Foundry agent endpoint. Required when `invocation`\nis configured. Use `responses` with version `v0.1.1` or `invocations` with version `2.0.0`.",
+          "remote_endpoint": {
+            "$ref": "#/components/schemas/ExternalAgentRemoteEndpoint",
+            "description": "Optional remote endpoint that Foundry can call to invoke the external agent, for example as an evaluation\ntarget. When omitted, the agent is registered for trace-based experiences only and Foundry never calls it.\nEvaluating an agent through its remote endpoint also requires the agent to export OpenTelemetry spans with\n`gen_ai.agent.id = <otel_agent_id>` to the project's Application Insights connection.",
             "examples": [
-              [
-                {
-                  "protocol": "invocations",
-                  "version": "2.0.0"
-                }
-              ]
+              {
+                "protocol": "a2a",
+                "connection_name": "returns-agent-a2a"
+              }
             ]
-          },
-          "invocation": {
-            "$ref": "#/components/schemas/ExternalAgentInvocationConfiguration",
-            "description": "Optional configuration that allows Foundry to invoke the external agent. When omitted, the agent is\nregistered for trace-based experiences only and Foundry never calls it."
           }
         },
         "allOf": [
@@ -53170,25 +53182,45 @@
             "$ref": "#/components/schemas/AgentDefinition"
           }
         ],
-        "description": "The external agent definition. Represents a third-party agent hosted outside Foundry (for example, on GCP or AWS).\nFoundry records the agent definition to light up observability experiences (traces, evaluations)\nover customer-emitted OpenTelemetry data. When `invocation` is provided, Foundry can also call the agent's\nendpoint, for example to run evaluations against it. Declared `protocol_versions` select the hosted-agent\ningress contracts exposed by Foundry. External agents do not use Foundry-managed sessions, and Foundry\nnever hosts the external runtime."
+        "description": "The external agent definition. Represents a third-party agent hosted outside Foundry (for example, on GCP or AWS).\nFoundry records the agent definition to light up observability experiences (traces, evaluations)\nover customer-emitted OpenTelemetry data. When `remote_endpoint` is provided, Foundry evaluations can also\ncall the agent through the referenced project connection, for example to run dataset evaluations with the\nexisting agent target. Foundry never hosts the external runtime."
       },
-      "ExternalAgentInvocationConfiguration": {
+      "ExternalAgentRemoteEndpoint": {
         "type": "object",
         "required": [
-          "connection_id"
+          "protocol",
+          "connection_name"
         ],
         "properties": {
-          "connection_id": {
-            "type": "string",
-            "description": "The id (or name) of the Foundry project connection that holds the endpoint URL, additional headers,\nand authentication settings. Credentials are never part of the agent definition. A connection can be\nshared by multiple external agents."
+          "protocol": {
+            "$ref": "#/components/schemas/ExternalAgentRemoteEndpointProtocol",
+            "description": "The protocol used to invoke the external agent."
           },
-          "request_body_schema": {
-            "type": "object",
-            "additionalProperties": {},
-            "description": "The JSON Schema for the request body accepted by the external endpoint when `protocol_versions` declares\nthe `invocations` protocol. Required when `invocations` is declared. The schema is also exposed through\nthe agent's Invocations OpenAPI discovery route."
+          "connection_name": {
+            "type": "string",
+            "description": "The name of a connection in the same project whose category matches `protocol`. The connection holds\nthe endpoint URL and authentication settings. A connection can be shared by multiple external agents."
           }
         },
-        "description": "Configuration that allows Foundry to invoke an external agent endpoint."
+        "discriminator": {
+          "propertyName": "protocol",
+          "mapping": {
+            "a2a": "#/components/schemas/A2AExternalAgentRemoteEndpoint"
+          }
+        },
+        "description": "A remote endpoint for an external agent. The endpoint URL and credentials live in the referenced project\nconnection; credentials are never part of the agent definition."
+      },
+      "ExternalAgentRemoteEndpointProtocol": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "a2a"
+            ]
+          }
+        ],
+        "description": "The protocol used to invoke an external agent's remote endpoint."
       },
       "FabricDataAgentToolCall": {
         "type": "object",
