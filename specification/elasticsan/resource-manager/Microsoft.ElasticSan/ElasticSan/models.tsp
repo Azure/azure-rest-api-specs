@@ -1454,7 +1454,7 @@ model SnapshotProperties {
    * Duration, in minutes, for which the snapshot is available in InstantAccess state.
    */
   @added(Versions.v2027_02_01_preview)
-  @minValue(0)
+  @minValue(1)
   instantAccessDurationMinutes?: int32;
 }
 
