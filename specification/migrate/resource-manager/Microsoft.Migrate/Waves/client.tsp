@@ -317,6 +317,11 @@ namespace Microsoft.Migrate {
   "csharp"
 );
 @@alternateType(
+  MigrationEntityProperties.oldAssessedEntityArmId,
+  Azure.Core.armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
   ArtifactProperties.artifactId,
   Azure.Core.armResourceIdentifier,
   "csharp"
@@ -361,3 +366,7 @@ namespace Microsoft.Migrate {
   Azure.Core.armResourceIdentifier,
   "csharp"
 );
+
+// Use System.Uri for SAS URI properties in 2026-06-01-preview.
+@@alternateType(CreateWavesFromPlanResponse.oldSasUri, url, "csharp");
+@@alternateType(FetchSasUriResponse.oldSasUri, url, "csharp");
