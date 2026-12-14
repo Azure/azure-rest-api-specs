@@ -13,6 +13,11 @@ namespace SdkCustomizations;
 @@clientName(getKeyValues, "listConfigurationSettings", "java");
 @@clientName(putKeyValue, "setConfigurationSetting", "java");
 @@clientName(deleteKeyValue, "deleteConfigurationSetting", "java");
+@@clientName(FeatureFlagFilter, "FeatureFilter", "java");
+@@clientName(CompositionType, "SnapshotComposition", "java");
+@@clientName(LabelFields, "SettingLabelFields", "java");
+@@clientName(SnapshotStatus, "ConfigurationSnapshotStatus", "java");
+@@clientName(KeyValueFilter, "ConfigurationSettingsFilter", "java");
 
 // Python specific customizations
 @@clientName(KeyValueFields, "ConfigurationSettingFields", "python");
