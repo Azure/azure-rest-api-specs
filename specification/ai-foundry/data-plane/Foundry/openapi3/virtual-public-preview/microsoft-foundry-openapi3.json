@@ -85960,7 +85960,9 @@
       "OpenAI.LiveMCPToolInputParam": {
         "type": "object",
         "required": [
-          "type"
+          "type",
+          "server_label",
+          "server_url"
         ],
         "properties": {
           "type": {
@@ -85970,6 +85972,55 @@
             ],
             "x-stainless-const": true,
             "default": "mcp"
+          },
+          "server_label": {
+            "type": "string",
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+            "description": "A unique label identifying the MCP server in tool calls and approval requests."
+          },
+          "server_description": {
+            "type": "string",
+            "description": "Optional description of the MCP server, used to provide more context."
+          },
+          "allowed_tools": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "$ref": "#/components/schemas/OpenAI.MCPToolFilter"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "require_approval": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OpenAI.MCPToolRequireApproval"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "always",
+                  "never"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "always"
+          },
+          "server_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Public HTTPS endpoint of the MCP server. Do not include credentials."
           }
         },
         "x-ms-foundry-meta": {

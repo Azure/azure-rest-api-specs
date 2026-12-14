@@ -167,6 +167,27 @@ namespace Azure.AI.Projects {
   // Live delegation results and persisted conversation items
   // ---------------------------------------------------------------------------
 
+  // The imported Live MCP tool only declares its discriminator. Copy the Responses filters,
+  // not inline credentials, connector IDs or project connections, into persisted Live settings.
+  #suppress "@azure-tools/typespec-azure-core/experimental-feature" "Complete the imported Live MCP tool shape."
+  @@copyProperties(
+    OpenAI.LiveMCPToolInputParam,
+    {
+      @doc("A unique label identifying the MCP server in tool calls and approval requests.")
+      @pattern("^[A-Za-z][A-Za-z0-9_-]*$")
+      @maxLength(128)
+      server_label: string,
+
+      ...PickProperties<
+        OpenAI.MCPTool,
+        "server_description" | "allowed_tools" | "require_approval"
+      >,
+
+      @doc("Public HTTPS endpoint of the MCP server. Do not include credentials.")
+      server_url: url,
+    }
+  );
+
   @doc("Persisted guidance accepted by Live. The service populates commentary, thinking, or both. Agent delegation section markers are removed before storage.")
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveDelegationResultItem {
