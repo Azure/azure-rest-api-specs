@@ -54,11 +54,13 @@ interface ComponentLinkedStorageAccountsOperationGroup {
   /**
    * Returns the current linked storage settings for an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published linked storage operation uses ErrorResponseLinkedStorage."
   get is ComponentLinkedStorageAccountsOps.Read<ComponentLinkedStorageAccounts>;
 
   /**
    * Replace current linked storage account for an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published linked storage operation uses ErrorResponseLinkedStorage."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createAndUpdate is ComponentLinkedStorageAccountsOps.CreateOrUpdateAsync<
     ComponentLinkedStorageAccounts,
@@ -68,6 +70,7 @@ interface ComponentLinkedStorageAccountsOperationGroup {
   /**
    * Update linked storage accounts for an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published linked storage operation uses ErrorResponseLinkedStorage."
   @patch(#{ implicitOptionality: false })
   update is ComponentLinkedStorageAccountsOps.CustomPatchSync<
     ComponentLinkedStorageAccounts,
@@ -77,6 +80,7 @@ interface ComponentLinkedStorageAccountsOperationGroup {
   /**
    * Delete linked storage accounts for an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published linked storage operation uses ErrorResponseLinkedStorage."
   delete is ComponentLinkedStorageAccountsOps.DeleteSync<ComponentLinkedStorageAccounts>;
 }
 

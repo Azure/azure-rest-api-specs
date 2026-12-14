@@ -80,6 +80,7 @@ interface PublicIPAddresses {
   /**
    * Get the specified public IP address in a cloud service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   getCloudServicePublicIPAddress is PublicIPAddressOps.Read<
     PublicIPAddress,
@@ -97,6 +98,7 @@ interface PublicIPAddresses {
   /**
    * Gets information about all public IP addresses in a role instance IP configuration in a cloud service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   listCloudServiceRoleInstancePublicIPAddresses is PublicIPAddressOps.List<
     PublicIPAddress,
@@ -127,6 +129,7 @@ interface PublicIPAddressOperationGroup {
   /**
    * Gets the specified public IP address in a specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PublicIPAddresses")
   get is PublicIPAddressOperationGroupOps.Read<
     PublicIPAddress,
@@ -144,6 +147,7 @@ interface PublicIPAddressOperationGroup {
   /**
    * Creates or updates a static or dynamic public IP address.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PublicIPAddresses")
   createOrUpdate is PublicIPAddressOperationGroupOps.CreateOrUpdateAsync<
     PublicIPAddress,
@@ -153,6 +157,7 @@ interface PublicIPAddressOperationGroup {
   /**
    * Updates public IP address tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PublicIPAddresses")
   @patch(#{ implicitOptionality: false })
   updateTags is PublicIPAddressOperationGroupOps.CustomPatchSync<
@@ -164,6 +169,7 @@ interface PublicIPAddressOperationGroup {
   /**
    * Deletes the specified public IP address.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("PublicIPAddresses")
   delete is PublicIPAddressOperationGroupOps.DeleteWithoutOkAsync<
@@ -178,6 +184,7 @@ interface PublicIPAddressOperationGroup {
   /**
    * Gets all public IP addresses in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PublicIPAddresses")
   list is PublicIPAddressOperationGroupOps.List<
     PublicIPAddress,
@@ -187,6 +194,7 @@ interface PublicIPAddressOperationGroup {
   /**
    * Gets all the public IP addresses in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PublicIPAddresses")
   listAll is PublicIPAddressSubscriptionOps.List<
     PublicIPAddress,
@@ -197,6 +205,7 @@ interface PublicIPAddressOperationGroup {
   /**
    * Gets the Ddos Protection Status of a Public IP Address
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PublicIPAddresses")
   ddosProtectionStatus is PublicIPAddressOperationGroupOps.ActionAsync<
     PublicIPAddress,
@@ -208,6 +217,7 @@ interface PublicIPAddressOperationGroup {
   /**
    * Reserves the specified Cloud Service Public IP by switching its allocation method to Static. If rollback is requested, reverts the allocation method to Dynamic.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PublicIPAddresses")
   reserveCloudServicePublicIpAddress is PublicIPAddressOperationGroupOps.ActionAsync<
     PublicIPAddress,
@@ -223,6 +233,7 @@ interface PublicIPAddressOperationGroup {
   /**
    * Disassociates the Cloud Service reserved Public IP and associates the specified Standalone Public IP to the same Cloud Service frontend.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PublicIPAddresses")
   disassociateCloudServiceReservedPublicIp is PublicIPAddressOperationGroupOps.ActionAsync<
     PublicIPAddress,

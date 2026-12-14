@@ -30,11 +30,13 @@ interface DnsForwardingRulesets {
   /**
    * Gets a DNS forwarding ruleset properties.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<DnsForwardingRuleset, Error = CloudError>;
 
   /**
    * Creates or updates a DNS forwarding ruleset.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     DnsForwardingRuleset,
@@ -65,6 +67,7 @@ interface DnsForwardingRulesets {
   /**
    * Updates a DNS forwarding ruleset.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     DnsForwardingRuleset,
@@ -82,6 +85,7 @@ interface DnsForwardingRulesets {
   /**
    * Deletes a DNS forwarding ruleset. WARNING: This operation cannot be undone. All forwarding rules within the ruleset will be deleted.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     DnsForwardingRuleset,
@@ -102,6 +106,7 @@ interface DnsForwardingRulesets {
   /**
    * Lists DNS forwarding rulesets within a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     DnsForwardingRuleset,
     Parameters = {
@@ -117,6 +122,7 @@ interface DnsForwardingRulesets {
   /**
    * Lists DNS forwarding rulesets in all resource groups of a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmListBySubscription<
     DnsForwardingRuleset,
     Parameters = {

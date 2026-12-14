@@ -33,6 +33,7 @@ interface AutoscaleSettingResources {
   /**
    * Gets an autoscale setting
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses AutoscaleErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: this published Monitor operation uses the resourcegroups path segment."
   @tag("AutoscaleSettings")
   get is ArmResourceRead<
@@ -43,6 +44,7 @@ interface AutoscaleSettingResources {
   /**
    * Creates or updates an autoscale setting.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses AutoscaleErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: this published Monitor operation uses the resourcegroups path segment."
   @tag("AutoscaleSettings")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
@@ -53,6 +55,7 @@ interface AutoscaleSettingResources {
   /**
    * Updates an existing AutoscaleSettingsResource. To update other fields use the CreateOrUpdate method.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses AutoscaleErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: this published Monitor operation uses the resourcegroups path segment."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
@@ -64,6 +67,7 @@ interface AutoscaleSettingResources {
   /**
    * Deletes and autoscale setting
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses AutoscaleErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: this published Monitor operation uses the resourcegroups path segment."
   @tag("AutoscaleSettings")
   delete is ArmResourceDeleteSync<
@@ -74,6 +78,7 @@ interface AutoscaleSettingResources {
   /**
    * Lists the autoscale settings for a resource group
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses AutoscaleErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: this published Monitor operation uses the resourcegroups path segment."
   @tag("AutoscaleSettings")
   listByResourceGroup is ArmResourceListByParent<
@@ -85,6 +90,7 @@ interface AutoscaleSettingResources {
   /**
    * Lists the autoscale settings for a subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses AutoscaleErrorResponse for its error response."
   @tag("AutoscaleSettings")
   listBySubscription is ArmListBySubscription<
     AutoscaleSettingResource,
@@ -95,6 +101,7 @@ interface AutoscaleSettingResources {
   /**
    * get predictive autoscale metric future data
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses AutoscaleErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: this published Monitor operation uses the resourcegroups path segment."
   @get
   @action("predictiveMetrics")

@@ -31,6 +31,7 @@ interface AlertsSuppressionRules {
   /**
    * Get dismiss rule, with name: {alertsSuppressionRuleName}, for the given subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     AlertsSuppressionRule,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters,
@@ -40,6 +41,7 @@ interface AlertsSuppressionRules {
   /**
    * Update existing rule or create new rule if it doesn't exist
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   update is ArmResourceCreateOrReplaceSync<
     AlertsSuppressionRule,
@@ -51,6 +53,7 @@ interface AlertsSuppressionRules {
   /**
    * Delete dismiss alert rule for this subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteSync<
     AlertsSuppressionRule,
@@ -62,6 +65,7 @@ interface AlertsSuppressionRules {
   /**
    * List of all the dismiss rules for the given subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     AlertsSuppressionRule,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters,
