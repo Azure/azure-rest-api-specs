@@ -1,0 +1,184 @@
+{
+  "title": "Update the LoRA adapters of a ModelDeployment",
+  "operationId": "ModelDeployments_CreateOrUpdate",
+  "parameters": {
+    "api-version": "2027-01-02-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "rgaimanagers",
+    "aiManagerName": "aimanager1",
+    "namespaceName": "namespace-1",
+    "modelDeploymentName": "llama-support",
+    "If-Match": "\"abc123def456\"",
+    "resource": {
+      "properties": {
+        "modelResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/customAIModels/llama-support",
+        "vmSize": "Standard_NC24ads_A100_v4",
+        "scale": {
+          "manual": {
+            "replicas": 2
+          }
+        },
+        "loraAdapters": [
+          {
+            "name": "legal",
+            "modelId": "legal-adapter/1",
+            "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
+          },
+          {
+            "name": "support",
+            "modelId": "llama-support-adapter/4",
+            "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
+          },
+          {
+            "name": "hr",
+            "modelId": "hr-adapter/1",
+            "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
+          }
+        ]
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "properties": {
+          "provisioningState": "Updating",
+          "modelResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/customAIModels/llama-support",
+          "vmSize": "Standard_NC24ads_A100_v4",
+          "scale": {
+            "manual": {
+              "replicas": 2
+            }
+          },
+          "loraAdapters": [
+            {
+              "name": "legal",
+              "modelId": "legal-adapter/1",
+              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
+            },
+            {
+              "name": "support",
+              "modelId": "llama-support-adapter/4",
+              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
+            },
+            {
+              "name": "hr",
+              "modelId": "hr-adapter/1",
+              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
+            }
+          ],
+          "status": {
+            "endpoint": "https://team-alpha.aks-cluster.eastus.aksapp.io/v1",
+            "engine": "vllm",
+            "engineVersion": "0.20.0",
+            "maxModelLen": 32768,
+            "quantization": "fp16",
+            "desiredReplicas": 2,
+            "currentReplicas": 2,
+            "loraAdapters": [
+              {
+                "name": "legal",
+                "state": "Ready",
+                "lastTransitionAt": "2026-12-01T08:12:30.000Z"
+              },
+              {
+                "name": "support",
+                "state": "Loading",
+                "lastTransitionAt": "2026-12-03T10:00:05.000Z"
+              },
+              {
+                "name": "hr",
+                "state": "Pending",
+                "lastTransitionAt": "2026-12-03T10:00:00.000Z"
+              }
+            ]
+          }
+        },
+        "eTag": "\"abc123def458\"",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/namespaces/namespace-1/modelDeployments/llama-support",
+        "name": "llama-support",
+        "type": "Microsoft.ContainerService/aiManagers/namespaces/modelDeployments",
+        "systemData": {
+          "createdBy": "user@example.com",
+          "createdByType": "User",
+          "createdAt": "2026-12-01T08:00:00.000Z",
+          "lastModifiedBy": "user@example.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-12-03T10:00:00.000Z"
+        }
+      }
+    },
+    "201": {
+      "headers": {
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.ContainerService/locations/eastus/operationStatuses/00000000-0000-0000-0000-000000000000?api-version=2027-01-02-preview"
+      },
+      "body": {
+        "properties": {
+          "provisioningState": "Updating",
+          "modelResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/customAIModels/llama-support",
+          "vmSize": "Standard_NC24ads_A100_v4",
+          "scale": {
+            "manual": {
+              "replicas": 2
+            }
+          },
+          "loraAdapters": [
+            {
+              "name": "legal",
+              "modelId": "legal-adapter/1",
+              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
+            },
+            {
+              "name": "support",
+              "modelId": "llama-support-adapter/4",
+              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
+            },
+            {
+              "name": "hr",
+              "modelId": "hr-adapter/1",
+              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
+            }
+          ],
+          "status": {
+            "endpoint": "https://team-alpha.aks-cluster.eastus.aksapp.io/v1",
+            "engine": "vllm",
+            "engineVersion": "0.20.0",
+            "maxModelLen": 32768,
+            "quantization": "fp16",
+            "desiredReplicas": 2,
+            "currentReplicas": 2,
+            "loraAdapters": [
+              {
+                "name": "legal",
+                "state": "Ready",
+                "lastTransitionAt": "2026-12-01T08:12:30.000Z"
+              },
+              {
+                "name": "support",
+                "state": "Loading",
+                "lastTransitionAt": "2026-12-03T10:00:05.000Z"
+              },
+              {
+                "name": "hr",
+                "state": "Pending",
+                "lastTransitionAt": "2026-12-03T10:00:00.000Z"
+              }
+            ]
+          }
+        },
+        "eTag": "\"abc123def458\"",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/namespaces/namespace-1/modelDeployments/llama-support",
+        "name": "llama-support",
+        "type": "Microsoft.ContainerService/aiManagers/namespaces/modelDeployments",
+        "systemData": {
+          "createdBy": "user@example.com",
+          "createdByType": "User",
+          "createdAt": "2026-12-01T08:00:00.000Z",
+          "lastModifiedBy": "user@example.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-12-03T10:00:00.000Z"
+        }
+      }
+    }
+  }
+}
