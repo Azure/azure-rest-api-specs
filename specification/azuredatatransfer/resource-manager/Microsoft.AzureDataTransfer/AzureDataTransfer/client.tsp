@@ -46,11 +46,13 @@ using Microsoft.AzureDataTransfer;
 @@clientName(ConnectionsPatch, "DataTransferConnectionPatch", "csharp");
 @@clientName(FlowsPatch, "DataTransferFlowPatch", "csharp");
 @@clientName(FlowsPatchProperties, "DataTransferFlowPatchProperties", "csharp");
-@@clientName(AzureDataTransfer.listFlowProfiles,
+@@clientName(
+  AzureDataTransfer.listFlowProfiles,
   "getDataTransferFlowProfiles",
   "csharp"
 );
-@@clientName(AzureDataTransfer.listPipelineMetadata,
+@@clientName(
+  AzureDataTransfer.listPipelineMetadata,
   "getDataTransferPipelineMetadata",
   "csharp"
 );
@@ -67,41 +69,49 @@ using Microsoft.AzureDataTransfer;
 @@clientName(ApiFlowOptions, "ApiFlowConfig", "csharp");
 @@clientName(MessagingOptions, "MessagingConfig", "csharp");
 @@clientName(OperationStatusEnum, "ConnectionPatchOperationStatus", "csharp");
-@@clientName(InternalMetadataProperties,
+@@clientName(
+  InternalMetadataProperties,
   "PipelineConnectionMetadata",
   "csharp"
 );
-@@clientName(GetDestinationEndpointsResult,
+@@clientName(
+  GetDestinationEndpointsResult,
   "FlowDestinationEndpointsResult",
   "csharp"
 );
-@@clientName(GetDestinationEndpointPortsResult,
+@@clientName(
+  GetDestinationEndpointPortsResult,
   "FlowDestinationEndpointPortsResult",
   "csharp"
 );
-@@clientName(GetStreamConnectionStringResult,
+@@clientName(
+  GetStreamConnectionStringResult,
   "FlowStreamConnectionStringResult",
   "csharp"
 );
-@@clientName(SetDestinationEndpoints,
+@@clientName(
+  SetDestinationEndpoints,
   "FlowDestinationEndpointsContent",
   "csharp"
 );
-@@clientName(SetDestinationEndpointPorts,
+@@clientName(
+  SetDestinationEndpointPorts,
   "FlowDestinationEndpointPortsContent",
   "csharp"
 );
 @@clientName(SetSourceAddresses, "FlowSourceAddressesContent", "csharp");
 @@clientName(SetStreamPassphrase, "FlowStreamPassphraseContent", "csharp");
 @@clientName(ListFlowsByPipelineResult, "PipelineFlowsResult", "csharp");
-@@clientName(ListFlowsByPipelineConnection,
+@@clientName(
+  ListFlowsByPipelineConnection,
   "PipelineConnectionFlows",
   "csharp"
 );
 @@clientName(ListPipelineMetadataResult, "PipelineMetadataResult", "csharp");
 @@clientName(ReadPipelineConnection, "PipelineConnection", "csharp");
 @@clientName(ListFlowProfilesRequest, "FlowProfileFilterContent", "csharp");
-@@clientName(ListPipelineMetadataRequest,
+@@clientName(
+  ListPipelineMetadataRequest,
   "PipelineMetadataFilterContent",
   "csharp"
 );
@@ -133,22 +143,26 @@ using Microsoft.AzureDataTransfer;
 @@clientName(PendingConnection.dateSubmitted, "submittedOn", "csharp");
 @@clientName(FlowProperties.sourceAddresses, "sourceAddressSettings", "csharp");
 @@clientName(PendingFlow.sourceAddresses, "sourceAddressSettings", "csharp");
-@@clientName(FlowProperties.streamLatency,
+@@clientName(
+  FlowProperties.streamLatency,
   "streamLatencyInMilliseconds",
   "csharp"
 );
-@@clientName(PendingFlow.streamLatency,
+@@clientName(
+  PendingFlow.streamLatency,
   "streamLatencyInMilliseconds",
   "csharp"
 );
-@@clientName(FlowsPatchProperties.streamLatency,
+@@clientName(
+  FlowsPatchProperties.streamLatency,
   "streamLatencyInMilliseconds",
   "csharp"
 );
 @@clientName(FlowProperties.flowDataType, "dataClass", "csharp");
 @@clientName(PendingFlow.flowDataType, "dataClass", "csharp");
 @@clientName(AntivirusRuleset.avSolutions, "solutions", "csharp");
-@@clientName(PipelineConnectionProperties.internalMetadata,
+@@clientName(
+  PipelineConnectionProperties.internalMetadata,
   "metadata",
   "csharp"
 );
@@ -156,25 +170,29 @@ using Microsoft.AzureDataTransfer;
 @@clientName(TransferFlowResponseBody.id, "transferFlows", "csharp");
 @@clientName(ConnectionProperties.flowProfileList, "flowProfiles", "csharp");
 @@clientName(PendingConnection.flowProfileList, "flowProfiles", "csharp");
-@@clientName(PipelineProperties.disabledDataClass,
+@@clientName(
+  PipelineProperties.disabledDataClass,
   "disabledDataClasses",
   "csharp"
 );
 @@clientName(ApiFlowOptions.authentication, "authenticationMethods", "csharp");
-@@clientName(RemoteEndpointSettings.authentication,
+@@clientName(
+  RemoteEndpointSettings.authentication,
   "authenticationMethods",
   "csharp"
 );
 
 // Semantic types
 @@alternateType(LocationMapping.location, Azure.Core.azureLocation, "csharp");
-@@alternateType(LocationMapping.pairedLocation,
+@@alternateType(
+  LocationMapping.pairedLocation,
   Azure.Core.azureLocation,
   "csharp"
 );
 @@alternateType(RemoteEndpointSettings.endpoint, url, "csharp");
 @@alternateType(ResourceBody.id, Azure.Core.armResourceIdentifier, "csharp");
-@@alternateType(SelectedResource.id,
+@@alternateType(
+  SelectedResource.id,
   Azure.Core.armResourceIdentifier,
   "csharp"
 );
@@ -182,39 +200,48 @@ using Microsoft.AzureDataTransfer;
 @@alternateType(Authentication.authority, url, "csharp");
 @@alternateType(FlowProperties.keyVaultUri, url, "csharp");
 @@alternateType(PendingFlow.keyVaultUri, url, "csharp");
-@@alternateType(FlowProperties.linkedFlowId,
+@@alternateType(
+  FlowProperties.linkedFlowId,
   Azure.Core.armResourceIdentifier,
   "csharp"
 );
-@@alternateType(PendingFlow.linkedFlowId,
+@@alternateType(
+  PendingFlow.linkedFlowId,
   Azure.Core.armResourceIdentifier,
   "csharp"
 );
-@@alternateType(ConnectionProperties.linkedConnectionId,
+@@alternateType(
+  ConnectionProperties.linkedConnectionId,
   Azure.Core.armResourceIdentifier,
   "csharp"
 );
-@@alternateType(PendingConnection.linkedConnectionId,
+@@alternateType(
+  PendingConnection.linkedConnectionId,
   Azure.Core.armResourceIdentifier,
   "csharp"
 );
-@@alternateType(ListFlowsByPipelineConnection.id,
+@@alternateType(
+  ListFlowsByPipelineConnection.id,
   Azure.Core.armResourceIdentifier,
   "csharp"
 );
-@@alternateType(ConnectionIdList.value,
+@@alternateType(
+  ConnectionIdList.value,
   Azure.Core.armResourceIdentifier[],
   "csharp"
 );
-@@alternateType(ReadPipelineConnection.id,
+@@alternateType(
+  ReadPipelineConnection.id,
   Azure.Core.armResourceIdentifier,
   "csharp"
 );
-@@alternateType(ReadPipelineConnection.type,
+@@alternateType(
+  ReadPipelineConnection.type,
   Azure.Core.armResourceType,
   "csharp"
 );
-@@alternateType(ReadPipelineConnection.location,
+@@alternateType(
+  ReadPipelineConnection.location,
   Azure.Core.azureLocation,
   "csharp"
 );
@@ -224,11 +251,13 @@ using Microsoft.AzureDataTransfer;
 @@alternateType(FlowProperties.flowId, Azure.Core.uuid, "csharp");
 @@alternateType(PendingFlow.flowId, Azure.Core.uuid, "csharp");
 @@alternateType(CommonTransferFlowProperties.flowId, Azure.Core.uuid, "csharp");
-@@alternateType(StorageTransferFlowProperties.flowId,
+@@alternateType(
+  StorageTransferFlowProperties.flowId,
   Azure.Core.uuid,
   "csharp"
 );
-@@alternateType(MessagingTransferFlowProperties.flowId,
+@@alternateType(
+  MessagingTransferFlowProperties.flowId,
   Azure.Core.uuid,
   "csharp"
 );
