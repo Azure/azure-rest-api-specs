@@ -539,6 +539,7 @@ interface RecommendationsOperationGroup {
   /**
    * Description for Disables the specified rule so it will not apply to a subscription in the future.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Recommendations.disableRecommendationForSubscription; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Disables the specified rule so it will not apply to a subscription in the future.")
   @autoRoute

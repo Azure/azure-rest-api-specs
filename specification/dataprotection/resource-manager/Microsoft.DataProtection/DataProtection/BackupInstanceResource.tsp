@@ -272,6 +272,7 @@ interface BackupInstanceResources {
    * Sync backup instance again in case of failure
    * This action will retry last failed operation and will bring backup instance to valid state
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method BackupInstances.syncBackupInstance; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("sync")
   syncBackupInstance is BackupInstanceResourceOps.ActionAsync<
@@ -343,6 +344,7 @@ interface BackupInstances {
   /**
    * Get result of backup instance creation operation
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method BackupInstances.getBackupInstanceOperationResult; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   getBackupInstanceOperationResult is BackupInstanceOps.Read<

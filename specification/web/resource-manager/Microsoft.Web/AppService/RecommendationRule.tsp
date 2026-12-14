@@ -85,6 +85,7 @@ interface RecommendationRules {
   /**
    * Description for Disables the specific rule for a web site permanently.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Recommendations.disableRecommendationForHostingEnvironment; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Disables the specific rule for a web site permanently.")
   @action("disable")
@@ -160,6 +161,7 @@ interface Recommendations {
   /**
    * Description for Disables the specific rule for a web site permanently.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Recommendations.disableRecommendationForSite; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Disables the specific rule for a web site permanently.")
   @action("disable")

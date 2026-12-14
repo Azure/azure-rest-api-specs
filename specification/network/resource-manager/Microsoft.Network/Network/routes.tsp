@@ -255,6 +255,7 @@ interface NetworkInterfacesOperationGroup {
   /**
    * Gets all network interfaces in a cloud service.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method NetworkInterfaces.listCloudServiceNetworkInterfaces; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkInterfaces")
   @autoRoute
@@ -274,6 +275,7 @@ interface PublicIPAddressesOperationGroup {
   /**
    * Gets information about all public IP addresses on a cloud service level.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method PublicIPAddresses.listCloudServicePublicIPAddresses; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @autoRoute
@@ -454,6 +456,7 @@ interface PrivateLinkServicesOperationGroup {
   /**
    * Checks whether the subscription is visible to private link service.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method PrivateLinkServices.checkPrivateLinkServiceVisibility; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PrivateLinkServices")
   @autoRoute
@@ -467,6 +470,7 @@ interface PrivateLinkServicesOperationGroup {
   /**
    * Checks whether the subscription is visible to private link service in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method PrivateLinkServices.checkPrivateLinkServiceVisibilityByResourceGroup; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PrivateLinkServices")
   @autoRoute
@@ -481,6 +485,7 @@ interface PrivateLinkServicesOperationGroup {
   /**
    * Returns all of the private link service ids that can be linked to a Private Endpoint with auto approved in this subscription in this region.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method PrivateLinkServices.listAutoApprovedPrivateLinkServices; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PrivateLinkServices")
   @autoRoute
@@ -496,6 +501,7 @@ interface PrivateLinkServicesOperationGroup {
   /**
    * Returns all of the private link service ids that can be linked to a Private Endpoint with auto approved in this subscription in this region.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method PrivateLinkServices.listAutoApprovedPrivateLinkServicesByResourceGroup; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PrivateLinkServices")
   @autoRoute

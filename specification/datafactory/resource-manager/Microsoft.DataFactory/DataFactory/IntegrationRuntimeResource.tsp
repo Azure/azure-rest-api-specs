@@ -279,6 +279,7 @@ interface IntegrationRuntimeResources {
   /**
    * Create a linked integration runtime entry in a shared integration runtime.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method IntegrationRuntimes.createLinkedIntegrationRuntime; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("integrationRuntimes")
   @action("linkedIntegrationRuntime")
