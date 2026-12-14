@@ -13940,7 +13940,7 @@
           }
         },
         "x-ms-examples": {
-          "Create a managed compute capacity reservation that waits for capacity": {
+          "Create or re-submit a managed compute capacity reservation waiting for capacity": {
             "$ref": "./examples/CreateManagedComputeCapacityReservationRequested.json"
           },
           "Create or update a managed compute capacity reservation": {
@@ -14059,9 +14059,6 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "Resource deleted successfully."
-          },
           "202": {
             "description": "Resource deletion accepted.",
             "headers": {
@@ -22179,10 +22176,7 @@
           "description": "The new number of accelerators to hold.",
           "minimum": 1
         }
-      },
-      "required": [
-        "capacity"
-      ]
+      }
     },
     "ManagedComputeCapacityReservationUpdate": {
       "type": "object",
@@ -22197,7 +22191,7 @@
         },
         "sku": {
           "$ref": "#/definitions/ManagedComputeCapacityReservationSkuUpdate",
-          "description": "The reservation SKU update. Only `capacity` can be changed; omit `sku` for a tags-only update."
+          "description": "The reservation SKU update. Only `capacity` can be changed; omitting `sku` or `sku.capacity`\nleaves the capacity unchanged (for example, a tags-only update)."
         }
       }
     },

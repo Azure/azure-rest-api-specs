@@ -1,6 +1,6 @@
 {
   "operationId": "ManagedComputeCapacityReservations_CreateOrUpdate",
-  "title": "Create a managed compute capacity reservation that waits for capacity",
+  "title": "Create or re-submit a managed compute capacity reservation waiting for capacity",
   "parameters": {
     "api-version": "2027-02-15-preview",
     "subscriptionId": "00000000-0000-0000-0000-000000000000",
@@ -41,7 +41,7 @@
           "provisioningState": "Requested",
           "provisioningDetails": {
             "code": "ReservationCapacityRequested",
-            "message": "Matching accelerator capacity is not currently available. The request is retained until capacity is assigned or requestExpiresAt is reached.",
+            "message": "The reservation request is already recorded and awaiting accelerator capacity.",
             "lastOperationTimestamp": "2026-12-03T16:01:00Z"
           },
           "deploymentTypeProperties": {

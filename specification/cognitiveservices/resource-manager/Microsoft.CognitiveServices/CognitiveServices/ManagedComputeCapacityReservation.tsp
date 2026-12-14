@@ -216,7 +216,8 @@ model ManagedComputeCapacityReservationUpdate {
   ...Azure.ResourceManager.Foundations.ArmTagsProperty;
 
   /**
-   * The reservation SKU update. Only `capacity` can be changed; omit `sku` for a tags-only update.
+   * The reservation SKU update. Only `capacity` can be changed; omitting `sku` or `sku.capacity`
+   * leaves the capacity unchanged (for example, a tags-only update).
    */
   sku?: ManagedComputeCapacityReservationSkuUpdate;
 }
@@ -226,7 +227,7 @@ model ManagedComputeCapacityReservationUpdate {
 model ManagedComputeCapacityReservationSkuUpdate {
   /** The new number of accelerators to hold. */
   @minValue(1)
-  capacity: int32;
+  capacity?: int32;
 }
 
 /** Optional parameters for deleting a managed compute capacity reservation. */
@@ -283,20 +284,11 @@ interface ManagedComputeCapacityReservations {
    * Deletes the specified managed compute capacity reservation and releases its held capacity. Deleting a
    * `Requested` reservation removes its pending request.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "Reservation delete can complete synchronously with 200 OK, or asynchronously with 202 Accepted and LRO headers."
   delete is ArmResourceDeleteWithoutOkAsync<
     ManagedComputeCapacityReservation,
     Parameters = ManagedComputeCapacityReservationDeleteParameters,
     LroHeaders = ArmCombinedLroHeaders<ArmOperationStatus, void> &
-      Azure.Core.Foundations.RetryAfterHeader,
-    Response =
-      | ArmDeletedResponse
-      | ArmDeleteAcceptedLroResponse<ArmCombinedLroHeaders<
-          ArmOperationStatus,
-          void
-        > &
-          Azure.Core.Foundations.RetryAfterHeader>
-      | ArmDeletedNoContentResponse
+      Azure.Core.Foundations.RetryAfterHeader
   >;
 
   /**
