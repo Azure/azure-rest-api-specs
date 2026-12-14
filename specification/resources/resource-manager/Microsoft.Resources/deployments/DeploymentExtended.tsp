@@ -829,18 +829,21 @@ interface DeploymentExtendedOperationGroup {
   /**
    * Gets a deployment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment operations use the resourcegroups path segment."
   @tag("Deployments")
   get is DeploymentExtendedResourceGroupOps.Read<DeploymentExtended>;
 
   /**
    * Checks whether the deployment exists.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment operations use the resourcegroups path segment."
   @tag("Deployments")
   checkExistence is DeploymentExtendedResourceGroupOps.CheckExistence<DeploymentExtended>;
 
   /**
    * You can provide the template and parameters directly in the request or link to JSON files.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment operations use the resourcegroups path segment."
   @summary("Deploys resources to a resource group.")
   @tag("Deployments")
   createOrUpdate is DeploymentExtendedResourceGroupOps.CreateOrUpdateAsync<
@@ -853,6 +856,7 @@ interface DeploymentExtendedOperationGroup {
   /**
    * A template deployment that is currently running cannot be deleted. Deleting a template deployment removes the associated deployment operations. Deleting a template deployment does not affect the state of the resource group. This is an asynchronous operation that returns a status of 202 until the template deployment is successfully deleted. The Location response header contains the URI that is used to obtain the status of the process. While the process is running, a call to the URI in the Location header returns a status of 202. When the process finishes, the URI in the Location header returns a status of 204 on success. If the asynchronous request failed, the URI in the Location header returns an error-level status code.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment operations use the resourcegroups path segment."
   @summary("Deletes a deployment from the deployment history.")
   @tag("Deployments")
   delete is DeploymentExtendedResourceGroupOps.DeleteWithoutOkAsync<DeploymentExtended>;
@@ -860,6 +864,7 @@ interface DeploymentExtendedOperationGroup {
   /**
    * Get all the deployments for a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment operations use the resourcegroups path segment."
   @tag("Deployments")
   listByResourceGroup is DeploymentExtendedResourceGroupOps.List<
     DeploymentExtended,
@@ -882,6 +887,7 @@ interface DeploymentExtendedOperationGroup {
   /**
    * You can cancel a deployment only if the provisioningState is Accepted or Running. After the deployment is canceled, the provisioningState is set to Canceled. Canceling a template deployment stops the currently running template deployment and leaves the resource group partially deployed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment operations use the resourcegroups path segment."
   @summary("Cancels a currently running template deployment.")
   @tag("Deployments")
   cancel is DeploymentExtendedResourceGroupOps.ActionSync<
@@ -893,6 +899,7 @@ interface DeploymentExtendedOperationGroup {
   /**
    * Validates whether the specified template is syntactically correct and will be accepted by Azure Resource Manager..
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment operations use the resourcegroups path segment."
   @tag("Deployments")
   validate is DeploymentExtendedResourceGroupOps.ActionAsync<
     DeploymentExtended,
@@ -914,6 +921,7 @@ interface DeploymentExtendedOperationGroup {
   /**
    * Returns changes that will be made by the deployment if executed at the scope of the resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment operations use the resourcegroups path segment."
   @tag("Deployments")
   whatIf is DeploymentExtendedResourceGroupOps.ActionAsync<
     DeploymentExtended,
@@ -924,6 +932,7 @@ interface DeploymentExtendedOperationGroup {
   /**
    * Exports the template used for specified deployment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment operations use the resourcegroups path segment."
   @tag("Deployments")
   exportTemplate is DeploymentExtendedResourceGroupOps.ActionSync<
     DeploymentExtended,

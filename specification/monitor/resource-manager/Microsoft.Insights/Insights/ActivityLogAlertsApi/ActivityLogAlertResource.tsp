@@ -38,6 +38,7 @@ interface ActivityLogAlertResources {
   /**
    * Get an Activity Log Alert rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   get is ArmResourceRead<
     ActivityLogAlertResource,
     Error = ActivityLogAlertErrorResponse
@@ -46,6 +47,7 @@ interface ActivityLogAlertResources {
   /**
    * Create a new Activity Log Alert rule or update an existing one.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     ActivityLogAlertResource,
     Error = ActivityLogAlertErrorResponse
@@ -54,6 +56,7 @@ interface ActivityLogAlertResources {
   /**
    * Updates 'tags' and 'enabled' fields in an existing Alert rule. This method is used to update the Alert rule tags, and to enable or disable the Alert rule. To update other fields use CreateOrUpdate operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     ActivityLogAlertResource,
@@ -64,6 +67,7 @@ interface ActivityLogAlertResources {
   /**
    * Delete an Activity Log Alert rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   delete is ArmResourceDeleteSync<
     ActivityLogAlertResource,
     Error = ActivityLogAlertErrorResponse
@@ -72,6 +76,7 @@ interface ActivityLogAlertResources {
   /**
    * Get a list of all Activity Log Alert rules in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   listByResourceGroup is ArmResourceListByParent<
     ActivityLogAlertResource,
     Response = ArmResponse<AlertRuleList>,
