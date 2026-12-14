@@ -219,6 +219,7 @@ namespace Microsoft.Migrate {
 // Rename single-word generic resource trios and associated models to include RP/domain context.
 @@clientName(Wave, "MigrateWave", "csharp");
 @@clientName(WaveProperties, "MigrateWaveProperties", "csharp");
+@@clientName(WaveProperties.arg, "resourceGraph", "csharp");
 @@clientName(
   WaveProperties.plannedCompletionDate,
   "plannedCompletedOn",
@@ -244,6 +245,11 @@ namespace Microsoft.Migrate {
 @@clientName(
   MigrationSpecificPropertiesBase,
   "MigrationSpecificProperties",
+  "csharp"
+);
+@@clientName(
+  ServerMigrationSpecificProperties.drApplianceInventoryId,
+  "dataReplicationApplianceInventoryId",
   "csharp"
 );
 @@clientName(
