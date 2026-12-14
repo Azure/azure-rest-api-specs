@@ -98,7 +98,7 @@ interface StorageAccounts {
    *
    * TenantBound feature enablement and subscription feature registration requirements apply. Only TenantBound endpoint discovery is supported. Service and website endpoint eligibility follows the storage account GET rules for the requested kind and SKU.
    *
-   * Invalid request values, unsupported request properties or account configurations, unavailable features, and unavailable tenant scope are reported using the standard Storage error response.
+   * Invalid request values, unsupported request properties or account configurations, unavailable features, and unavailable tenant scope are reported using the standard Azure Resource Manager error response.
    */
   @added(Versions.v2027_03_01)
   @autoRoute
@@ -106,8 +106,7 @@ interface StorageAccounts {
     Request = StorageAccountListEndpointsContent,
     Response = StorageAccountListEndpointsResult,
     Scope = SubscriptionActionScope,
-    Parameters = LocationParameter,
-    Error = ErrorResponse
+    Parameters = LocationParameter
   >;
 
   /**
