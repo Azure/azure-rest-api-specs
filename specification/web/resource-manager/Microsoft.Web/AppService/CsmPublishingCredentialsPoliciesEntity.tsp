@@ -72,6 +72,7 @@ interface CsmPublishingCredentialsPoliciesEntities {
   /**
    * Description for Updates whether FTP is allowed on the site or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateFtpAllowed retains the existing App Service PUT path sites/{name}/basicPublishingCredentialsPolicies/ftp."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates whether FTP is allowed on the site or not.")
   updateFtpAllowed is CsmPublishingCredentialsPoliciesEntityOps.CreateOrUpdateSync<
@@ -131,6 +132,7 @@ interface CsmPublishingCredentialsPoliciesEntityOperationGroup {
   /**
    * Description for Updates whether user publishing credentials are allowed on the site or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateScmAllowed retains the existing App Service PUT path sites/{name}/basicPublishingCredentialsPolicies/scm."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates whether user publishing credentials are allowed on the site or not.")
   updateScmAllowed is CsmPublishingCredentialsPoliciesEntityOperationGroupOps.CreateOrUpdateSync<
@@ -185,6 +187,7 @@ interface CsmPublishingCredentialsPoliciesEntityFtpAllowedSlot {
   /**
    * Description for Updates whether FTP is allowed on the site or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateFtpAllowedSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/basicPublishingCredentialsPolicies/ftp."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates whether FTP is allowed on the site or not.")
   updateFtpAllowedSlot is FtpAllowedSlotOps.CreateOrUpdateSync<
@@ -251,6 +254,7 @@ interface CsmPublishingCredentialsPoliciesEntityScmAllowedSlot {
   /**
    * Description for Updates whether user publishing credentials are allowed on the site or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateScmAllowedSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/basicPublishingCredentialsPolicies/scm."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates whether user publishing credentials are allowed on the site or not.")
   updateScmAllowedSlot is ScmAllowedSlotOps.CreateOrUpdateSync<

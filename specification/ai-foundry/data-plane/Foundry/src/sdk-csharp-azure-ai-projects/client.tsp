@@ -178,7 +178,88 @@ namespace Azure.AI.Projects;
 @@clientName(RedTeam.simulationOnly, "IsSimulationOnly", "csharp");
 
 @@clientName(TaxonomySubCategory.enabled, "IsEnabled", "csharp");
+@@clientName(
+  OpenAI.CreateEvalCompletionsRunDataSource,
+  "CompletionsEvalRunDataSource",
+  "csharp"
+);
+@@clientName(
+  OpenAI.CreateEvalCompletionsRunDataSourceInputMessagesItemReference,
+  "CompletionsEvalRunInputMessagesItemReference",
+  "csharp"
+);
+@@clientName(
+  OpenAI.CreateEvalCompletionsRunDataSourceInputMessagesTemplate,
+  "CompletionsEvalRunInputMessagesTemplate",
+  "csharp"
+);
+@@clientName(
+  OpenAI.CreateEvalCompletionsRunDataSourceSamplingParams,
+  "CompletionsEvalRunSamplingParameters",
+  "csharp"
+);
+@@clientName(
+  OpenAI.CreateEvalCompletionsRunDataSource.sampling_params,
+  "SamplingParameters",
+  "csharp"
+);
+@@clientName(
+  OpenAI.CreateEvalJsonlRunDataSource,
+  "JsonlEvalRunDataSource",
+  "csharp"
+);
 
+@@clientName(ItemGenerationParams, "ItemGenerationConfiguration", "csharp");
+@@clientName(
+  ResponseRetrievalItemGenerationParams,
+  "ResponseRetrievalItemGenerationConfiguration",
+  "csharp"
+);
+@@clientName(
+  SyntheticDataGenerationItemGenerationParams,
+  "SyntheticDataItemGenerationConfiguration",
+  "csharp"
+);
+@@clientName(
+  TargetCompletionItemGenerationParams,
+  "TargetCompletionItemGenerationConfiguration",
+  "csharp"
+);
+
+@@clientName(
+  OpenAI.CreateChatCompletionRequestResponseFormat,
+  "ChatCompletionResponseFormat",
+  "csharp"
+);
+@@clientName(OpenAI.FunctionObject, "FunctionDefinition", "csharp");
+@@clientName(OpenAI.ResponseFormatText, "TextResponseFormat", "csharp");
+@@clientName(
+  OpenAI.ResponseFormatJsonObject,
+  "JsonObjectResponseFormat",
+  "csharp"
+);
+@@clientName(
+  OpenAI.ResponseFormatJsonSchema,
+  "JsonSchemaResponseFormat",
+  "csharp"
+);
+@@clientName(
+  OpenAI.ResponseFormatJsonSchemaJsonSchema,
+  "JsonSchemaDefinition",
+  "csharp"
+);
+@@clientName(OpenAI.EvalItem, "EvalMessage", "csharp");
+@@clientName(Azure.Core.Foundations.InnerError, "ProjectsInnerError", "csharp");
+@@clientName(
+  AgentInsightPrioritiesRead,
+  "AgentInsightPrioritiesDetails",
+  "csharp"
+);
+@@clientName(
+  TracesEvalRunDataSource.ingestion_delay_seconds,
+  "IngestionDelay",
+  "csharp"
+);
 // --------------------------------------------------------------------------------
 // Insights stores sub‐client
 // --------------------------------------------------------------------------------
@@ -568,17 +649,6 @@ namespace Azure.AI.Projects;
   },
   "csharp"
 );
-
-@@alternateType(
-  Azure.AI.Projects.ModelSamplingParams,
-  {
-    identity: "Azure.AI.Projects.Agents.ModelSamplingParams",
-    package: "Azure.AI.Projects.Agents",
-    minVersion: "3.0.0-beta.6",
-  },
-  "csharp"
-);
-
 @@usage(OpenAI.OutputItemType, Usage.output | Usage.json | Usage.input);
 @@alternateType(
   OpenAI.OutputItemType,
@@ -590,6 +660,105 @@ namespace Azure.AI.Projects;
   "csharp"
 );
 
+@@alternateType(
+  Azure.AI.Projects.ModelSamplingParams,
+  {
+    identity: "Azure.AI.Projects.Agents.ModelSamplingParams",
+    package: "Azure.AI.Projects.Agents",
+    minVersion: "3.0.0-beta.6",
+  },
+  "csharp"
+);
+@@alternateType(
+  Azure.AI.Projects.EvaluationModelConfiguration,
+  {
+    identity: "Azure.AI.Projects.Agents.EvaluationModelConfiguration",
+    package: "Azure.AI.Projects.Agents",
+    minVersion: "3.0.0-beta.6",
+  },
+  "csharp"
+);
+@@alternateType(
+  Azure.AI.Projects.EvaluationVoiceModelConfiguration,
+  {
+    identity: "Azure.AI.Projects.Agents.EvaluationVoiceModelConfiguration",
+    package: "Azure.AI.Projects.Agents",
+    minVersion: "3.0.0-beta.6",
+  },
+  "csharp"
+);
+@@alternateType(
+  Azure.AI.Projects.EvaluationAzureStandardVoiceModelConfiguration,
+  {
+    identity: "Azure.AI.Projects.Agents.EvaluationAzureStandardVoiceModelConfiguration",
+    package: "Azure.AI.Projects.Agents",
+    minVersion: "3.0.0-beta.6",
+  },
+  "csharp"
+);
+@@alternateType(
+  Azure.AI.Projects.UserConversationSimulationAudioEffect,
+  {
+    identity: "Azure.AI.Projects.Agents.UserConversationSimulationAudioEffect",
+    package: "Azure.AI.Projects.Agents",
+    minVersion: "3.0.0-beta.6",
+  },
+  "csharp"
+);
+@@alternateType(
+  Azure.AI.Projects.UserConversationSimulationAudioEffectsConfiguration,
+  {
+    identity: "Azure.AI.Projects.Agents.UserConversationSimulationAudioEffectsConfiguration",
+    package: "Azure.AI.Projects.Agents",
+    minVersion: "3.0.0-beta.6",
+  },
+  "csharp"
+);
+@@alternateType(
+  Azure.AI.Projects.UserConversationSimulationDefaultInterruptionConfiguration,
+  {
+    identity: "Azure.AI.Projects.Agents.UserConversationSimulationDefaultInterruptionConfiguration",
+    package: "Azure.AI.Projects.Agents",
+    minVersion: "3.0.0-beta.6",
+  },
+  "csharp"
+);
+@@alternateType(
+  Azure.AI.Projects.UserConversationSimulationInterruptionConfiguration,
+  {
+    identity: "Azure.AI.Projects.Agents.UserConversationSimulationInterruptionConfiguration",
+    package: "Azure.AI.Projects.Agents",
+    minVersion: "3.0.0-beta.6",
+  },
+  "csharp"
+);
+@@alternateType(
+  Azure.AI.Projects.UserConversationSimulationSimulatorType,
+  {
+    identity: "Azure.AI.Projects.Agents.UserConversationSimulationSimulatorType",
+    package: "Azure.AI.Projects.Agents",
+    minVersion: "3.0.0-beta.6",
+  },
+  "csharp"
+);
+@@alternateType(
+  Azure.AI.Projects.UserConversationSimulationTestCase,
+  {
+    identity: "Azure.AI.Projects.Agents.UserConversationSimulationTestCase",
+    package: "Azure.AI.Projects.Agents",
+    minVersion: "3.0.0-beta.6",
+  },
+  "csharp"
+);
+@@alternateType(
+  Azure.AI.Projects.UserConversationSimulationUserBehaviorConfiguration,
+  {
+    identity: "Azure.AI.Projects.Agents.UserConversationSimulationUserBehaviorConfiguration",
+    package: "Azure.AI.Projects.Agents",
+    minVersion: "3.0.0-beta.6",
+  },
+  "csharp"
+);
 // --------------------------------------------------------------------------------
 // Export OpenAI types from the OpenAI package instead of re-emitting them.
 // Each target verified public in OpenAI 2.11.0. Input/output TypeSpec twins

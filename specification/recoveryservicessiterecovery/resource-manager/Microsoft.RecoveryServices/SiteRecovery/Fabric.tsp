@@ -73,6 +73,7 @@ interface Fabrics {
       /**
        * OData filter options.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Fabrics.get.$filter retains the $filter query parameter for GET operations; preserve wire compatibility."
       @query("$filter")
       $filter?: string;
     },

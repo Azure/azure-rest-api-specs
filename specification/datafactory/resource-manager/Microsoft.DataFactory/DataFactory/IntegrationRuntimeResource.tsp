@@ -215,6 +215,7 @@ interface IntegrationRuntimeResources {
   /**
    * Force the integration runtime to synchronize credentials across integration runtime nodes, and this will override the credentials across all worker nodes with those available on the dispatcher node. If you already have the latest credential backup file, you should manually import it (preferred) on any self-hosted integration runtime node than using this API directly.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published IntegrationRuntimes_SyncCredentials POST response is HTTP 200 without a body."
   @tag("integrationRuntimes")
   syncCredentials is ArmResourceActionSync<
     IntegrationRuntimeResource,
@@ -238,6 +239,7 @@ interface IntegrationRuntimeResources {
   /**
    * Upgrade self-hosted integration runtime to latest version if availability.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published IntegrationRuntimes_Upgrade POST response is HTTP 200 without a body."
   @tag("integrationRuntimes")
   upgrade is ArmResourceActionSync<
     IntegrationRuntimeResource,
@@ -249,6 +251,7 @@ interface IntegrationRuntimeResources {
   /**
    * Remove all linked integration runtimes under specific data factory in a self-hosted integration runtime.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published IntegrationRuntimes_RemoveLinks POST response is HTTP 200 without a body."
   @tag("integrationRuntimes")
   removeLinks is ArmResourceActionSync<
     IntegrationRuntimeResource,

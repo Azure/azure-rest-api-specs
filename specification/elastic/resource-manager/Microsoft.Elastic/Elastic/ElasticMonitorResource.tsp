@@ -101,6 +101,7 @@ interface ElasticMonitorResources {
       /**
        * Indicates whether to perform a soft delete. When set to true, the Azure resource (Liftr integration) only is deleted and not the Partner Cloud resource. When set to false (default), the resource is permanently deleted from both Azure and the Partner Cloud.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing monitor DELETE requests use softDelete to retain the partner cloud resource when deleting the Azure integration."
       @added(Versions.v2026_03_15_preview)
       @query("softDelete")
       softDelete?: boolean = false;
@@ -211,6 +212,7 @@ interface ElasticMonitorResources {
   /**
    * Update the VM details that will be monitored by the Elastic monitor resource, ensuring optimal observability and performance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published VMCollection_Update POST response is HTTP 200 without a body."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("vmCollectionUpdate")
   vMCollectionUpdate is ArmResourceActionSync<
@@ -366,6 +368,7 @@ interface ElasticMonitorResources {
   /**
    * Detach and delete an existing traffic filter from your Elastic monitor resource, removing its network traffic control capabilities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published DetachAndDeleteTrafficFilter_Delete POST response is HTTP 200 without a body."
   @action("detachAndDeleteTrafficFilter")
   detachAndDeleteTrafficFilterDelete is ArmResourceActionSync<
     ElasticMonitorResource,
@@ -405,6 +408,7 @@ interface ElasticMonitorResources {
   /**
    * Delete an existing traffic filter associated with your Elastic monitor resource, removing its network traffic control capabilities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published TrafficFilters_Delete POST response is HTTP 200 without a body."
   @action("deleteTrafficFilter")
   trafficFiltersDelete is ArmResourceActionSync<
     ElasticMonitorResource,

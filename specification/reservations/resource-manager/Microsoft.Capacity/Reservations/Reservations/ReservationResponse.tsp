@@ -63,6 +63,7 @@ interface ReservationResponses {
       /**
        * Supported value of this query is renewProperties
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ReservationResponses.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     },
@@ -119,6 +120,7 @@ interface ReservationResponses {
   /**
    * Archiving a `Reservation` moves it to `Archived` state.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Reservation_Archive POST response is HTTP 200 without a body."
   @summary("Archive a `Reservation`.")
   @tag("Reservation, Archive")
   archive is ArmResourceActionSync<
@@ -133,6 +135,7 @@ interface ReservationResponses {
    * Restores a `Reservation` to the state it was before archiving.
    *
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Reservation_Unarchive POST response is HTTP 200 without a body."
   @summary("Unarchive a `Reservation`.")
   @tag("Reservation, Unarchive")
   unarchive is ArmResourceActionSync<

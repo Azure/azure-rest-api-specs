@@ -276,6 +276,7 @@ interface EgressConfigs {
    * whose referenced setting names appear to contain credentials, which return
    * 400 Bad Request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateEgressConfig retains the existing App Service PUT path sites/{name}/config/egress."
   @summary("Creates or replaces the egress configuration for an app.")
   createOrUpdateEgressConfig is EgressConfigOps.CreateOrUpdateSync<
     EgressConfig,
@@ -351,6 +352,7 @@ interface EgressConfigSlotConfigs {
    * whose referenced setting names appear to contain credentials, which return
    * 400 Bad Request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateEgressConfigSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/egress."
   @summary("Creates or replaces the egress configuration for a deployment slot.")
   createOrUpdateEgressConfigSlot is EgressConfigSlotOps.CreateOrUpdateSync<
     EgressConfig,

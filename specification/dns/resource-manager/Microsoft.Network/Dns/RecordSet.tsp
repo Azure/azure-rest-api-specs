@@ -65,6 +65,7 @@ interface RecordSets {
   /**
    * Creates or updates a record set within a DNS zone. Record sets of type SOA can be updated but not created (they are created when the DNS zone is created).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: DNS record sets use the existing path with a variable recordType resource segment."
   @put
   @armResourceCreateOrUpdate(RecordSet)
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}/{recordType}/{+relativeRecordSetName}")

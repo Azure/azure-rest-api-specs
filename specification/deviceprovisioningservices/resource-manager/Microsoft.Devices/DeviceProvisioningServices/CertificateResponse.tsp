@@ -47,6 +47,7 @@ alias CertificateNameQuery2 = {
    * This is optional, and it is the Common Name of the certificate.
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing CertificateNameQuery2.certificate.name retains the certificate.name query parameter for DELETE operations; preserve wire compatibility."
   @query("certificate.name")
   `certificate.name`?: string;
 };
@@ -56,6 +57,7 @@ alias CertificateNameQuery3 = {
    * Time the certificate is created.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing POST contracts using CertificateNameQuery3.certificateCreated retain the certificate.created query parameter for wire compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing CertificateNameQuery3.certificateCreated retains the certificate.created query parameter for DELETE operations; preserve wire compatibility."
   @query("certificate.created")
   certificateCreated?: utcDateTime;
 };
@@ -65,6 +67,7 @@ alias CertificateNameQuery4 = {
    * Certificate last updated time.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing POST contracts using CertificateNameQuery4.certificateLastUpdated retain the certificate.lastUpdated query parameter for wire compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing CertificateNameQuery4.certificateLastUpdated retains the certificate.lastUpdated query parameter for DELETE operations; preserve wire compatibility."
   @query("certificate.lastUpdated")
   certificateLastUpdated?: utcDateTime;
 };
@@ -120,18 +123,21 @@ interface CertificateResponses {
       /**
        * Raw data within the certificate.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing CertificateResponses.delete.certificateRawBytes retains the certificate.rawBytes query parameter for DELETE operations; preserve wire compatibility."
       @query("certificate.rawBytes")
       certificateRawBytes?: bytes;
 
       /**
        * Indicates if certificate has been verified by owner of the private key.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing CertificateResponses.delete.certificateIsVerified retains the certificate.isVerified query parameter for DELETE operations; preserve wire compatibility."
       @query("certificate.isVerified")
       certificateIsVerified?: boolean;
 
       /**
        * A description that mentions the purpose of the certificate.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing CertificateResponses.delete.certificatePurpose retains the certificate.purpose query parameter for DELETE operations; preserve wire compatibility."
       @query("certificate.purpose")
       certificatePurpose?: CertificatePurpose;
 
@@ -141,12 +147,14 @@ interface CertificateResponses {
       /**
        * Indicates if the certificate contains a private key.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing CertificateResponses.delete.certificateHasPrivateKey retains the certificate.hasPrivateKey query parameter for DELETE operations; preserve wire compatibility."
       @query("certificate.hasPrivateKey")
       certificateHasPrivateKey?: boolean;
 
       /**
        * Random number generated to indicate Proof of Possession.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing CertificateResponses.delete.certificateNonce retains the certificate.nonce query parameter for DELETE operations; preserve wire compatibility."
       @query("certificate.nonce")
       certificateNonce?: string;
     },

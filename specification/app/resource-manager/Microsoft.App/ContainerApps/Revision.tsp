@@ -53,6 +53,7 @@ interface ContainerAppsRevisions {
   /**
    * Activates a revision for a Container App
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published activate revision operation returns HTTP 200 without a response body."
   @action("activate")
   @summary("Activates a revision for a Container App")
   activateRevision is ArmResourceActionSync<
@@ -65,6 +66,7 @@ interface ContainerAppsRevisions {
   /**
    * Deactivates a revision for a Container App
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published deactivate revision operation returns HTTP 200 without a response body."
   @action("deactivate")
   @summary("Deactivates a revision for a Container App")
   deactivateRevision is ArmResourceActionSync<
@@ -77,6 +79,7 @@ interface ContainerAppsRevisions {
   /**
    * Restarts a revision for a Container App
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published restart revision operation returns HTTP 200 without a response body."
   @action("restart")
   @summary("Restarts a revision for a Container App")
   restartRevision is ArmResourceActionSync<

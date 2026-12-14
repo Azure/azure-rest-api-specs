@@ -161,12 +161,14 @@ interface Sites {
       /**
        * If true, web app metrics are also deleted.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Sites.delete.deleteMetrics retains the deleteMetrics query parameter for DELETE operations; preserve wire compatibility."
       @query("deleteMetrics")
       deleteMetrics?: boolean;
 
       /**
        * Specify false if you want to keep empty App Service plan. By default, empty App Service plan is deleted.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Sites.delete.deleteEmptyServerFarm retains the deleteEmptyServerFarm query parameter for DELETE operations; preserve wire compatibility."
       @query("deleteEmptyServerFarm")
       deleteEmptyServerFarm?: boolean;
     },
@@ -238,6 +240,7 @@ interface Sites {
   /**
    * Description for Replaces the application settings of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateApplicationSettings retains the existing App Service PUT path sites/{name}/config/appsettings."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Replaces the application settings of an app.")
   @put
@@ -264,6 +267,7 @@ interface Sites {
   /**
    * Description for Updates the Authentication / Authorization settings associated with web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateAuthSettings retains the existing App Service PUT path sites/{name}/config/authsettings."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the Authentication / Authorization settings associated with web app.")
   @put
@@ -290,6 +294,7 @@ interface Sites {
   /**
    * Description for Updates the Azure storage account configurations of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateAzureStorageAccounts retains the existing App Service PUT path sites/{name}/config/azurestorageaccounts."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the Azure storage account configurations of an app.")
   @put
@@ -316,6 +321,7 @@ interface Sites {
   /**
    * Description for Updates the backup configuration of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateBackupConfiguration retains the existing App Service PUT path sites/{name}/config/backup."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the backup configuration of an app.")
   @put
@@ -357,6 +363,7 @@ interface Sites {
   /**
    * Description for Replaces the connection strings of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateConnectionStrings retains the existing App Service PUT path sites/{name}/config/connectionstrings."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Replaces the connection strings of an app.")
   @put
@@ -383,6 +390,7 @@ interface Sites {
   /**
    * Description for Replaces the metadata of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateMetadata retains the existing App Service PUT path sites/{name}/config/metadata."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Replaces the metadata of an app.")
   @put
@@ -423,6 +431,7 @@ interface Sites {
   /**
    * Description for Updates the Push settings associated with web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateSitePushSettings retains the existing App Service PUT path sites/{name}/config/pushsettings."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the Push settings associated with web app.")
   @put
@@ -516,6 +525,7 @@ interface Sites {
   /**
    * Description for Invoke the OneDeploy publish web app extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOneDeployOperation retains the existing App Service PUT path sites/{name}/extensions/onedeploy."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Invoke the OneDeploy publish web app extension.")
   @put
@@ -579,6 +589,7 @@ interface Sites {
   /**
    * Description for Add or update a host level secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateHostSecret retains the existing App Service PUT path sites/{name}/host/default/{keyType}/{keyName}."
   @summary("Add or update a host level secret.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/host/default/{keyType}/{keyName}")
   @put
@@ -709,6 +720,7 @@ interface Sites {
    * Description for Restores a web app.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: web app storage migration uses its existing PUT action route."
   @summary("Restores a web app.")
   @put
   @action("migrate")
@@ -1215,6 +1227,7 @@ interface Sites {
   /**
    * Description for Starts an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published WebApps_Start POST response is HTTP 200 without a body."
   @summary("Starts an app (or deployment slot, if specified).")
   start is ArmResourceActionSync<
     Site,
@@ -1625,12 +1638,14 @@ interface WebApps {
       /**
        * If true, web app metrics are also deleted.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing WebApps.deleteSlot.deleteMetrics retains the deleteMetrics query parameter for DELETE operations; preserve wire compatibility."
       @query("deleteMetrics")
       deleteMetrics?: boolean;
 
       /**
        * Specify false if you want to keep empty App Service plan. By default, empty App Service plan is deleted.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing WebApps.deleteSlot.deleteEmptyServerFarm retains the deleteEmptyServerFarm query parameter for DELETE operations; preserve wire compatibility."
       @query("deleteEmptyServerFarm")
       deleteEmptyServerFarm?: boolean;
     },
@@ -1710,6 +1725,7 @@ interface WebApps {
   /**
    * Description for Replaces the application settings of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateApplicationSettingsSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/appsettings."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Replaces the application settings of an app.")
   @put
@@ -1736,6 +1752,7 @@ interface WebApps {
   /**
    * Description for Updates the Authentication / Authorization settings associated with web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateAuthSettingsSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/authsettings."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the Authentication / Authorization settings associated with web app.")
   @put
@@ -1762,6 +1779,7 @@ interface WebApps {
   /**
    * Description for Updates the Azure storage account configurations of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateAzureStorageAccountsSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/azurestorageaccounts."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the Azure storage account configurations of an app.")
   @put
@@ -1788,6 +1806,7 @@ interface WebApps {
   /**
    * Description for Updates the backup configuration of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateBackupConfigurationSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/backup."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the backup configuration of an app.")
   @put
@@ -1829,6 +1848,7 @@ interface WebApps {
   /**
    * Description for Replaces the connection strings of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateConnectionStringsSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/connectionstrings."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Replaces the connection strings of an app.")
   @put
@@ -1855,6 +1875,7 @@ interface WebApps {
   /**
    * Description for Replaces the metadata of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateMetadataSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/metadata."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Replaces the metadata of an app.")
   @put
@@ -1903,6 +1924,7 @@ interface WebApps {
   /**
    * Description for Updates the Push settings associated with web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateSitePushSettingsSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/pushsettings."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates the Push settings associated with web app.")
   @put
@@ -2034,6 +2056,7 @@ interface WebApps {
   /**
    * Description for Add or update a host level secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateHostSecretSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/host/default/{keyType}/{keyName}."
   @summary("Add or update a host level secret.")
   @put
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/host/default/{keyType}/{keyName}")

@@ -16,6 +16,7 @@ vi.mock("yaml", () => ({
 import { readFile } from "node:fs/promises";
 import { parse } from "yaml";
 import validateApproval from "../../src/package-name-approval/validate-approval.ts";
+import { ANALYSIS_REQUIRED_MARKER } from "../../src/package-name-approval/project-reviews.ts";
 
 /** Mock protected-labels.yml content */
 const protectedLabelsYaml = {
@@ -127,6 +128,93 @@ describe("validate-approval", () => {
   });
 
   describe("labeled - per-language approval", () => {
+    it.each(["package-name-java-approved", "package-name-approved-all"])(
+      "does not accept %s while fresh analysis is required",
+      async (labelName) => {
+        context.payload = createPRLabeledPayload({
+          action: "labeled",
+          labelName,
+          actor: "global-admin1",
+          labels: ["package-name-review-required", "package-name-java-pending"],
+          isMgmt: true,
+        });
+        github.rest.issues.listComments.mockResolvedValue({
+          data: [
+            {
+              id: 1,
+              user: { login: "github-actions[bot]" },
+              body: `${ANALYSIS_REQUIRED_MARKER}\n<!-- package-name-review-bot -->`,
+            },
+          ],
+        });
+
+        await validateApproval(args());
+
+        expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+        expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+        expect(github.rest.issues.updateComment).not.toHaveBeenCalled();
+        expect(github.rest.issues.createComment).not.toHaveBeenCalled();
+        expect(github.rest.pulls.get).not.toHaveBeenCalled();
+        expect(core.warning).toHaveBeenCalledWith(
+          "Fresh package-name analysis is required before accepting approvals",
+        );
+      },
+    );
+
+    it("approves the language across both project tables without adding a summary", async () => {
+      context.payload = createPRLabeledPayload({
+        action: "labeled",
+        labelName: "package-name-java-approved",
+        actor: "approver1",
+        labels: [
+          "package-name-review-required",
+          "package-name-java-approved",
+          "package-name-java-pending",
+        ],
+      });
+      github.rest.pulls.get.mockResolvedValue({
+        data: { labels: [{ name: "package-name-java-approved" }] },
+      });
+      github.rest.issues.listComments.mockResolvedValue({
+        data: [
+          {
+            id: 123,
+            user: { type: "Bot", login: "github-actions[bot]" },
+            body: [
+              "### Project: A",
+              "| java | `azure-ai-a` | — | — | ⏳ Pending | reviewer |",
+              "### Project: B",
+              "| java | `azure-ai-b` | — | — | ⏳ Pending | reviewer |",
+              "<!-- package-name-review-bot -->",
+            ].join("\n"),
+          },
+        ],
+      });
+
+      await validateApproval(args());
+
+      expect(github.rest.issues.updateComment).toHaveBeenCalledWith(
+        expect.objectContaining({
+          comment_id: 123,
+          body: expect.stringContaining(
+            "| java | `azure-ai-a` | — | — | ✅ Approved by @approver1 |",
+          ) as unknown,
+        }),
+      );
+      expect(github.rest.issues.updateComment).toHaveBeenCalledWith(
+        expect.objectContaining({
+          body: expect.stringContaining(
+            "| java | `azure-ai-b` | — | — | ✅ Approved by @approver1 |",
+          ) as unknown,
+        }),
+      );
+      expect(github.rest.issues.updateComment).toHaveBeenCalledWith(
+        expect.objectContaining({
+          body: expect.not.stringContaining("**Overall:**") as unknown,
+        }),
+      );
+    });
+
     it("should skip when package-name-review-required label is absent", async () => {
       context.payload = createPRLabeledPayload({
         action: "labeled",

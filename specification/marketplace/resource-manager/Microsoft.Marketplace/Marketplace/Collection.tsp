@@ -60,6 +60,7 @@ interface Collections {
   /**
    * Set rule for specific private store and collection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published SetCollectionRules POST response is HTTP 200 without a body."
   @action("setRules")
   setCollectionRules is ArmResourceActionSync<
     Collection,

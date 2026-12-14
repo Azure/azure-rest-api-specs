@@ -47,6 +47,7 @@ interface SessionHosts {
       /**
        * Force flag to update assign, unassign or reassign personal desktop.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing SessionHosts.update.force retains the force query parameter for PATCH operations; preserve wire compatibility."
       @query("force")
       force?: boolean;
     }
@@ -61,6 +62,7 @@ interface SessionHosts {
       /**
        * Force flag to force sessionHost deletion even when userSession exists.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing SessionHosts.delete.force retains the force query parameter for DELETE operations; preserve wire compatibility."
       @query("force")
       force?: boolean;
     }
@@ -118,6 +120,7 @@ interface SessionHosts {
    * Retry provisioning on a SessionHost.
    * @Introduced in version 2023-11-01-preview
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published SessionHosts_RetryProvisioning POST response is HTTP 200 without a body."
   @added(Versions.vLatestPreview)
   retryProvisioning is ArmResourceActionSync<SessionHost, void, OkResponse>;
 
