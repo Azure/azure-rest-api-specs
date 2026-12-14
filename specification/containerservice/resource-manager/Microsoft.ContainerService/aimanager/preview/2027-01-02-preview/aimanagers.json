@@ -2946,11 +2946,11 @@
     },
     "LoraAdapter": {
       "type": "object",
-      "description": "A LoRA adapter produced by Microsoft Foundry fine-tuning. It must be compatible\nwith the base model of the deployed model. A request with an adapter that does\nnot meet these requirements and can be validated synchronously, such as a\n`modelSourceResourceId` that does not reference a `MicrosoftFoundry`\nModelSource, is rejected with HTTP 400 (Bad Request); otherwise the failure is\nreported as `Failed` in `status.loraAdapters`.",
+      "description": "A LoRA adapter produced by Microsoft Foundry fine-tuning. It must be compatible with the base model of the deployed model.",
       "properties": {
         "name": {
           "type": "string",
-          "description": "The adapter name, unique across all model deployments in the AI Manager namespace. A name duplicated within `loraAdapters` is rejected with HTTP 400 (Bad Request); a name already used by another deployment in the namespace is reported as `Failed` in `status.loraAdapters`, and the other deployment keeps the name.",
+          "description": "The adapter name, unique across all model deployments in the AI Manager namespace.",
           "maxLength": 63,
           "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
         },
@@ -2986,7 +2986,7 @@
           {
             "name": "Pending",
             "value": "Pending",
-            "description": "The adapter is accepted and waiting to be processed, or the deployment has no ready replicas, e.g. when scaled to zero."
+            "description": "The adapter is waiting to be processed or for a ready replica."
           },
           {
             "name": "Loading",
@@ -2996,7 +2996,7 @@
           {
             "name": "Ready",
             "value": "Ready",
-            "description": "The adapter is loaded and serving requests on every ready replica, and at least one replica is ready."
+            "description": "The adapter is loaded on every ready replica and serving requests."
           },
           {
             "name": "Degraded",
@@ -3006,14 +3006,14 @@
           {
             "name": "Failed",
             "value": "Failed",
-            "description": "The adapter is not serving on any replica because it failed asynchronous processing, e.g. a name conflict with another deployment in the AI Manager namespace, a download failure, or a load failure; see `error` for details."
+            "description": "The adapter is not serving on any replica, e.g. due to a name conflict, download failure, or load failure; see `error` for details."
           }
         ]
       }
     },
     "LoraAdapterStatus": {
       "type": "object",
-      "description": "The runtime status of a LoRA adapter, aggregated across the replicas of the\ndeployment. After a PUT completes, the state keeps tracking the replicas: it\ncan change between `Ready`, `Degraded`, and `Failed` as replicas are added,\nrestarted, or recovered, without changing the `provisioningState` of the\ndeployment.",
+      "description": "The runtime status of a LoRA adapter, aggregated across the replicas of the deployment.",
       "properties": {
         "name": {
           "type": "string",
@@ -3218,7 +3218,7 @@
         },
         "loraAdapters": {
           "type": "array",
-          "description": "LoRA adapters served with the model, matched by `name`: adding, removing, or\nchanging an entry loads, unloads, or upgrades that adapter. Omitting this\nproperty in a PUT removes all adapters.\n\nInvalid adapter configuration, such as duplicate names in this list, is\nrejected with HTTP 400 (Bad Request). Failures detected while the request\nis processed asynchronously, such as a name already used by another\ndeployment in the AI Manager namespace or a download or load failure, are\nreported in `status.loraAdapters`. The PUT operation succeeds only if every\nadapter reaches `Ready`; if any adapter ends in `Degraded` or `Failed`, the\n`provisioningState` is `Failed` and the base model keeps serving.",
+          "description": "LoRA adapters served with the model, matched by `name`: adding, removing, or changing an entry loads, unloads, or upgrades that adapter. If a create or update leaves any adapter `Degraded` or `Failed`, the operation fails; see `status.loraAdapters` for details.",
           "maxItems": 8,
           "items": {
             "$ref": "#/definitions/LoraAdapter"

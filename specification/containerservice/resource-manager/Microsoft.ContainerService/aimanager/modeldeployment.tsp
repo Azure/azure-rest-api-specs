@@ -86,19 +86,7 @@ model ModelDeploymentProperties {
 
   @maxItems(8)
   @identifiers(#["name"])
-  @doc("""
-    LoRA adapters served with the model, matched by `name`: adding, removing, or
-    changing an entry loads, unloads, or upgrades that adapter. Omitting this
-    property in a PUT removes all adapters.
-    
-    Invalid adapter configuration, such as duplicate names in this list, is
-    rejected with HTTP 400 (Bad Request). Failures detected while the request
-    is processed asynchronously, such as a name already used by another
-    deployment in the AI Manager namespace or a download or load failure, are
-    reported in `status.loraAdapters`. The PUT operation succeeds only if every
-    adapter reaches `Ready`; if any adapter ends in `Degraded` or `Failed`, the
-    `provisioningState` is `Failed` and the base model keeps serving.
-    """)
+  @doc("LoRA adapters served with the model, matched by `name`: adding, removing, or changing an entry loads, unloads, or upgrades that adapter. If a create or update leaves any adapter `Degraded` or `Failed`, the operation fails; see `status.loraAdapters` for details.")
   loraAdapters?: LoraAdapter[];
 
   @visibility(Lifecycle.Read)
@@ -179,18 +167,11 @@ model ModelDeploymentStatus {
   loraAdapters?: LoraAdapterStatus[];
 }
 
-@doc("""
-  A LoRA adapter produced by Microsoft Foundry fine-tuning. It must be compatible
-  with the base model of the deployed model. A request with an adapter that does
-  not meet these requirements and can be validated synchronously, such as a
-  `modelSourceResourceId` that does not reference a `MicrosoftFoundry`
-  ModelSource, is rejected with HTTP 400 (Bad Request); otherwise the failure is
-  reported as `Failed` in `status.loraAdapters`.
-  """)
+@doc("A LoRA adapter produced by Microsoft Foundry fine-tuning. It must be compatible with the base model of the deployed model.")
 model LoraAdapter {
   @maxLength(63)
   @pattern("^[a-z0-9]([-a-z0-9]*[a-z0-9])?$")
-  @doc("The adapter name, unique across all model deployments in the AI Manager namespace. A name duplicated within `loraAdapters` is rejected with HTTP 400 (Bad Request); a name already used by another deployment in the namespace is reported as `Failed` in `status.loraAdapters`, and the other deployment keeps the name.")
+  @doc("The adapter name, unique across all model deployments in the AI Manager namespace.")
   name: string;
 
   @doc("The Foundry model ID of the adapter in the form `modelName/version`, e.g. `llama-support-adapter/3`.")
@@ -200,13 +181,7 @@ model LoraAdapter {
   modelSourceResourceId: ModelSourceResourceId;
 }
 
-@doc("""
-  The runtime status of a LoRA adapter, aggregated across the replicas of the
-  deployment. After a PUT completes, the state keeps tracking the replicas: it
-  can change between `Ready`, `Degraded`, and `Failed` as replicas are added,
-  restarted, or recovered, without changing the `provisioningState` of the
-  deployment.
-  """)
+@doc("The runtime status of a LoRA adapter, aggregated across the replicas of the deployment.")
 model LoraAdapterStatus {
   @visibility(Lifecycle.Read)
   @doc("The adapter name, matching an entry in `properties.loraAdapters`.")
@@ -229,19 +204,19 @@ model LoraAdapterStatus {
 union LoraAdapterState {
   string,
 
-  @doc("The adapter is accepted and waiting to be processed, or the deployment has no ready replicas, e.g. when scaled to zero.")
+  @doc("The adapter is waiting to be processed or for a ready replica.")
   Pending: "Pending",
 
   @doc("The adapter files are being downloaded and loaded into the inference engine.")
   Loading: "Loading",
 
-  @doc("The adapter is loaded and serving requests on every ready replica, and at least one replica is ready.")
+  @doc("The adapter is loaded on every ready replica and serving requests.")
   Ready: "Ready",
 
   @doc("The adapter is serving on some replicas but failed on others; see `error` for details.")
   Degraded: "Degraded",
 
-  @doc("The adapter is not serving on any replica because it failed asynchronous processing, e.g. a name conflict with another deployment in the AI Manager namespace, a download failure, or a load failure; see `error` for details.")
+  @doc("The adapter is not serving on any replica, e.g. due to a name conflict, download failure, or load failure; see `error` for details.")
   Failed: "Failed",
 }
 
