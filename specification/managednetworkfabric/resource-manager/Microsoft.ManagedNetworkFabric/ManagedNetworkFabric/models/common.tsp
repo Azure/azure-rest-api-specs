@@ -1922,6 +1922,10 @@ model NetworkDeviceRunValidationResponseProperties
   "ErrorResponse",
   Azure.ResourceManager.CommonTypes.Versions.v5
 )
+@Azure.ResourceManager.CommonTypes.Private.armCommonDefinition(
+  "ErrorResponse",
+  Azure.ResourceManager.CommonTypes.Versions.v6
+)
 model CommonErrorResponse {
   ...Azure.ResourceManager.ErrorResponse;
 }
