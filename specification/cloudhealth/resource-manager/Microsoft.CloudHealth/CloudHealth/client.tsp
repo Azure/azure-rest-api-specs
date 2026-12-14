@@ -203,8 +203,13 @@ namespace Microsoft.CloudHealth {
     specification: DiscoveryRuleSpecification;
 
     @added(Versions.v2026_05_01_preview)
+    @removed(Versions.v2026_12_01_preview)
     @doc("Whether to automatically add a signal for the Azure resource's availability state from Azure Resource Health to the discovered entities. Defaults to `Enabled`.")
     addResourceHealthSignal?: ResourceHealthAvailabilityStateSignalBehavior;
+
+    @added(Versions.v2026_12_01_preview)
+    @doc("Platform signal policies for discovered resources. Omission uses Automatic; responses include normalized policy without entity signal state.")
+    platformSignals?: PlatformSignals;
   }
 
   @parentResource(HealthModel)

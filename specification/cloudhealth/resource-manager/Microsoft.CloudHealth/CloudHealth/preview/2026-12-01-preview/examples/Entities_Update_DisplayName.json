@@ -1,0 +1,35 @@
+{
+  "title": "Update only an entity display name",
+  "operationId": "Entities_Update",
+  "parameters": {
+    "api-version": "2026-12-01-preview",
+    "subscriptionId": "abcdef12-3456-7890-abcd-ef1234567890",
+    "resourceGroupName": "online-store-rg",
+    "healthModelName": "online-store",
+    "entityName": "orders-api",
+    "properties": {
+      "properties": {
+        "displayName": "Orders API - production"
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/abcdef12-3456-7890-abcd-ef1234567890/resourceGroups/online-store-rg/providers/Microsoft.CloudHealth/healthmodels/online-store/entities/orders-api",
+        "name": "orders-api",
+        "type": "Microsoft.CloudHealth/healthmodels/entities",
+        "properties": {
+          "provisioningState": "Succeeded",
+          "displayName": "Orders API - production",
+          "impact": "Limited"
+        }
+      }
+    },
+    "202": {
+      "headers": {
+        "location": "https://management.azure.com/subscriptions/abcdef12-3456-7890-abcd-ef1234567890/providers/Microsoft.CloudHealth/locations/eastus/operations/c4a9d3b2-5e6f-7081-92a3-b4c5d6e7f809?api-version=2026-12-01-preview"
+      }
+    }
+  }
+}
