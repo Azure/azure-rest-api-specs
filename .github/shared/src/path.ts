@@ -18,11 +18,6 @@ export function includesSegment(path: string, segment: string): boolean {
   return untilLastSegment(path, segment) !== "";
 }
 
-/** Returns the last four path segments joined with forward slashes. */
-export function getLastFourPathSegments(path: string): string {
-  return path.split("/").slice(-4).join("/");
-}
-
 /**
  * Wraps `path.resolve(path)` with a cache to improve performance
  */
