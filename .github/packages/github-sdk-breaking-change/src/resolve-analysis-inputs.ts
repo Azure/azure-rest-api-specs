@@ -1,6 +1,7 @@
 import { detectChangedSpecConfigFromChangedFiles } from "@azure-tools/spec-gen-sdk-runner";
 import { isFullGitSha } from "@azure-tools/specs-shared/git";
 import { getSdkLanguage, sdkLabels, SdkName } from "@azure-tools/specs-shared/sdk-types";
+import { createIssueCommentsCache } from "@azure-tools/github-core/comment";
 import type { GitHubScriptArgs, WebhookEvent } from "@azure-tools/github-core/github";
 import { publishStatus } from "./status.ts";
 
@@ -138,6 +139,32 @@ export async function resolveAnalysisTrigger({
     core.setOutput("sdk-language", sdkLanguage);
     core.setOutput("sdk-repository", repoName);
     shouldRun = labelArtifact.labelValue;
+
+    // A clean SDK validation makes this language's bot reports obsolete; preserve all other comments.
+    if (labelArtifact.labelValue === "false") {
+      const markers = [
+        `<!-- /azsdk sdk-breaking-analysis ${sdkLanguage} -->`,
+        `<!-- /azsdk sdk-breaking-mitigate ${sdkLanguage} -->`,
+      ];
+      const comments = await createIssueCommentsCache(
+        github,
+        context.repo.owner,
+        context.repo.repo,
+        pullNumber,
+      ).get();
+      for (const comment of comments) {
+        if (
+          comment.user?.login === "github-actions[bot]" &&
+          markers.some((marker) => comment.body?.includes(marker))
+        ) {
+          await github.rest.issues.deleteComment({
+            ...context.repo,
+            comment_id: comment.id,
+          });
+          core.info(`Deleted SDK breaking-change comment ${comment.id} for ${sdkLanguage}.`);
+        }
+      }
+    }
   } finally {
     await publishStatus({
       core,
