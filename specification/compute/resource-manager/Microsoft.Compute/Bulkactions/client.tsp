@@ -295,6 +295,22 @@ namespace Microsoft.Compute;
   "csharp"
 );
 // Keep storage and disk models local to preserve extensible caching values.
+@@alternateType(
+  DiskCreateOptionTypes,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.DiskCreateOptionType",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  StorageAccountTypes,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.StorageAccountType",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
 // SDK typing exception pending review: Compute's PackageReferenceId remains string.
 @@alternateType(
   VMGalleryApplication,
@@ -412,6 +428,14 @@ model ComputeHardwareProfileReference is HardwareProfile;
   SshPublicKey,
   {
     identity: "Azure.ResourceManager.Compute.Models.SshPublicKeyConfiguration",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  LinuxConfiguration,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.LinuxConfiguration",
     package: "Azure.ResourceManager.Compute",
   },
   "csharp"
@@ -559,6 +583,7 @@ model WritableNetworkSubResourceReference is SubResource;
 );
 // Omitted security and priority choices will be added in future service API versions.
 @@clientName(PriorityType, "BulkActionsVirtualMachinePriorityType", "csharp");
+// Compute's IP tag can send firstPartyServiceTagId, which BulkActions does not define.
 @@clientName(VirtualMachineIpTag, "BulkActionsVirtualMachineIPTag", "csharp");
 @@clientName(
   VirtualMachineNetworkInterfaceConfiguration,
@@ -584,7 +609,6 @@ model WritableNetworkSubResourceReference is SubResource;
 @@clientName(DataDisk, "BulkActionVirtualMachineDataDisk", "csharp");
 @@clientName(ImageReference, "BulkActionImageReference", "csharp");
 @@clientName(SecurityProfile, "BulkActionSecurityProfile", "csharp");
-@@clientName(LinuxConfiguration, "BulkActionLinuxConfiguration", "csharp");
 @@clientName(WindowsConfiguration, "BulkActionWindowsConfiguration", "csharp");
 @@clientName(WinRMListener, "BulkActionWinRMListener", "csharp");
 @@clientName(
@@ -720,11 +744,6 @@ model WritableNetworkSubResourceReference is SubResource;
   "csharp"
 );
 @@clientName(
-  LinuxConfiguration.provisionVMAgent,
-  "IsProvisionVMAgent",
-  "csharp"
-);
-@@clientName(
   NetworkInterfaceReferenceProperties.primary,
   "IsPrimary",
   "csharp"
@@ -822,11 +841,6 @@ model WritableNetworkSubResourceReference is SubResource;
 @@clientName(CachingTypes, "BulkActionsCachingType", "csharp");
 @@clientName(DiskControllerTypes, "BulkActionsDiskControllerType", "csharp");
 @@clientName(
-  DiskCreateOptionTypes,
-  "BulkActionsDiskCreateOptionType",
-  "csharp"
-);
-@@clientName(
   DiskDeleteOptionTypes,
   "BulkActionsDiskDeleteOptionType",
   "csharp"
@@ -846,43 +860,7 @@ model WritableNetworkSubResourceReference is SubResource;
 );
 @@clientName(SecurityTypes, "BulkActionsSecurityType", "csharp");
 @@clientName(SettingNames, "BulkActionsSettingName", "csharp");
-@@clientName(StorageAccountTypes, "BulkActionsStorageAccountType", "csharp");
 
-@@clientName(
-  StorageAccountTypes.Premium_LRS,
-  Azure.ClientGenerator.Core.exact("PremiumLrs"),
-  "csharp"
-);
-@@clientName(
-  StorageAccountTypes.PremiumV2_LRS,
-  Azure.ClientGenerator.Core.exact("PremiumV2Lrs"),
-  "csharp"
-);
-@@clientName(
-  StorageAccountTypes.Premium_ZRS,
-  Azure.ClientGenerator.Core.exact("PremiumZrs"),
-  "csharp"
-);
-@@clientName(
-  StorageAccountTypes.Standard_LRS,
-  Azure.ClientGenerator.Core.exact("StandardLrs"),
-  "csharp"
-);
-@@clientName(
-  StorageAccountTypes.StandardSSD_LRS,
-  Azure.ClientGenerator.Core.exact("StandardSsdLrs"),
-  "csharp"
-);
-@@clientName(
-  StorageAccountTypes.StandardSSD_ZRS,
-  Azure.ClientGenerator.Core.exact("StandardSsdZrs"),
-  "csharp"
-);
-@@clientName(
-  StorageAccountTypes.UltraSSD_LRS,
-  Azure.ClientGenerator.Core.exact("UltraSsdLrs"),
-  "csharp"
-);
 @@clientName(
   DiskControllerTypes.SCSI,
   Azure.ClientGenerator.Core.exact("Scsi"),
