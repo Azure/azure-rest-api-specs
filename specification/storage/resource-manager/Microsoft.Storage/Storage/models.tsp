@@ -235,6 +235,24 @@ union EnabledProtocols {
 }
 
 /**
+ * The mode of the Scale Namespace feature for an NFS file share.
+ */
+@added(Versions.v2026_12_01)
+union FileShareScaleMode {
+  string,
+
+  /**
+   * Uses Compatibility mode for the Scale Namespace feature. This is the default when no mode is specified.
+   */
+  Compatibility: "Compatibility",
+
+  /**
+   * Uses Scale mode for the Scale Namespace feature.
+   */
+  Scale: "Scale",
+}
+
+/**
  * The property is for NFS share only. The default is NoRootSquash.
  */
 union RootSquashType {
@@ -355,6 +373,39 @@ union AllowedCopyScope {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @added(Versions.v2025_08_01)
   All: "All",
+}
+
+/**
+ * The scope permitted for copy operations to or from a storage account.
+ */
+@added(Versions.v2026_12_01)
+union CopyScopeValue {
+  string,
+
+  /** Copy operations are permitted only over private links. */
+  PrivateLink: "PrivateLink",
+
+  /** Copy operations are permitted only within the same Microsoft Entra tenant. */
+  IntraTenant: "IntraTenant",
+
+  /** Copy operations are permitted from any source or to any destination. */
+  All: "All",
+}
+
+/**
+ * The copy scope restrictions for a storage account. The legacy allowedCopyScope property remains supported and is synchronized with permittedCopyFrom. When both properties are supplied, their values must agree: PrivateLink maps to PrivateLink, AAD maps to IntraTenant, and All maps to All.
+ */
+@added(Versions.v2026_12_01)
+model CopyScope {
+  /**
+   * Restricts the destinations to which data can be copied from this account. The default value is All.
+   */
+  permittedCopyTo?: CopyScopeValue;
+
+  /**
+   * Restricts the sources from which data can be copied into this account. The default value is All.
+   */
+  permittedCopyFrom?: CopyScopeValue;
 }
 
 /**
@@ -522,7 +573,7 @@ union RoutingChoice {
 }
 
 /**
- * Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.0 for this property. Minimum TLS version 1.3 version is not supported.
+ * Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.2 for this property. TLS 1.0 and TLS 1.1 are no longer supported.
  */
 union MinimumTlsVersion {
   string,
@@ -532,7 +583,8 @@ union MinimumTlsVersion {
   TLS1_1: "TLS1_1",
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   TLS1_2: "TLS1_2",
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+
+  /** Minimum api-version: 2026-12-01. */
   TLS1_3: "TLS1_3",
 }
 
@@ -1051,6 +1103,12 @@ enum AccountStatus {
 enum StorageAccountExpand {
   geoReplicationStats,
   blobRestoreStatus,
+
+  /**
+   * Includes the list of features available for the storage account in the response.
+   */
+  @added(Versions.v2026_12_01)
+  availableFeatures,
 }
 
 /**
@@ -2391,6 +2449,13 @@ model FileShareProperties {
   enabledProtocols?: EnabledProtocols;
 
   /**
+   * The mode of the Scale Namespace feature for the file share. Supported only for NFS shares in FileStorage Provisioned v2 accounts. If omitted when creating a share, the mode defaults to Compatibility. PATCH requests that omit this property preserve the existing mode. The mode cannot be changed after creation; an attempt to change it through PATCH returns HTTP 400 with error code PropertyIsImmutable. Get and list operations return Compatibility when no mode was specified at creation.
+   */
+  @visibility(Lifecycle.Read, Lifecycle.Create)
+  @added(Versions.v2026_12_01)
+  scaleMode?: FileShareScaleMode = "Compatibility";
+
+  /**
    * The property is for NFS share only. The default is NoRootSquash.
    */
   rootSquash?: RootSquashType;
@@ -3127,6 +3192,12 @@ model StorageAccountPropertiesCreateParameters {
   allowedCopyScope?: AllowedCopyScope;
 
   /**
+   * Fine-grained copy scope restrictions for the storage account. This property supersedes the legacy allowedCopyScope property while remaining backward-compatible with it.
+   */
+  @added(Versions.v2026_12_01)
+  copyScope?: CopyScope;
+
+  /**
    * Allow, disallow, or let Network Security Perimeter configuration to evaluate public network access to Storage Account. Value is optional but if passed in, must be 'Enabled', 'Disabled' or 'SecuredByPerimeter'.
    */
   publicNetworkAccess?: PublicNetworkAccess;
@@ -3218,7 +3289,7 @@ model StorageAccountPropertiesCreateParameters {
   allowBlobPublicAccess?: boolean;
 
   /**
-   * Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.0 for this property. Minimum TLS version 1.3 version is not supported.
+   * Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.2 for this property. TLS 1.0 and TLS 1.1 are no longer supported.
    */
   minimumTlsVersion?: MinimumTlsVersion;
 
@@ -3657,6 +3728,18 @@ model RoutingPreference {
  */
 model DualStackEndpointPreference {
   /**
+   * Whether the standard storage endpoints resolve to both IPv4 and IPv6 addresses. The standard endpoint names remain unchanged.
+   */
+  @added(Versions.v2026_12_01)
+  defaultDualStackEndpoints?: boolean;
+
+  /**
+   * Whether to publish separate IPv4-specific storage endpoints using the <account>-ipv4 name.
+   */
+  @added(Versions.v2026_12_01)
+  publishIpv4Endpoint?: boolean;
+
+  /**
    * A boolean flag which indicates whether IPv6 storage endpoints are to be published.
    */
   publishIpv6Endpoint?: boolean;
@@ -3946,7 +4029,7 @@ model StorageAccountProperties {
   allowBlobPublicAccess?: boolean;
 
   /**
-   * Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.0 for this property. Minimum TLS version 1.3 version is not supported.
+   * Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.2 for this property. TLS 1.0 and TLS 1.1 are no longer supported.
    */
   minimumTlsVersion?: MinimumTlsVersion;
 
@@ -3985,6 +4068,12 @@ model StorageAccountProperties {
    * Restrict copy to and from Storage Accounts within an AAD tenant or with Private Links to the same VNet.
    */
   allowedCopyScope?: AllowedCopyScope;
+
+  /**
+   * Fine-grained copy scope restrictions for the storage account. This property supersedes the legacy allowedCopyScope property while remaining backward-compatible with it.
+   */
+  @added(Versions.v2026_12_01)
+  copyScope?: CopyScope;
 
   /**
    * This property is readOnly and is set by server during asynchronous storage account sku conversion operations.
@@ -4030,6 +4119,13 @@ model StorageAccountProperties {
    */
   @added(Versions.v2026_06_01)
   allowCrossTenantDelegationSas?: boolean;
+
+  /**
+   * The list of features available for the storage account. This property is only returned when $expand=availableFeatures is specified.
+   */
+  @added(Versions.v2026_12_01)
+  @visibility(Lifecycle.Read)
+  availableFeatures?: string[];
 }
 
 /**
@@ -4086,6 +4182,13 @@ model Endpoints {
    * Gets the IPv6 storage endpoints.
    */
   ipv6Endpoints?: StorageAccountIpv6Endpoints;
+
+  /**
+   * Gets the IPv4-specific storage endpoints published when publishIpv4Endpoint is true.
+   */
+  @added(Versions.v2026_12_01)
+  @visibility(Lifecycle.Read)
+  ipv4Endpoints?: StorageAccountIpv4Endpoints;
 }
 
 /**
@@ -4210,6 +4313,48 @@ model StorageAccountIpv6Endpoints {
 }
 
 /**
+ * The URIs for retrieving public blob, queue, table, file, web or dfs objects through IPv4-specific endpoints.
+ */
+@added(Versions.v2026_12_01)
+model StorageAccountIpv4Endpoints {
+  /**
+   * Gets the blob endpoint.
+   */
+  @visibility(Lifecycle.Read)
+  blob?: string;
+
+  /**
+   * Gets the queue endpoint.
+   */
+  @visibility(Lifecycle.Read)
+  queue?: string;
+
+  /**
+   * Gets the table endpoint.
+   */
+  @visibility(Lifecycle.Read)
+  table?: string;
+
+  /**
+   * Gets the file endpoint.
+   */
+  @visibility(Lifecycle.Read)
+  file?: string;
+
+  /**
+   * Gets the web endpoint.
+   */
+  @visibility(Lifecycle.Read)
+  web?: string;
+
+  /**
+   * Gets the dfs endpoint.
+   */
+  @visibility(Lifecycle.Read)
+  dfs?: string;
+}
+
+/**
  * Storage account keys creation time.
  */
 model KeyCreationTime {
@@ -4220,6 +4365,34 @@ model KeyCreationTime {
   // FIXME: (utcDateTime) Please double check that this is the correct type for your scenario.
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   key2?: utcDateTime;
+
+  /**
+   * The creation time of the first Kerberos key, in UTC.
+   */
+  @added(Versions.v2026_12_01)
+  @visibility(Lifecycle.Read)
+  kerb1?: utcDateTime;
+
+  /**
+   * The creation time of the second Kerberos key, in UTC.
+   */
+  @added(Versions.v2026_12_01)
+  @visibility(Lifecycle.Read)
+  kerb2?: utcDateTime;
+
+  /**
+   * The creation time of the first AES-256 Kerberos keytab, in UTC.
+   */
+  @added(Versions.v2026_12_01)
+  @visibility(Lifecycle.Read)
+  keytab1?: utcDateTime;
+
+  /**
+   * The creation time of the second AES-256 Kerberos keytab, in UTC.
+   */
+  @added(Versions.v2026_12_01)
+  @visibility(Lifecycle.Read)
+  keytab2?: utcDateTime;
 }
 
 /**
@@ -4533,7 +4706,7 @@ model StorageAccountPropertiesUpdateParameters {
   allowBlobPublicAccess?: boolean;
 
   /**
-   * Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.0 for this property. Minimum TLS version 1.3 version is not supported.
+   * Set the minimum TLS version to be permitted on requests to storage. The default interpretation is TLS 1.2 for this property. TLS 1.0 and TLS 1.1 are no longer supported.
    */
   minimumTlsVersion?: MinimumTlsVersion;
 
@@ -4567,6 +4740,12 @@ model StorageAccountPropertiesUpdateParameters {
    * Restrict copy to and from Storage Accounts within an AAD tenant or with Private Links to the same VNet.
    */
   allowedCopyScope?: AllowedCopyScope;
+
+  /**
+   * Fine-grained copy scope restrictions for the storage account. This property supersedes the legacy allowedCopyScope property while remaining backward-compatible with it.
+   */
+  @added(Versions.v2026_12_01)
+  copyScope?: CopyScope;
 
   /**
    * Allows you to specify the type of endpoint. Set this to AzureDNSZone to create a large number of accounts in a single subscription, which creates accounts in an Azure DNS Zone and the endpoint URL will have an alphanumeric DNS Zone identifier.
@@ -5535,6 +5714,20 @@ model ObjectReplicationPolicyProperties {
    */
   @added(Versions.v2025_08_01)
   tagsReplication?: ObjectReplicationPolicyPropertiesTagsReplication;
+
+  /**
+   * The status of the object replication policy.
+   */
+  @added(Versions.v2026_12_01)
+  @visibility(Lifecycle.Read)
+  status?: string;
+
+  /**
+   * The error message associated with the object replication policy status.
+   */
+  @added(Versions.v2026_12_01)
+  @visibility(Lifecycle.Read)
+  replicationError?: string;
 }
 
 /**
