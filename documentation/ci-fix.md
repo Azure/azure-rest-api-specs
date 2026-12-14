@@ -116,9 +116,11 @@ this check. Their normal code-owner review requirements still apply.
 
 ## `Eng Common Sync`
 
-`eng/common/` may only be changed by the automated sync PRs. Make changes in
-[Azure/azure-sdk-tools](https://github.com/Azure/azure-sdk-tools/tree/main/eng/common)
-and let the sync process propagate them instead.
+The check allows automated sync PRs and skips same-repository
+`merge-main-to-<target>` PRs opened by `azure-sdk-automation[bot]` against that
+target, since those merges can carry changes already synced to `main`. Make
+direct changes in [Azure/azure-sdk-tools](https://github.com/Azure/azure-sdk-tools/tree/main/eng/common)
+and let the sync process propagate them.
 
 ## `SDK Validation *` checks, like `SDK Validation - Go`
 
