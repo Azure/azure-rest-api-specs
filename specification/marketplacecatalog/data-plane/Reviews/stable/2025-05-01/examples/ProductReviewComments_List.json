@@ -1,0 +1,27 @@
+{
+  "title": "Lists the comments on a review",
+  "operationId": "ProductReviewComments_List",
+  "parameters": {
+    "uniqueProductId": "my-publisher.my-product",
+    "reviewId": "0a1b2c3d-4e5f-6789-abcd-ef0123456789",
+    "api-version": "2025-05-01"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "value": [
+          {
+            "id": "9f8e7d6c-5b4a-3210-fedc-ba9876543210",
+            "reviewId": "0a1b2c3d-4e5f-6789-abcd-ef0123456789",
+            "content": "Did you hit any issues with the private endpoint setup?",
+            "commenterName": "John Doe",
+            "isDeleted": false,
+            "createdDateTime": "2025-03-30T11:22:33.4455667Z",
+            "lastModifiedDateTime": "2025-03-30T11:22:33.4455667Z"
+          }
+        ],
+        "count": 3
+      }
+    }
+  }
+}
