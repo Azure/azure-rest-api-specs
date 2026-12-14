@@ -60,6 +60,7 @@ interface CertificateOrdersDiagnostics {
   /**
    * Description for Microsoft.CertificateRegistration call to get a detector response from App Lens.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate diagnostics operation uses DefaultErrorResponse."
   getAppServiceCertificateOrderDetectorResponse is ArmResourceRead<
     DetectorResponse,
     Parameters = {
@@ -71,6 +72,7 @@ interface CertificateOrdersDiagnostics {
   /**
    * Description for Microsoft.CertificateRegistration to get the list of detectors for this RP.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate diagnostics operation uses DefaultErrorResponse."
   listAppServiceCertificateOrderDetectorResponse is ArmResourceListByParent<
     DetectorResponse,
     Response = ArmResponse<DetectorResponseCollection>,

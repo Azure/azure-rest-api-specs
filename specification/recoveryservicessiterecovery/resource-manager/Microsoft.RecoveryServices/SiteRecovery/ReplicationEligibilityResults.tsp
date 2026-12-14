@@ -42,6 +42,7 @@ interface ReplicationEligibilityResultsOperationGroup {
   /**
    * Validates whether a given VM can be protected or not in which case returns list of errors.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the validation errors in case the VM is unsuitable for protection.")
   get is ArmResourceRead<
     ReplicationEligibilityResults,
@@ -52,6 +53,7 @@ interface ReplicationEligibilityResultsOperationGroup {
   /**
    * Validates whether a given VM can be protected or not in which case returns list of errors.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the validation errors in case the VM is unsuitable for protection.")
   list is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
     ReplicationEligibilityResults,

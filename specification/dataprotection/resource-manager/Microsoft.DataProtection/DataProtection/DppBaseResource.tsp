@@ -80,6 +80,7 @@ interface ResourceGuards {
    * Returns collection of operation request objects for a critical operation protected by the given ResourceGuard resource.
    */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method ResourceGuards.getDefaultDeleteResourceGuardProxyRequestsObject; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getDefaultDeleteResourceGuardProxyRequestsObject is ResourceGuardOps.Read<
     Resource = DppBaseResource,
     OverrideErrorType = CloudError
@@ -89,6 +90,7 @@ interface ResourceGuards {
    * Returns collection of operation request objects for a critical operation protected by the given ResourceGuard resource.
    */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method ResourceGuards.getDeleteResourceGuardProxyRequestsObjects; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @segment("deleteResourceGuardProxyRequests")
   getDeleteResourceGuardProxyRequestsObjects is ResourceGuardOps.List<
     DppBaseResource,
@@ -194,6 +196,7 @@ interface DppBaseResourceOperationGroup {
   /**
    * Returns collection of operation request objects for a critical operation protected by the given ResourceGuard resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getDefaultDisableSoftDeleteRequestsObject is DppBaseResourceOps.Read<
     Resource = DppBaseResource,
     OverrideErrorType = CloudError
@@ -202,6 +205,7 @@ interface DppBaseResourceOperationGroup {
   /**
    * Returns collection of operation request objects for a critical operation protected by the given ResourceGuard resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @segment("disableSoftDeleteRequests")
   getDisableSoftDeleteRequestsObjects is DppBaseResourceOps.List<
     DppBaseResource,
@@ -211,6 +215,7 @@ interface DppBaseResourceOperationGroup {
   /**
    * Returns collection of operation request objects for a critical operation protected by the given ResourceGuard resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getDefaultUpdateProtectedItemRequestsObject is DppBaseResourceUpdateProtectedItemOperationGroupOps.Read<
     Resource = DppBaseResource,
     OverrideErrorType = CloudError
@@ -219,6 +224,7 @@ interface DppBaseResourceOperationGroup {
   /**
    * Returns collection of operation request objects for a critical operation protected by the given ResourceGuard resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @segment("updateProtectedItemRequests")
   getUpdateProtectedItemRequestsObjects is DppBaseResourceUpdateProtectedItemOperationGroupOps.List<
     DppBaseResource,
@@ -229,6 +235,7 @@ interface DppBaseResourceOperationGroup {
   /**
    * Returns collection of operation request objects for a critical operation protected by the given ResourceGuard resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getDefaultUpdateProtectionPolicyRequestsObject is DppBaseResourceUpdateProtectionPolicyOperationGroupOps.Read<
     Resource = DppBaseResource,
     OverrideErrorType = CloudError
@@ -237,6 +244,7 @@ interface DppBaseResourceOperationGroup {
   /**
    * Returns collection of operation request objects for a critical operation protected by the given ResourceGuard resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @segment("updateProtectionPolicyRequests")
   getUpdateProtectionPolicyRequestsObjects is DppBaseResourceUpdateProtectionPolicyOperationGroupOps.List<
     DppBaseResource,
@@ -247,6 +255,7 @@ interface DppBaseResourceOperationGroup {
   /**
    * Returns collection of operation request objects for a critical operation protected by the given ResourceGuard resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getDefaultDeleteProtectedItemRequestsObject is DppBaseResourceDeleteProtectedItemOperationGroupOps.Read<
     Resource = DppBaseResource,
     OverrideErrorType = CloudError
@@ -255,6 +264,7 @@ interface DppBaseResourceOperationGroup {
   /**
    * Returns collection of operation request objects for a critical operation protected by the given ResourceGuard resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @segment("deleteProtectedItemRequests")
   getDeleteProtectedItemRequestsObjects is DppBaseResourceDeleteProtectedItemOperationGroupOps.List<
     DppBaseResource,
@@ -265,6 +275,7 @@ interface DppBaseResourceOperationGroup {
   /**
    * Returns collection of operation request objects for a critical operation protected by the given ResourceGuard resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   getDefaultBackupSecurityPINRequestsObject is DppBaseResourceGetBackupSecurityPINOperationGroupOps.Read<
     Resource = DppBaseResource,
@@ -274,6 +285,7 @@ interface DppBaseResourceOperationGroup {
   /**
    * Returns collection of operation request objects for a critical operation protected by the given ResourceGuard resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @segment("getBackupSecurityPINRequests")
   getBackupSecurityPINRequestsObjects is DppBaseResourceGetBackupSecurityPINOperationGroupOps.List<

@@ -45,22 +45,26 @@ interface Profiles {
   /**
    * Gets a Traffic Manager profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ProfileOps.Read<Profile>;
 
   /**
    * Create or update a Traffic Manager profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ProfileOps.CreateOrUpdateSync<Profile>;
 
   /**
    * Update a Traffic Manager profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ProfileOps.CustomPatchSync<Profile, PatchModel = Profile>;
 
   /**
    * Deletes a Traffic Manager profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   delete is ProfileOps.DeleteSync<
     Profile,
@@ -70,6 +74,7 @@ interface Profiles {
   /**
    * Lists all Traffic Manager profiles within a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("trafficmanagerprofiles")
   listBySubscription is ArmResourceListByParent<
     Profile,
@@ -83,6 +88,7 @@ interface Profiles {
   /**
    * Lists all Traffic Manager profiles within a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("trafficmanagerprofiles")
   listByResourceGroup is ArmResourceListByParent<
     Profile,

@@ -37,12 +37,14 @@ interface ApplicationGroups {
   /**
    * Gets an ApplicationGroup for a Namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<ApplicationGroup, Error = ErrorResponse>;
 
   /**
    * Creates or updates an ApplicationGroup for a Namespace.
    */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method ApplicationGroup.createOrUpdateApplicationGroup; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "Existing PUT operation response codes match the original OpenAPI specification. Changing would be a breaking change for existing clients."
   createOrUpdateApplicationGroup is ArmResourceCreateOrReplaceSync<
     ApplicationGroup,
@@ -53,11 +55,13 @@ interface ApplicationGroups {
   /**
    * Deletes an ApplicationGroup for a Namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   delete is ArmResourceDeleteSync<ApplicationGroup, Error = ErrorResponse>;
 
   /**
    * Gets a list of application groups for a Namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listByNamespace is ArmResourceListByParent<
     ApplicationGroup,
     Error = ErrorResponse

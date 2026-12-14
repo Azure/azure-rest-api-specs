@@ -37,6 +37,7 @@ interface VirtualRouters {
   /**
    * Gets the specified Virtual Router.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   get is ArmResourceRead<
     VirtualRouter,
     Parameters = {
@@ -53,6 +54,7 @@ interface VirtualRouters {
   /**
    * Creates or updates the specified Virtual Router.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     VirtualRouter,
     Error = Error
@@ -61,6 +63,7 @@ interface VirtualRouters {
   /**
    * Deletes the specified Virtual Router.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     VirtualRouter,
@@ -74,11 +77,13 @@ interface VirtualRouters {
   /**
    * Lists all Virtual Routers in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   listByResourceGroup is ArmResourceListByParent<VirtualRouter, Error = Error>;
 
   /**
    * Gets all the Virtual Routers in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   list is ArmListBySubscriptionWithResourceName<
     VirtualRouter,
     OverrideResourceName = "VirtualRouter",
