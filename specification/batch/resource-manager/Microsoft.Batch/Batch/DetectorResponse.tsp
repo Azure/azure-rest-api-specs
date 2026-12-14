@@ -44,11 +44,13 @@ interface DetectorResponses {
   /**
    * Gets information about the given detector for a given Batch account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getDetector is ArmResourceRead<DetectorResponse, Error = CloudError>;
 
   /**
    * Gets information about the detectors available for a given Batch account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listDetectors is ArmResourceListByParent<
     DetectorResponse,
     Response = ArmResponse<DetectorListResult>,

@@ -130,6 +130,7 @@ interface SearchServices {
   /**
    * Gets the search service with the given name in the given resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Pre-existing API contract: retains externalDocs."
   @externalDocs("https://aka.ms/search-manage")
   @tag("Services")
@@ -150,6 +151,7 @@ interface SearchServices {
   /**
    * Creates or updates a search service in the given resource group. If the search service already exists, all properties will be updated with the given values.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Pre-existing API contract: retains externalDocs."
   @externalDocs("https://aka.ms/search-manage")
   @tag("Services")
@@ -172,6 +174,7 @@ interface SearchServices {
   /**
    * Updates an existing search service in the given resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Pre-existing API contract: retains externalDocs."
   @patch(#{ implicitOptionality: false })
   @externalDocs("https://aka.ms/search-manage")
@@ -195,6 +198,7 @@ interface SearchServices {
    * Deletes a search service in the given resource group, along with its associated resources.
    * Returns 200 (OK) on successful deletion, or 204 (No Content) if the service is not found.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Pre-existing API contract: retains externalDocs."
   @externalDocs("https://aka.ms/search-manage")
   @tag("Services")
@@ -216,6 +220,7 @@ interface SearchServices {
   /**
    * Gets a list of all search services in the given resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Pre-existing API contract: retains externalDocs."
   @externalDocs("https://aka.ms/search-manage")
   @tag("Services")
@@ -237,6 +242,7 @@ interface SearchServices {
   /**
    * Gets a list of all search services in the given subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Pre-existing API contract: retains externalDocs."
   @externalDocs("https://aka.ms/search-manage")
   @tag("Services")
@@ -258,6 +264,7 @@ interface SearchServices {
   /**
    * Gets the primary and secondary admin API keys for the specified Azure AI Search service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Pre-existing API contract: retains externalDocs."
   @action("listAdminKeys")
   @externalDocs("https://aka.ms/search-manage")
@@ -281,6 +288,7 @@ interface SearchServices {
   /**
    * Regenerates either the primary or secondary admin API key. You can only regenerate one key at a time.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Pre-existing API contract: retains externalDocs."
   @externalDocs("https://aka.ms/search-manage")
   @tag("AdminKeys")
@@ -304,6 +312,7 @@ interface SearchServices {
   /**
    * Generates a new query key for the specified search service. You can create up to 50 query keys per service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Pre-existing API contract: retains externalDocs."
   @post
   @externalDocs("https://aka.ms/search-manage")
@@ -328,6 +337,7 @@ interface SearchServices {
   /**
    * Returns the list of query API keys for the given Azure AI Search service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Pre-existing API contract: retains externalDocs."
   @action("listQueryKeys")
   @externalDocs("https://aka.ms/search-manage")
@@ -354,6 +364,7 @@ interface SearchServices {
    * Returns 200 (OK) on successful deletion, 204 (No Content) if the service exists but the query keys not found, or 404 (Not Found) if the service is not found.
    * NOTE: The behavior of returning 404 is inconsistent with ARM guidelines. Clients should expect a 204 response in future versions and avoid new dependencies on the 404 response.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Pre-existing API contract: retains externalDocs."
   @delete
   @externalDocs("https://aka.ms/search-manage")
@@ -377,6 +388,7 @@ interface SearchServices {
   /**
    * Upgrades the Azure AI Search service to the latest version available.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Services")
   upgrade is ArmResourceActionAsync<
     SearchService,
@@ -388,6 +400,7 @@ interface SearchServices {
   /**
    * Gets a list of all supported private link resource types for the given service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Pre-existing API contract: retains externalDocs."
   @operationId("PrivateLinkResources_ListSupported")
   @externalDocs("https://aka.ms/search-manage")

@@ -50,12 +50,14 @@ interface VerifierWorkspaces {
   /**
    * Gets Verifier Workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Gets Verifier Workspace.")
   get is ArmResourceRead<VerifierWorkspace, Error = CommonErrorResponse>;
 
   /**
    * Creates Verifier Workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Creates Verifier Workspace.")
   create is ArmResourceCreateOrReplaceSync<
     VerifierWorkspace,
@@ -73,6 +75,7 @@ interface VerifierWorkspaces {
   /**
    * Updates Verifier Workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Updates Verifier Workspace.")
   @patch(#{ implicitOptionality: false })
   update is Azure.ResourceManager.Legacy.CustomPatchSync<
@@ -93,6 +96,7 @@ interface VerifierWorkspaces {
   /**
    * Deletes Verifier Workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Deletes Verifier Workspace.")
   delete is ArmResourceDeleteWithoutOkAsync<
     VerifierWorkspace,
@@ -110,6 +114,7 @@ interface VerifierWorkspaces {
   /**
    * Gets list of Verifier Workspaces.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Gets list of Verifier Workspaces.")
   list is ArmResourceListByParent<
     VerifierWorkspace,
