@@ -1,0 +1,40 @@
+{
+  "operationId": "ModelsServices_Update",
+  "title": "Update a ModelsService display name",
+  "parameters": {
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "rg1",
+    "modelsServiceName": "edge",
+    "api-version": "2026-12-01-preview",
+    "properties": {
+      "properties": {
+        "displayName": "Production models"
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.FoundryLocal/modelsServices/edge",
+        "name": "edge",
+        "type": "Microsoft.FoundryLocal/modelsServices",
+        "location": "eastus2",
+        "extendedLocation": {
+          "name": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ExtendedLocation/customLocations/my-custom-location",
+          "type": "CustomLocation"
+        },
+        "properties": {
+          "displayName": "Production models",
+          "provisioningState": "Succeeded"
+        }
+      }
+    },
+    "202": {
+      "headers": {
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.FoundryLocal/locations/eastus2/operationStatuses/operationId?api-version=2026-12-01-preview",
+        "Location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.FoundryLocal/locations/eastus2/operationStatuses/operationId?api-version=2026-12-01-preview",
+        "Retry-After": 10
+      }
+    }
+  }
+}
