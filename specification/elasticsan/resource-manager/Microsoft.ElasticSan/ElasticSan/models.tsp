@@ -1449,6 +1449,13 @@ model SnapshotProperties {
   @added(Versions.v2026_05_01_preview)
   @visibility(Lifecycle.Read)
   completionPercent?: float32;
+
+  /**
+   * Duration, in minutes, for which the snapshot is available in InstantAccess state.
+   */
+  @added(Versions.v2027_02_01_preview)
+  @minValue(0)
+  instantAccessDurationMinutes?: int32;
 }
 
 /**

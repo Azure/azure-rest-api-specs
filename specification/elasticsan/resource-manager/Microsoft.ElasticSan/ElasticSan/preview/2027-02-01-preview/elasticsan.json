@@ -3838,6 +3838,12 @@
           "format": "float",
           "description": "Percentage complete for the background copy of the snapshot when a snapshot is in InstantAccess state.",
           "readOnly": true
+        },
+        "instantAccessDurationMinutes": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Duration, in minutes, for which the snapshot is available in InstantAccess state.",
+          "minimum": 0
         }
       },
       "required": [
