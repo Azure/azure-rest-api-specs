@@ -31,6 +31,7 @@ interface CommunityGalleries {
   /**
    * Get a community gallery by gallery public name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ComputeResourceRead<
     CommunityGallery,
     Azure.ResourceManager.Foundations.SubscriptionBaseParameters

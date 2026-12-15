@@ -61,6 +61,7 @@ interface Evals {
    * Use `after` and `limit` to page through the results, and use `order_by`
    * and `order` to control how the results are sorted.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evals.listEvals; renaming it would change the client API."
   @summary("List evaluations")
   @list
   listEvals is OpenAIOperation<
@@ -77,6 +78,7 @@ interface Evals {
    * Creating an evaluation does not execute it. To process data with the
    * evaluation, create an evaluation run and provide a compatible data source.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evals.createEval; renaming it would change the client API."
   @summary("Create an evaluation")
   @post
   createEval is OpenAIOperation<
@@ -91,6 +93,7 @@ interface Evals {
    *
    * This operation cannot be undone.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evals.deleteEval; renaming it would change the client API."
   @summary("Delete an evaluation")
   @delete
   @route("{eval_id}")
@@ -107,6 +110,7 @@ interface Evals {
    * Retrieves an evaluation, including its data source configuration and
    * testing criteria.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evals.getEval; renaming it would change the client API."
   @summary("Get an evaluation")
   @get
   @route("{eval_id}")
@@ -124,6 +128,7 @@ interface Evals {
    *
    * Properties omitted from the request remain unchanged.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evals.updateEval; renaming it would change the client API."
   @summary("Update an evaluation")
   @post
   @route("{eval_id}")
@@ -163,6 +168,7 @@ interface Evals {
    * Evaluation runs are processed asynchronously. Use the returned run
    * identifier to retrieve the run and monitor its status.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evals.createEvalRun; renaming it would change the client API."
   @summary("Create an evaluation run")
   @post
   @route("{eval_id}/runs")
@@ -182,6 +188,7 @@ interface Evals {
    *
    * This operation cannot be undone.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evals.deleteEvalRun; renaming it would change the client API."
   @summary("Delete an evaluation run")
   @delete
   @route("{eval_id}/runs/{run_id}")
@@ -202,6 +209,7 @@ interface Evals {
    * Retrieves an evaluation run, including its current status and available
    * result summary.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evals.getEvalRun; renaming it would change the client API."
   @summary("Get an evaluation run")
   @get
   @route("{eval_id}/runs/{run_id}")
@@ -222,6 +230,7 @@ interface Evals {
    * Requests cancellation of an evaluation run that has not completed.
    * The returned run contains the latest status known to the service.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evals.cancelEvalRun; renaming it would change the client API."
   @summary("Cancel an evaluation run")
   @post
   @route("{eval_id}/runs/{run_id}")
@@ -243,6 +252,7 @@ interface Evals {
    * Each output item contains one evaluated input, its generated output when
    * applicable, and the results from each testing criterion.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evals.getEvalRunOutputItems; renaming it would change the client API."
   @summary("List evaluation run output items")
   @list
   @route("{eval_id}/runs/{run_id}/output_items")
@@ -265,6 +275,7 @@ interface Evals {
    * Retrieves one output item produced by an evaluation run, including its
    * input, generated output when applicable, and testing-criterion results.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evals.getEvalRunOutputItem; renaming it would change the client API."
   @summary("Get an output item of an evaluation run")
   @get
   @route("{eval_id}/runs/{run_id}/output_items/{output_item_id}")

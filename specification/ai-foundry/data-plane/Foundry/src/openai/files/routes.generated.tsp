@@ -17,6 +17,7 @@ namespace Azure.AI.Projects;
 @tag("Files")
 interface Files {
   /** Returns a list of files. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Files.listFiles; renaming it would change the client API."
   @list
   @get
   @summary("List files")
@@ -67,6 +68,7 @@ interface Files {
   organization.
   Please [contact us](https://help.openai.com/) if you need to increase these
   storage limits.*/
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Files.createFile; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/byos" "Auto-suppressed warnings non-applicable rules during import."
   @post
   @summary("Upload a file")
@@ -83,6 +85,7 @@ interface Files {
   >;
 
   /** Delete a file and remove it from all vector stores. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Files.deleteFile; renaming it would change the client API."
   @route("{file_id}")
   @delete
   @summary("Delete a file")
@@ -97,6 +100,7 @@ interface Files {
   >;
 
   /** Returns information about a specific file. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Files.retrieveFile; renaming it would change the client API."
   @route("{file_id}")
   @get
   @summary("Retrieve a file")
@@ -111,6 +115,7 @@ interface Files {
   >;
 
   /** Returns a response containing the contents of the specified file. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Files.downloadFile; renaming it would change the client API."
   @route("{file_id}/content")
   @get
   @summary("Retrieve a file's content")

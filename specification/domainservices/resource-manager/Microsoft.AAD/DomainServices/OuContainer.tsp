@@ -46,12 +46,14 @@ interface OuContainers {
   /**
    * Get OuContainer in DomainService instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Get particular OuContainer in DomainService instance")
   get is ArmResourceRead<OuContainer, Error = CloudError>;
 
   /**
    * The Create OuContainer operation creates a new OuContainer under the specified Domain Service instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Create OuContainer")
@@ -76,6 +78,7 @@ interface OuContainers {
   /**
    * The Update OuContainer operation can be used to update the existing OuContainers.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-patch" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Update OuContainer (PATCH Resource)")
@@ -96,6 +99,7 @@ interface OuContainers {
   /**
    * The Delete OuContainer operation deletes specified OuContainer.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete OuContainer")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -110,6 +114,7 @@ interface OuContainers {
   /**
    * The List of OuContainers in DomainService instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("List of OuContainers in DomainService instance")
   list is ArmResourceListByParent<
     OuContainer,

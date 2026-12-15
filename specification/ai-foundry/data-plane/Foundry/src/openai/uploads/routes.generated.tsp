@@ -28,6 +28,7 @@ interface Uploads {
   follow the documentation on [creating a
   File](https://developers.openai.com/api/reference/resources/files/methods/create).
   Returns the Upload object with status `pending`.*/
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Uploads.createUpload; renaming it would change the client API."
   @post
   @summary("Create an upload")
   createUpload is OpenAIOperation<
@@ -40,6 +41,7 @@ interface Uploads {
 
   /**Cancels the Upload. No Parts may be added after an Upload is cancelled.
   Returns the Upload object with status `cancelled`.*/
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Uploads.cancelUpload; renaming it would change the client API."
   @route("{upload_id}/cancel")
   @post
   @summary("Cancel an upload")
@@ -58,6 +60,7 @@ interface Uploads {
   You can specify the order of the Parts by passing in an ordered list of the Part IDs.
   The number of bytes uploaded upon completion must match the number of bytes initially specified when creating the Upload object. No Parts may be added after an Upload is completed.
   Returns the Upload object with status `completed`, including an additional `file` property containing the created usable File object.*/
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Uploads.completeUpload; renaming it would change the client API."
   @route("{upload_id}/complete")
   @post
   @summary("Complete an upload")
@@ -77,6 +80,7 @@ interface Uploads {
   /**Adds a [Part](https://developers.openai.com/api/reference/resources/uploads/subresources/parts) to an [Upload](https://developers.openai.com/api/reference/resources/uploads) object. A Part represents a chunk of bytes from the file you are trying to upload.
   Each Part can be at most 64 MB, and you can add Parts until you hit the Upload maximum of 8 GB.
   It is possible to add multiple Parts in parallel. You can decide the intended order of the Parts when you [complete the Upload](https://developers.openai.com/api/reference/resources/uploads/methods/complete).*/
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Uploads.addUploadPart; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/byos" "Auto-suppressed warnings non-applicable rules during import."
   @route("{upload_id}/parts")
   @post

@@ -11,6 +11,7 @@ interface Chat {
   /**
    * Creates a chat completion from the supplied request.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Chat.createChatCompletion; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Auto-suppressed warnings non-applicable rules during import."
   @summary("Create a chat completion")
   @route("completions")

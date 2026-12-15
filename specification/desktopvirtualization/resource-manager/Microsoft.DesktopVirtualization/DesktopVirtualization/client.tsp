@@ -733,6 +733,7 @@ using Microsoft.DesktopVirtualization;
 );
 @@clientName(CanaryPolicy, "DesktopVirtualizationCanaryPolicy", "csharp");
 @@clientName(DeploymentScope, "DesktopVirtualizationDeploymentScope", "csharp");
+@@alternateType(ReadOnlyDeploymentScope, DeploymentScope, "csharp");
 @@clientName(
   CreateDeleteProperties,
   "DesktopVirtualizationCreateDeleteProperties",
@@ -889,6 +890,11 @@ using Microsoft.DesktopVirtualization;
 @@clientName(
   HostPoolUpdateConfigurationPatchProperties.deleteOriginalVm,
   "ShouldDeleteOriginalVm",
+  "csharp"
+);
+@@clientName(
+  ShortcutsExtension.putShortcutOnDesktop,
+  "ShouldPutShortcutOnDesktop",
   "csharp"
 );
 

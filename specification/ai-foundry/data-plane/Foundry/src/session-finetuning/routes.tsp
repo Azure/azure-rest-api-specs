@@ -6,15 +6,22 @@ import "../common/error.range.tsp";
 import "../common/servicepatterns.tsp";
 
 using TypeSpec.Http;
+using TypeSpec.OpenAPI;
 using Azure.AI.Projects;
 
 namespace Azure.AI.Projects.SessionFineTuning;
 
+const FineTuningSessionsRequiredPreviews = #{
+  required_previews: #[FoundryFeaturesOptInKeys.finetuning_sessions_v1_preview],
+};
+
 /**
  * A fine-tuning session operation with the required Foundry preview header
- * and API version parameter. Successful responses use HTTP 200. Requests
- * processed asynchronously expose a request identifier for explicit polling.
+ * and API version parameter. Ordinary requests use HTTP 200 and expose a
+ * request identifier for explicit polling. Checkpoint preparation separately
+ * declares its HTTP 202 Pending and HTTP 200 terminal responses.
  */
+@extension("x-ms-foundry-meta", FineTuningSessionsRequiredPreviews)
 op FineTuningSessionOperation<
   Params extends Reflection.Model,
   Response
@@ -31,8 +38,30 @@ op FineTuningSessionOperation<
 
 // ─── Fine-tuning sessions ─────────────────────────────────────────────────────
 
+/** Optional client capability advertisement on session creation. */
+model FineTuningClientCapabilitiesHeader {
+  /**
+   * Optional comma-separated, case-sensitive capability tokens. Advertising
+   * use_completion_feed permits negotiation but does not enable it alone.
+   * Omission preserves legacy polling and does not request feed publication.
+   */
+  @header("X-Loom-Client-Capabilities")
+  clientCapabilities?: string;
+}
+
+/** Optional server decision returned on session creation. */
+model FineTuningCompletionFeedHeader {
+  /**
+   * Use the feed only for the exact value true; false, absence, or any other
+   * value requires legacy polling. The service persists the session decision;
+   * this is not a request flag.
+   */
+  @header("X-Loom-Use-Completion-Feed")
+  useCompletionFeed?: string;
+}
+
 /** Creates and manages fine-tuning sessions in the project. */
-@route("/fine_tuning/sessions")
+@route("/fine_tuning_sessions")
 @tag("FineTuningSessions")
 interface FineTuningSessions {
   /**
@@ -47,8 +76,15 @@ interface FineTuningSessions {
     {
       /** Configuration of the fine-tuning session to create. */
       @body session: CreateFineTuningSessionRequest;
+
+      ...FineTuningClientCapabilitiesHeader;
     },
-    CreateFineTuningSessionResponse
+    {
+      ...FineTuningCompletionFeedHeader;
+
+      /** Session and initialization request identifiers. */
+      @body body: CreateFineTuningSessionResponse;
+    }
   >;
 
   /** List fine-tuning sessions in this project using offset-based pagination. */
@@ -151,7 +187,7 @@ interface FineTuningSessions {
 // ─── Training ─────────────────────────────────────────────────────────────────
 
 /** Submits training requests for a fine-tuning session. */
-@route("/fine_tuning/sessions/{sessionId}")
+@route("/fine_tuning_sessions/{sessionId}")
 @tag("Training")
 interface Training {
   /**
@@ -225,7 +261,7 @@ interface Training {
 // ─── Checkpoints ──────────────────────────────────────────────────────────────
 
 /** Saves and retrieves checkpoints associated with a fine-tuning session. */
-@route("/fine_tuning/sessions/{sessionId}")
+@route("/fine_tuning_sessions/{sessionId}")
 @tag("Checkpoints")
 interface Checkpoints {
   /**
@@ -313,10 +349,100 @@ interface Checkpoints {
   >;
 }
 
+/**
+ * Prepares and reads checkpoint exports for explicitly eligible owners and models.
+ * These operations do not enable download admission or bypass ownership checks.
+ */
+@route("/fine_tuning_sessions/{sessionId}/checkpoints/{checkpointId}/download")
+@tag("Checkpoints")
+interface CheckpointDownloads {
+  /**
+   * Prepare a checkpoint export without a request body. Repeat this operation
+   * while HTTP 202 reports Pending. HTTP 200 reports Succeeded with the file
+   * inventory or Failed. This is not the Azure LRO protocol and does not
+   * deliver files to the caller's filesystem.
+   */
+  @post
+  @summary("Prepare a checkpoint download")
+  prepare is FineTuningSessionOperation<
+    {
+      /** Identifier of the session that owns the checkpoint. */
+      @minLength(1)
+      @path
+      sessionId: string;
+
+      /** Identifier of the registered sampler checkpoint to prepare. */
+      @minLength(1)
+      @path
+      checkpointId: string;
+    },
+    {
+      /** HTTP 202 while Pending; HTTP 200 for Succeeded or Failed. */
+      @statusCode statusCode: 200 | 202;
+
+      /** Preparation state and the complete file inventory on success. */
+      @body body: FineTuningCheckpointDownloadResponse;
+    }
+  >;
+
+  /**
+   * Stream one advertised file from a completed, owned checkpoint export.
+   * Rechecks download admission and ownership. If-Match must contain the
+   * advertised strong ETag; arbitrary storage URLs and unversioned reads are
+   * not accepted. This read does not create or renew a checkpoint copy.
+   * Clients saving the export locally read every advertised file and verify its
+   * ETag and exact byte count. Successful preparation alone is not file delivery.
+   */
+  @get
+  @route("files/{fileId}")
+  @summary("Read an authorized checkpoint file")
+  getFile is FineTuningSessionOperation<
+    {
+      /** Identifier of the session that owns the checkpoint. */
+      @minLength(1)
+      @path
+      sessionId: string;
+
+      /** Identifier of the registered sampler checkpoint. */
+      @minLength(1)
+      @path
+      checkpointId: string;
+
+      /** Opaque file identifier from the successful preparation response. */
+      @pattern("^[0-9a-f]{64}$")
+      @path
+      fileId: string;
+
+      /** The advertised strong ETag for the exact file generation to read. */
+      @header("If-Match")
+      ifMatch: string;
+    },
+    {
+      /** The authorized file is returned as a byte stream. */
+      @statusCode statusCode: 200;
+
+      /** Binary file media type. */
+      @header("Content-Type") contentType: "application/octet-stream";
+
+      /** Strong ETag of the returned file generation. */
+      @header("ETag") etag: string;
+
+      /** Exact number of bytes in the file. */
+      @header("Content-Length") contentLength: int64;
+
+      /** Private file bytes must not be cached or transformed. */
+      @header("Cache-Control") cacheControl: "no-store, no-transform";
+
+      /** Contents of the authorized, version-pinned checkpoint file. */
+      @body body: bytes;
+    }
+  >;
+}
+
 // ─── Sampling ─────────────────────────────────────────────────────────────────
 
 /** Generates completions using sampler checkpoints from a fine-tuning session. */
-@route("/fine_tuning/sessions/{sessionId}")
+@route("/fine_tuning_sessions/{sessionId}")
 @tag("Sampling")
 interface Sampling {
   /**
@@ -351,8 +477,82 @@ interface Sampling {
 
 // ─── Request-status polling ───────────────────────────────────────────────────
 
+/** ACK or feed setup failed before response headers; retry unchanged progress. */
+@error
+model FineTuningCompletionFeedUnavailable {
+  /** The owning completion feed is unavailable. */
+  @statusCode statusCode: 503;
+
+  /** Delay in seconds before retrying the same progress. */
+  @header("Retry-After") retryAfter: "5";
+
+  /** Existing setup-failure response body. */
+  @body body: FineTuningCompletionFeedError;
+}
+
+/** Safe body of a completion-feed setup failure. */
+model FineTuningCompletionFeedError {
+  /** Safe description of feed unavailability. */
+  detail: string;
+}
+
+/** Successful bounded observation response. */
+model FineTuningCompletionFeedResult {
+  /** A bounded observation stream is returned for positive waits. */
+  @statusCode statusCode: 200;
+
+  /** Completion events are not cached. */
+  @header("Cache-Control") cacheControl: "no-cache";
+
+  /** Disable reverse-proxy buffering of incremental events. */
+  @header("X-Accel-Buffering") accelBuffering: "no";
+
+  ...TypeSpec.SSE.SSEStream<FineTuningCompletionEvents>;
+}
+
+/** Successful ACK-only response without an event stream or body. */
+model FineTuningCompletionFeedAcknowledged {
+  /** ACK-only progress was applied without reading events. */
+  @statusCode statusCode: 204;
+}
+
+/**
+ * Observes terminal sampling notifications for an authorized owning session.
+ * This is not token streaming or an Azure LRO. Results remain on request GET.
+ */
+@route("/fine_tuning_sessions/{sessionId}/retrieve_futures")
+@tag("Operations")
+interface CompletionFeeds {
+  /**
+   * Apply processed_cursor ACK, then read a bounded text/event-stream window
+   * after read_cursor. Zero wait returns HTTP 204 without reading. Progress is
+   * supplied in JSON, not Last-Event-ID. ACK/setup failure returns HTTP 503 with
+   * Retry-After: 5; retry the same progress. Failure after headers interrupts the
+   * stream. Reads never provision a feed or opt a legacy session into one.
+   */
+  #suppress "@azure-tools/typespec-azure-core/no-error-status-codes" "The existing feed exposes a distinct pre-header HTTP 503 with Retry-After."
+  #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "The existing protocol intentionally returns an SSE body for observation and no body for ACK-only progress."
+  @extension("x-ms-foundry-meta", FineTuningSessionsRequiredPreviews)
+  @post
+  @summary("Observe sampling completions and acknowledge progress")
+  retrieve(
+    ...WithRequiredFoundryPreviewHeader<FoundryFeaturesOptInKeys.finetuning_sessions_v1_preview>,
+    ...FoundryDataPlaneApiVersionParameter,
+
+    /** Identifier of the owning fine-tuning session. */
+    @minLength(1) @path sessionId: string,
+
+    /** Receipt cursor, contiguous handled prefix, and bounded observation wait. */
+    @body progress: FineTuningRetrieveFuturesRequest,
+  ):
+    | FineTuningCompletionFeedResult
+    | FineTuningCompletionFeedAcknowledged
+    | FineTuningCompletionFeedUnavailable
+    | AzureRangeErrorResponse<ApiErrorResponse>;
+}
+
 /** Retrieves the raw processing status of a fine-tuning request. */
-@route("/fine_tuning/sessions/{sessionId}/request/{requestId}")
+@route("/fine_tuning_sessions/{sessionId}/request/{requestId}")
 @tag("Operations")
 interface Operations {
   /**

@@ -342,7 +342,9 @@ model BrowserAutomationPreviewToolboxTool extends ToolboxTool {
  */
 model BrowserAutomationToolboxTool extends ToolboxTool {
   #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
+  @doc("Identifies a browser automation tool in the toolbox.")
   type: ToolboxBrowserAutomationToolType;
+
   ...ToolFields<BrowserAutomationTool>;
 }
 

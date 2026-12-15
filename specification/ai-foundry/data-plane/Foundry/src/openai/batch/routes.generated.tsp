@@ -16,6 +16,7 @@ namespace Azure.AI.Projects;
 @tag("Batch")
 interface Batches {
   /** List your organization's batches. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Batches.listBatches; renaming it would change the client API."
   @list
   @get
   @summary("List batches")

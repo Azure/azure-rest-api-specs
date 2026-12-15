@@ -53,6 +53,7 @@ interface EventHubConsumerGroupInfos {
   /**
    * Get a consumer group from the Event Hub-compatible device-to-cloud endpoint for an IoT hub.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Get a consumer group from the Event Hub-compatible device-to-cloud endpoint for an IoT hub")
   @tag("GET")
   getEventHubConsumerGroup is ArmResourceRead<
@@ -63,6 +64,7 @@ interface EventHubConsumerGroupInfos {
   /**
    * Add a consumer group to an Event Hub-compatible endpoint in an IoT hub.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "This create operation returns only 200 in the published API; response codes are retained to preserve backward compatibility."
   @summary("Add a consumer group to an Event Hub-compatible endpoint in an IoT hub")
   @tag("PUT")
@@ -76,6 +78,7 @@ interface EventHubConsumerGroupInfos {
   /**
    * Delete a consumer group from an Event Hub-compatible endpoint in an IoT hub.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "This synchronous delete returns only 200 in the published API; response codes are retained to preserve backward compatibility."
   @summary("Delete a consumer group from an Event Hub-compatible endpoint in an IoT hub")
   @tag("DELETE")
@@ -88,6 +91,7 @@ interface EventHubConsumerGroupInfos {
   /**
    * Get a list of the consumer groups in the Event Hub-compatible device-to-cloud endpoint in an IoT hub.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Get a list of the consumer groups in the Event Hub-compatible device-to-cloud endpoint in an IoT hub")
   @tag("GET")
   listEventHubConsumerGroups is ArmResourceListByParent<

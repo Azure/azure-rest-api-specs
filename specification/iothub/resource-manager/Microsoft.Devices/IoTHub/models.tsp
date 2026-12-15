@@ -2323,6 +2323,7 @@ model EventHubConsumerGroupName {
   /**
    * EventHub consumer group name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published consumer group PUT requires name in both the request body and the path."
   name: string;
 }
 

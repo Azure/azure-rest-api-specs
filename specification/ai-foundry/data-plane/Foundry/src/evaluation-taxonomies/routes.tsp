@@ -37,6 +37,7 @@ interface EvaluationTaxonomies {
   /** Returns the evaluation taxonomies available in the project, optionally filtered by input name or input type. */
   #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method EvaluationTaxonomies.listEvaluationTaxonomies; renaming it would change the client API."
   @summary("List evaluation taxonomies")
   @Rest.listsResource(EvaluationTaxonomy)
   list is FoundryResourceList<

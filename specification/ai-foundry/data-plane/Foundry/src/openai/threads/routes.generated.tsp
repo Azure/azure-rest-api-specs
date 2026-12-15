@@ -19,6 +19,7 @@ namespace Azure.AI.Projects;
 @tag("Threads")
 interface Threads {
   /** Create a thread. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Threads.createThread; renaming it would change the client API."
   @tag("Assistants")
   @post
   @summary("Create a thread")
@@ -31,6 +32,7 @@ interface Threads {
   >;
 
   /** Create a thread and run it in one request. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Threads.createThreadAndRun; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Auto-suppressed warnings non-applicable rules during import."
   @tag("Assistants")
   @route("runs")
@@ -45,6 +47,7 @@ interface Threads {
   >;
 
   /** Delete a thread. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Threads.deleteThread; renaming it would change the client API."
   @tag("Assistants")
   @route("{thread_id}")
   @delete
@@ -60,6 +63,7 @@ interface Threads {
   >;
 
   /** Retrieves a thread. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Threads.getThread; renaming it would change the client API."
   @tag("Assistants")
   @route("{thread_id}")
   @get
@@ -75,6 +79,7 @@ interface Threads {
   >;
 
   /** Modifies a thread. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Threads.modifyThread; renaming it would change the client API."
   @tag("Assistants")
   @route("{thread_id}")
   @post

@@ -15,6 +15,7 @@ namespace Azure.AI.Projects;
 interface Completions {
   /**Creates a completion for the provided prompt and parameters.
   Returns a completion object, or a sequence of completion objects if the request is streamed.*/
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Completions.createCompletion; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Auto-suppressed warnings non-applicable rules during import."
   @post
   @summary("Create a completion")

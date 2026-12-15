@@ -14,6 +14,7 @@ namespace Azure.AI.Projects;
 @tag("Embeddings")
 interface Embeddings {
   /** Creates an embedding vector representing the input text. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Embeddings.createEmbedding; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Auto-suppressed warnings non-applicable rules during import."
   @post
   @summary("Create embeddings")

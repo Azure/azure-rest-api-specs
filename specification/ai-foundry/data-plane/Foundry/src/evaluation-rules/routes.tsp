@@ -32,6 +32,7 @@ interface EvaluationRules {
   // GET /evaluationrules/{id}
   /** Retrieves the specified evaluation rule and its configuration. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method EvaluationRules.getEvaluationRule; renaming it would change the client API."
   @summary("Get an evaluation rule")
   get is FoundryResourceOperation<
     EvaluationRule,
@@ -42,6 +43,7 @@ interface EvaluationRules {
   // DELETE /evaluationrules/{id}
   /** Removes the specified evaluation rule from the project. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method EvaluationRules.deleteEvaluationRule; renaming it would change the client API."
   @summary("Delete an evaluation rule")
   @Http.delete
   delete is FoundryResourceOperation<
@@ -53,6 +55,7 @@ interface EvaluationRules {
   // PUT /evaluationrules/{id}
   /** Creates a new evaluation rule, or replaces the existing rule when the identifier matches. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method EvaluationRules.createOrUpdateEvaluationRule; renaming it would change the client API."
   @summary("Create or update an evaluation rule")
   @Http.put
   createOrUpdate is FoundryResourceOperation<
@@ -72,6 +75,7 @@ interface EvaluationRules {
   /** Returns the evaluation rules configured for the project, including scheduled trace and dataset evaluations, optionally filtered by action type, agent name, or enabled state. */
   #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method EvaluationRules.listEvaluationRules; renaming it would change the client API."
   @summary("List evaluation rules")
   @Rest.listsResource(EvaluationRule)
   list is FoundryResourceList<
