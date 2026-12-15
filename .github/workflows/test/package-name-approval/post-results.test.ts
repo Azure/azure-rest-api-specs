@@ -248,9 +248,8 @@ describe("post-results", () => {
       await expect(reconcile()).resolves.toEqual({ analysis: "complete", changed: true });
 
       expect(github.rest.actions.downloadArtifact).not.toHaveBeenCalled();
-      expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
-        expect.objectContaining({ name: "package-name-review-required" }),
-      );
+      expect(publishedBody()).toContain(ANALYSIS_REQUIRED_MARKER);
+      expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
     });
 
     it.each([
@@ -307,7 +306,6 @@ describe("post-results", () => {
     it.each([
       "",
       "{",
-      JSON.stringify({ projects: [], prNumber: 42 }),
       JSON.stringify({ projects: [first, first], prNumber: 42 }),
       JSON.stringify({
         projects: [first, { ...second, isMgmt: true, isDataPlane: false }],
@@ -327,12 +325,86 @@ describe("post-results", () => {
       expect(loadApproversConfig).not.toHaveBeenCalled();
     });
 
-    it("ignores results that belong to another PR with the same head", async () => {
-      setArtifactText(JSON.stringify({ projects: [first], prNumber: 99 }));
+    it.each([[], [first]])(
+      "ignores another PR's results, including no changes (%j)",
+      async (...projects) => {
+        labels = ["package-name-review-required", "package-name-dotnet-pending"];
+        setArtifactText(JSON.stringify({ projects, prNumber: 99 }));
 
-      await expect(reconcile()).resolves.toEqual({ analysis: "unavailable", changed: false });
+        await expect(reconcile()).resolves.toEqual({ analysis: "unavailable", changed: false });
 
-      expectNoReviewMutations();
+        expectNoReviewMutations();
+        expect(github.rest.issues.deleteComment).not.toHaveBeenCalled();
+      },
+    );
+
+    it("requires fresh analysis when a shared-head run has no result identifying its PR", async () => {
+      labels = ["package-name-review-required", "package-name-dotnet-pending"];
+      setArtifactText(undefined);
+
+      await reconcile();
+
+      expect(publishedBody()).toContain(ANALYSIS_REQUIRED_MARKER);
+      expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+      expect(github.rest.issues.deleteComment).not.toHaveBeenCalled();
+      expect(loadApproversConfig).not.toHaveBeenCalled();
+    });
+
+    it("clears review state only after this PR's explicit empty result", async () => {
+      const actual = await vi.importActual<typeof import("@azure-tools/github-core/comment")>(
+        "@azure-tools/github-core/comment",
+      );
+      vi.mocked(parseExistingComments).mockImplementation(actual.parseExistingComments);
+      github.rest.issues.listComments.mockResolvedValue({
+        data: [
+          {
+            id: 1,
+            user: { login: "github-actions[bot]" },
+            body: `${ANALYSIS_REQUIRED_MARKER}\n<!-- package-name-review-bot -->`,
+          },
+        ],
+      });
+      labels = ["package-name-review-required", "package-name-dotnet-pending"];
+      setArtifact([]);
+      const commentsCache = createIssueCommentsCache(github, "owner", "repo", 42);
+
+      await expect(
+        reconcilePackageNameAnalysis({
+          github,
+          core,
+          owner: "owner",
+          repo: "repo",
+          issueNumber: 42,
+          baseRef: "main",
+          currentLabels: labels,
+          workflowRuns: [run],
+          commentsCache,
+          listRunArtifacts,
+        }),
+      ).resolves.toEqual({ analysis: "complete", changed: true });
+
+      expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
+        expect.objectContaining({ name: "package-name-review-required" }),
+      );
+      expect(github.rest.issues.deleteComment).toHaveBeenCalledExactlyOnceWith({
+        owner: "owner",
+        repo: "repo",
+        comment_id: 1,
+      });
+      await setPackageNameStatus({
+        github,
+        core,
+        owner: "owner",
+        repo: "repo",
+        headSha: "head-sha",
+        labels: [],
+        analysis: "complete",
+        commentsCache,
+      });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: "success" }),
+      );
+      expect(github.rest.issues.listComments).toHaveBeenCalledTimes(1);
     });
 
     it.each([
@@ -404,10 +476,10 @@ describe("post-results", () => {
         core,
         owner: "owner",
         repo: "repo",
-        issueNumber: 42,
         headSha: "head-sha",
         labels,
         analysis: "complete",
+        commentsCache: createIssueCommentsCache(github, "owner", "repo", 42),
       });
       expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith(
         expect.objectContaining({ state: "pending", sha: "head-sha" }),
@@ -524,7 +596,7 @@ describe("post-results", () => {
           },
         ],
       });
-      setArtifactText(undefined);
+      setArtifact([]);
       labels = ["package-name-review-required", "Mgmt"];
 
       await expect(reconcile()).resolves.toEqual({ analysis: "complete", changed: true });
@@ -542,7 +614,7 @@ describe("post-results", () => {
     });
 
     it("does nothing when successful analysis finds no proposals and no review exists", async () => {
-      setArtifactText(undefined);
+      setArtifact([]);
       labels = [];
 
       await expect(reconcile()).resolves.toEqual({ analysis: "complete", changed: false });

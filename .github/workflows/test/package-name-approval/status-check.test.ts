@@ -3,6 +3,7 @@ import { createMockCore, createMockGithub } from "@azure-tools/github-core/test/
 import type { PackageNameAnalysis } from "../../src/package-name-approval/post-results.ts";
 import { ANALYSIS_REQUIRED_MARKER } from "../../src/package-name-approval/project-reviews.ts";
 import { setPackageNameStatus } from "../../src/package-name-approval/status-check.ts";
+import { createIssueCommentsCache } from "@azure-tools/github-core/comment";
 
 describe("setPackageNameStatus", () => {
   let github: ReturnType<typeof createMockGithub>;
@@ -14,10 +15,10 @@ describe("setPackageNameStatus", () => {
       core,
       owner: "owner",
       repo: "repo",
-      issueNumber: 42,
       headSha: "abc123",
       labels,
       analysis,
+      commentsCache: createIssueCommentsCache(github, "owner", "repo", 42),
     });
   }
 

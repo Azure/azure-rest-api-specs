@@ -42,7 +42,6 @@ function analysisRunMarker(run: AnalysisRun): string {
 }
 
 type PackageNameResultsDownload =
-  | { kind: "none" }
   | { kind: "outdated"; reason: string }
   | { kind: "results"; text: string };
 
@@ -67,7 +66,9 @@ async function downloadPackageNameResults(
         (Number.isNaN(startedAt) || Date.parse(item.created_at ?? "") >= startedAt),
     )
     .sort((left, right) => (right.id ?? 0) - (left.id ?? 0))[0];
-  if (!artifact?.id) return { kind: "none" };
+  if (!artifact?.id) {
+    return { kind: "outdated", reason: "results artifact is missing for the current run attempt" };
+  }
   if (artifact.name === LEGACY_RESULTS_ARTIFACT_NAME) {
     return { kind: "outdated", reason: "results use the legacy artifact format" };
   }
@@ -458,23 +459,6 @@ export async function reconcilePackageNameAnalysis({
   }
 
   const download = await downloadPackageNameResults(github, owner, repo, run, listRunArtifacts);
-  if (download.kind === "none") {
-    // Successful analysis without results means the PR no longer changes package names.
-    if (!currentLabels.includes("package-name-review-required")) {
-      return { analysis: "complete", changed: false };
-    }
-    core.info("Cleaning up stale package-name labels (config was reverted)");
-    for (const label of currentLabels.filter((name) => name.startsWith("package-name-"))) {
-      await removeLabelIfPresent(github, owner, repo, issueNumber, label);
-    }
-    // The add-only "Mgmt" label is only reconciled from results, so clear it here too (#46785).
-    await removeLabelIfPresent(github, owner, repo, issueNumber, "Mgmt");
-    if (review.id !== undefined) {
-      await github.rest.issues.deleteComment({ owner, repo, comment_id: review.id });
-    }
-    return { analysis: "complete", changed: true };
-  }
-
   let results: z.infer<typeof PackageNameResultsSchema>;
   try {
     if (download.kind === "outdated") throw new Error(download.reason);
@@ -515,6 +499,24 @@ export async function reconcilePackageNameAnalysis({
     // Another PR with the same head SHA can own the latest analyzer run; it says nothing here.
     core.warning(`Package-name analysis run ${run.id} belongs to PR #${results.prNumber}`);
     return { analysis: "unavailable", changed: false };
+  }
+
+  if (results.projects.length === 0) {
+    const staleLabels = currentLabels.filter((name) => name.startsWith("package-name-"));
+    if (staleLabels.length === 0 && review.id === undefined) {
+      return { analysis: "complete", changed: false };
+    }
+    core.info("Cleaning up stale package-name review (verified no package-name changes)");
+    for (const label of staleLabels) {
+      await removeLabelIfPresent(github, owner, repo, issueNumber, label);
+    }
+    // The add-only "Mgmt" label is only reconciled from results (#46785).
+    await removeLabelIfPresent(github, owner, repo, issueNumber, "Mgmt");
+    if (review.id !== undefined) {
+      await github.rest.issues.deleteComment({ owner, repo, comment_id: review.id });
+      commentsCache.recordDeleted(review.id);
+    }
+    return { analysis: "complete", changed: true };
   }
 
   await postProjectResults({

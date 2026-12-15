@@ -11,6 +11,7 @@ import {
 import { setPackageNameStatus } from "./status-check.ts";
 import { reconcilePackageNameAnalysis, type PackageNameAnalysis } from "./post-results.ts";
 import { validateLabelChange } from "./validate-approval.ts";
+import { getReviewComment } from "./project-reviews.ts";
 
 const PREFIX = "package-name-";
 
@@ -111,7 +112,7 @@ function isSettledApproval(
  * For each package-name label, the latest labeled/unlabeled event decides: changes by a trusted
  * bot stand, and others are validated against the approver policy. Removals are handled before
  * approvals, so an unauthorized pending-label removal is restored before an approval can consume
- * it. Returns undefined when the PR has no package-name labels or label history.
+ * it. Returns undefined when the PR has no package-name labels or persisted bot review.
  */
 async function reconcilePackageNameLabels({
   github,
@@ -120,16 +121,22 @@ async function reconcilePackageNameLabels({
   repo,
   issueNumber,
   currentLabels,
+  commentsCache,
 }: PullRequestTarget & {
   core: Core;
   currentLabels: string[];
+  commentsCache: IssueCommentsCache;
 }): Promise<string[] | undefined> {
-  const target = { github, owner, repo, issueNumber };
-  const history = await getLatestLabelChanges(target, currentLabels);
-  if (history.length === 0 && !currentLabels.some((label) => label.startsWith(PREFIX))) {
+  // Persisted review state still identifies a relevant PR after every label is removed,
+  // even when a queued label event was replaced by a different trigger.
+  if (
+    !currentLabels.some((label) => label.startsWith(PREFIX)) &&
+    getReviewComment(await commentsCache.get()).id === undefined
+  ) {
     return undefined;
   }
-
+  const target = { github, owner, repo, issueNumber };
+  const history = await getLatestLabelChanges(target, currentLabels);
   const changes = history.filter(({ actor }) => !ALLOWED_BOT_LOGINS.includes(actor));
   const ordered = [
     ...changes.filter(({ action }) => action === "unlabeled"),
@@ -153,6 +160,7 @@ async function reconcilePackageNameLabels({
       actor: change.actor,
       labels,
       packageNamePolicy,
+      commentsCache,
     });
     if (changed) labels = await listLabels(target);
   }
@@ -203,10 +211,17 @@ export async function reconcilePackageNameReview({
     if (result.changed) labels = await listLabels(target);
   }
 
-  const reconciled = await reconcilePackageNameLabels({ ...target, core, currentLabels: labels });
+  // Read history after analysis mutations: reusing a pre-reset snapshot could replay an
+  // approval that analysis has just removed.
+  const reconciled = await reconcilePackageNameLabels({
+    ...target,
+    core,
+    currentLabels: labels,
+    commentsCache,
+  });
   if (!reconciled && analysis === "unavailable") return labels;
   labels = reconciled ?? labels;
 
-  await setPackageNameStatus({ ...target, core, headSha, labels, analysis });
+  await setPackageNameStatus({ ...target, core, headSha, labels, analysis, commentsCache });
   return labels;
 }

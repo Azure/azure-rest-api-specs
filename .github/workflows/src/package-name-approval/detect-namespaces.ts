@@ -190,11 +190,10 @@ export default async function detectNamespaces({ context, core }: GitHubScriptAr
   }
 
   if (changedTspconfigs.length === 0) {
-    core.info("No tspconfig.yaml changes detected, skipping");
-    return;
+    core.info("No tspconfig.yaml changes detected");
+  } else {
+    core.info(`Found tspconfig.yaml changes: ${changedTspconfigs.map((c) => c.file).join(", ")}`);
   }
-
-  core.info(`Found tspconfig.yaml changes: ${changedTspconfigs.map((c) => c.file).join(", ")}`);
 
   const projects: ProjectNamespaceResult[] = [];
 
@@ -237,7 +236,6 @@ export default async function detectNamespaces({ context, core }: GitHubScriptAr
 
   if (projects.length === 0) {
     core.info("No package name changes detected after comparing with base branch");
-    return;
   }
 
   if (projects.some((project) => project.isMgmt !== projects[0].isMgmt)) {
@@ -246,7 +244,7 @@ export default async function detectNamespaces({ context, core }: GitHubScriptAr
     );
   }
 
-  const formatRules = projects[0].isMgmt ? await loadFormatRules(core) : null;
+  const formatRules = projects[0]?.isMgmt ? await loadFormatRules(core) : null;
   for (const project of projects) {
     if (!formatRules) break;
     project.formatResults = validateAllNamespaces(project.namespacesFound, formatRules);

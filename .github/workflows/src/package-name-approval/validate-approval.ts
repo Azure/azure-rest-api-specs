@@ -1,16 +1,14 @@
-import { extractInputs } from "@azure-tools/github-core/context";
-import type { Core, GitHub, GitHubScriptArgs, WebhookEvent } from "@azure-tools/github-core/github";
+import type { Core, GitHub } from "@azure-tools/github-core/github";
+import type { IssueCommentsCache } from "@azure-tools/github-core/comment";
 import {
   ALLOWED_BOT_LOGINS,
   evaluatePackageNameAuthorization,
-  loadPackageNamePolicy,
   type PackageNamePolicy,
 } from "./policy.ts";
 import { createApproversConfig } from "./approvers.ts";
 import { buildUnauthorizedApplyComment } from "../label-policy-comments.ts";
 import { removeLabelIfPresent } from "@azure-tools/github-core/label";
 import { ANALYSIS_REQUIRED_MARKER, getReviewComment } from "./project-reviews.ts";
-import { PER_PAGE_MAX } from "../../../shared/src/github.ts";
 
 export type ValidateContext = {
   github: GitHub;
@@ -100,7 +98,12 @@ async function handleLabeled({
   isMgmt,
   labels,
   packageNamePolicy,
-}: ValidateContext & { labels: string[]; packageNamePolicy: PackageNamePolicy }): Promise<boolean> {
+  commentsCache,
+}: ValidateContext & {
+  labels: string[];
+  packageNamePolicy: PackageNamePolicy;
+  commentsCache: IssueCommentsCache;
+}): Promise<boolean> {
   let langsToApprove: string[];
 
   if (targetLabel === "package-name-approved-all") {
@@ -174,12 +177,7 @@ async function handleLabeled({
     return true;
   }
 
-  const comments = await github.paginate(github.rest.issues.listComments, {
-    owner,
-    repo,
-    issue_number: prNumber,
-    per_page: PER_PAGE_MAX,
-  });
+  const comments = await commentsCache.get();
   const botComment = getReviewComment(comments);
   if (botComment.body?.split("\n").includes(ANALYSIS_REQUIRED_MARKER)) {
     core.warning("Fresh package-name analysis is required before accepting approvals");
@@ -254,6 +252,7 @@ async function handleLabeled({
       comment_id: botComment.id,
       body,
     });
+    commentsCache.recordUpdated(botComment.id, body);
   }
 
   if (pendingLabels.length === 0) {
@@ -274,11 +273,18 @@ async function handleLabeled({
         (comment.body?.includes("## \u2705 Package Name Approved") ?? false),
     );
     if (!approvalCommentExists) {
-      await github.rest.issues.createComment({
+      const body =
+        "## \u2705 Package Name Approved\n\nAll required package name approvals received. This PR is clear to merge from a package name perspective.";
+      const { data: comment } = await github.rest.issues.createComment({
         owner,
         repo,
         issue_number: prNumber,
-        body: "## \u2705 Package Name Approved\n\nAll required package name approvals received. This PR is clear to merge from a package name perspective.",
+        body,
+      });
+      commentsCache.recordCreated({
+        id: comment.id,
+        body,
+        user: comment.user ?? { login: "github-actions[bot]", type: "Bot" },
       });
     }
   }
@@ -297,6 +303,7 @@ export type LabelChange = {
   /** PR labels after the change. */
   labels: string[];
   packageNamePolicy: PackageNamePolicy;
+  commentsCache: IssueCommentsCache;
 };
 
 /**
@@ -314,6 +321,7 @@ export async function validateLabelChange({
   actor,
   labels,
   packageNamePolicy,
+  commentsCache,
 }: LabelChange): Promise<boolean> {
   const approversConfig = createApproversConfig(packageNamePolicy);
   // Plane from resource-manager (self-healing), not the add-only "Mgmt" label (#46785).
@@ -360,33 +368,6 @@ export async function validateLabelChange({
     isMgmt,
     labels,
     packageNamePolicy,
-  });
-}
-
-/**
- * Validate namespace label changes by authorized approvers.
- * Handles both labeled (approval) and unlabeled (guard against unauthorized removal).
- */
-export default async function validateApproval({ github, context, core }: GitHubScriptArgs) {
-  const packageNamePolicy = await loadPackageNamePolicy();
-  const { owner, repo, issue_number } = await extractInputs(github, context, core);
-  const payload = context.payload as WebhookEvent<"pull-request", "labeled" | "unlabeled">;
-
-  const targetLabel = payload.label?.name;
-  if (!targetLabel) {
-    throw new Error("Pull request label event is missing a label name.");
-  }
-
-  await validateLabelChange({
-    github,
-    core,
-    owner,
-    repo,
-    prNumber: issue_number,
-    action: payload.action,
-    targetLabel,
-    actor: payload.sender.login,
-    labels: payload.pull_request.labels.map((label: { name: string }) => label.name),
-    packageNamePolicy,
+    commentsCache,
   });
 }
