@@ -92,6 +92,7 @@ linter:
   extends:
     - "@azure-tools/typespec-azure-rulesets/data-plane"
     - "@azure-tools/typespec-azure-rulesets/client-sdk"
+    - "@azure-tools/typespec-foundry-core/data-plane"
   disable:
     "@azure-tools/typespec-azure-core/casing-style": "Since we have many names in the form XxxxAIXxxx"
     "@azure-tools/typespec-azure-core/no-string-discriminator": "Use an extensible union instead of a plain string"
@@ -108,3 +109,4 @@ linter:
     "@azure-tools/typespec-azure-core/no-enum": "OpenAI uses enums."
     "@azure-tools/typespec-client-generator-core/csharp-no-url-suffix": "Disable csharp linting for Java tsp."
     "@azure-tools/typespec-client-generator-core/csharp-model-suffix": "Disable csharp linting for Java tsp."
+    "@azure-tools/typespec-foundry-core/no-object-marker": "Fires only on shared OpenAI-compatible models in ../openai and ../tools. Root Foundry exempts them as OpenAI-only because it compiles their /openai routes, which this projection omits."

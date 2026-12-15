@@ -240,8 +240,8 @@ const usageCache = new WeakMap<Program, TypeUsage>();
 
 /**
  * Returns the types reachable from request parameters and from responses of the Foundry
- * operations, following properties visible in each direction, base and derived models, array and
- * record elements, union variants and template arguments.
+ * operations, following properties visible in each direction, base models, the derived models of
+ * a model that is referenced directly, array and record elements, and union variants.
  */
 export function getTypeUsage(program: Program): TypeUsage {
   const cached = usageCache.get(program);
@@ -283,41 +283,53 @@ export function getTypeUsage(program: Program): TypeUsage {
   return usage;
 }
 
+/**
+ * Template arguments are not followed: the properties of a template instance already carry the
+ * argument types that reach the wire, while an anonymous model declared inside a templated
+ * operation, such as its error response, also carries the operation's arguments, including its
+ * request parameters.
+ */
 function collectReachable(program: Program, roots: Type[], filter: VisibilityFilter): Set<Type> {
   const reached = new Set<Type>();
-  const pending = [...roots];
-  for (let type = pending.pop(); type !== undefined; type = pending.pop()) {
+  // Models whose derived models have been added. A base model reached only from one of its derived
+  // models does not make the other derived models reachable.
+  const expanded = new Set<Model>();
+  const pending: [type: Type, fromDerived: boolean][] = roots.map((root) => [root, false]);
+  const push = (...types: Type[]) =>
+    pending.push(...types.map((type): [Type, boolean] => [type, false]));
+  for (let entry = pending.pop(); entry !== undefined; entry = pending.pop()) {
+    const [type, fromDerived] = entry;
+    if (type.kind === "Model" && !fromDerived && !expanded.has(type)) {
+      expanded.add(type);
+      push(...type.derivedModels);
+    }
     if (reached.has(type)) continue;
     reached.add(type);
     switch (type.kind) {
       case "Model":
         for (const property of type.properties.values()) {
-          if (isVisible(program, property, filter)) pending.push(property);
+          if (isVisible(program, property, filter)) push(property);
         }
-        if (type.baseModel) pending.push(type.baseModel);
-        pending.push(...type.derivedModels);
-        if (type.indexer) pending.push(type.indexer.value);
-        for (const argument of type.templateMapper?.args ?? []) {
-          if (argument.entityKind === "Type") pending.push(argument);
-        }
+        if (type.baseModel) pending.push([type.baseModel, true]);
+        if (type.indexer) push(type.indexer.value);
         break;
       case "ModelProperty":
-        pending.push(type.type);
+        push(type.type);
         break;
       case "Union":
-        pending.push(...type.variants.values());
+        push(...type.variants.values());
         break;
       case "UnionVariant":
-        pending.push(type.type);
+        push(type.type);
         break;
       case "Enum":
-        pending.push(...type.members.values());
+        push(...type.members.values());
         break;
       case "Tuple":
-        pending.push(...type.values);
+        push(...type.values);
         break;
       case "Scalar":
-        if (type.baseScalar) pending.push(type.baseScalar);
+        if (type.baseScalar) push(type.baseScalar);
         break;
       default:
         break;
