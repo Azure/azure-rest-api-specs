@@ -3194,15 +3194,6 @@ model ILRRequest {
    */
   #suppress "@azure-tools/typespec-azure-core/no-string-discriminator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   objectType: string;
-
-  /**
-   * Resource Guard operation request IDs for multi-user authorization of Azure VM file recovery provisioning or
-   * renewal. Required when the vault's Resource Guard protects this operation and it is not excluded. Each ID must
-   * identify a provisionInstantItemRecoveryRequests/default child of an associated Resource Guard; restore approval
-   * requests cannot be used instead. Not applicable to Azure Files item-level recovery.
-   */
-  @added(Versions.v2027_01_01)
-  resourceGuardOperationRequests?: armResourceIdentifier[];
 }
 
 /**
@@ -9351,6 +9342,15 @@ model IaasVMILRRegistrationRequest extends ILRRequest {
    * Whether to renew existing registration with the iSCSI server.
    */
   renewExistingRegistration?: boolean;
+
+  /**
+   * Resource Guard operation request IDs for multi-user authorization of Azure IaaS VM file recovery provisioning or
+   * renewal. Required when the vault's Resource Guard protects this operation and it is not excluded. Each ID must
+   * identify a provisionInstantItemRecoveryRequests/default child of an associated Resource Guard; restore approval
+   * requests cannot be used instead.
+   */
+  @added(Versions.v2027_01_01)
+  resourceGuardOperationRequests?: armResourceIdentifier[];
 
   /**
    * This property will be used as the discriminator for deciding the specific types in the polymorphic chain of types.

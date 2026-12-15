@@ -10828,15 +10828,6 @@
         "objectType": {
           "type": "string",
           "description": "This property will be used as the discriminator for deciding the specific types in the polymorphic chain of types."
-        },
-        "resourceGuardOperationRequests": {
-          "type": "array",
-          "description": "Resource Guard operation request IDs for multi-user authorization of Azure VM file recovery provisioning or\nrenewal. Required when the vault's Resource Guard protects this operation and it is not excluded. Each ID must\nidentify a provisionInstantItemRecoveryRequests/default child of an associated Resource Guard; restore approval\nrequests cannot be used instead. Not applicable to Azure Files item-level recovery.",
-          "items": {
-            "type": "string",
-            "format": "arm-id",
-            "description": "A type definition that refers the id to an Azure Resource Manager resource."
-          }
         }
       },
       "discriminator": "objectType",
@@ -10958,6 +10949,15 @@
         "renewExistingRegistration": {
           "type": "boolean",
           "description": "Whether to renew existing registration with the iSCSI server."
+        },
+        "resourceGuardOperationRequests": {
+          "type": "array",
+          "description": "Resource Guard operation request IDs for multi-user authorization of Azure IaaS VM file recovery provisioning or\nrenewal. Required when the vault's Resource Guard protects this operation and it is not excluded. Each ID must\nidentify a provisionInstantItemRecoveryRequests/default child of an associated Resource Guard; restore approval\nrequests cannot be used instead.",
+          "items": {
+            "type": "string",
+            "format": "arm-id",
+            "description": "A type definition that refers the id to an Azure Resource Manager resource."
+          }
         }
       },
       "allOf": [
