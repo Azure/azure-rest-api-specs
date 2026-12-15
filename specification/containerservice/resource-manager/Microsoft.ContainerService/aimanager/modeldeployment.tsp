@@ -189,8 +189,8 @@ model AdapterStatus {
   state: AdapterState;
 
   @visibility(Lifecycle.Read)
-  @doc("The maximum LoRA rank supported by the inference engine, i.e. the vLLM `--max-lora-rank` setting. An adapter whose rank exceeds this value cannot be loaded.")
-  maxLoraRank?: int32;
+  @doc("The LoRA rank (`r`) of the adapter.")
+  rank?: int32;
 
   @visibility(Lifecycle.Read)
   @doc("The details of the failure. Set only when `state` is `Failed`.")
