@@ -16,37 +16,47 @@ on:
   bots: ["github-actions[bot]"]
   permissions:
     actions: read
-    contents: read
   steps:
-    - name: Checkout input run validator
-      uses: actions/checkout@v7
-      with:
-        sparse-checkout: |
-          .github/workflows/src/sdk-validation-dotnet-review-input-run.ts
-        sparse-checkout-cone-mode: false
-        persist-credentials: false
-    - id: input-run
-      name: Validate dispatched input run
-      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-      with:
-        script: |
-          const { default: resolveSdkReviewInputRun } = await import(
-            `${process.env.GITHUB_WORKSPACE}/.github/workflows/src/sdk-validation-dotnet-review-input-run.ts`
-          );
-          await resolveSdkReviewInputRun({ github, context, core });
     - id: find-input
       name: Find validated SDK review input
       uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
       env:
-        INPUT_RUN_ATTEMPT: ${{ steps.input-run.outputs.run_attempt }}
-        INPUT_RUN_ID: ${{ steps.input-run.outputs.run_id }}
+        INPUT_RUN_ATTEMPT: ${{ github.event.inputs.input_run_attempt }}
+        INPUT_RUN_ID: ${{ github.event.inputs.input_run_id }}
       with:
         script: |
-          const attemptSuffix = `-attempt-${process.env.INPUT_RUN_ATTEMPT}`;
+          // Dispatch inputs are caller-controlled. Only read artifacts from a default-branch
+          // run of the handoff workflow in this repository.
+          const parseId = (value, label) => {
+            if (!/^[1-9]\d*$/.test(value ?? "") || !Number.isSafeInteger(Number(value))) {
+              throw new Error(`Invalid ${label}: ${JSON.stringify(value)}`);
+            }
+            return Number(value);
+          };
+          const runId = parseId(process.env.INPUT_RUN_ID, "input run ID");
+          const runAttempt = parseId(process.env.INPUT_RUN_ATTEMPT, "input run attempt");
+          const { data: run } = await github.rest.actions.getWorkflowRun({
+            ...context.repo,
+            run_id: runId,
+          });
+          const repository = context.payload.repository;
+          if (
+            run.repository.id !== repository.id ||
+            run.path !== ".github/workflows/sdk-validation-dotnet-review-handoff.yaml" ||
+            run.event !== "check_run" ||
+            run.head_branch !== repository.default_branch ||
+            runAttempt > (run.run_attempt ?? 0)
+          ) {
+            throw new Error(
+              `Run ${runId} attempt ${runAttempt} is not a default-branch SDK review input run`,
+            );
+          }
+          core.setOutput("run_id", String(runId));
+          const attemptSuffix = `-attempt-${runAttempt}`;
           const response = await github.rest.actions.listWorkflowRunArtifacts({
             owner: context.repo.owner,
             repo: context.repo.repo,
-            run_id: Number(process.env.INPUT_RUN_ID),
+            run_id: runId,
             per_page: 100,
           });
           const currentAttemptArtifacts = response.data.artifacts.filter(
@@ -93,7 +103,7 @@ on:
         name: ${{ steps.find-input.outputs.publication_context_artifact_name }}
         path: /tmp/gh-aw/sdk-review-publication-context
         github-token: ${{ secrets.GITHUB_TOKEN }}
-        run-id: ${{ steps.input-run.outputs.run_id }}
+        run-id: ${{ steps.find-input.outputs.run_id }}
     - name: Preserve trusted publication context
       if: steps.find-input.outputs.has_publication_context == 'true'
       uses: actions/upload-artifact@v7
@@ -121,7 +131,7 @@ jobs:
     outputs:
       artifact_name: ${{ steps.find-input.outputs.artifact_name }}
       has_input: ${{ steps.validate-input-pair.outputs.ready || 'false' }}
-      input_run_id: ${{ steps.input-run.outputs.run_id }}
+      input_run_id: ${{ steps.find-input.outputs.run_id }}
   agent:
     needs: pre-activation
 if: >-
