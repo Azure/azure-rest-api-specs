@@ -57809,6 +57809,18 @@
             "type": "string",
             "description": "The model targeted in this attempt."
           },
+          "parameters_dropped": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Parameter paths actually removed from this attempt's isolated request payload.\nEmpty when nothing was removed, including in strict mode. Unknown native parameters\nare never included. A later attempt can retain parameters removed for an earlier attempt.\nOmitted when compatibility metadata is unavailable.",
+            "x-ms-foundry-meta": {
+              "conditional_previews": [
+                "ModelRouterControls=V1Preview"
+              ]
+            }
+          },
           "result": {
             "$ref": "#/components/schemas/ModelRouterAttemptResult",
             "description": "How this attempt concluded — whether the model served the request successfully or encountered an error."
@@ -57890,6 +57902,15 @@
             "$ref": "#/components/schemas/SessionAffinityDetails",
             "description": "Session affinity metadata for the routing decision. Omitted when affinity metadata is unavailable or the preview feature is not enabled."
           },
+          "parameter_compatibility": {
+            "$ref": "#/components/schemas/ModelRouterParameterCompatibility",
+            "description": "Effective parameter compatibility policy and excluded candidates. Omitted when compatibility metadata is unavailable or the preview feature is not enabled.",
+            "x-ms-foundry-meta": {
+              "conditional_previews": [
+                "ModelRouterControls=V1Preview"
+              ]
+            }
+          },
           "routing_trace": {
             "type": "array",
             "items": {
@@ -57899,6 +57920,57 @@
           }
         },
         "description": "Routing decision metadata from Model Router.",
+        "x-ms-foundry-meta": {
+          "conditional_previews": [
+            "ModelRouterControls=V1Preview"
+          ]
+        }
+      },
+      "ModelRouterExcludedCandidate": {
+        "type": "object",
+        "required": [
+          "model",
+          "reason_code",
+          "incompatible_parameters"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "The excluded model."
+          },
+          "reason_code": {
+            "$ref": "#/components/schemas/ModelRouterExclusionReason",
+            "description": "The reason this candidate was excluded."
+          },
+          "incompatible_parameters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Known parameter paths that prevent eligibility, without parameter values. Empty when the exclusion has no incompatible parameters."
+          }
+        },
+        "description": "A model excluded before execution because it cannot satisfy routing eligibility requirements.",
+        "x-ms-foundry-meta": {
+          "conditional_previews": [
+            "ModelRouterControls=V1Preview"
+          ]
+        }
+      },
+      "ModelRouterExclusionReason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "unsupported_by_ranker",
+              "unsupported_by_model_capability"
+            ]
+          }
+        ],
+        "description": "Reasons a model can be excluded before an inference attempt.",
         "x-ms-foundry-meta": {
           "conditional_previews": [
             "ModelRouterControls=V1Preview"
@@ -57920,6 +57992,32 @@
           }
         ],
         "description": "The routing mode used by Model Router for the request.",
+        "x-ms-foundry-meta": {
+          "conditional_previews": [
+            "ModelRouterControls=V1Preview"
+          ]
+        }
+      },
+      "ModelRouterParameterCompatibility": {
+        "type": "object",
+        "required": [
+          "require_parameters",
+          "excluded_candidates"
+        ],
+        "properties": {
+          "require_parameters": {
+            "type": "boolean",
+            "description": "The effective inference setting after resolving the request value or the false default."
+          },
+          "excluded_candidates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModelRouterExcludedCandidate"
+            },
+            "description": "Candidates excluded by eligibility checks, not attempted calls. Empty when no candidates were excluded."
+          }
+        },
+        "description": "Effective parameter compatibility metadata for Model Router inference.",
         "x-ms-foundry-meta": {
           "conditional_previews": [
             "ModelRouterControls=V1Preview"
