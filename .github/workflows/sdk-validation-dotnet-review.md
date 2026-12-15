@@ -2,28 +2,51 @@
 name: "Generated .NET SDK Review and TypeSpec Remediation (Report-Only)"
 description: Review generated .NET SDK changes and translate findings into TypeSpec remediation guidance.
 on:
-  workflow_run:
-    workflows: ["SDK Validation - .NET Naming Review Input"]
-    types: [completed]
-    branches: [main]
-  roles: all
+  workflow_dispatch:
+    inputs:
+      input_run_id:
+        description: "SDK Validation - .NET Naming Review Input run ID"
+        required: true
+        type: string
+      input_run_attempt:
+        description: "Input run attempt that uploaded the review artifacts"
+        required: true
+        type: string
+  roles: [admin, maintainer, write]
+  bots: ["github-actions[bot]"]
   permissions:
     actions: read
+    contents: read
   steps:
-    - id: find-input
-      name: Find validated SDK review input
+    - name: Checkout input run validator
+      uses: actions/checkout@v7
+      with:
+        sparse-checkout: |
+          .github/workflows/src/sdk-validation-dotnet-review-input-run.ts
+        sparse-checkout-cone-mode: false
+        persist-credentials: false
+    - id: input-run
+      name: Validate dispatched input run
       uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
       with:
         script: |
-          const runAttempt = context.payload.workflow_run.run_attempt;
-          if (!Number.isSafeInteger(runAttempt) || runAttempt < 1) {
-            throw new Error(`Invalid workflow run attempt: ${JSON.stringify(runAttempt)}`);
-          }
-          const attemptSuffix = `-attempt-${runAttempt}`;
+          const { default: resolveSdkReviewInputRun } = await import(
+            `${process.env.GITHUB_WORKSPACE}/.github/workflows/src/sdk-validation-dotnet-review-input-run.ts`
+          );
+          await resolveSdkReviewInputRun({ github, context, core });
+    - id: find-input
+      name: Find validated SDK review input
+      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+      env:
+        INPUT_RUN_ATTEMPT: ${{ steps.input-run.outputs.run_attempt }}
+        INPUT_RUN_ID: ${{ steps.input-run.outputs.run_id }}
+      with:
+        script: |
+          const attemptSuffix = `-attempt-${process.env.INPUT_RUN_ATTEMPT}`;
           const response = await github.rest.actions.listWorkflowRunArtifacts({
             owner: context.repo.owner,
             repo: context.repo.repo,
-            run_id: context.payload.workflow_run.id,
+            run_id: Number(process.env.INPUT_RUN_ID),
             per_page: 100,
           });
           const currentAttemptArtifacts = response.data.artifacts.filter(
@@ -70,7 +93,7 @@ on:
         name: ${{ steps.find-input.outputs.publication_context_artifact_name }}
         path: /tmp/gh-aw/sdk-review-publication-context
         github-token: ${{ secrets.GITHUB_TOKEN }}
-        run-id: ${{ github.event.workflow_run.id }}
+        run-id: ${{ steps.input-run.outputs.run_id }}
     - name: Preserve trusted publication context
       if: steps.find-input.outputs.has_publication_context == 'true'
       uses: actions/upload-artifact@v7
@@ -98,14 +121,14 @@ jobs:
     outputs:
       artifact_name: ${{ steps.find-input.outputs.artifact_name }}
       has_input: ${{ steps.validate-input-pair.outputs.ready || 'false' }}
+      input_run_id: ${{ steps.input-run.outputs.run_id }}
   agent:
     needs: pre-activation
 if: >-
   github.repository == 'Azure/azure-rest-api-specs' &&
-  github.event.workflow_run.conclusion == 'success' &&
   needs.pre_activation.outputs.has_input == 'true'
 concurrency:
-  group: generated-dotnet-sdk-review-${{ github.event.workflow_run.id }}
+  group: generated-dotnet-sdk-review-${{ github.event.inputs.input_run_id }}
   cancel-in-progress: false
 permissions:
   actions: read
@@ -119,6 +142,9 @@ checkout:
 engine:
   id: copilot
   args: ["--excluded-tools=task"]
+  concurrency:
+    group: "gh-aw-copilot-${{ github.workflow }}"
+    queue: max
 model: gpt-5.6-sol
 timeout-minutes: 30
 max-ai-credits: 1000
@@ -129,7 +155,7 @@ steps:
       name: ${{ needs.pre_activation.outputs.artifact_name }}
       path: /tmp/gh-aw/sdk-review-input
       github-token: ${{ secrets.GITHUB_TOKEN }}
-      run-id: ${{ github.event.workflow_run.id }}
+      run-id: ${{ needs.pre_activation.outputs.input_run_id }}
   - name: Reconstruct generated SDK workspaces
     env:
       SDK_REVIEW_INPUT_ROOT: /tmp/gh-aw/sdk-review-input
@@ -139,7 +165,7 @@ steps:
   - name: Upload trusted SDK review context
     uses: actions/upload-artifact@v7
     with:
-      name: sdk-review-trusted-context-${{ github.event.workflow_run.id }}-attempt-${{ github.run_attempt }}
+      name: sdk-review-trusted-context-${{ github.event.inputs.input_run_id }}-attempt-${{ github.run_attempt }}
       path: |
         /tmp/gh-aw/sdk-review-workspaces/sdk-review-context.json
         /tmp/gh-aw/sdk-review-input/typespec-review-context.json
@@ -202,7 +228,7 @@ safe-outputs:
         - name: Download trusted SDK review context
           uses: actions/download-artifact@v8
           with:
-            name: sdk-review-trusted-context-${{ github.event.workflow_run.id }}-attempt-${{ github.run_attempt }}
+            name: sdk-review-trusted-context-${{ github.event.inputs.input_run_id }}-attempt-${{ github.run_attempt }}
             path: ${{ runner.temp }}/sdk-review-final
         - name: Validate SDK review and TypeSpec remediation results
           uses: actions/github-script@v9
@@ -259,7 +285,7 @@ safe-outputs:
         - name: Upload validated SDK review result
           uses: actions/upload-artifact@v7
           with:
-            name: sdk-review-result-workflow-${{ github.event.workflow_run.id }}-attempt-${{ github.run_attempt }}
+            name: sdk-review-result-workflow-${{ github.event.inputs.input_run_id }}-attempt-${{ github.run_attempt }}
             path: ${{ runner.temp }}/sdk-review-final
             if-no-files-found: error
             retention-days: 7

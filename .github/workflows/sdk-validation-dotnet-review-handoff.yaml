@@ -22,6 +22,9 @@ jobs:
       cancel-in-progress: false
     name: "Validate Naming Review Input (Read-Only)"
     runs-on: ubuntu-slim
+    outputs:
+      artifact_attempt: ${{ github.run_attempt }}
+      dispatch_review: ${{ steps.upload-publication-context.outcome == 'success' }}
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -45,6 +48,7 @@ jobs:
             return await runSdkValidationDotnetReviewHandoff({ github, context, core });
 
       - name: Upload trusted publication context
+        id: upload-publication-context
         if: ${{ always() && steps.review-handoff.outputs.publication_context_path }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -61,3 +65,33 @@ jobs:
           path: ${{ steps.review-handoff.outputs.input_dir }}
           if-no-files-found: error
           include-hidden-files: true
+
+  # Dispatch only when this run uploaded review artifacts. A workflow_run trigger would start the
+  # review for every check_run completion, including the skipped ones.
+  dispatch-review:
+    needs: validate-review-input
+    # Failed handoffs still dispatch so the publisher can replace stale findings for the new head.
+    if: ${{ !cancelled() && needs.validate-review-input.outputs.dispatch_review == 'true' }}
+    permissions:
+      actions: write
+    name: "Dispatch Generated SDK Review"
+    runs-on: ubuntu-slim
+
+    steps:
+      - name: Dispatch generated SDK review
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          # Re-running only this job must still target the attempt that uploaded the artifacts.
+          ARTIFACT_ATTEMPT: ${{ needs.validate-review-input.outputs.artifact_attempt }}
+        with:
+          script: |
+            await github.rest.actions.createWorkflowDispatch({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: "sdk-validation-dotnet-review.lock.yml",
+              ref: context.payload.repository.default_branch,
+              inputs: {
+                input_run_id: String(context.runId),
+                input_run_attempt: process.env.ARTIFACT_ATTEMPT,
+              },
+            });
