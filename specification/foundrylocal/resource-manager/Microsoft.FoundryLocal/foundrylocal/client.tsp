@@ -4,6 +4,8 @@ import "@azure-tools/typespec-client-generator-core";
 using Azure.ClientGenerator.Core;
 using Microsoft.FoundryLocal;
 
+@@clientName(Microsoft.FoundryLocal, "FoundryLocalMgmtClient", "python");
+
 @@clientName(ModelDeployment, "FoundryLocalModelDeployment", "csharp");
 
 @@clientName(
