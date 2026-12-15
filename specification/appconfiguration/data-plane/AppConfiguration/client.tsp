@@ -7,6 +7,11 @@ using AzureAppConfiguration;
 
 namespace SdkCustomizations;
 
+// Allocation collection names for all SDK languages; wire names stay unchanged.
+@@clientName(FeatureFlagAllocation.group, "groupAllocations");
+@@clientName(FeatureFlagAllocation.percentile, "percentileAllocations");
+@@clientName(FeatureFlagAllocation.user, "userAllocations");
+
 // Java specific customizations
 @@clientName(AzureAppConfiguration, "AzureAppConfiguration", "java");
 @@clientName(Azure.Core.Foundations.Error, "CommonError", "java");
@@ -34,6 +39,10 @@ namespace SdkCustomizations;
 @@clientName(putLock, "CreateReadOnlyLock", "csharp");
 @@clientName(deleteLock, "DeleteReadOnlyLock", "csharp");
 @@clientName(Error, "AppConfigurationError", "csharp");
+
+@@clientName(FeatureFlag.enabled, "IsEnabled", "csharp");
+@@clientName(FeatureFlagTelemetryConfiguration.enabled, "IsEnabled", "csharp");
+@@clientName(FeatureFlagFields.enabled, "IsEnabled", "csharp");
 
 // Access changes key values
 @@access(putKeyValue, Access.internal, "csharp");
