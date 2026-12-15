@@ -262,12 +262,6 @@ namespace Microsoft.Compute;
   Azure.Core.armResourceIdentifier,
   "csharp"
 );
-@@alternateType(
-  EncryptionIdentity.userAssignedIdentityResourceId,
-  Azure.Core.armResourceIdentifier,
-  "csharp"
-);
-@@alternateType(VirtualHardDisk.uri, url, "csharp");
 @@alternateType(WinRMListener.certificateUrl, url, "csharp");
 @@alternateType(
   CapacityRecommendationParameters.desiredLocations,
@@ -294,7 +288,112 @@ namespace Microsoft.Compute;
   Azure.ResourceManager.Foundations.ManagedServiceIdentity,
   "csharp"
 );
-// Keep storage and disk models local to preserve extensible caching values.
+// The shared disk models use Compute's closed CachingType and OS type.
+@@alternateType(
+  StorageProfile,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineStorageProfile",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  OSDisk,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineOSDisk",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  DataDisk,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineDataDisk",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+// Compute exposes UserAssignedIdentityResourceId as string.
+@@alternateType(
+  SecurityProfile,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.SecurityProfile",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  ManagedDiskParameters,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineManagedDisk",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  ImageReference,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.ImageReference",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  DiffDiskSettings,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.DiffDiskSettings",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  PriorityType,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachinePriorityType",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  AdditionalCapabilities,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.AdditionalCapabilities",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  VirtualMachineIpTag,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineIPTag",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  VirtualMachineNetworkInterfaceConfiguration,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineNetworkInterfaceConfiguration",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  VirtualMachineNetworkInterfaceIPConfiguration,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineNetworkInterfaceIPConfiguration",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  VirtualMachinePublicIPAddressConfiguration,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachinePublicIPAddressConfiguration",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
 @@alternateType(
   DiskControllerTypes,
   {
@@ -625,77 +724,12 @@ model ComputeHardwareProfileReference is HardwareProfile;
   "csharp"
 );
 
-// Reuse the ARM reference for these lists without changing the base of local VM models.
-model WritableNetworkSubResourceReference is SubResource;
-@@alternateType(
-  WritableNetworkSubResourceReference,
-  {
-    identity: "Azure.ResourceManager.Resources.Models.WritableSubResource",
-    package: "Azure.ResourceManager",
-  },
-  "csharp"
-);
-@@alternateType(
-  VirtualMachineNetworkInterfaceIPConfigurationProperties.applicationSecurityGroups,
-  WritableNetworkSubResourceReference[],
-  "csharp"
-);
-@@alternateType(
-  VirtualMachineNetworkInterfaceIPConfigurationProperties.applicationGatewayBackendAddressPools,
-  WritableNetworkSubResourceReference[],
-  "csharp"
-);
-@@alternateType(
-  VirtualMachineNetworkInterfaceIPConfigurationProperties.loadBalancerBackendAddressPools,
-  WritableNetworkSubResourceReference[],
-  "csharp"
-);
 // Keep unmapped VM profile types distinct from the Compute SDK types.
 @@clientName(
-  StorageProfile,
-  "BulkActionsVirtualMachineStorageProfile",
-  "csharp"
-);
-@@clientName(DiffDiskSettings, "BulkActionsDiffDiskSettings", "csharp");
-@@clientName(VirtualHardDisk, "BulkActionsVirtualHardDisk", "csharp");
-@@clientName(
-  AdditionalCapabilities,
-  "BulkActionsAdditionalCapabilities",
-  "csharp"
-);
-@@clientName(
   AdditionalUnattendContent,
-  "BulkActionsAdditionalUnattendContent",
+  "BulkActionAdditionalUnattendContent",
   "csharp"
 );
-// Omitted security and priority choices will be added in future service API versions.
-@@clientName(PriorityType, "BulkActionsVirtualMachinePriorityType", "csharp");
-// Compute's IP tag can send firstPartyServiceTagId, which BulkActions does not define.
-@@clientName(VirtualMachineIpTag, "BulkActionsVirtualMachineIPTag", "csharp");
-@@clientName(
-  VirtualMachineNetworkInterfaceConfiguration,
-  "BulkActionsVirtualMachineNetworkInterfaceConfiguration",
-  "csharp"
-);
-@@clientName(
-  VirtualMachineNetworkInterfaceIPConfiguration,
-  "BulkActionsVirtualMachineNetworkInterfaceIPConfiguration",
-  "csharp"
-);
-@@clientName(
-  VirtualMachinePublicIPAddressConfiguration,
-  "BulkActionsVirtualMachinePublicIPAddressConfiguration",
-  "csharp"
-);
-@@clientName(OSDisk, "BulkActionVirtualMachineOSDisk", "csharp");
-@@clientName(
-  ManagedDiskParameters,
-  "BulkActionVirtualMachineManagedDisk",
-  "csharp"
-);
-@@clientName(DataDisk, "BulkActionVirtualMachineDataDisk", "csharp");
-@@clientName(ImageReference, "BulkActionImageReference", "csharp");
-@@clientName(SecurityProfile, "BulkActionSecurityProfile", "csharp");
 @@clientName(WindowsConfiguration, "BulkActionWindowsConfiguration", "csharp");
 @@clientName(WinRMListener, "BulkActionWinRMListener", "csharp");
 @@clientName(
@@ -795,17 +829,6 @@ model WritableNetworkSubResourceReference is SubResource;
   "csharp"
 );
 
-// BOOL001: boolean properties need a verb prefix (Is/Should/Does/etc.).
-@@clientName(
-  AdditionalCapabilities.ultraSSDEnabled,
-  "IsUltraSsdEnabled",
-  "csharp"
-);
-@@clientName(
-  AdditionalCapabilities.hibernationEnabled,
-  "IsHibernationEnabled",
-  "csharp"
-);
 @@clientName(
   ExecutionParameters.verifyVmAgentHealth,
   "ShouldVerifyVmAgentHealth",
@@ -822,31 +845,9 @@ model WritableNetworkSubResourceReference is SubResource;
   "IsSuppressFailures",
   "csharp"
 );
-@@clientName(DataDisk.toBeDetached, "IsToBeDetached", "csharp");
-@@clientName(
-  DataDisk.writeAcceleratorEnabled,
-  "IsWriteAcceleratorEnabled",
-  "csharp"
-);
-@@clientName(
-  OSDisk.writeAcceleratorEnabled,
-  "IsWriteAcceleratorEnabled",
-  "csharp"
-);
 @@clientName(
   OSProfile.requireGuestProvisionSignal,
   "DoesRequireGuestProvisionSignal",
-  "csharp"
-);
-@@clientName(SecurityProfile.encryptionAtHost, "IsEncryptionAtHost", "csharp");
-@@clientName(
-  VirtualMachineNetworkInterfaceConfigurationProperties.primary,
-  "IsPrimary",
-  "csharp"
-);
-@@clientName(
-  VirtualMachineNetworkInterfaceIPConfigurationProperties.primary,
-  "IsPrimary",
   "csharp"
 );
 @@clientName(
@@ -918,11 +919,9 @@ model WritableNetworkSubResourceReference is SubResource;
   "csharp"
 );
 
-@@clientName(CachingTypes, "BulkActionsCachingType", "csharp");
 @@clientName(DomainNameLabelScopeTypes, "DomainNameLabelScopeType", "csharp");
-@@clientName(ProtocolTypes, "BulkActionsWinRMListenerProtocolType", "csharp");
-@@clientName(SecurityTypes, "BulkActionsSecurityType", "csharp");
-@@clientName(SettingNames, "BulkActionsSettingName", "csharp");
+@@clientName(ProtocolTypes, "BulkActionWinRMListenerProtocolType", "csharp");
+@@clientName(SettingNames, "BulkActionSettingName", "csharp");
 
 @@clientName(
   BulkCreate.virtualMachinesGetOperationStatus,
