@@ -16,7 +16,6 @@ namespace Azure.AI.Projects;
  * `default` compute exists today. Exec and port operations also require the agent version to opt in
  * through `definition.compute_primitives`; check `capabilities` on the compute before calling them.
  */
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Session compute operations are custom actions (exec, logstream, port exposure) on a compute owned by the session, not standard resource lifecycle operations."
 @tag("Agent Session Computes")
 @removed(Versions.v1)
 interface AgentSessionComputes {

@@ -21,7 +21,6 @@ alias EvaluationTaxonomiesFilterQueryParamsTraits = {
   inputType?: string;
 };
 
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "We are using service specific operation templates"
 @tag("Evaluation Taxonomies")
 interface EvaluationTaxonomies {
   /** Retrieves the specified evaluation taxonomy. */

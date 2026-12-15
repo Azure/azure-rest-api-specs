@@ -22,8 +22,8 @@ linter:
     - "@azure-tools/typespec-foundry-core/data-plane"
 ```
 
-The order matters, because the ruleset also replaces the settings of two Azure Core rules that
-conflict with the Foundry patterns. See [Azure Core rule settings](#azure-core-rule-settings).
+The order matters, because the ruleset applies Foundry-specific casing and replaces selected
+upstream rules with OpenAI-aware wrappers. See [upstream rule settings](#upstream-rule-settings).
 
 TypeSpec Validation compiles with warnings treated as errors, so every finding must be fixed or
 explicitly excepted before a pull request can merge.
@@ -32,9 +32,10 @@ explicitly excepted before a pull request can merge.
 
 Foundry serves OpenAI-compatible APIs under `/openai/`. Those routes, and the models used only by
 them, follow the external OpenAI wire contract, which takes precedence over Foundry patterns.
-Route and operation rules skip `/openai/` routes, and model rules skip types that only those
-routes use. The Azure Core casing check described in
-[Azure Core rule settings](#azure-core-rule-settings) does not make this distinction.
+Foundry route and model rules, as well as the upstream wrappers described in
+[upstream rule settings](#upstream-rule-settings), skip targets used only by `/openai/` routes.
+Declarations shared with Foundry operations remain checked. The Azure Core casing check does not
+make this distinction.
 
 Some rules depend on the direction in which data travels. The value-casing rule checks values
 that appear in requests or responses. The documentation rules check properties that callers can
@@ -67,10 +68,10 @@ Suppressions of the documentation and modeling rules instead say that the declar
 the rule, because those fixes do not break clients. Remove a suppression when you fix its
 declaration, and do not copy suppressions to new code.
 
-## Azure Core rule settings
+## Upstream rule settings
 
-The `data-plane` ruleset replaces the settings of two rules that the Azure rulesets enable,
-because their defaults conflict with the Foundry patterns:
+The `data-plane` ruleset changes one Azure Core rule and disables another because their defaults
+conflict with Foundry patterns:
 
 - [`@azure-tools/typespec-azure-core/casing-style`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/casing-style)
   requires `snake_case` property names instead of `camelCase`. It checks the TypeSpec name of
@@ -83,6 +84,37 @@ because their defaults conflict with the Foundry patterns:
   is disabled, because Foundry operations use `FoundryDataPlaneOperation` rather than the
   `Azure.Core` operation signatures. [`use-data-plane-operation`](#use-data-plane-operation)
   checks them instead.
+
+The ruleset also replaces these upstream rules with Foundry Core wrappers. Each wrapper retains the
+upstream check for Foundry declarations and skips diagnostics exclusive to OpenAI-compatible
+operations. A declaration used by both APIs is still checked. Usage follows the operations' types
+in every direction, including the types of earlier API versions, models copied or spread into
+used models, and the enums and unions of referenced members.
+
+Azure Core:
+
+- [`bad-record-type`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/bad-record-type)
+- [`documentation-required`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/documentation-required)
+- [`no-closed-literal-union`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-closed-literal-union)
+- [`no-enum`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-enum)
+- [`no-multiple-discriminator`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-multiple-discriminator)
+- [`no-nullable`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-nullable)
+- [`no-openapi`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-openapi)
+- [`no-query-explode`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-query-explode)
+- [`no-response-body`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-response-body)
+- [`no-string-discriminator`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-string-discriminator)
+- [`no-unknown`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-unknown)
+- [`operation-missing-api-version`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/operation-missing-api-version)
+- [`use-standard-names`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/use-standard-names)
+
+Client Generator Core:
+
+- [`property-name-conflict`](https://azure.github.io/typespec-azure/docs/libraries/typespec-client-generator-core/rules/property-name-conflict)
+
+A wrapper reports under the Foundry Core rule ID, so suppress its findings with that ID, such as
+`#suppress "@azure-tools/typespec-foundry-core/no-enum"`. Suppressions with the upstream ID, such as
+`@azure-tools/typespec-azure-core/no-enum`, no longer apply in projects that extend this ruleset.
+Declarations used only by OpenAI-compatible operations need no suppression.
 
 ```tsp
 model Widget {

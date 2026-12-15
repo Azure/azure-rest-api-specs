@@ -6,7 +6,6 @@ using TypeSpec.Versioning;
 
 namespace Azure.AI.Projects;
 
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" ""
 @tag("Agent Invocations WebSocket")
 interface AgentWebsocket {
   /**

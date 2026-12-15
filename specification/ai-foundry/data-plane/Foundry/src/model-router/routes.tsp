@@ -16,7 +16,6 @@ interface ModelRouter {
    * Ranks the offered models for one provider-native inference request and returns an ordered
    * list of eligible candidates. Rank does not run inference.
    */
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
   @summary("Rank models")
   @operationId("rankModelRouterModels")
   @post
@@ -29,7 +28,6 @@ interface ModelRouter {
   >;
 
   /** Lists the canonical model IDs that Rank supports for the project, with the model version Rank uses. */
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
   @summary("List Model Router models")
   @operationId("listModelRouterModels")
   @get

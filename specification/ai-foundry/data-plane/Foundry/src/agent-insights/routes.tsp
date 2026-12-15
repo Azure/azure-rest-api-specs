@@ -66,7 +66,6 @@ alias AgentInsightMonitorCreatedResponse = ResourceCreatedResponse<AgentInsightM
   location: string;
 };
 
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Agent Insights uses project-standard FoundryDataPlaneOperation templates for Foundry data-plane routing and error handling."
 @tag("Agent Insight Monitors")
 interface AgentInsightMonitors {
   /** List Agent Insights monitors, optionally filtered by agent name. */

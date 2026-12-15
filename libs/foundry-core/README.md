@@ -29,8 +29,8 @@ and property naming, the shared operation, pagination and job templates,
 preview opt-in keys, extensible response values, `FoundryTimestamp`, and the
 documentation of defaults and limits. A project opts in by extending the
 `data-plane` ruleset in its `tspconfig.yaml`, after the Azure rulesets, because
-the ruleset also replaces the Azure Core settings that conflict with these
-patterns, such as the `camelCase` property names that `casing-style` expects:
+the ruleset also sets Foundry-specific casing and replaces selected Azure Core
+and client-generator checks with wrappers that skip OpenAI-only declarations:
 
 ```yaml
 linter:
@@ -87,8 +87,9 @@ library needs a worked example — it's picked up automatically.
 
 ## Usage
 
-Once published, install the package alongside a compatible `@typespec/compiler`
-and import it:
+Once published, install the package alongside compatible
+`@typespec/compiler`, `@typespec/http`, `@azure-tools/typespec-azure-core`, and
+`@azure-tools/typespec-client-generator-core` packages, then import it:
 
 ```typespec
 import "@azure-tools/typespec-foundry-core";

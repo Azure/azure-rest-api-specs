@@ -201,7 +201,6 @@ namespace Azure.AI.Projects {
   }
 
   /** Request strategies supported by Model Router session affinity. */
-  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "The service rejects unknown request strategies with a 400 response."
   @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
   union SessionAffinityRequestStrategy {
     /** Attempts to reuse the model associated with the selected conversation identifier. */

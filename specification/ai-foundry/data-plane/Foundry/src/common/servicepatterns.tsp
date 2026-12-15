@@ -10,7 +10,7 @@ using Azure.Core;
 namespace Azure.AI.ProjectsInternal {
   using Azure.AI.Projects;
 
-  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "API review requires this input-only opt-in contract to accept only the declared feature keys; arbitrary string opt-ins are not supported."
+  #suppress "@azure-tools/typespec-foundry-core/no-closed-literal-union" "API review requires this input-only opt-in contract to accept only the declared feature keys; arbitrary string opt-ins are not supported."
   union FoundryFeaturesOptInKeys {
     evaluations_v1_preview: "Evaluations=V1Preview",
     schedules_v1_preview: "Schedules=V1Preview",
@@ -76,7 +76,7 @@ namespace Azure.AI.Projects {
     AzureRangeErrorResponse
   >;
 
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" ""
+  #suppress "@azure-tools/typespec-foundry-core/no-response-body" ""
   op FoundryResourceOperation<
     Resource extends Reflection.Model,
     Params extends Reflection.Model,
@@ -104,7 +104,7 @@ namespace Azure.AI.Projects {
   >;
 
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" ""
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" ""
+  #suppress "@azure-tools/typespec-foundry-core/no-response-body" ""
   op FoundryDataPlaneOperation<
     Params extends Reflection.Model,
     Response,
@@ -116,7 +116,7 @@ namespace Azure.AI.Projects {
   // ---- Feature opt-in keys & preview headers ----
 
   /** Feature opt-in keys for agent definition operations supporting conditional preview features. */
-  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "API review requires this input-only opt-in contract to accept only the declared feature keys; arbitrary string opt-ins are not supported."
+  #suppress "@azure-tools/typespec-foundry-core/no-closed-literal-union" "API review requires this input-only opt-in contract to accept only the declared feature keys; arbitrary string opt-ins are not supported."
   union AgentDefinitionOptInKeys {
     a2a_agents_v1_preview: "A2AAgents=V1Preview",
     workflow_agents_v1_preview: "WorkflowAgents=V1Preview",
@@ -167,7 +167,7 @@ namespace Azure.AI.Projects {
   };
 
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" ""
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" ""
+  #suppress "@azure-tools/typespec-foundry-core/no-response-body" ""
   op FoundryDataPlanePreviewOperation<
     AreaPreviewLabel extends
       | FoundryFeaturesOptInKeys
@@ -185,7 +185,6 @@ namespace Azure.AI.Projects {
   >;
 
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" ""
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" ""
   op FoundryDataPlaneRequiredPreviewOperation<
     AreaPreviewLabel extends
       | FoundryFeaturesOptInKeys
@@ -244,7 +243,7 @@ namespace Azure.AI.Projects {
     @query limit?: int32 = 20;
   };
 
-  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "PageOrder is the two directions of ordering by created_at (ascending or descending); this value set is inherently immutable."
+  #suppress "@azure-tools/typespec-foundry-core/no-closed-literal-union" "PageOrder is the two directions of ordering by created_at (ascending or descending); this value set is inherently immutable."
   union PageOrder {
     /** Return items in ascending creation-time order. */
     "asc",
@@ -339,7 +338,6 @@ namespace Azure.AI.Projects {
 
     #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
     #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
-    #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
     #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing listLatestDatasetVersions and listLatestModelVersions SDK method names."
     @summary("List latest versions")
     @doc("List the latest version of each {name}", TEntityType)
@@ -351,7 +349,6 @@ namespace Azure.AI.Projects {
     >;
 
     #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
-    #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
     #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing getDatasetVersion SDK method name."
     @summary("Get a version")
     @doc(
@@ -370,7 +367,6 @@ namespace Azure.AI.Projects {
     >;
 
     #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
-    #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
     #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing deleteDatasetVersion SDK method name."
     @summary("Delete a version")
     @doc(
@@ -390,7 +386,6 @@ namespace Azure.AI.Projects {
     >;
 
     #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
-    #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
     #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing createOrUpdateDatasetVersion SDK method name."
     @summary("Create or update a version")
     @doc(
@@ -564,9 +559,8 @@ namespace Azure.AI.Projects {
   > is FoundryDataPlaneOperation<TParams, TResponse>;
 
   /** Delete a job. Returns 204 No Content. */
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Job templates are project-standard operations"
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "Concrete operations supply their operation-specific @pollingOperation links."
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "An asynchronous DELETE may acknowledge acceptance with a bodyless 202; its polling operation returns the monitor."
+  #suppress "@azure-tools/typespec-foundry-core/no-response-body" "An asynchronous DELETE may acknowledge acceptance with a bodyless 202; its polling operation returns the monitor."
   @delete
   op deleteJob<
     TJob extends TypeSpec.Reflection.Model,
@@ -682,9 +676,8 @@ namespace Azure.AI.Projects {
   >;
 
   /** Delete a job (preview). Returns 204 No Content. */
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Job templates are project-standard operations"
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "Concrete operations supply their operation-specific @pollingOperation links."
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "An asynchronous DELETE may acknowledge acceptance with a bodyless 202; its polling operation returns the monitor."
+  #suppress "@azure-tools/typespec-foundry-core/no-response-body" "An asynchronous DELETE may acknowledge acceptance with a bodyless 202; its polling operation returns the monitor."
   @delete
   op deleteJobPreview<
     AreaPreviewLabel extends

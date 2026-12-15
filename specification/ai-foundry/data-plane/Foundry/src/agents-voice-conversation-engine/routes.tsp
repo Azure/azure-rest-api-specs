@@ -4,7 +4,6 @@ using TypeSpec.Http;
 
 namespace Azure.AI.Projects;
 
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "A WebSocket upgrade is not a standard resource operation."
 @tag("Agent Voice Conversation Engine")
 interface AgentVoiceConversationEngine {
   /**
@@ -42,7 +41,7 @@ interface AgentVoiceConversationEngine {
    * semantics; WebSocket close codes and ping/pong are preserved. Authorization, throttling, metrics,
    * and tracing are applied to the selected voice-conversation-engine protocol.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "A successful WebSocket 101 upgrade has no HTTP entity body; messages follow as WebSocket frames."
+  #suppress "@azure-tools/typespec-foundry-core/no-response-body" "A successful WebSocket 101 upgrade has no HTTP entity body; messages follow as WebSocket frames."
   @summary("Connect to a hosted voice conversation engine")
   @opExample(
     #{

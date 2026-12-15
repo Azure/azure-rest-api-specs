@@ -13,7 +13,6 @@ namespace Azure.AI.Projects;
  * agent is identified by `agent_name` in the route and resolved server-side; the caller must have
  * write access to the agent's workspace.
  */
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" ""
 @tag("Agent Microsoft 365 Publishing")
 interface Microsoft365Publishing {
   /**

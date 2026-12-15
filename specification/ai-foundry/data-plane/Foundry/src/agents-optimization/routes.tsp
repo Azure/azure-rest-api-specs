@@ -6,7 +6,6 @@ using Azure.Core;
 
 namespace Azure.AI.Projects;
 
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "OpenAI-based operations are definitionally non-standard"
 @tag("AgentOptimizationJobs")
 interface AgentOptimizationJobs {
   /**
@@ -95,7 +94,6 @@ interface AgentOptimizationJobs {
 // Candidate sub-resource operations
 // ---------------------------------------------------------------------------
 
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "OpenAI-based operations are definitionally non-standard"
 @tag("AgentOptimizationJobs")
 interface AgentOptimizationJobCandidates {
   /**

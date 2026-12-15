@@ -12,8 +12,6 @@ alias AgentSessionIdResponseHeader = {
   agentSessionId?: string;
 };
 
-#suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "OpenAI-based operations are definitionally non-standard"
 #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "OpenAI Response schemas can be intentionally combined for documentation clarity"
 @sharedRoute
 op OpenAISharedOperation<
@@ -22,8 +20,6 @@ op OpenAISharedOperation<
   ErrorResponse = ApiErrorResponse
 > is OpenAIOperation<Params, Response, ErrorResponse>;
 
-#suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "OpenAI-based operations are definitionally non-standard"
 #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "OpenAI Response schemas can be intentionally combined for documentation clarity"
 op OpenAIAgentOperation<
   Params extends Reflection.Model,
@@ -38,8 +34,6 @@ op OpenAIAgentOperation<
   ErrorResponse
 >;
 
-#suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "OpenAI-based operations are definitionally non-standard"
 #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "OpenAI Response schemas can be intentionally combined for documentation clarity"
 @sharedRoute
 op OpenAIAgentSessionOperation<
@@ -50,8 +44,6 @@ op OpenAIAgentSessionOperation<
   | (Response & AgentSessionIdResponseHeader)
   | AzureRangeErrorResponse<ErrorResponse>;
 
-#suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "OpenAI-based operations are definitionally non-standard"
 #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "OpenAI Response schemas can be intentionally combined for documentation clarity"
 @sharedRoute
 op OpenAIAgentStreamingOperation<
@@ -62,8 +54,6 @@ op OpenAIAgentStreamingOperation<
   | SseResponseOf<Event>
   | AzureRangeErrorResponse<ErrorResponse>;
 
-#suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "OpenAI-based operations are definitionally non-standard"
 #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "OpenAI Response schemas can be intentionally combined for documentation clarity"
 op OpenAIAgentPagedOperation<
   Params extends Reflection.Model,
@@ -78,8 +68,6 @@ op OpenAIAgentPagedOperation<
   ErrorResponse
 >;
 
-#suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "OpenAI-based operations are definitionally non-standard"
 #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "OpenAI Response schemas can be intentionally combined for documentation clarity"
 @list
 op OpenAIAgentFilteredPagedOperation<

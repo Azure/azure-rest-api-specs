@@ -68,7 +68,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
   }
 
   /** Exact terminal statuses accepted by the completion notification protocol. */
-  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "The completion protocol accepts only these two terminal sampling statuses."
+  #suppress "@azure-tools/typespec-foundry-core/no-closed-literal-union" "The completion protocol accepts only these two terminal sampling statuses."
   union FineTuningCompletionStatus {
     /** The sampling result was persisted successfully. */
     completed: "completed",
@@ -1012,7 +1012,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
   }
 
   /** Supported roles in the input-only text-only message history. */
-  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "This input-only discriminator accepts exactly the four message roles supported by the text-only service."
+  #suppress "@azure-tools/typespec-foundry-core/no-closed-literal-union" "This input-only discriminator accepts exactly the four message roles supported by the text-only service."
   union FineTuningTextOnlyMessageRole {
     /** System instructions. */
     system: "system",
@@ -1112,7 +1112,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
   }
 
   /** Supported reasoning effort for model-specific protected text-only sampling. */
-  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "The protected text-only service rejects unsupported reasoning-effort labels; unknown labels are not part of this gated input contract."
+  #suppress "@azure-tools/typespec-foundry-core/no-closed-literal-union" "The protected text-only service rejects unsupported reasoning-effort labels; unknown labels are not part of this gated input contract."
   union FineTuningTextOnlyReasoningEffort {
     /** Use low reasoning effort. */
     low: "low",
@@ -1134,7 +1134,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
     tools?: FineTuningTextOnlyTool[];
 
     /** Model-specific reasoning effort. Omission or null leaves the model codec's default unchanged. */
-    #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "This nullable protected input accepts only the service's supported labels; null preserves the model codec default."
+    #suppress "@azure-tools/typespec-foundry-core/no-closed-literal-union" "This nullable protected input accepts only the service's supported labels; null preserves the model codec default."
     reasoning_effort?: FineTuningTextOnlyReasoningEffort | null;
   }
 
@@ -1149,7 +1149,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
   }
 
   /** Supported loss functions for opaque-reference training. */
-  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "The text-only service rejects loss functions outside this closed set."
+  #suppress "@azure-tools/typespec-foundry-core/no-closed-literal-union" "The text-only service rejects loss functions outside this closed set."
   union FineTuningTextOnlyLossFn {
     /** Importance-sampling policy-gradient loss. */
     importance_sampling: "importance_sampling",
