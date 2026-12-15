@@ -24,6 +24,10 @@ union JobStatus {
   /** Job was cancelled by the caller. */
   @lroCanceled
   cancelled: "cancelled",
+
+  /** Job was skipped. This is terminal, but does not indicate that the requested work was performed. */
+  @lroSucceeded
+  skipped: "skipped",
 }
 
 /**
@@ -87,46 +91,70 @@ alias WithOperationId = {
   operationId?: string;
 };
 
+/** Default inputs for job creation; replace the parameter model for nested or domain-specific jobs. */
+alias JobCreateParameters<TJob extends Reflection.Model> = {
+  ...WithOperationId;
+
+  /** The job to create. */
+  @body job: TJob;
+};
+
 /** Approved Foundry job lifecycle signatures. */
 namespace StandardOperations {
   /**
    * Create a new job. Returns 201 Created. Accepts an optional Operation-Id header for idempotent retries.
    * @template TJob The job resource shape.
    * @template TErrorResponse The error response shape.
+   * @template TParams The job creation request parameters.
+   * @template TResponse The job creation success response.
    */
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "LRO polling is handled by the client via Operation-Location"
   @post
   op PostJob<
     TJob extends Reflection.Model,
-    TErrorResponse
-  > is Foundations.Operation<
-    {
+    TErrorResponse,
+    TParams extends Reflection.Model = {
       ...WithOperationId;
 
       /** The job to create. */
       @body body: TJob;
     },
-    JobCreatedResponse<TJob>,
-    TErrorResponse
-  >;
+    TResponse = JobCreatedResponse<TJob>
+  > is Foundations.Operation<TParams, TResponse, TErrorResponse>;
+
+  /**
+   * Create or replace a named job resource, with an explicit request and response contract.
+   * @template TJob The job resource shape.
+   * @template TErrorResponse The error response shape.
+   * @template TParams The named job creation request parameters.
+   * @template TResponse The named job creation success response.
+   */
+  #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "Concrete operations supply their operation-specific @pollingOperation links."
+  @put
+  op PutJob<
+    TJob extends Reflection.Model,
+    TErrorResponse,
+    TParams extends Reflection.Model,
+    TResponse
+  > is Foundations.Operation<TParams, TResponse, TErrorResponse>;
 
   /**
    * Get a job by ID with an optional Retry-After header for polling guidance.
    * @template TJob The job resource shape.
    * @template TErrorResponse The error response shape.
+   * @template TParams The job lookup request parameters.
+   * @template TResponse The job status response.
    */
   @get
   op QueryJobStatus<
     TJob extends Reflection.Model,
-    TErrorResponse
-  > is Foundations.Operation<
-    {
+    TErrorResponse,
+    TParams extends Reflection.Model = {
       /** The ID of the job. */
       @path jobId: string;
     },
-    JobStatusResponse<TJob>,
-    TErrorResponse
-  >;
+    TResponse = JobStatusResponse<TJob>
+  > is Foundations.Operation<TParams, TResponse, TErrorResponse>;
 
   /**
    * List jobs with cursor-based pagination and optional filters.
@@ -134,6 +162,7 @@ namespace StandardOperations {
    * @template TErrorResponse The error response shape.
    * @template TFilterParams Additional list filter query parameters.
    * @template TPage The paged result shape.
+   * @template TPageParams The pagination query parameters.
    */
   @get
   @list
@@ -141,10 +170,11 @@ namespace StandardOperations {
     TJob extends Reflection.Model,
     TErrorResponse,
     TFilterParams extends Reflection.Model = {},
-    TPage extends Reflection.Model = AgentsPagedResult<TJob>
+    TPage extends Reflection.Model = AgentsPagedResult<TJob>,
+    TPageParams extends Reflection.Model = CommonPageQueryParameters
   > is Foundations.Operation<
     {
-      ...CommonPageQueryParameters;
+      ...TPageParams;
       ...TFilterParams;
     },
     TPage,
@@ -155,86 +185,121 @@ namespace StandardOperations {
    * Cancel a running job. Returns 200 with the updated job.
    * @template TJob The job resource shape.
    * @template TErrorResponse The error response shape.
+   * @template TParams The cancellation request parameters.
+   * @template TResponse The cancellation success response.
    */
+  #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "Concrete operations supply their operation-specific @pollingOperation links."
   @post
   op CancelJob<
     TJob extends Reflection.Model,
-    TErrorResponse
-  > is Foundations.Operation<
-    {
+    TErrorResponse,
+    TParams extends Reflection.Model = {
       /** The ID of the job to cancel. */
       @path jobId: string;
     },
-    OkResponse & TJob,
-    TErrorResponse
-  >;
+    TResponse = OkResponse & TJob
+  > is Foundations.Operation<TParams, TResponse, TErrorResponse>;
 
   /**
    * Delete a job. Returns 204 No Content.
    * @template TErrorResponse The error response shape.
+   * @template TParams The deletion request parameters.
+   * @template TResponse The deletion success response.
    */
+  #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "Concrete operations supply their operation-specific @pollingOperation links."
+  #suppress "@azure-tools/typespec-azure-core/no-response-body" "An asynchronous DELETE may acknowledge acceptance with a bodyless 202; its polling operation returns the monitor."
   @delete
-  op DeleteJob<TErrorResponse> is Foundations.Operation<
-    {
+  op DeleteJob<
+    TErrorResponse,
+    TParams extends Reflection.Model = {
       /** The ID of the job to delete. */
       @path jobId: string;
     },
-    NoContentResponse,
-    TErrorResponse
-  >;
+    TResponse = NoContentResponse
+  > is Foundations.Operation<TParams, TResponse, TErrorResponse>;
 
   /**
-   * Create a new job (preview). Includes optional Foundry-Features header and Operation-Id for idempotent retries.
+   * Create a preview job with service-owned preview parameters and optional request/response overrides.
    * @template TPreviewParameters The preview feature opt-in parameters.
    * @template TJob The job resource shape.
    * @template TErrorResponse The error response shape.
+   * @template TParams The job creation request parameters.
+   * @template TResponse The job creation success response.
    */
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "LRO polling is handled by the client via Operation-Location"
   @post
   op PostJobPreview<
     TPreviewParameters extends Reflection.Model,
     TJob extends Reflection.Model,
-    TErrorResponse
+    TErrorResponse,
+    TParams extends Reflection.Model = JobCreateParameters<TJob>,
+    TResponse = JobCreatedResponse<TJob>
   > is Foundations.PreviewOperation<
     TPreviewParameters,
-    {
-      ...WithOperationId;
-
-      /** The job to create. */
-      @body job: TJob;
-    },
-    JobCreatedResponse<TJob>,
+    TParams,
+    TResponse,
     TErrorResponse
   >;
 
   /**
-   * Get a job by ID (preview). Includes optional Foundry-Features header.
+   * Create or replace a named preview job resource with service-owned preview parameters.
    * @template TPreviewParameters The preview feature opt-in parameters.
    * @template TJob The job resource shape.
    * @template TErrorResponse The error response shape.
+   * @template TParams The named job creation request parameters.
+   * @template TResponse The named job creation success response.
+   */
+  #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "Concrete operations supply their operation-specific @pollingOperation links."
+  @put
+  op PutJobPreview<
+    TPreviewParameters extends Reflection.Model,
+    TJob extends Reflection.Model,
+    TErrorResponse,
+    TParams extends Reflection.Model,
+    TResponse
+  > is PutJob<
+    TJob,
+    TErrorResponse,
+    {
+      ...TPreviewParameters;
+      ...TParams;
+    },
+    TResponse
+  >;
+
+  /**
+   * Get a preview job with service-owned preview parameters and optional request/response overrides.
+   * @template TPreviewParameters The preview feature opt-in parameters.
+   * @template TJob The job resource shape.
+   * @template TErrorResponse The error response shape.
+   * @template TParams The job lookup request parameters.
+   * @template TResponse The job status response.
    */
   @get
   op QueryJobStatusPreview<
     TPreviewParameters extends Reflection.Model,
     TJob extends Reflection.Model,
-    TErrorResponse
-  > is Foundations.PreviewOperation<
-    TPreviewParameters,
-    {
+    TErrorResponse,
+    TParams extends Reflection.Model = {
       /** The ID of the job. */
       @path jobId: string;
     },
-    JobStatusResponse<TJob>,
+    TResponse = JobStatusResponse<TJob>
+  > is Foundations.PreviewOperation<
+    TPreviewParameters,
+    TParams,
+    TResponse,
     TErrorResponse
   >;
 
   /**
-   * List jobs with cursor-based pagination (preview). Includes optional Foundry-Features header.
+   * List jobs with cursor-based pagination and service-owned preview parameters.
    * @template TPreviewParameters The preview feature opt-in parameters.
    * @template TJob The job resource shape.
    * @template TErrorResponse The error response shape.
    * @template TFilterParams Additional list filter query parameters.
    * @template TPage The paged result shape.
+   * @template TPageParams The pagination query parameters.
    */
   @get
   @list
@@ -243,11 +308,12 @@ namespace StandardOperations {
     TJob extends Reflection.Model,
     TErrorResponse,
     TFilterParams extends Reflection.Model = {},
-    TPage extends Reflection.Model = AgentsPagedResult<TJob>
+    TPage extends Reflection.Model = AgentsPagedResult<TJob>,
+    TPageParams extends Reflection.Model = CommonPageQueryParameters
   > is Foundations.PreviewOperation<
     TPreviewParameters,
     {
-      ...CommonPageQueryParameters;
+      ...TPageParams;
       ...TFilterParams;
     },
     TPage,
@@ -255,42 +321,53 @@ namespace StandardOperations {
   >;
 
   /**
-   * Cancel a running job (preview). Returns 200 with the updated job.
+   * Cancel a preview job. Defaults to 200 with the updated job; supports asynchronous responses.
    * @template TPreviewParameters The preview feature opt-in parameters.
    * @template TJob The job resource shape.
    * @template TErrorResponse The error response shape.
+   * @template TParams The cancellation request parameters.
+   * @template TResponse The cancellation success response.
    */
+  #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "Concrete operations supply their operation-specific @pollingOperation links."
   @post
   op CancelJobPreview<
     TPreviewParameters extends Reflection.Model,
     TJob extends Reflection.Model,
-    TErrorResponse
-  > is Foundations.PreviewOperation<
-    TPreviewParameters,
-    {
+    TErrorResponse,
+    TParams extends Reflection.Model = {
       /** The ID of the job to cancel. */
       @path jobId: string;
     },
-    OkResponse & TJob,
+    TResponse = OkResponse & TJob
+  > is Foundations.PreviewOperation<
+    TPreviewParameters,
+    TParams,
+    TResponse,
     TErrorResponse
   >;
 
   /**
-   * Delete a job (preview). Returns 204 No Content.
+   * Delete a preview job. Defaults to 204 No Content; supports asynchronous responses.
    * @template TPreviewParameters The preview feature opt-in parameters.
    * @template TErrorResponse The error response shape.
+   * @template TParams The deletion request parameters.
+   * @template TResponse The deletion success response.
    */
+  #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "Concrete operations supply their operation-specific @pollingOperation links."
+  #suppress "@azure-tools/typespec-azure-core/no-response-body" "An asynchronous DELETE may acknowledge acceptance with a bodyless 202; its polling operation returns the monitor."
   @delete
   op DeleteJobPreview<
     TPreviewParameters extends Reflection.Model,
-    TErrorResponse
-  > is Foundations.PreviewOperation<
-    TPreviewParameters,
-    {
+    TErrorResponse,
+    TParams extends Reflection.Model = {
       /** The ID of the job to delete. */
       @path jobId: string;
     },
-    NoContentResponse,
+    TResponse = NoContentResponse
+  > is Foundations.PreviewOperation<
+    TPreviewParameters,
+    TParams,
+    TResponse,
     TErrorResponse
   >;
 }

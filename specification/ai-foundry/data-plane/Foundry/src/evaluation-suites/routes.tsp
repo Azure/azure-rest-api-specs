@@ -21,6 +21,7 @@ alias EvaluationSuiteFilterQueryParams = {
 // CRUD operations (versioned asset pattern)
 // ---------------------------------------------------------------------------
 
+#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Inherited versioned-resource operations use the shared Foundry Core templates, which compose Azure.Core foundation signatures."
 @removed(Versions.v1)
 interface EvaluationSuites
   extends VersionedOperations<

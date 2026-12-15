@@ -4,6 +4,7 @@ import "./models.tsp";
 using TypeSpec.Http;
 
 namespace Azure.AI.Projects;
+using Microsoft.Foundry.Core;
 
 alias EvaluationTaxonomiesPreviewHeader = WithRequiredFoundryPreviewHeader<FoundryFeaturesOptInKeys.evaluations_v1_preview>;
 

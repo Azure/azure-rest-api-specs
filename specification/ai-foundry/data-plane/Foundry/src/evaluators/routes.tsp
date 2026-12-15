@@ -4,6 +4,7 @@ import "./models.tsp";
 import "./diagnostics.tsp";
 
 namespace Azure.AI.Projects;
+using Microsoft.Foundry.Core;
 using Http;
 using OpenAPI;
 using Azure.Core;

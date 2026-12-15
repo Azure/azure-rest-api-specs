@@ -4,6 +4,7 @@ using TypeSpec.Http;
 using TypeSpec.Versioning;
 
 namespace Azure.AI.Projects;
+using Microsoft.Foundry.Core;
 
 alias EvaluationsOperations = FoundryAzureOperations<{}>;
 
