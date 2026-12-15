@@ -40,6 +40,11 @@ using Microsoft.Edge;
   "EdgeConfigTemplateVersionProperties",
   "csharp"
 );
+@@clientName(
+  ConfigTemplateVersionProperties.configurations,
+  "ConfigurationsData",
+  "csharp"
+);
 @@clientName(Context, "EdgeContext", "csharp");
 @@clientName(ContextProperties, "EdgeContextProperties", "csharp");
 @@clientName(Diagnostic, "EdgeDiagnostic", "csharp");
@@ -53,6 +58,7 @@ using Microsoft.Edge;
 @@clientName(DynamicSchemaProperties, "EdgeDynamicSchemaProperties", "csharp");
 @@clientName(DynamicSchemaVersion, "EdgeDynamicSchemaVersion", "csharp");
 @@clientName(SchemaVersionProperties, "EdgeSchemaVersionProperties", "csharp");
+@@clientName(SchemaVersionProperties.value, "ValueData", "csharp");
 @@clientName(Execution, "EdgeExecution", "csharp");
 @@clientName(ExecutionProperties, "EdgeExecutionProperties", "csharp");
 @@clientName(Instance, "EdgeDeploymentInstance", "csharp");
@@ -101,10 +107,25 @@ using Microsoft.Edge;
   "EdgeSolutionTemplateVersionProperties",
   "csharp"
 );
+@@clientName(
+  SolutionTemplateVersionProperties.configurations,
+  "ConfigurationsData",
+  "csharp"
+);
 @@clientName(SolutionVersion, "EdgeSolutionVersion", "csharp");
 @@clientName(
   SolutionVersionProperties,
   "EdgeSolutionVersionProperties",
+  "csharp"
+);
+@@clientName(
+  SolutionVersionProperties.configuration,
+  "ConfigurationData",
+  "csharp"
+);
+@@clientName(
+  SolutionVersionProperties.targetLevelConfiguration,
+  "TargetLevelConfigurationData",
   "csharp"
 );
 @@clientName(Target, "EdgeTarget", "csharp");
