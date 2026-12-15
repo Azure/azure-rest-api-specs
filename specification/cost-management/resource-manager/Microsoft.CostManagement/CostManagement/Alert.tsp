@@ -49,6 +49,7 @@ interface Alerts {
   /**
    * Gets the alert for the scope by alert ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/costmanagement/")
   get is Extension.Read<Extension.ScopeParameter, Alert, Error = ErrorResponse>;
@@ -56,6 +57,7 @@ interface Alerts {
   /**
    * Dismisses the specified alert
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/costmanagement/")
@@ -69,6 +71,7 @@ interface Alerts {
   /**
    * Lists the alerts for scope defined.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/costmanagement/")
   list is AlertsOps.ListSinglePage<

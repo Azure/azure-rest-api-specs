@@ -84,6 +84,7 @@ interface ExpressRouteGateways {
   /**
    * Fetches the details of a ExpressRoute gateway in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteGateways")
   @autoRoute
   get is ArmResourceRead<ExpressRouteGateway, Error = CloudError>;
@@ -91,6 +92,7 @@ interface ExpressRouteGateways {
   /**
    * Creates or updates a ExpressRoute gateway in a specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteGateways")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     ExpressRouteGateway,
@@ -100,6 +102,7 @@ interface ExpressRouteGateways {
   /**
    * Updates express route gateway tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ExpressRouteGateways")
   @patch(#{ implicitOptionality: false })
@@ -115,6 +118,7 @@ interface ExpressRouteGateways {
   /**
    * Deletes the specified ExpressRoute gateway in a resource group. An ExpressRoute gateway resource can only be deleted when there are no connection subresources.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ExpressRouteGateways")
   @autoRoute
@@ -130,6 +134,7 @@ interface ExpressRouteGateways {
   /**
    * Lists ExpressRoute gateways in a given resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteGateways")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteGateways")
   @get
@@ -143,6 +148,7 @@ interface ExpressRouteGateways {
   /**
    * Lists ExpressRoute gateways under a given subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteGateways")
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Network/expressRouteGateways")
   @get
@@ -156,6 +162,7 @@ interface ExpressRouteGateways {
   /**
    * Creates a connection between an ExpressRoute gateway and an ExpressRoute circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("ExpressRouteConnections")
@@ -179,6 +186,7 @@ interface ExpressRouteGateways {
   /**
    * Gets the specified ExpressRouteConnection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteConnections")
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteGateways/{expressRouteGatewayName}/expressRouteConnections/{connectionName}")
@@ -192,6 +200,7 @@ interface ExpressRouteGateways {
   /**
    * Deletes a connection to a ExpressRoute circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteConnections")
   @delete
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteGateways/{expressRouteGatewayName}/expressRouteConnections/{connectionName}")
@@ -212,6 +221,7 @@ interface ExpressRouteGateways {
   /**
    * Lists ExpressRouteConnections.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteConnections")
   @get
   @action("expressRouteConnections")
@@ -225,6 +235,7 @@ interface ExpressRouteGateways {
   /**
    * Retrieves the details of all the failover tests performed on the ExpressRoute gateway for different peering locations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteGateways")
   @action("getFailoverAllTestsDetails")
   @added(Versions.v2025_07_01)
@@ -258,6 +269,7 @@ interface ExpressRouteGateways {
   /**
    * Retrieves the details of a particular failover test performed on the ExpressRoute gateway based on the test Guid.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteGateways")
   @added(Versions.v2025_07_01)
   getFailoverSingleTestDetails is ArmResourceActionAsync<
@@ -290,6 +302,7 @@ interface ExpressRouteGateways {
   /**
    * Starts failover simulation on the ExpressRoute gateway for the specified peering location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteGateways")
   @action("startSiteFailoverTest")
   @added(Versions.v2025_07_01)
@@ -315,6 +328,7 @@ interface ExpressRouteGateways {
   /**
    * Stops failover simulation on the ExpressRoute gateway for the specified peering location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteGateways")
   @action("stopSiteFailoverTest")
   @added(Versions.v2025_07_01)
@@ -335,6 +349,7 @@ interface ExpressRouteGateways {
   /**
    * Retrieves the route sets information for the ExpressRoute gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteGateways")
   @action("getRoutesInformation")
   @added(Versions.v2025_07_01)
@@ -358,6 +373,7 @@ interface ExpressRouteGateways {
   /**
    * Retrieves the resiliency information for the ExpressRoute gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteGateways")
   @action("getResiliencyInformation")
   @added(Versions.v2025_07_01)

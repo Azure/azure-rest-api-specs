@@ -42,5 +42,6 @@ model StandbyVirtualMachineResourceProperties {
 @armResourceOperations
 interface StandbyVirtualMachines {
   get is ArmResourceRead<StandbyVirtualMachineResource>;
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StandbyVirtualMachines.listByStandbyVirtualMachinePoolResource; renaming it would change the client API."
   listByStandbyVirtualMachinePoolResource is ArmResourceListByParent<StandbyVirtualMachineResource>;
 }

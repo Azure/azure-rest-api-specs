@@ -19,6 +19,8 @@ interface ScheduledEventOperationGroup {
   /**
    * Post ScheduledEvents Acknowledgement
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the published scheduled event acknowledgement endpoint uses the resourcegroups path segment."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Custom action POST that acknowledges a ScheduledEvent; not a standard ARM resource lifecycle operation."
@@ -52,6 +54,8 @@ interface ScheduledEventOperationGroup {
   /**
    * Post List of ScheduledEvents Acknowledgement
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ScheduledEventsListAcknowledgeError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the published scheduled events list acknowledgement endpoint uses the resourcegroups path segment."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Custom action POST that acknowledges a list of ScheduledEvents; not a standard ARM resource lifecycle operation."
@@ -92,6 +96,8 @@ interface ApplyUpdatesOperationGroup {
   /**
    * Apply maintenance updates to resource with parent
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the published apply updates endpoint for a resource with a parent uses the resourcegroups path segment."
   @summary("Apply Updates to resource with parent")
   @route("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/default")
   @put
@@ -137,6 +143,8 @@ interface ApplyUpdatesOperationGroup {
   /**
    * Apply maintenance updates to resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the published apply updates endpoint for a resource uses the resourcegroups path segment."
   @summary("Apply Updates to resource")
   @route("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/default")
   @put
@@ -173,6 +181,7 @@ interface ApplyUpdateForResourceGroupOperationGroup {
   /**
    * Get Configuration records within a subscription and resource group
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -195,6 +204,8 @@ interface ConfigurationAssignmentForResourceGroupOperationGroup {
   /**
    * Get Configuration records within a subscription and resource group
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the published resource-scoped configuration assignments list endpoint uses the resourcegroups path segment."
   @summary("Get Configuration records within a subscription and resource group")
   @route("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments")
   @get
@@ -232,6 +243,8 @@ interface UpdatesOperationGroup {
   /**
    * Get updates to resources.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the published updates list endpoint for a resource with a parent uses the resourcegroups path segment."
   @summary("Get Updates to resource")
   @route("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/updates")
   @get
@@ -275,6 +288,8 @@ interface UpdatesOperationGroup {
   /**
    * Get updates to resources.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the published updates list endpoint for a resource uses the resourcegroups path segment."
   @summary("Get Updates to resource")
   @route("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/updates")
   @get

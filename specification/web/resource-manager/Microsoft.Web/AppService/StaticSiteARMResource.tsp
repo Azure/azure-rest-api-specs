@@ -66,6 +66,8 @@ interface StaticSiteARMResources {
   /**
    * Description for Gets the details of a static site.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.getStaticSite; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the details of a static site.")
   getStaticSite is ArmResourceRead<
     StaticSiteARMResource,
@@ -75,6 +77,8 @@ interface StaticSiteARMResources {
   /**
    * Description for Creates a new static site in an existing resource group, or updates an existing static site.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.createOrUpdateStaticSite; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates a new static site in an existing resource group, or updates an existing static site.")
@@ -92,6 +96,8 @@ interface StaticSiteARMResources {
   /**
    * Description for Creates a new static site in an existing resource group, or updates an existing static site.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.updateStaticSite; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: Static site PATCH returns 202 without polling headers or an LRO extension."
@@ -112,6 +118,8 @@ interface StaticSiteARMResources {
   /**
    * Description for Deletes a static site.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.deleteStaticSite; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a static site.")
   deleteStaticSite is ArmResourceDeleteWithoutOkAsync<
@@ -123,6 +131,8 @@ interface StaticSiteARMResources {
   /**
    * Description for Gets all static sites in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.getStaticSitesByResourceGroup; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets all static sites in the specified resource group.")
   getStaticSitesByResourceGroup is ArmResourceListByParent<
     StaticSiteARMResource,
@@ -133,6 +143,7 @@ interface StaticSiteARMResources {
   /**
    * Description for Get all Static Sites for a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all Static Sites for a subscription.")
   list is ArmListBySubscription<
     StaticSiteARMResource,
@@ -143,6 +154,8 @@ interface StaticSiteARMResources {
   /**
    * Description for Gets the list of users of a static site.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.listStaticSiteUsers; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the list of users of a static site.")
   @action("listUsers")
   @list
@@ -164,6 +177,8 @@ interface StaticSiteARMResources {
   /**
    * Description for Deletes the user entry from the static site.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.deleteStaticSiteUser; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Deletes the user entry from the static site.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/staticSites/{name}/authproviders/{authprovider}/users/{userid}")
   @delete
@@ -188,6 +203,8 @@ interface StaticSiteARMResources {
   /**
    * Description for Updates a user entry with the listed roles
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.updateStaticSiteUser; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-path-casing-conflicts" "Legacy"
   @summary("Updates a user entry with the listed roles")
   @patch(#{ implicitOptionality: false })
@@ -212,6 +229,8 @@ interface StaticSiteARMResources {
    * Description for Creates or updates the app settings of a static site.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateStaticSiteAppSettings retains the existing App Service PUT path staticSites/{name}/config/appsettings."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.createOrUpdateStaticSiteAppSettings; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Creates or updates the app settings of a static site.")
@@ -228,6 +247,8 @@ interface StaticSiteARMResources {
    * Description for Creates or updates the function app settings of a static site.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateStaticSiteFunctionAppSettings retains the existing App Service PUT path staticSites/{name}/config/functionappsettings."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.createOrUpdateStaticSiteFunctionAppSettings; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Creates or updates the function app settings of a static site.")
@@ -243,6 +264,7 @@ interface StaticSiteARMResources {
   /**
    * Description for Creates an invitation link for a user with the role
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Creates an invitation link for a user with the role")
   @action("createUserInvitation")
   createUserRolesInvitationLink is ArmResourceActionSync<
@@ -255,6 +277,8 @@ interface StaticSiteARMResources {
   /**
    * Description for Detaches a static site.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.detachStaticSite; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Detaches a static site.")
   @action("detach")
   detachStaticSite is ArmResourceActionAsync<
@@ -271,6 +295,8 @@ interface StaticSiteARMResources {
   /**
    * Description for Gets the functions of a static site.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.listStaticSiteFunctions; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the functions of a static site.")
   @get
   @action("functions")
@@ -285,6 +311,8 @@ interface StaticSiteARMResources {
   /**
    * Description for Gets the application settings of a static site.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.listStaticSiteAppSettings; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the application settings of a static site.")
   @action("listAppSettings")
   listStaticSiteAppSettings is ArmResourceActionSync<
@@ -297,6 +325,8 @@ interface StaticSiteARMResources {
   /**
    * Description for Lists the roles configured for the static site.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.listStaticSiteConfiguredRoles; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Lists the roles configured for the static site.")
   @action("listConfiguredRoles")
   listStaticSiteConfiguredRoles is ArmResourceActionSync<
@@ -309,6 +339,8 @@ interface StaticSiteARMResources {
   /**
    * Description for Gets the application settings of a static site.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.listStaticSiteFunctionAppSettings; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the application settings of a static site.")
   @action("listFunctionAppSettings")
   listStaticSiteFunctionAppSettings is ArmResourceActionSync<
@@ -321,6 +353,8 @@ interface StaticSiteARMResources {
   /**
    * Description for Lists the secrets for an existing static site.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.listStaticSiteSecrets; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Lists the secrets for an existing static site.")
   @action("listSecrets")
   listStaticSiteSecrets is ArmResourceActionSync<
@@ -333,6 +367,7 @@ interface StaticSiteARMResources {
   /**
    * Description for Gets the private link resources
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the private link resources")
   @get
   @action("privateLinkResources")
@@ -346,6 +381,8 @@ interface StaticSiteARMResources {
   /**
    * Description for Resets the api key for an existing static site.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.resetStaticSiteApiKey; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published StaticSites_ResetStaticSiteApiKey POST response is HTTP 200 without a body."
   @summary("Resets the api key for an existing static site.")
   @action("resetapikey")
@@ -361,6 +398,7 @@ interface StaticSiteARMResources {
   /**
    * Returns details of database connections for a static site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns details of database connections for a static site")
   @action("showDatabaseConnections")
   @list
@@ -374,6 +412,8 @@ interface StaticSiteARMResources {
   /**
    * Description for Deploys zipped content to a static site.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.createZipDeploymentForStaticSite; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Deploys zipped content to a static site.")
   @action("zipdeploy")
   createZipDeploymentForStaticSite is ArmResourceActionAsync<

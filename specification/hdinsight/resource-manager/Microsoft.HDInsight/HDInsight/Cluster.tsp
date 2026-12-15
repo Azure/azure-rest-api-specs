@@ -41,11 +41,13 @@ interface Clusters {
   /**
    * Gets the specified cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<Cluster, Error = ErrorResponse>;
 
   /**
    * Creates a new HDInsight cluster with the specified parameters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   create is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
@@ -63,6 +65,7 @@ interface Clusters {
   /**
    * Patch HDInsight cluster with the specified parameters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     Cluster,
@@ -73,6 +76,7 @@ interface Clusters {
   /**
    * Deletes the specified HDInsight cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     Cluster,
@@ -86,6 +90,7 @@ interface Clusters {
   /**
    * Lists the HDInsight clusters in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listByResourceGroup is ArmResourceListByParent<
     Cluster,
     Error = ErrorResponse
@@ -94,11 +99,13 @@ interface Clusters {
   /**
    * Lists all the HDInsight clusters under the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is ArmListBySubscription<Cluster, Error = ErrorResponse>;
 
   /**
    * Resizes the specified HDInsight cluster to the specified size.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   resize is ArmResourceActionAsyncBase<
     Cluster,
     ClusterResizeParameters,
@@ -119,6 +126,7 @@ interface Clusters {
   /**
    * Updates the Autoscale Configuration for HDInsight cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @action("autoscale")
   updateAutoScaleConfiguration is ArmResourceActionAsyncBase<
     Cluster,
@@ -140,6 +148,7 @@ interface Clusters {
   /**
    * Rotate disk encryption key of the specified HDInsight cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @action("rotatediskencryptionkey")
   rotateDiskEncryptionKey is ArmResourceActionAsyncBase<
     Cluster,
@@ -152,6 +161,7 @@ interface Clusters {
   /**
    * Gets the gateway settings for the specified cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getGatewaySettings is ArmResourceActionSync<
     Cluster,
     void,
@@ -162,6 +172,7 @@ interface Clusters {
   /**
    * Configures the gateway settings on the specified cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   updateGatewaySettings is ArmResourceActionAsyncBase<
     Cluster,
     UpdateGatewaySettingsParameters,
@@ -174,6 +185,7 @@ interface Clusters {
    * The the async operation status.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getAzureAsyncOperationStatus is ArmResourceRead<
     Cluster,
     Response = ArmResponse<AsyncOperationResult>,
@@ -192,6 +204,7 @@ interface Clusters {
   /**
    * Updates the cluster identity certificate.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @action("updateClusterIdentityCertificate")
   updateIdentityCertificate is ArmResourceActionAsyncBase<
     Cluster,
@@ -204,6 +217,7 @@ interface Clusters {
   /**
    * Executes script actions on the specified HDInsight cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   executeScriptActions is ArmResourceActionAsyncBase<
     Cluster,

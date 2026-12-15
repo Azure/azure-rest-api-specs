@@ -58,11 +58,13 @@ interface VirtualWans {
   /**
    * Retrieves the details of a VirtualWAN.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<VirtualWAN, Error = CloudError>;
 
   /**
    * Creates a VirtualWAN resource if it doesn't exist else updates the existing VirtualWAN.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     VirtualWAN,
     Error = CloudError
@@ -71,6 +73,7 @@ interface VirtualWans {
   /**
    * Updates a VirtualWAN tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-patch" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("VirtualWANs")
   @patch(#{ implicitOptionality: false })
@@ -83,6 +86,7 @@ interface VirtualWans {
   /**
    * Deletes a VirtualWAN.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     VirtualWAN,
@@ -96,6 +100,7 @@ interface VirtualWans {
   /**
    * Lists all the VirtualWANs in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     VirtualWAN,
     Response = ArmResponse<ListVirtualWANsResult>,
@@ -105,6 +110,7 @@ interface VirtualWans {
   /**
    * Lists all the VirtualWANs in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmListBySubscriptionWithResourceName<
     VirtualWAN,
     OverrideResourceName = "VirtualWAN",
@@ -115,6 +121,7 @@ interface VirtualWans {
   /**
    * Gives the supported security providers for the virtual wan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("SupportedSecurityProviders")
   @get
@@ -128,6 +135,7 @@ interface VirtualWans {
   /**
    * Generates a unique VPN profile for P2S clients for VirtualWan and associated VpnServerConfiguration combination in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("generatevirtualwanvpnserverconfigurationvpnprofile")
   @action("GenerateVpnProfile")
@@ -141,6 +149,7 @@ interface VirtualWans {
   /**
    * Gives the sas-url to download the configurations for vpn-sites in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("vpnConfiguration")
   download is VirtualWanOps.ActionAsync<
     VirtualWAN,
@@ -158,6 +167,7 @@ interface VirtualWans {
   /**
    * Gives the list of VpnServerConfigurations associated with Virtual Wan in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("vpnServerConfigurations")
   vpnServerConfigurationsAssociatedWithVirtualWanList is VirtualWanOps.ActionAsync<
     VirtualWAN,

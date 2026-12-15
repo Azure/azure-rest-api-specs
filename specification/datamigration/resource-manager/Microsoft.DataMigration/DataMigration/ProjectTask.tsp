@@ -72,6 +72,7 @@ interface ProjectTasks {
   /**
    * The tasks resource is a nested, proxy-only resource representing work performed by a DMS (classic) instance. The GET method retrieves information about a task.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Tasks_Get path uses the resource-group parameter {groupName}."
   @summary("Get task information")
   @tag("Task resource")
@@ -92,6 +93,7 @@ interface ProjectTasks {
   /**
    * The tasks resource is a nested, proxy-only resource representing work performed by a DMS (classic) instance. The PUT method creates a new task or updates an existing one, although since tasks have no mutable custom properties, there is little reason to update an existing one.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Tasks_CreateOrUpdate path uses the resource-group parameter {groupName}."
   @summary("Create or update task")
   @tag("Task resource")
@@ -102,6 +104,7 @@ interface ProjectTasks {
   /**
    * The tasks resource is a nested, proxy-only resource representing work performed by a DMS (classic) instance. The PATCH method updates an existing task, but since tasks have no mutable custom properties, there is little reason to do so.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Tasks_Update path uses the resource-group parameter {groupName}."
   @summary("Create or update task")
   @tag("Task resource")
@@ -116,6 +119,7 @@ interface ProjectTasks {
   /**
    * The tasks resource is a nested, proxy-only resource representing work performed by a DMS (classic) instance. The DELETE method deletes a task, canceling it first if it's running.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Tasks_Delete path uses the resource-group parameter {groupName}."
   @summary("Delete task")
   @tag("Task resource")
@@ -136,6 +140,7 @@ interface ProjectTasks {
   /**
    * The services resource is the top-level resource that represents the Azure Database Migration Service (classic). This method returns a list of tasks owned by a service resource. Some tasks may have a status of Unknown, which indicates that an error occurred while querying the status of that task.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Tasks_List path uses the resource-group parameter {groupName}."
   @summary("Get tasks in a service")
   @tag("Service resource")
@@ -156,6 +161,7 @@ interface ProjectTasks {
   /**
    * The tasks resource is a nested, proxy-only resource representing work performed by a DMS (classic) instance. This method cancels a task if it's currently queued or running.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   @summary("Cancel a task")
   @tag("Task resource")
   @tag("Custom operation")
@@ -169,6 +175,7 @@ interface ProjectTasks {
   /**
    * The tasks resource is a nested, proxy-only resource representing work performed by a DMS (classic) instance. This method executes a command on a running task.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   @summary("Execute a command on a task")
   @tag("Task resource")
   @tag("Custom operation")
@@ -214,6 +221,7 @@ interface ServiceTasks {
   /**
    * The service tasks resource is a nested, proxy-only resource representing work performed by a DMS (classic) instance. The GET method retrieves information about a service task.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published ServiceTasks_Get path uses the resource-group parameter {groupName}."
   @tag("Service Task resource")
   @tag("Standard operation")
@@ -234,6 +242,7 @@ interface ServiceTasks {
   /**
    * The service tasks resource is a nested, proxy-only resource representing work performed by a DMS (classic) instance. The PUT method creates a new service task or updates an existing one, although since service tasks have no mutable custom properties, there is little reason to update an existing one.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published ServiceTasks_CreateOrUpdate path uses the resource-group parameter {groupName}."
   @tag("Service Task resource")
   @tag("Standard operation")
@@ -244,6 +253,7 @@ interface ServiceTasks {
   /**
    * The service tasks resource is a nested, proxy-only resource representing work performed by a DMS (classic) instance. The PATCH method updates an existing service task, but since service tasks have no mutable custom properties, there is little reason to do so.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published ServiceTasks_Update path uses the resource-group parameter {groupName}."
   @tag("Service Task resource")
   @tag("Standard operation")
@@ -258,6 +268,7 @@ interface ServiceTasks {
   /**
    * The service tasks resource is a nested, proxy-only resource representing work performed by a DMS (classic) instance. The DELETE method deletes a service task, canceling it first if it's running.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published ServiceTasks_Delete path uses the resource-group parameter {groupName}."
   @tag("Service Task resource")
   @tag("Standard operation")
@@ -278,6 +289,7 @@ interface ServiceTasks {
   /**
    * The services resource is the top-level resource that represents the Azure Database Migration Service (classic). This method returns a list of service level tasks owned by a service resource. Some tasks may have a status of Unknown, which indicates that an error occurred while querying the status of that task.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published ServiceTasks_List path uses the resource-group parameter {groupName}."
   @tag("Service resource")
   @tag("Standard operation")
@@ -298,6 +310,7 @@ interface ServiceTasks {
   /**
    * The service tasks resource is a nested, proxy-only resource representing work performed by a DMS (classic) instance. This method cancels a service task if it's currently queued or running.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   @tag("Service Task resource")
   @tag("Custom operation")
   @tag("POST")

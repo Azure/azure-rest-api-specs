@@ -33,6 +33,7 @@ interface EvaluationTaxonomies {
   >;
 
   /** Returns the evaluation taxonomies available in the project, optionally filtered by input name or input type. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method EvaluationTaxonomies.listEvaluationTaxonomies; renaming it would change the client API."
   @summary("List evaluation taxonomies")
   @Rest.listsResource(EvaluationTaxonomy)
   list is FoundryResourceList<

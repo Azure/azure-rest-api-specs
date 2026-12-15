@@ -35,6 +35,7 @@ interface SecurityAssessmentResponses {
   /**
    * Get a security assessment on your scanned resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Assessments")
   get is Azure.ResourceManager.Extension.Read<
     SecurityAssessmentResponsesScopeParameter,
@@ -54,6 +55,7 @@ interface SecurityAssessmentResponses {
    * Create a security assessment on your resource. An assessment metadata that describes this assessment must be predefined with the same name before inserting the assessment result
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Assessments")
   createOrUpdate is Azure.ResourceManager.Legacy.Extension.CreateOrReplaceSync<
     SecurityAssessmentResponsesScopeParameter,
@@ -65,6 +67,7 @@ interface SecurityAssessmentResponses {
   /**
    * Delete a security assessment on your resource. An assessment metadata that describes this assessment must be predefined with the same name before inserting the assessment result
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Assessments")
   delete is Azure.ResourceManager.Extension.DeleteSync<
     SecurityAssessmentResponsesScopeParameter,
@@ -75,6 +78,7 @@ interface SecurityAssessmentResponses {
   /**
    * Get security assessments on all your scanned resources inside a scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Assessments")
   list is Azure.ResourceManager.Extension.ListByTarget<
     Azure.ResourceManager.Extension.ScopeParameter,

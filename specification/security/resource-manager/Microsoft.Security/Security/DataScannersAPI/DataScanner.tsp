@@ -61,11 +61,13 @@ interface DataScanners {
   /**
    * Gets a data scanner resource for the specified scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is DataScannersOps.Read<DataScanner, ErrorType = CloudError>;
 
   /**
    * Creates or updates a data scanner resource for the specified scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is DataScannersOps.CreateOrUpdateSync<
     DataScanner,
     ErrorType = CloudError
@@ -74,11 +76,13 @@ interface DataScanners {
   /**
    * Deletes a data scanner resource for the specified scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is DataScannersOps.DeleteSync<DataScanner, ErrorType = CloudError>;
 
   /**
    * Lists all data scanner resources for the specified scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is DataScannersOps.List<
     DataScanner,
     Response = ArmResponse<DataScannerList>,

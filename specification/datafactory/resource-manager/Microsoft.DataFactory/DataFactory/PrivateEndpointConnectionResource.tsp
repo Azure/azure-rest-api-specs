@@ -32,6 +32,7 @@ interface PrivateEndpointConnectionResources {
   /**
    * Gets a private endpoint connection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("privateEndpointConnections")
   get is ArmResourceRead<
     PrivateEndpointConnectionResource,
@@ -49,6 +50,7 @@ interface PrivateEndpointConnectionResources {
   /**
    * Approves or rejects a private endpoint connection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @tag("privateEndpointConnections")
@@ -70,6 +72,7 @@ interface PrivateEndpointConnectionResources {
   /**
    * Deletes a private endpoint connection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("privateEndpointConnections")
   delete is ArmResourceDeleteSync<
     PrivateEndpointConnectionResource,
@@ -79,6 +82,7 @@ interface PrivateEndpointConnectionResources {
   /**
    * Lists Private endpoint connections
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("privateEndPointConnections")
   @operationId("privateEndPointConnections_ListByFactory")

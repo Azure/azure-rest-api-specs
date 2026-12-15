@@ -58,12 +58,14 @@ interface PrivateEndpointConnectionDescriptions {
   /**
    * Gets the specified private endpoint connection associated with the service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @tag("PrivateEndpointConnections")
   get is PrivateEndpointConnectionDescriptionOps.Read<PrivateEndpointConnectionDescription>;
 
   /**
    * Update the state of the specified private endpoint connection associated with the service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @tag("PrivateEndpointConnections")
@@ -78,6 +80,7 @@ interface PrivateEndpointConnectionDescriptions {
   /**
    * Deletes a private endpoint connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("PrivateEndpointConnections")
   delete is PrivateEndpointConnectionDescriptionOps.DeleteWithoutOkAsync<
@@ -91,6 +94,7 @@ interface PrivateEndpointConnectionDescriptions {
   /**
    * Lists all private endpoint connections for a service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @list
   @tag("PrivateEndpointConnections")
   listByService is PrivateEndpointConnectionDescriptionOps.List<
@@ -128,11 +132,13 @@ interface WorkspacePrivateEndpointConnections {
   /**
    * Gets the specified private endpoint connection associated with the workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   get is WorkspacePrivateEndpointConnectionOps.Read<PrivateEndpointConnectionDescription>;
 
   /**
    * Update the state of the specified private endpoint connection associated with the workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is WorkspacePrivateEndpointConnectionOps.CreateOrUpdateAsync<
     PrivateEndpointConnectionDescription,
@@ -144,6 +150,7 @@ interface WorkspacePrivateEndpointConnections {
   /**
    * Deletes a private endpoint connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is WorkspacePrivateEndpointConnectionOps.DeleteWithoutOkAsync<
     PrivateEndpointConnectionDescription,
@@ -156,6 +163,7 @@ interface WorkspacePrivateEndpointConnections {
   /**
    * Lists all private endpoint connections for a workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   listByWorkspace is WorkspacePrivateEndpointConnectionOps.List<
     PrivateEndpointConnectionDescription,
     Response = ArmResponse<PrivateEndpointConnectionListResultDescription>

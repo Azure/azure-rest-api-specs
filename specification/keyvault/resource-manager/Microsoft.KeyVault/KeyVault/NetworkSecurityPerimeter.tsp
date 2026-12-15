@@ -66,6 +66,7 @@ model NetworkSecurityPerimeterConfiguration
 interface NetworkSecurityPerimeterConfigurations {
   /** Gets the specified network security perimeter configuration for a key vault. */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_10_01_preview)
   getConfiguration is ArmResourceRead<
     NetworkSecurityPerimeterConfiguration,
@@ -76,6 +77,7 @@ interface NetworkSecurityPerimeterConfigurations {
 
   /** Lists the network security perimeter configurations associated with a key vault. */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_10_01_preview)
   listConfigurations is ArmResourceListByParent<
     NetworkSecurityPerimeterConfiguration,
@@ -85,6 +87,7 @@ interface NetworkSecurityPerimeterConfigurations {
   >;
 
   /** Reconciles the specified network security perimeter configuration for a key vault. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_10_01_preview)
   @action("reconcile")
   reconcileConfiguration is ArmResourceActionNoContentSync<

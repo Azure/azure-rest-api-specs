@@ -29,6 +29,7 @@ interface StorageSyncServices {
   /**
    * Get a given StorageSyncService.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   get is ArmResourceRead<
     StorageSyncService,
     Response = ArmResponse<StorageSyncService> & {
@@ -46,6 +47,7 @@ interface StorageSyncServices {
   /**
    * Create a new StorageSyncService.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @put
@@ -71,6 +73,7 @@ interface StorageSyncServices {
   /**
    * Patch a given StorageSyncService.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   @patch(#{ implicitOptionality: false })
   @Azure.Core.useFinalStateVia("location")
   update is Legacy.CustomPatchSync<
@@ -103,6 +106,7 @@ interface StorageSyncServices {
   /**
    * Delete a given StorageSyncService.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @Azure.Core.useFinalStateVia("location")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -134,6 +138,7 @@ interface StorageSyncServices {
   /**
    * Get a StorageSyncService list by Resource group name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     StorageSyncService,
     Response = ArmResponse<StorageSyncServiceArray> & {
@@ -151,6 +156,7 @@ interface StorageSyncServices {
   /**
    * Get a StorageSyncService list by subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   listBySubscription is ArmListBySubscription<
     StorageSyncService,
     Response = StorageSyncServiceArray & {
@@ -168,6 +174,7 @@ interface StorageSyncServices {
   /**
    * Gets the private link resources that need to be created for a storage sync service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   #suppress "deprecated" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @get
   @action("privateLinkResources")

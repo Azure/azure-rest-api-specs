@@ -62,6 +62,7 @@ interface SiteExtensionInfos {
   /**
    * Description for Get site extension information by its ID for a web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get site extension information by its ID for a web site, or a deployment slot.")
   getSiteExtension is SiteExtensionInfoOps.Read<
     SiteExtensionInfo,
@@ -74,6 +75,7 @@ interface SiteExtensionInfos {
    * Description for Install site extension on a web site, or a deployment slot.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing bodyless PUT contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 429 without an error response body."
   @summary("Install site extension on a web site, or a deployment slot.")
   installSiteExtension is SiteExtensionInfoOps.CreateOrUpdateAsync<
     SiteExtensionInfo,
@@ -94,6 +96,7 @@ interface SiteExtensionInfos {
   /**
    * Description for Remove a site extension from a web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Remove a site extension from a web site, or a deployment slot.")
@@ -106,6 +109,7 @@ interface SiteExtensionInfos {
   /**
    * Description for Get list of siteextensions for a web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get list of siteextensions for a web site, or a deployment slot.")
   listSiteExtensions is SiteExtensionInfoOps.List<
     SiteExtensionInfo,
@@ -150,6 +154,7 @@ interface SiteExtensionInfoOperationGroup {
   /**
    * Description for Get site extension information by its ID for a web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get site extension information by its ID for a web site, or a deployment slot.")
   getSiteExtensionSlot is SiteExtensionInfoOperationGroupOps.Read<
     SiteExtensionInfo,
@@ -161,6 +166,7 @@ interface SiteExtensionInfoOperationGroup {
   /**
    * Description for Install site extension on a web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 429 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing bodyless PUT contract for backward compatibility."
   @summary("Install site extension on a web site, or a deployment slot.")
@@ -182,6 +188,7 @@ interface SiteExtensionInfoOperationGroup {
   /**
    * Description for Remove a site extension from a web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Remove a site extension from a web site, or a deployment slot.")
@@ -194,6 +201,7 @@ interface SiteExtensionInfoOperationGroup {
   /**
    * Description for Get list of siteextensions for a web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get list of siteextensions for a web site, or a deployment slot.")
   listSiteExtensionsSlot is SiteExtensionInfoOperationGroupOps.List<
     SiteExtensionInfo,

@@ -40,6 +40,7 @@ interface ImmutabilityPolicies {
   /**
    * Gets the existing immutability policy along with the corresponding ETag in response headers and body.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getImmutabilityPolicy is ArmResourceRead<
     ImmutabilityPolicy,
     Parameters = {
@@ -57,6 +58,7 @@ interface ImmutabilityPolicies {
   /**
    * Creates or updates an unlocked immutability policy. ETag in If-Match is honored if given but not required for this operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "For backward compatibility"
   createOrUpdateImmutabilityPolicy is Azure.ResourceManager.Legacy.CreateOrReplaceSync<
     ImmutabilityPolicy,
@@ -76,6 +78,7 @@ interface ImmutabilityPolicies {
   /**
    * Aborts an unlocked immutability policy. The response of delete has immutabilityPeriodSinceCreationInDays set to 0. ETag in If-Match is required for this operation. Deleting a locked immutability policy is not allowed, the only way is to delete the container after deleting all expired blobs inside the policy locked container.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   deleteImmutabilityPolicy is ArmResourceDeleteSync<
@@ -95,6 +98,7 @@ interface ImmutabilityPolicies {
   /**
    * Sets the ImmutabilityPolicy to Locked state. The only action allowed on a Locked policy is ExtendImmutabilityPolicy action. ETag in If-Match is required for this operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @action("lock")
   lockImmutabilityPolicy is ArmResourceActionSync<
     ImmutabilityPolicy,
@@ -114,6 +118,7 @@ interface ImmutabilityPolicies {
   /**
    * Extends the immutabilityPeriodSinceCreationInDays of a locked immutabilityPolicy. The only action allowed on a Locked policy will be this action. ETag in If-Match is required for this operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @action("extend")
   extendImmutabilityPolicy is ArmResourceActionSync<
     ImmutabilityPolicy,
