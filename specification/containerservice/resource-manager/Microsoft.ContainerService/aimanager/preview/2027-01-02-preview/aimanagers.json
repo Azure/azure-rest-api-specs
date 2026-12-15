@@ -2436,14 +2436,14 @@
           "maxLength": 31,
           "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
         },
-        "sourceUri": {
+        "sourceReference": {
           "type": "string",
-          "description": "The source URI from which the adapter is downloaded, e.g. `https://example.services.ai.azure.com/api/projects/proj-default/models/private-qwen/versions/1/credentials?api-version=2025-11-15-preview`. The adapter is downloaded using the managed identity in `credential.managedIdentity` of the `MicrosoftFoundry` ModelSource specified by `properties.modelSourceResourceId`. The user must grant this managed identity permission to download the adapter from this URI."
+          "description": "The reference from which the adapter is downloaded, e.g. `https://example.services.ai.azure.com/api/projects/proj-default/models/private-qwen/versions/1/credentials?api-version=2025-11-15-preview`. The adapter is downloaded using the managed identity in `credential.managedIdentity` of the `MicrosoftFoundry` ModelSource specified by `properties.modelSourceResourceId`. The user must grant this managed identity permission to download the adapter."
         }
       },
       "required": [
         "name",
-        "sourceUri"
+        "sourceReference"
       ]
     },
     "AdapterState": {
