@@ -717,7 +717,8 @@ export async function fetchFailedArtifact({
   );
 }
 
-function parseTimestampMs(timestamp: string | null | undefined): number | undefined {
+/** Parses a GitHub API timestamp, returning `undefined` when it is missing or invalid. */
+export function parseTimestampMs(timestamp: string | null | undefined): number | undefined {
   if (!timestamp) {
     return undefined;
   }
@@ -729,7 +730,7 @@ function parseTimestampMs(timestamp: string | null | undefined): number | undefi
  * Picks the most recently updated non-expired artifact named `name`, optionally ignoring artifacts
  * created before `minCreatedAtMs` (reruns keep artifacts from earlier attempts of the same run).
  */
-export function pickLatestRunArtifact(
+function pickLatestRunArtifact(
   artifacts: ReadonlyArray<RunArtifactMetadata>,
   name: string,
   minCreatedAtMs?: number,

@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import {
   downloadLatestRunArtifactText,
+  parseTimestampMs,
   type RunArtifactMetadata,
 } from "@azure-tools/github-core/artifacts";
 import {
@@ -128,14 +129,6 @@ export function parseSuppressionsStateMetadata(
     approved: match[4] === "true",
     resolved: match[5] === "true",
   };
-}
-
-function parseTimestampMs(timestamp: string | null | undefined): number | undefined {
-  if (!timestamp) {
-    return undefined;
-  }
-  const parsed = Date.parse(timestamp);
-  return Number.isNaN(parsed) ? undefined : parsed;
 }
 
 function parseSuppressionsReport(rawJson: string): TypeSpecSuppressionsReport {

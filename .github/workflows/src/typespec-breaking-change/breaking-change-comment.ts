@@ -1,5 +1,6 @@
 import {
   downloadLatestRunArtifactText,
+  parseTimestampMs,
   type RunArtifactMetadata,
 } from "@azure-tools/github-core/artifacts";
 import {
@@ -124,14 +125,6 @@ export function parseBreakingChangeState(
     versionedApproved: flags[2] === "1",
     unversionedApproved: flags[3] === "1",
   };
-}
-
-function parseTimestampMs(timestamp: string | null | undefined): number | undefined {
-  if (!timestamp) {
-    return undefined;
-  }
-  const parsed = Date.parse(timestamp);
-  return Number.isNaN(parsed) ? undefined : parsed;
 }
 
 /**
