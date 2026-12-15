@@ -5,6 +5,7 @@ import {
   sameAutorestContract,
 } from "./autorest-contract.ts";
 import { isMain, isRecord, parseArgs, readJsonObject, runMain, writeJson } from "./cli.ts";
+import { hasUnavailableHeadBaseline, usesTargetOnlyArtifacts } from "./comparison-execution.ts";
 import { semanticIntentType } from "./semantic-assessment-scope.ts";
 import { attachSemanticChangeFacts, isVersionGovernanceOnly } from "./semantic-change-facts.ts";
 import { canonicalJson, stableId } from "./stable-id.ts";
@@ -908,7 +909,8 @@ export function dedupeSemanticHunks(
   const unitsByHunk = new Map<string, { hunkId: string; units: InternalSemanticUnit[] }>();
   for (const unit of reviewUnits) {
     for (const hunkId of unit.hunkIds) {
-      const key = projectHunkKey(unit, hunkId);
+      // Canonical hunk IDs identify physical source globally, including shared projects.
+      const key = hunkId;
       const entry = unitsByHunk.get(key) ?? { hunkId, units: [] };
       entry.units.push(unit);
       unitsByHunk.set(key, entry);
@@ -942,9 +944,7 @@ export function dedupeSemanticHunks(
   }
 
   return reviewUnits.flatMap((unit) => {
-    const hunkIds = unit.hunkIds.filter(
-      (hunkId) => ownerByHunk.get(projectHunkKey(unit, hunkId)) === unit.id,
-    );
+    const hunkIds = unit.hunkIds.filter((hunkId) => ownerByHunk.get(hunkId) === unit.id);
     const transferredProjects = projectTransfers.get(unit.id) ?? [];
     const transferredOperations = operationTransfers.get(unit.id) ?? [];
     if (
@@ -1014,6 +1014,14 @@ export function dedupeSemanticHunks(
       ) as import("./runtime-types.ts").SemanticChangeType[],
       operations,
       operationIds: unique(operations.map((operation) => operation.operationId)),
+      beforeFactIds: unique([
+        ...(unit.beforeFactIds ?? []),
+        ...operations.map((operation) => operation.beforeFactId),
+      ]),
+      afterFactIds: unique([
+        ...(unit.afterFactIds ?? []),
+        ...operations.map((operation) => operation.afterFactId),
+      ]),
       ownedOperationIds: unique([
         ...unit.ownedOperationIds,
         ...transferredOperations.map((operation) => operation.operationId),
@@ -1057,7 +1065,7 @@ function mergeUnitGroup(
     ...new Map(
       units
         .flatMap((unit) => unit.operations)
-        .map((operation) => [operation.operationId, operation]),
+        .map((operation) => [`${operation.projectId ?? ""}\0${operation.operationId}`, operation]),
     ).values(),
   ]
     .map(stableOperationIdentity)
@@ -1074,9 +1082,10 @@ function mergeUnitGroup(
 
   const byOperation: Map<string, InternalSemanticOperation[]> = new Map();
   for (const operation of units.flatMap((unit) => unit.operations)) {
-    const values = byOperation.get(operation.operationId) ?? [];
+    const key = `${operation.projectId ?? ""}\0${operation.operationId}`;
+    const values = byOperation.get(key) ?? [];
     values.push(operation);
-    byOperation.set(operation.operationId, values);
+    byOperation.set(key, values);
   }
   const allOperations = [...byOperation.values()]
     .map((values) => {
@@ -1100,7 +1109,8 @@ function mergeUnitGroup(
     (operation) => operation.matchBasis === "operation-identity",
   );
   const addedOperations = allOperations.filter(
-    (operation) => !operation.beforeFactId && operation.afterFactId,
+    (operation) =>
+      !operation.comparisonUnavailable && !operation.beforeFactId && operation.afterFactId,
   );
   const removedOperations = allOperations.filter(
     (operation) => operation.beforeFactId && !operation.afterFactId,
@@ -1127,7 +1137,7 @@ function mergeUnitGroup(
     ...directChangedOperations,
     ...directRemovedOperations,
   ].sort((left, right) => left.operationId.localeCompare(right.operationId));
-  const operations =
+  const selectedOperations =
     featureAdded && addedOperations.length
       ? additionsWithDirectChanges
       : groupingEvidence.includes("behavior:lro") && directChangedOperations.length
@@ -1139,9 +1149,16 @@ function mergeUnitGroup(
             : directOperations.length
               ? directOperations
               : allOperations;
-  const semanticAction =
-    operations.length &&
-    operations.every((operation) => !operation.beforeFactId && operation.afterFactId)
+  const operations = [
+    ...new Set([
+      ...selectedOperations,
+      ...allOperations.filter((operation) => operation.comparisonUnavailable),
+    ]),
+  ];
+  const semanticAction = operations.some((operation) => operation.comparisonUnavailable)
+    ? action
+    : operations.length &&
+        operations.every((operation) => !operation.beforeFactId && operation.afterFactId)
       ? "add"
       : operations.length &&
           operations.every((operation) => operation.beforeFactId && !operation.afterFactId)
@@ -1369,6 +1386,7 @@ function buildProjectUnits(
     declaration: SourceDeclaration | ReferencedDeclaration,
   ) => Set<NormalizedAutorestOperation>,
 ): InternalSemanticUnit[] {
+  const comparisonUnavailable = hasUnavailableHeadBaseline(project.artifactComparison);
   const projectSources = sourceIndex.sourceChanges.filter((source) =>
     project.sourceChangeIds?.includes(source.id),
   );
@@ -1439,9 +1457,12 @@ function buildProjectUnits(
         const afterFactId = pair.after ? addFact(facts, project, "target", pair.after) : undefined;
         operations.push({
           operationId: pair.operationId,
+          projectId: project.id,
           beforeFactId,
           afterFactId,
-          restChanged: restChanged(pair.before, pair.after),
+          ...(comparisonUnavailable
+            ? { comparisonUnavailable: true }
+            : { restChanged: restChanged(pair.before, pair.after) }),
           matchBasis,
           sourceChangeIds: [source.id],
           hunkIds: [hunk.id],
@@ -1467,16 +1488,18 @@ function buildProjectUnits(
         operationIds: unique(operations.map((item) => item.afterFactId ?? item.beforeFactId)),
         beforeFactIds: unique(operations.map((item) => item.beforeFactId)),
         afterFactIds: unique(operations.map((item) => item.afterFactId)),
-        changedAspects: [
-          ...new Set(
-            operations.flatMap((item) =>
-              changedAspects(
-                item.beforeFactId ? facts[item.beforeFactId] : undefined,
-                item.afterFactId ? facts[item.afterFactId] : undefined,
+        changedAspects: comparisonUnavailable
+          ? []
+          : [
+              ...new Set(
+                operations.flatMap((item) =>
+                  changedAspects(
+                    item.beforeFactId ? facts[item.beforeFactId] : undefined,
+                    item.afterFactId ? facts[item.afterFactId] : undefined,
+                  ),
+                ),
               ),
-            ),
-          ),
-        ].sort(),
+            ].sort(),
       };
       const identity = {
         ...unit,
@@ -1535,16 +1558,15 @@ export function analyzeSemanticIntents(options: {
   for (const project of [...(manifest.projects ?? [])].sort((left, right) =>
     left.id.localeCompare(right.id),
   )) {
-    const newProject =
-      project.classification === "new" || project.artifactComparison?.mode === "new-project";
+    const targetOnly = usesTargetOnlyArtifacts(project);
     const baseArtifact = project.artifacts?.baseline?.autorest ?? project.artifacts?.base?.autorest;
     const currentArtifact =
       project.artifacts?.target?.autorest ?? project.artifacts?.current?.autorest;
-    if ((!newProject && !artifactReady(baseArtifact)) || !artifactReady(currentArtifact)) {
+    if ((!targetOnly && !artifactReady(baseArtifact)) || !artifactReady(currentArtifact)) {
       blockers.push({
         code: "autorest-artifacts-unavailable",
         projectId: project.id,
-        message: `${newProject ? "Target" : "Baseline and target"} AutoRest artifacts are required for ${project.id}.`,
+        message: `${targetOnly ? "Target" : "Baseline and target"} AutoRest artifacts are required for ${project.id}.`,
       });
       continue;
     }
@@ -1561,7 +1583,7 @@ export function analyzeSemanticIntents(options: {
             }
           : contract;
       };
-      const base = newProject ? undefined : selectedContract(baseArtifact, "baseline");
+      const base = targetOnly ? undefined : selectedContract(baseArtifact, "baseline");
       const current = selectedContract(currentArtifact, "target");
       const resolveOperation = operationResolver(
         project,

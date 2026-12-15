@@ -30,11 +30,13 @@ interface PrivateLinkResourceOperationGroup {
   /**
    * Returns a specified private link resource that need to be created for Backup and SiteRecovery
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<PrivateLinkResource, Error = CloudError>;
 
   /**
    * Returns the list of private link resources that need to be created for Backup and SiteRecovery
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     PrivateLinkResource,
     Response = ArmResponse<PrivateLinkResources>,

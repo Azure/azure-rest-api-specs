@@ -57,6 +57,7 @@ interface DeviceSecurityGroups {
   /**
    * Use this method to get the device security group for the specified IoT Hub resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is DeviceSecurityGroupsOps.Read<
     DeviceSecurityGroup,
     ErrorType = CloudError
@@ -65,6 +66,7 @@ interface DeviceSecurityGroups {
   /**
    * Use this method to creates or updates the device security group on a specified IoT Hub resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is DeviceSecurityGroupsOps.CreateOrUpdateSync<
     DeviceSecurityGroup,
     ErrorType = CloudError
@@ -73,6 +75,7 @@ interface DeviceSecurityGroups {
   /**
    * User this method to deletes the device security group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is DeviceSecurityGroupsOps.DeleteSync<
     DeviceSecurityGroup,
     ErrorType = CloudError
@@ -81,6 +84,7 @@ interface DeviceSecurityGroups {
   /**
    * Use this method get the list of device security groups for the specified IoT Hub resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is DeviceSecurityGroupsOps.List<
     DeviceSecurityGroup,
     Response = ArmResponse<DeviceSecurityGroupList>,

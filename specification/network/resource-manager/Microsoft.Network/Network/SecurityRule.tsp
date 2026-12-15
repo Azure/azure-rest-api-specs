@@ -41,11 +41,13 @@ interface SecurityRules {
   /**
    * Get the specified network security rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is SecurityRuleOps.Read<SecurityRule, OverrideErrorType = CloudError>;
 
   /**
    * Creates or updates a security rule in the specified network security group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is SecurityRuleOps.CreateOrUpdateAsync<
     SecurityRule,
     OverrideErrorType = CloudError
@@ -54,6 +56,7 @@ interface SecurityRules {
   /**
    * Deletes the specified network security rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is SecurityRuleOps.DeleteWithoutOkAsync<
     SecurityRule,
@@ -67,6 +70,7 @@ interface SecurityRules {
   /**
    * Gets all security rules in a network security group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is SecurityRuleOps.List<SecurityRule, OverrideErrorType = CloudError>;
 }
 alias DefaultSecurityRuleOps = Azure.ResourceManager.Legacy.LegacyOperations<
@@ -97,6 +101,7 @@ interface DefaultSecurityRules {
   /**
    * Get the specified default network security rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("SecurityRules")
   get is DefaultSecurityRuleOps.Read<
     SecurityRule,
@@ -106,6 +111,7 @@ interface DefaultSecurityRules {
   /**
    * Gets all default security rules in a network security group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("SecurityRules")
   list is DefaultSecurityRuleOps.List<
     SecurityRule,

@@ -31,6 +31,7 @@ interface EvaluationSuites
     > {
   // POST /evaluation_suites/{name}/versions
   /** Creates a new evaluation suite version with an auto-incremented version identifier. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method EvaluationSuites.createEvaluationSuiteVersion; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Create an evaluation suite version")
   @post
