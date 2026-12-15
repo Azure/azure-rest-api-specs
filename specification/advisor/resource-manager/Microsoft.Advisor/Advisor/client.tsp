@@ -261,22 +261,6 @@ using Microsoft.Advisor;
   "GetAdvisorSuppressionContracts",
   "csharp"
 );
-
-namespace Customizations {
-  /**
-   * The type of recommendation completion.
-   */
-  union RecommendationCompletionType {
-    string,
-
-    /** Marked by user. */
-    MarkedByUser: "MarkedByUser",
-
-    /** System verified. */
-    SystemVerified: "SystemVerified",
-  }
-}
-
 @@clientName(
   RecommendationProperties.scoreChangedAt,
   "ScoreChangedOn",
@@ -286,11 +270,6 @@ namespace Customizations {
 @@clientName(
   RecommendationProperties.lastRefreshed,
   "LastRefreshedOn",
-  "csharp"
-);
-@@alternateType(
-  RecommendationProperties.completionType,
-  Customizations.RecommendationCompletionType,
   "csharp"
 );
 @@alternateType(
