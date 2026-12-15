@@ -12,12 +12,17 @@ using Azure.ClientGenerator.Core;
 );
 @@clientName(
   Microsoft.ApiManagement.AiGatewayCheckNameAvailabilityRequest,
-  "ApiManagementAIGatewayCheckNameAvailabilityContent",
+  "ApiManagementAIGatewayNameAvailabilityContent",
   "csharp"
 );
 @@clientName(
   Microsoft.ApiManagement.AiGatewayCheckNameAvailabilityResponse,
-  "ApiManagementAIGatewayCheckNameAvailabilityResult",
+  "ApiManagementAIGatewayNameAvailabilityResult",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayNameAvailabilityOperations.checkNameAvailability,
+  "CheckApiManagementAIGatewayNameAvailability",
   "csharp"
 );
 @@clientName(
@@ -127,12 +132,17 @@ using Azure.ClientGenerator.Core;
 );
 @@clientName(
   Microsoft.ApiManagement.AiGatewayNameAvailabilityReason,
-  "ApiManagementAIGatewayNameAvailabilityReason",
+  "ApiManagementAIGatewayNameUnavailableReason",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerResources.getOauth2LoginLinks,
+  "GetOAuth2LoginLinks",
   "csharp"
 );
 @@clientName(
   Microsoft.ApiManagement.AiGatewayToolServerOauth2LoginLinks,
-  "ApiManagementAIGatewayToolServerOauth2LoginLinks",
+  "ApiManagementAIGatewayToolServerOAuth2LoginLinks",
   "csharp"
 );
 @@clientName(
@@ -162,12 +172,17 @@ using Azure.ClientGenerator.Core;
 );
 @@clientName(
   Microsoft.ApiManagement.AiGatewayToolServerSecretOauth2Authentication,
-  "ApiManagementAIGatewayToolServerSecretOauth2Authentication",
+  "ApiManagementAIGatewayToolServerSecretOAuth2Authentication",
   "csharp"
 );
 @@clientName(
   Microsoft.ApiManagement.AiGatewayToolServerSecretAuthentication,
   "ApiManagementAIGatewayToolServerSecretAuthentication",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerSecretAuthentication.oauth2,
+  "OAuth2",
   "csharp"
 );
 @@clientName(
@@ -512,7 +527,7 @@ using Azure.ClientGenerator.Core;
 );
 @@clientName(
   Microsoft.ApiManagement.AiGatewayToolServerOauth2GrantType,
-  "ApiManagementAIGatewayToolServerOauth2GrantType",
+  "ApiManagementAIGatewayToolServerOAuth2GrantType",
   "csharp"
 );
 @@clientName(
@@ -537,7 +552,7 @@ using Azure.ClientGenerator.Core;
 );
 @@clientName(
   Microsoft.ApiManagement.AiGatewayToolServerOauth2Parameter,
-  "ApiManagementAIGatewayToolServerOauth2ParameterItem",
+  "ApiManagementAIGatewayToolServerOAuth2ParameterItem",
   "csharp"
 );
 @@clientName(
@@ -567,12 +582,22 @@ using Azure.ClientGenerator.Core;
 );
 @@clientName(
   Microsoft.ApiManagement.AiGatewayToolServerOauth2Authentication,
-  "ApiManagementAIGatewayToolServerOauth2Authentication",
+  "ApiManagementAIGatewayToolServerOAuth2Authentication",
   "csharp"
 );
 @@clientName(
   Microsoft.ApiManagement.AiGatewayToolServerAuthentication,
   "ApiManagementAIGatewayToolServerAuthentication",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerAuthentication.oauth2,
+  "OAuth2",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerAuthenticationUpdate.oauth2,
+  "OAuth2",
   "csharp"
 );
 @@clientName(
@@ -648,6 +673,11 @@ using Azure.ClientGenerator.Core;
 @@clientName(
   Azure.ResourceManager.CommonTypes.SkuTier,
   "ApiManagementAIGatewaySkuTier",
+  "csharp"
+);
+@@clientName(
+  Azure.ResourceManager.CommonTypes.PrivateEndpointConnectionProperties,
+  "ApiManagementAIGatewayPrivateEndpointConnectionProperties",
   "csharp"
 );
 @@clientName(
