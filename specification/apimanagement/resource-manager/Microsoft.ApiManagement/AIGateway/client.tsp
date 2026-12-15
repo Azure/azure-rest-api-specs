@@ -7,22 +7,22 @@ using Azure.ClientGenerator.Core;
 
 @@clientName(
   Microsoft.ApiManagement.AiGatewayResourceExistsResponse,
-  "AiGatewayResourceExistsResult",
+  "AIGatewayResourceExistsResult",
   "csharp"
 );
 @@clientName(
   Microsoft.ApiManagement.AiGatewayCheckNameAvailabilityRequest,
-  "AiGatewayCheckNameAvailabilityContent",
+  "AIGatewayCheckNameAvailabilityContent",
   "csharp"
 );
 @@clientName(
   Microsoft.ApiManagement.AiGatewayCheckNameAvailabilityResponse,
-  "AiGatewayCheckNameAvailabilityResult",
+  "AIGatewayCheckNameAvailabilityResult",
   "csharp"
 );
 @@clientName(
   Microsoft.ApiManagement.AiGatewayToolServerLoginLinksRequest,
-  "AiGatewayToolServerLoginLinksContent",
+  "AIGatewayToolServerLoginLinksContent",
   "csharp"
 );
 @@clientName(
@@ -63,6 +63,581 @@ using Azure.ClientGenerator.Core;
 @@clientName(
   Microsoft.ApiManagement.AiGatewaySkuUpdate,
   "AIGatewaySkuPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayPublicNetworkAccess,
+  "AIGatewayPublicNetworkAccess",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayPrivateEndpointConnection,
+  "AIGatewayPrivateEndpointConnection",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayPrivateLinkResource,
+  "AIGatewayPrivateLinkResource",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayUpdateProperties,
+  "AIGatewayPatchProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayModelProviderKind,
+  "AIGatewayModelProviderKind",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayNameValuePair,
+  "AIGatewayNameValuePair",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayNameValuePairUpdate,
+  "AIGatewayNameValuePairPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewaySecretHeader,
+  "AIGatewaySecretHeader",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewaySecretHeaderUpdate,
+  "AIGatewaySecretHeaderPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewaySecretHeaderValue,
+  "AIGatewaySecretHeaderValue",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayManagedIdentityAuthentication,
+  "AIGatewayManagedIdentityAuthentication",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayFailureMode,
+  "AIGatewayFailureMode",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayNameAvailabilityReason,
+  "AIGatewayNameAvailabilityReason",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerOauth2LoginLinks,
+  "AIGatewayToolServerOauth2LoginLinks",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayEndpoint,
+  "AIGatewayEndpoint",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayModelProviderSecretGitHubAppAuthentication,
+  "AIGatewayModelProviderSecretGitHubAppAuthentication",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayModelProviderSecretAuthentication,
+  "AIGatewayModelProviderSecretAuthentication",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayModelProviderSecrets,
+  "AIGatewayModelProviderSecrets",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerSecrets,
+  "AIGatewayToolServerSecrets",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerSecretOauth2Authentication,
+  "AIGatewayToolServerSecretOauth2Authentication",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerSecretAuthentication,
+  "AIGatewayToolServerSecretAuthentication",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerSecretOpenApiSpecSource,
+  "AIGatewayToolServerSecretOpenApiSpecSource",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerSecret,
+  "AIGatewayToolServerSecret",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayApiKeyValues,
+  "AIGatewayApiKeyValues",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayAliasSelectionStage,
+  "AIGatewayAliasSelectionStage",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayModelSelectionObjective,
+  "AIGatewayModelSelectionObjective",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayAllowedRequestOverride,
+  "AIGatewayAllowedRequestOverride",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayModelSelection,
+  "AIGatewayModelSelection",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayModelSelectionUpdate,
+  "AIGatewayModelSelectionPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayAliasFailureRule,
+  "AIGatewayAliasFailureRule",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayAliasFailureRuleUpdate,
+  "AIGatewayAliasFailureRulePatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayAliasTarget,
+  "AIGatewayAliasTarget",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayAliasTargetUpdate,
+  "AIGatewayAliasTargetPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayAliasProperties,
+  "AIGatewayAliasProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayAliasUpdateProperties,
+  "AIGatewayAliasPatchProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayAliasResource,
+  "AIGatewayAlias",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayApiKeyProperties,
+  "AIGatewayApiKeyProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayApiKeyUpdateProperties,
+  "AIGatewayApiKeyPatchProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayApiKeyResource,
+  "AIGatewayApiKey",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayModelDeployment,
+  "AIGatewayModelDeployment",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayModelDeploymentUpdate,
+  "AIGatewayModelDeploymentPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayFallbackTarget,
+  "AIGatewayFallbackTarget",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayFallbackTargetUpdate,
+  "AIGatewayFallbackTargetPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayPolicyType,
+  "AIGatewayPolicyType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayPolicyPeriod,
+  "AIGatewayPolicyPeriod",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayPolicyScope,
+  "AIGatewayPolicyScope",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayCounterDimension,
+  "AIGatewayCounterDimension",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayCostLimitOverride,
+  "AIGatewayCostLimitOverride",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayCostLimitOverrideUpdate,
+  "AIGatewayCostLimitOverridePatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayAgentHookAuthentication,
+  "AIGatewayAgentHookAuthentication",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayAgentHookAuthenticationUpdate,
+  "AIGatewayAgentHookAuthenticationPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayAgentHook,
+  "AIGatewayAgentHook",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayAgentHookUpdate,
+  "AIGatewayAgentHookPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayAgentHooks,
+  "AIGatewayAgentHooks",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayAgentHooksUpdate,
+  "AIGatewayAgentHooksPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayContentSafetySeverity,
+  "AIGatewayContentSafetySeverity",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayIpFilterAction,
+  "AIGatewayIPFilterAction",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayPolicy,
+  "AIGatewayPolicy",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayPolicyUpdate,
+  "AIGatewayPolicyPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayModelEndpoint,
+  "AIGatewayModelEndpoint",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayModelEndpointUpdate,
+  "AIGatewayModelEndpointPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayModelUpdateProperties,
+  "AIGatewayModelPatchProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayModelProperties,
+  "AIGatewayModelProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayModelResource,
+  "AIGatewayModel",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayGitHubAppAuthentication,
+  "AIGatewayGitHubAppAuthentication",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayModelProviderAuthentication,
+  "AIGatewayModelProviderAuthentication",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayModelProviderAuthenticationUpdate,
+  "AIGatewayModelProviderAuthenticationPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayFoundryProviderConfiguration,
+  "AIGatewayFoundryProviderConfiguration",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayFoundryProviderConfigurationUpdate,
+  "AIGatewayFoundryProviderConfigurationPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayModelProviderUpdateProperties,
+  "AIGatewayModelProviderPatchProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayModelProviderProperties,
+  "AIGatewayModelProviderProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayModelProviderResource,
+  "AIGatewayModelProvider",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayTelemetryExporterKind,
+  "AIGatewayTelemetryExporterKind",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayTelemetryManagedIdentity,
+  "AIGatewayTelemetryManagedIdentity",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayTelemetryAuthentication,
+  "AIGatewayTelemetryAuthentication",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayTelemetryAuthenticationUpdate,
+  "AIGatewayTelemetryAuthenticationPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayOpenTelemetryConfiguration,
+  "AIGatewayOpenTelemetryConfiguration",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayOpenTelemetryConfigurationUpdate,
+  "AIGatewayOpenTelemetryConfigurationPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayApplicationInsightsConfiguration,
+  "AIGatewayApplicationInsightsConfiguration",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayTelemetrySignal,
+  "AIGatewayTelemetrySignal",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayTelemetryAttributeSource,
+  "AIGatewayTelemetryAttributeSource",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayTelemetryAttributeMapping,
+  "AIGatewayTelemetryAttributeMapping",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayTelemetryAttributeSourceUpdate,
+  "AIGatewayTelemetryAttributeSourcePatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayTelemetryAttributeMappingUpdate,
+  "AIGatewayTelemetryAttributeMappingPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayTelemetryExporterProperties,
+  "AIGatewayTelemetryExporterProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayTelemetryExporterUpdateProperties,
+  "AIGatewayTelemetryExporterPatchProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayTelemetryExporterResource,
+  "AIGatewayTelemetryExporter",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerType,
+  "AIGatewayToolServerType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerEndpointSourceKind,
+  "AIGatewayToolServerEndpointSourceKind",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerOauth2GrantType,
+  "AIGatewayToolServerOauth2GrantType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerMcpTransport,
+  "AIGatewayToolServerMcpTransport",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerOpenApiSourceType,
+  "AIGatewayToolServerOpenApiSourceType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerAccessState,
+  "AIGatewayToolServerAccessState",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerManagedIdentityAuthentication,
+  "AIGatewayToolServerManagedIdentityAuthentication",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerOauth2Parameter,
+  "AIGatewayToolServerOauth2ParameterItem",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerTokenExchangeProfile,
+  "AIGatewayToolServerTokenExchangeProfile",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerFederationAppCredentialType,
+  "AIGatewayToolServerFederationAppCredentialType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerFederationAppCredential,
+  "AIGatewayToolServerFederationAppCredential",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerFederation,
+  "AIGatewayToolServerFederation",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerTokenExchange,
+  "AIGatewayToolServerTokenExchange",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerOauth2Authentication,
+  "AIGatewayToolServerOauth2Authentication",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerAuthentication,
+  "AIGatewayToolServerAuthentication",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayMcpUrlConfiguration,
+  "AIGatewayMcpUrlConfiguration",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayOpenApiSpecSource,
+  "AIGatewayOpenApiSpecSource",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerEndpoint,
+  "AIGatewayToolServerEndpoint",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerAuthenticationUpdate,
+  "AIGatewayToolServerAuthenticationPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayMcpUrlConfigurationUpdate,
+  "AIGatewayMcpUrlConfigurationPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayOpenApiSpecSourceUpdate,
+  "AIGatewayOpenApiSpecSourcePatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerEndpointUpdate,
+  "AIGatewayToolServerEndpointPatch",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerUpdateProperties,
+  "AIGatewayToolServerPatchProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerProperties,
+  "AIGatewayToolServerProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayToolServerResource,
+  "AIGatewayToolServer",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayWorkspaceProperties,
+  "AIGatewayWorkspaceProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayWorkspaceUpdateProperties,
+  "AIGatewayWorkspacePatchProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayWorkspaceResource,
+  "AIGatewayWorkspace",
   "csharp"
 );
 @@alternateType(
