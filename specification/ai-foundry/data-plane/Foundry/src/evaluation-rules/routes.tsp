@@ -27,7 +27,6 @@ alias EvaluationRulesFilterQueryParams = {
   enabled?: boolean;
 };
 
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "We are using service specific operation templates"
 @tag("Evaluation Rules")
 interface EvaluationRules {
   // GET /evaluationrules/{id}

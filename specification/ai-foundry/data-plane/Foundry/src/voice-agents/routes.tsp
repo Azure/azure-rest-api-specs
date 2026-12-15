@@ -34,7 +34,6 @@ model VoiceGeneratedAudioItem {
  * agent definition, resolves configured tools, sends the initial session configuration, and then exchanges
  * OpenAI Realtime GA JSON events with the client. Audio bytes are base64-encoded in JSON event fields.
  */
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "A WebSocket protocol upgrade does not match a standard resource operation template."
 @tag("Voice Agent WebSocket")
 interface VoiceAgentWebSocket {
   /**
@@ -119,7 +118,6 @@ model VoiceAgentLiveWebSocketUpgradeResult {
 }
 
 /** WebSocket sessions for Live voice agents. */
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "A WebSocket protocol upgrade does not match a standard resource operation template."
 @tag("Voice Agent Live WebSocket")
 interface VoiceAgentLiveWebSocket {
   /**
@@ -168,7 +166,6 @@ interface VoiceAgentLiveWebSocket {
  * default) nothing is persisted, so these routes return `404`. The merged-recording routes additionally
  * require the session to have ended and return `409` while it is still in progress.
  */
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "The endpoint-scoped, read-only voice conversation projection and its nested response, item, and audio routes do not match a standard resource operation template."
 @tag("Agent Conversations")
 interface AgentEndpointConversations {
   /**
@@ -491,7 +488,6 @@ interface AgentEndpointConversations {
 }
 
 /** Read or delete stored Live conversations and captured audio; no item writes or native turn resources. */
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "The Live endpoint-scoped read-only conversation, item, and audio projection does not match a standard resource operation template."
 @tag("Agent Live Conversations")
 @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
 interface AgentEndpointLiveConversations {
@@ -670,7 +666,6 @@ alias TelephonyCallListTimeQueryParameters = {
   @query started_before?: FoundryTimestamp;
 };
 
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "This interface combines agent-contained binding and call resources, call actions, and a singleton transfer-target collection, so it does not map to one standard resource operation template."
 @tag("Agent Telephony")
 interface AgentTelephony {
   /** Creates a telephony binding for the voice agent named in the path. Creating a SIP binding requires the `VoiceAgents=V1Preview` opt-in. */

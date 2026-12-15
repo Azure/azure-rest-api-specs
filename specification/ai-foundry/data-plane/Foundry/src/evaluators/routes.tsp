@@ -69,7 +69,6 @@ interface Evaluators {
    * Returns recorded changes from completed evaluator version writes.
    * Historical backfill and diagnostic calculation jobs are not included.
    */
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Evaluator diagnostics are immutable completed resources with custom evaluator-scoped filtering."
   @summary("List evaluator diagnostics")
   @route("/evaluators/{name}/diagnostics")
   @get
@@ -107,7 +106,6 @@ interface Evaluators {
   /** Lists the latest version of each evaluator. */
   #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("List latest evaluator versions")
   @Rest.listsResource(EvaluatorVersion)
   listLatestVersions is FoundryResourceList<
@@ -119,7 +117,6 @@ interface Evaluators {
   // GET /evaluators/{name}/versions/{version}
   /** Retrieves the specified evaluator version, returning 404 if it does not exist. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Get an evaluator version")
   getVersion is FoundryResourceOperation<
     EvaluatorVersion,
@@ -138,7 +135,6 @@ interface Evaluators {
   // DELETE /evaluators/{name}/versions/{version}
   /** Removes the specified evaluator version. Returns 204 whether the version existed or not. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Delete an evaluator version")
   @Http.delete
   deleteVersion is FoundryResourceOperation<
@@ -155,7 +151,6 @@ interface Evaluators {
   // POST /evaluators/{evaluatorName}/versions
   /** Creates a new evaluator version with an auto-incremented version identifier. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Create an evaluator version")
   @Rest.segment("versions")
   @Http.post
@@ -172,7 +167,6 @@ interface Evaluators {
   /** Updates the specified evaluator version in place. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
   #suppress "@azure-tools/typespec-azure-core/no-response-body"
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Update an evaluator version")
   @Http.patch(#{ implicitOptionality: true })
   updateVersion is FoundryResourceOperation<
@@ -193,7 +187,6 @@ interface Evaluators {
   /** Initiates a new pending upload or retrieves an existing one for the specified evaluator version. */
   #suppress "@azure-tools/typespec-foundry-core/action-separator" "Back compat: Existing route uses a path segment for this action; changing it would break clients."
   #suppress "@azure-tools/typespec-foundry-core/route-casing" "Back compat: Existing route; changing the path would break clients."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Start a pending upload")
   @post
   @route("/evaluators/{name}/versions/{version}/startPendingUpload")
@@ -217,7 +210,6 @@ interface Evaluators {
 
   /** Retrieves SAS credentials for accessing the storage account associated with the specified evaluator version. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version"
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Get evaluator credentials")
   @post
   @route("/evaluators/{name}/versions/{version}/credentials")
@@ -245,7 +237,6 @@ interface Evaluators {
 // ============================================================================
 
 #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "OpenAI-based operations are definitionally non-standard"
 @tag("EvaluatorGenerationJobs")
 interface EvaluatorGenerationJobs {
   /**

@@ -65,7 +65,6 @@ union EvaluatorDefinitionType {
   endpoint: "endpoint",
 }
 
-#suppress "@azure-tools/typespec-azure-core/no-unknown"
 @doc("Base evaluator configuration with discriminator")
 @discriminator("type")
 model EvaluatorDefinition {

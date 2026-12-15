@@ -10,7 +10,6 @@ using Azure.Core;
 namespace Azure.AI.ProjectsInternal {
   using Azure.AI.Projects;
 
-  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "API review requires this input-only opt-in contract to accept only the declared feature keys; arbitrary string opt-ins are not supported."
   union FoundryFeaturesOptInKeys {
     evaluations_v1_preview: "Evaluations=V1Preview",
     schedules_v1_preview: "Schedules=V1Preview",
@@ -110,7 +109,6 @@ namespace Azure.AI.Projects {
   // ---- Feature opt-in keys & preview headers ----
 
   /** Feature opt-in keys for agent definition operations supporting conditional preview features. */
-  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "API review requires this input-only opt-in contract to accept only the declared feature keys; arbitrary string opt-ins are not supported."
   union AgentDefinitionOptInKeys {
     a2a_agents_v1_preview: "A2AAgents=V1Preview",
     workflow_agents_v1_preview: "WorkflowAgents=V1Preview",
@@ -235,7 +233,6 @@ namespace Azure.AI.Projects {
     @query limit?: int32 = 20;
   };
 
-  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "PageOrder is the two directions of ordering by created_at (ascending or descending); this value set is inherently immutable."
   union PageOrder {
     /** Return items in ascending creation-time order. */
     "asc",
@@ -329,7 +326,6 @@ namespace Azure.AI.Projects {
 
     #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
     #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
-    #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
     @summary("List latest versions")
     @doc("List the latest version of each {name}", TEntityType)
     @Rest.listsResource(TEntityType)
@@ -340,7 +336,6 @@ namespace Azure.AI.Projects {
     >;
 
     #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
-    #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
     @summary("Get a version")
     @doc(
       "Get the specific version of the {name}. The service returns 404 Not Found error if the {name} does not exist.",
@@ -358,7 +353,6 @@ namespace Azure.AI.Projects {
     >;
 
     #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
-    #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
     @summary("Delete a version")
     @doc(
       "Delete the specific version of the {name}. The service returns 204 No Content if the {name} was deleted successfully or if the {name} does not exist.",
@@ -377,7 +371,6 @@ namespace Azure.AI.Projects {
     >;
 
     #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
-    #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
     @summary("Create or update a version")
     @doc(
       "Create a new or update an existing {name} with the given version id",
@@ -550,7 +543,6 @@ namespace Azure.AI.Projects {
   > is FoundryDataPlaneOperation<TParams, TResponse>;
 
   /** Delete a job. Returns 204 No Content. */
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Job templates are project-standard operations"
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "Concrete operations supply their operation-specific @pollingOperation links."
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "An asynchronous DELETE may acknowledge acceptance with a bodyless 202; its polling operation returns the monitor."
   @delete
@@ -668,7 +660,6 @@ namespace Azure.AI.Projects {
   >;
 
   /** Delete a job (preview). Returns 204 No Content. */
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Job templates are project-standard operations"
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "Concrete operations supply their operation-specific @pollingOperation links."
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "An asynchronous DELETE may acknowledge acceptance with a bodyless 202; its polling operation returns the monitor."
   @delete

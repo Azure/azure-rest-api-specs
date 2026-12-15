@@ -6,7 +6,6 @@ using Azure.Core;
 
 namespace Azure.AI.Projects;
 
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Agent-scoped Campaign reads, cursor pages and retained monitors use Foundry operation wrappers; asynchronous actions reuse the shared configurable job templates."
 @doc("Name-addressed Campaigns owned by the route Agent.")
 @tag("TelephonyCampaigns")
 interface TelephonyCampaigns {

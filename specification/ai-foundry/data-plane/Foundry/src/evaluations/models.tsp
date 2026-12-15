@@ -21,7 +21,6 @@ model EvaluatorConfiguration {
   dataMapping?: Record<string>;
 }
 
-#suppress "@azure-tools/typespec-azure-core/no-string-discriminator"
 @doc("Abstract data class.")
 @discriminator("type")
 @removed(Versions.v1)

@@ -10,7 +10,6 @@ namespace Azure.AI.Projects;
 
 alias ListDatasetVersionsParameters = {};
 
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "We are using service specific operation templates"
 @tag("Datasets")
 interface Datasets
   extends VersionedOperations<
@@ -45,7 +44,6 @@ interface Datasets
   /** Retrieves the SAS credential to access the storage account associated with a dataset version. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version"
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Get dataset credentials")
   @post
   @Rest.action("credentials")

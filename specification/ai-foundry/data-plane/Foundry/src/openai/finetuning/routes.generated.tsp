@@ -19,7 +19,6 @@ interface FineTuning {
   Organization owners can use this endpoint to view all permissions for a fine-tuned model checkpoint.*/
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @list
   @route("checkpoints/{fine_tuned_model_checkpoint}/permissions")
   @get
@@ -32,27 +31,22 @@ interface FineTuning {
       fine_tuned_model_checkpoint: string;
 
       /** The ID of the project to get permissions for. */
-      #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
       @query(#{ explode: true })
       project_id?: string;
 
       /** Identifier for the last permission ID from the previous pagination request. */
-      #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
       @extension("x-ms-list-continuation-token", true)
       @continuationToken
       @query(#{ explode: true })
       after?: string;
 
       /** Number of permissions to retrieve. */
-      #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
       #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "Auto-suppressed warnings non-applicable rules during import."
       @query(#{ explode: true })
       limit?: integer = 10;
 
       /** The order in which to retrieve permissions. */
-      #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
-      #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "Auto-suppressed warnings non-applicable rules during import."
       #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Auto-suppressed warnings non-applicable rules during import."
       @query(#{ explode: true })
       order?: "ascending" | "descending" = "descending";
@@ -64,7 +58,6 @@ interface FineTuning {
   This enables organization owners to share fine-tuned models with other projects in their organization.*/
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @route("checkpoints/{fine_tuned_model_checkpoint}/permissions")
   @post
   @summary("Create checkpoint permissions")
@@ -75,7 +68,6 @@ interface FineTuning {
       @path
       fine_tuned_model_checkpoint: string;
 
-      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
       body: OpenAI.CreateFineTuningCheckpointPermissionRequest;
     },
@@ -86,7 +78,6 @@ interface FineTuning {
   Organization owners can use this endpoint to delete a permission for a fine-tuned model checkpoint.*/
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @route("checkpoints/{fine_tuned_model_checkpoint}/permissions/{permission_id}")
   @delete
   @summary("Delete a checkpoint permission")
@@ -108,7 +99,6 @@ interface FineTuning {
   /** List your organization's fine-tuning jobs */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @list
   @route("jobs")
   @get
@@ -116,22 +106,18 @@ interface FineTuning {
   listPaginatedFineTuningJobs is OpenAIOperation<
     {
       /** Identifier for the last job from the previous pagination request. */
-      #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
       @extension("x-ms-list-continuation-token", true)
       @continuationToken
       @query(#{ explode: true })
       after?: string;
 
       /** Number of fine-tuning jobs to retrieve. */
-      #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
       #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "Auto-suppressed warnings non-applicable rules during import."
       @query(#{ explode: true })
       limit?: integer = 20;
 
       /**Optional metadata filter. To filter, use the syntax `metadata[k]=v`. Omitting the parameter or passing an empty object applies no metadata filter. An empty value, such as `metadata[k]=`, filters for that key with an empty string value.
   To select jobs with null metadata, send the literal query string `metadata=null`. Nullable caller types do not specify how a client serializes null for a deep-object parameter. Use a raw query parameter if the client omits null. Do not combine the two query forms.*/
-      #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
-      #suppress "@azure-tools/typespec-azure-core/no-nullable" "Auto-suppressed warnings non-applicable rules during import."
       #suppress "@azure-tools/typespec-autorest/unsupported-param-type" "Auto-suppressed warnings non-applicable rules during import."
       @query(#{ explode: true })
       metadata?: Record<string> | null;
@@ -144,13 +130,11 @@ interface FineTuning {
   [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)*/
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @route("jobs")
   @post
   @summary("Create a fine-tuning job")
   createFineTuningJob is OpenAIOperation<
     {
-      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
       body: OpenAI.CreateFineTuningJobRequest;
     },
@@ -161,8 +145,6 @@ interface FineTuning {
   [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)*/
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-names" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @route("jobs/{fine_tuning_job_id}")
   @get
   @summary("Retrieve a fine-tuning job")
@@ -179,7 +161,6 @@ interface FineTuning {
   /** Immediately cancel a fine-tune job. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @route("jobs/{fine_tuning_job_id}/cancel")
   @post
   @summary("Cancel a fine-tuning job")
@@ -196,7 +177,6 @@ interface FineTuning {
   /** List checkpoints for a fine-tuning job. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @list
   @route("jobs/{fine_tuning_job_id}/checkpoints")
   @get
@@ -209,14 +189,12 @@ interface FineTuning {
       fine_tuning_job_id: string;
 
       /** Identifier for the last checkpoint ID from the previous pagination request. */
-      #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
       @extension("x-ms-list-continuation-token", true)
       @continuationToken
       @query(#{ explode: true })
       after?: string;
 
       /** Number of checkpoints to retrieve. */
-      #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
       #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "Auto-suppressed warnings non-applicable rules during import."
       @query(#{ explode: true })
       limit?: integer = 10;
@@ -227,7 +205,6 @@ interface FineTuning {
   /** Get status updates for a fine-tuning job. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @list
   @route("jobs/{fine_tuning_job_id}/events")
   @get
@@ -240,14 +217,12 @@ interface FineTuning {
       fine_tuning_job_id: string;
 
       /** Identifier for the last event from the previous pagination request. */
-      #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
       @extension("x-ms-list-continuation-token", true)
       @continuationToken
       @query(#{ explode: true })
       after?: string;
 
       /** Number of events to retrieve. */
-      #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
       #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "Auto-suppressed warnings non-applicable rules during import."
       @query(#{ explode: true })
       limit?: integer = 20;
@@ -258,7 +233,6 @@ interface FineTuning {
   /** Pause a fine-tune job. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @route("jobs/{fine_tuning_job_id}/pause")
   @post
   @summary("Pause a fine-tuning job")
@@ -275,7 +249,6 @@ interface FineTuning {
   /** Resume a fine-tune job. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @route("jobs/{fine_tuning_job_id}/resume")
   @post
   @summary("Resume a fine-tuning job")

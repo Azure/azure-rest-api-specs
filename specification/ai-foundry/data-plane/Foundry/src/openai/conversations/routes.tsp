@@ -8,7 +8,6 @@ using TypeSpec.OpenAPI;
 namespace Azure.AI.Projects;
 
 #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "OpenAI-based operations are definitionally non-standard"
 @route("openai/v1/conversations")
 @tag("Conversations")
 interface Conversations {

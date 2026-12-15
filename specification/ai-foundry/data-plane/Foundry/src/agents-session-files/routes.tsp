@@ -16,7 +16,6 @@ namespace Azure.AI.Projects;
  * Sessions are scoped to agent endpoints (not individual versions), allowing
  * the endpoint to evolve the backing agent version independently of the session lifecycle.
  */
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" ""
 @tag("Agent Session Files")
 interface AgentSessionFiles {
   /**

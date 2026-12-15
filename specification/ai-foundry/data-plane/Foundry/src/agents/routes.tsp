@@ -8,7 +8,6 @@ using TypeSpec.Versioning;
 
 namespace Azure.AI.Projects;
 
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" ""
 interface Agents {
   /**
    * Retrieves an agent definition by its unique name.

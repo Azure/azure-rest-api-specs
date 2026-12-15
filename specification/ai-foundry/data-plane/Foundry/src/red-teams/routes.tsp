@@ -13,7 +13,6 @@ interface RedTeams {
   #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
   #suppress "@azure-tools/typespec-foundry-core/route-casing" "Back compat: Existing route; changing the path would break clients."
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "We need explicit definition for header support"
   @summary("Get a redteam")
   get is FoundryResourceOperation<
     RedTeam,
@@ -28,7 +27,6 @@ interface RedTeams {
   #suppress "@azure-tools/typespec-foundry-core/route-casing" "Back compat: Existing route; changing the path would break clients."
   #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "We need explicit definition for header support"
   @summary("List redteams")
   @Rest.listsResource(RedTeam)
   list is FoundryResourceList<
@@ -40,7 +38,6 @@ interface RedTeams {
   /** Submits a new redteam run for execution with the provided configuration. */
   #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
   #suppress "@azure-tools/typespec-foundry-core/route-casing" "Back compat: Existing route; changing the path would break clients."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Create a redteam run")
   @route("runs:run")
   @post

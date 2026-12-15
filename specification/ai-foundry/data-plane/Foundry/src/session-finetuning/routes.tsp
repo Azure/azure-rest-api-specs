@@ -41,7 +41,6 @@ interface FineTuningSessions {
    * to poll for session initialization.
    */
   #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Session creation preserves POST with HTTP 200 and a request identifier for manual polling, not HTTP 201 resource creation or HTTP 202 Azure LRO."
   @post
   @summary("Create a fine-tuning session")
   create is FineTuningSessionOperation<
@@ -55,7 +54,6 @@ interface FineTuningSessions {
   /** List fine-tuning sessions in this project using offset-based pagination. */
   #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
   #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Session listing preserves offset-based pagination and the existing response envelope rather than the standard resource-list contract."
   @get
   @list
   @summary("List fine-tuning sessions")
@@ -76,7 +74,6 @@ interface FineTuningSessions {
 
   /** Get information about a specific fine-tuning session. */
   #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Session retrieval preserves the fixed /fine_tuning/sessions/{sessionId} GET route and existing session representation rather than a standard resource template."
   @get
   @route("{sessionId}")
   @summary("Get a fine-tuning session")
@@ -96,7 +93,6 @@ interface FineTuningSessions {
    * Repeating deletion for an already-deleted session returns HTTP 200.
    */
   #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Session deletion is idempotent and returns HTTP 200 with a JSON response, including repeated deletion, rather than HTTP 204."
   @delete
   @route("{sessionId}")
   @summary("Delete a fine-tuning session")
@@ -118,7 +114,6 @@ interface FineTuningSessions {
    */
   #suppress "@azure-tools/typespec-foundry-core/action-separator" "Back compat: Existing route uses a path segment for this action; changing it would break clients."
   #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Session unload preserves POST to the fixed session completion route with HTTP 200 and a request identifier for manual polling, not an Azure LRO."
   @post
   @route("{sessionId}/complete")
   @summary("Unload a fine-tuning session")
@@ -138,7 +133,6 @@ interface FineTuningSessions {
    * Returns 404 if the session is not found.
    */
   #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Session heartbeat preserves the fixed /fine_tuning/sessions/{sessionId}/heartbeat POST action with an HTTP 200 response."
   @post
   @route("{sessionId}/heartbeat")
   @summary("Session heartbeat")
@@ -166,7 +160,6 @@ interface Training {
    * Poll the returned request identifier for the result.
    */
   #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Forward-backward training preserves POST to the session-scoped forward_backward path with HTTP 200 and a request identifier for manual polling, not an Azure LRO."
   @post
   @route("forward_backward")
   @summary("Forward and backward pass")
@@ -189,7 +182,6 @@ interface Training {
    * Poll the returned request identifier for the result.
    */
   #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Forward-only training preserves POST to the session-scoped forward path with HTTP 200 and a request identifier for manual polling, not an Azure LRO."
   @post
   @route("forward")
   @summary("Forward-only pass")
@@ -212,7 +204,6 @@ interface Training {
    * Poll the returned request identifier for the result.
    */
   #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "The optimizer step preserves POST to the session-scoped optim_step path with HTTP 200 and a request identifier for manual polling, not an Azure LRO."
   @post
   @route("optim_step")
   @summary("Optimizer step")
@@ -242,7 +233,6 @@ interface Checkpoints {
    * Poll the returned request identifier for the result.
    */
   #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Saving a training checkpoint preserves the session-scoped checkpoint POST action with HTTP 200 and a request identifier for manual polling, not an Azure LRO."
   @post
   @route("checkpoint")
   @summary("Save a training checkpoint")
@@ -265,7 +255,6 @@ interface Checkpoints {
    * Poll the returned request identifier before sampling from the checkpoint.
    */
   #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Saving sampler weights preserves the session-scoped checkpoint_sample POST action with HTTP 200 and a request identifier for manual polling, not an Azure LRO."
   @post
   @route("checkpoint_sample")
   @summary("Save sampler weights")
@@ -286,7 +275,6 @@ interface Checkpoints {
   /** List all training and sampler checkpoints for this session in a single page. */
   #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
   #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Checkpoint listing preserves a flat list in one response without pagination rather than a standard paged resource-list contract."
   @get
   @list
   @route("checkpoints")
@@ -304,7 +292,6 @@ interface Checkpoints {
 
   /** Get metadata for a specific checkpoint. */
   #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Checkpoint retrieval preserves the fixed /fine_tuning/sessions/{sessionId}/checkpoints/{checkpointId} GET route and existing checkpoint metadata representation."
   @get
   @route("checkpoints/{checkpointId}")
   @summary("Get checkpoint info")
@@ -338,7 +325,6 @@ interface Sampling {
    * Poll the returned request identifier for the result.
    */
   #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Sampling preserves the session-scoped sample POST action, required checkpoint_id query, and HTTP 200 request identifier for manual polling, not an Azure LRO."
   @post
   @route("sample")
   @summary("Generate completions")
@@ -375,7 +361,6 @@ interface Operations {
    * raw result on success, or failed with error details on failure.
    */
   #suppress "@azure-tools/typespec-foundry-core/flat-routes" "Back compat: Existing nested route; changing the path would break clients."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Request polling preserves HTTP 200 with custom pending, completed, or failed payloads at the fixed session request route, not the Azure LRO status protocol."
   @get
   @summary("Poll request status")
   get is FineTuningSessionOperation<

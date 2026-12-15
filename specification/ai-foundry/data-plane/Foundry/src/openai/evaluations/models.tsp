@@ -816,12 +816,10 @@ model UserConversationSimulationEvalRunDataSource extends EvalRunDataSource {
 
     /** Number of tests that errored for this criteria. */
     #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "Auto-suppressed warnings non-applicable rules during import."
-    #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
     errored?: integer,
 
     /** Number of tests that were skipped for this criteria. */
     #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "Auto-suppressed warnings non-applicable rules during import."
-    #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
     skipped?: integer,
   }
 );
@@ -832,7 +830,6 @@ model UserConversationSimulationEvalRunDataSource extends EvalRunDataSource {
   {
     /** Number of output items that were skipped during the evaluation. */
     #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "Auto-suppressed warnings non-applicable rules during import."
-    #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
     skipped?: integer,
   }
 );

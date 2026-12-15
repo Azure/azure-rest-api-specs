@@ -4,7 +4,6 @@ using TypeSpec.Http;
 
 namespace Azure.AI.Projects;
 
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "A WebSocket upgrade is not a standard resource operation."
 @tag("Agent Voice Conversation Engine")
 interface AgentVoiceConversationEngine {
   /**

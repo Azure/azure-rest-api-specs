@@ -10,7 +10,6 @@ using Azure.Core;
 
 namespace Azure.AI.Projects;
 
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" ""
 @tag("Agent Containers")
 @removed(Versions.v1)
 interface AgentContainers {
