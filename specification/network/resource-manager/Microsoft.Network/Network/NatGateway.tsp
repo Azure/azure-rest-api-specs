@@ -19,6 +19,7 @@ interface NatGateways {
   /**
    * Gets the specified nat gateway in a specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     NatGateway,
     Parameters = {
@@ -35,6 +36,7 @@ interface NatGateways {
   /**
    * Creates or updates a nat gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
@@ -50,6 +52,7 @@ interface NatGateways {
   /**
    * Updates nat gateway tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
     NatGateway,
@@ -60,6 +63,7 @@ interface NatGateways {
   /**
    * Deletes the specified nat gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     NatGateway,
@@ -73,11 +77,13 @@ interface NatGateways {
   /**
    * Gets all nat gateways in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<NatGateway, Error = CloudError>;
 
   /**
    * Gets all the Nat Gateways in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listAll is ArmListBySubscriptionWithResourceName<
     NatGateway,
     OverrideResourceName = "NatGateway",

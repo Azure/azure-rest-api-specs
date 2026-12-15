@@ -79,6 +79,7 @@ interface WorkflowTriggers {
   /**
    * Gets a workflow trigger.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is WorkflowTriggersOps.Read<
     WorkflowTrigger,
     OverrideErrorType = ErrorResponse
@@ -87,6 +88,7 @@ interface WorkflowTriggers {
   /**
    * Gets a list of workflow triggers.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is WorkflowTriggersOps.List<
     WorkflowTrigger,
     Parameters = {
@@ -108,6 +110,7 @@ interface WorkflowTriggers {
   /**
    * Get the callback URL for a workflow trigger.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listCallbackUrl is WorkflowTriggersOps.ActionSync<
     WorkflowTrigger,
     void,
@@ -118,6 +121,7 @@ interface WorkflowTriggers {
   /**
    * Runs a workflow trigger.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   run is WorkflowTriggersOps.ActionAsync<
     WorkflowTrigger,
     void,
@@ -132,6 +136,7 @@ interface WorkflowTriggers {
   /**
    * Get the trigger schema as JSON.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @get
   @action("schemas/json")
   getSchemaJson is WorkflowTriggersOps.ActionSync<
