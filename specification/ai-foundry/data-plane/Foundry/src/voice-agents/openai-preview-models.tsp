@@ -736,3 +736,23 @@ using Azure.AI.Projects;
   "x-ms-foundry-meta",
   VoiceAgentRequiredPreview
 );
+
+// TEMPORARY WORKAROUND: @typespec/openapi3 1.18.0 emits these models twice under different visibility contexts when
+// they are reachable only through the unreferenced VoiceAgentLiveClientEvent union, which fails with
+// duplicate-type-name. Restore all lifecycle visibilities on the upstream Create-only properties so the models are not
+// visibility-transformed. Remove these augments once the openapi3 emitter fix is available.
+// Issue already fixed in 1.19.0
+@@visibility(
+  OpenAI.LiveMCPToolInputParam.authorization,
+  Lifecycle.Read,
+  Lifecycle.Update,
+  Lifecycle.Delete,
+  Lifecycle.Query
+);
+@@visibility(
+  OpenAI.LiveMCPToolInputParam.headers,
+  Lifecycle.Read,
+  Lifecycle.Update,
+  Lifecycle.Delete,
+  Lifecycle.Query
+);
