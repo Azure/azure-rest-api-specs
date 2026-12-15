@@ -208,10 +208,28 @@ namespace Microsoft.Migrate {
 // Avoid stuttering MigrateRunbookExecutionPatchStatus when safe-flattening RunbookExecutionPatch.properties.
 @@clientName(RunbookExecutionPatch.properties, "StatusProperties", "csharp");
 
-// Fix typo in TaskProperties.displayName doc comment.
+// Fix C# XML doc comments for inaccurate or stale spec summaries.
 @@clientDoc(
   TaskProperties.displayName,
   "Task Display Name",
+  DocumentationMode.replace,
+  "csharp"
+);
+@@clientDoc(
+  Strategy.Retire,
+  "Retire: Decommissioning applications that are no longer needed.",
+  DocumentationMode.replace,
+  "csharp"
+);
+@@clientDoc(
+  GenerateWavePlanRequest,
+  "Request body for generating a wave plan.",
+  DocumentationMode.replace,
+  "csharp"
+);
+@@clientDoc(
+  GenerateWavePlanResponse,
+  "Response payload for generating a wave plan.",
   DocumentationMode.replace,
   "csharp"
 );
