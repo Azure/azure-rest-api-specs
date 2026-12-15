@@ -132,7 +132,6 @@ model ModelDeploymentStatus {
   @doc("Latest status message. Explains why the latest create or update failed, and whether the previous configuration is still serving.")
   message?: string;
 
-  #suppress "@azure-tools/typespec-client-generator-core/csharp-no-url-suffix" "Name kept for backward compatibility"
   @doc("Inference endpoint URL, once ready.")
   endpointUrl?: url;
 
@@ -339,13 +338,13 @@ union ModelKind {
 
 @doc("The model served by a deployment. `kind` selects the model type.")
 @discriminator("kind")
-model Model {
+model DeploymentModel {
   @doc("The model type.")
   kind: ModelKind;
 }
 
 @doc("Reference to a model from the Foundry Local catalog.")
-model CatalogModel extends Model {
+model CatalogModel extends DeploymentModel {
   kind: ModelKind.Catalog;
 
   @doc("Asset ID of a Foundry Local catalog model, including an exact version. 'latest' is not supported.")
@@ -398,7 +397,7 @@ model AzureMlCustomModelSource extends CustomModelSource {
 }
 
 @doc("A custom model.")
-model CustomModel extends Model {
+model CustomModel extends DeploymentModel {
   kind: ModelKind.Custom;
 
   @doc("Inference task, such as chat-completion or automatic-speech-recognition.")
@@ -433,7 +432,7 @@ union MaasFormat {
 }
 
 @doc("A Models-as-a-Service (MaaS) deployment that inference requests are forwarded to. If set, `runtime` must be `Maas` and `compute` must be `Cpu`.")
-model MaasModel extends Model {
+model MaasModel extends DeploymentModel {
   kind: ModelKind.Maas;
 
   @doc("API format.")
@@ -478,7 +477,7 @@ model ModelDeploymentProperties {
   provisioningState?: ProvisioningState;
 
   @doc("The model to serve. Can be changed after creation, but not to or from a `Maas` model.")
-  `model`: Model;
+  `model`: DeploymentModel;
 
   @doc("Compute type. Derived from the model for catalog and registered models. Cannot be set after creation, but can change when the model changes.")
   @visibility(Lifecycle.Read, Lifecycle.Create)
@@ -511,7 +510,7 @@ model ModelDeploymentProperties {
   @identifiers(#[])
   tolerations?: Toleration[];
 
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Kubernetes node selector labels are user-defined and free-form (any cluster admin can introduce new node labels). The cluster, not ARM, owns the schema for these keys. Pending review at ARM modeling office hours pre-GA."
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Kubernetes node selector labels are free-form keys defined by each cluster administrator; the cluster, not ARM, owns their schema."
   @doc("Node labels that replicas must be scheduled on.")
   nodeSelector?: Record<string>;
 
@@ -538,9 +537,7 @@ model ModelDeployment is TrackedResource<ModelDeploymentProperties> {
 
 @doc("Update to a model deployment.")
 model ModelDeploymentUpdate {
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Standard ARM resource tags are modeled as Record<string>."
-  @doc("Resource tags.")
-  tags?: Record<string>;
+  ...Foundations.ArmTagsProperty;
 
   @doc("Properties to update.")
   properties?: ModelDeploymentUpdateProperties;
@@ -549,7 +546,7 @@ model ModelDeploymentUpdate {
 @doc("Updatable properties of a model deployment.")
 model ModelDeploymentUpdateProperties {
   @doc("The model to serve. Cannot be changed to or from a `Maas` model.")
-  `model`?: Model;
+  `model`?: DeploymentModel;
 
   @doc("Human-readable deployment name.")
   @maxLength(256)
@@ -570,7 +567,7 @@ model ModelDeploymentUpdateProperties {
   @identifiers(#[])
   tolerations?: Toleration[];
 
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Kubernetes node selector labels are user-defined and free-form. Pending review at ARM modeling office hours pre-GA."
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Kubernetes node selector labels are free-form keys defined by each cluster administrator; the cluster, not ARM, owns their schema."
   @doc("Node labels that replicas must be scheduled on.")
   nodeSelector?: Record<string>;
 

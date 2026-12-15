@@ -914,7 +914,7 @@
       ],
       "allOf": [
         {
-          "$ref": "#/definitions/Model"
+          "$ref": "#/definitions/DeploymentModel"
         }
       ],
       "x-ms-discriminator-value": "Catalog"
@@ -963,7 +963,7 @@
       ],
       "allOf": [
         {
-          "$ref": "#/definitions/Model"
+          "$ref": "#/definitions/DeploymentModel"
         }
       ],
       "x-ms-discriminator-value": "Custom"
@@ -999,6 +999,20 @@
           }
         ]
       }
+    },
+    "DeploymentModel": {
+      "type": "object",
+      "description": "The model served by a deployment. `kind` selects the model type.",
+      "properties": {
+        "kind": {
+          "$ref": "#/definitions/ModelKind",
+          "description": "The model type."
+        }
+      },
+      "discriminator": "kind",
+      "required": [
+        "kind"
+      ]
     },
     "EndpointConfig": {
       "type": "object",
@@ -1138,7 +1152,7 @@
       ],
       "allOf": [
         {
-          "$ref": "#/definitions/Model"
+          "$ref": "#/definitions/DeploymentModel"
         }
       ],
       "x-ms-discriminator-value": "Maas"
@@ -1168,20 +1182,6 @@
       "required": [
         "name",
         "capacity"
-      ]
-    },
-    "Model": {
-      "type": "object",
-      "description": "The model served by a deployment. `kind` selects the model type.",
-      "properties": {
-        "kind": {
-          "$ref": "#/definitions/ModelKind",
-          "description": "The model type."
-        }
-      },
-      "discriminator": "kind",
-      "required": [
-        "kind"
       ]
     },
     "ModelDeployment": {
@@ -1386,7 +1386,7 @@
           "readOnly": true
         },
         "model": {
-          "$ref": "#/definitions/Model",
+          "$ref": "#/definitions/DeploymentModel",
           "description": "The model to serve. Can be changed after creation, but not to or from a `Maas` model."
         },
         "compute": {
@@ -1550,7 +1550,7 @@
       "description": "Updatable properties of a model deployment.",
       "properties": {
         "model": {
-          "$ref": "#/definitions/Model",
+          "$ref": "#/definitions/DeploymentModel",
           "description": "The model to serve. Cannot be changed to or from a `Maas` model."
         },
         "displayName": {

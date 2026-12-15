@@ -5,6 +5,7 @@ import "@azure-tools/typespec-azure-resource-manager";
 
 import "./modelDeployment.tsp";
 import "./modelsService.tsp";
+import "./client.tsp";
 
 using TypeSpec.Http;
 using TypeSpec.Rest;
