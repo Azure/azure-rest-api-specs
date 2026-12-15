@@ -720,6 +720,7 @@ model StorageSyncServiceUpdateProperties {
   /**
    * Use Identity authorization when customer have finished setup RBAC permissions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   useIdentity?: boolean;
 }
 
@@ -2281,6 +2282,7 @@ model ServerEndpointUpdateProperties {
   /**
    * Policy for enabling follow-the-sun business models: link local cache to cloud behavior to pre-populate before local access.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   localCacheMode?: LocalCacheMode = LocalCacheMode.UpdateLocallyCachedFiles;
 }
 
@@ -2576,6 +2578,7 @@ model RegisteredServerUpdateProperties {
   /**
    * Apply server with newly discovered ApplicationId if available.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   identity?: boolean;
 
   /**

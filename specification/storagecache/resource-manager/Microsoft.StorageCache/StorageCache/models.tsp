@@ -1473,12 +1473,14 @@ model KeyVaultKeyReference {
   /**
    * The URL referencing a key encryption key in key vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-client-generator-core/csharp-no-url-suffix" "Name kept for backward compatibility"
   keyUrl: string;
 
   /**
    * Describes a resource Id to source key vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   sourceVault: KeyVaultKeyReferenceSourceVault;
 }
 
@@ -1898,6 +1900,7 @@ model AutoExportJobUpdateProperties {
   /**
    * The administrative status of the auto export job. Possible values: 'Enable', 'Disable'. Passing in a value of 'Disable' will disable the current active auto export job. By default it is set to 'Enable'.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   adminStatus?: AutoExportJobAdminStatus;
 }
 
@@ -2064,6 +2067,7 @@ model ImportJobUpdateProperties {
   /**
    * The administrative status of the import job. Possible values: 'Active', 'Cancel'. Passing in a value of 'Cancel' will cancel the current active import job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   adminStatus?: ImportJobAdminStatus;
 }
 
@@ -2605,6 +2609,7 @@ model RebalanceJobUpdateProperties {
   /**
    * The administrative status of the rebalance job. Passing in a value of 'Cancel' will cancel the current active rebalance job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   adminStatus?: RebalanceJobAdminStatus;
 }
 
@@ -3362,6 +3367,7 @@ model CacheNetworkSettings {
   /**
    * The IPv4 maximum transmission unit configured for the subnet.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxValue(1500)
   @minValue(576)
   mtu?: int32 = 1500;
@@ -3385,6 +3391,7 @@ model CacheNetworkSettings {
   /**
    * NTP server IP Address or FQDN for the cache to use. The default is time.windows.com.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   ntpServer?: string = "time.windows.com";
 }
 
@@ -3500,6 +3507,7 @@ model CacheActiveDirectorySettings {
   /**
    * Primary DNS IP address used to resolve the Active Directory domain controller's fully qualified domain name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   primaryDnsIpAddress: string;
 
   /**
@@ -3510,16 +3518,19 @@ model CacheActiveDirectorySettings {
   /**
    * The fully qualified domain name of the Active Directory domain controller.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   domainName: string;
 
   /**
    * The Active Directory domain's NetBIOS name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   domainNetBiosName: string;
 
   /**
    * The NetBIOS name to assign to the HPC Cache when it joins the Active Directory domain as a server. Length must 1-15 characters from the class [-0-9a-zA-Z].
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @pattern("^[-0-9a-zA-Z]{1,15}$")
   cacheNetBiosName: string;
 
@@ -3542,6 +3553,7 @@ model CacheActiveDirectorySettingsCredentials {
   /**
    * Username of the Active Directory domain administrator. This value is stored encrypted and not returned on response.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   username: string;
 
   /**
@@ -3565,6 +3577,7 @@ model CacheUsernameDownloadSettings {
   /**
    * This setting determines how the cache gets username and group names for clients.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   usernameSource?: UsernameSource = UsernameSource.None;
 
   /**
@@ -3593,16 +3606,19 @@ model CacheUsernameDownloadSettings {
   /**
    * Whether or not the LDAP connection should be encrypted.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   encryptLdapConnection?: boolean = false;
 
   /**
    * Determines if the certificates must be validated by a certificate authority. When true, caCertificateURI must be provided.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   requireValidCertificate?: boolean = false;
 
   /**
    * Determines if the certificate should be automatically downloaded. This applies to 'caCertificateURI' only if 'requireValidCertificate' is true.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   autoDownloadCertificate?: boolean = false;
 
   /**

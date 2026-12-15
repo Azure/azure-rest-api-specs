@@ -1997,6 +1997,7 @@ model HypervSiteUpdate {
   /**
    * The updatable properties of the HypervSite.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties?: HypervSiteUpdateProperties;
 }
 
@@ -2035,6 +2036,7 @@ model HypervSiteUpdateProperties {
   /**
    * The status of the last operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   provisioningState?: ProvisioningState;
 }
 
@@ -3825,6 +3827,7 @@ model HypervMachineUpdate {
   /**
    * The updatable properties of the HypervMachine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties?: HypervMachineUpdateProperties;
 }
 
@@ -4119,6 +4122,7 @@ model ImportSiteUpdate {
   /**
    * The updatable properties of the ImportSite.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties?: ImportSiteUpdateProperties;
 }
 
@@ -4134,6 +4138,7 @@ model ImportSiteUpdateProperties {
   /**
    * The status of the last operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   provisioningState?: ProvisioningState;
 }
 
@@ -4645,6 +4650,7 @@ model MasterSiteUpdate {
   /**
    * The updatable properties of the MasterSite.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties?: MasterSiteUpdateProperties;
 }
 
@@ -4755,6 +4761,7 @@ model SqlSiteUpdate {
   /**
    * The updatable properties of the SqlSite.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties?: SqlSiteUpdateProperties;
 }
 
@@ -5645,6 +5652,7 @@ model SqlServerV2Update {
   /**
    * The updatable properties of the SqlServerV2.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties?: SqlServerV2UpdateProperties;
 }
 
@@ -5798,6 +5806,7 @@ model SqlServerV2UpdateProperties {
   /**
    * The status of the last operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   provisioningState?: ProvisioningState;
 }
 
@@ -5858,6 +5867,7 @@ model WebAppSiteUpdate {
   /**
    * The updatable properties of the WebAppSite.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties?: WebAppSiteUpdateProperties;
 }
 
@@ -6329,6 +6339,7 @@ model IisWebApplicationsUpdate {
   /**
    * The updatable properties of the IisWebApplications.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties?: IisWebApplicationsUpdateProperties;
 }
 
@@ -7131,6 +7142,7 @@ model ServerSiteResourceUpdate {
   /**
    * The updatable properties of the ServerSiteResource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties?: ServerSiteResourceUpdateProperties;
 }
 
@@ -7581,6 +7593,7 @@ model ServerUpdate {
   /**
    * The updatable properties of the Server.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties?: ServerUpdateProperties;
 }
 
@@ -7665,6 +7678,7 @@ model ServerUpdateProperties {
   /**
    * Provisioning state of the server resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   provisioningState?: ProvisioningState;
 }
 
@@ -7696,6 +7710,7 @@ model VmwareSiteUpdate {
   /**
    * The updatable properties of the VmwareSite.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties?: VmwareSiteUpdateProperties;
 }
 
@@ -7734,6 +7749,7 @@ model VmwareSiteUpdateProperties {
   /**
    * The status of the last operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   provisioningState?: ProvisioningState;
 }
 
@@ -8347,6 +8363,7 @@ model MachineResourceUpdate {
   /**
    * The updatable properties of the MachineResource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties?: MachineResourceUpdateProperties;
 }
 

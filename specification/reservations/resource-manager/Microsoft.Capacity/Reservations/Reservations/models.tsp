@@ -1441,6 +1441,7 @@ model PurchaseRequestProperties {
   /**
    * Setting this to true will automatically purchase a new reservation on the expiration date time.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   renew?: boolean = false;
 
   /**
@@ -2161,11 +2162,13 @@ model PatchProperties {
   /**
    * Display name of the reservation
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name?: string;
 
   /**
    * Setting this to true will automatically purchase a new reservation on the expiration date time.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   renew?: boolean = false;
 
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "For backward compatibility"

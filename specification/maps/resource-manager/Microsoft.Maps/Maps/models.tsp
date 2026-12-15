@@ -99,6 +99,7 @@ model Sku {
   /**
    * The name of the SKU, in standard format (such as G2).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: Name;
 
   /**
@@ -132,6 +133,7 @@ model MapsAccountProperties {
   /**
    * Allows toggle functionality on Azure Policy to disable Azure Maps local authentication support. This will disable Shared Keys and Shared Access Signature Token authentication from any usage.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   disableLocalAuth?: boolean = false;
 
   /**
@@ -442,6 +444,7 @@ model CreatorProperties {
   /**
    * The storage units to be allocated. Integer values from 1 to 100, inclusive.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxValue(100)
   @minValue(1)
   storageUnits: int32;

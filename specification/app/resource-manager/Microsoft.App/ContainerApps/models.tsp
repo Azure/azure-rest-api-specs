@@ -3087,6 +3087,7 @@ model WorkloadProfile {
   /**
    * Whether to use a FIPS-enabled OS. Supported only for dedicated workload profiles.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @removed(Versions.v2026_01_01)
   @added(Versions.v2026_03_02_preview)
   @removed(Versions.v2026_07_01)
@@ -3975,11 +3976,13 @@ model JobConfiguration {
   /**
    * Trigger type of the job
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   triggerType: TriggerType = TriggerType.Manual;
 
   /**
    * Maximum number of seconds a replica is allowed to run.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   replicaTimeout: int32;
 
   /**
@@ -4042,6 +4045,7 @@ model JobConfigurationScheduleTriggerConfig {
   /**
    * Cron formatted repeating schedule ("* * * * *") of a Cron Job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   cronExpression: string;
 
   /**
@@ -4082,11 +4086,13 @@ model JobScale {
   /**
    * Minimum number of job executions that are created for a trigger, default 0
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   minExecutions?: int32 = 0;
 
   /**
    * Maximum number of job executions that are created for a trigger, default 100.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   maxExecutions?: int32 = 100;
 
   /**
@@ -4305,6 +4311,7 @@ model JobPatchPropertiesProperties {
   /**
    * Resource ID of environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @visibility(Lifecycle.Read, Lifecycle.Create, Lifecycle.Update)
   environmentId?: string;
 
@@ -4321,11 +4328,13 @@ model JobPatchPropertiesProperties {
   /**
    * Outbound IP Addresses of a container apps job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   outboundIpAddresses?: string[];
 
   /**
    * The endpoint of the eventstream of the container apps job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   eventStreamEndpoint?: string;
 }
 
@@ -7132,6 +7141,7 @@ model Configuration {
    * ActiveRevisionsMode controls how active revisions are handled for the Container app:
    * <list><item>Multiple: multiple revisions can be active.</item><item>Single: Only one revision can be active at a time. Revision weights can not be used in this mode. If no value if provided, this is the default.</item></list>
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   activeRevisionsMode?: ActiveRevisionsMode = ActiveRevisionsMode.Single;
 
   /**
@@ -7231,6 +7241,7 @@ model Ingress {
   /**
    * Bool indicating if app exposes an external http endpoint
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   external?: boolean = false;
 
   /**
@@ -7246,6 +7257,7 @@ model Ingress {
   /**
    * Ingress transport protocol
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   transport?: IngressTransportMethod = IngressTransportMethod.auto;
 
   /**
@@ -7263,6 +7275,7 @@ model Ingress {
   /**
    * Bool indicating if HTTP connections to is allowed. If set to false HTTP connections are automatically redirected to HTTPS connections
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   allowInsecure?: boolean = false;
 
   /**
@@ -7318,6 +7331,7 @@ model TrafficWeight {
   /**
    * Indicates that the traffic weight belongs to a latest stable revision
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   latestRevision?: boolean = false;
 
   /**
@@ -7388,6 +7402,7 @@ model CorsPolicy {
   /**
    * Specifies the content for the access-control-allow-origins header
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   allowedOrigins: string[];
 
   /**
@@ -7443,6 +7458,7 @@ model Dapr {
   /**
    * Boolean indicating if the Dapr side car is enabled
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enabled?: boolean = false;
 
   /**
@@ -7453,6 +7469,7 @@ model Dapr {
   /**
    * Tells Dapr which protocol your application is using. Valid options are http and grpc. Default is http
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   appProtocol?: AppProtocol = AppProtocol.http;
 
   /**
@@ -7618,6 +7635,7 @@ model Service {
   /**
    * Dev ContainerApp service type
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   type: string;
 }
 
@@ -7633,6 +7651,7 @@ model IdentitySettings {
   /**
    * Use to select the lifecycle stages of a Container App during which the Managed Identity should be available.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   lifecycle?: IdentitySettingsLifeCycle = "All";
 }
 
@@ -7812,6 +7831,7 @@ model Scale {
   /**
    * Optional. Maximum number of container replicas. Defaults to 10 if not set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   maxReplicas?: int32 = 10;
 
   /**
@@ -8898,6 +8918,7 @@ model JavaComponentProperties {
   /**
    * Type of the Java Component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   componentType: JavaComponentType;
 
   /**

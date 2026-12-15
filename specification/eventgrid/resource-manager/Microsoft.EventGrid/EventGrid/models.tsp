@@ -2571,6 +2571,7 @@ model PartnerUpdateDestinationInfo {
   /**
    * Type of the endpoint for the partner destination
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   endpointType: PartnerEndpointType = PartnerEndpointType.WebHook;
 }
 
@@ -2852,6 +2853,7 @@ model ResourceSku {
   /**
    * The Sku name of the resource. The possible values are: Basic or Premium.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name?: Sku = Sku.Basic;
 }
 
@@ -2932,6 +2934,7 @@ model DomainUpdateParameterProperties {
    * This determines if traffic is allowed over public network. By default it is enabled.
    * You can further restrict to specific IPs by configuring <seealso cref="P:Microsoft.Azure.Events.ResourceProvider.Common.Contracts.DomainUpdateParameterProperties.InboundIpRules" />
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publicNetworkAccess?: PublicNetworkAccess = PublicNetworkAccess.Enabled;
 
   /**
@@ -3170,11 +3173,13 @@ model EventSubscriptionIdentity {
   /**
    * The type of managed identity used. Can be either 'SystemAssigned' or 'UserAssigned'.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   type?: EventSubscriptionIdentityType;
 
   /**
    * The user identity associated with the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   userAssignedIdentity?: string;
 
   /**
@@ -3190,6 +3195,7 @@ model FederatedIdentityCredentialInfo {
   /**
    * The Multi-Tenant Microsoft Entra ID Application where the Federated Identity Credential (FIC) is associated with.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/no-format" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @format("uuid")
   federatedClientId: string;
@@ -3203,6 +3209,7 @@ model DeadLetterDestination {
   /**
    * Type of the endpoint for the dead letter destination
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   endpointType: DeadLetterEndPointType;
 }
 
@@ -3278,6 +3285,7 @@ model EventSubscriptionDestination {
   /**
    * Type of the endpoint for the event subscription destination.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   endpointType: EndpointType;
 }
 
@@ -3434,33 +3442,39 @@ model EventSubscriptionFilter {
    * The format of this depends on the publisher of the events.
    * Wildcard characters are not supported in this path.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   subjectBeginsWith?: string;
 
   /**
    * An optional string to filter events for an event subscription based on a resource path suffix.
    * Wildcard characters are not supported in this path.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   subjectEndsWith?: string;
 
   /**
    * A list of applicable event types that need to be part of the event subscription. If it is desired to subscribe to all default event types, set the IncludedEventTypes to null.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   includedEventTypes?: string[];
 
   /**
    * Specifies if the SubjectBeginsWith and SubjectEndsWith properties of the filter
    * should be compared in a case sensitive manner.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   isSubjectCaseSensitive?: boolean = false;
 
   /**
    * Allows advanced filters to be evaluated against an array of values instead of expecting a singular value.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enableAdvancedFilteringOnArrays?: boolean;
 
   /**
    * An array of advanced filters that are used for filtering event subscriptions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @identifiers(#[])
   advancedFilters?: AdvancedFilter[];
 }
@@ -3489,11 +3503,13 @@ model RetryPolicy {
   /**
    * Maximum number of delivery retry attempts for events.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   maxDeliveryAttempts?: int32 = 30;
 
   /**
    * Time To Live (in minutes) for events.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   eventTimeToLiveInMinutes?: int32 = 1440;
 }
 
@@ -3521,17 +3537,20 @@ model EventSubscriptionUpdateParameters {
   /**
    * List of user defined labels.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   labels?: string[];
 
   /**
    * Information about the expiration time for the event subscription.
    */
   // FIXME: (utcDateTime) Please double check that this is the correct type for your scenario.
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   expirationTimeUtc?: utcDateTime;
 
   /**
    * The event delivery schema for the event subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   eventDeliverySchema?: EventDeliverySchema;
 
   /**
@@ -3924,11 +3943,13 @@ model WebhookAuthenticationSettings {
   /**
    * The identity configuration required for authenticating a custom webhook.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   identity: CustomWebhookAuthenticationManagedIdentity;
 
   /**
    * The URL endpoint where the Event Grid service sends authenticated webhook requests using the specified managed identity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-client-generator-core/csharp-no-url-suffix" "Name kept for backward compatibility"
   endpointUrl: url;
 
@@ -3941,11 +3962,13 @@ model WebhookAuthenticationSettings {
   /**
    * Microsoft Entra ID Application ID or URI to get the access token that will be included as the bearer token in delivery requests.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   azureActiveDirectoryApplicationIdOrUri: string;
 
   /**
    * Microsoft Entra ID Tenant ID to get the access token that will be included as the bearer token in delivery requests.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   azureActiveDirectoryTenantId: string;
 }
 
@@ -3956,6 +3979,7 @@ model CustomWebhookAuthenticationManagedIdentity {
   /**
    * The type of managed identity used. Can be either 'SystemAssigned' or 'UserAssigned'.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   type: CustomWebhookAuthenticationManagedIdentityType;
 
   /**
@@ -4358,6 +4382,7 @@ model PartnerConfigurationUpdateParameterProperties {
   /**
    * The default time used to validate the maximum expiration time for each authorized partners in days. Allowed values ar between 1 and 365 days.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   defaultMaximumExpirationTimeInDays?: int32;
 }
 
@@ -4499,6 +4524,7 @@ model PartnerNamespaceUpdateParameterProperties {
    * This determines if traffic is allowed over public network. By default it is enabled.
    * You can further restrict to specific IPs by configuring <seealso cref="P:Microsoft.Azure.Events.ResourceProvider.Common.Contracts.PartnerNamespaceUpdateParameterProperties.InboundIpRules" />
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publicNetworkAccess?: PublicNetworkAccess = PublicNetworkAccess.Enabled;
 
   /**
@@ -5181,6 +5207,7 @@ model TopicUpdateParameterProperties {
    * This determines if traffic is allowed over public network. By default it is enabled.
    * You can further restrict to specific IPs by configuring <seealso cref="P:Microsoft.Azure.Events.ResourceProvider.Common.Contracts.TopicUpdateParameterProperties.InboundIpRules" />
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publicNetworkAccess?: PublicNetworkAccess = PublicNetworkAccess.Enabled;
 
   /**

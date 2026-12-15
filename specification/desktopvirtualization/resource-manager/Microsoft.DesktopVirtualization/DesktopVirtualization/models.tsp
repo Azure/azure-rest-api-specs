@@ -1719,6 +1719,7 @@ model DiskInfoProperties {
   /**
    * The disk type used by virtual machine in hostpool session host.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @removed(Versions.vLatestPreview)
   type: VirtualMachineDiskType;
 
@@ -2945,6 +2946,7 @@ model ScalingSchedule {
    * The desired scaling method to be used to scale the hosts in the assigned host pool.
    * @Introduced in 2024-11-01-preview
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Versions.vLatestPreview)
   scalingMethod?: ScalingMethodType = ScalingMethodType.PowerManage;
 
@@ -3089,6 +3091,7 @@ model Time {
   /**
    * The hour.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxValue(23)
   @minValue(0)
   hour: int32;
@@ -3096,6 +3099,7 @@ model Time {
   /**
    * The minute.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxValue(59)
   @minValue(0)
   minute: int32;
@@ -3436,16 +3440,19 @@ model ApplicationPatchProperties {
   /**
    * Specifies the package family name for MSIX applications
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   msixPackageFamilyName?: string;
 
   /**
    * Specifies the package application Id for MSIX applications
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   msixPackageApplicationId?: string;
 
   /**
    * Resource Type of Application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   applicationType?: RemoteApplicationType;
 
   /**

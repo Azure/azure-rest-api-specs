@@ -1304,6 +1304,7 @@ model PurchaseRequestProperties {
   /**
    * Setting this to true will automatically purchase a new benefit on the expiration date time.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   renew?: boolean = false;
 
   /**
@@ -1425,6 +1426,7 @@ model SavingsPlanUpdateRequestProperties {
   /**
    * Setting this to true will automatically purchase a new benefit on the expiration date time.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   renew?: boolean = false;
 
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -2509,6 +2511,7 @@ model MaccPatchRequestProperties {
   /**
    * Setting this to true means multi-entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   allowContributors?: boolean = false;
 
   /**
@@ -3234,11 +3237,13 @@ model ConditionalCreditPatchRequestProperties {
   /**
    * Whether this conditional credit allows contributor billing accounts
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   allowContributors?: EnablementMode;
 
   /**
    * Updated milestones list (only applicable for primary conditional credits)
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   milestones?: ConditionalCreditMilestone[];
 }
 

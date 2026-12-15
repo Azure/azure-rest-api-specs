@@ -129,11 +129,13 @@ model RetentionPolicy {
   /**
    * a value indicating whether the retention policy is enabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enabled: boolean;
 
   /**
    * the number of days for the retention in days. A value of 0 will retain the events indefinitely.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minValue(0)
   days: int32;
 }
@@ -253,6 +255,7 @@ model ActionGroupPatch {
   /**
    * Indicates whether this action group is enabled. If an action group is not enabled, then none of its actions will be activated.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enabled?: boolean = true;
 }
 

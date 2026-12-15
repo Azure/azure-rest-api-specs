@@ -111,6 +111,7 @@ model WebBotAuthSettings {
   @doc("Controls whether Web Bot Authentication is enabled for the workspace.")
   status?: EnablementStatus;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The signing key used for Web Bot Authentication. If omitted, the service defaults to Microsoft.")
   signingKey?: WebBotAuthSigningKey = WebBotAuthSigningKey.Microsoft;
 
