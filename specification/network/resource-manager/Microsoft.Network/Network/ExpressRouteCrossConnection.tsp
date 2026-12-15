@@ -17,6 +17,7 @@ namespace Microsoft.Network;
 /**
  * ExpressRouteCrossConnection resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.expressRoute)
 model ExpressRouteCrossConnection
   is ResourceInstance<ExpressRouteCrossConnectionProperties> {

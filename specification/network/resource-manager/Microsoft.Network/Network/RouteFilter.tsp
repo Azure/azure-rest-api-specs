@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * Route Filter Resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.expressRoute)
 model RouteFilter
   is TrackedResourceWithSettableIdOptionalLocationInstance<RouteFilterPropertiesFormat> {
