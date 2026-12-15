@@ -16,6 +16,26 @@ using LiftrBase.Storage;
   "DellFileSystemProperties",
   "csharp"
 );
+@@clientName(
+  Dell.Storage.LatestLinkedSaaSResponse,
+  "DellFileSystemLatestLinkedSaasResult",
+  "csharp"
+);
+@@clientName(
+  Dell.Storage.LatestLinkedSaaSResponse.saaSResourceId,
+  "SaasResourceId",
+  "csharp"
+);
+@@clientName(
+  Dell.Storage.LatestLinkedSaaSResponse.isHiddenSaaS,
+  "IsHiddenSaas",
+  "csharp"
+);
+@@clientName(
+  Dell.Storage.FileSystems.latestLinkedSaaS,
+  "GetLatestLinkedSaas",
+  "csharp"
+);
 @@clientName(Capacity, "DellFileSystemCapacity", "csharp");
 @@clientName(
   EncryptionIdentityProperties,
