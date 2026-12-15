@@ -80,7 +80,7 @@ model ManagedComputeCapacityListParameters {
    * Optional managed compute capacity reservation ARM resource ID. When provided, returns only the free
    * capacity held by that reservation, for its accelerator type and scope. Cannot be combined
    * with `deploymentId` or `location`; `acceleratorType`, if set, must match the reservation, and
-   * `offer` must be empty or match its SKU. Conflicting filters return `400 InvalidCapacityFilter`;
+   * `offer` must match its SKU name. Conflicting filters return `400 InvalidCapacityFilter`;
    * a missing reservation returns `404 ReservationNotFound`. A `Requested` reservation holds no
    * accelerators and returns zero availability. In reservation-filtered results,
    * `availableAccelerators` and `totalAvailableAccelerators` count accelerators (GPUs), while each
