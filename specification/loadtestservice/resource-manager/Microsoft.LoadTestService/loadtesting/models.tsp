@@ -210,6 +210,7 @@ model MaxMonthlyVirtualUserHoursResourceProperties {
   provisioningState?: ResourceState;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published MaxMonthlyVirtualUserHoursResource resource does not expose the standard ARM LIST operation."
 @parentResource(LoadTestResource)
 @doc("Max monthly virtual usage hours resource.")
 @added(APIVersions.v2024_12_01_preview)

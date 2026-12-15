@@ -15,6 +15,7 @@ namespace Microsoft.Network;
 /**
  * Rule Collection Group resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published FirewallPolicyRuleCollectionGroupDraft resource does not expose the standard ARM LIST operation."
 @featureFile(Features.firewallPolicy)
 @singleton("default")
 @parentResource(FirewallPolicyRuleCollectionGroup)

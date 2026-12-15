@@ -13,6 +13,7 @@ namespace Microsoft.Support;
 /**
  * Object that represents FileWorkspaceDetails resource
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published FileWorkspaceDetails resource does not expose the standard ARM LIST operation."
 model FileWorkspaceDetails
   is Azure.ResourceManager.ProxyResource<FileWorkspaceDetailsProperties> {
   ...ResourceNameParameter<

@@ -15,6 +15,7 @@ namespace Microsoft.Authorization;
 /**
  * The policy assignment.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published PolicyAssignment resource does not expose the standard ARM LIST operation."
 model PolicyAssignment
   is Azure.ResourceManager.ExtensionResource<PolicyAssignmentProperties> {
   ...ResourceNameParameter<

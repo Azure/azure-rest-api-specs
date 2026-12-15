@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * Response for ApplicationGatewayAvailableSslOptions API service call.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ApplicationGatewayAvailableSslOptions resource does not expose the standard ARM LIST operation."
 @featureFile(Features.applicationGateway)
 @singleton("default")
 @subscriptionResource

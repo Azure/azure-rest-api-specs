@@ -14,6 +14,7 @@ namespace Microsoft.Automation;
 /**
  * Definition of the module type.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published Module resource does not expose the standard ARM LIST operation."
 @parentResource(AutomationAccount)
 model Module is Azure.ResourceManager.TrackedResource<ModuleProperties> {
   ...ResourceNameParameter<

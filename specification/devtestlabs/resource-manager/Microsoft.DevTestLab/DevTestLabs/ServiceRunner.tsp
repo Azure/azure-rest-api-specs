@@ -13,6 +13,7 @@ namespace Microsoft.DevTestLab;
 /**
  * A container for a managed identity to execute DevTest lab services.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ServiceRunner resource does not expose the standard ARM LIST operation."
 @parentResource(Lab)
 model ServiceRunner is Azure.ResourceManager.ProxyResource<never, false> {
   ...ResourceNameParameter<

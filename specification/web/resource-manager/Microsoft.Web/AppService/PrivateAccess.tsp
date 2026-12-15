@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * Description of the parameters of Private Access for a Web Site.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published PrivateAccess resource does not expose the standard ARM LIST operation."
 @singleton("virtualNetworks")
 @parentResource(Site)
 model PrivateAccess

@@ -13,6 +13,7 @@ namespace Microsoft.DevTestLab;
 /**
  * A cost item.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published LabCost resource does not expose the standard ARM LIST operation."
 @parentResource(Lab)
 model LabCost is Azure.ResourceManager.ProxyResource<LabCostProperties, false> {
   ...ResourceNameParameter<

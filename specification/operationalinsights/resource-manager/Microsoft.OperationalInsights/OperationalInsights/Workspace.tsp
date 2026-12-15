@@ -15,6 +15,7 @@ namespace Microsoft.OperationalInsights;
 /**
  * The top level Workspace resource container.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published Workspace resource does not expose the standard ARM LIST operation."
 model Workspace is Azure.ResourceManager.TrackedResource<WorkspaceProperties> {
   ...ResourceNameParameter<
     Resource = Workspace,

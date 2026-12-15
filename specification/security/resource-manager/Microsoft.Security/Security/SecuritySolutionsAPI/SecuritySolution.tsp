@@ -14,6 +14,7 @@ using Common;
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 namespace SecuritySolutionsAPI;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SecuritySolution resource does not expose the standard ARM LIST operation."
 @parentResource(ArmLocationResource)
 model SecuritySolution
   is Azure.ResourceManager.ProxyResource<SecuritySolutionProperties> {

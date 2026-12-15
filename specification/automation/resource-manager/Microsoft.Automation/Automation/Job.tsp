@@ -14,6 +14,7 @@ namespace Microsoft.Automation;
 /**
  * Definition of the job.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published Job resource does not expose the standard ARM LIST operation."
 @parentResource(AutomationAccount)
 model Job is Azure.ResourceManager.ProxyResource<JobProperties> {
   ...ResourceNameParameter<

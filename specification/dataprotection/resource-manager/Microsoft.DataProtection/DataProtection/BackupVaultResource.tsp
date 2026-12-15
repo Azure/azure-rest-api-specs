@@ -14,6 +14,7 @@ namespace Microsoft.DataProtection;
 /**
  * Backup Vault Resource
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published BackupVaultResource resource does not expose the standard ARM LIST operation."
 model BackupVaultResource is Azure.ResourceManager.TrackedResource<
   BackupVault,
   false

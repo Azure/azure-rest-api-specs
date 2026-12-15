@@ -12,6 +12,7 @@ namespace Microsoft.RecoveryServices;
 /**
  * Defines workload agnostic properties for a job.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published JobResource resource does not expose the standard ARM LIST operation."
 @parentResource(VaultResource)
 model JobResource is ProxyResource<Job> {
   ...ResourceNameParameter<

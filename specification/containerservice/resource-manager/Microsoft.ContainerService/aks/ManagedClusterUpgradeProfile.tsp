@@ -18,6 +18,7 @@ namespace Microsoft.ContainerService;
 /**
  * The list of available upgrades for compute pools.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ManagedClusterUpgradeProfile resource does not expose the standard ARM LIST operation."
 @singleton("default")
 @parentResource(ManagedCluster)
 model ManagedClusterUpgradeProfile is Azure.ResourceManager.ProxyResource<

@@ -13,6 +13,7 @@ namespace Microsoft.Search;
 /**
  * Describes an Azure AI Search service and its current state.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SearchService resource does not expose the standard ARM LIST operation."
 model SearchService
   is Azure.ResourceManager.TrackedResource<SearchServiceProperties> {
   ...ResourceNameParameter<

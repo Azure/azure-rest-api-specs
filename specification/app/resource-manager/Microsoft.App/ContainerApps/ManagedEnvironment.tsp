@@ -15,6 +15,7 @@ namespace Microsoft.App;
 /**
  * An environment for hosting container apps
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ManagedEnvironment resource does not expose the standard ARM LIST operation."
 model ManagedEnvironment
   is Azure.ResourceManager.TrackedResource<ManagedEnvironmentProperties> {
   ...ResourceNameParameter<

@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * Premier add-on.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published PremierAddOn resource does not expose the standard ARM LIST operation."
 @parentResource(Site)
 model PremierAddOn
   is Azure.ResourceManager.TrackedResource<PremierAddOnProperties> {

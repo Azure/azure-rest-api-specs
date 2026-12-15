@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * Hybrid Connection contract. This is used to configure a Hybrid Connection.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published HybridConnection resource does not expose the standard ARM LIST operation."
 @parentResource(AppServicePlan)
 model HybridConnection
   is Azure.ResourceManager.ProxyResource<HybridConnectionProperties> {

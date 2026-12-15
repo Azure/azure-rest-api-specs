@@ -1764,6 +1764,7 @@ model DeletedVaultProperties {
 /**
  * DeletedVault information as returned by the resource provider.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DeletedVault resource does not expose the standard ARM LIST operation."
 @added(Versions.v2025_08_01)
 @parentResource(ArmLocationResource<"Subscription">)
 model DeletedVault

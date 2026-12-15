@@ -15,6 +15,7 @@ namespace Microsoft.Network;
 /**
  * FirewallPolicy Resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published FirewallPolicyDraft resource does not expose the standard ARM LIST operation."
 @featureFile(Features.firewallPolicy)
 @singleton("default")
 @parentResource(FirewallPolicy)

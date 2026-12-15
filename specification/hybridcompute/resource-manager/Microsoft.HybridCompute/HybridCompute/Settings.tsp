@@ -11,6 +11,7 @@ using TypeSpec.OpenAPI;
 
 namespace Microsoft.HybridCompute;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published Settings resource does not expose the standard ARM LIST operation."
 model Settings is Azure.ResourceManager.ProxyResource<SettingsProperties> {
   ...ResourceNameParameter<
     Resource = Settings,

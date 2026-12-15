@@ -13,6 +13,7 @@ namespace Microsoft.ApiManagement;
 /**
  * Deleted API Management Service information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DeletedServiceContract resource does not expose the standard ARM LIST operation."
 @subscriptionResource
 @parentResource(SubscriptionLocationResource)
 model DeletedServiceContract

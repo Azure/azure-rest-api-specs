@@ -13,6 +13,7 @@ namespace Microsoft.Devices;
 /**
  * The description of the provisioning service.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ProvisioningServiceDescription resource does not expose the standard ARM LIST operation."
 #suppress "@azure-tools/typespec-azure-core/no-private-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @Azure.ResourceManager.Private.armResourceInternal(IotDpsPropertiesDescription)

@@ -13,6 +13,7 @@ namespace Microsoft.RecoveryServices;
 /**
  * Vault setting.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published VaultSetting resource does not expose the standard ARM LIST operation."
 @parentResource(Vault)
 model VaultSetting
   is Azure.ResourceManager.ProxyResource<VaultSettingProperties> {

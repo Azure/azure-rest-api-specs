@@ -12,6 +12,7 @@ namespace Microsoft.RecoveryServices;
 /**
  * Base class for backup policy. Workload-specific backup policies are derived from this class.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ProtectionPolicyResource resource does not expose the standard ARM LIST operation."
 @parentResource(VaultResource)
 model ProtectionPolicyResource is ProxyResource<ProtectionPolicy> {
   ...ResourceNameParameter<
