@@ -8,6 +8,8 @@ namespace Azure.AI.Projects;
 
 alias DataGenerationJobsOptionalPreviewHeader = WithConditionalFoundryPreviewHeader<FoundryFeaturesOptInKeys.data_generation_jobs_v1_preview>;
 
+#suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
+#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "OpenAI-based operations are definitionally non-standard"
 @tag("DataGenerationJobs")
 interface DataGenerationJobs {
   /**
@@ -15,7 +17,6 @@ interface DataGenerationJobs {
    * Returns effective generation settings and preserves `type: conversations` for
    * conversation jobs. Reading an existing job does not require preview opt-in.
    */
-  #suppress "@azure-tools/typespec-foundry-core/use-job-templates" "Back compat: Existing job operation; adopting the job templates would change its contract."
   @summary("Get a data generation job")
   @route("data_generation_jobs/{jobId}")
   @get
@@ -24,7 +25,6 @@ interface DataGenerationJobs {
       ...DataGenerationJobsOptionalPreviewHeader;
 
       /** The ID of the job. */
-      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @path jobId: string;
     },
     JobStatusResponse<DataGenerationJob>
@@ -35,7 +35,6 @@ interface DataGenerationJobs {
    * Each trace job includes its effective settings. Conversation jobs preserve
    * `type: conversations`. Listing existing jobs does not require preview opt-in.
    */
-  #suppress "@azure-tools/typespec-foundry-core/use-job-templates" "Back compat: Existing job operation; adopting the job templates would change its contract."
   @summary("List data generation jobs")
   @route("data_generation_jobs")
   @get
@@ -66,7 +65,6 @@ interface DataGenerationJobs {
    * Create, get, and list responses preserve `type: conversations`.
    * The response includes the effective generation settings.
    */
-  #suppress "@azure-tools/typespec-foundry-core/use-job-templates" "Back compat: Existing job operation; adopting the job templates would change its contract."
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "LRO polling is handled by the client via Operation-Location"
   @summary("Create a data generation job")
   @route("data_generation_jobs")
@@ -86,7 +84,6 @@ interface DataGenerationJobs {
   /**
    * Cancels the specified data generation job if it is still in progress.
    */
-  #suppress "@azure-tools/typespec-foundry-core/use-job-templates" "Back compat: Existing job operation; adopting the job templates would change its contract."
   @summary("Cancel a data generation job")
   @route("data_generation_jobs/{jobId}:cancel")
   @post
@@ -95,7 +92,6 @@ interface DataGenerationJobs {
       ...DataGenerationJobsOptionalPreviewHeader;
 
       /** The ID of the job to cancel. */
-      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @path jobId: string;
     },
     OkResponse & DataGenerationJob
@@ -104,7 +100,6 @@ interface DataGenerationJobs {
   /**
    * Removes the specified data generation job and its associated output.
    */
-  #suppress "@azure-tools/typespec-foundry-core/use-job-templates" "Back compat: Existing job operation; adopting the job templates would change its contract."
   @summary("Delete a data generation job")
   @route("data_generation_jobs/{jobId}")
   @delete
@@ -113,7 +108,6 @@ interface DataGenerationJobs {
       ...DataGenerationJobsOptionalPreviewHeader;
 
       /** The ID of the job to delete. */
-      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @path jobId: string;
     },
     NoContentResponse

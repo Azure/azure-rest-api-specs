@@ -32,7 +32,6 @@ model StateStore {
   id: string;
 
   /** The wire object type. */
-  #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: The existing AgentServer storage wire contract returns object type markers."
   object: "state_store";
 
   /** Caller-chosen logical name. */
@@ -96,7 +95,6 @@ model DeletedStateStore {
   id?: string;
 
   /** The wire object type. */
-  #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: The existing AgentServer storage wire contract returns object type markers."
   object: "state_store";
 
   /** The logical state-store name. */
@@ -112,7 +110,6 @@ model StateStoreItem {
   id: string;
 
   /** The wire object type. */
-  #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: The existing AgentServer storage wire contract returns object type markers."
   object: "state_store.item";
 
   /** The logical item key. */
@@ -163,7 +160,6 @@ model StateStoreItemRef {
   id: string;
 
   /** The wire object type. */
-  #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: The existing AgentServer storage wire contract returns object type markers."
   object: "state_store.item";
 
   /** The logical item key. */
@@ -187,7 +183,6 @@ model DeletedStateStoreItem {
   id?: string;
 
   /** The wire object type. */
-  #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: The existing AgentServer storage wire contract returns object type markers."
   object: "state_store.item";
 
   /** The logical item key. */
@@ -203,7 +198,6 @@ model StateStoreItemKey {
   id: string;
 
   /** The wire object type. */
-  #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: The existing AgentServer storage wire contract returns object type markers."
   object: "state_store.item";
 
   /** The logical item key. */
@@ -238,7 +232,6 @@ union ListRequestOrder {
 /** A page of state stores. */
 model ListResponseStateStore {
   /** The wire object type. */
-  #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: The existing AgentServer storage wire contract returns object type markers."
   object: "list";
 
   /** The state stores in this page. */
@@ -260,7 +253,6 @@ model ListResponseStateStore {
 /** A page of state-store item keys. */
 model ListResponseStateStoreItemKey {
   /** The wire object type. */
-  #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: The existing AgentServer storage wire contract returns object type markers."
   object: "list";
 
   /** The state-store item keys in this page. */

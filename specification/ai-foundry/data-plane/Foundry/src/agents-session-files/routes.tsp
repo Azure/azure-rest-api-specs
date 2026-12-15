@@ -16,6 +16,7 @@ namespace Azure.AI.Projects;
  * Sessions are scoped to agent endpoints (not individual versions), allowing
  * the endpoint to evolve the backing agent version independently of the session lifecycle.
  */
+#suppress "@azure-tools/typespec-azure-core/use-standard-operations" ""
 @tag("Agent Session Files")
 interface AgentSessionFiles {
   /**
@@ -51,7 +52,6 @@ interface AgentSessionFiles {
    * Returns files and directories at the specified path in the session sandbox.
    * The response includes only the immediate children of the target directory and defaults to the session home directory when no path is supplied.
    */
-  #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
   @summary("List session files")
   @get
   @list

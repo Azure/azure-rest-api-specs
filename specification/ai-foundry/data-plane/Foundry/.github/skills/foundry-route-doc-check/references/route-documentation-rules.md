@@ -383,8 +383,7 @@ more specific, customer-facing documentation.
 ## FDOC-007 — Remove Documentation Suppressions
 
 **Requirement:** Do not keep suppressions for
-`@azure-tools/typespec-foundry-core/documentation-required`, or for its upstream form
-`@azure-tools/typespec-azure-core/documentation-required`, in scoped route files.
+`@azure-tools/typespec-azure-core/documentation-required` in scoped route files.
 When the skill encounters a suppression for missing documentation, it must
 remove the suppression and add the missing TSDoc documentation instead.
 

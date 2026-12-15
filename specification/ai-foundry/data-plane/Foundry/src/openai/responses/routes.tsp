@@ -9,10 +9,11 @@ namespace Azure.AI.Projects;
 /** Optional response header containing the session ID for hosted agent requests. */
 alias AgentSessionIdResponseHeader = {
   /** Session ID for this request. Only present for hosted agent responses. Returns the provided session ID or an auto-generated one if not provided in the request. */
-  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @header("x-agent-session-id") agentSessionId?: string;
 };
 
+#suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
+#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "OpenAI-based operations are definitionally non-standard"
 @route("openai/v1/responses")
 @tag("Responses")
 interface Responses {
@@ -170,7 +171,6 @@ interface Responses {
   /**
    * Compacts a conversation into a response object suitable for long-running and zero-data-retention scenarios.
    */
-  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing operation name; renaming it would change generated SDK method names."
   @summary("Compact a conversation")
   @post
   @operationId("Compactconversation")

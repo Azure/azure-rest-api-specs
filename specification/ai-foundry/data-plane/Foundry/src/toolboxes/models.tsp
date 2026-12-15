@@ -23,7 +23,6 @@ model ToolConfig {
    * Additional text indexed for tool_search. Supplements the native tool description
    * to improve discoverability. Does not alter `tools/list` output.
    */
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @maxLength(1000)
   additional_search_text?: string;
 }
@@ -91,7 +90,6 @@ alias ToolboxSearchPreviewToolType = "toolbox_search_preview";
 /**
  * Supported tool types for tools stored in a toolbox.
  */
-#suppress "@azure-tools/typespec-foundry-core/extensible-output-union" "Back compat: Existing closed union; adding a string variant would change generated SDK types."
 union ToolboxToolType {
   code_interpreter: ToolboxCodeInterpreterToolType,
   file_search: ToolboxFileSearchToolType,
@@ -131,7 +129,6 @@ model ToolboxTool {
  * A code interpreter tool stored in a toolbox.
  */
 model CodeInterpreterToolboxTool extends ToolboxTool {
-  #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
   type: ToolboxCodeInterpreterToolType;
   ...ToolFields<OpenAI.CodeInterpreterTool>;
 }
@@ -140,7 +137,6 @@ model CodeInterpreterToolboxTool extends ToolboxTool {
  * A file search tool stored in a toolbox.
  */
 model FileSearchToolboxTool extends ToolboxTool {
-  #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
   type: ToolboxFileSearchToolType;
   ...WithFieldsOptional<ToolFields<OpenAI.FileSearchTool>, "vector_store_ids">;
 }
@@ -149,7 +145,6 @@ model FileSearchToolboxTool extends ToolboxTool {
  * A web search tool stored in a toolbox.
  */
 model WebSearchToolboxTool extends ToolboxTool {
-  #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
   type: ToolboxWebSearchToolType;
   ...ToolFields<OpenAI.WebSearchTool>;
 }
@@ -226,7 +221,6 @@ model ShellToolboxTool extends ToolboxTool {
   /**
    * The type of the tool. Always `shell`.
    */
-  #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
   type: ToolboxShellToolType;
 
   ...OmitProperties<ToolFields<OpenAI.FunctionShellToolParam>, "environment">;
@@ -275,7 +269,6 @@ model MCPToolboxRequestHeaderBinding {
  * An MCP tool stored in a toolbox.
  */
 model MCPToolboxTool extends ToolboxTool {
-  #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
   type: ToolboxMCPToolType;
   ...ToolFields<OpenAI.MCPTool>;
 
@@ -289,7 +282,6 @@ model MCPToolboxTool extends ToolboxTool {
  * An Azure AI Search tool stored in a toolbox.
  */
 model AzureAISearchToolboxTool extends ToolboxTool {
-  #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
   type: ToolboxAzureAISearchToolType;
   ...ToolFields<AzureAISearchTool>;
 }
@@ -298,7 +290,6 @@ model AzureAISearchToolboxTool extends ToolboxTool {
  * An OpenAPI tool stored in a toolbox.
  */
 model OpenApiToolboxTool extends ToolboxTool {
-  #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
   type: ToolboxOpenApiToolType;
   ...ToolFields<OpenApiTool>;
 }
@@ -307,7 +298,6 @@ model OpenApiToolboxTool extends ToolboxTool {
  * An A2A tool stored in a toolbox.
  */
 model A2AToolboxTool extends ToolboxTool {
-  #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
   type: ToolboxA2AToolType;
   ...ToolFields<A2ATool>;
 }
@@ -317,7 +307,6 @@ model A2AToolboxTool extends ToolboxTool {
  */
 @extension("x-ms-foundry-meta", PreviewTool)
 model A2APreviewToolboxTool extends ToolboxTool {
-  #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
   type: ToolboxA2APreviewToolType;
   ...ToolFields<A2APreviewTool>;
 }
@@ -331,7 +320,6 @@ model A2APreviewToolboxTool extends ToolboxTool {
 #deprecated "This legacy Browser Automation tool is deprecated and is no longer available. Please use the latest Browser Automation tool instead. See https://aka.ms/bat/docs."
 @extension("x-ms-foundry-meta", PreviewTool)
 model BrowserAutomationPreviewToolboxTool extends ToolboxTool {
-  #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
   type: ToolboxBrowserAutomationPreviewToolType;
   #suppress "deprecated" "Intentional reuse of the legacy model for backward compatibility."
   ...ToolFields<BrowserAutomationPreviewTool>;
@@ -341,7 +329,6 @@ model BrowserAutomationPreviewToolboxTool extends ToolboxTool {
  * A browser automation tool stored in a toolbox.
  */
 model BrowserAutomationToolboxTool extends ToolboxTool {
-  #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
   @doc("Identifies a browser automation tool in the toolbox.")
   type: ToolboxBrowserAutomationToolType;
 
@@ -353,7 +340,6 @@ model BrowserAutomationToolboxTool extends ToolboxTool {
  */
 @extension("x-ms-foundry-meta", PreviewTool)
 model ReminderPreviewToolboxTool extends ToolboxTool {
-  #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
   type: ToolboxReminderPreviewToolType;
 }
 
@@ -362,7 +348,6 @@ model ReminderPreviewToolboxTool extends ToolboxTool {
  */
 @extension("x-ms-foundry-meta", PreviewTool)
 model WorkIQPreviewToolboxTool extends ToolboxTool {
-  #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
   type: ToolboxWorkIQPreviewToolType;
   ...ToolFields<WorkIQPreviewTool>;
 }
@@ -372,7 +357,6 @@ model WorkIQPreviewToolboxTool extends ToolboxTool {
  */
 @extension("x-ms-foundry-meta", PreviewTool)
 model FabricIQPreviewToolboxTool extends ToolboxTool {
-  #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
   type: ToolboxFabricIQPreviewToolType;
   ...ToolFields<FabricIQPreviewTool>;
 }
@@ -382,7 +366,6 @@ model FabricIQPreviewToolboxTool extends ToolboxTool {
  */
 @extension("x-ms-foundry-meta", PreviewTool)
 model WebIQPreviewToolboxTool extends ToolboxTool {
-  #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
   type: ToolboxWebIQPreviewToolType;
   ...ToolFields<WebIQPreviewTool>;
 }
@@ -395,7 +378,6 @@ model ToolboxSearchPreviewToolboxTool extends ToolboxTool {
   /**
    * The type of the tool. Always `toolbox_search_preview`.
    */
-  #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
   type: ToolboxSearchPreviewToolType;
 }
 
@@ -406,7 +388,6 @@ model ToolSearchToolboxTool extends ToolboxTool {
   /**
    * The type of the tool. Always `toolbox_search`.
    */
-  #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Modeling predates this rule; reference the union member when this model is next revised."
   type: ToolboxSearchToolType;
 }
 @doc("Policy configuration for a toolbox, including content safety and other governance settings.")
@@ -445,7 +426,6 @@ model ToolboxObject {
   @doc("The unique identifier of the toolbox.")
   id: string;
 
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The name of the toolbox.")
   @maxLength(256)
   name: string;
@@ -467,7 +447,6 @@ model ToolboxVersionObject {
   @doc("The unique identifier of the toolbox version.")
   id: string;
 
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The name of the toolbox.")
   @maxLength(256)
   name: string;
@@ -475,12 +454,10 @@ model ToolboxVersionObject {
   @doc("The version identifier of the toolbox. Toolbox versions are immutable and every update creates a new version.")
   version: string;
 
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("A human-readable description of the toolbox.")
   @maxLength(512)
   description?: string;
 
-  #suppress "@azure-tools/typespec-foundry-core/use-foundry-timestamp" "Back compat: Existing date-time wire format; changing it to Unix seconds would break clients."
   @doc("The Unix timestamp (seconds) when the toolbox version was created.")
   @encode("unixTimestamp", int32)
   created_at: utcDateTime;
@@ -496,13 +473,11 @@ model ToolboxVersionObject {
 }
 
 alias CreateToolboxVersionRequest = {
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The name of the toolbox. If the toolbox does not exist, it will be created.")
   @path
   @maxLength(256)
   name: string;
 
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("A human-readable description of the toolbox.")
   @maxLength(512)
   description?: string;

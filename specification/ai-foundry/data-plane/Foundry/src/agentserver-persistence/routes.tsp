@@ -89,7 +89,6 @@ namespace Azure.AI.Projects {
     ...AgentServerTaskIfMatchHeader;
 
     /** Force deletion of a non-terminal task and release any active lease. Defaults to false. */
-    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @query force?: boolean = false;
   };
 
@@ -124,21 +123,19 @@ namespace Azure.AI.Projects {
     @query after?: string;
 
     /** Maximum number of records to return. Default 20, maximum 100. */
-    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @query limit?: int32 = 20;
 
     /** Sort order. */
-    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @query order?: AgentServerTaskListOrder = AgentServerTaskListOrder.descent;
 
     /** When true, omit attachment values from returned task records. */
-    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @query omit_attachment_values?: boolean = false;
   };
 
   @tag("AgentServer Task Storage")
   interface AgentServerTaskStorage {
     /** Creates a durable task record. */
+    #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "internal SDK storage protocol"
     @summary("Create a task")
     @operationId("createAgentServerTask")
     @post
@@ -152,6 +149,7 @@ namespace Azure.AI.Projects {
     >;
 
     /** Retrieves a durable task record by id. */
+    #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "internal SDK storage protocol"
     @summary("Get a task")
     @operationId("getAgentServerTask")
     @get
@@ -165,6 +163,7 @@ namespace Azure.AI.Projects {
     >;
 
     /** Patches a durable task record, including status, payload, tags, attachments, and lease operations. */
+    #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "internal SDK storage protocol"
     @summary("Patch a task")
     @operationId("patchAgentServerTask")
     @patch
@@ -178,6 +177,7 @@ namespace Azure.AI.Projects {
     >;
 
     /** Deletes a durable task record. */
+    #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "internal SDK storage protocol"
     @summary("Delete a task")
     @operationId("deleteAgentServerTask")
     @delete
@@ -191,7 +191,7 @@ namespace Azure.AI.Projects {
     >;
 
     /** Lists durable task records that match the supplied filters. */
-    #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
+    #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "internal SDK storage protocol"
     @summary("List tasks")
     @operationId("listAgentServerTasks")
     @get

@@ -42836,7 +42836,7 @@
           },
           "inject": {
             "type": "boolean",
-            "description": "When `true`, the credential is also set on a matching request that carries no placeholder or handle. When\n`false`, it replaces only this rule's placeholder or handle. If omitted, the service defaults to `false`.",
+            "description": "When `true`, the credential is also set on a matching request that carries no placeholder or handle. When\n`false`, it replaces only this rule's placeholder or handle.",
             "default": false
           }
         },
@@ -42852,7 +42852,7 @@
         "properties": {
           "name": {
             "type": "string",
-            "description": "The header name. If omitted, the service defaults to `Authorization`. Hop-by-hop, framing, `Host`, and `Proxy-Authorization` are not allowed.",
+            "description": "The header name. Defaults to `Authorization`. Hop-by-hop, framing, `Host`, and `Proxy-Authorization` are not allowed.",
             "default": "Authorization"
           },
           "type": {
@@ -107176,18 +107176,18 @@
         "properties": {
           "read_cursor": {
             "$ref": "#/components/schemas/SessionFineTuning.FineTuningCompletionCursor",
-            "description": "Last received event ID; reads return events strictly after this position. If omitted, the service defaults to \"0-0\".",
+            "description": "Last received event ID; reads return events strictly after this position.",
             "default": "0-0"
           },
           "processed_cursor": {
             "$ref": "#/components/schemas/SessionFineTuning.FineTuningCompletionCursor",
-            "description": "Contiguous handled prefix, no greater than read_cursor. ACK trims entries\nstrictly below this position, not the entry at this position.\nIf omitted, the service defaults to \"0-0\".",
+            "description": "Contiguous handled prefix, no greater than read_cursor. ACK trims entries\nstrictly below this position, not the entry at this position.",
             "default": "0-0"
           },
           "wait_seconds": {
             "$ref": "#/components/schemas/integer",
             "minimum": 0,
-            "description": "Observation wait in seconds. Zero applies ACK only and returns HTTP 204.\nPositive waits are capped by the server at 30 seconds, including setup\nand streaming; the request accepts larger nonnegative integer values.\nIf omitted, the service defaults to 30.",
+            "description": "Observation wait in seconds. Zero applies ACK only and returns HTTP 204.\nPositive waits are capped by the server at 30 seconds, including setup\nand streaming; the request accepts larger nonnegative integer values.",
             "default": 30
           }
         },
@@ -107267,7 +107267,7 @@
             "format": "int32",
             "minimum": 0,
             "maximum": 128,
-            "description": "Experimental decode-time head capture: 0 disables, 1..128 requests top-K.\nMust be between 0 and 128.\nRequires temperature=1, top_p=1, top_k=-1 and no response_format.\nUnsupported with text-only input."
+            "description": "Experimental decode-time head capture: 0 disables, 1..128 requests top-K.\nRequires temperature=1, top_p=1, top_k=-1 and no response_format.\nUnsupported with text-only input."
           },
           "max_tokens": {
             "type": "integer",
@@ -107789,7 +107789,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 256,
-            "description": "Nonempty identifier without whitespace, unique across the supplied history. Up to 256 characters."
+            "description": "Nonempty identifier without whitespace, unique across the supplied history."
           },
           "type": {
             "type": "string",
@@ -107823,7 +107823,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 256,
-            "description": "Identifier of the function call that produced this result. Up to 256 characters."
+            "description": "Identifier of the function call that produced this result."
           },
           "content": {
             "type": "string",
@@ -107858,7 +107858,7 @@
           },
           "loss_fn": {
             "$ref": "#/components/schemas/SessionFineTuning.FineTuningTextOnlyLossFn",
-            "description": "Supported reference loss function. If omitted, the service defaults to importance_sampling.",
+            "description": "Supported reference loss function. Defaults to importance_sampling on the service.",
             "default": "importance_sampling"
           },
           "loss_fn_config": {

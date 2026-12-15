@@ -186,7 +186,6 @@ model Checkpoint {
   checkpoint_type: CheckpointType;
 
   /** Timestamp when the checkpoint was saved, or null if saving has not completed. */
-  #suppress "@azure-tools/typespec-foundry-core/use-foundry-timestamp" "Back compat: This SDK-only Python compatibility model preserves the tested ISO 8601 datetime field; changing its encoding would change the SDK contract."
   @visibility(Lifecycle.Read)
   time?: utcDateTime | null;
 
@@ -601,7 +600,6 @@ model SessionSummary {
   corrupted: boolean;
 
   /** Timestamp of the most recent request made against this session. */
-  #suppress "@azure-tools/typespec-foundry-core/use-foundry-timestamp" "Back compat: This SDK-only Python compatibility model preserves the tested ISO 8601 datetime field; changing its encoding would change the SDK contract."
   @visibility(Lifecycle.Read)
   last_request_time: utcDateTime;
 }

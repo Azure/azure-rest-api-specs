@@ -160,17 +160,14 @@ model GitHubIssueRoutineTrigger extends RoutineTrigger {
   @doc("The trigger type.")
   type: RoutineTriggerType.github_issue;
 
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The workspace connection identifier that resolves the GitHub configuration for the trigger.")
   @maxLength(256)
   connection_id: string;
 
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The GitHub owner or organization that scopes which issues can fire the trigger.")
   @maxLength(128)
   owner: string;
 
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The GitHub repository filter that scopes which issues can fire the trigger.")
   @maxLength(128)
   repository: string;
@@ -185,12 +182,10 @@ model CustomRoutineTrigger extends RoutineTrigger {
   @doc("The trigger type.")
   type: RoutineTriggerType.custom;
 
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The external provider that emits the custom event.")
   @maxLength(128)
   provider: string;
 
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The provider-specific event name that fires the routine.")
   @maxLength(256)
   event_name?: string;
@@ -208,12 +203,10 @@ model RoutineAction {
 }
 
 alias InvokeAgentRoutineActionFields = {
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The project-scoped agent name for routine dispatch.")
   @maxLength(256)
   agent_name?: string;
 
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("Legacy endpoint-scoped agent identifier for routine dispatch.")
   @maxLength(256)
   agent_endpoint_id?: string;
@@ -230,7 +223,6 @@ model InvokeAgentResponsesApiRoutineAction extends RoutineAction {
 
   ...InvokeAgentRoutineActionFields;
 
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("An optional existing conversation identifier to continue during the downstream dispatch.")
   @maxLength(256)
   conversation?: string;
@@ -244,7 +236,6 @@ model InvokeAgentInvocationsApiRoutineAction extends RoutineAction {
 
   ...InvokeAgentRoutineActionFields;
 
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("An optional existing hosted-agent session identifier to continue during the downstream dispatch.")
   @maxLength(256)
   session_id?: string;
@@ -253,12 +244,10 @@ model InvokeAgentInvocationsApiRoutineAction extends RoutineAction {
 @doc("A routine definition returned by the service.")
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 model Routine {
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The routine name.")
   @maxLength(128)
   name?: string;
 
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("A human-readable description of the routine.")
   @maxLength(1024)
   description?: string;
@@ -282,7 +271,6 @@ model Routine {
 @doc("Optional authorization configuration for a routine dispatch.")
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 model RoutineAuthorization {
-  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("The identity used when dispatching the routine. Defaults to agent when omitted; set to creator only when the customer opts in to creator identity dispatch.")
   identity?: RoutineDispatchIdentity = RoutineDispatchIdentity.agent;
 }
@@ -291,7 +279,6 @@ model RoutineAuthorization {
 @doc("The request body used to create or update a routine.")
 @extension("x-ms-foundry-meta", RoutineRequiredPreviews)
 model RoutineCreateOrUpdateRequest {
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("A human-readable description of the routine.")
   @maxLength(1024)
   description?: string;
@@ -435,7 +422,6 @@ model RoutineRun {
 
 @doc("Parameters for creating or updating a routine.")
 model CreateOrUpdateRoutineParameters {
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The unique name of the routine.")
   @path
   @maxLength(128)
@@ -446,7 +432,6 @@ model CreateOrUpdateRoutineParameters {
 
 @doc("Parameters for retrieving a routine.")
 model GetRoutineParameters {
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The unique name of the routine.")
   @path
   @maxLength(128)
@@ -455,7 +440,6 @@ model GetRoutineParameters {
 
 @doc("Parameters for enabling a routine.")
 model EnableRoutineParameters {
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The unique name of the routine.")
   @path
   @maxLength(128)
@@ -464,7 +448,6 @@ model EnableRoutineParameters {
 
 @doc("Parameters for disabling a routine.")
 model DisableRoutineParameters {
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The unique name of the routine.")
   @path
   @maxLength(128)
@@ -486,7 +469,6 @@ model ListRoutinesParameters {
 
 @doc("Parameters for deleting a routine.")
 model DeleteRoutineParameters {
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The unique name of the routine.")
   @path
   @maxLength(128)
@@ -495,7 +477,6 @@ model DeleteRoutineParameters {
 
 @doc("Parameters for listing runs for a routine.")
 model ListRoutineRunsParameters {
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The unique name of the routine.")
   @path
   @maxLength(128)
@@ -518,7 +499,6 @@ model ListRoutineRunsParameters {
 
 @doc("Parameters for dispatching a routine asynchronously.")
 model DispatchRoutineAsyncParameters {
-  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The unique name of the routine.")
   @path
   @maxLength(128)

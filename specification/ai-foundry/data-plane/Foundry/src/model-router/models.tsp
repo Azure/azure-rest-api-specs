@@ -92,10 +92,10 @@ model RankRoutingConfiguration {
   @minItems(1)
   models: string[];
 
-  /** The routing objective. If omitted, the service defaults to `balanced`. */
+  /** The routing objective. If omitted, `balanced` is used. */
   mode?: ModelRouterMode = ModelRouterMode.balanced;
 
-  /** The maximum number of ranked candidates to return, from 1 to 3. If omitted, the service defaults to 1. */
+  /** The maximum number of ranked candidates to return. */
   @minValue(1)
   @maxValue(3)
   max_candidate?: int32 = 1;
@@ -103,7 +103,6 @@ model RankRoutingConfiguration {
   /**
    * When true, excludes models without confirmed support for the tools, structured output, or
    * input modalities that the request requires. Set to false to allow models whose support is not confirmed.
-   * If omitted, the service defaults to true.
    */
   require_parameters?: boolean = true;
 

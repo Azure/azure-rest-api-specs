@@ -224,7 +224,7 @@ model CredentialDestination {
 
   @doc("""
     When `true`, the credential is also set on a matching request that carries no placeholder or handle. When
-    `false`, it replaces only this rule's placeholder or handle. If omitted, the service defaults to `false`.
+    `false`, it replaces only this rule's placeholder or handle.
     """)
   inject?: boolean = false;
 }
@@ -278,7 +278,7 @@ union CredentialHeaderType {
   }
 )
 model CredentialHeader {
-  @doc("The header name. If omitted, the service defaults to `Authorization`. Hop-by-hop, framing, `Host`, and `Proxy-Authorization` are not allowed.")
+  @doc("The header name. Defaults to `Authorization`. Hop-by-hop, framing, `Host`, and `Proxy-Authorization` are not allowed.")
   name?: string = "Authorization";
 
   @doc("How the credential is written into the header. Defaults to `bearer` on `Authorization` and `raw` otherwise.")

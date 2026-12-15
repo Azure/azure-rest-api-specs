@@ -9,7 +9,6 @@ using Azure.Core;
 namespace Azure.AI.ProjectsInternal {
   using Azure.AI.Projects;
 
-  #suppress "@azure-tools/typespec-foundry-core/extensible-output-union" "Back compat: Existing closed union; adding a string variant would change generated SDK types."
   @friendlyName("AgentContainerOperationStatus")
   @doc("Status of the container operation for a specific version of an agent.")
   @extension(
@@ -21,19 +20,15 @@ namespace Azure.AI.ProjectsInternal {
     }
   )
   union AgentContainerOperationStatus {
-    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("The container operation is not started.")
     NotStarted: "NotStarted",
 
-    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("The container operation is in progress.")
     InProgress: "InProgress",
 
-    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("The container operation has succeeded.")
     Succeeded: "Succeeded",
 
-    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("The container operation has failed.")
     Failed: "Failed",
   }
@@ -51,35 +46,27 @@ namespace Azure.AI.ProjectsInternal {
   union AgentContainerStatus {
     string,
 
-    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("The container is starting.")
     Starting: "Starting",
 
-    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("The container is running.")
     Running: "Running",
 
-    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("The container is stopping.")
     Stopping: "Stopping",
 
-    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("The container is stopped.")
     Stopped: "Stopped",
 
-    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("The container has failed.")
     Failed: "Failed",
 
-    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("The container is deleting.")
     Deleting: "Deleting",
 
-    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("The container is deleted.")
     Deleted: "Deleted",
 
-    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     @doc("The container is updating.")
     Updating: "Updating",
   }
@@ -146,7 +133,6 @@ namespace Azure.AI.ProjectsInternal {
     }
   )
   model AgentContainerObject {
-    #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: Existing object property; removing it would break clients."
     @doc("The object type, which is always 'agent.container'.")
     @visibility(Lifecycle.Read)
     object: AgentObjectType.agentContainer;
@@ -171,12 +157,10 @@ namespace Azure.AI.ProjectsInternal {
     @visibility(Lifecycle.Read)
     error_message?: string;
 
-    #suppress "@azure-tools/typespec-foundry-core/use-foundry-timestamp" "Back compat: Existing date-time wire format; changing it to Unix seconds would break clients."
     @doc("The creation time of the container.")
     @visibility(Lifecycle.Read)
     created_at: utcDateTime;
 
-    #suppress "@azure-tools/typespec-foundry-core/use-foundry-timestamp" "Back compat: Existing date-time wire format; changing it to Unix seconds would break clients."
     @doc("The last update time of the container.")
     @visibility(Lifecycle.Read)
     updated_at: utcDateTime;
@@ -233,7 +217,6 @@ namespace Azure.AI.ProjectsInternal {
     @doc("The list of replicas in the container.")
     replicas: ContainerReplica[];
 
-    #suppress "@azure-tools/typespec-foundry-core/use-foundry-timestamp" "Back compat: Existing date-time wire format; changing it to Unix seconds would break clients."
     @doc("The last update time of the container.")
     updated_on: utcDateTime;
   }

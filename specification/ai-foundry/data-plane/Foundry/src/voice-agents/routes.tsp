@@ -34,6 +34,7 @@ model VoiceGeneratedAudioItem {
  * agent definition, resolves configured tools, sends the initial session configuration, and then exchanges
  * OpenAI Realtime GA JSON events with the client. Audio bytes are base64-encoded in JSON event fields.
  */
+#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "A WebSocket protocol upgrade does not match a standard resource operation template."
 @tag("Voice Agent WebSocket")
 interface VoiceAgentWebSocket {
   /**
@@ -56,7 +57,7 @@ interface VoiceAgentWebSocket {
    * 3. WebRTC compatibility (only when `transport=webrtc`): WebRTC does not support bring-your-own-model (BYOM)
    *    or hosted-agent voice agents; those requests fail with `400 Bad Request`.
    */
-  #suppress "@azure-tools/typespec-foundry-core/no-response-body" "A successful WebSocket 101 protocol switch has no HTTP entity body; messages begin as WebSocket frames after the upgrade."
+  #suppress "@azure-tools/typespec-azure-core/no-response-body" "A successful WebSocket 101 protocol switch has no HTTP entity body; messages begin as WebSocket frames after the upgrade."
   @summary("Connect to a voice agent")
   @get
   @sharedRoute
@@ -118,6 +119,7 @@ model VoiceAgentLiveWebSocketUpgradeResult {
 }
 
 /** WebSocket sessions for Live voice agents. */
+#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "A WebSocket protocol upgrade does not match a standard resource operation template."
 @tag("Voice Agent Live WebSocket")
 interface VoiceAgentLiveWebSocket {
   /**
@@ -129,7 +131,7 @@ interface VoiceAgentLiveWebSocket {
    * Credentials and private reasoning are not forwarded.
    * response.item.create and response.create are Responses-delegation-only commands.
    */
-  #suppress "@azure-tools/typespec-foundry-core/no-response-body" "The successful WebSocket 101 upgrade has no HTTP entity body."
+  #suppress "@azure-tools/typespec-azure-core/no-response-body" "The successful WebSocket 101 upgrade has no HTTP entity body."
   @summary("Connect to a GPT Live voice agent")
   @get
   @sharedRoute
@@ -166,6 +168,7 @@ interface VoiceAgentLiveWebSocket {
  * default) nothing is persisted, so these routes return `404`. The merged-recording routes additionally
  * require the session to have ended and return `409` while it is still in progress.
  */
+#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "The endpoint-scoped, read-only voice conversation projection and its nested response, item, and audio routes do not match a standard resource operation template."
 @tag("Agent Conversations")
 interface AgentEndpointConversations {
   /**
@@ -502,6 +505,7 @@ interface AgentEndpointConversations {
 }
 
 /** Read or delete stored Live conversations and captured audio; no item writes or native turn resources. */
+#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "The Live endpoint-scoped read-only conversation, item, and audio projection does not match a standard resource operation template."
 @tag("Agent Live Conversations")
 @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
 interface AgentEndpointLiveConversations {
@@ -680,6 +684,7 @@ alias TelephonyCallListTimeQueryParameters = {
   @query started_before?: FoundryTimestamp;
 };
 
+#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "This interface combines agent-contained binding and call resources, call actions, and a singleton transfer-target collection, so it does not map to one standard resource operation template."
 @tag("Agent Telephony")
 interface AgentTelephony {
   /** Creates a telephony binding for the voice agent named in the path. Creating a SIP binding requires the `VoiceAgents=V1Preview` opt-in. */
@@ -756,7 +761,6 @@ interface AgentTelephony {
       @path binding_id: TelephonyBindingId;
 
       /** The content type for the JSON Merge Patch body. */
-      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @header("Content-Type") contentType: "application/merge-patch+json";
 
       ...TelephonyIfMatchHeader;
@@ -912,7 +916,6 @@ interface AgentTelephony {
       /** The name of the voice agent that executes the call. */
       @path agent_name: string;
 
-      #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
       @doc("Customer retry key. Equivalent requests return the same job; retained keys for deleted jobs return 409 call_job_deleted, never redial.")
       @header("Idempotency-Key")
       @minLength(1)
@@ -925,7 +928,6 @@ interface AgentTelephony {
     TelephonyCallJobAcceptedResponse
   >;
 
-  #suppress "@azure-tools/typespec-foundry-core/use-job-templates" "Back compat: Existing job operation; adopting the job templates would change its contract."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.listTelephonyCallJobs; renaming it would change the client API."
   @doc("Lists current direct/Campaign jobs, excluding deleted or superseded rounds. Pages are live. Campaign cursors survive boundary deletion/cancel, not replacement/name reuse (400 invalid_cursor).")
   @summary("List outbound telephony call jobs")

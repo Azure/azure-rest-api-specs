@@ -6,7 +6,6 @@ namespace Azure.AI.Projects;
 
 alias IncludeCoordinatesTrait = {
   /** The include coordinates query parameter. */
-  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @query("includeCoordinates")
   @doc("Whether to include coordinates for visualization in the response. Defaults to false.")
   includeCoordinates?: boolean;
@@ -19,19 +18,16 @@ alias FilterQueryParamsTraits = {
   type?: InsightType;
 
   /** The eval id query parameter. */
-  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @query("evalId")
   @doc("Filter by the evaluation ID.")
   evalId?: string;
 
   /** The run id query parameter. */
-  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @query("runId")
   @doc("Filter by the evaluation run ID.")
   runId?: string;
 
   /** The agent name query parameter. */
-  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @query("agentName")
   @doc("Filter by the agent name.")
   agentName?: string;
@@ -52,18 +48,17 @@ alias InsightsGetParams = {
 interface Insights {
   /** Generates an insights report from the provided evaluation configuration. */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Insights.generateInsight; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Following pattern from rest of foundry."
   @summary("Generate insights")
   @post
   generate is FoundryDataPlanePreviewOperation<
     FoundryFeaturesOptInKeys.insights_v1_preview,
     {
       /** The repeatability request id request header. */
-      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @header("Repeatability-Request-ID")
       @doc("Unique, client-generated identifier for ensuring request idempotency. Use the same ID for retries to prevent duplicate evaluations.")
       repeatabilityRequestId?: string;
 
-      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @doc("Timestamp indicating when this request was first initiated. Used in conjunction with repeatability-request-id for idempotency control.")
       @header("Repeatability-First-Sent")
       repeatabilityFirstSent?: utcDateTime;
@@ -77,6 +72,7 @@ interface Insights {
 
   /** Retrieves the specified insight report and its results. */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Insights.getInsight; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Following pattern from rest of foundry."
   @summary("Get an insight")
   @route("/{id}")
   get is FoundryDataPlanePreviewOperation<
@@ -88,8 +84,8 @@ interface Insights {
   >;
 
   /** Returns insights in reverse chronological order, with the most recent entries first. */
-  #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Insights.listInsights; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Following pattern from rest of foundry."
   @summary("List insights")
   @list
   list is FoundryDataPlanePreviewOperation<

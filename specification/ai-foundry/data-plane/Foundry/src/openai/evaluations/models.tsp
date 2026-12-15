@@ -17,7 +17,6 @@ alias EvalObjectType = Azure.AI.ProjectsInternal.EvalObjectType;
 /** The result of deleting an evaluation. */
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 model DeleteEvalResponse {
-  #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: OpenAI-compatible wire field. Root Foundry exempts it as OpenAI-only; SDK projections that omit the /openai routes still lint it."
   @doc("The object type. Always `eval.deleted`.")
   object: EvalObjectType.evalDeleted;
 
@@ -31,7 +30,6 @@ model DeleteEvalResponse {
 /** The result of deleting an evaluation run. */
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 model DeleteEvalRunResponse {
-  #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: OpenAI-compatible wire field. Root Foundry exempts it as OpenAI-only; SDK projections that omit the /openai routes still lint it."
   @doc("The object type. Always `eval.deleted` when provided.")
   object?: "eval.deleted";
 
@@ -464,20 +462,17 @@ model TracesEvalRunDataSource extends EvalRunDataSource {
     Lookback window (in hours) applied when retrieving traces from Application Insights.
     For scheduled evaluations this is inferred from the recurrence interval.
   */
-  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   lookback_hours?: int32 = 168;
 
   /** Unix timestamp (in seconds) marking the end of the trace query window. Defaults to the current time. */
   end_time?: FoundryTimestamp;
 
   /** Sampling limit applied to traces retrieved for evaluation. */
-  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   max_traces?: int32 = 1000;
 
   /**
    * The delay to apply for ingestion when querying traces.
    */
-  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @encode(DurationKnownEncoding.seconds, int32)
   ingestion_delay_seconds?: duration = duration.fromISO("PT5M");
 }
@@ -658,7 +653,6 @@ model TargetCompletionItemGenerationParams extends ItemGenerationParams {
   type: ItemGenerationParamsType.targetCompletion;
 
   /** The maximum number of target completions to execute concurrently. The services defaults to 1 if a value is not specified by the caller, which invokes the target sequentially. */
-  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @minValue(1)
   max_concurrency?: int32 = 1;
 }
@@ -824,10 +818,12 @@ model UserConversationSimulationEvalRunDataSource extends EvalRunDataSource {
 
     /** Number of tests that errored for this criteria. */
     #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "Auto-suppressed warnings non-applicable rules during import."
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
     errored?: integer,
 
     /** Number of tests that were skipped for this criteria. */
     #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "Auto-suppressed warnings non-applicable rules during import."
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
     skipped?: integer,
   }
 );
@@ -838,6 +834,7 @@ model UserConversationSimulationEvalRunDataSource extends EvalRunDataSource {
   {
     /** Number of output items that were skipped during the evaluation. */
     #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "Auto-suppressed warnings non-applicable rules during import."
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
     skipped?: integer,
   }
 );

@@ -15,16 +15,21 @@ namespace Azure.AI.Projects;
 interface Realtime {
   /**Create a new Realtime API call over WebRTC and receive the SDP answer needed
   to complete the peer connection.*/
+  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
+  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/byos" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
+  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @route("calls")
   @post
   @summary("Create a Realtime call")
   `create-realtime-call` is OpenAIOperation<
     {
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @header
       contentType: "multipart/form-data";
 
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @multipartBody
       body: OpenAI.RealtimeCallCreateRequest;
     },
@@ -46,7 +51,10 @@ interface Realtime {
 
   /**Accept an incoming SIP call and configure the realtime session that will
   handle it.*/
+  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
+  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
+  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @route("calls/{call_id}/accept")
   @post
   @summary("Accept a Realtime call")
@@ -68,7 +76,10 @@ interface Realtime {
 
   /**End an active Realtime API call, whether it was initiated over SIP or
   WebRTC.*/
+  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
+  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
+  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @route("calls/{call_id}/hangup")
   @post
   @summary("End a Realtime call")
@@ -87,7 +98,10 @@ interface Realtime {
   >;
 
   /** Transfer an active SIP call to a new destination using the SIP REFER verb. */
+  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
+  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
+  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @route("calls/{call_id}/refer")
   @post
   @summary("Transfer a SIP call")
@@ -108,7 +122,10 @@ interface Realtime {
   >;
 
   /** Decline an incoming SIP call by returning a SIP status code to the caller. */
+  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
+  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
+  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @route("calls/{call_id}/reject")
   @post
   @summary("Decline a SIP call")
@@ -138,7 +155,10 @@ interface Realtime {
   by the client connection.
   [Learn more about authentication with client secrets over WebRTC](https://developers.openai.com/api/docs/guides/realtime-webrtc).
   Returns the created client secret and the effective session object. The client secret is a string that looks like `ek_1234`.*/
+  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
+  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
+  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @route("client_secrets")
   @post
   @summary("Create a Realtime client secret")
@@ -158,7 +178,10 @@ interface Realtime {
   a usable ephemeral API token that can be used to authenticate browser clients
   for the Realtime API.
   Returns the created Realtime session object, plus an ephemeral key.*/
+  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
+  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
+  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @route("sessions")
   @post
   @summary("Create a Realtime session")
@@ -178,7 +201,10 @@ interface Realtime {
   a usable ephemeral API token that can be used to authenticate browser clients
   for the Realtime API.
   Returns the created Realtime transcription session object, plus an ephemeral key.*/
+  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
+  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
+  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @route("transcription_sessions")
   @post
   @summary("Create a transcription session")
@@ -198,7 +224,10 @@ interface Realtime {
   TTL for each client secret.
   Returns the created client secret and the effective translation session object.
   The client secret is a string that looks like `ek_1234`.*/
+  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
+  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
+  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   @route("translations/client_secrets")
   @post
   @summary("Create a translation client secret")

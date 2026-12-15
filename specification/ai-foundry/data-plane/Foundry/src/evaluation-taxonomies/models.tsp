@@ -16,11 +16,9 @@ const EvaluationTaxonomiesRequiredPreviews = #{
 model EvaluationTaxonomy {
   ...AssetBase;
 
-  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Input configuration for the evaluation taxonomy.")
   taxonomyInput: EvaluationTaxonomyInput;
 
-  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("List of taxonomy categories.")
   taxonomyCategories?: TaxonomyCategory[];
 
@@ -57,7 +55,6 @@ model AgentTaxonomyInput extends EvaluationTaxonomyInput {
   @doc("Target configuration for the agent.")
   target: FoundryEvaluationTarget;
 
-  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("List of risk categories to evaluate against.")
   riskCategories: RiskCategory[];
 }
@@ -74,11 +71,9 @@ model TaxonomyCategory {
   @doc("Description of the taxonomy category.")
   description?: string;
 
-  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Risk category associated with this taxonomy category.")
   riskCategory: RiskCategory;
 
-  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("List of taxonomy sub categories.")
   subCategories: TaxonomySubCategory[];
 

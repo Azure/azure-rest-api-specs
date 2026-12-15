@@ -46,13 +46,12 @@ namespace Azure.AI.Projects.SessionFineTuning {
     "csharp"
   )
   model FineTuningRetrieveFuturesRequest {
-    /** Last received event ID; reads return events strictly after this position. If omitted, the service defaults to "0-0". */
+    /** Last received event ID; reads return events strictly after this position. */
     read_cursor?: FineTuningCompletionCursor = "0-0";
 
     /**
      * Contiguous handled prefix, no greater than read_cursor. ACK trims entries
      * strictly below this position, not the entry at this position.
-     * If omitted, the service defaults to "0-0".
      */
     processed_cursor?: FineTuningCompletionCursor = "0-0";
 
@@ -60,7 +59,6 @@ namespace Azure.AI.Projects.SessionFineTuning {
      * Observation wait in seconds. Zero applies ACK only and returns HTTP 204.
      * Positive waits are capped by the server at 30 seconds, including setup
      * and streaming; the request accepts larger nonnegative integer values.
-     * If omitted, the service defaults to 30.
      */
     #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "The existing request accepts nonnegative integers without a fixed bit-size maximum; positive observation waits are capped server-side."
     @minValue(0)
@@ -68,7 +66,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
   }
 
   /** Exact terminal statuses accepted by the completion notification protocol. */
-  #suppress "@azure-tools/typespec-foundry-core/no-closed-literal-union" "The completion protocol accepts only these two terminal sampling statuses."
+  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "The completion protocol accepts only these two terminal sampling statuses."
   union FineTuningCompletionStatus {
     /** The sampling result was persisted successfully. */
     completed: "completed",
@@ -194,15 +192,12 @@ namespace Azure.AI.Projects.SessionFineTuning {
     string,
 
     /** Training using globally available capacity. */
-    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     global_standard: "GlobalStandard",
 
     /** Training constrained to Foundry account's datazone. Current datazones: US, EU, AsiaPacific. */
-    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     datazone_standard: "DatazoneStandard",
 
     /** Developer-tier training, subject to service eligibility. */
-    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     developer_tier: "DeveloperTier",
   }
 
@@ -275,7 +270,6 @@ namespace Azure.AI.Projects.SessionFineTuning {
     format: FineTuningImageFormat;
 
     /** Number of model tokens expected to represent this image. */
-    #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
     @minValue(1)
     expected_tokens: int32;
   }
@@ -324,13 +318,11 @@ namespace Azure.AI.Projects.SessionFineTuning {
     learning_rate?: float64 = 1e-4;
 
     /** Adam first-moment coefficient, from zero inclusive to one exclusive. If omitted, the service defaults to 0.9. */
-    #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
     @minValue(0)
     @maxValueExclusive(1)
     beta1?: float64 = 0.9;
 
     /** Adam second-moment coefficient, from zero inclusive to one exclusive. If omitted, the service defaults to 0.95. */
-    #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
     @minValue(0)
     @maxValueExclusive(1)
     beta2?: float64 = 0.95;
@@ -362,7 +354,6 @@ namespace Azure.AI.Projects.SessionFineTuning {
   model FineTuningSamplingParams {
     /**
      * Experimental decode-time head capture: 0 disables, 1..128 requests top-K.
-     * Must be between 0 and 128.
      * Requires temperature=1, top_p=1, top_k=-1 and no response_format.
      * Unsupported with text-only input.
      */
@@ -371,7 +362,6 @@ namespace Azure.AI.Projects.SessionFineTuning {
     score_centering_head_size?: int32;
 
     /** Maximum number of tokens to generate. Must be positive. */
-    #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
     @minValue(1)
     max_tokens: int32;
 
@@ -597,7 +587,6 @@ namespace Azure.AI.Projects.SessionFineTuning {
      * Timestamp of the most recent request made against this session.
      * The fine-tuning service returns an RFC 3339 UTC date-time string, not Unix epoch seconds.
      */
-    #suppress "@azure-tools/typespec-foundry-core/use-foundry-timestamp" "Back compat: Existing date-time wire format; changing it to Unix seconds would break clients."
     @visibility(Lifecycle.Read)
     last_request_time: utcDateTime;
   }
@@ -666,7 +655,6 @@ namespace Azure.AI.Projects.SessionFineTuning {
      * Timestamp when the checkpoint was saved, or null if saving has not completed.
      * The fine-tuning service returns an RFC 3339 UTC date-time string, not Unix epoch seconds.
      */
-    #suppress "@azure-tools/typespec-foundry-core/use-foundry-timestamp" "Back compat: Existing date-time wire format; changing it to Unix seconds would break clients."
     @visibility(Lifecycle.Read)
     time: utcDateTime | null;
 
@@ -713,14 +701,12 @@ namespace Azure.AI.Projects.SessionFineTuning {
   /** A training checkpoint used to initialize a new fine-tuning session. */
   model FineTuningFromCheckpoint {
     /** Identifier of the session containing the source training checkpoint. */
-    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @pattern("^[a-zA-Z0-9_-]+$")
     @minLength(1)
     @maxLength(255)
     source_session_id: string;
 
     /** Identifier of the training checkpoint within the source session. */
-    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @pattern("^[a-zA-Z0-9_-]+$")
     @minLength(1)
     @maxLength(255)
@@ -856,7 +842,6 @@ namespace Azure.AI.Projects.SessionFineTuning {
     path: string;
 
     /** Training iteration this checkpoint corresponds to. Optional. */
-    #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
     @minValue(0)
     step_number?: int32;
 
@@ -872,7 +857,6 @@ namespace Azure.AI.Projects.SessionFineTuning {
   @Azure.ClientGenerator.Core.clientName("SaveSamplerWeightsContent", "csharp")
   model SaveSamplerWeightsRequest {
     /** Explicit sampler checkpoint identifier. Required unless both sequence identifiers are supplied. */
-    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @pattern("^[a-zA-Z0-9_-]+$")
     @minLength(1)
     @maxLength(255)
@@ -993,7 +977,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
   /** Shared identity of a public tool call. Only the function variant is currently supported. */
   @discriminator("type")
   model FineTuningTextOnlyToolCallBase {
-    /** Nonempty identifier without whitespace, unique across the supplied history. Up to 256 characters. */
+    /** Nonempty identifier without whitespace, unique across the supplied history. */
     @minLength(1)
     @maxLength(256)
     id: string;
@@ -1012,7 +996,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
   }
 
   /** Supported roles in the input-only text-only message history. */
-  #suppress "@azure-tools/typespec-foundry-core/no-closed-literal-union" "This input-only discriminator accepts exactly the four message roles supported by the text-only service."
+  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "This input-only discriminator accepts exactly the four message roles supported by the text-only service."
   union FineTuningTextOnlyMessageRole {
     /** System instructions. */
     system: "system",
@@ -1069,7 +1053,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
     /** Source of this message. */
     role: FineTuningTextOnlyMessageRole.tool;
 
-    /** Identifier of the function call that produced this result. Up to 256 characters. */
+    /** Identifier of the function call that produced this result. */
     @minLength(1)
     @maxLength(256)
     tool_call_id: string;
@@ -1112,7 +1096,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
   }
 
   /** Supported reasoning effort for model-specific protected text-only sampling. */
-  #suppress "@azure-tools/typespec-foundry-core/no-closed-literal-union" "The protected text-only service rejects unsupported reasoning-effort labels; unknown labels are not part of this gated input contract."
+  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "The protected text-only service rejects unsupported reasoning-effort labels; unknown labels are not part of this gated input contract."
   union FineTuningTextOnlyReasoningEffort {
     /** Use low reasoning effort. */
     low: "low",
@@ -1134,7 +1118,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
     tools?: FineTuningTextOnlyTool[];
 
     /** Model-specific reasoning effort. Omission or null leaves the model codec's default unchanged. */
-    #suppress "@azure-tools/typespec-foundry-core/no-closed-literal-union" "This nullable protected input accepts only the service's supported labels; null preserves the model codec default."
+    #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "This nullable protected input accepts only the service's supported labels; null preserves the model codec default."
     reasoning_effort?: FineTuningTextOnlyReasoningEffort | null;
   }
 
@@ -1149,7 +1133,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
   }
 
   /** Supported loss functions for opaque-reference training. */
-  #suppress "@azure-tools/typespec-foundry-core/no-closed-literal-union" "The text-only service rejects loss functions outside this closed set."
+  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "The text-only service rejects loss functions outside this closed set."
   union FineTuningTextOnlyLossFn {
     /** Importance-sampling policy-gradient loss. */
     importance_sampling: "importance_sampling",
@@ -1173,7 +1157,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
     @minItems(1)
     samples: FineTuningTextOnlyTrainingSample[];
 
-    /** Supported reference loss function. If omitted, the service defaults to importance_sampling. */
+    /** Supported reference loss function. Defaults to importance_sampling on the service. */
     loss_fn?: FineTuningTextOnlyLossFn = "importance_sampling";
 
     /** Optional configuration for the selected reference loss function. */
@@ -1205,15 +1189,12 @@ namespace Azure.AI.Projects.SessionFineTuning {
     string,
 
     /** The checkpoint copy is still being prepared. */
-    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     pending: "Pending",
 
     /** Preparation succeeded and produced the file inventory. */
-    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     succeeded: "Succeeded",
 
     /** Preparation failed without delivering files. */
-    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     failed: "Failed",
   }
 
