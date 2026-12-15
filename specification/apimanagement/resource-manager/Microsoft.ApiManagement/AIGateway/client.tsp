@@ -12,7 +12,7 @@ using Azure.ClientGenerator.Core;
 );
 @@clientName(
   Microsoft.ApiManagement.AiGatewayCheckNameAvailabilityRequest,
-  "AiGatewayCheckNameAvailabilityContent",
+  "AiGatewayCheckNameAvailabilityPatch",
   "csharp"
 );
 @@clientName(
