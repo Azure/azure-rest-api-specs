@@ -99,6 +99,7 @@ alias ContainerAppDetectorPropertyOps = Azure.ResourceManager.Legacy.LegacyOpera
   ResourceName = "ContainerAppDetectorProperty"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ContainerApp tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 @tag("ContainerApps")
 @tag("Diagnostics")
@@ -231,6 +232,7 @@ alias ContainerAppManagedEnvironmentDetectorResourcePropertyOps = Azure.Resource
   ResourceName = "ContainerAppManagedEnvironmentDetectorResourceProperty"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ManagedEnvironment tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 @tag("ManagedEnvironments")
 @tag("Diagnostics")

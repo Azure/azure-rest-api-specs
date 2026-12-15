@@ -59,6 +59,7 @@ interface MaintenanceConfigurationOps
       "MaintenancePublicConfiguration"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published MaintenanceConfiguration tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface MaintenanceConfigurations {
   /**

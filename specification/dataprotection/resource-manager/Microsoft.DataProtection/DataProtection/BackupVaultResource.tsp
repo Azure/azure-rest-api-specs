@@ -83,6 +83,7 @@ interface BackupVaultResourceOps
       >>
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published BackupVaultResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface BackupVaultResources {
   /**
@@ -252,6 +253,7 @@ interface BackupVaultOperationResultOps
       >>
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published BackupVaultResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface BackupVaultOperationResults {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."

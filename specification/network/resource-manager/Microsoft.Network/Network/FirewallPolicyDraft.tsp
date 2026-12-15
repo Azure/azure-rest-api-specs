@@ -28,6 +28,7 @@ model FirewallPolicyDraft is ResourceInstance<FirewallPolicyDraftProperties> {
   name: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published FirewallPolicyDraft tracked resource does not expose a PATCH operation."
 @featureFile(Features.firewallPolicy)
 @armResourceOperations(#{ omitTags: true })
 interface FirewallPolicyDrafts {

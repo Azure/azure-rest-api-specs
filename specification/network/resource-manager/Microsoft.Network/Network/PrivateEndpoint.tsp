@@ -36,6 +36,7 @@ alias PrivateDnsZoneGroupOps = Azure.ResourceManager.Legacy.RoutedOperations<
   }
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published PrivateEndpoint tracked resource does not expose a PATCH operation."
 @featureFile(Features.virtualNetwork)
 @armResourceOperations(#{ allowStaticRoutes: true, omitTags: true })
 interface PrivateEndpoints {

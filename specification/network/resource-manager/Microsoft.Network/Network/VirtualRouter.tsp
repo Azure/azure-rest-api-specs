@@ -31,6 +31,7 @@ model VirtualRouter is ResourceInstance<VirtualRouterPropertiesFormat> {
   etag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published VirtualRouter tracked resource does not expose a PATCH operation."
 @featureFile(Features.virtualNetwork)
 @armResourceOperations
 interface VirtualRouters {

@@ -212,6 +212,7 @@ model BulkCreateOperationStatusListResult {
 // Routes: BulkCreate interface
 // ============================================================
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published LocationBasedBulkCreate tracked resource does not expose a PATCH operation."
 @added(Versions.`2026-09-06-preview`)
 @armResourceOperations(#{ allowStaticRoutes: true })
 interface BulkCreate {

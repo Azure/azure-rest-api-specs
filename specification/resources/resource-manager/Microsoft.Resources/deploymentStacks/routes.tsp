@@ -80,16 +80,19 @@ interface DeploymentStackCommonOps<
   >;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentStack tracked resource does not expose a PATCH operation."
 @armResourceOperations
 @tag("DeploymentStacksAtResourceGroup")
 interface DeploymentStacksAtResourceGroup
   extends DeploymentStackCommonOps<Extension.ResourceGroup> {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentStack tracked resource does not expose a PATCH operation."
 @armResourceOperations
 @tag("DeploymentStacksAtSubscription")
 interface DeploymentStacksAtSubscription
   extends DeploymentStackCommonOps<Extension.Subscription> {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentStack tracked resource does not expose a PATCH operation."
 @armResourceOperations
 @tag("DeploymentStacksAtManagementGroup")
 interface DeploymentStacksAtManagementGroup

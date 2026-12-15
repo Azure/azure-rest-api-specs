@@ -45,6 +45,7 @@ model Reservation is Azure.ResourceManager.ProxyResource<ReservationProperty> {
   sku?: ReservationSkuProperty;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Reservation tracked resource does not expose a PUT operation."
 @armResourceOperations(#{ omitTags: true })
 interface Reservations {
   /**

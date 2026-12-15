@@ -49,6 +49,7 @@ alias DeallocateParameters = {
   `x-ms-force-deallocate`?: string;
 };
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ClusterResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface ClusterResources {
   /**

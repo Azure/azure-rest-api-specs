@@ -34,6 +34,7 @@ model RestorableDroppedManagedDatabase
 @Azure.ResourceManager.Legacy.feature(
   Features.RestorableDroppedManagedDatabases
 )
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published RestorableDroppedManagedDatabase tracked resource does not expose a PATCH/PUT operation."
 interface RestorableDroppedManagedDatabases {
   /**
    * Gets a restorable dropped managed database.

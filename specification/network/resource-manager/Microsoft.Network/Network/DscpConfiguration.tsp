@@ -29,6 +29,7 @@ model DscpConfiguration is ResourceInstance<DscpConfigurationPropertiesFormat> {
   etag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DscpConfiguration tracked resource does not expose a PATCH operation."
 @featureFile(Features.virtualNetwork)
 @armResourceOperations(#{ omitTags: true })
 interface DscpConfigurations {

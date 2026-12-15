@@ -65,6 +65,7 @@ interface KeyOps
       }
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Key tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface Keys {
   /**
@@ -124,6 +125,7 @@ interface KeyOperationGroupOps
       }
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Key tracked resource does not expose a PATCH/PUT operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 interface KeyOperationGroup {
