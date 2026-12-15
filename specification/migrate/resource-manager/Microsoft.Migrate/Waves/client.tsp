@@ -238,11 +238,7 @@ namespace Microsoft.Migrate {
 @@clientName(Wave, "MigrateWave", "csharp");
 @@clientName(WaveProperties, "MigrateWaveProperties", "csharp");
 @@clientName(WaveProperties.arg, "resourceGraph", "csharp");
-@@clientName(
-  WaveProperties.plannedCompletionDate,
-  "plannedCompletedOn",
-  "csharp"
-);
+@@clientName(WaveProperties.plannedCompletionDate, "plannedEndsOn", "csharp");
 @@clientName(WaveProperties.actualStartDate, "actualStartedOn", "csharp");
 @@clientName(WavePlanListItem, "MigrateWavePlanListItem", "csharp");
 @@clientName(WavePlanSummary, "MigrateWavePlanSummary", "csharp");
