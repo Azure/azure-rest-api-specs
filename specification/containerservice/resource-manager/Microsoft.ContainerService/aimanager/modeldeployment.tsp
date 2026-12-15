@@ -167,15 +167,15 @@ model ModelDeploymentStatus {
   adapters?: AdapterStatus[];
 }
 
-@doc("A LoRA adapter produced by Microsoft Foundry fine-tuning. It must be compatible with the base model of the deployed model.")
+@doc("A LoRA adapter. It must be compatible with the base model of the deployed model.")
 model Adapter {
   @maxLength(63)
   @pattern("^[a-z0-9]([-a-z0-9]*[a-z0-9])?$")
   @doc("The adapter name, unique across all model deployments in the AI Manager namespace. To use this LoRA adapter, set this name as the `model` in the inference request body.")
   name: string;
 
-  @doc("The source URI of the adapter in Microsoft Foundry, from which the adapter is downloaded, e.g. `https://example.services.ai.azure.com/api/projects/proj-default/models/private-qwen/versions/1/credentials?api-version=2025-11-15-preview`. The adapter is downloaded using the managed identity in `credential.managedIdentity` of the `MicrosoftFoundry` ModelSource specified by `properties.modelSourceResourceId`. The user must grant this managed identity permission to download the adapter from this URI.")
-  sourceUri: url;
+  @doc("The source URI from which the adapter is downloaded, e.g. `https://example.services.ai.azure.com/api/projects/proj-default/models/private-qwen/versions/1/credentials?api-version=2025-11-15-preview`. The adapter is downloaded using the managed identity in `credential.managedIdentity` of the `MicrosoftFoundry` ModelSource specified by `properties.modelSourceResourceId`. The user must grant this managed identity permission to download the adapter from this URI.")
+  sourceUri: string;
 }
 
 @doc("The runtime status of a LoRA adapter, aggregated across the replicas of the deployment.")
