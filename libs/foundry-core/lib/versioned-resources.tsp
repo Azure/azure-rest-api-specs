@@ -53,7 +53,7 @@ namespace StandardOperations {
     @TypeSpec.Rest.actionSeparator("/")
     @get
     @list
-    listVersions is Foundations.ResourceOperation<
+    listVersions is FoundryResourceOperation<
       TEntityType,
       TListVersionsParameters,
       Azure.Core.Page<TEntityType>,
@@ -66,7 +66,7 @@ namespace StandardOperations {
     @summary("List latest versions")
     @doc("List the latest version of each {name}", TEntityType)
     @TypeSpec.Rest.listsResource(TEntityType)
-    listLatest is Foundations.ResourceList<
+    listLatest is FoundryResourceList<
       TEntityType,
       TListLatestParameters,
       Azure.Core.Page<TEntityType>,
@@ -79,7 +79,7 @@ namespace StandardOperations {
       "Get the specific version of the {name}. The service returns 404 Not Found error if the {name} does not exist.",
       TEntityType
     )
-    getVersion is Foundations.ResourceOperation<
+    getVersion is FoundryResourceOperation<
       TEntityType,
       {
         @doc("The specific version id of the {name} to retrieve.", TEntityType)
@@ -98,7 +98,7 @@ namespace StandardOperations {
       TEntityType
     )
     @delete
-    deleteVersion is Foundations.ResourceOperation<
+    deleteVersion is FoundryResourceOperation<
       TEntityType,
       {
         @doc("The version of the {name} to delete.", TEntityType)
@@ -117,7 +117,7 @@ namespace StandardOperations {
       TEntityType
     )
     @patch
-    createOrUpdateVersion is Foundations.ResourceOperation<
+    createOrUpdateVersion is FoundryResourceOperation<
       TEntityType,
       TInputParameters,
       Azure.Core.Foundations.ResourceCreatedOrOkResponse<TEntityType>,

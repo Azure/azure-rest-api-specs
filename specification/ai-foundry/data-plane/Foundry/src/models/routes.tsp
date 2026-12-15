@@ -7,6 +7,7 @@ using TypeSpec.OpenAPI;
 using TypeSpec.Versioning;
 
 namespace Azure.AI.Projects;
+using Microsoft.Foundry.Core;
 
 alias ModelsPreviewHeader = WithRequiredFoundryPreviewHeader<FoundryFeaturesOptInKeys.models_v1_preview>;
 

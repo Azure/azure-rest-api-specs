@@ -47,44 +47,6 @@ namespace Azure.AI.Projects {
 
   alias FoundryStandardResourceOperations = Microsoft.Foundry.Core.FoundryStandardResourceOperations<AzureRangeErrorResponse>;
 
-  op FoundryOperation<
-    Params extends Reflection.Model,
-    Response,
-    Traits extends Reflection.Model = {}
-  > is Microsoft.Foundry.Core.Foundations.AzureOperation<
-    Params,
-    Response,
-    Traits,
-    AzureRangeErrorResponse
-  >;
-
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "The concrete resource operation supplies its response shape, which may be bodyless."
-  op FoundryResourceOperation<
-    Resource extends Reflection.Model,
-    Params extends Reflection.Model,
-    Response,
-    Traits extends Reflection.Model = {}
-  > is Microsoft.Foundry.Core.Foundations.ResourceOperation<
-    Resource,
-    Params,
-    Response,
-    Traits,
-    AzureRangeErrorResponse
-  >;
-
-  op FoundryResourceList<
-    Resource extends Reflection.Model,
-    Params extends Reflection.Model,
-    Response extends Reflection.Model,
-    Traits extends Reflection.Model = {}
-  > is Microsoft.Foundry.Core.Foundations.ResourceList<
-    Resource,
-    Params,
-    Response,
-    Traits,
-    AzureRangeErrorResponse
-  >;
-
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "Polling metadata is supplied by the concrete service operation."
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "The response is supplied by the concrete service operation."
   op FoundryDataPlaneOperation<

@@ -7,6 +7,7 @@ using TypeSpec.OpenAPI;
 using Azure.ClientGenerator.Core;
 
 namespace Azure.AI.Projects;
+using Microsoft.Foundry.Core;
 
 alias ListDatasetVersionsParameters = {};
 
