@@ -41,7 +41,7 @@ interface Models
   /** Removes the specified model version. Returns 200 whether the version existed or not. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Models.deleteModelVersion; renaming it would change the client API."
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "Delete returns 200 with no body by service design"
+  #suppress "@azure-tools/typespec-foundry-core/no-response-body" "Delete returns 200 with no body by service design"
   @summary("Delete a model version")
   @delete
   @extension("x-ms-foundry-meta", ModelsRequiredPreviews)

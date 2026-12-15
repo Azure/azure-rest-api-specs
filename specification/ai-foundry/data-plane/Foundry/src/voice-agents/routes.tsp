@@ -56,7 +56,7 @@ interface VoiceAgentWebSocket {
    * 3. WebRTC compatibility (only when `transport=webrtc`): WebRTC does not support bring-your-own-model (BYOM)
    *    or hosted-agent voice agents; those requests fail with `400 Bad Request`.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "A successful WebSocket 101 protocol switch has no HTTP entity body; messages begin as WebSocket frames after the upgrade."
+  #suppress "@azure-tools/typespec-foundry-core/no-response-body" "A successful WebSocket 101 protocol switch has no HTTP entity body; messages begin as WebSocket frames after the upgrade."
   @summary("Connect to a voice agent")
   @get
   @sharedRoute
@@ -129,7 +129,7 @@ interface VoiceAgentLiveWebSocket {
    * Credentials and private reasoning are not forwarded.
    * response.item.create and response.create are Responses-delegation-only commands.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "The successful WebSocket 101 upgrade has no HTTP entity body."
+  #suppress "@azure-tools/typespec-foundry-core/no-response-body" "The successful WebSocket 101 upgrade has no HTTP entity body."
   @summary("Connect to a GPT Live voice agent")
   @get
   @sharedRoute

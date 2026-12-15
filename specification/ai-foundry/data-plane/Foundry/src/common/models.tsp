@@ -157,16 +157,13 @@ namespace Azure.AI.Projects {
   // are NOT part of the public API spec. They are injected by the platform and resolved
   // server-side. If needed for contracts, they should be added in the contracts entry point.
 
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "OpenAI Response schemas can be intentionally combined for documentation clarity"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   op OpenAIOperation<
     Params extends Reflection.Model,
     Response,
     ErrorResponse = ApiErrorResponse
   >(...Params): Response | AzureRangeErrorResponse<ErrorResponse>;
 
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   op OpenAIOperationWithPreview<
     AreaPreviewLabel extends FoundryFeaturesOptInKeys,
     Params extends Reflection.Model,

@@ -41,11 +41,9 @@ linter:
     # rules that raised nothing were removed, and warnings in this package's own client.tsp
     # were fixed rather than suppressed.
     "@azure-tools/typespec-azure-core/casing-style": "Shared sources use snake_case wire names (and names of the form XxxxAIXxxx) in ../agents, ../common, ../memory-stores, ../openai/responses, ../skills, ../toolboxes and ../tools; this package's client.tsp declares none."
-    "@azure-tools/typespec-azure-core/no-string-discriminator": "Shared sources declare plain string discriminators."
-    "@azure-tools/typespec-azure-core/bad-record-type": "Shared sources use Record<unknown> rather than Record<string>."
-    "@azure-tools/typespec-azure-core/documentation-required": "Shared OpenAI models in ../openai/responses, ../agents and ../tools have no docstrings."
-    "@azure-tools/typespec-azure-core/no-nullable": "Shared OpenAI models use the T | null notation."
-    "@azure-tools/typespec-azure-core/no-closed-literal-union": "Shared ../tools, ../agents, ../openai/responses and ../toolboxes models declare closed literal unions."
-    "@azure-tools/typespec-azure-core/no-openapi": "Shared ../openai/responses/routes.tsp uses OpenAPI decorators."
-    "@azure-tools/typespec-azure-core/no-unknown": "Shared ../openai/responses and ../agents models use unknown."
-    "@azure-tools/typespec-azure-core/no-query-explode": "Shared OpenAI routes use explode query parameters."
+    "@azure-tools/typespec-foundry-core/no-string-discriminator": "Shared sources declare plain string discriminators."
+    "@azure-tools/typespec-foundry-core/bad-record-type": "Shared sources use Record<unknown> rather than Record<string>."
+    "@azure-tools/typespec-foundry-core/documentation-required": "Existing Foundry declarations do not satisfy this rule yet; declarations used only by OpenAI-compatible routes are exempt. Tracked by Azure Boards task 5986046."
+    "@azure-tools/typespec-foundry-core/no-nullable": "Existing Foundry declarations do not satisfy this rule yet; declarations used only by OpenAI-compatible routes are exempt. Tracked by Azure Boards task 5986046."
+    "@azure-tools/typespec-foundry-core/no-closed-literal-union": "Existing Foundry declarations do not satisfy this rule yet; declarations used only by OpenAI-compatible routes are exempt. Tracked by Azure Boards task 5986046."
+    "@azure-tools/typespec-foundry-core/no-unknown": "Existing Foundry declarations do not satisfy this rule yet; declarations used only by OpenAI-compatible routes are exempt. Tracked by Azure Boards task 5986046."

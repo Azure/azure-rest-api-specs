@@ -173,7 +173,6 @@ interface Evaluators {
   /** Updates the specified evaluator version in place. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evaluators.updateEvaluatorVersion; renaming it would change the client API."
-  #suppress "@azure-tools/typespec-azure-core/no-response-body"
   @summary("Update an evaluator version")
   @Http.patch(#{ implicitOptionality: true })
   updateVersion is FoundryResourceOperation<
@@ -216,7 +215,6 @@ interface Evaluators {
   >;
 
   /** Retrieves SAS credentials for accessing the storage account associated with the specified evaluator version. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version"
   @summary("Get evaluator credentials")
   @post
   @route("/evaluators/{name}/versions/{version}/credentials")
@@ -243,7 +241,6 @@ interface Evaluators {
 // Evaluator Generation Jobs (LRO — follows DataGenerationJobs pattern)
 // ============================================================================
 
-#suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
 @tag("EvaluatorGenerationJobs")
 interface EvaluatorGenerationJobs {
   /**

@@ -43,7 +43,6 @@ interface Datasets
 
   /** Retrieves the SAS credential to access the storage account associated with a dataset version. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version"
   @summary("Get dataset credentials")
   @post
   @Rest.action("credentials")
