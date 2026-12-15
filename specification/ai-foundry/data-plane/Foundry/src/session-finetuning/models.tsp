@@ -46,12 +46,13 @@ namespace Azure.AI.Projects.SessionFineTuning {
     "csharp"
   )
   model FineTuningRetrieveFuturesRequest {
-    /** Last received event ID; reads return events strictly after this position. */
+    /** Last received event ID; reads return events strictly after this position. If omitted, the service defaults to "0-0". */
     read_cursor?: FineTuningCompletionCursor = "0-0";
 
     /**
      * Contiguous handled prefix, no greater than read_cursor. ACK trims entries
      * strictly below this position, not the entry at this position.
+     * If omitted, the service defaults to "0-0".
      */
     processed_cursor?: FineTuningCompletionCursor = "0-0";
 
@@ -59,6 +60,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
      * Observation wait in seconds. Zero applies ACK only and returns HTTP 204.
      * Positive waits are capped by the server at 30 seconds, including setup
      * and streaming; the request accepts larger nonnegative integer values.
+     * If omitted, the service defaults to 30.
      */
     #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "The existing request accepts nonnegative integers without a fixed bit-size maximum; positive observation waits are capped server-side."
     @minValue(0)
@@ -360,6 +362,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
   model FineTuningSamplingParams {
     /**
      * Experimental decode-time head capture: 0 disables, 1..128 requests top-K.
+     * Must be between 0 and 128.
      * Requires temperature=1, top_p=1, top_k=-1 and no response_format.
      * Unsupported with text-only input.
      */
@@ -990,7 +993,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
   /** Shared identity of a public tool call. Only the function variant is currently supported. */
   @discriminator("type")
   model FineTuningTextOnlyToolCallBase {
-    /** Nonempty identifier without whitespace, unique across the supplied history. */
+    /** Nonempty identifier without whitespace, unique across the supplied history. Up to 256 characters. */
     @minLength(1)
     @maxLength(256)
     id: string;
@@ -1066,7 +1069,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
     /** Source of this message. */
     role: FineTuningTextOnlyMessageRole.tool;
 
-    /** Identifier of the function call that produced this result. */
+    /** Identifier of the function call that produced this result. Up to 256 characters. */
     @minLength(1)
     @maxLength(256)
     tool_call_id: string;
@@ -1170,7 +1173,7 @@ namespace Azure.AI.Projects.SessionFineTuning {
     @minItems(1)
     samples: FineTuningTextOnlyTrainingSample[];
 
-    /** Supported reference loss function. Defaults to importance_sampling on the service. */
+    /** Supported reference loss function. If omitted, the service defaults to importance_sampling. */
     loss_fn?: FineTuningTextOnlyLossFn = "importance_sampling";
 
     /** Optional configuration for the selected reference loss function. */
@@ -1202,12 +1205,15 @@ namespace Azure.AI.Projects.SessionFineTuning {
     string,
 
     /** The checkpoint copy is still being prepared. */
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     pending: "Pending",
 
     /** Preparation succeeded and produced the file inventory. */
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     succeeded: "Succeeded",
 
     /** Preparation failed without delivering files. */
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     failed: "Failed",
   }
 

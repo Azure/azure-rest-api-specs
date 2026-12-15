@@ -45,6 +45,7 @@ model FineTuningClientCapabilitiesHeader {
    * use_completion_feed permits negotiation but does not enable it alone.
    * Omission preserves legacy polling and does not request feed publication.
    */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
   @header("X-Loom-Client-Capabilities")
   clientCapabilities?: string;
 }
@@ -56,6 +57,7 @@ model FineTuningCompletionFeedHeader {
    * value requires legacy polling. The service persists the session decision;
    * this is not a request flag.
    */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
   @header("X-Loom-Use-Completion-Feed")
   useCompletionFeed?: string;
 }
@@ -375,17 +377,20 @@ interface CheckpointDownloads {
    * inventory or Failed. This is not the Azure LRO protocol and does not
    * deliver files to the caller's filesystem.
    */
+  #suppress "@azure-tools/typespec-foundry-core/action-separator" "Back compat: Existing /download route; changing the path would break clients."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Checkpoint preparation uses repeated bodyless POST with explicit preparation states, not Azure LRO polling."
   @post
   @summary("Prepare a checkpoint download")
   prepare is FineTuningSessionOperation<
     {
       /** Identifier of the session that owns the checkpoint. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
       @minLength(1)
       @path
       sessionId: string;
 
       /** Identifier of the registered sampler checkpoint to prepare. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
       @minLength(1)
       @path
       checkpointId: string;
@@ -393,6 +398,7 @@ interface CheckpointDownloads {
     {
       /** HTTP 202 while Pending; HTTP 200 for Succeeded or Failed. */
       #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "These are the two exact HTTP response codes of the existing preparation protocol."
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
       @statusCode statusCode: 200 | 202;
 
       /** Preparation state and the complete file inventory on success. */
@@ -415,38 +421,46 @@ interface CheckpointDownloads {
   getFile is FineTuningSessionOperation<
     {
       /** Identifier of the session that owns the checkpoint. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
       @minLength(1)
       @path
       sessionId: string;
 
       /** Identifier of the registered sampler checkpoint. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
       @minLength(1)
       @path
       checkpointId: string;
 
       /** Opaque file identifier from the successful preparation response. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
       @pattern("^[0-9a-f]{64}$")
       @path
       fileId: string;
 
       /** The advertised strong ETag for the exact file generation to read. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
       @header("If-Match")
       ifMatch: string;
     },
     {
       /** The authorized file is returned as a byte stream. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
       @statusCode statusCode: 200;
 
       /** Binary file media type. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
       @header("Content-Type") contentType: "application/octet-stream";
 
       /** Strong ETag of the returned file generation. */
       @header("ETag") etag: string;
 
       /** Exact number of bytes in the file. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
       @header("Content-Length") contentLength: int64;
 
       /** Private file bytes must not be cached or transformed. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
       @header("Cache-Control") cacheControl: "no-store, no-transform";
 
       /** Contents of the authorized, version-pinned checkpoint file. */
@@ -498,9 +512,11 @@ interface Sampling {
 @error
 model FineTuningCompletionFeedUnavailable {
   /** The owning completion feed is unavailable. */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
   @statusCode statusCode: 503;
 
   /** Delay in seconds before retrying the same progress. */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
   @header("Retry-After") retryAfter: "5";
 
   /** Existing setup-failure response body. */
@@ -516,12 +532,15 @@ model FineTuningCompletionFeedError {
 /** Successful bounded observation response. */
 model FineTuningCompletionFeedResult {
   /** A bounded observation stream is returned for positive waits. */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
   @statusCode statusCode: 200;
 
   /** Completion events are not cached. */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
   @header("Cache-Control") cacheControl: "no-cache";
 
   /** Disable reverse-proxy buffering of incremental events. */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
   @header("X-Accel-Buffering") accelBuffering: "no";
 
   ...TypeSpec.SSE.SSEStream<FineTuningCompletionEvents>;
@@ -530,6 +549,7 @@ model FineTuningCompletionFeedResult {
 /** Successful ACK-only response without an event stream or body. */
 model FineTuningCompletionFeedAcknowledged {
   /** ACK-only progress was applied without reading events. */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
   @statusCode statusCode: 204;
 }
 
@@ -547,6 +567,7 @@ interface CompletionFeeds {
    * Retry-After: 5; retry the same progress. Failure after headers interrupts the
    * stream. Reads never provision a feed or opt a legacy session into one.
    */
+  #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: The existing bounded SSE observation protocol returns HTTP 200, 204 and a pre-header 503 that the Foundry operation templates cannot express."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Completion observation preserves the existing bounded SSE POST and ACK-only HTTP 204 protocol, not an Azure LRO."
   #suppress "@azure-tools/typespec-azure-core/no-error-status-codes" "The existing feed exposes a distinct pre-header HTTP 503 with Retry-After."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "The existing protocol intentionally returns an SSE body for observation and no body for ACK-only progress."
@@ -558,6 +579,7 @@ interface CompletionFeeds {
     ...FoundryDataPlaneApiVersionParameter,
 
     /** Identifier of the owning fine-tuning session. */
+    #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
     @minLength(1) @path sessionId: string,
 
     /** Receipt cursor, contiguous handled prefix, and bounded observation wait. */
