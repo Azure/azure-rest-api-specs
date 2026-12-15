@@ -46,6 +46,12 @@ directive:
     reason: >-
       Kubernetes node selector key-value pairs (defined by cluster
       admin). Pure pass-through; RP performs no validation.
+  - suppress: PatchBodyParametersSchema
+    from: openapi.json
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.FoundryLocal/modelsServices/{modelsServiceName}/modelDeployments/{modelDeploymentName}"].patch.parameters[5].schema.properties.properties
+    reason: >-
+      `model` is a discriminated union and can be updated. Its discriminator
+      `kind` is required only when `model` is included in the PATCH body.
 ```
 
 ### Tag: package-2026-12-01-preview
