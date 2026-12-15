@@ -4624,6 +4624,7 @@ model RecoveryWalkResponse {
 /**
  * The instance view of a virtual machine scale set.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model VirtualMachineScaleSetInstanceView {
   /**
    * The instance view status summary for the virtual machine scale set.
@@ -5270,6 +5271,7 @@ model VirtualMachineScaleSetVMProperties {
 /**
  * The instance view of a virtual machine scale set VM.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model VirtualMachineScaleSetVMInstanceView {
   /**
    * The Update Domain count.
@@ -6519,6 +6521,7 @@ model VirtualMachineIdentity {
 /**
  * The List VMSS VM Extension operation response
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model VirtualMachineScaleSetVMExtensionsListResult {
   /**
    * The list of VMSS VM extensions
@@ -6873,6 +6876,7 @@ model VirtualMachineProperties {
 /**
  * The instance view of a virtual machine.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model VirtualMachineInstanceView {
   /**
    * Specifies the update domain of the virtual machine.
@@ -7349,6 +7353,7 @@ model VirtualMachineCaptureResult extends SubResource {
 /**
  * The List Extension operation response
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model VirtualMachineExtensionsListResult {
   /**
    * The list of extensions

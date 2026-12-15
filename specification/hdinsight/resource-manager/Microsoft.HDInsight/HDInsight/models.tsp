@@ -2052,6 +2052,7 @@ model Extension {
 /**
  * The Get Capabilities operation response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model CapabilitiesResult {
   /**
    * The version capability.
@@ -2171,6 +2172,7 @@ model RegionalQuotaCapability {
 /**
  * The response for the operation to get regional usages for a subscription.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model UsagesListResult {
   /**
    * The list of usages.
@@ -2224,6 +2226,7 @@ model LocalizedName {
 /**
  * The response for the operation to get regional billingSpecs for a subscription.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model BillingResponseListResult {
   /**
    * The virtual machine sizes to include or exclude.
@@ -2783,6 +2786,7 @@ model Dimension {
 /**
  * A list of private link resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateLinkResourceListResult {
   /**
    * Array of private link resources

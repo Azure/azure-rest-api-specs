@@ -297,6 +297,7 @@ export async function runGenerateSdk(
   const sdkTargets = [
     ...SDK_LANGUAGES.map((language) => ({ language, isProvisioning: false })),
     { language: ".NET" as const, isProvisioning: true },
+    { language: "JavaScript" as const, isProvisioning: true },
   ];
 
   for (const { language, isProvisioning } of sdkTargets) {

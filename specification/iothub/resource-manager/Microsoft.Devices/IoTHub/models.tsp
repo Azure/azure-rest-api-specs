@@ -2229,6 +2229,7 @@ model TagsResource {
 /**
  * Identity registry statistics.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model RegistryStatistics {
   /**
    * The total count of devices in the identity registry.
@@ -2323,6 +2324,7 @@ model EventHubConsumerGroupName {
   /**
    * EventHub consumer group name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published consumer group PUT requires name in both the request body and the path."
   name: string;
 }
 
@@ -2846,6 +2848,7 @@ model ImportDevicesRequest {
 /**
  * The JSON-serialized array of Certificate objects.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model CertificateListDescription {
   /**
    * The array of Certificate objects.
@@ -3044,6 +3047,7 @@ model FailoverInput {
 /**
  * The available private link resources for an IotHub
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateLinkResources {
   /**
    * The list of available private link resources for an IotHub

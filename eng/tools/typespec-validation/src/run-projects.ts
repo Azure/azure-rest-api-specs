@@ -18,6 +18,7 @@ interface RunOptions {
   summaryFile?: string;
   fix?: boolean;
   concurrency?: number;
+  checkUnusedSuppressions?: boolean;
 }
 
 interface RunContext {
@@ -197,7 +198,7 @@ async function runProjects(
         failedProjects.add(name);
         const message =
           `TypeSpec Validation failed for project ${name} run the following command locally to validate.\n` +
-          getFailureInstructions([name]);
+          getFailureInstructions([name], options);
         if (githubActions) {
           const escaped = message
             .replaceAll("%", "%25")
@@ -248,7 +249,7 @@ async function runProjects(
   if (failed.length > 0) {
     console.error(
       "TypeSpec Validation failed for some folder to fix run and address any errors:\n" +
-        getFailureInstructions(failed),
+        getFailureInstructions(failed, options),
     );
   }
   if (options.summaryFile) {
@@ -312,10 +313,11 @@ function printProjectGroup(
   if (githubActions) console.log("::endgroup::");
 }
 
-function getFailureInstructions(projects: string[]): string {
+function getFailureInstructions(projects: string[], options: RunOptions): string {
+  const flags = options.checkUnusedSuppressions ? " --check-unused-suppressions" : "";
   return [
     " > pnpm install",
-    ...projects.map((project) => ` > pnpm tsv ${project}`),
+    ...projects.map((project) => ` > pnpm tsv ${project}${flags}`),
     "For more detailed docs see https://aka.ms/azsdk/specs/typespec-validation",
   ].join("\n");
 }
@@ -357,8 +359,9 @@ function validateProject(
   {
     verbose = false,
     fix = false,
+    checkUnusedSuppressions = false,
     signal,
-  }: Pick<RunOptions, "verbose" | "fix"> & {
+  }: Pick<RunOptions, "verbose" | "fix" | "checkUnusedSuppressions"> & {
     signal?: AbortSignal;
   } = {},
 ): Promise<{ success: boolean; segments: OutputSegment[] }> {
@@ -399,6 +402,7 @@ function validateProject(
         JSON.stringify(context),
         ...(verbose ? ["--verbose"] : []),
         ...(fix ? ["--fix"] : []),
+        ...(checkUnusedSuppressions ? ["--check-unused-suppressions"] : []),
       ],
       { stdio: ["ignore", "pipe", "pipe"], env },
     );

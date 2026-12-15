@@ -7019,6 +7019,7 @@ model SentinelOnboardingStateProperties {
 /**
  * List of the Sentinel onboarding states
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model SentinelOnboardingStatesList {
   /**
    * Array of Sentinel onboarding states
@@ -8027,6 +8028,7 @@ model ThreatIntelligenceSortingCriteria {
 /**
  * List of all the threat intelligence metric fields (type/threat type/source).
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ThreatIntelligenceMetricsList {
   /**
    * Array of threat intelligence metric fields (type/threat type/source).
@@ -8479,6 +8481,7 @@ model WatchlistProperties {
   /**
    * The alias of the watchlist
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published watchlist PUT accepts watchlistAlias in both the path and the request body."
   watchlistAlias?: string;
 
   /**
@@ -8552,6 +8555,7 @@ model WatchlistItemProperties {
   /**
    * The id (a Guid) of the watchlist item
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published watchlist item PUT accepts watchlistItemId in both the path and the request body."
   watchlistItemId?: string;
 
   /**

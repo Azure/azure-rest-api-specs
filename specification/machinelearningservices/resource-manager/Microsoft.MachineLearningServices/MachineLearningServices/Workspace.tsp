@@ -43,6 +43,7 @@ alias WorkspacesDeleteParameters = {
   /**
    * Flag to indicate delete is a purge request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing WorkspacesDeleteParameters.forceToPurge retains the forceToPurge query parameter for DELETE operations; preserve wire compatibility."
   @query("forceToPurge")
   forceToPurge?: boolean = false;
 };
@@ -208,6 +209,7 @@ interface Workspaces {
   /**
    * Called by Client (Portal, CLI, etc) to get a list of all external outbound dependencies (FQDNs) programmatically.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @get
   @action("outboundNetworkDependenciesEndpoints")
   @summary("Called by Client (Portal, CLI, etc) to get a list of all external outbound dependencies (FQDNs) programmatically.")

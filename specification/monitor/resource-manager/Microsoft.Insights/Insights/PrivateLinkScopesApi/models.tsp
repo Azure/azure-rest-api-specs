@@ -267,6 +267,7 @@ model ScopedResourceProperties {
 /**
  * List of private endpoint connection associated with the specified storage account
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateEndpointConnectionListResult {
   /**
    * Array of private endpoint connections

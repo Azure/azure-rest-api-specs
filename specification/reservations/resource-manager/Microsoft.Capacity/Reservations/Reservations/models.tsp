@@ -1149,6 +1149,7 @@ model ExtendedErrorInfo {
 /**
  * The list of catalogs and pagination information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model CatalogsResult is Azure.Core.Page<Catalog> {
   /**
    * The total amount of catalog items.
@@ -1308,6 +1309,7 @@ model SkuCapability {
 /**
  * The response for applied reservations api
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AppliedReservations {
   /**
    * Identifier of the applied reservations
@@ -3087,6 +3089,7 @@ model ChangeDirectoryResult {
 /**
  * The list of reservations and summary of roll out count of reservations in each state.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ReservationsListResult {
   /**
    * The list of reservations.

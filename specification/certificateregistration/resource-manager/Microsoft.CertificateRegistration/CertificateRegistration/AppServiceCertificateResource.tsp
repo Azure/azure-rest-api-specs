@@ -36,6 +36,7 @@ interface AppServiceCertificateResources {
   /**
    * Description for Get the certificate associated with a certificate order.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate operation uses DefaultErrorResponse."
   getCertificate is ArmResourceRead<
     AppServiceCertificateResource,
     Error = DefaultErrorResponse
@@ -44,6 +45,7 @@ interface AppServiceCertificateResources {
   /**
    * Description for Creates or updates a certificate and associates with key vault secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate operation uses DefaultErrorResponse."
   createOrUpdateCertificate is ArmResourceCreateOrReplaceAsync<
     AppServiceCertificateResource,
     Response =
@@ -58,6 +60,7 @@ interface AppServiceCertificateResources {
   /**
    * Description for Creates or updates a certificate and associates with key vault secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate operation uses DefaultErrorResponse."
   @patch(#{ implicitOptionality: false })
   updateCertificate is ArmCustomPatchSync<
     AppServiceCertificateResource,
@@ -68,6 +71,7 @@ interface AppServiceCertificateResources {
   /**
    * Description for Delete the certificate associated with a certificate order.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate operation uses DefaultErrorResponse."
   deleteCertificate is ArmResourceDeleteSync<
     AppServiceCertificateResource,
     Error = DefaultErrorResponse
@@ -76,6 +80,7 @@ interface AppServiceCertificateResources {
   /**
    * Description for List all certificates associated with a certificate order.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate operation uses DefaultErrorResponse."
   listCertificates is ArmResourceListByParent<
     AppServiceCertificateResource,
     Response = ArmResponse<AppServiceCertificateCollection>,

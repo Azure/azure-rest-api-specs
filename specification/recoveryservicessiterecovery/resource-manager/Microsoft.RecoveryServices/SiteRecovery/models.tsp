@@ -1774,6 +1774,7 @@ model ApplianceSpecificDetails {
 /**
  * Replication eligibility results collection response model.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ReplicationEligibilityResultsCollection {
   /**
    * The replication eligibility results details.
@@ -6286,6 +6287,7 @@ model RecoveryPlanUnplannedFailoverInputProperties {
 /**
  * Supported operating systems.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model SupportedOperatingSystems
   extends Azure.ResourceManager.Foundations.Resource {
@@ -6367,6 +6369,7 @@ model OSVersionWrapper {
 /**
  * Vault health details definition.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model VaultHealthDetails extends Azure.ResourceManager.Foundations.Resource {
   /**

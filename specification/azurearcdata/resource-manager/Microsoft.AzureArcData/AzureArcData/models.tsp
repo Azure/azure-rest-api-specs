@@ -4064,6 +4064,7 @@ model SqlServerInstanceTelemetryRequest {
 /**
  * A section of the telemetry response for the SQL Server instance.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 model SqlServerInstanceTelemetryResponse {
   /**
@@ -4131,6 +4132,7 @@ model SqlServerInstanceBpaRequest {
 /**
  * A section of the SQL best practices assessment response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 model SqlServerInstanceBpaResponse {
   /**

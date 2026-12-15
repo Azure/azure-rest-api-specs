@@ -13,6 +13,7 @@ namespace Microsoft.Automation;
 /**
  * The response model for the list dsc nodes operation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model DscNodeListResult {
   /**
    * Gets or sets a list of dsc nodes.
@@ -34,6 +35,7 @@ model DscNodeListResult {
 /**
  * The response model for the list configuration operation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model DscConfigurationListResult {
   /**
    * Gets or sets a list of configurations.
@@ -56,6 +58,7 @@ model DscConfigurationListResult {
 /**
  * The response model for the list job operation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model DscNodeConfigurationListResult {
   /**
    * Gets or sets a list of Dsc node configurations.
@@ -1710,6 +1713,7 @@ model taskProperties {
 /**
  * result of listing all software update configuration
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model softwareUpdateConfigurationListResult {
   /**
@@ -1799,6 +1803,7 @@ model softwareUpdateConfigurationCollectionItemProperties {
 /**
  * The response model for the list deleted automation account.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model DeletedAutomationAccountListResult {
   /**
    * Gets or sets the list of deleted automation accounts.
@@ -1910,6 +1915,7 @@ model PrivateLinkResourceProperties {
 /**
  * Definition of the agent registration information type.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AgentRegistration {
   /**
    * Gets or sets the dsc meta configuration.
@@ -4092,6 +4098,7 @@ model JobScheduleCreateProperties {
 /**
  * Definition of the linked workspace.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model LinkedWorkspace {
   /**
    * Gets the id of the linked workspace.
@@ -4809,6 +4816,7 @@ model PythonPackageUpdateParameters {
   tags?: Record<string>;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model RunbookDraft {
   /**

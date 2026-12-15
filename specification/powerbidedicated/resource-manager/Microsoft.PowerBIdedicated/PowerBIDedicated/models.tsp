@@ -271,6 +271,7 @@ model DedicatedCapacities {
 /**
  * An object that represents enumerating SKUs for new resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model SkuEnumerationForNewResourceResult {
   /**
    * The collection of available SKUs for new resources
@@ -282,6 +283,7 @@ model SkuEnumerationForNewResourceResult {
 /**
  * An object that represents enumerating SKUs for existing resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model SkuEnumerationForExistingResourceResult {
   /**
    * The collection of available SKUs for existing resources

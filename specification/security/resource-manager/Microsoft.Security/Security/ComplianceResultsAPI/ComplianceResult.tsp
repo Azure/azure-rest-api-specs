@@ -57,12 +57,14 @@ interface ComplianceResults {
   /**
    * Security Compliance Result
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Compliance Results")
   get is ComplianceResultOps.Read<ComplianceResult, ErrorType = CloudError>;
 
   /**
    * Security compliance results in the subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Compliance Results")
   list is Azure.ResourceManager.Extension.ListByTarget<
     Azure.ResourceManager.Extension.ScopeParameter,

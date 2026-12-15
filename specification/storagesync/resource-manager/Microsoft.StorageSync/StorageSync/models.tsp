@@ -1275,6 +1275,7 @@ model TriggerChangeDetectionParameters {
 /**
  * Cloud endpoint AFS file share metadata signing certificate public keys.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model CloudEndpointAfsShareMetadataCertificatePublicKeys {
   /**
    * The first public key.
@@ -2538,6 +2539,7 @@ model RegisteredServerCreateParametersProperties {
   /**
    * Registered Server serverId
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published registered server PUT accepts serverId in both the path and the request body."
   serverId?: string;
 
   /**

@@ -38,6 +38,7 @@ interface ProductSettings {
   /**
    * Gets a setting.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Settings")
   get is Extension.Read<
     workspaceExternalResource,
@@ -48,6 +49,7 @@ interface ProductSettings {
   /**
    * Updates setting.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Settings")
   update is Extension.CreateOrReplaceSync<
     workspaceExternalResource,
@@ -58,6 +60,7 @@ interface ProductSettings {
   /**
    * Delete setting of the product.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Settings")
   delete is Extension.DeleteSync<
     workspaceExternalResource,
@@ -68,6 +71,7 @@ interface ProductSettings {
   /**
    * List of all the settings
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Settings")
   list is Extension.ListByTarget<
     workspaceExternalResource,

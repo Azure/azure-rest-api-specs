@@ -4035,6 +4035,7 @@ model IntegrationRuntimeStatus {
 /**
  * Azure-SSIS integration runtime outbound network dependency endpoints.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model IntegrationRuntimeOutboundNetworkDependenciesEndpointsResponse {
   /**
    * The list of outbound network dependency endpoints.
@@ -5949,6 +5950,7 @@ model PrivateEndpoint {
 /**
  * Wrapper for a collection of private link resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateLinkResourcesWrapper {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @pageItems

@@ -271,6 +271,7 @@ interface SnapshotPolicies {
   /**
    * Get volumes associated with snapshot policy
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @get
   @action("volumes")
   listVolumes is ArmResourceActionSync<

@@ -139,6 +139,7 @@ model ResourceProjection {
  * an ARM resource — the ARM resource invariants are enforced on the page's
  * items (`ResourceProjection`), not on the wrapper.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PagedResourceProjection {
   ...Azure.Core.Page<ResourceProjection>;
 

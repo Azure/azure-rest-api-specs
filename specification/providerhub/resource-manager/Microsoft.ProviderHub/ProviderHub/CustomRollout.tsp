@@ -53,6 +53,7 @@ interface CustomRollouts {
   /**
    * Stops or cancels the custom rollout, if in progress.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published CustomRollouts_Stop POST response is HTTP 200 without a body."
   stop is ArmResourceActionSync<CustomRollout, void, OkResponse>;
 }
 

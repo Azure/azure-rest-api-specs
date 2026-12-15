@@ -482,6 +482,7 @@ model AcceptOwnershipRequestProperties {
 /**
  * Subscription Accept Ownership Response
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AcceptOwnershipStatusResponse {
   /**
    * Newly created subscription Id.

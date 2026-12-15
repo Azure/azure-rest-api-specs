@@ -1847,6 +1847,7 @@ model AvailableEnvironmentModeProperties {
 /**
  * Collection of billing meters.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model BillingMeterCollection {
   /**
    * Collection of billing meters.
@@ -2469,6 +2470,7 @@ model DaprSecret {
 /**
  * Collection of Storage for Environments
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ConnectedEnvironmentStoragesCollection {
   /**
    * Collection of storage resources.
@@ -3861,6 +3863,7 @@ model ScheduledEntry {
 /**
  * Collection of Storage for Environments
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ManagedEnvironmentStoragesCollection {
   /**
    * Collection of storage resources.
@@ -8764,6 +8767,7 @@ model ReplicaContainer {
 /**
  * Container App Revision Replicas collection ARM resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ReplicaCollection {
   /**
    * Collection of resources.

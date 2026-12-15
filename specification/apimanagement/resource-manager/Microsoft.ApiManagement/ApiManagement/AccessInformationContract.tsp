@@ -250,6 +250,7 @@ interface AccessInformationContracts {
   /**
    * Gets the status of the most recent synchronization between the configuration database and the Git repository.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @get
   @action("syncState")
   getSyncState is AccessInformationContractOps.ActionSync<

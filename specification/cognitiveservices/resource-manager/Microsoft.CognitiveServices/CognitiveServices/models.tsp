@@ -3186,6 +3186,7 @@ model ResourceSkuRestrictionInfo {
 /**
  * The list of cognitive services accounts operation response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AccountSkuListResult {
   /**
    * Gets the list of Cognitive Services accounts and their properties.
@@ -3970,6 +3971,7 @@ model CalculateModelCapacityResultEstimatedCapacity {
 /**
  * A list of private endpoint connections
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateEndpointConnectionListResult {
   /**
    * Array of private endpoint connections
@@ -3981,6 +3983,7 @@ model PrivateEndpointConnectionListResult {
 /**
  * A list of private link resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateLinkResourceListResult {
   /**
    * Array of private link resources

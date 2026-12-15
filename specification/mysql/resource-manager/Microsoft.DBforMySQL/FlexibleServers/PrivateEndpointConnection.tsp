@@ -53,6 +53,7 @@ interface PrivateEndpointConnections {
   /**
    * Gets all private endpoint connections on a server.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   listByServer is Azure.ResourceManager.Legacy.PrivateEndpoints.ListSinglePageByParent<
     Server,
     PrivateEndpointConnection

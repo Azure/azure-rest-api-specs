@@ -9303,6 +9303,7 @@ model ErrorDetails {
 /**
  * Response for ApplicationGatewayAvailableWafRuleSets API service call.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @featureFile(Features.applicationGateway)
 model ApplicationGatewayAvailableWafRuleSetsResult {
   /**
@@ -10862,6 +10863,7 @@ model BastionSessionState {
 /**
  * Response for the CheckDnsNameAvailability API service call.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @featureFile(Features.virtualNetwork)
 model DnsNameAvailabilityResult {
   /**
@@ -10885,6 +10887,7 @@ model SwapResourceProperties {
 /**
  * SwapResource List with single entry to represent slot type on the specified cloud service.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @featureFile(Features.virtualNetwork)
 model SwapResourceListResult {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -11776,6 +11779,7 @@ model AdvertisedPublicPrefixProperties {
 /**
  * Contains stats associated with the peering.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @featureFile(Features.expressRoute)
 model ExpressRouteCircuitStats {
   /**
@@ -14119,6 +14123,7 @@ model SignatureOverridesFilterValuesResponse {
 /**
  * Describes an object containing an array with a single item
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @featureFile(Features.firewallPolicy)
 model SignaturesOverridesList {
   /**
@@ -20732,6 +20737,7 @@ model BGPCommunity {
 /**
  * Response for the ListServiceTags API service call.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @featureFile(Features.virtualNetwork)
 model ServiceTagsListResult {
   /**
@@ -20965,6 +20971,7 @@ model UnprepareNetworkPoliciesRequest {
 /**
  * Response for CheckIPAddressAvailability API service call.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @featureFile(Features.virtualNetwork)
 model IPAddressAvailabilityResult {
@@ -23291,6 +23298,7 @@ model CertificateAuthentication {
 /**
  * Response for GetConnectionSharedKey API service call.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @featureFile(Features.networkGateway)
 model ConnectionSharedKey extends SubResource {
@@ -23770,6 +23778,7 @@ model GetVpnSitesConfigurationRequest {
 /**
  * Collection of SecurityProviders.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @featureFile(Features.virtualWAN)
 model VirtualWanSecurityProviders {
   /**
@@ -25339,6 +25348,7 @@ model ListVirtualHubRouteTableV2sResult
 /**
  * List of ExpressRoute gateways.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @featureFile(Features.virtualWAN)
 model ExpressRouteGatewayList {
   /**
@@ -25497,6 +25507,7 @@ model VirtualHubId {
 /**
  * ExpressRouteConnection list.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @featureFile(Features.virtualWAN)
 model ExpressRouteConnectionList {
   /**

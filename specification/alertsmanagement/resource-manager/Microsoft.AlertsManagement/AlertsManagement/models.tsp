@@ -722,6 +722,7 @@ model ErrorResponseBody {
 /**
  * Alert Modification details
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model AlertModification extends ProxyResource {
   /**
@@ -861,6 +862,7 @@ model OperationDisplay {
 /**
  * alert meta data information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AlertsMetaData {
   /**
    * alert meta data property bag
@@ -882,6 +884,7 @@ model AlertsMetaDataProperties {
 /**
  * Summary of alerts based on the input filters and 'groupby' parameters.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model AlertsSummary extends ProxyResource {
   /**

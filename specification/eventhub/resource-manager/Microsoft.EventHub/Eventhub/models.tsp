@@ -449,6 +449,7 @@ enum CaptureIdentityType {
 /**
  * The response of the List Available Clusters operation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AvailableClustersList {
   /**
    * The count of readily available and pre-provisioned Event Hubs Clusters per region.
@@ -692,6 +693,7 @@ model Resource {
 /**
  * The response of the List Namespace IDs operation
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "The model name preserves the original casing from the OpenAPI specification for backward compatibility."
 model EHNamespaceIdListResult {
   /**
@@ -1127,6 +1129,7 @@ model PrivateLinkResourceProperties {
 /**
  * Result of the List NetworkSecurityPerimeterConfiguration operation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model NetworkSecurityPerimeterConfigurationList {
   /**
    * A collection of NetworkSecurityPerimeterConfigurations

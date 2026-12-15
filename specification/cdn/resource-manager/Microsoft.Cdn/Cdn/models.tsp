@@ -2773,6 +2773,7 @@ model AFDDomainUpdatePropertiesParameters {
   /**
    * The name of the profile which holds the domain.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only profile name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   profileName?: string;
 
@@ -2932,6 +2933,7 @@ model AFDEndpointPropertiesUpdateParameters {
   /**
    * The name of the profile which holds the endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only profile name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   profileName?: string;
 
@@ -3034,6 +3036,7 @@ model AFDOriginGroupUpdatePropertiesParameters {
   /**
    * The name of the profile which holds the origin group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only profile name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   profileName?: string;
 
@@ -3169,6 +3172,7 @@ model AFDOriginUpdatePropertiesParameters {
   /**
    * The name of the origin group which contains this origin.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only origin group name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   originGroupName?: string;
 
@@ -3340,6 +3344,7 @@ model RouteUpdatePropertiesParameters {
   /**
    * The name of the endpoint which holds the route.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only endpoint name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   endpointName?: string;
 
@@ -3481,6 +3486,7 @@ model RuleSetProperties extends AFDStateProperties {
   /**
    * The name of the profile which holds the rule set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only profile name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   profileName?: string;
 
@@ -3533,6 +3539,7 @@ model RuleUpdatePropertiesParameters {
   /**
    * The name of the rule set containing the rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only rule set name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   ruleSetName?: string;
 
@@ -3602,6 +3609,7 @@ model SecurityPolicyProperties extends AFDStateProperties {
   /**
    * The name of the profile which holds the security policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only profile name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   profileName?: string;
 
@@ -3653,6 +3661,7 @@ model SecretProperties extends AFDStateProperties {
   /**
    * The name of the profile which holds the secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only profile name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   profileName?: string;
 
@@ -3813,6 +3822,7 @@ model DeploymentVersionChange {
 /**
  * Metrics Response
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 model MetricsResponse {
   // FIXME: (utcDateTime) Please double check that this is the correct type for your scenario.
@@ -3868,6 +3878,7 @@ model Components1Gs0LlpSchemasMetricsresponsePropertiesSeriesItemsPropertiesData
 /**
  * Rankings Response
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 model RankingsResponse {
   // FIXME: (utcDateTime) Please double check that this is the correct type for your scenario.
@@ -3916,6 +3927,7 @@ model RankingsResponseTablesPropertiesItemsMetricsItem {
 /**
  * Continents Response
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 model ContinentsResponse {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -3941,6 +3953,7 @@ model ContinentsResponseCountryOrRegionsItem {
 /**
  * Resources Response
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 model ResourcesResponse {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -3988,6 +4001,7 @@ model ResourcesResponseCustomDomainsItem {
 /**
  * Waf Metrics Response
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 model WafMetricsResponse {
   // FIXME: (utcDateTime) Please double check that this is the correct type for your scenario.
@@ -4043,6 +4057,7 @@ model Components18OrqelSchemasWafmetricsresponsePropertiesSeriesItemsPropertiesD
 /**
  * Waf Rankings Response
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 model WafRankingsResponse {
   // FIXME: (utcDateTime) Please double check that this is the correct type for your scenario.

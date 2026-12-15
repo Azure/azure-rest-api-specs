@@ -890,6 +890,7 @@ model Channel {
   /**
    * The channel name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published channel PUT uses channelName in both the path and the request body discriminator."
   #suppress "@azure-tools/typespec-azure-core/no-string-discriminator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   channelName: string;
 
@@ -1516,6 +1517,7 @@ model ConnectionSettingResponseList is Azure.Core.Page<ConnectionSetting>;
 /**
  * The response body returned for a request to Bot Service Management to check per subscription hostSettings
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model HostSettingsResponse {
   /**
    * For in-conversation bot user authentication
@@ -1620,6 +1622,7 @@ model PrivateEndpointConnectionListResult {
 /**
  * A list of private link resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateLinkResourceListResult {
   /**
    * Array of private link resources
