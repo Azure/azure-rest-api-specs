@@ -198,6 +198,7 @@ interface ContainerAppPrivateLinkResources {
   /**
    * Lists the private link resources supported by a Container App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @summary("List private link resources for a given Container App.")
   list is ContainerAppPrivateLinkResourceOps.List<
     PrivateLinkResource,
@@ -207,6 +208,7 @@ interface ContainerAppPrivateLinkResources {
   /**
    * Gets the details of a private link resource supported by a Container App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @summary("Get a private link resource for a given Container App.")
   get is ContainerAppPrivateLinkResourceOps.Read<PrivateLinkResource>;
 }
@@ -219,6 +221,7 @@ interface ManagedEnvironmentPrivateLinkResources {
   /**
    * Gets the details of a private link resource supported by a managed environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @summary("Get a private link resource for a given managed environment.")
   get is ManagedEnvironmentPrivateLinkResourceOps.Read<PrivateLinkResource>;
 }

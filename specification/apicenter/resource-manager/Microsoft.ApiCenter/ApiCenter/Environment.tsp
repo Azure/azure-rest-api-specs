@@ -26,6 +26,7 @@ model Environment is ProxyResource<EnvironmentProperties> {
 interface Environments {
   @doc("Returns details of the environment.")
   get is ArmResourceRead<Environment>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @doc("Checks if specified environment exists.")
   @head
   head(

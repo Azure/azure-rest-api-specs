@@ -1664,6 +1664,7 @@ interface PolicyGroups {
 
 @armResourceOperations
 interface OperationStatus {
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @doc("Returns the current status of an async operation.")
   @autoRoute
   get(

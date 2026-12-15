@@ -26,6 +26,7 @@ model MetadataSchema is ProxyResource<MetadataSchemaProperties> {
 interface MetadataSchemas {
   @doc("Returns details of the metadata schema.")
   get is ArmResourceRead<MetadataSchema>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @doc("Checks if specified metadata schema exists.")
   @head
   head(

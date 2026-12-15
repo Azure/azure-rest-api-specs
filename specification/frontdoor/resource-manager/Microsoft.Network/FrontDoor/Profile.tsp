@@ -39,6 +39,7 @@ interface Profiles {
   /**
    * Gets an NetworkExperiment Profile by ProfileName
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @summary("Gets an NetworkExperiment Profile by ProfileName")
   @tag("NetworkExperimentProfiles")
@@ -47,6 +48,7 @@ interface Profiles {
   /**
    * Creates an NetworkExperiment Profile
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -71,6 +73,7 @@ interface Profiles {
   /**
    * Updates an NetworkExperimentProfiles
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates an NetworkExperimentProfiles by NetworkExperimentProfile name")
@@ -92,6 +95,7 @@ interface Profiles {
   /**
    * Deletes an NetworkExperiment Profile by ProfileName
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes an NetworkExperiment Profile by ProfileName")
@@ -108,6 +112,7 @@ interface Profiles {
   /**
    * Gets a list of Network Experiment Profiles within a resource group under a subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @summary("Gets a list of Network Experiment Profiles within a resource group under a subscription")
   @tag("NetworkExperimentProfiles")
@@ -120,6 +125,7 @@ interface Profiles {
   /**
    * Gets a list of Network Experiment Profiles under a subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @summary("Gets a list of Network Experiment Profiles under a subscription")
   @tag("NetworkExperimentProfiles")
@@ -132,6 +138,7 @@ interface Profiles {
   /**
    * Gets a list of Preconfigured Endpoints
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @summary("Gets a list of Preconfigured Endpoints")
   @list

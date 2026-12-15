@@ -37,6 +37,7 @@ interface NotebookWorkspaces {
   /**
    * Creates the notebook workspace for a Cosmos DB account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("NotebookWorkspacesResource")
   @put

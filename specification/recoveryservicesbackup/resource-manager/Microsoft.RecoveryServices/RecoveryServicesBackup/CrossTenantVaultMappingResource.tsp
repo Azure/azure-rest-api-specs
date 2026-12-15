@@ -558,6 +558,7 @@ interface BulkRestoreOperationStatusesFromCrossTenantVault {
   /**
    * Fetches the status of a bulk restore operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @added(Versions.v2026_08_31_preview)
   @removed(Versions.v2026_10_01)
   @added(Versions.v2026_10_31_preview)
@@ -596,6 +597,7 @@ interface BulkRestorePreCheckOperationStatusesFromCrossTenantVault {
   /**
    * Fetches the status of a bulk restore pre-check operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @added(Versions.v2026_08_31_preview)
   @removed(Versions.v2026_10_01)
   @added(Versions.v2026_10_31_preview)
@@ -681,6 +683,7 @@ interface ProtectedItemOperationStatusesFromCrossTenantVault {
    * Fetches the status of a cross-tenant operation such as triggering a restore.
    * The status can be in progress, completed or failed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @tag("CrossTenant")
   get is ProtectedItemOperationStatusesFromCrossTenantVaultOps.Read<OperationStatus>;
 }
@@ -931,6 +934,7 @@ interface ValidateOperationStatusFromCrossTenantVault {
   /**
    * Gets the status of a validate operation for cross-tenant restore scenarios.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @tag("CrossTenant")
   get is ValidateOperationStatusFromCrossTenantVaultOps.Read<OperationStatus>;
 }
@@ -1153,6 +1157,7 @@ interface CrossTenantVaultCredentialOperationStatuses {
    * Gets the status of an async vault credential generation operation.
    * Returns the current status (InProgress, Completed, Failed) and any associated job details.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @tag("CrossTenant")
   get is CrossTenantVaultCredentialOperationStatusesOps.Read<OperationStatus>;
 }

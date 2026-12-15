@@ -26,6 +26,7 @@ model Deployment is ProxyResource<DeploymentProperties> {
 interface Deployments {
   @doc("Returns details of the API deployment.")
   get is ArmResourceRead<Deployment>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @doc("Checks if specified API deployment exists.")
   @head
   head(

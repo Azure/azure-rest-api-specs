@@ -51,6 +51,7 @@ interface ServiceEntitlements {
   listBySubscription is ArmListBySubscription<ServiceEntitlement>;
 
   /** Gets the result of a long-running operation performed on a service entitlement. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/serviceEntitlements/{serviceEntitlementName}/operationResults/{operationId}")
   getOperationResult(

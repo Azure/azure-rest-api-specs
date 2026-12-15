@@ -118,7 +118,9 @@ interface AiGatewayPrivateEndpointConnections {
 @added(Versions.v2026_11_01)
 @armResourceOperations
 interface AiGatewayPrivateLinkResources {
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   get is AiGatewayPrivateLinkOps.Read<AiGatewayResource>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   listByAiGateway is AiGatewayPrivateLinkOps.ListByParent<AiGatewayResource>;
 }
 
@@ -298,6 +300,7 @@ interface AiGatewayApiKeyResources {
 @added(Versions.v2026_11_01)
 interface AiGatewayWorkspaceModelOperations {
   /** Lists models from every model provider in an AI Gateway workspace. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/aigateways/{aiGatewayName}/workspaces/{workspaceName}/models")
   @get
   @list

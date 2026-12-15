@@ -19,6 +19,7 @@ interface CheckNameAvailability {
   /**
    * Checks the resource name availability.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @summary("Performs the resource name availability check.")
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.DataReplication/locations/{location}/checkNameAvailability")
   @post
@@ -40,6 +41,7 @@ interface DeploymentPreflight {
   /**
    * Performs resource deployment preflight validation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @summary("Performs resource deployment validation.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataReplication/deployments/{deploymentId}/preflight")
   @armResourceAction(DeploymentPreflightModel)
@@ -68,6 +70,7 @@ interface OperationResults {
   /**
    * Gets the operations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @summary("Gets the operation result status.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataReplication/operationResults/{operationId}")
   @armResourceRead(ArmResponse<OperationStatus>)
@@ -85,6 +88,7 @@ interface LocationBasedOperationResults {
   /**
    * Gets the location based operation result.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @summary("Gets the location based operation result status.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataReplication/locations/{location}/operationResults/{operationId}")
   @armResourceRead(ArmResponse<OperationStatus>)

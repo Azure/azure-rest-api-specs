@@ -9,6 +9,7 @@ namespace Microsoft.PortalServices;
 
 @armResourceOperations
 interface PortalTenant {
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @doc("Compiles a file using inline content.")
   @route("/providers/Microsoft.PortalServices/compilefile")
   compilefile(

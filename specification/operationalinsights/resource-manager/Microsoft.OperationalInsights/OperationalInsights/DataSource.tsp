@@ -58,21 +58,25 @@ interface DataSources {
   /**
    * Gets a datasource instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   get is ArmResourceRead<DataSource>;
 
   /**
    * Create or update a data source.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   createOrUpdate is ArmResourceCreateOrReplaceSync<DataSource>;
 
   /**
    * Deletes a data source instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   delete is ArmResourceDeleteSync<DataSource>;
 
   /**
    * Gets the first page of data source instances in a workspace with the link to the next page.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   listByWorkspace is ArmResourceListByParent<
     DataSource,
     Parameters = DataSourcesListByWorkspaceParameters

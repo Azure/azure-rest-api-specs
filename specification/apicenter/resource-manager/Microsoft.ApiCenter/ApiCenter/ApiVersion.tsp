@@ -26,6 +26,7 @@ model ApiVersion is ProxyResource<ApiVersionProperties> {
 interface ApiVersions {
   @doc("Returns details of the API version.")
   get is ArmResourceRead<ApiVersion>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @doc("Checks if specified API version exists.")
   @head
   head(

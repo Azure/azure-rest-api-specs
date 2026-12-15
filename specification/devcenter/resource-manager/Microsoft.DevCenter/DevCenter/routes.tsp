@@ -31,6 +31,7 @@ interface SkusOperationGroup {
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Non-standard resource operation."
 interface OperationStatusesOperationGroup {
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "This is a valid response per operation status contract."
   @doc("Gets the current status of an async operation.")
   @summary("Get Operation Status")

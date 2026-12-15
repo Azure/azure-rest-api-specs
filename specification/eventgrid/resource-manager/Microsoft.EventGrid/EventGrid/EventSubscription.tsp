@@ -620,6 +620,7 @@ interface EventSubscriptionOperationGroup {
   /**
    * Get all delivery attributes for an event subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @summary("Get delivery attributes for an event subscription.")
   getDeliveryAttributes is EventSubscriptionOperationGroupOps.ActionSync<
     Extension.ScopeParameter,
@@ -631,6 +632,7 @@ interface EventSubscriptionOperationGroup {
   /**
    * Get the full endpoint URL for an event subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @summary("Get full URL of an event subscription.")
   getFullUrl is EventSubscriptionOperationGroupOps.ActionSync<
     Extension.ScopeParameter,

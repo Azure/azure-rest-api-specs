@@ -132,6 +132,7 @@ interface PolicyTokensOperationGroup {
   /**
    * This operation acquires a policy token in the given management group for the given request body.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @summary("Acquires a policy token at management group level.")
   @autoRoute
   @post
@@ -155,6 +156,7 @@ interface PolicyTokensOperationGroup {
   /**
    * This operation acquires a policy token in the given resource group for the given request body.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @added(Versions.v2026_07_01)
   @summary("Acquires a policy token at resource group level.")
   @autoRoute

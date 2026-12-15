@@ -53,6 +53,7 @@ interface SubscriptionOperationGroup {
   /**
    * Accept subscription ownership.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @route("/providers/Microsoft.Subscription/subscriptions/{subscriptionId}/acceptOwnership")
   acceptOwnership(
     ...ApiVersionParameter,
@@ -84,6 +85,7 @@ interface SubscriptionOperationOperationGroup {
   /**
    * Get the status of the pending Microsoft.Subscription API operations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @route("/providers/Microsoft.Subscription/subscriptionOperations/{operationId}")
   @get
   get(

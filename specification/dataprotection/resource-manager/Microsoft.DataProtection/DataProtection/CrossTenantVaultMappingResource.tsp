@@ -592,6 +592,7 @@ interface BackupInstanceOperationStatusFromDppCrossTenantVault {
   /**
    * Gets the status of a cross-tenant operation (e.g. a cross-tenant restore) for a backup instance of the mapped source vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is BackupInstanceOperationStatusFromCrossTenantVaultOps.Read<
     OperationResource,
@@ -665,6 +666,7 @@ interface BackupInstanceOperationResultFromDppCrossTenantVault {
    * mapped source vault - the leg the restore's Location header points at. Returns 202 with Location/Retry-After
    * while pending, and 200 with the operation result body when complete.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is BackupInstanceOperationResultFromCrossTenantVaultOps.Read<
     OperationJobExtendedInfo,

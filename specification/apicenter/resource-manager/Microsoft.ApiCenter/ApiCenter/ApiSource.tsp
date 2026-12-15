@@ -30,6 +30,7 @@ model ApiSource is ProxyResource<ApiSourceProperties> {
 interface ApiSources {
   @doc("Returns details of the API source.")
   get is ArmResourceRead<ApiSource>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @doc("Checks if specified API source exists.")
   @head
   head(

@@ -56,6 +56,7 @@ interface ApplicationDefinitions {
   /**
    * Gets the managed application definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @sharedRoute
   get is ApplicationDefinitionOps.Read<
     ApplicationDefinition,
@@ -65,12 +66,14 @@ interface ApplicationDefinitions {
   /**
    * Creates or updates a managed application definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @sharedRoute
   createOrUpdate is ApplicationDefinitionOps.CreateOrUpdateSync<ApplicationDefinition>;
 
   /**
    * Updates the managed application definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @sharedRoute
   @patch(#{ implicitOptionality: false })
   update is ApplicationDefinitionOps.CustomPatchSync<
@@ -81,6 +84,7 @@ interface ApplicationDefinitions {
   /**
    * Deletes the managed application definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @sharedRoute
   delete is ApplicationDefinitionOps.DeleteSync<ApplicationDefinition>;
 }
@@ -92,6 +96,7 @@ interface ApplicationDefinitionOpsById {
   /**
    * Gets the managed application definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @sharedRoute
   getById is ApplicationDefinitionOps.Read<
     ApplicationDefinition,
@@ -101,6 +106,7 @@ interface ApplicationDefinitionOpsById {
   /**
    * Creates or updates a managed application definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: this application definition override retains its existing shared-route disambiguation suffix."
   @sharedRoute
   createOrUpdateById is ApplicationDefinitionOps.CreateOrUpdateSync<ApplicationDefinition>;
@@ -108,6 +114,7 @@ interface ApplicationDefinitionOpsById {
   /**
    * Updates the managed application definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @sharedRoute
   @patch(#{ implicitOptionality: false })
   updateById is ApplicationDefinitionOps.CustomPatchSync<
@@ -118,6 +125,7 @@ interface ApplicationDefinitionOpsById {
   /**
    * Deletes the managed application definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @sharedRoute
   deleteById is ApplicationDefinitionOps.DeleteSync<ApplicationDefinition>;
 }
@@ -128,11 +136,13 @@ interface ApplicationDefinitionListOperationGroup {
   /**
    * Lists the managed application definitions in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   listByResourceGroup is ArmResourceListByParent<ApplicationDefinition>;
 
   /**
    * Lists all the application definitions within a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   listBySubscription is ArmListBySubscription<ApplicationDefinition>;
 }
 

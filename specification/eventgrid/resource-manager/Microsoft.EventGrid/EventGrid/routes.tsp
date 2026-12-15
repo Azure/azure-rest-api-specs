@@ -230,6 +230,7 @@ interface TopicsOperationGroup {
   /**
    * List event types for a topic.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @summary("List topic event types.")
   @action("eventTypes")
   @get

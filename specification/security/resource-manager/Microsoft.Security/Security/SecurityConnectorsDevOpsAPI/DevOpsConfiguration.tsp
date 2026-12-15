@@ -196,6 +196,7 @@ interface DevOpsConfigurations {
   /**
    * Get devops long running operation result.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @summary("Get devops long running operation result.")
   @tag("DevOps")
   @get

@@ -57,12 +57,14 @@ interface ImportMachinesJobs {
   /**
    * Gets the import job with the given job name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @tag("ImportJobsController")
   getImportjob is ArmResourceRead<ImportMachinesJob>;
 
   /**
    * Method to get all import machines job for the given site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @tag("ImportJobsController")
   listImportjobs is ArmResourceListByParent<
     ImportMachinesJob,

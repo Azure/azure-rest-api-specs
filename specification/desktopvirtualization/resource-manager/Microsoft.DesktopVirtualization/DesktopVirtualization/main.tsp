@@ -51,6 +51,7 @@ namespace Microsoft.DesktopVirtualization;
  *   GET "/providers/Microsoft.ContosoProviderHub/operations"
  */
 interface Operations {
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Provider-level operations discovery returns supported RP operations, not ARM resource instances; preserve the existing custom route and response model."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "This is the standard operations interface for our service"
   @tag("Operations")

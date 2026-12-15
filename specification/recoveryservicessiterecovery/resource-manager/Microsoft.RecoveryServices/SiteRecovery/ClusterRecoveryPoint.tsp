@@ -91,6 +91,7 @@ interface ClusterRecoveryPointsOperationGroup {
   /**
    * Get the details of specified recovery point.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @summary("Gets a recovery point.")
   get is ClusterRecoveryPointOps.Read<ClusterRecoveryPoint>;
 }
@@ -100,6 +101,7 @@ interface ClusterRecoveryPoints {
   /**
    * The list of cluster recovery points.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @summary("Gets the list of cluster recovery points.")
   listByReplicationProtectionCluster is ClusterRecoveryPointOps.List<
     ClusterRecoveryPoint,

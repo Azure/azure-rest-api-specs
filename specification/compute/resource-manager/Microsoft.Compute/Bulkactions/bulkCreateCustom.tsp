@@ -335,6 +335,7 @@ interface BulkCreateCustom {
     Response = ArmResponse<LocationBasedBulkCreateCustom>
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @doc("Get the status of an async operation of a BulkCreateCustom.")
   @get
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/bulkCreateCustom/asyncOperations/{asyncOperationId}")

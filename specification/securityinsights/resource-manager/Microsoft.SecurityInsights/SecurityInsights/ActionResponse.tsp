@@ -47,6 +47,7 @@ interface ActionResponses {
    * Creates or updates the action of alert rule.
    */
   // Customized resource creation, since request body isn't the resource itself
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @put
