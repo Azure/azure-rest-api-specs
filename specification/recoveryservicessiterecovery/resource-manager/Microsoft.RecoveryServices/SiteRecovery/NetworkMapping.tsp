@@ -37,6 +37,7 @@ interface NetworkMappings {
   /**
    * Gets the details of an ASR network mapping.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets network mapping by name.")
   get is ArmResourceRead<NetworkMapping, Error = never>;
@@ -44,6 +45,7 @@ interface NetworkMappings {
   /**
    * The operation to create an ASR network mapping.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates network mapping.")
@@ -60,6 +62,7 @@ interface NetworkMappings {
   /**
    * The operation to update an ASR network mapping.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @patch(#{ implicitOptionality: false })
   @summary("Updates network mapping.")
@@ -72,6 +75,7 @@ interface NetworkMappings {
   /**
    * The operation to delete a network mapping.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete network mapping.")
@@ -80,6 +84,7 @@ interface NetworkMappings {
   /**
    * Lists all ASR network mappings for the specified network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets all the network mappings under a network.")
   listByReplicationNetworks is ArmResourceListByParent<

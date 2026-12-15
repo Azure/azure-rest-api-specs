@@ -38,6 +38,7 @@ interface VCenters {
   /**
    * Gets the details of a registered vCenter server(Add vCenter server).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the details of a vCenter.")
   get is ArmResourceRead<VCenter, Error = never>;
@@ -45,6 +46,7 @@ interface VCenters {
   /**
    * The operation to create a vCenter object..
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Add vCenter.")
@@ -61,6 +63,7 @@ interface VCenters {
   /**
    * The operation to update a registered vCenter.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @patch(#{ implicitOptionality: false })
   @summary("Update vCenter operation.")
@@ -73,6 +76,7 @@ interface VCenters {
   /**
    * The operation to remove(unregister) a registered vCenter server from the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Remove vcenter operation.")
@@ -81,6 +85,7 @@ interface VCenters {
   /**
    * Lists the vCenter servers registered in a fabric.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of vCenter registered under a fabric.")
   listByReplicationFabrics is ArmResourceListByParent<

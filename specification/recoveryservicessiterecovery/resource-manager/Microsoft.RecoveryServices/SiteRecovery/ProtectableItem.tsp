@@ -37,6 +37,7 @@ interface ProtectableItems {
   /**
    * The operation to get the details of a protectable item.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the details of a protectable item.")
   get is ArmResourceRead<ProtectableItem, Error = never>;
@@ -44,6 +45,7 @@ interface ProtectableItems {
   /**
    * Lists the protectable items in a protection container.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of protectable items.")
   listByReplicationProtectionContainers is ArmResourceListByParent<
