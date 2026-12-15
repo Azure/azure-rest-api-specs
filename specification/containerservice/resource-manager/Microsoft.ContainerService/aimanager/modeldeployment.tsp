@@ -68,7 +68,7 @@ model ModelDeploymentProperties {
   modelResourceId: AIModelResourceId;
 
   @visibility(Lifecycle.Create, Lifecycle.Read)
-  @doc("Full Azure resource ID of a `ModelSource` to use when pulling artifacts for this deployment, including the LoRA adapters in `adapters`. Immutable after creation.")
+  @doc("Full Azure resource ID of a `ModelSource` to use when pulling artifacts for this deployment. Immutable after creation.")
   modelSourceResourceId?: ModelSourceResourceId;
 
   @doc("Runtime performance mode.")
@@ -174,7 +174,7 @@ model Adapter {
   @doc("The adapter name, unique across all model deployments in the AI Manager namespace. To use this LoRA adapter, set this name as the `model` in the inference request body.")
   name: string;
 
-  @doc("The source URI of the adapter in Microsoft Foundry, from which the adapter is downloaded, e.g. `https://example.services.ai.azure.com/api/projects/proj-default/models/private-qwen/versions/1/credentials?api-version=2025-11-15-preview`. The adapter is downloaded through the `ModelSource` specified by `properties.modelSourceResourceId`, which must have permission to access this URI.")
+  @doc("The source URI of the adapter in Microsoft Foundry, from which the adapter is downloaded, e.g. `https://example.services.ai.azure.com/api/projects/proj-default/models/private-qwen/versions/1/credentials?api-version=2025-11-15-preview`. The adapter is downloaded using the managed identity in `credential.managedIdentity` of the `MicrosoftFoundry` ModelSource specified by `properties.modelSourceResourceId`. The user must grant this managed identity permission to download the adapter from this URI, e.g. the `Foundry User` role on the Foundry project that contains the adapter.")
   sourceUri: url;
 }
 
