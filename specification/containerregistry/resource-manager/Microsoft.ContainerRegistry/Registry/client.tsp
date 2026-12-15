@@ -508,6 +508,11 @@ namespace Microsoft.ContainerRegistry {
   "csharp"
 );
 @@clientName(
+  RegistrySingleRegionWrite,
+  "ContainerRegistrySingleRegionWriteStatus",
+  "csharp"
+);
+@@clientName(
   Registries.checkNameAvailability,
   "CheckContainerRegistryNameAvailability",
   "csharp"

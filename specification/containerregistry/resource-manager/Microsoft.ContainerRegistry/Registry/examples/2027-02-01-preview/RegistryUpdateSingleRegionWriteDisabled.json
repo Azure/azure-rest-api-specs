@@ -1,0 +1,52 @@
+{
+  "title": "RegistryUpdateSingleRegionWriteDisabled",
+  "operationId": "Registries_Update",
+  "parameters": {
+    "api-version": "2027-02-01-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myResourceGroup",
+    "registryName": "myRegistry",
+    "registryUpdateParameters": {
+      "properties": {
+        "singleRegionWrite": "Disabled"
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.ContainerRegistry/registries/myRegistry",
+        "name": "myRegistry",
+        "type": "Microsoft.ContainerRegistry/registries",
+        "location": "westus",
+        "sku": {
+          "name": "Premium",
+          "tier": "Premium"
+        },
+        "properties": {
+          "provisioningState": "Succeeded",
+          "singleRegionWrite": "Disabled"
+        }
+      }
+    },
+    "201": {
+      "headers": {
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.ContainerRegistry/registries/myRegistry/operationStatuses/registries-00000000-0000-0000-0000-000000000000?api-version=2027-02-01-preview"
+      },
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.ContainerRegistry/registries/myRegistry",
+        "name": "myRegistry",
+        "type": "Microsoft.ContainerRegistry/registries",
+        "location": "westus",
+        "sku": {
+          "name": "Premium",
+          "tier": "Premium"
+        },
+        "properties": {
+          "provisioningState": "Updating",
+          "singleRegionWrite": "Disabled"
+        }
+      }
+    }
+  }
+}

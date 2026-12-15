@@ -209,6 +209,21 @@ union RegionalEndpoints {
 }
 
 /**
+ * Whether supported artifact writes are routed to the registry's home region.
+ * The home region is the Azure region where the registry was created.
+ */
+@added(Versions.vLatestPreview)
+union RegistrySingleRegionWrite {
+  string,
+
+  /** Supported artifact writes are routed to the home region. */
+  Enabled: "Enabled",
+
+  /** Single-region write routing is disabled. */
+  Disabled: "Disabled",
+}
+
+/**
  * The connectivity protocol for the registry.
  */
 union EndpointProtocol {
@@ -355,6 +370,15 @@ model RegistryProperties {
    */
   @added(Versions.v2026_11_01)
   regionalEndpoints?: RegionalEndpoints;
+
+  /**
+   * Routes supported artifact writes to the registry's home region when Enabled.
+   * The home region is the Azure region where the registry was created.
+   * Defaults to Disabled for new registries. If omitted when updating an existing
+   * registry, the current setting is preserved.
+   */
+  @added(Versions.vLatestPreview)
+  singleRegionWrite?: RegistrySingleRegionWrite;
 
   /**
    * List of host names that will serve registry when RegionalEndpoints is enabled.
@@ -777,6 +801,14 @@ model RegistryPropertiesUpdateParameters {
    */
   @added(Versions.v2026_11_01)
   regionalEndpoints?: RegionalEndpoints;
+
+  /**
+   * Routes supported artifact writes to the registry's home region when Enabled.
+   * The home region is the Azure region where the registry was created.
+   * If omitted, the current setting is preserved.
+   */
+  @added(Versions.vLatestPreview)
+  singleRegionWrite?: RegistrySingleRegionWrite;
 
   /**
    * The connectivity protocol for the registry, such as IPv4 or dual stack (IPv4 and IPv6).
