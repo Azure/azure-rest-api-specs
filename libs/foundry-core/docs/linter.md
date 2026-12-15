@@ -87,12 +87,34 @@ conflict with Foundry patterns:
 
 The ruleset also replaces these upstream rules with Foundry Core wrappers. Each wrapper retains the
 upstream check for Foundry declarations and skips diagnostics exclusive to OpenAI-compatible
-operations. A declaration used by both APIs is still checked.
+operations. A declaration used by both APIs is still checked. Usage follows the operations' types
+in every direction, including the types of earlier API versions, models copied or spread into
+used models, and the enums and unions of referenced members.
 
-| Library | Wrapped rules |
-| ------- | ------------- |
-| Azure Core | [`bad-record-type`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/bad-record-type), [`documentation-required`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/documentation-required), [`no-closed-literal-union`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-closed-literal-union), [`no-enum`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-enum), [`no-multiple-discriminator`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-multiple-discriminator), [`no-nullable`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-nullable), [`no-openapi`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-openapi), [`no-query-explode`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-query-explode), [`no-response-body`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-response-body), [`no-string-discriminator`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-string-discriminator), [`no-unknown`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-unknown), [`operation-missing-api-version`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/operation-missing-api-version), [`use-standard-names`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/use-standard-names) |
-| Client Generator Core | [`property-name-conflict`](https://azure.github.io/typespec-azure/docs/libraries/typespec-client-generator-core/rules/property-name-conflict) |
+Azure Core:
+
+- [`bad-record-type`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/bad-record-type)
+- [`documentation-required`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/documentation-required)
+- [`no-closed-literal-union`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-closed-literal-union)
+- [`no-enum`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-enum)
+- [`no-multiple-discriminator`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-multiple-discriminator)
+- [`no-nullable`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-nullable)
+- [`no-openapi`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-openapi)
+- [`no-query-explode`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-query-explode)
+- [`no-response-body`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-response-body)
+- [`no-string-discriminator`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-string-discriminator)
+- [`no-unknown`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-unknown)
+- [`operation-missing-api-version`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/operation-missing-api-version)
+- [`use-standard-names`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/use-standard-names)
+
+Client Generator Core:
+
+- [`property-name-conflict`](https://azure.github.io/typespec-azure/docs/libraries/typespec-client-generator-core/rules/property-name-conflict)
+
+A wrapper reports under the Foundry Core rule ID, so suppress its findings with that ID, such as
+`#suppress "@azure-tools/typespec-foundry-core/no-enum"`. Suppressions with the upstream ID, such as
+`@azure-tools/typespec-azure-core/no-enum`, no longer apply in projects that extend this ruleset.
+Declarations used only by OpenAI-compatible operations need no suppression.
 
 ```tsp
 model Widget {

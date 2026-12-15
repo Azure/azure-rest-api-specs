@@ -1,5 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { foundryTemplates, lint, lintTargets, lintWithRuleSet } from "./tester.ts";
+import { foundryTemplates, lint, lintTargets, lintWithRuleSet, type LintResult } from "./tester.ts";
+
+/**
+ * The stand-in templates omit doc comments and keep the spec's closed `order` union, which the
+ * wrapped Azure Core rules report. Tests of the Foundry rules ignore those findings.
+ */
+function withoutWrappedAzureCoreFindings(results: LintResult[]): LintResult[] {
+  return results.filter(
+    (result) =>
+      result.rule !== "documentation-required" && result.rule !== "no-closed-literal-union",
+  );
+}
 
 describe("data-plane ruleset", () => {
   it("enables the Foundry rules through the package name", async () => {
@@ -11,7 +22,11 @@ describe("data-plane ruleset", () => {
       `,
       "data-plane",
     );
-    expect(results.map((result) => result.rule).sort()).toEqual([
+    expect(
+      withoutWrappedAzureCoreFindings(results)
+        .map((result) => result.rule)
+        .sort(),
+    ).toEqual([
       "@azure-tools/typespec-azure-core/casing-style",
       "action-separator",
       "route-casing",
@@ -35,7 +50,7 @@ describe("data-plane ruleset", () => {
       `,
       "data-plane",
     );
-    expect(results).toEqual([]);
+    expect(withoutWrappedAzureCoreFindings(results)).toEqual([]);
   });
 
   it("replaces the conflicting Azure Core settings of the rulesets that precede it", async () => {

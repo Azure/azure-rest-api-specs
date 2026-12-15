@@ -1,5 +1,5 @@
 import type { LinterDefinition } from "@typespec/compiler";
-import { createOpenAICompatibleTargetFilter } from "./utils.ts";
+import { getOpenAIExclusiveTargetFilter } from "./openai-exclusive.ts";
 
 type SyncLinterRule = Extract<LinterDefinition["rules"][number], { async?: false }>;
 
@@ -19,11 +19,11 @@ export function createOpenAICompatibleRule(
   return {
     ...rule,
     create(context) {
-      const isOpenAICompatibleTarget = createOpenAICompatibleTargetFilter(context.program);
+      const isOpenAIExclusive = getOpenAIExclusiveTargetFilter(context.program);
       return rule.create({
         ...context,
         reportDiagnostic: (diagnostic) => {
-          if (!isOpenAICompatibleTarget(diagnostic.target)) {
+          if (!isOpenAIExclusive(diagnostic.target)) {
             context.reportDiagnostic(diagnostic);
           }
         },
