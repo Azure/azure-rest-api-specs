@@ -18,6 +18,7 @@ interface RadiologyInsightsClient {
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "Polling through operation-location"
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "https://github.com/microsoft/typespec/issues/2037"
   #suppress "@azure-tools/typespec-azure-core/use-standard-names" "Legacy name"
+  #suppress "@azure-tools/typespec-client-generator-core/use-valid-client-lro-result" "Preserve the shipped Java and Python SDK result type."
   inferRadiologyInsights is AzureHealthInsights.RadiologyInsights.createJob;
 }
 
