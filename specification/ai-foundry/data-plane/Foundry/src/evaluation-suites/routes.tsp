@@ -32,7 +32,6 @@ interface EvaluationSuites
   // POST /evaluation_suites/{name}/versions
   /** Creates a new evaluation suite version with an auto-incremented version identifier. */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method EvaluationSuites.createEvaluationSuiteVersion; renaming it would change the client API."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Create an evaluation suite version")
   @post
   @route("/evaluation_suites/{name}/versions")
@@ -44,6 +43,7 @@ interface EvaluationSuites
       @path
       name: string;
 
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @doc("The evaluation suite version to create.")
       @bodyRoot
       evaluationSuiteVersion: EvaluationSuiteVersion;
@@ -53,7 +53,6 @@ interface EvaluationSuites
 
   // POST /evaluation_suites/{name}:run
   /** Runs an evaluation using the suite's testing criteria and dataset. */
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Run an evaluation suite")
   @post
   @route("/evaluation_suites/{name}:run")
@@ -77,8 +76,6 @@ interface EvaluationSuites
 // Generate API (LRO jobs pattern — follows evaluator_generation_jobs)
 // ---------------------------------------------------------------------------
 
-#suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "OpenAI-based operations are definitionally non-standard"
 @tag("EvaluationSuiteGenerationJobs")
 @removed(Versions.v1)
 interface EvaluationSuiteGenerationJobs {

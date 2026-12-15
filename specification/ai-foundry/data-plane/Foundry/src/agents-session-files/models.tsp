@@ -18,6 +18,7 @@ alias UploadSessionFileParams = {
   @query path: string;
 
   /** The binary file content to upload. */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @header("Content-Type") contentType: "application/octet-stream";
 
   @body content: bytes;
@@ -59,6 +60,7 @@ alias DeleteSessionFileParams = {
   @query path: string;
 
   /** Whether to recursively delete directory contents. The service defaults to `false` if a value is not specified by the caller. */
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @query recursive?: boolean = false;
 };
 
@@ -78,6 +80,7 @@ model SessionFileWriteResponse {
 
 @doc("A single entry in a directory listing.")
 model SessionDirectoryEntry {
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The name of the file or directory.")
   @maxLength(255)
   name: string;
@@ -89,6 +92,7 @@ model SessionDirectoryEntry {
   is_directory: boolean;
 
   /** The Unix timestamp (in seconds) when the file was last modified. */
+  #suppress "@azure-tools/typespec-foundry-core/use-foundry-timestamp" "Back compat: Existing date-time wire format; changing it to Unix seconds would break clients."
   @encode("unixTimestamp", int64)
   modified_time: utcDateTime;
 }

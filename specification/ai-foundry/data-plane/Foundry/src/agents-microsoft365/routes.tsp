@@ -13,13 +13,13 @@ namespace Azure.AI.Projects;
  * agent is identified by `agent_name` in the route and resolved server-side; the caller must have
  * write access to the agent's workspace.
  */
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" ""
 @tag("Agent Microsoft 365 Publishing")
 interface Microsoft365Publishing {
   /**
    * Publishes a Foundry agent to Microsoft 365 / Microsoft Teams and returns the published title and
    * Teams app ids.
    */
+  #suppress "@azure-tools/typespec-foundry-core/action-separator" "Back compat: Existing route uses a path segment for this action; changing it would break clients."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.publishAgentToMicrosoft365; renaming it would change the client API."
   @summary("Publish an agent to Microsoft 365")
   @post
@@ -45,6 +45,7 @@ interface Microsoft365Publishing {
    * also be authorized to remove that title. This is a conditional legacy ownership requirement, not a universal
    * requirement for all unpublish operations.
    */
+  #suppress "@azure-tools/typespec-foundry-core/action-separator" "Back compat: Existing /unpublish route; changing the path would break clients."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.unpublishAgentFromMicrosoft365; renaming it would change the client API."
   @summary("Unpublish an agent from Microsoft 365")
   @post
@@ -90,6 +91,8 @@ interface Microsoft365Publishing {
       /**
        * When true, returns defaults for publishing the agent as an autopilot (digital worker) agent.
        */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
+      #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
       @query publishAsDigitalWorker?: boolean = false;
     },
     Microsoft365PublishDefaults

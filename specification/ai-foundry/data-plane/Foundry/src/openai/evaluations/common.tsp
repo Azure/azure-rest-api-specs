@@ -58,6 +58,7 @@ model EvaluationVoiceModelConfiguration {
 model EvaluationAzureStandardVoiceModelConfiguration
   extends EvaluationVoiceModelConfiguration {
   /** The voice kind. Always `azure-standard`. */
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   type: "azure-standard";
 
   /** The Azure neural voice name. */
@@ -73,12 +74,15 @@ model EvaluationAzureStandardVoiceModelConfiguration
 /** Represents a set of parameters used to control the sampling behavior of a language model during text generation. */
 model ModelSamplingParams {
   /** The temperature parameter for sampling. Defaults to 1.0. */
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   temperature?: float32 = 1.0;
 
   /** The top-p parameter for nucleus sampling. Defaults to 1.0. */
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   top_p?: float32 = 1.0;
 
   /** The random seed for reproducibility. Defaults to 42. */
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   seed?: int32 = 42;
 
   /** The maximum number of tokens allowed in the completion. */

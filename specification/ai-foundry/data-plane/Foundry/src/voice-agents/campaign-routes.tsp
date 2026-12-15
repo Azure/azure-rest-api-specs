@@ -6,7 +6,6 @@ using Azure.Core;
 
 namespace Azure.AI.Projects;
 
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Agent-scoped Campaign reads, cursor pages and retained monitors use Foundry operation wrappers; asynchronous actions reuse the shared configurable job templates."
 @doc("Name-addressed Campaigns owned by the route Agent.")
 @tag("TelephonyCampaigns")
 interface TelephonyCampaigns {
@@ -57,6 +56,7 @@ interface TelephonyCampaigns {
       @path
       campaign_name: TelephonyCampaignName;
 
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @doc("Retry key: matching submitted inputs and original If-Match replay the saved monitor before current-state checks. Conflicting reuse returns 409 operation_id_conflict; retained creation keys after deletion return 409 campaign_deleted.")
       @header("Operation-Id")
       operationId?: TelephonyCampaignOperationId;
@@ -159,6 +159,7 @@ interface TelephonyCampaigns {
       @header("If-Match")
       if_match: Azure.Core.eTag;
 
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @doc("Optional retry key, generated if omitted. Original If-Match/key replays 202 even after deletion/name reuse, never touching a replacement; conflicts return 409. Failed cancellation needs a fresh key/current token.")
       @header("Operation-Id")
       operationId?: TelephonyCampaignOperationId;
@@ -167,7 +168,7 @@ interface TelephonyCampaigns {
     WithRequiredFoundryPreviewHeader<AgentDefinitionOptInKeys.voice_agents_v1_preview>
   >;
 
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "Azure DELETE LRO pattern specifies a bodyless 202 with Operation-Location; polling returns the operation body."
+  #suppress "@azure-tools/typespec-foundry-core/no-response-body" "Azure DELETE LRO pattern specifies a bodyless 202 with Operation-Location; polling returns the operation body."
   @doc("Deletes a terminal Campaign and its recipient/task data asynchronously. Returns bodyless 202 with a monitor, not a tombstone; completion makes GET return 404 and lists omit it. Dataset, connections, Agent, independent jobs and call history are preserved.")
   @summary("Delete a telephony campaign")
   @extension(
@@ -202,6 +203,7 @@ interface TelephonyCampaigns {
       @header("If-Match")
       if_match: Azure.Core.eTag;
 
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @doc("Optional retry key. Original If-Match/key replays 202 even after deletion/name reuse, never touching a new instance; conflicts return 409. Failed cleanup needs a fresh key/current token.")
       @header("Operation-Id")
       operationId?: TelephonyCampaignOperationId;

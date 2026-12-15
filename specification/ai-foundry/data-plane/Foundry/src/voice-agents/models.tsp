@@ -30,6 +30,7 @@ namespace Azure.AI.ProjectsInternal {
     @doc("The phone destination to call.")
     destination: TelephonyAddress;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("Same-project Twilio, ACS/Teams Phone extensibility or SipOutbound connection; no inbound binding needed. SIP requires CustomKeys and a DNS target, revalidated before dialing, not a connectivity guarantee.")
     @minLength(1)
     @maxLength(256)
@@ -89,6 +90,7 @@ namespace Azure.AI.Projects {
     @doc("The unique id of the conversation.")
     id: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: Existing object property; removing it would break clients."
     @doc("The object type. Always `voice.conversation`.")
     object: "voice.conversation";
 
@@ -486,6 +488,7 @@ namespace Azure.AI.Projects {
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Keeping for backward compatibility."
   @doc("A streamed WAV (`audio/wav`) audio response. The bytes are streamed through the service; no SAS URL is returned.")
   model VoiceAudioStream {
+    #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
     @doc("The content type of the streamed audio.")
     @header("Content-Type")
     contentType: "audio/wav";
@@ -585,6 +588,7 @@ namespace Azure.AI.Projects {
     @visibility(Lifecycle.Create, Lifecycle.Read)
     name: TelephonyTransferTargetName;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("A description that helps the voice agent decide when to use this target.")
     @minLength(1)
     @maxLength(1024)
@@ -597,15 +601,18 @@ namespace Azure.AI.Projects {
   @doc("The request to update an existing telephony binding. Every property is optional and the binding's provider is immutable.")
   @clientName("UpdateTelephonyBindingContent", "csharp")
   model UpdateTelephonyBindingRequest {
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("Replacement label: omit to preserve, null/blank to clear. Trimmed before length validation.")
     @maxLength(128)
     label?: string | null;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("Replacement same-project connection for Teams or SIP (SipInbound only); immutable for Twilio. Null/blank names are invalid.")
     @minLength(1)
     @maxLength(256)
     connection_name?: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("Teams/SIP display number, not SIP routing. Omit to preserve; null/empty/blank clears. Unsupported for Twilio.")
     @maxLength(64)
     phone_number?: string | null;
@@ -625,11 +632,13 @@ namespace Azure.AI.Projects {
     @doc("The telephony provider.")
     provider: TelephonyProvider;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The Foundry connection name for the telephony provider.")
     @minLength(1)
     @maxLength(256)
     connection_name: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The optional display label for the binding.")
     @maxLength(128)
     label?: string;
@@ -644,6 +653,7 @@ namespace Azure.AI.Projects {
     @doc("The Microsoft Teams Phone extensibility provider.")
     provider: TelephonyProvider.teams_phone_extensibility;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The optional display phone number for the Teams resource account.")
     @maxLength(64)
     phone_number?: string;
@@ -668,6 +678,7 @@ namespace Azure.AI.Projects {
     @doc("The SIP provider.")
     provider: TelephonyProvider.sip;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("Optional display metadata, not a routing key or E.164-constrained destination.")
     @maxLength(64)
     phone_number?: string;
@@ -686,11 +697,13 @@ namespace Azure.AI.Projects {
     @doc("The telephony provider.")
     provider: TelephonyProvider;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The Foundry connection name for the telephony provider.")
     @minLength(1)
     @maxLength(256)
     connection_name: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The optional display label for the binding.")
     @maxLength(128)
     label?: string;
@@ -709,6 +722,7 @@ namespace Azure.AI.Projects {
     @doc("The Microsoft Teams Phone extensibility provider.")
     provider: TelephonyProvider.teams_phone_extensibility;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The optional display phone number for the Teams resource account.")
     @maxLength(64)
     phone_number?: string;
@@ -733,6 +747,7 @@ namespace Azure.AI.Projects {
     @doc("The SIP provider.")
     provider: TelephonyProvider.sip;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("Optional display phone metadata, not a routing key.")
     @maxLength(64)
     phone_number?: string;
@@ -759,6 +774,7 @@ namespace Azure.AI.Projects {
 
   /** The optimistic-concurrency precondition for mutating a telephony resource. */
   alias TelephonyIfMatchHeader = {
+    #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
     @doc("The entity tag returned by the latest read. The request fails if the resource changed since that read.")
     @header("If-Match")
     ifMatch: Azure.Core.eTag;
@@ -930,6 +946,7 @@ namespace Azure.AI.Projects {
     @pattern("^[0-9a-f]{16}$")
     root_span_id?: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The voice-agent conversation identifier, when a conversation was created.")
     @maxLength(256)
     conversation_id?: string;
@@ -1137,22 +1154,27 @@ namespace Azure.AI.Projects {
     @doc("The source of the event timestamp.")
     timestamp_source: TelephonyCallTimestampSource;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("A stable service-generated reason associated with this lifecycle event, not necessarily the final outcome of the call. Additional string codes may be returned.")
     @maxLength(128)
     reason?: TelephonyCallLifecycleEventReason;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The provider event identifier used for idempotency, when supplied.")
     @maxLength(256)
     provider_event_id?: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
     @doc("The provider event sequence, when supplied.")
     @minValue(0)
     provider_sequence?: int64;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
     @doc("The provider status code associated with the event.")
     @minValue(0)
     provider_status_code?: int32;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
     @doc("The provider subcode associated with the event.")
     @minValue(0)
     provider_sub_code?: int32;
@@ -1261,14 +1283,17 @@ namespace Azure.AI.Projects {
     @doc("The telephony provider.")
     provider: TelephonyProvider;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The provider-assigned call identifier, when available.")
     @maxLength(256)
     provider_call_id?: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The caller's phone number, when supplied by the provider.")
     @maxLength(64)
     caller_number?: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The Teams Phone extensibility or Twilio number that received the call.")
     @maxLength(64)
     provider_number?: string;
@@ -1297,18 +1322,22 @@ namespace Azure.AI.Projects {
     @doc("The call duration.")
     duration_ms?: FoundryDurationMilliseconds;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The service-generated reason that this single call ended, rather than the outcome of an overall outbound call job. Additional string codes may be returned.")
     @maxLength(128)
     end_reason?: TelephonyCallEndReason;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
     @doc("The provider status code associated with the terminal result.")
     @minValue(0)
     provider_status_code?: int32;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
     @doc("The provider subcode associated with the terminal result.")
     @minValue(0)
     provider_sub_code?: int32;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The provider message associated with the terminal result.")
     @maxLength(2048)
     provider_message?: string;
@@ -1372,6 +1401,8 @@ namespace Azure.AI.Projects {
     @doc("The retry strategy. Only fixed-interval retries are currently supported.")
     type: TelephonyOutboundRetryPolicyType;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @doc("The maximum number of provider attempts, including the first attempt. Defaults to 1.")
     @minValue(1)
     @maxValue(5)
@@ -1438,6 +1469,7 @@ namespace Azure.AI.Projects {
     @doc("The Microsoft Teams address type.")
     type: TelephonyAddressType.teams;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("Source: nonempty resource-account GUID. Transfer: user/resource-account GUID or 28:orgid:{guid}.")
     @minLength(1)
     @maxLength(256)
@@ -1450,6 +1482,7 @@ namespace Azure.AI.Projects {
     @doc("The SIP address type.")
     type: TelephonyAddressType.sip;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
     @doc("The SIP or SIPS URI to call.")
     @maxLength(2048)
     value: url;
@@ -1564,6 +1597,7 @@ namespace Azure.AI.Projects {
   @pattern("^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}(?![\\s\\S])")
   scalar TelephonyCampaignName extends string;
 
+  #suppress "@azure-tools/typespec-foundry-core/use-job-templates" "Back compat: Existing job operation; adopting the job templates would change its contract."
   @doc("A durable direct or campaign-created outbound call intent.")
   model TelephonyCallJob {
     ...OmitProperties<TelephonyCallJobConfiguration, "source">;
