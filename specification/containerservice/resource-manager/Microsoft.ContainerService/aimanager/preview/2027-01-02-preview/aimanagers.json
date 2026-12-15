@@ -1818,11 +1818,8 @@
           }
         },
         "x-ms-examples": {
-          "Get a ModelDeployment with a degraded LoRA adapter": {
-            "$ref": "./examples/ModelDeployments_Get_LoraAdapterDegraded.json"
-          },
           "Get a ModelDeployment with a failed LoRA adapter": {
-            "$ref": "./examples/ModelDeployments_Get_LoraAdapterFailed.json"
+            "$ref": "./examples/ModelDeployments_Get_AdapterFailed.json"
           },
           "ModelDeployments_Get_MaximumSet": {
             "$ref": "./examples/ModelDeployments_Get.json"
@@ -1934,13 +1931,13 @@
         },
         "x-ms-examples": {
           "Create or update a ModelDeployment with LoRA adapters": {
-            "$ref": "./examples/ModelDeployments_CreateOrUpdate_LoraAdapters.json"
+            "$ref": "./examples/ModelDeployments_CreateOrUpdate_Adapters.json"
           },
           "ModelDeployments_CreateOrUpdate_MaximumSet": {
             "$ref": "./examples/ModelDeployments_CreateOrUpdate.json"
           },
           "Update the LoRA adapters of a ModelDeployment": {
-            "$ref": "./examples/ModelDeployments_CreateOrUpdate_UpdateLoraAdapters.json"
+            "$ref": "./examples/ModelDeployments_CreateOrUpdate_UpdateAdapters.json"
           }
         },
         "x-ms-long-running-operation": true
@@ -2428,6 +2425,88 @@
           }
         ]
       }
+    },
+    "Adapter": {
+      "type": "object",
+      "description": "A LoRA adapter produced by Microsoft Foundry fine-tuning. It must be compatible with the base model of the deployed model.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The adapter name, unique across all model deployments in the AI Manager namespace. To use this LoRA adapter, set this name as the `model` in the inference request body.",
+          "maxLength": 63,
+          "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+        },
+        "adapterUri": {
+          "type": "string",
+          "format": "uri",
+          "description": "The URI of the adapter in Microsoft Foundry, e.g. `https://example.services.ai.azure.com/api/projects/proj-default/models/private-qwen/versions/1/credentials?api-version=2025-11-15-preview`. The adapter is downloaded through the `ModelSource` specified by `properties.modelSourceResourceId`, which must have permission to access this URI."
+        }
+      },
+      "required": [
+        "name",
+        "adapterUri"
+      ]
+    },
+    "AdapterState": {
+      "type": "string",
+      "description": "The state of a LoRA adapter in a model deployment.",
+      "enum": [
+        "Pending",
+        "Ready",
+        "Failed"
+      ],
+      "x-ms-enum": {
+        "name": "AdapterState",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Pending",
+            "value": "Pending",
+            "description": "The adapter is waiting to be processed or for a ready replica."
+          },
+          {
+            "name": "Ready",
+            "value": "Ready",
+            "description": "The adapter is loaded on every ready replica and serving requests."
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "The adapter failed, e.g. due to a download or load failure; see `error` for details."
+          }
+        ]
+      }
+    },
+    "AdapterStatus": {
+      "type": "object",
+      "description": "The runtime status of a LoRA adapter, aggregated across the replicas of the deployment.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The adapter name, matching an entry in `properties.adapters`.",
+          "readOnly": true
+        },
+        "state": {
+          "$ref": "#/definitions/AdapterState",
+          "description": "The current state of the adapter.",
+          "readOnly": true
+        },
+        "maxLoraRank": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The maximum LoRA rank supported by the inference engine, i.e. the vLLM `--max-lora-rank` setting. An adapter whose rank exceeds this value cannot be loaded.",
+          "readOnly": true
+        },
+        "error": {
+          "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorDetail",
+          "description": "The details of the failure. Set only when `state` is `Failed`.",
+          "readOnly": true
+        }
+      },
+      "required": [
+        "name",
+        "state"
+      ]
     },
     "AutoscaleProfile": {
       "type": "object",
@@ -2944,104 +3023,6 @@
         "value"
       ]
     },
-    "LoraAdapter": {
-      "type": "object",
-      "description": "A LoRA adapter produced by Microsoft Foundry fine-tuning. It must be compatible with the base model of the deployed model.",
-      "properties": {
-        "name": {
-          "type": "string",
-          "description": "The adapter name, unique across all model deployments in the AI Manager namespace.",
-          "maxLength": 63,
-          "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
-        },
-        "modelId": {
-          "type": "string",
-          "description": "The Foundry model ID of the adapter in the form `modelName/version`, e.g. `llama-support-adapter/3`."
-        },
-        "modelSourceResourceId": {
-          "$ref": "#/definitions/ModelSourceResourceId",
-          "description": "Azure resource ID of the `MicrosoftFoundry` ModelSource used to download the adapter."
-        }
-      },
-      "required": [
-        "name",
-        "modelId",
-        "modelSourceResourceId"
-      ]
-    },
-    "LoraAdapterState": {
-      "type": "string",
-      "description": "The state of a LoRA adapter in a model deployment.",
-      "enum": [
-        "Pending",
-        "Loading",
-        "Ready",
-        "Degraded",
-        "Failed"
-      ],
-      "x-ms-enum": {
-        "name": "LoraAdapterState",
-        "modelAsString": true,
-        "values": [
-          {
-            "name": "Pending",
-            "value": "Pending",
-            "description": "The adapter is waiting to be processed or for a ready replica."
-          },
-          {
-            "name": "Loading",
-            "value": "Loading",
-            "description": "The adapter files are being downloaded and loaded into the inference engine."
-          },
-          {
-            "name": "Ready",
-            "value": "Ready",
-            "description": "The adapter is loaded on every ready replica and serving requests."
-          },
-          {
-            "name": "Degraded",
-            "value": "Degraded",
-            "description": "The adapter is serving on some replicas but failed on others; see `error` for details."
-          },
-          {
-            "name": "Failed",
-            "value": "Failed",
-            "description": "The adapter is not serving on any replica, e.g. due to a download or load failure; see `error` for details."
-          }
-        ]
-      }
-    },
-    "LoraAdapterStatus": {
-      "type": "object",
-      "description": "The runtime status of a LoRA adapter, aggregated across the replicas of the deployment.",
-      "properties": {
-        "name": {
-          "type": "string",
-          "description": "The adapter name, matching an entry in `properties.loraAdapters`.",
-          "readOnly": true
-        },
-        "state": {
-          "$ref": "#/definitions/LoraAdapterState",
-          "description": "The current state of the adapter.",
-          "readOnly": true
-        },
-        "lastTransitionAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "The time at which the adapter last changed state.",
-          "readOnly": true
-        },
-        "error": {
-          "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorDetail",
-          "description": "The details of the failure. Set only when `state` is `Degraded` or `Failed`.",
-          "readOnly": true
-        }
-      },
-      "required": [
-        "name",
-        "state"
-      ]
-    },
     "ManagedIdentityCredential": {
       "type": "object",
       "description": "A credential backed by a user-owned user-assigned managed identity. The platform authenticates to the model source as this identity via Workload Identity; no secret is stored.",
@@ -3190,7 +3171,7 @@
         },
         "modelSourceResourceId": {
           "$ref": "#/definitions/ModelSourceResourceId",
-          "description": "Full Azure resource ID of a `ModelSource` to use when pulling artifacts for this deployment. Immutable after creation.",
+          "description": "Full Azure resource ID of a `ModelSource` to use when pulling artifacts for this deployment, including the LoRA adapters in `adapters`. Immutable after creation.",
           "x-ms-mutability": [
             "read",
             "create"
@@ -3216,12 +3197,12 @@
           "$ref": "#/definitions/ModelDeploymentOverrides",
           "description": "User overrides layered on top of profile resolution."
         },
-        "loraAdapters": {
+        "adapters": {
           "type": "array",
-          "description": "LoRA adapters served with the model, matched by `name`: adding, removing, or changing an entry loads, unloads, or upgrades that adapter. If a create or update leaves any adapter `Degraded` or `Failed`, the operation fails; see `status.loraAdapters` for details.",
+          "description": "LoRA adapters served with the model, matched by `name`: adding, removing, or changing an entry loads, unloads, or upgrades that adapter. If a create or update leaves any adapter `Failed`, the operation fails; see `status.adapters` for details.",
           "maxItems": 8,
           "items": {
-            "$ref": "#/definitions/LoraAdapter"
+            "$ref": "#/definitions/Adapter"
           },
           "x-ms-identifiers": [
             "name"
@@ -3342,11 +3323,11 @@
           "description": "Estimated total time, in seconds, for the deployment to become ready end-to-end (GPU vm provisioning, image/weight pull, engine warm-up).",
           "readOnly": true
         },
-        "loraAdapters": {
+        "adapters": {
           "type": "array",
-          "description": "The runtime status of each LoRA adapter in `properties.loraAdapters`.",
+          "description": "The runtime status of each LoRA adapter in `properties.adapters`.",
           "items": {
-            "$ref": "#/definitions/LoraAdapterStatus"
+            "$ref": "#/definitions/AdapterStatus"
           },
           "readOnly": true,
           "x-ms-identifiers": [

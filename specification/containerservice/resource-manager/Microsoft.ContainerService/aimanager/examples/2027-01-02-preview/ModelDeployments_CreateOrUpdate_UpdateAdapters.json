@@ -1,5 +1,5 @@
 {
-  "title": "Create or update a ModelDeployment with LoRA adapters",
+  "title": "Update the LoRA adapters of a ModelDeployment",
   "operationId": "ModelDeployments_CreateOrUpdate",
   "parameters": {
     "api-version": "2027-01-02-preview",
@@ -11,27 +11,25 @@
     "resource": {
       "properties": {
         "modelResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/customAIModels/llama-support",
+        "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry",
         "vmSize": "Standard_NC24ads_A100_v4",
         "scale": {
           "manual": {
             "replicas": 2
           }
         },
-        "loraAdapters": [
+        "adapters": [
           {
             "name": "legal",
-            "modelId": "legal-adapter/1",
-            "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
-          },
-          {
-            "name": "finance",
-            "modelId": "finance-adapter/2",
-            "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
+            "adapterUri": "https://example.services.ai.azure.com/api/projects/proj-default/models/legal-adapter/versions/1/credentials?api-version=2025-11-15-preview"
           },
           {
             "name": "support",
-            "modelId": "llama-support-adapter/3",
-            "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
+            "adapterUri": "https://example.services.ai.azure.com/api/projects/proj-default/models/llama-support-adapter/versions/4/credentials?api-version=2025-11-15-preview"
+          },
+          {
+            "name": "hr",
+            "adapterUri": "https://example.services.ai.azure.com/api/projects/proj-default/models/hr-adapter/versions/1/credentials?api-version=2025-11-15-preview"
           }
         ]
       }
@@ -41,29 +39,27 @@
     "200": {
       "body": {
         "properties": {
-          "provisioningState": "Succeeded",
+          "provisioningState": "Updating",
           "modelResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/customAIModels/llama-support",
+          "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry",
           "vmSize": "Standard_NC24ads_A100_v4",
           "scale": {
             "manual": {
               "replicas": 2
             }
           },
-          "loraAdapters": [
+          "adapters": [
             {
               "name": "legal",
-              "modelId": "legal-adapter/1",
-              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
-            },
-            {
-              "name": "finance",
-              "modelId": "finance-adapter/2",
-              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
+              "adapterUri": "https://example.services.ai.azure.com/api/projects/proj-default/models/legal-adapter/versions/1/credentials?api-version=2025-11-15-preview"
             },
             {
               "name": "support",
-              "modelId": "llama-support-adapter/3",
-              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
+              "adapterUri": "https://example.services.ai.azure.com/api/projects/proj-default/models/llama-support-adapter/versions/4/credentials?api-version=2025-11-15-preview"
+            },
+            {
+              "name": "hr",
+              "adapterUri": "https://example.services.ai.azure.com/api/projects/proj-default/models/hr-adapter/versions/1/credentials?api-version=2025-11-15-preview"
             }
           ],
           "status": {
@@ -74,26 +70,26 @@
             "quantization": "fp16",
             "desiredReplicas": 2,
             "currentReplicas": 2,
-            "loraAdapters": [
+            "adapters": [
               {
                 "name": "legal",
                 "state": "Ready",
-                "lastTransitionAt": "2026-12-01T08:12:30.000Z"
-              },
-              {
-                "name": "finance",
-                "state": "Ready",
-                "lastTransitionAt": "2026-12-01T08:12:41.000Z"
+                "maxLoraRank": 64
               },
               {
                 "name": "support",
-                "state": "Ready",
-                "lastTransitionAt": "2026-12-01T08:13:05.000Z"
+                "state": "Pending",
+                "maxLoraRank": 64
+              },
+              {
+                "name": "hr",
+                "state": "Pending",
+                "maxLoraRank": 64
               }
             ]
           }
         },
-        "eTag": "\"abc123def456\"",
+        "eTag": "\"abc123def458\"",
         "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/namespaces/namespace-1/modelDeployments/llama-support",
         "name": "llama-support",
         "type": "Microsoft.ContainerService/aiManagers/namespaces/modelDeployments",
@@ -103,7 +99,7 @@
           "createdAt": "2026-12-01T08:00:00.000Z",
           "lastModifiedBy": "user@example.com",
           "lastModifiedByType": "User",
-          "lastModifiedAt": "2026-12-01T08:10:00.000Z"
+          "lastModifiedAt": "2026-12-03T10:00:00.000Z"
         }
       }
     },
@@ -113,52 +109,57 @@
       },
       "body": {
         "properties": {
-          "provisioningState": "Creating",
+          "provisioningState": "Updating",
           "modelResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/customAIModels/llama-support",
+          "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry",
           "vmSize": "Standard_NC24ads_A100_v4",
           "scale": {
             "manual": {
               "replicas": 2
             }
           },
-          "loraAdapters": [
+          "adapters": [
             {
               "name": "legal",
-              "modelId": "legal-adapter/1",
-              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
-            },
-            {
-              "name": "finance",
-              "modelId": "finance-adapter/2",
-              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
+              "adapterUri": "https://example.services.ai.azure.com/api/projects/proj-default/models/legal-adapter/versions/1/credentials?api-version=2025-11-15-preview"
             },
             {
               "name": "support",
-              "modelId": "llama-support-adapter/3",
-              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
+              "adapterUri": "https://example.services.ai.azure.com/api/projects/proj-default/models/llama-support-adapter/versions/4/credentials?api-version=2025-11-15-preview"
+            },
+            {
+              "name": "hr",
+              "adapterUri": "https://example.services.ai.azure.com/api/projects/proj-default/models/hr-adapter/versions/1/credentials?api-version=2025-11-15-preview"
             }
           ],
           "status": {
-            "loraAdapters": [
+            "endpoint": "https://team-alpha.aks-cluster.eastus.aksapp.io/v1",
+            "engine": "vllm",
+            "engineVersion": "0.20.0",
+            "maxModelLen": 32768,
+            "quantization": "fp16",
+            "desiredReplicas": 2,
+            "currentReplicas": 2,
+            "adapters": [
               {
                 "name": "legal",
-                "state": "Pending",
-                "lastTransitionAt": "2026-12-01T08:00:00.000Z"
-              },
-              {
-                "name": "finance",
-                "state": "Pending",
-                "lastTransitionAt": "2026-12-01T08:00:00.000Z"
+                "state": "Ready",
+                "maxLoraRank": 64
               },
               {
                 "name": "support",
                 "state": "Pending",
-                "lastTransitionAt": "2026-12-01T08:00:00.000Z"
+                "maxLoraRank": 64
+              },
+              {
+                "name": "hr",
+                "state": "Pending",
+                "maxLoraRank": 64
               }
             ]
           }
         },
-        "eTag": "\"abc123def456\"",
+        "eTag": "\"abc123def458\"",
         "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/namespaces/namespace-1/modelDeployments/llama-support",
         "name": "llama-support",
         "type": "Microsoft.ContainerService/aiManagers/namespaces/modelDeployments",
@@ -168,7 +169,7 @@
           "createdAt": "2026-12-01T08:00:00.000Z",
           "lastModifiedBy": "user@example.com",
           "lastModifiedByType": "User",
-          "lastModifiedAt": "2026-12-01T08:00:00.000Z"
+          "lastModifiedAt": "2026-12-03T10:00:00.000Z"
         }
       }
     }

@@ -68,7 +68,7 @@ model ModelDeploymentProperties {
   modelResourceId: AIModelResourceId;
 
   @visibility(Lifecycle.Create, Lifecycle.Read)
-  @doc("Full Azure resource ID of a `ModelSource` to use when pulling artifacts for this deployment. Immutable after creation.")
+  @doc("Full Azure resource ID of a `ModelSource` to use when pulling artifacts for this deployment, including the LoRA adapters in `adapters`. Immutable after creation.")
   modelSourceResourceId?: ModelSourceResourceId;
 
   @doc("Runtime performance mode.")
@@ -86,8 +86,8 @@ model ModelDeploymentProperties {
 
   @maxItems(8)
   @identifiers(#["name"])
-  @doc("LoRA adapters served with the model, matched by `name`: adding, removing, or changing an entry loads, unloads, or upgrades that adapter. If a create or update leaves any adapter `Degraded` or `Failed`, the operation fails; see `status.loraAdapters` for details.")
-  loraAdapters?: LoraAdapter[];
+  @doc("LoRA adapters served with the model, matched by `name`: adding, removing, or changing an entry loads, unloads, or upgrades that adapter. If a create or update leaves any adapter `Failed`, the operation fails; see `status.adapters` for details.")
+  adapters?: Adapter[];
 
   @visibility(Lifecycle.Read)
   @doc("Runtime status, populated once reconciliation begins.")
@@ -163,60 +163,51 @@ model ModelDeploymentStatus {
 
   @visibility(Lifecycle.Read)
   @identifiers(#["name"])
-  @doc("The runtime status of each LoRA adapter in `properties.loraAdapters`.")
-  loraAdapters?: LoraAdapterStatus[];
+  @doc("The runtime status of each LoRA adapter in `properties.adapters`.")
+  adapters?: AdapterStatus[];
 }
 
 @doc("A LoRA adapter produced by Microsoft Foundry fine-tuning. It must be compatible with the base model of the deployed model.")
-model LoraAdapter {
+model Adapter {
   @maxLength(63)
   @pattern("^[a-z0-9]([-a-z0-9]*[a-z0-9])?$")
-  @doc("The adapter name, unique across all model deployments in the AI Manager namespace.")
+  @doc("The adapter name, unique across all model deployments in the AI Manager namespace. To use this LoRA adapter, set this name as the `model` in the inference request body.")
   name: string;
 
-  @doc("The Foundry model ID of the adapter in the form `modelName/version`, e.g. `llama-support-adapter/3`.")
-  modelId: string;
-
-  @doc("Azure resource ID of the `MicrosoftFoundry` ModelSource used to download the adapter.")
-  modelSourceResourceId: ModelSourceResourceId;
+  @doc("The URI of the adapter in Microsoft Foundry, e.g. `https://example.services.ai.azure.com/api/projects/proj-default/models/private-qwen/versions/1/credentials?api-version=2025-11-15-preview`. The adapter is downloaded through the `ModelSource` specified by `properties.modelSourceResourceId`, which must have permission to access this URI.")
+  adapterUri: url;
 }
 
 @doc("The runtime status of a LoRA adapter, aggregated across the replicas of the deployment.")
-model LoraAdapterStatus {
+model AdapterStatus {
   @visibility(Lifecycle.Read)
-  @doc("The adapter name, matching an entry in `properties.loraAdapters`.")
+  @doc("The adapter name, matching an entry in `properties.adapters`.")
   name: string;
 
   @visibility(Lifecycle.Read)
   @doc("The current state of the adapter.")
-  state: LoraAdapterState;
+  state: AdapterState;
 
   @visibility(Lifecycle.Read)
-  @doc("The time at which the adapter last changed state.")
-  lastTransitionAt?: utcDateTime;
+  @doc("The maximum LoRA rank supported by the inference engine, i.e. the vLLM `--max-lora-rank` setting. An adapter whose rank exceeds this value cannot be loaded.")
+  maxLoraRank?: int32;
 
   @visibility(Lifecycle.Read)
-  @doc("The details of the failure. Set only when `state` is `Degraded` or `Failed`.")
+  @doc("The details of the failure. Set only when `state` is `Failed`.")
   error?: Azure.ResourceManager.CommonTypes.ErrorDetail;
 }
 
 @doc("The state of a LoRA adapter in a model deployment.")
-union LoraAdapterState {
+union AdapterState {
   string,
 
   @doc("The adapter is waiting to be processed or for a ready replica.")
   Pending: "Pending",
 
-  @doc("The adapter files are being downloaded and loaded into the inference engine.")
-  Loading: "Loading",
-
   @doc("The adapter is loaded on every ready replica and serving requests.")
   Ready: "Ready",
 
-  @doc("The adapter is serving on some replicas but failed on others; see `error` for details.")
-  Degraded: "Degraded",
-
-  @doc("The adapter is not serving on any replica, e.g. due to a download or load failure; see `error` for details.")
+  @doc("The adapter failed, e.g. due to a download or load failure; see `error` for details.")
   Failed: "Failed",
 }
 

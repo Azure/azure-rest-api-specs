@@ -15,22 +15,21 @@
         "properties": {
           "provisioningState": "Failed",
           "modelResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/customAIModels/llama-support",
+          "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry",
           "vmSize": "Standard_NC24ads_A100_v4",
           "scale": {
             "manual": {
               "replicas": 2
             }
           },
-          "loraAdapters": [
+          "adapters": [
             {
               "name": "legal",
-              "modelId": "legal-adapter/1",
-              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
+              "adapterUri": "https://example.services.ai.azure.com/api/projects/proj-default/models/legal-adapter/versions/1/credentials?api-version=2025-11-15-preview"
             },
             {
               "name": "support",
-              "modelId": "llama-support-adapter/4",
-              "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry"
+              "adapterUri": "https://example.services.ai.azure.com/api/projects/proj-default/models/llama-support-adapter/versions/4/credentials?api-version=2025-11-15-preview"
             }
           ],
           "status": {
@@ -41,20 +40,20 @@
             "quantization": "fp16",
             "desiredReplicas": 2,
             "currentReplicas": 2,
-            "loraAdapters": [
+            "adapters": [
               {
                 "name": "legal",
                 "state": "Ready",
-                "lastTransitionAt": "2026-12-01T08:12:30.000Z"
+                "maxLoraRank": 64
               },
               {
                 "name": "support",
                 "state": "Failed",
-                "lastTransitionAt": "2026-12-02T09:20:14.000Z",
+                "maxLoraRank": 64,
                 "error": {
                   "code": "LoraAdapterIncompatibleBaseModel",
                   "message": "The adapter 'support' was trained from base model 'Qwen/Qwen3.8-27B', which does not match the base model 'meta-llama/Llama-3.1-8B-Instruct' of the deployed model.",
-                  "target": "properties.loraAdapters[support].modelId"
+                  "target": "properties.adapters[support].adapterUri"
                 }
               }
             ]
