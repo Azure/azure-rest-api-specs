@@ -20,8 +20,6 @@ namespace Azure.AI.Projects;
 interface Threads {
   /** Create a thread. */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Threads.createThread; renaming it would change the client API."
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @tag("Assistants")
   @post
   @summary("Create a thread")
@@ -35,8 +33,6 @@ interface Threads {
 
   /** Create a thread and run it in one request. */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Threads.createThreadAndRun; renaming it would change the client API."
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Auto-suppressed warnings non-applicable rules during import."
   @tag("Assistants")
   @route("runs")
@@ -52,8 +48,6 @@ interface Threads {
 
   /** Delete a thread. */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Threads.deleteThread; renaming it would change the client API."
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @tag("Assistants")
   @route("{thread_id}")
   @delete
@@ -70,8 +64,6 @@ interface Threads {
 
   /** Retrieves a thread. */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Threads.getThread; renaming it would change the client API."
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @tag("Assistants")
   @route("{thread_id}")
   @get
@@ -88,8 +80,6 @@ interface Threads {
 
   /** Modifies a thread. */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Threads.modifyThread; renaming it would change the client API."
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @tag("Assistants")
   @route("{thread_id}")
   @post
@@ -108,8 +98,6 @@ interface Threads {
   >;
 
   /** Returns a list of messages for a given thread. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @tag("Assistants")
   @list
   @route("{thread_id}/messages")
@@ -150,8 +138,6 @@ interface Threads {
   >;
 
   /** Create a message. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @tag("Assistants")
   @route("{thread_id}/messages")
   @post
@@ -170,8 +156,6 @@ interface Threads {
   >;
 
   /** Deletes a message. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @tag("Assistants")
   @route("{thread_id}/messages/{message_id}")
   @delete
@@ -192,8 +176,6 @@ interface Threads {
   >;
 
   /** Retrieve a message. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @tag("Assistants")
   @route("{thread_id}/messages/{message_id}")
   @get
@@ -214,8 +196,6 @@ interface Threads {
   >;
 
   /** Modifies a message. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @tag("Assistants")
   @route("{thread_id}/messages/{message_id}")
   @post
@@ -239,8 +219,6 @@ interface Threads {
   >;
 
   /** Returns a list of runs belonging to a thread. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @tag("Assistants")
   @list
   @route("{thread_id}/runs")
@@ -276,8 +254,6 @@ interface Threads {
   >;
 
   /** Create a run. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Auto-suppressed warnings non-applicable rules during import."
   @tag("Assistants")
   @route("{thread_id}/runs")
@@ -303,8 +279,6 @@ interface Threads {
   >;
 
   /** Retrieves a run. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @tag("Assistants")
   @route("{thread_id}/runs/{run_id}")
   @get
@@ -325,8 +299,6 @@ interface Threads {
   >;
 
   /** Modifies a run. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @tag("Assistants")
   @route("{thread_id}/runs/{run_id}")
   @post
@@ -350,8 +322,6 @@ interface Threads {
   >;
 
   /** Cancels a run that is `in_progress`. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @tag("Assistants")
   @route("{thread_id}/runs/{run_id}/cancel")
   @post
@@ -372,8 +342,6 @@ interface Threads {
   >;
 
   /** Returns a list of run steps belonging to a run. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @tag("Assistants")
   @list
   @route("{thread_id}/runs/{run_id}/steps")
@@ -420,8 +388,6 @@ interface Threads {
   >;
 
   /** Retrieves a run step. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @tag("Assistants")
   @route("{thread_id}/runs/{run_id}/steps/{step_id}")
   @get
@@ -453,8 +419,6 @@ interface Threads {
   >;
 
   /** When a run has the `status: "requires_action"` and `required_action.type` is `submit_tool_outputs`, this endpoint can be used to submit the outputs from the tool calls once they're all completed. All outputs must be submitted in a single request. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Auto-suppressed warnings non-applicable rules during import."
   @tag("Assistants")
   @route("{thread_id}/runs/{run_id}/submit_tool_outputs")

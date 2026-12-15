@@ -1,11 +1,16 @@
-import { getSourceLocation, type Diagnostic, type RuleRef } from "@typespec/compiler";
+import { getSourceLocation, type Diagnostic, type Program, type RuleRef } from "@typespec/compiler";
 import { createTester, mockFile } from "@typespec/compiler/testing";
 import { resolve } from "node:path";
 import { expect } from "vitest";
 import { $lib, $linter } from "../src/index.ts";
 
 const tester = createTester(resolve(import.meta.dirname, ".."), {
-  libraries: ["@typespec/http", "@azure-tools/typespec-azure-core"],
+  libraries: [
+    "@typespec/http",
+    "@typespec/versioning",
+    "@azure-tools/typespec-azure-core",
+    "@azure-tools/typespec-client-generator-core",
+  ],
 }).files({
   [`node_modules/${$lib.name}/package.json`]: JSON.stringify({
     name: $lib.name,
@@ -96,19 +101,38 @@ export async function lint(rule: string, code: string): Promise<LintResult[]> {
 
 /**
  * Compiles `code` with a Foundry Core ruleset, extended after any `baseRuleSets`, and returns every
- * finding in source order. Rule names of other libraries are fully qualified.
+ * finding in source order. Rule names of other libraries are fully qualified. `imports` are placed
+ * before the HTTP library's `using` statement, as TypeSpec requires. Throws if the code does not
+ * compile.
  */
 export async function lintWithRuleSet(
   code: string,
   ruleSet: string,
   baseRuleSets: RuleRef[] = [],
+  imports: string[] = [],
 ): Promise<LintResult[]> {
-  const diagnostics = await tester.diagnose(`import "@typespec/http";\nusing Http;\n${code}`, {
+  const header = [
+    ...["@typespec/http", ...imports].map((name) => `import "${name}";`),
+    "using Http;",
+  ];
+  const diagnostics = await tester.diagnose(`${header.join("\n")}\n${code}`, {
     compilerOptions: {
       linterRuleSet: { extends: [...baseRuleSets, `${$lib.name}/${ruleSet}`] },
     },
   });
+  const errors = diagnostics.filter((diagnostic) => diagnostic.severity === "error");
+  if (errors.length > 0) {
+    throw new Error(
+      errors.map((diagnostic) => `${diagnostic.code}: ${diagnostic.message}`).join("\n"),
+    );
+  }
   return [...diagnostics].sort((a, b) => getPosition(a) - getPosition(b)).map(toResult);
+}
+
+/** Compiles `code` after the HTTP library imports, without linting, and returns the program. */
+export async function compileProgram(code: string): Promise<Program> {
+  const { program } = await tester.compile(`import "@typespec/http";\nusing Http;\n${code}`);
+  return program;
 }
 
 /** Compiles `code` with one rule enabled and returns every diagnostic. */

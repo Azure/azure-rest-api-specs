@@ -13,7 +13,6 @@ alias AgentSessionIdResponseHeader = {
   @header("x-agent-session-id") agentSessionId?: string;
 };
 
-#suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
 @route("openai/v1/responses")
 @tag("Responses")
 interface Responses {

@@ -17,8 +17,6 @@ namespace Azure.AI.Projects;
 @tag("Videos")
 interface VideoGeneration {
   /** List recently generated videos for the current project. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "deprecated" "Deprecated OpenAI operation shapes intentionally reference deprecated models."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
   #deprecated "deprecated"
@@ -48,8 +46,6 @@ interface VideoGeneration {
   >;
 
   /** Create a new video generation job from a prompt and optional reference assets. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "deprecated" "Deprecated OpenAI operation shapes intentionally reference deprecated models."
   #suppress "@azure-tools/typespec-azure-core/byos" "Auto-suppressed warnings non-applicable rules during import."
   #deprecated "deprecated"
@@ -68,8 +64,6 @@ interface VideoGeneration {
   >;
 
   /** Create a character from an uploaded video. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "deprecated" "Deprecated OpenAI operation shapes intentionally reference deprecated models."
   #suppress "@azure-tools/typespec-azure-core/byos" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
@@ -89,8 +83,6 @@ interface VideoGeneration {
   >;
 
   /** Fetch a character. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "deprecated" "Deprecated OpenAI operation shapes intentionally reference deprecated models."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
   #deprecated "deprecated"
@@ -108,8 +100,6 @@ interface VideoGeneration {
   >;
 
   /** Create a new video generation job by editing a source video or existing generated video. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "deprecated" "Deprecated OpenAI operation shapes intentionally reference deprecated models."
   #suppress "@azure-tools/typespec-azure-core/byos" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
@@ -130,8 +120,6 @@ interface VideoGeneration {
   >;
 
   /** Create a new video generation job by editing a source video or existing generated video. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "deprecated" "Deprecated OpenAI operation shapes intentionally reference deprecated models."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
   #deprecated "deprecated"
@@ -148,8 +136,6 @@ interface VideoGeneration {
   >;
 
   /** Create an extension of a completed video. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "deprecated" "Deprecated OpenAI operation shapes intentionally reference deprecated models."
   #suppress "@azure-tools/typespec-azure-core/byos" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
@@ -170,8 +156,6 @@ interface VideoGeneration {
   >;
 
   /** Create an extension of a completed video. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "deprecated" "Deprecated OpenAI operation shapes intentionally reference deprecated models."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
   #deprecated "deprecated"
@@ -188,8 +172,6 @@ interface VideoGeneration {
   >;
 
   /** Permanently delete a completed or failed video and its stored assets. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "deprecated" "Deprecated OpenAI operation shapes intentionally reference deprecated models."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
   #deprecated "deprecated"
@@ -207,8 +189,6 @@ interface VideoGeneration {
   >;
 
   /** Fetch the latest metadata for a generated video. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "deprecated" "Deprecated OpenAI operation shapes intentionally reference deprecated models."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
   #deprecated "deprecated"
@@ -227,8 +207,6 @@ interface VideoGeneration {
 
   /**Download the generated video bytes or a derived preview asset.
   Streams the rendered video content for the specified video job.*/
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "deprecated" "Deprecated OpenAI operation shapes intentionally reference deprecated models."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Auto-suppressed warnings non-applicable rules during import."
@@ -257,8 +235,6 @@ interface VideoGeneration {
   >;
 
   /** Create a remix of a completed video using a refreshed prompt. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "deprecated" "Deprecated OpenAI operation shapes intentionally reference deprecated models."
   #suppress "@azure-tools/typespec-azure-core/byos" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."

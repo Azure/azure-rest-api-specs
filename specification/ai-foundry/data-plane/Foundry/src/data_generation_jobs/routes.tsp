@@ -8,7 +8,6 @@ namespace Azure.AI.Projects;
 
 alias DataGenerationJobsOptionalPreviewHeader = WithConditionalFoundryPreviewHeader<FoundryFeaturesOptInKeys.data_generation_jobs_v1_preview>;
 
-#suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
 @tag("DataGenerationJobs")
 interface DataGenerationJobs {
   /**

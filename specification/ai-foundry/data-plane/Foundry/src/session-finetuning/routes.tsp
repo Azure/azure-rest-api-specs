@@ -383,7 +383,7 @@ interface CheckpointDownloads {
     },
     {
       /** HTTP 202 while Pending; HTTP 200 for Succeeded or Failed. */
-      #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "These are the two exact HTTP response codes of the existing preparation protocol."
+      #suppress "@azure-tools/typespec-foundry-core/no-closed-literal-union" "These are the two exact HTTP response codes of the existing preparation protocol."
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: HTTP metadata name; the wire name comes from its decorator, and renaming it would change the SDK contract."
       @statusCode statusCode: 200 | 202;
 

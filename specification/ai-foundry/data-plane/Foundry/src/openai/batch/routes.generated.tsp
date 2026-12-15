@@ -17,8 +17,6 @@ namespace Azure.AI.Projects;
 interface Batches {
   /** List your organization's batches. */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Batches.listBatches; renaming it would change the client API."
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @list
   @get
   @summary("List batches")
@@ -39,8 +37,6 @@ interface Batches {
   >;
 
   /** Creates and executes a batch from an uploaded file of requests */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @post
   @summary("Create a batch")
   createBatch is OpenAIOperation<
@@ -52,8 +48,6 @@ interface Batches {
   >;
 
   /** Retrieves a batch. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("{batch_id}")
   @get
   @summary("Retrieve a batch")
@@ -68,8 +62,6 @@ interface Batches {
   >;
 
   /** Cancels an in-progress batch. The batch will be in status `cancelling` for up to 10 minutes, before changing to `cancelled`, where it will have partial results (if any) available in the output file. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("{batch_id}/cancel")
   @post
   @summary("Cancel a batch")

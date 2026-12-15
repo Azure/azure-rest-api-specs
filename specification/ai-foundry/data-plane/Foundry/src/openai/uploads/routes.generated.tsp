@@ -29,8 +29,6 @@ interface Uploads {
   File](https://developers.openai.com/api/reference/resources/files/methods/create).
   Returns the Upload object with status `pending`.*/
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Uploads.createUpload; renaming it would change the client API."
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @post
   @summary("Create an upload")
   createUpload is OpenAIOperation<
@@ -44,8 +42,6 @@ interface Uploads {
   /**Cancels the Upload. No Parts may be added after an Upload is cancelled.
   Returns the Upload object with status `cancelled`.*/
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Uploads.cancelUpload; renaming it would change the client API."
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("{upload_id}/cancel")
   @post
   @summary("Cancel an upload")
@@ -65,8 +61,6 @@ interface Uploads {
   The number of bytes uploaded upon completion must match the number of bytes initially specified when creating the Upload object. No Parts may be added after an Upload is completed.
   Returns the Upload object with status `completed`, including an additional `file` property containing the created usable File object.*/
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Uploads.completeUpload; renaming it would change the client API."
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("{upload_id}/complete")
   @post
   @summary("Complete an upload")
@@ -87,8 +81,6 @@ interface Uploads {
   Each Part can be at most 64 MB, and you can add Parts until you hit the Upload maximum of 8 GB.
   It is possible to add multiple Parts in parallel. You can decide the intended order of the Parts when you [complete the Upload](https://developers.openai.com/api/reference/resources/uploads/methods/complete).*/
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Uploads.addUploadPart; renaming it would change the client API."
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/byos" "Auto-suppressed warnings non-applicable rules during import."
   @route("{upload_id}/parts")
   @post

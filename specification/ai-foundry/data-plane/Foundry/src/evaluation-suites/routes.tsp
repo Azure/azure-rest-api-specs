@@ -76,7 +76,6 @@ interface EvaluationSuites
 // Generate API (LRO jobs pattern — follows evaluator_generation_jobs)
 // ---------------------------------------------------------------------------
 
-#suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
 @tag("EvaluationSuiteGenerationJobs")
 @removed(Versions.v1)
 interface EvaluationSuiteGenerationJobs {

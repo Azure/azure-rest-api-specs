@@ -18,8 +18,6 @@ namespace Azure.AI.Projects;
 interface ChatGenerated {
   /**List stored Chat Completions. Only Chat Completions that have been stored
   with the `store` parameter set to `true` will be returned.*/
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @list
   @route("completions")
   @get
@@ -55,8 +53,6 @@ interface ChatGenerated {
 
   /**Delete a stored chat completion. Only Chat Completions that have been
   created with the `store` parameter set to `true` can be deleted.*/
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("completions/{completion_id}")
   @delete
   @summary("Delete a chat completion")
@@ -72,8 +68,6 @@ interface ChatGenerated {
 
   /**Get a stored chat completion. Only Chat Completions that have been created
   with the `store` parameter set to `true` will be returned.*/
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("completions/{completion_id}")
   @get
   @summary("Get a chat completion")
@@ -90,8 +84,6 @@ interface ChatGenerated {
   /**Modify a stored chat completion. Only Chat Completions that have been
   created with the `store` parameter set to `true` can be modified. Currently,
   the only supported modification is to update the `metadata` field.*/
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("completions/{completion_id}")
   @post
   @summary("Update a chat completion")
@@ -111,8 +103,6 @@ interface ChatGenerated {
   /**Get the messages in a stored chat completion. Only Chat Completions that
   have been created with the `store` parameter set to `true` will be
   returned.*/
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @list
   @route("completions/{completion_id}/messages")
   @get

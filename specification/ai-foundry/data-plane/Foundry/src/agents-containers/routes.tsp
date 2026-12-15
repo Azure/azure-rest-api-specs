@@ -176,7 +176,7 @@ interface AgentContainers {
    * Clients can target a specific replica and request trailing log lines before the chunked text stream begins.
    */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method AgentContainers.streamAgentContainerLogs; renaming it would change the client API."
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" ""
+  #suppress "@azure-tools/typespec-foundry-core/no-response-body" ""
   @summary("Stream agent container logs")
   @post
   @route("/agents/{agent_name}/versions/{agent_version}/containers/default:logstream")
