@@ -87,6 +87,7 @@ namespace Azure.AI.Projects;
   "csharp"
 );
 @@clientName(SASCredentials, "AIProjectConnectionSasCredential", "csharp");
+@@clientName(CredentialType.SAS, "Sas", "csharp");
 @@clientName(DatasetVersion, "AIProjectDataset", "csharp");
 @@clientName(FileDatasetVersion, "FileDataset", "csharp");
 @@clientName(FolderDatasetVersion, "FolderDataset", "csharp");
