@@ -500,6 +500,7 @@ namespace Azure.AI.Projects {
   }
 
   model StructuredOutputsOutputItem extends OpenAI.OutputItem {
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Back compat: OpenAI-compatible output item discriminator; the literal preserves generated SDK types. Root Foundry exempts it as OpenAI-only; SDK projections that omit the /openai routes still lint it."
     type: "structured_outputs";
 
     @doc("The structured output captured during the response.")
@@ -507,6 +508,7 @@ namespace Azure.AI.Projects {
   }
 
   model WorkflowActionOutputItem extends OpenAI.OutputItem {
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Back compat: OpenAI-compatible output item discriminator; the literal preserves generated SDK types. Root Foundry exempts it as OpenAI-only; SDK projections that omit the /openai routes still lint it."
     type: "workflow_action";
 
     @doc("The kind of CSDL action (e.g., 'SetVariable', 'InvokeAzureAgent').")
@@ -533,6 +535,7 @@ namespace Azure.AI.Projects {
     @doc("The operation ID.")
     id: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: OpenAI-compatible wire field. Root Foundry exempts it as OpenAI-only; SDK projections that omit the /openai routes still lint it."
     @doc("Always return 'response'.")
     object: ResponseObjectType.response;
 
@@ -543,6 +546,7 @@ namespace Azure.AI.Projects {
   @doc("Request from the service for the user to perform OAuth consent.")
   model OAuthConsentRequestOutputItem extends OpenAI.OutputItem {
     id: string;
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Back compat: OpenAI-compatible output item discriminator; the literal preserves generated SDK types. Root Foundry exempts it as OpenAI-only; SDK projections that omit the /openai routes still lint it."
     type: "oauth_consent_request";
 
     @doc("The link the user can use to perform OAuth consent.")

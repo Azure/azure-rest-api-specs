@@ -17,6 +17,7 @@ alias EvalObjectType = Azure.AI.ProjectsInternal.EvalObjectType;
 /** The result of deleting an evaluation. */
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 model DeleteEvalResponse {
+  #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: OpenAI-compatible wire field. Root Foundry exempts it as OpenAI-only; SDK projections that omit the /openai routes still lint it."
   @doc("The object type. Always `eval.deleted`.")
   object: EvalObjectType.evalDeleted;
 
@@ -30,6 +31,7 @@ model DeleteEvalResponse {
 /** The result of deleting an evaluation run. */
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 model DeleteEvalRunResponse {
+  #suppress "@azure-tools/typespec-foundry-core/no-object-marker" "Back compat: OpenAI-compatible wire field. Root Foundry exempts it as OpenAI-only; SDK projections that omit the /openai routes still lint it."
   @doc("The object type. Always `eval.deleted` when provided.")
   object?: "eval.deleted";
 
