@@ -18,6 +18,7 @@ namespace Microsoft.Web;
 /**
  * Description for Validate whether a resource can be moved.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -39,6 +40,7 @@ op validateMove(
 /**
  * Description for Validate if a resource can be created.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -61,6 +63,7 @@ op validate(
 /**
  * Description for Gets list of available geo regions plus ministamps
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -78,6 +81,7 @@ op getSubscriptionDeploymentLocations is ArmProviderActionSync<
 /**
  * Description for get a list of available ASE regions and its supported Skus.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -96,6 +100,7 @@ op listAseRegions is ArmProviderActionSync<
 /**
  * Description for Gets a list of meters for a given location.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -128,6 +133,7 @@ op listBillingMeters is ArmProviderActionSync<
 /**
  * Description for Check if a resource name is available.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -145,6 +151,7 @@ op checkNameAvailability is ArmProviderActionSync<
 /**
  * Get custom hostnames under this subscription
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -169,6 +176,7 @@ op listCustomHostNameSites is ArmProviderActionSync<
 /**
  * Description for Get a list of available geographical regions.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -217,6 +225,7 @@ op listGeoRegions is ArmProviderActionSync<
 /**
  * Description for List all apps that are assigned to a hostname.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -235,6 +244,7 @@ op listSiteIdentifiersAssignedToHostName is ArmProviderActionSync<
 /**
  * Check if a resource name is available for DNL sites.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -252,6 +262,7 @@ op regionalCheckNameAvailability is ArmProviderActionSync<
 /**
  * Description for List all premier add-on offers.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -270,6 +281,7 @@ op listPremierAddOnOffers is ArmProviderActionSync<
 /**
  * Description for List all SKUs.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -287,6 +299,7 @@ op listSkus is ArmProviderActionSync<
 /**
  * Description for Verifies if this VNET is compatible with an App Service Environment by analyzing the Network Security Group rules.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -303,6 +316,7 @@ op verifyHostingEnvironmentVnet is ArmProviderActionSync<
 /**
  * Description for Move resources between resource groups.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -327,7 +341,8 @@ interface GlobalOperationGroup {
   /**
    * Description for Gets an operation in a subscription and given region
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 204 response without a 200 response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -354,6 +369,7 @@ interface ProviderOperationGroup {
   /**
    * Description for Get available application frameworks and their versions
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get available application frameworks and their versions")
   @autoRoute
   @get
@@ -372,6 +388,7 @@ interface ProviderOperationGroup {
   /**
    * Description for Get available Function app frameworks and their versions
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get available Function app frameworks and their versions")
   @autoRoute
   @get
@@ -392,6 +409,7 @@ interface ProviderOperationGroup {
   /**
    * Description for Get available Function app frameworks and their versions for location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get available Function app frameworks and their versions for location")
   @autoRoute
   @get
@@ -414,6 +432,7 @@ interface ProviderOperationGroup {
   /**
    * Description for Get available Web app frameworks and their versions for location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get available Web app frameworks and their versions for location")
   @autoRoute
   @get
@@ -436,6 +455,7 @@ interface ProviderOperationGroup {
   /**
    * Description for Get available Web app frameworks and their versions
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get available Web app frameworks and their versions")
   @autoRoute
   @get
@@ -456,6 +476,7 @@ interface ProviderOperationGroup {
   /**
    * Description for Get available application frameworks and their versions
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get available application frameworks and their versions")
   @autoRoute
   @get
@@ -480,6 +501,7 @@ interface RecommendationsOperationGroup {
   /**
    * Description for List all recommendations for a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List all recommendations for a subscription.")
   @autoRoute
   @get
@@ -506,6 +528,7 @@ interface RecommendationsOperationGroup {
   /**
    * Description for Reset all recommendation opt-out settings for a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Reset all recommendation opt-out settings for a subscription.")
   @autoRoute
   @action("recommendations/reset")
@@ -517,6 +540,8 @@ interface RecommendationsOperationGroup {
   /**
    * Description for Disables the specified rule so it will not apply to a subscription in the future.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Recommendations.disableRecommendationForSubscription; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Disables the specified rule so it will not apply to a subscription in the future.")
   @autoRoute
   @action("disable")
@@ -543,6 +568,7 @@ interface ResourceHealthMetadataNonResourceOperationGroup {
   /**
    * Description for List all ResourceHealthMetadata for all sites in the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List all ResourceHealthMetadata for all sites in the subscription.")
   @autoRoute
   @get
@@ -557,6 +583,7 @@ interface ResourceHealthMetadataNonResourceOperationGroup {
   /**
    * Description for List all ResourceHealthMetadata for all sites in the resource group in the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -576,6 +603,7 @@ interface GetUsagesInLocationOperationGroup {
   /**
    * List usages in cores for all skus used by a subscription in a given location, for a specific quota type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Lists subscription core usages for all skus used in a location, for a given type of quota.")
   @operationId("GetUsagesInLocation_list")
@@ -597,6 +625,7 @@ interface StaticSitesOperationGroup {
   /**
    * Description for Generates a preview workflow file for the static site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Generates a preview workflow file for the static site")
   @autoRoute
   @action("previewStaticSiteWorkflowFile")

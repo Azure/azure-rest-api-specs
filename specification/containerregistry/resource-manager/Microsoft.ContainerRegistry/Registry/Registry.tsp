@@ -49,6 +49,7 @@ interface Registries {
   /**
    * Updates a container registry with the specified parameters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     Registry,

@@ -38,11 +38,13 @@ interface LocalNetworkGateways {
   /**
    * Gets the specified local network gateway in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<LocalNetworkGateway, Error = CloudError>;
 
   /**
    * Creates or updates a local network gateway in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     LocalNetworkGateway,
     Error = CloudError
@@ -51,6 +53,7 @@ interface LocalNetworkGateways {
   /**
    * Updates a local network gateway tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-patch" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
@@ -62,6 +65,7 @@ interface LocalNetworkGateways {
   /**
    * Deletes the specified local network gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     LocalNetworkGateway,
@@ -75,6 +79,7 @@ interface LocalNetworkGateways {
   /**
    * Gets all the local network gateways in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<LocalNetworkGateway, Error = CloudError>;
 }
 

@@ -17,6 +17,7 @@ interface ConfigurationsOperationGroup {
   /**
    * Retrieve Azure Advisor configurations and also retrieve configurations of contained resource groups.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Retrieve Azure Advisor configurations.")
   @autoRoute
@@ -32,6 +33,7 @@ interface ConfigurationsOperationGroup {
   /**
    * Create/Overwrite Azure Advisor configuration and also delete all configurations of contained resource groups.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Create/Overwrite Azure Advisor configuration.")
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/configurations/{configurationName}")
@@ -56,6 +58,8 @@ interface ConfigurationsOperationGroup {
   /**
    * Retrieve Azure Advisor configurations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Configurations_ListByResourceGroup path uses the resource-group parameter {resourceGroup}."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Retrieve Azure Advisor configurations.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Advisor/configurations")
@@ -75,6 +79,8 @@ interface ConfigurationsOperationGroup {
   /**
    * Create/Overwrite Azure Advisor configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published Configurations_CreateInResourceGroup path uses the resource-group parameter {resourceGroup}."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Create/Overwrite Azure Advisor configuration.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Advisor/configurations/{configurationName}")
@@ -108,8 +114,10 @@ interface RecommendationsOperationGroup {
   /**
    * Initiates the recommendation generation or computation process for a subscription. This operation is asynchronous. The generated recommendations are stored in a cache in the Advisor service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: Recommendation generation exposes Location for a separate status GET but has no LRO extension in the published API."
   @summary("Initiates the recommendation generation or computation process for a subscription. This operation is asynchronous. The generated recommendations are stored in a cache in the Advisor service.")
   @autoRoute
   @action("generateRecommendations")
@@ -128,7 +136,8 @@ interface RecommendationsOperationGroup {
   /**
    * Retrieves the status of the recommendation computation or generation process. Invoke this API after calling the generation recommendation. The URI of this API is returned in the Location field of the response header.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published recommendation generation status GET uses HTTP 202 and 204 without an HTTP 200 response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Retrieves the status of the recommendation computation or generation process. Invoke this API after calling the generation recommendation. The URI of this API is returned in the Location field of the response header.")
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/generateRecommendations/{operationId}")
@@ -152,6 +161,7 @@ interface SuppressionsOperationGroup {
   /**
    * Retrieves the list of snoozed or dismissed suppressions for a subscription. The snoozed or dismissed attribute of a recommendation is referred to as a suppression.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @autoRoute
   @list
@@ -180,6 +190,7 @@ interface SuppressionsOperationGroup {
 /**
  * Predicts a recommendation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
 #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @autoRoute

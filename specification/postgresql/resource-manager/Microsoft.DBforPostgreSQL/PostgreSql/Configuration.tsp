@@ -165,6 +165,7 @@ interface Configurations {
   /**
    * Updates the value assigned to a specific modifiable configuration (also known as server parameter) of a server.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @patch(#{ implicitOptionality: false })
   @useFinalStateVia("azure-async-operation")
   update is ArmCustomPatchAsync<

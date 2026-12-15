@@ -31,12 +31,14 @@ interface ContainerAppsSourceControls {
   /**
    * Get a SourceControl of a Container App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get a SourceControl of a Container App.")
   get is ArmResourceRead<SourceControl, Error = DefaultErrorResponse>;
 
   /**
    * Create or update the SourceControl for a Container App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Create or update the SourceControl for a Container App.")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     SourceControl,
@@ -58,6 +60,7 @@ interface ContainerAppsSourceControls {
   /**
    * Delete a Container App SourceControl.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete a Container App SourceControl.")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -75,6 +78,7 @@ interface ContainerAppsSourceControls {
       /**
        * Ignore Workflow Deletion Failure.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ContainerAppsSourceControls.delete.ignoreWorkflowDeletionFailure retains the ignoreWorkflowDeletionFailure query parameter for DELETE operations; preserve wire compatibility."
       @removed(Versions.v2026_01_01)
       @removed(Versions.v2026_07_01)
       @query("ignoreWorkflowDeletionFailure")
@@ -83,6 +87,7 @@ interface ContainerAppsSourceControls {
       /**
        * Delete workflow.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ContainerAppsSourceControls.delete.deleteWorkflow retains the deleteWorkflow query parameter for DELETE operations; preserve wire compatibility."
       @removed(Versions.v2026_01_01)
       @removed(Versions.v2026_07_01)
       @query("deleteWorkflow")
@@ -98,6 +103,7 @@ interface ContainerAppsSourceControls {
   /**
    * Get the Container App SourceControls in a given resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the Container App SourceControls in a given resource group.")
   listByContainerApp is ArmResourceListByParent<
     SourceControl,

@@ -62,6 +62,7 @@ interface RelayServiceConnectionEntities {
   /**
    * Description for Gets a hybrid connection configuration by its name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets a hybrid connection configuration by its name.")
   getRelayServiceConnection is RelayServiceConnectionEntityOps.Read<
     RelayServiceConnectionEntity,
@@ -71,6 +72,7 @@ interface RelayServiceConnectionEntities {
   /**
    * Description for Creates a new hybrid connection configuration (PUT), or updates an existing one (PATCH).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates a new hybrid connection configuration (PUT), or updates an existing one (PATCH).")
   createOrUpdateRelayServiceConnection is RelayServiceConnectionEntityOps.CreateOrUpdateSync<
@@ -82,6 +84,7 @@ interface RelayServiceConnectionEntities {
   /**
    * Description for Creates a new hybrid connection configuration (PUT), or updates an existing one (PATCH).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Creates a new hybrid connection configuration (PUT), or updates an existing one (PATCH).")
   @patch(#{ implicitOptionality: false })
   updateRelayServiceConnection is RelayServiceConnectionEntityOps.CustomPatchSync<
@@ -93,7 +96,8 @@ interface RelayServiceConnectionEntities {
   /**
    * Description for Deletes a relay service connection by its name.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This DELETE operation retains its existing 404 response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a relay service connection by its name.")
   deleteRelayServiceConnection is RelayServiceConnectionEntityOps.DeleteSync<
@@ -139,6 +143,7 @@ interface RelayServiceConnectionEntityOperationGroup {
   /**
    * Description for Gets a hybrid connection configuration by its name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets a hybrid connection configuration by its name.")
   getRelayServiceConnectionSlot is RelayServiceConnectionEntityOperationGroupOps.Read<
     RelayServiceConnectionEntity,
@@ -148,6 +153,7 @@ interface RelayServiceConnectionEntityOperationGroup {
   /**
    * Description for Creates a new hybrid connection configuration (PUT), or updates an existing one (PATCH).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates a new hybrid connection configuration (PUT), or updates an existing one (PATCH).")
   createOrUpdateRelayServiceConnectionSlot is RelayServiceConnectionEntityOperationGroupOps.CreateOrUpdateSync<
@@ -159,6 +165,7 @@ interface RelayServiceConnectionEntityOperationGroup {
   /**
    * Description for Creates a new hybrid connection configuration (PUT), or updates an existing one (PATCH).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Creates a new hybrid connection configuration (PUT), or updates an existing one (PATCH).")
   @patch(#{ implicitOptionality: false })
   updateRelayServiceConnectionSlot is RelayServiceConnectionEntityOperationGroupOps.CustomPatchSync<
@@ -170,7 +177,8 @@ interface RelayServiceConnectionEntityOperationGroup {
   /**
    * Description for Deletes a relay service connection by its name.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This DELETE operation retains its existing 404 response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a relay service connection by its name.")
   deleteRelayServiceConnectionSlot is RelayServiceConnectionEntityOperationGroupOps.DeleteSync<

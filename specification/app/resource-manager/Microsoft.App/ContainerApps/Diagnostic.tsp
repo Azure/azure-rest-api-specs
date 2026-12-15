@@ -106,9 +106,11 @@ interface ContainerAppsDiagnostics {
   /**
    * Get a revision of a Container App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get a revision of a Container App.")
   getRevision is ContainerAppsDiagnosticsRevisionOps.Read<Revision>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the Revisions for a given Container App.")
   @get
   @list
@@ -127,7 +129,8 @@ interface ContainerAppsDiagnostics {
   /**
    * Get the properties of a Container App.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published container app diagnostics root GET includes an HTTP 404 response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get the properties of a Container App.")
   getRoot is ContainerAppDetectorPropertyOps.Read<
     ContainerApp,
@@ -137,6 +140,7 @@ interface ContainerAppsDiagnostics {
   /**
    * Get the list of diagnostics for a given Container App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the list of diagnostics for a given Container App.")
   listDetectors is ContainerAppsDetectorOps.List<
     Diagnostics,
@@ -146,6 +150,7 @@ interface ContainerAppsDiagnostics {
   /**
    * Get a diagnostics result of a Container App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get a diagnostics result of a Container App.")
   getDetector is ContainerAppsDetectorOps.Read<
     Diagnostics,
@@ -234,6 +239,7 @@ interface ManagedEnvironmentsDiagnostics {
   /**
    * Get the properties of a Managed Environment used to host container apps.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the properties of a Managed Environment.")
   getRoot is ContainerAppManagedEnvironmentDetectorResourcePropertyOps.Read<
     ManagedEnvironment,
@@ -243,6 +249,7 @@ interface ManagedEnvironmentsDiagnostics {
   /**
    * Get the list of diagnostics for a Managed Environment used to host container apps.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the list of diagnostics for a given Managed Environment.")
   listDetectors is ManagedEnvironmentDetectorOps.ListSinglePage<
     Diagnostics,
@@ -252,6 +259,7 @@ interface ManagedEnvironmentsDiagnostics {
   /**
    * Get the diagnostics data for a Managed Environment used to host container apps.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the diagnostics data for a given Managed Environment.")
   getDetector is ManagedEnvironmentDetectorOps.Read<
     Diagnostics,

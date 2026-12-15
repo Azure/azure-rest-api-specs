@@ -39,11 +39,13 @@ interface RoutingRules {
   /**
    * Gets a network manager routing configuration routing rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<RoutingRule, Error = CloudError>;
 
   /**
    * Creates or updates an routing rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     RoutingRule,
     Error = CloudError
@@ -52,6 +54,7 @@ interface RoutingRules {
   /**
    * Deletes a routing rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     RoutingRule,
@@ -59,6 +62,7 @@ interface RoutingRules {
       /**
        * Deletes the resource even if it is part of a deployed configuration. If the configuration has been deployed, the service will do a cleanup deployment in the background, prior to the delete.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing RoutingRules.delete.force retains the force query parameter for DELETE operations; preserve wire compatibility."
       @query("force")
       force?: boolean;
     },
@@ -72,6 +76,7 @@ interface RoutingRules {
   /**
    * List all network manager routing configuration routing rules.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     RoutingRule,
     Parameters = {

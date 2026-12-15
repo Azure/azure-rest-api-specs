@@ -52,6 +52,7 @@ interface DatadogMonitorResources {
   /**
    * Update a monitor resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @summary("Update a monitor resource.")
   @patch(#{ implicitOptionality: false })
   update is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<
@@ -169,6 +170,7 @@ interface DatadogMonitorResources {
   /**
    * Set the default api key.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Monitors_SetDefaultKey POST response is HTTP 200 without a body."
   @summary("Set the default api key.")
   setDefaultKey is ArmResourceActionSync<
     DatadogMonitorResource,
@@ -202,6 +204,7 @@ interface DatadogMonitorResources {
   /**
    * List the resources currently being monitored by the Datadog monitor resource.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Monitors.ListMonitoredResources; renaming it would change the client API."
   @list
   @summary("List the resources currently being monitored by the Datadog monitor resource.")
   listMonitoredResources is ArmResourceActionSync<

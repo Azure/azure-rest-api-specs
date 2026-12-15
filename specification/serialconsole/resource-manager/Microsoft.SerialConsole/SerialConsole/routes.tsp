@@ -16,7 +16,8 @@ namespace Microsoft.SerialConsole;
 /**
  * Gets whether or not Serial Console is disabled for a given subscription
  */
-#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses GetSerialConsoleSubscriptionNotFound and CloudError for its error responses."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -52,7 +53,8 @@ interface SerialConsoleOperationGroup {
   /**
    * Disables the Serial Console service for all VMs and VM scale sets in the provided subscription
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This POST operation retains its existing 404 response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses GetSerialConsoleSubscriptionNotFound and CloudError for its error responses."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Disable Serial Console for a subscription")
   @operationId("DisableConsole")
@@ -69,7 +71,8 @@ interface SerialConsoleOperationGroup {
   /**
    * Enables the Serial Console service for all VMs and VM scale sets in the provided subscription
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This POST operation retains its existing 404 response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses GetSerialConsoleSubscriptionNotFound and CloudError for its error responses."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Enable Serial Console for a subscription")
   @operationId("EnableConsole")

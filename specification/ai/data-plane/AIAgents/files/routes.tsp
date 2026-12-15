@@ -23,6 +23,7 @@ namespace Azure.AI.Agents {
      * @param purpose A value that, when provided, limits list results to files matching the corresponding purpose.
      * @returns The requested list of files.
      */
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Files.listFiles; renaming it would change the client API."
     #suppress "@azure-tools/typespec-azure-core/use-standard-names" "mirrored API responds with a container"
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
     #suppress "@azure-tools/typespec-azure-core/no-operation-id" "non-standard operations"
@@ -46,6 +47,7 @@ namespace Azure.AI.Agents {
      * @param filename A filename to associate with the uploaded data.
      * @returns A representation of the uploaded file.
      */
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Files.uploadFile; renaming it would change the client API."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
     #suppress "@azure-tools/typespec-azure-core/no-operation-id" "non-standard operations"
     #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "not yet versioned"
@@ -86,6 +88,7 @@ namespace Azure.AI.Agents {
      * @param fileId The ID of the file to delete.
      * @returns Status of the deletion operation.
      */
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Files.deleteFile; renaming it would change the client API."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
     #suppress "@azure-tools/typespec-azure-core/no-operation-id" "non-standard operations"
     #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "not yet versioned"
@@ -106,6 +109,7 @@ namespace Azure.AI.Agents {
      * Returns information about a specific file.
      * Does not retrieve the file content.
      */
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Files.getFile; renaming it would change the client API."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
     #suppress "@azure-tools/typespec-azure-core/no-operation-id" "non-standard operations"
     #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "not yet versioned"
@@ -126,6 +130,7 @@ namespace Azure.AI.Agents {
     /**
      * Retrieves the raw content of a specific file.
      */
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Files.getFileContent; renaming it would change the client API."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
     #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "not yet versioned"
     @get

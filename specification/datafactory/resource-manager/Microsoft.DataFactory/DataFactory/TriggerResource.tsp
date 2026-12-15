@@ -61,7 +61,8 @@ interface TriggerResources {
   /**
    * Gets a trigger.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published trigger GET returns HTTP 304 for an unchanged resource in an If-None-Match request."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("trigger")
   get is ArmResourceRead<
     TriggerResource,
@@ -80,6 +81,7 @@ interface TriggerResources {
   /**
    * Creates or updates a trigger.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("triggers")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
@@ -99,12 +101,14 @@ interface TriggerResources {
   /**
    * Deletes a trigger.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("triggers")
   delete is ArmResourceDeleteSync<TriggerResource, Error = CloudError>;
 
   /**
    * Lists triggers.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("triggers")
   listByFactory is ArmResourceListByParent<
     TriggerResource,
@@ -115,6 +119,7 @@ interface TriggerResources {
   /**
    * Subscribe event trigger to events.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("triggers")
   subscribeToEvents is ArmResourceActionAsync<
     TriggerResource,
@@ -126,6 +131,7 @@ interface TriggerResources {
   /**
    * Get a trigger's event subscription status.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("triggers")
   getEventSubscriptionStatus is ArmResourceActionSync<
     TriggerResource,
@@ -137,6 +143,7 @@ interface TriggerResources {
   /**
    * Unsubscribe event trigger from events.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("triggers")
   unsubscribeFromEvents is ArmResourceActionAsync<
     TriggerResource,
@@ -148,6 +155,7 @@ interface TriggerResources {
   /**
    * Starts a trigger.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("triggers")
   start is ArmResourceActionAsyncBase<
@@ -161,6 +169,7 @@ interface TriggerResources {
   /**
    * Stops a trigger.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("triggers")
   stop is ArmResourceActionAsyncBase<
@@ -174,6 +183,7 @@ interface TriggerResources {
   /**
    * Rerun single trigger instance by runId.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("triggerruns")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/triggers/{triggerName}/triggerRuns/{runId}/rerun")
   rerun is TriggerRunsOps.ActionSync<
@@ -193,6 +203,7 @@ interface TriggerResources {
   /**
    * Cancel a single trigger instance by runId.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("triggerruns")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/triggers/{triggerName}/triggerRuns/{runId}/cancel")
   cancel is TriggerRunsOps.ActionSync<

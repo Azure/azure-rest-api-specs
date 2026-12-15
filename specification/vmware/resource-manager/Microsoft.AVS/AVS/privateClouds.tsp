@@ -28,6 +28,7 @@ interface PrivateClouds {
     LroHeaders = Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @Azure.Core.useFinalStateVia("location")
   update is ArmCustomPatchAsync<
     PrivateCloud,

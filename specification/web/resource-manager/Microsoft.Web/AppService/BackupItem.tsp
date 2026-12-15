@@ -61,6 +61,7 @@ interface BackupItems {
   /**
    * Description for Gets a backup of an app by its ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets a backup of an app by its ID.")
   getBackupStatus is BackupItemOps.Read<
     BackupItem,
@@ -70,7 +71,8 @@ interface BackupItems {
   /**
    * Description for Deletes a backup of an app by its ID.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This DELETE operation retains its existing 404 response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a backup of an app by its ID.")
   deleteBackup is BackupItemOps.DeleteSync<
@@ -82,6 +84,7 @@ interface BackupItems {
   /**
    * Description for Gets existing backups of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets existing backups of an app.")
   listBackups is BackupItemOps.List<
     BackupItem,
@@ -92,6 +95,7 @@ interface BackupItems {
   /**
    * Description for Gets status of a web app backup that may be in progress, including secrets associated with the backup, such as the Azure Storage SAS URL. Also can be used to update the SAS URL for the backup if a new URL is passed in the request body.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets status of a web app backup that may be in progress, including secrets associated with the backup, such as the Azure Storage SAS URL. Also can be used to update the SAS URL for the backup if a new URL is passed in the request body.")
   @action("list")
   listBackupStatusSecrets is BackupItemOps.ActionSync<
@@ -104,6 +108,7 @@ interface BackupItems {
   /**
    * Description for Restores a specific backup to another app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Restores a specific backup to another app (or deployment slot, if specified).")
   restore is BackupItemOps.ActionAsync<
     BackupItem,
@@ -153,6 +158,7 @@ interface BackupItemOperationGroup {
   /**
    * Description for Gets a backup of an app by its ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets a backup of an app by its ID.")
   getBackupStatusSlot is BackupItemOperationGroupOps.Read<
     BackupItem,
@@ -162,7 +168,8 @@ interface BackupItemOperationGroup {
   /**
    * Description for Deletes a backup of an app by its ID.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This DELETE operation retains its existing 404 response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a backup of an app by its ID.")
   deleteBackupSlot is BackupItemOperationGroupOps.DeleteSync<
@@ -174,6 +181,7 @@ interface BackupItemOperationGroup {
   /**
    * Description for Gets existing backups of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets existing backups of an app.")
   listBackupsSlot is BackupItemOperationGroupOps.List<
     BackupItem,
@@ -184,6 +192,7 @@ interface BackupItemOperationGroup {
   /**
    * Description for Gets status of a web app backup that may be in progress, including secrets associated with the backup, such as the Azure Storage SAS URL. Also can be used to update the SAS URL for the backup if a new URL is passed in the request body.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets status of a web app backup that may be in progress, including secrets associated with the backup, such as the Azure Storage SAS URL. Also can be used to update the SAS URL for the backup if a new URL is passed in the request body.")
   @action("list")
   listBackupStatusSecretsSlot is BackupItemOperationGroupOps.ActionSync<
@@ -196,6 +205,7 @@ interface BackupItemOperationGroup {
   /**
    * Description for Restores a specific backup to another app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Restores a specific backup to another app (or deployment slot, if specified).")
   @action("restore")
   restoreSlot is BackupItemOperationGroupOps.ActionAsync<

@@ -165,6 +165,7 @@ interface Accounts {
   /**
    * Updates a Cognitive Services account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "'create' returns no response body, matching existing service endpoint behavior"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-patch" "The legacy template retains an invisible void body placeholder. The actual versioned account body includes tags and the existing mutable envelope properties."
   @tag("CognitiveServicesAccounts")

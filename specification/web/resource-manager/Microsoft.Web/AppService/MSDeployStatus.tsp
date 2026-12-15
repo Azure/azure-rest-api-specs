@@ -66,6 +66,7 @@ interface MSDeployStatuses {
   /**
    * Description for Get the status of the last MSDeploy operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Get the status of the last MSDeploy operation.")
   getMSDeployStatus is MSDeployStatusOps.Read<
@@ -76,7 +77,9 @@ interface MSDeployStatuses {
   /**
    * Description for Invoke the MSDeploy web app extension.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This PUT operation retains its existing 409 response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createMSDeployOperation retains the existing App Service PUT path sites/{name}/extensions/MSDeploy."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 409 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Invoke the MSDeploy web app extension.")
@@ -96,7 +99,8 @@ interface MSDeployStatuses {
   /**
    * Description for Get the MSDeploy Log for the last MSDeploy operation.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Get the MSDeploy Log for the last MSDeploy operation.")
   @get
@@ -148,6 +152,7 @@ interface MSDeployStatusOperationGroup {
   /**
    * Description for Get the status of the last MSDeploy operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the status of the last MSDeploy operation.")
   getInstanceMsDeployStatus is MSDeployStatusOperationGroupOps.Read<
     MSDeployStatus,
@@ -157,7 +162,9 @@ interface MSDeployStatusOperationGroup {
   /**
    * Description for Invoke the MSDeploy web app extension.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This PUT operation retains its existing 409 response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createInstanceMSDeployOperation retains the existing App Service PUT path sites/{name}/instances/{instanceId}/extensions/MSDeploy."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 409 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Invoke the MSDeploy web app extension.")
@@ -177,7 +184,8 @@ interface MSDeployStatusOperationGroup {
   /**
    * Description for Get the MSDeploy Log for the last MSDeploy operation.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Get the MSDeploy Log for the last MSDeploy operation.")
   @get
@@ -229,6 +237,7 @@ interface MSDeployStatusSlotOperationGroup {
   /**
    * Description for Get the status of the last MSDeploy operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the status of the last MSDeploy operation.")
   getMSDeployStatusSlot is MSDeployStatusSlotOperationGroupOps.Read<
     MSDeployStatus,
@@ -238,7 +247,9 @@ interface MSDeployStatusSlotOperationGroup {
   /**
    * Description for Invoke the MSDeploy web app extension.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This PUT operation retains its existing 409 response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createMSDeployOperationSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/extensions/MSDeploy."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 409 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Invoke the MSDeploy web app extension.")
   createMSDeployOperationSlot is MSDeployStatusSlotOperationGroupOps.CreateOrUpdateAsync<
@@ -257,7 +268,8 @@ interface MSDeployStatusSlotOperationGroup {
   /**
    * Description for Get the MSDeploy Log for the last MSDeploy operation.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get the MSDeploy Log for the last MSDeploy operation.")
   @get
   @action("log")
@@ -315,6 +327,7 @@ interface InstanceMSDeployStatusOperationGroup {
   /**
    * Description for Get the status of the last MSDeploy operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the status of the last MSDeploy operation.")
   getInstanceMsDeployStatusSlot is InstanceMSDeployStatusOperationGroupOps.Read<
     MSDeployStatus,
@@ -324,7 +337,9 @@ interface InstanceMSDeployStatusOperationGroup {
   /**
    * Description for Invoke the MSDeploy web app extension.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This PUT operation retains its existing 409 response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createInstanceMSDeployOperationSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/instances/{instanceId}/extensions/MSDeploy."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 409 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Invoke the MSDeploy web app extension.")
@@ -344,7 +359,8 @@ interface InstanceMSDeployStatusOperationGroup {
   /**
    * Description for Get the MSDeploy Log for the last MSDeploy operation.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Get the MSDeploy Log for the last MSDeploy operation.")
   @get

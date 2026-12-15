@@ -50,6 +50,7 @@ interface BackupResourceStorageConfigsNonCRR {
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: vault storage configuration uses the existing backupstorageconfig/vaultstorageconfig singleton PUT path."
   update is ArmResourceCreateOrReplaceSync<
     BackupResourceConfigResource,
     Response = ArmResourceUpdatedResponse<BackupResourceConfigResource>
@@ -58,6 +59,7 @@ interface BackupResourceStorageConfigsNonCRR {
   /**
    * Updates vault storage model type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @patch(#{ implicitOptionality: false })
   patch is ArmCustomPatchSync<

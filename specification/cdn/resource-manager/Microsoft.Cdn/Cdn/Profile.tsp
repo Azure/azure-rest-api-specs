@@ -63,6 +63,7 @@ interface Profiles {
   /**
    * Updates an existing Azure Front Door Standard or Azure Front Door Premium or CDN profile with the specified profile name under the specified subscription and resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
@@ -156,6 +157,7 @@ interface Profiles {
   /**
    * Get log report for AFD profile
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method LogAnalytics.getLogAnalyticsMetrics; renaming it would change the client API."
   @get
   getLogAnalyticsMetrics is ArmResourceActionSync<
     Profile,
@@ -209,6 +211,7 @@ interface Profiles {
   /**
    * Get log analytics ranking report for AFD profile
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method LogAnalytics.getLogAnalyticsRankings; renaming it would change the client API."
   @get
   getLogAnalyticsRankings is ArmResourceActionSync<
     Profile,
@@ -247,6 +250,7 @@ interface Profiles {
   /**
    * Get all available location names for AFD log analytics report.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method LogAnalytics.getLogAnalyticsLocations; renaming it would change the client API."
   @get
   getLogAnalyticsLocations is ArmResourceActionSync<
     Profile,
@@ -257,6 +261,7 @@ interface Profiles {
   /**
    * Get all endpoints and custom domains available for AFD log report
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method LogAnalytics.getLogAnalyticsResources; renaming it would change the client API."
   @get
   getLogAnalyticsResources is ArmResourceActionSync<
     Profile,
@@ -267,6 +272,7 @@ interface Profiles {
   /**
    * Get Waf related log analytics report for AFD profile.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method LogAnalytics.getWafLogAnalyticsMetrics; renaming it would change the client API."
   @get
   getWafLogAnalyticsMetrics is ArmResourceActionSync<
     Profile,
@@ -310,6 +316,7 @@ interface Profiles {
   /**
    * Get WAF log analytics charts for AFD profile
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method LogAnalytics.getWafLogAnalyticsRankings; renaming it would change the client API."
   @get
   getWafLogAnalyticsRankings is ArmResourceActionSync<
     Profile,

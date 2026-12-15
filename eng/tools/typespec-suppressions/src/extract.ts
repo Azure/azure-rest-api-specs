@@ -1,36 +1,20 @@
 import { createSourceFile } from "@typespec/compiler";
-import { parse, SyntaxKind, visitChildren } from "@typespec/compiler/ast";
+import {
+  collectSuppressions,
+  parse,
+  SyntaxKind,
+  type Suppression,
+  type SuppressionScope,
+} from "@typespec/compiler/ast";
 import path from "node:path";
 import { isMap, LineCounter, parseDocument } from "yaml";
 import { normalizeRepoPath } from "./path-utils.ts";
 import type { SuppressionRecord } from "./types.ts";
 
-type AstNode = {
-  kind?: number;
-  id?: { sv?: string };
-  statements?: AstNode[] | AstNode;
-  directives?: {
-    target?: { sv?: string };
-    arguments?: Array<{ value?: string; sv?: string; pos?: number; end?: number }>;
-    pos?: number;
-    end?: number;
-  }[];
-  pos?: number;
-  end?: number;
-};
-
 type YamlNodeLike = {
   toJSON?: () => unknown;
   range?: number[];
 };
-
-function getStringValue(value: unknown): string | undefined {
-  if (value && typeof value === "object") {
-    const candidate = value as { value?: string; sv?: string };
-    return candidate.value ?? candidate.sv;
-  }
-  return undefined;
-}
 
 function stringifyYamlValue(value: unknown): string {
   if (typeof value === "string") {
@@ -44,16 +28,7 @@ function stringifyYamlValue(value: unknown): string {
   return "";
 }
 
-function getNodeName(node: AstNode): string | undefined {
-  return node.id?.sv;
-}
-
-function getScopeSegment(node: AstNode): string | undefined {
-  const name = getNodeName(node);
-  if (!name) {
-    return undefined;
-  }
-
+function getScopeSegment({ node, name = "<anonymous>" }: SuppressionScope): string {
   switch (node.kind) {
     case SyntaxKind.NamespaceStatement:
       return `namespace:${name}`;
@@ -64,7 +39,6 @@ function getScopeSegment(node: AstNode): string | undefined {
     case SyntaxKind.InterfaceStatement:
       return `interface:${name}`;
     case SyntaxKind.OperationStatement:
-    case SyntaxKind.OperationSignatureDeclaration:
       return `op:${name}`;
     case SyntaxKind.UnionStatement:
       return `union:${name}`;
@@ -79,20 +53,8 @@ function getScopeSegment(node: AstNode): string | undefined {
     case SyntaxKind.AliasStatement:
       return `alias:${name}`;
     default:
-      return undefined;
+      return `${SyntaxKind[node.kind]}:${name}`;
   }
-}
-
-function getDirectiveLocation(
-  sourceFile: ReturnType<typeof createSourceFile>,
-  position: number | undefined,
-) {
-  const resolvedPosition = position ?? 0;
-  const { line, character } = sourceFile.getLineAndCharacterOfPosition(resolvedPosition);
-  return {
-    line: line + 1,
-    column: character + 1,
-  };
 }
 
 function compareSuppressions(left: SuppressionRecord, right: SuppressionRecord): number {
@@ -105,59 +67,38 @@ function compareSuppressions(left: SuppressionRecord, right: SuppressionRecord):
   );
 }
 
-function getFileNamespaceSegments(node: AstNode): string[] {
-  const namespaceNames: string[] = [];
-  let current: AstNode | undefined = node;
-
-  while (current?.kind === SyntaxKind.NamespaceStatement) {
-    const name = getNodeName(current);
-    if (name) {
-      namespaceNames.push(name);
-    }
-
-    if (Array.isArray(current.statements) || !current.statements) {
-      break;
-    }
-
-    current = current.statements;
-  }
-
-  return namespaceNames.length > 0 ? [`namespace:${namespaceNames.join(".")}`] : [];
-}
-
-function handleDirectives(
-  node: AstNode,
-  scope: string[],
-  sourceFile: ReturnType<typeof createSourceFile>,
-  sourcePath: string,
+function toInlineSuppressionRecord(
+  suppression: Suppression,
   specPath: string,
-  text: string,
-  suppressions: SuppressionRecord[],
-) {
-  for (const directive of node.directives ?? []) {
-    if (directive.target?.sv !== "suppress") {
-      continue;
+  sourcePath: string,
+): SuppressionRecord {
+  const { directive, location, scope } = suppression;
+  const { line, character } = location.file.getLineAndCharacterOfPosition(location.pos);
+  const segments: string[] = [];
+  for (const entry of scope) {
+    const segment = getScopeSegment(entry);
+    if (
+      entry.node.kind === SyntaxKind.NamespaceStatement &&
+      segments.at(-1)?.startsWith("namespace:")
+    ) {
+      segments[segments.length - 1] += `.${entry.name}`;
+    } else {
+      segments.push(segment);
     }
-
-    const ruleName = getStringValue(directive.arguments?.[0]) ?? "<unknown-rule>";
-    const justification = getStringValue(directive.arguments?.[1]) ?? "";
-    const location = getDirectiveLocation(sourceFile, directive.pos);
-    const anchorPath =
-      scope.length > 0
-        ? scope.join("/")
-        : `source:${normalizeRepoPath(sourcePath)}@${location.line}:${location.column}`;
-
-    suppressions.push({
-      specPath,
-      sourceKind: "inline",
-      ruleName,
-      justification,
-      sourceFile: normalizeRepoPath(sourcePath),
-      anchorPath,
-      location,
-      rawText: text.slice(directive.pos ?? 0, directive.end ?? directive.pos ?? 0).trim(),
-    });
   }
+  return {
+    specPath,
+    sourceKind: "inline",
+    ruleName: directive.code,
+    justification: directive.message ?? "",
+    sourceFile: normalizeRepoPath(sourcePath),
+    anchorPath:
+      segments.length > 0
+        ? segments.join("/")
+        : `source:${normalizeRepoPath(sourcePath)}@${line + 1}:${character + 1}`,
+    location: { line: line + 1, column: character + 1 },
+    rawText: location.file.text.slice(location.pos, location.end).trim(),
+  };
 }
 
 export function extractInlineSuppressions(
@@ -167,42 +108,9 @@ export function extractInlineSuppressions(
 ): SuppressionRecord[] {
   const sourceFile = createSourceFile(text, sourcePath);
   const script = parse(sourceFile);
-  const suppressions: SuppressionRecord[] = [];
-
-  const walk = (node: AstNode, scope: string[]) => {
-    if (
-      node.kind === SyntaxKind.TypeSpecScript &&
-      Array.isArray((node as { statements?: AstNode[] }).statements)
-    ) {
-      let statementScope = scope;
-      for (const statement of (node as { statements: AstNode[] }).statements) {
-        const fileNamespaceSegments =
-          statement.kind === SyntaxKind.NamespaceStatement
-            ? getFileNamespaceSegments(statement)
-            : [];
-
-        if (fileNamespaceSegments.length > 0) {
-          statementScope = [...statementScope, ...fileNamespaceSegments];
-          continue;
-        }
-
-        walk(statement, statementScope);
-      }
-      return;
-    }
-
-    const scopeSegment = getScopeSegment(node);
-    const currentScope = scopeSegment ? [...scope, scopeSegment] : scope;
-    handleDirectives(node, currentScope, sourceFile, sourcePath, specPath, text, suppressions);
-
-    visitChildren(node as never, (child) => {
-      walk(child as unknown as AstNode, currentScope);
-      return undefined;
-    });
-  };
-
-  walk(script as unknown as AstNode, []);
-  return suppressions.sort(compareSuppressions);
+  return collectSuppressions(script)
+    .map((suppression) => toInlineSuppressionRecord(suppression, specPath, sourcePath))
+    .sort(compareSuppressions);
 }
 
 export function extractTspconfigSuppressions(

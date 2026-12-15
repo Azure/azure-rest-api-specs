@@ -34,7 +34,8 @@ interface LinkedServiceResources {
   /**
    * Gets a linked service.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published linked service GET returns HTTP 304 for an unchanged resource in an If-None-Match request."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("linkedServices")
   get is ArmResourceRead<
     LinkedServiceResource,
@@ -53,6 +54,7 @@ interface LinkedServiceResources {
   /**
    * Creates or updates a linked service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("linkedServices")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
@@ -72,12 +74,14 @@ interface LinkedServiceResources {
   /**
    * Deletes a linked service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("linkedServices")
   delete is ArmResourceDeleteSync<LinkedServiceResource, Error = CloudError>;
 
   /**
    * Lists linked services.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("linkedServices")
   listByFactory is ArmResourceListByParent<
     LinkedServiceResource,

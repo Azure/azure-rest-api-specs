@@ -1371,6 +1371,7 @@ interface Servers {
   /**
    * Updates an existing server. The request body can contain one or multiple of the properties present in the normal server definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @Azure.Core.useFinalStateVia("azure-async-operation")
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<

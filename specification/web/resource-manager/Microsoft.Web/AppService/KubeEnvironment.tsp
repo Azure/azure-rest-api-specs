@@ -40,12 +40,14 @@ interface KubeEnvironments {
   /**
    * Description for Get the properties of a Kubernetes Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the properties of a Kubernetes Environment.")
   get is ArmResourceRead<KubeEnvironment, Error = DefaultErrorResponse>;
 
   /**
    * Description for Creates or updates a Kubernetes Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Creates or updates a Kubernetes Environment.")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     KubeEnvironment,
@@ -57,6 +59,8 @@ interface KubeEnvironments {
   /**
    * Description for Creates or updates a Kubernetes Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Creates or updates a Kubernetes Environment.")
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
@@ -71,6 +75,7 @@ interface KubeEnvironments {
   /**
    * Description for Delete a Kubernetes Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete a Kubernetes Environment.")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -85,6 +90,7 @@ interface KubeEnvironments {
   /**
    * Description for Get all the Kubernetes Environments in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all the Kubernetes Environments in a resource group.")
   listByResourceGroup is ArmResourceListByParent<
     KubeEnvironment,
@@ -95,6 +101,7 @@ interface KubeEnvironments {
   /**
    * Description for Get all Kubernetes Environments for a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all Kubernetes Environments for a subscription.")
   listBySubscription is ArmListBySubscription<
     KubeEnvironment,

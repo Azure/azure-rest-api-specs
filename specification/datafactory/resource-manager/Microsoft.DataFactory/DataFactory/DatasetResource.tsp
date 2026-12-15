@@ -31,7 +31,8 @@ interface DatasetResources {
   /**
    * Gets a dataset.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published dataset GET returns HTTP 304 for an unchanged resource in an If-None-Match request."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("datasets")
   get is ArmResourceRead<
     DatasetResource,
@@ -50,6 +51,7 @@ interface DatasetResources {
   /**
    * Creates or updates a dataset.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("datasets")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
@@ -69,12 +71,14 @@ interface DatasetResources {
   /**
    * Deletes a dataset.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("datasets")
   delete is ArmResourceDeleteSync<DatasetResource, Error = CloudError>;
 
   /**
    * Lists datasets.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("datasets")
   listByFactory is ArmResourceListByParent<
     DatasetResource,
