@@ -250,6 +250,21 @@ namespace Azure.AI.Projects {
     "csharp"
   );
   @@clientName(
+    VoiceAgentInlineSubagentConfig,
+    "VoiceAgentInlineSubagentConfiguration",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentDelegateSubagentConfig,
+    "VoiceAgentDelegateSubagentConfiguration",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentDefinition.subagent_config,
+    "SubagentConfiguration",
+    "csharp"
+  );
+  @@clientName(
     VoiceAgentAvatarVideoParams,
     "VoiceAgentAvatarVideoParameters",
     "csharp"
