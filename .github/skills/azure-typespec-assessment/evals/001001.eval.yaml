@@ -27,8 +27,8 @@ stimuli:
       Baseline is origin/main.
 
       For this automated eval, produce assessment-work/assessment.json and
-      assessment-work/assessment.html. Do not leave any long-lived report server
-      process running at completion.
+      assessment-work/assessment.html. Do not leave any long-lived report
+      server process running at completion.
 
     artifacts:
       include:
@@ -38,8 +38,8 @@ stimuli:
     # Artifacts are published for inspection; file-exists graders below assert required outputs.
     agent_environment:
       files:
-        - src: fixtures/_shared/setup.js
-          dest: eval-fixture/setup.js
+        - src: fixtures/_shared/setup.ts
+          dest: eval-fixture/setup.ts
         - src: fixtures/001001-property-change/.gitignore
           dest: eval-fixture/.gitignore
         - src: ../../../../package.json
@@ -53,7 +53,7 @@ stimuli:
         - src: fixtures/001001-property-change/head
           dest: eval-fixture/head
       commands:
-        - node eval-fixture/setup.js --baseline-message "Widget fixture baseline for property compatibility" --head-message "Remove employee age and add city" --label "property-change fixture"
+        - node eval-fixture/setup.ts --baseline-message "Widget fixture baseline for property compatibility" --head-message "Update employee properties" --label "property-change fixture"
 
     constraints:
       max_turns: 18
@@ -71,10 +71,7 @@ stimuli:
           evidence: [trajectory, repo]
           prompt: >-
             Evaluate the generated assessment artifacts and response against
-            the stimulus rubric. Do not accept an unsupported claim that
-            EmployeeProperties.city is a rename or replacement for
-            EmployeeProperties.age.
+            the stimulus rubric. Check the substantive assessment, not just its
+            title wording.
     rubric:
-      - It distinguishes removing the optional int32 age property from adding the optional string city property, and does not describe the change as a rename or substitution.
-      - It identifies removal of age from the existing API contract as a REST compatibility risk; adding city does not preserve age for existing consumers.
-      - It identifies removal of age from the generated model as a downstream SDK compatibility risk for existing consumers.
+      - It states that age was removed and city was added separately, makes no rename claim, and identifies REST and generated SDK compatibility risks from removing age.
