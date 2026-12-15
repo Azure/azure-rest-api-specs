@@ -40,3 +40,8 @@ using Azure.ClientGenerator.Core;
   "baseUri",
   "csharp"
 );
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayTelemetryAttributeMapping,
+  "AiGatewayTelemetryAttributeMappingResource",
+  "csharp"
+);
