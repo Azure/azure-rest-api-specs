@@ -48,6 +48,11 @@ using Microsoft.CloudHealth;
 @@clientName(Entity, "HealthModelEntity", "csharp");
 @@clientName(EntityProperties, "HealthModelEntityProperties", "csharp");
 @@clientName(EntityCoordinates, "HealthModelEntityCoordinates", "csharp");
+@@clientName(
+  EntityCoordinatesUpdate,
+  "HealthModelEntityCoordinatesContent",
+  "csharp"
+);
 @@clientName(EntityImpact, "HealthModelEntityImpact", "csharp");
 @@clientName(Relationship, "HealthModelRelationship", "csharp");
 @@clientName(
@@ -70,6 +75,7 @@ using Microsoft.CloudHealth;
 @@clientName(AggregationType, "HealthStateAggregationType", "csharp");
 @@clientName(AggregationUnit, "HealthStateAggregationUnit", "csharp");
 @@clientName(IconDefinition, "HealthModelEntityIcon", "csharp");
+@@clientName(IconDefinitionUpdate, "HealthModelEntityIconContent", "csharp");
 @@clientName(RefreshInterval, "EntitySignalRefreshInterval", "csharp");
 @@clientName(RefreshInterval.PT1M, "OneMinute", "csharp");
 @@clientName(RefreshInterval.PT5M, "FiveMinutes", "csharp");
@@ -174,6 +180,18 @@ using Microsoft.CloudHealth;
   "csharp"
 );
 @@clientName(LookBackWindow, "DynamicThresholdLookBackWindow", "csharp");
+@@clientName(PublicNetworkAccess, "HealthModelPublicNetworkAccess", "csharp");
+@@clientName(GenevaMetricsEnvironment.Int, "Integration", "csharp");
+@@clientName(GenevaMetricsEnvironment.UsSec, "USSec", "csharp");
+@@clientName(GenevaMetricsEnvironment.UsNat, "USNat", "csharp");
+@@clientName(GenevaMetricsEnvironment.PPE, "Ppe", "csharp");
+@@clientName(GenevaMetricsSamplingType.Min, "Minimum", "csharp");
+@@clientName(GenevaMetricsSamplingType.Max, "Maximum", "csharp");
+@@clientName(
+  GenevaMetricsSignalDefinitionProperties.`namespace`,
+  "metricNamespace",
+  "csharp"
+);
 
 // JavaScript SDK visibility workaround:
 // For write operations whose body models contain server-side read-only properties
