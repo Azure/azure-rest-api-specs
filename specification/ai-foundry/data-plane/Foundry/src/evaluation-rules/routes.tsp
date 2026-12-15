@@ -5,6 +5,7 @@ import "./models.tsp";
 using TypeSpec.Http;
 
 namespace Azure.AI.Projects;
+using Microsoft.Foundry.Core;
 
 alias EvaluationRulesPreviewHeader = WithConditionalFoundryPreviewHeader<FoundryFeaturesOptInKeys.evaluations_v1_preview>;
 

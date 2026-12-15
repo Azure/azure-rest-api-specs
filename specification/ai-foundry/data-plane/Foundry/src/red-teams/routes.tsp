@@ -3,6 +3,7 @@ import "./models.tsp";
 using TypeSpec.Http;
 
 namespace Azure.AI.Projects;
+using Microsoft.Foundry.Core;
 
 alias RedTeamsPreviewHeader = WithRequiredFoundryPreviewHeader<FoundryFeaturesOptInKeys.red_teams_v1_preview>;
 

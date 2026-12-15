@@ -11,9 +11,10 @@ used by the Azure AI Foundry data-plane spec:
   page query parameter aliases
 - **Errors** (`lib/errors.tsp`) — `AzureRangeErrorResponse`
 - **Foundations** (`lib/foundations.tsp`) — `FoundryDataPlaneApiVersionParameter`,
-  the preview header aliases, and the low-level `Foundations.Operation` /
-  `Foundations.PreviewOperation` signatures, Azure resource-operation traits,
-  and resource operation/list signatures
+  the preview header aliases, Azure resource-operation traits, the
+  `FoundryOperation` / `FoundryResourceOperation` / `FoundryResourceList`
+  Azure operation templates, and the low-level `Foundations.Operation` /
+  `Foundations.PreviewOperation` signatures
 - **Jobs** (`lib/jobs.tsp`) — `JobStatus`, `JobLike`, job response envelopes, and
   the `StandardOperations` job lifecycle templates (`PostJob`, `QueryJobStatus`,
   `PutJob`, `ListJobs`, `CancelJob`, `DeleteJob`, and their `*Preview` variants).
