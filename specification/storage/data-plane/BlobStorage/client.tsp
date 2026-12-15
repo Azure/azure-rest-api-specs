@@ -10,9 +10,9 @@ using TypeSpec.Versioning;
 
 namespace Customizations;
 
-// Cross-language modifications: python,csharp,javascript,go
-@@alternateType(KeyInfo.start, string, "python,csharp,javascript,go");
-@@alternateType(KeyInfo.expiry, string, "python,csharp,javascript,go");
+// Cross-language modifications: python,csharp,javascript,go,java
+@@alternateType(KeyInfo.start, string, "python,csharp,javascript,go,java");
+@@alternateType(KeyInfo.expiry, string, "python,csharp,javascript,go,java");
 
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Existing SDKs didn't output pageable operations format"
 @@Azure.ClientGenerator.Core.Legacy.disablePageable(
@@ -288,9 +288,9 @@ interface PageBlobClient extends Storage.Blob.PageBlob {}
 @@alternateType(UserDelegationKey.signedExpiry, string, "javascript");
 @@alternateType(MultipartBodyParameter.body, string, "javascript");
 
-@@clientName(AccessPolicy.start, "startsOn", "javascript");
-@@clientName(AccessPolicy.expiry, "expiresOn", "javascript");
-@@clientName(AccessPolicy.permission, "permissions", "javascript");
+@@clientName(AccessPolicy.start, "startsOn", "javascript,java");
+@@clientName(AccessPolicy.expiry, "expiresOn", "javascript,java");
+@@clientName(AccessPolicy.permission, "permissions", "javascript,java");
 @@clientName(
   BlobProperties.accessTierChangeTime,
   "accessTierChangedOn",
@@ -333,8 +333,8 @@ interface PageBlobClient extends Storage.Blob.PageBlob {}
 );
 @@clientName(Logging.delete, "deleteProperty", "javascript");
 @@clientName(Metrics.includeApis, "includeAPIs", "javascript");
-@@clientName(UserDelegationKey.signedOid, "signedObjectId", "javascript");
-@@clientName(UserDelegationKey.signedTid, "signedTenantId", "javascript");
+@@clientName(UserDelegationKey.signedOid, "signedObjectId", "javascript,java");
+@@clientName(UserDelegationKey.signedTid, "signedTenantId", "javascript,java");
 @@clientName(UserDelegationKey.signedStart, "signedStartsOn", "javascript");
 @@clientName(UserDelegationKey.signedExpiry, "signedExpiresOn", "javascript");
 @@clientName(
@@ -693,19 +693,23 @@ alias MultipartBodyParameterGo = {
 model SignedIdentifiersGo is Array<SignedIdentifier>;
 @@access(StorageErrorCode, Access.public, "go");
 @@usage(StorageErrorCode, Usage.output, "go");
-@@alternateType(AccessPolicy.start, utcDateTime, "go");
-@@alternateType(AccessPolicy.expiry, utcDateTime, "go");
+@@alternateType(AccessPolicy.start, utcDateTime, "go,csharp,java");
+@@alternateType(AccessPolicy.expiry, utcDateTime, "go,csharp,java");
 @@alternateType(BlobDeleteType, BlobDeleteTypeCustom, "go");
 @@alternateType(BlobItem.name, string, "go");
-@@alternateType(BlobItem.metadata, Record<string>, "go");
-@@alternateType(BlobItem.objectReplicationMetadata, Record<string>, "go");
+@@alternateType(BlobItem.metadata, Record<string>, "go,csharp,java");
+@@alternateType(
+  BlobItem.objectReplicationMetadata,
+  Record<string>,
+  "go,csharp,java"
+);
 @@alternateType(BlobPrefix, BlobPrefixGo, "go");
 @@alternateType(BlobProperties, BlobPropertiesGo, "go");
-@@alternateType(Block.name, string, "go");
-@@alternateType(BlockIdParameter.blockid, string, "go");
-@@alternateType(BlockLookupList.committed, string[], "go");
-@@alternateType(BlockLookupList.latest, string[], "go");
-@@alternateType(BlockLookupList.uncommitted, string[], "go");
+@@alternateType(Block.name, string, "go,java");
+@@alternateType(BlockIdParameter.blockid, string, "go,python,csharp,java");
+@@alternateType(BlockLookupList.committed, string[], "go,java");
+@@alternateType(BlockLookupList.latest, string[], "go,java");
+@@alternateType(BlockLookupList.uncommitted, string[], "go,java");
 @@alternateType(ConditionalRequestHeaders.ifMatch, Azure.Core.eTag, "go");
 @@alternateType(ConditionalRequestHeaders.ifNoneMatch, Azure.Core.eTag, "go");
 @@alternateType(
@@ -742,7 +746,7 @@ model SignedIdentifiersGo is Array<SignedIdentifier>;
 @@alternateType(ListBlobsResponse.blobItems, BlobFlatListSegment, "go");
 @@alternateType(UserDelegationKey.signedExpiry, utcDateTime, "go");
 @@alternateType(UserDelegationKey.signedStart, utcDateTime, "go");
-@@alternateType(UserDelegationKey.value, string, "go");
+@@alternateType(UserDelegationKey.value, string, "go,java");
 @@alternateType(SignedIdentifiers, SignedIdentifiersGo, "go");
 @@clientName(BlobContainerClient, "ContainerClient", "go");
 @@clientName(BlobCopySourceTags.Copy, "COPY", "go");
@@ -755,7 +759,7 @@ model SignedIdentifiersGo is Array<SignedIdentifier>;
 @@clientName(BlobPublicAccessResponseHeader.access, "BlobPublicAccess", "go");
 @@clientName(BlobServiceProperties, "StorageServiceProperties", "go");
 @@clientName(BlobServiceProperties.cors, "CORS", "go");
-@@clientName(CopyStatus, "CopyStatusType", "go");
+@@clientName(CopyStatus, "CopyStatusType", "go,java");
 @@clientName(CorsRule, "CORSRule", "go");
 @@clientName(
   DenyEncryptionScopeOverrideResponseHeader.preventEncryptionScopeOverride,
@@ -771,21 +775,25 @@ model SignedIdentifiersGo is Array<SignedIdentifier>;
   "go"
 );
 @@clientName(KeyInfo.delegatedUserTid, "DelegatedUserTenantID", "go");
-@@clientName(LeaseDuration, "LeaseDurationType", "go");
+@@clientName(LeaseDuration, "LeaseDurationType", "go,csharp,java");
 @@clientName(LeaseDurationResponseHeader.duration, "LeaseDuration", "go");
-@@clientName(LeaseState, "LeaseStateType", "go");
-@@clientName(LeaseStatus, "LeaseStatusType", "go");
+@@clientName(LeaseState, "LeaseStateType", "go,java");
+@@clientName(LeaseStatus, "LeaseStatusType", "go,java");
 @@clientName(ListBlobsIncludeItemGo, "ListBlobsIncludeItem", "go");
-@@clientName(ListBlobsResponse, "ListBlobsFlatSegmentResponse", "go");
+@@clientName(
+  ListBlobsResponse,
+  "ListBlobsFlatSegmentResponse",
+  "go,csharp,java"
+);
 @@clientName(
   ListBlobsHierarchicalResponse,
   "ListBlobsHierarchySegmentResponse",
-  "go,java"
+  "go,java,csharp"
 );
 @@clientName(ListBlobsHierarchicalResponse.hierarchicalList, "segment", "go");
 @@clientName(ListBlobsResponse.blobItems, "segment", "go");
 @@clientName(Metrics.includeApis, "IncludeAPIs", "go");
-@@clientName(QueryType, "QueryFormatType", "go");
+@@clientName(QueryType, "QueryFormatType", "go,python,csharp,java");
 @@clientName(Storage.Blob.Blob.setProperties, "SetHTTPHeaders", "go");
 @@clientName(Storage.Blob.Container.findBlobsByTags, "FilterBlobs", "go");
 @@clientName(Storage.Blob.Container.listBlobs, "ListBlobFlatSegment", "go");
@@ -817,7 +825,6 @@ model SignedIdentifiersGo is Array<SignedIdentifier>;
   "go"
 );
 
-@@clientName(QueryType, "QueryFormatType", "python");
 @@clientName(
   Storage.Blob.BlockBlob.uploadBlobFromUrl,
   "putBlobFromUrl",
@@ -832,8 +839,6 @@ model SignedIdentifiersGo is Array<SignedIdentifier>;
 );
 @@clientName(Storage.Blob.Service.findBlobsByTags, "filterBlobs", "python");
 @@clientName(Storage.Blob.Container.findBlobsByTags, "filterBlobs", "python");
-
-@@alternateType(BlockIdParameter.blockid, string, "python");
 
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "This is to support legacy SDKs"
 @@Azure.ClientGenerator.Core.Legacy.disablePageable(
@@ -964,12 +969,8 @@ model BlobServicePropertiesCsharp {
 
 @@alternateType(BlobDeleteType, BlobDeleteTypeCustom, "csharp");
 @@alternateType(BlobServiceProperties, BlobServicePropertiesCsharp, "csharp");
-@@alternateType(AccessPolicy.start, utcDateTime, "csharp");
-@@alternateType(AccessPolicy.expiry, utcDateTime, "csharp");
 @@alternateType(LeaseBreakPeriodParameter.breakPeriod, int64, "csharp");
 @@alternateType(LeaseDurationHeaderParameter.duration, int64, "csharp");
-@@alternateType(BlobItem.metadata, Record<string>, "csharp");
-@@alternateType(BlobItem.objectReplicationMetadata, Record<string>, "csharp");
 @@alternateType(KeyInfo.delegatedUserTid, string, "csharp");
 @@alternateType(IfMatchParameter.ifMatch, string, "csharp");
 @@alternateType(IfNoneMatchParameter.ifNoneMatch, string, "csharp");
@@ -979,7 +980,6 @@ model BlobServicePropertiesCsharp {
 @@alternateType(SourceIfNoneMatchParameter.sourceIfNoneMatch, string, "csharp");
 @@alternateType(IfBlobMatchHeader.ifMatch, string, "csharp");
 @@alternateType(IfBlobNoneMatchHeader.ifNoneMatch, string, "csharp");
-@@alternateType(BlockIdParameter.blockid, string, "csharp");
 @@alternateType(
   EncryptionAlgorithmType,
   EncryptionAlgorithmTypeCustom,
@@ -987,34 +987,30 @@ model BlobServicePropertiesCsharp {
 );
 @@clientName(BlobServicePropertiesCsharp, "BlobServiceProperties", "csharp");
 @@clientName(GeoReplicationStatusType, "BlobGeoReplicationStatus", "csharp");
-@@clientName(StorageErrorCode, "BlobErrorCode", "csharp");
+@@clientName(StorageErrorCode, "BlobErrorCode", "csharp,java");
 @@clientName(Blob, "BlobRestClient", "csharp");
-@@clientName(BlobItem, "BlobItemInternal", "csharp,python");
+@@clientName(BlobItem, "BlobItemInternal", "csharp,python,java");
 @@clientName(Container, "ContainerRestClient", "csharp");
-@@clientName(Container.listBlobs, "ListBlobFlatSegment", "csharp");
+@@clientName(Container.listBlobs, "ListBlobFlatSegment", "csharp,java");
 @@clientName(Service, "ServiceRestClient", "csharp");
 @@clientName(BlockBlob, "BlockBlobRestClient", "csharp");
 @@clientName(PageBlob, "PageBlobRestClient", "csharp");
 @@clientName(AppendBlob, "AppendBlobRestClient", "csharp");
 @@clientName(BlobProperties, "BlobPropertiesInternal", "csharp");
 @@clientName(ImmutabilityPolicyMode, "BlobImmutabilityPolicyMode", "csharp");
-@@clientName(SignedIdentifiers, "BlobSignedIdentifiers", "csharp");
-@@clientName(LeaseDuration, "LeaseDurationType", "csharp");
+@@clientName(SignedIdentifiers, "BlobSignedIdentifiers", "csharp,java");
 @@clientName(BlobItem.objectReplicationMetadata, "OrMetadata", "csharp");
-@@clientName(Blob.setProperties, "SetHttpHeaders", "csharp");
-@@clientName(ListBlobsResponse, "ListBlobsFlatSegmentResponse", "csharp");
-@@clientName(
-  ListBlobsHierarchicalResponse,
-  "ListBlobsHierarchySegmentResponse",
-  "csharp"
-);
-@@clientName(Container.findBlobsByTags, "FilterBlobs", "csharp");
-@@clientName(Service.findBlobsByTags, "FilterBlobs", "csharp");
-@@clientName(Service.listContainers, "ListContainersSegment", "csharp");
-@@clientName(QueryType, "QueryFormatType", "csharp");
+@@clientName(Blob.setProperties, "SetHttpHeaders", "csharp,java");
+@@clientName(Container.findBlobsByTags, "FilterBlobs", "csharp,java");
+@@clientName(Service.findBlobsByTags, "FilterBlobs", "csharp,java");
+@@clientName(Service.listContainers, "ListContainersSegment", "csharp,java");
 @@clientName(QueryType.JSON, "Json", "csharp");
-@@clientName(ArrowField, "ArrowFieldInternal", "csharp");
-@@clientName(ArrowConfiguration, "ArrowTextConfigurationInternal", "csharp");
+@@clientName(ArrowField, "ArrowFieldInternal", "csharp,java");
+@@clientName(
+  ArrowConfiguration,
+  "ArrowTextConfigurationInternal",
+  "csharp,java"
+);
 @@clientName(ContainerItem, "ContainerItemInternal", "csharp");
 @@clientName(ContainerProperties, "ContainerPropertiesInternal", "csharp");
 @@clientName(
@@ -1022,8 +1018,12 @@ model BlobServicePropertiesCsharp {
   "DelimitedTextConfigurationInternal",
   "csharp"
 );
-@@clientName(JsonTextConfiguration, "JsonTextConfigurationInternal", "csharp");
-@@clientName(StorageServiceStats, "BlobServiceStatistics", "csharp");
+@@clientName(
+  JsonTextConfiguration,
+  "JsonTextConfigurationInternal",
+  "csharp,java"
+);
+@@clientName(StorageServiceStats, "BlobServiceStatistics", "csharp,java");
 @@clientName(AccessPolicy.start, "PolicyStartsOn", "csharp");
 @@clientName(AccessPolicy.expiry, "PolicyExpiresOn", "csharp");
 @@clientName(AccessPolicy.permission, "Permissions", "csharp");
@@ -1069,7 +1069,7 @@ model BlobServicePropertiesCsharp {
   MetadataHeaders.metadata,
   "collectionHeaderPrefix",
   "x-ms-meta-",
-  "csharp"
+  "csharp,java"
 );
 #suppress "@azure-tools/typespec-client-generator-core/client-option"
 @@clientOption(Storage.Blob, "omitSlashFromEmptyRoute", true, "csharp,python");
@@ -1381,65 +1381,27 @@ union AccessTierRust {
 // The shipped java type is the public com.azure.storage.blob.models.GeoReplicationStatus, which is what
 // GeoReplication.getStatus() returns; the csharp/go name would both rename it and hide it in implementation.
 @@clientName(GeoReplicationStatusType, "GeoReplicationStatus", "java");
-@@clientName(StorageErrorCode, "BlobErrorCode", "java");
-@@clientName(Container.listBlobs, "ListBlobFlatSegment", "java");
 @@clientName(BlobProperties, "BlobItemPropertiesInternal", "java");
-@@clientName(BlobItem, "BlobItemInternal", "java");
 @@clientName(
   BlobImmutabilityPolicyModeJava,
   "BlobImmutabilityPolicyMode",
   "java"
 );
-@@clientName(SignedIdentifiers, "BlobSignedIdentifiers", "java");
-@@clientName(LeaseDuration, "LeaseDurationType", "java");
-@@clientName(Blob.setProperties, "SetHttpHeaders", "java");
 
 // Blob Query is defined on the BlockBlob interface, but the shipped java SDK exposes query() on
 // BlobClientBase/BlobAsyncClientBase and calls it through BlobsImpl. Keep the op group java saw under AutoRest.
 @@clientLocation(BlockBlob.query, Blob, "java");
-@@clientName(ListBlobsResponse, "ListBlobsFlatSegmentResponse", "java");
-@@clientName(Container.findBlobsByTags, "FilterBlobs", "java");
-@@clientName(Service.findBlobsByTags, "FilterBlobs", "java");
-@@clientName(Service.listContainers, "ListContainersSegment", "java");
-@@clientName(QueryType, "QueryFormatType", "java");
-@@clientName(ArrowField, "ArrowFieldInternal", "java");
-@@clientName(ArrowConfiguration, "ArrowTextConfigurationInternal", "java");
 @@clientName(ContainerItem, "BlobContainerItem", "java");
 @@clientName(ContainerProperties, "BlobContainerItemProperties", "java");
-@@clientName(JsonTextConfiguration, "JsonTextConfigurationInternal", "java");
-@@clientName(StorageServiceStats, "BlobServiceStatistics", "java");
-@@clientName(AccessPolicy.start, "StartsOn", "java");
-@@clientName(AccessPolicy.expiry, "ExpiresOn", "java");
-@@clientName(AccessPolicy.permission, "Permissions", "java");
 
-// AccessPolicy.start/expiry use @encode("rfc3339-fixed-width"), which typespec-java does not recognize and so
-// falls back to String. go and csharp override the same two properties for the same reason; without this java
-// generates getStartsOn(): String instead of the shipped OffsetDateTime.
-@@alternateType(AccessPolicy.start, utcDateTime, "java");
-@@alternateType(AccessPolicy.expiry, utcDateTime, "java");
-
-// UserDelegationKey/Block/BlockLookupList expose base64Bytes properties that the shipped java API surfaces as
-// String (the caller supplies an already-base64-encoded block id). go and python carry the same overrides.
-@@alternateType(UserDelegationKey.value, string, "java");
-@@alternateType(Block.name, string, "java");
 // The shipped accessors are getSizeLong/setSizeLong; the deprecated int getSize/setSize are added by the SDK customization.
 @@clientName(Block.size, "sizeLong", "java");
-// The block id lists are arrays: the override has to replace the ELEMENT type, so it must stay an array.
-// `string` on its own collapses the property to a single scalar, which generates `private String latest` and a
-// `toXml` that writes an unnamed text node instead of a repeated <Latest> element, breaking Put Block List and
-// the shipped `List<String>` public API.
-@@alternateType(BlockLookupList.committed, string[], "java");
-@@alternateType(BlockLookupList.uncommitted, string[], "java");
-@@alternateType(BlockLookupList.latest, string[], "java");
-@@alternateType(BlockIdParameter.blockid, string, "java");
 
 // BlobPrefix follows BlobItem: the generated model is internal and carries the BlobName, so the Encoded
 // attribute survives and ModelHelper can decode it; the public BlobPrefix is hand-owned and exposes a String.
 @@clientName(BlobPrefix, "BlobPrefixInternal", "java");
 
-// The shipped java accessors spell these out; the spec's abbreviated property names would rename the public API.
-@@clientName(UserDelegationKey.signedOid, "signedObjectId", "java");
-@@clientName(UserDelegationKey.signedTid, "signedTenantId", "java");
+// The shipped java accessor spells this out; the spec's abbreviated property name would rename the public API.
 @@clientName(
   UserDelegationKey.signedDelegatedUserTid,
   "signedDelegatedUserTenantId",
@@ -1450,15 +1412,8 @@ union AccessTierRust {
 // UNCOMMITTED_BLOBS from the spec member name, renaming a public constant.
 @@clientName(ListBlobsIncludeItem.UncommittedBlobs, "uncommittedblobs", "java");
 
-// The shipped java KeyInfo takes the SAS start/expiry as pre-formatted ISO-8601 strings (the hand-written
-// BlobServiceClient formats them via Constants.ISO_8601_UTC_DATE_FORMATTER), and spells out the tenant id.
-// python, csharp, javascript and go all carry the same string override.
-@@alternateType(KeyInfo.start, string, "java");
-@@alternateType(KeyInfo.expiry, string, "java");
+// The shipped java KeyInfo spells out the tenant id.
 @@clientName(KeyInfo.delegatedUserTid, "delegatedUserTenantId", "java");
-// The csharp scope shortens these to Block/Page/Append, but the shipped java constants are BLOCK_BLOB,
-// PAGE_BLOB and APPEND_BLOB, which the spec member names already produce -- renaming them here would be a
-// breaking public API change.
 
 // The shipped java accessor spells the container property the other way round.
 @@clientName(
@@ -1477,9 +1432,6 @@ union AccessTierRust {
 @@clientName(Logging, "BlobAnalyticsLogging", "java");
 @@clientName(Metrics, "BlobMetrics", "java");
 @@clientName(RetentionPolicy, "BlobRetentionPolicy", "java");
-@@clientName(LeaseStatus, "LeaseStatusType", "java");
-@@clientName(LeaseState, "LeaseStateType", "java");
-@@clientName(CopyStatus, "CopyStatusType", "java");
 @@clientName(
   ListContainersIncludeType,
   "ListBlobContainersIncludeType",
@@ -1507,12 +1459,6 @@ union AccessTierRust {
 // the name the shipped java impl used.
 @@clientName(ListContainersResponse, "BlobContainersSegment", "java");
 
-// go and csharp both flatten these XML metadata bags to a plain string map; java was missing the same
-// alternateType, so the emitter generated BlobMetadata/ObjectReplicationMetadata wrapper classes where the
-// shipped models expose Map<String, String>.
-@@alternateType(BlobItem.metadata, Record<string>, "java");
-@@alternateType(BlobItem.objectReplicationMetadata, Record<string>, "java");
-
 @@clientName(Storage.Blob, "AzureBlobStorage", "java");
 
 // java metadata as an x-ms-meta-* collection rather than a single header, mirroring the scopes the other
@@ -1533,16 +1479,10 @@ union AccessTierRust {
   "x-ms-or-",
   "java"
 );
-#suppress "@azure-tools/typespec-client-generator-core/client-option"
-@@clientOption(
-  MetadataHeaders.metadata,
-  "collectionHeaderPrefix",
-  "x-ms-meta-",
-  "java"
-);
 
 // Java's error model adds the detail fields the service returns for header and query parameter errors; the hand-written
 // client reads HeaderName to explain x-ms-version mismatches.
+/** The error returned by the Blob service, including the fields the Java SDK surfaces on BlobStorageException. */
 @error
 @mediaTypeHint("application/xml")
 @TypeSpec.Xml.name("Error")
