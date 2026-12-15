@@ -53487,7 +53487,6 @@ components:
         - type: string
         - type: string
           enum:
-            - unsupported_by_ranker
             - unsupported_by_model_capability
       description: Reasons a model can be excluded before an inference attempt.
       x-ms-foundry-meta:
@@ -92312,15 +92311,6 @@ components:
         version:
           type: string
           description: The model version, when available.
-        parameters_to_drop:
-          type: array
-          items:
-            type: string
-          description: |-
-            Candidate-specific parameter paths the executor must remove from a fresh copy of the
-            original inference payload before invoking this model. This is a plan, not an applied change.
-            Empty when no removal is needed, including when require_parameters is true. Unknown native
-            parameters are never included. Omitted when compatibility metadata is unavailable.
       description: A ranked, eligible model.
       x-ms-foundry-meta:
         required_previews:
@@ -92354,8 +92344,8 @@ components:
         - type: string
         - type: string
           enum:
-            - unsupported_model
-            - incompatible_request
+            - unsupported_by_ranker
+            - unsupported_by_model_capability
       description: Reason codes for an offered model that Rank excluded.
       x-ms-foundry-meta:
         required_previews:

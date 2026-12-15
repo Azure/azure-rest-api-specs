@@ -368,9 +368,6 @@ namespace Azure.AI.Projects {
   union ModelRouterExclusionReason {
     string,
 
-    /** The ranker does not recognize or support the model. */
-    unsupported_by_ranker: "unsupported_by_ranker",
-
     /** The candidate cannot satisfy capability or parameter/value requirements under the selected policy. */
     unsupported_by_model_capability: "unsupported_by_model_capability",
   }
