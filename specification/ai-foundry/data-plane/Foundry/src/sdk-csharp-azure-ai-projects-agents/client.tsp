@@ -286,6 +286,7 @@ namespace Azure.AI.Projects {
     "csharp"
   );
   @@clientName(VersionRefIndicator, "VersionReferenceIndicator", "csharp");
+  @@clientName(VersionIndicatorType.VersionRef, "VersionReference", "csharp");
   @@clientName(
     AgentOptimizationCandidatePromotionInfo,
     "AgentOptimizationCandidatePromotion",
@@ -312,6 +313,7 @@ namespace Azure.AI.Projects {
     "csharp"
   );
   @@clientName(TelemetryEndpointAuth, "TelemetryEndpointAuthentication");
+  @@clientName(TelemetryEndpointKind.OTLP, "Otlp", "csharp");
   @@clientName(TelemetryEndpoint.auth, "Authentication");
   @@clientName(TelemetryEndpoint.data, "ExportedDataTypes");
   @@clientName(
