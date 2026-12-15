@@ -1,50 +1,60 @@
-# LLM Instructions: TypeSpec Review Rules
+# Foundry TypeSpec Review Rules
 
-Use these rules as review heuristics when assessing TypeSpec changes. They were distilled from historical repository review feedback, not from a single normative specification. Verify each concern against the actual service contract, generated SDK impact, and current repository patterns; do not report a heuristic as a defect without evidence in the change.
+Use these rules as review heuristics when assessing TypeSpec changes under `specification/ai-foundry/data-plane/Foundry/`. They were distilled from historical Foundry review feedback, not from a normative specification. Verify each concern against the actual service contract, generated SDK impact, and current repository patterns; do not report a heuristic as a defect without evidence in the change.
+
+Cite rules by ID (for example, `FTR-WIRE-01`). Evidence references such as "`pr-43961.md` rule 5" point to the numbered rule in that file, and "caveats" points to its Caveats section. Each evidence file is an automated summary of one PR, frozen at the recorded PR head; statements in it about the extraction, evidence units, or tests run describe that summarization, not the PR.
+
+## Repository-wide guidance
+
+These rules extend the repository-wide review guidance rather than restating it. Apply that guidance alongside them:
+
+- [`typespec-review.instructions.md`](../../../../../../.github/instructions/typespec-review.instructions.md): breaking changes across versions (section 2.1), enums and extensible unions (2.4), data-plane operation templates (2.7), and client customizations (2.8).
+- [`enum-best-practices.md`](../../../../../../.github/skills/azure-api-review/references/enum-best-practices.md): extensible versus closed unions.
+- [`data-plane-resource-modeling.md`](../../../../../../.github/skills/azure-api-review/references/data-plane-resource-modeling.md): stable-version compatibility and versioning decorators.
+- [`data-plane-lro-and-paging.md`](../../../../../../.github/skills/azure-api-review/references/data-plane-lro-and-paging.md): status monitors, polling links, and paging.
+- [`naming-conventions.md`](../../../../../../.github/skills/azure-api-review/references/naming-conventions.md): naming and description quality.
+
+Documentation presence and route documentation style are covered by linting and the [`foundry-route-doc-check`](../skills/foundry-route-doc-check/SKILL.md) skill.
 
 ## Review approach
 
-- Review the full change surface. For changes to models, routes, or names, consider related `client.tsp` customizations, emitter metadata, generated-language naming, documentation, and compatibility projections. (`pr-47071.md:11-13`; `pr-46314.md:11-19`)
-- Keep related declarations synchronized when removing or relocating an operation/model, including naming, access, metadata, and route/customization entries. (`pr-46418.md:11`; `pr-47071.md:13`)
-- Prefer established shared repository patterns for operations, jobs, pagination, errors, and service declarations over a locally divergent contract. (`pr-43961.md:11` rule 5; `pr-46314.md:13` rule 2)
-- Weigh evidence carefully: reviewer guidance is not equivalent to an independently verified test. Author-reported validation, bot status, merge status, and empty approvals do not establish that a design is correct. (`pr-46316.md:13-17`; `pr-47719.md:13-18`)
+- **FTR-REV-01** Review the full change surface. For changes to models, routes, or names, consider related `client.tsp` customizations, emitter metadata, generated-language naming, documentation, and compatibility projections. (`pr-47071.md` rules 1-2; `pr-46314.md` rules 1-5)
+- **FTR-REV-02** Keep related declarations synchronized when removing or relocating an operation/model, including naming, access, metadata, and route/customization entries. (`pr-46418.md` rule 1; `pr-47071.md` rule 2)
+- **FTR-REV-03** Build operations, jobs, pagination, errors, and service declarations on the shared patterns in `src/common/servicepatterns.tsp`, retaining their API-version and error contracts, rather than a locally divergent contract. Use `@list` only for operations that are actually paginated. (`pr-43961.md` rule 5; `pr-46314.md` rule 2)
+- **FTR-REV-04** Weigh evidence carefully: reviewer guidance is not equivalent to an independently verified test. Author-reported validation, bot status, merge status, and empty approvals do not establish that a design is correct. (`pr-46316.md` caveats; `pr-47719.md` caveats)
 
 ## Contract and compatibility
 
-- Check wire compatibility before making discriminators required, changing property types or order, removing operations, or altering pagination. Consider existing payloads and generated SDK signatures; preserve ordering where union/member order is significant. (`pr-46672.md:11` rules 1, 2, 5; `pr-47619.md:11`)
-- Keep REST contract names and shapes service-accurate. Address language-specific SDK names, grouping, alternate types, and compatibility exceptions with language-scoped `client.tsp` customizations rather than changing the wire schema to solve an SDK-only concern. (`pr-43961.md:11` rules 3, 6; `pr-47714.md:11`; `pr-47793.md:11`; `pr-47303.md:11`)
-- Keep SDK-only preservation/customization decorators in the appropriate `client.tsp`, not on REST-route declarations; use parameter-level customization only when necessary. (`pr-45805.md:15`; `pr-46063.md:17`)
-- Model polymorphism explicitly when consumers need to distinguish payload shapes: use a discriminated base and typed variants, retain subtype discriminator literals, avoid redundant inherited properties, and allow unknown future string values when the contract is extensible. (`pr-46314.md:11` rules 1, 4; `pr-46316.md:11` rules 1, 3; `pr-46672.md:11` rule 2)
-- Use distinct types when codes represent different semantic domains (for example, lifecycle reasons versus operation or aggregate-job status). Do not combine them merely because their wire values look similar. (`pr-46316.md:11` rule 2)
-- Choose collection shape from the contract: named properties for fixed fields, dictionaries for dynamic uniform key/value maps, and arrays when entries may repeat or carry their own metadata. (`pr-46314.md:11` rule 3; `pr-47272.md:11`)
-- During refactors, preserve existing optionality, length/range constraints, defaults, and documented values unless the service contract intentionally changes. (`pr-46316.md:11` rule 3; `pr-43961.md:11` rules 1, 2, 4; `pr-47719.md:11`)
-- Model omission, explicit `null`, defaults, and update/no-change semantics separately when the service distinguishes them; do not infer one behavior from another. (`pr-45984.md:17`)
-- Use extensible string unions when known values should be documented but future service values must remain accepted; use closed unions only when the contract is genuinely closed. (`pr-46316.md:11` rule 1; `pr-43961.md:11` rule 7)
-- Treat request and response representations independently. Select schemas and media types for each direction based on actual service support rather than mirroring the request shape. (`pr-45805.md:13`)
+- **FTR-WIRE-01** Append new variants to established unions, such as `VoiceAgentClientEvent` and `VoiceAgentServerEvent` in `src/voice-agents/protocol.tsp`, after existing members rather than inserting them, so generated SDK ordering stays stable. Likewise append new model properties where possible so positional constructor or factory arguments in generated SDKs do not shift. (`pr-46672.md` rules 1, 5)
+- **FTR-WIRE-02** Beyond the repository-wide breaking-change rules, check SDK-visible compatibility: making a discriminator required can reject existing payloads that omit it, and altering pagination can remove generated paging overloads. (`pr-46672.md` rule 2; `pr-47619.md` rule 1)
+- **FTR-WIRE-03** Keep REST contract names and shapes service-accurate. Address language-specific SDK names, grouping, alternate types, and compatibility exceptions with language-scoped customizations in the per-SDK entry points (`src/sdk-*/client.tsp`) rather than changing the wire schema to solve an SDK-only concern. Keep SDK-only preservation and customization decorators there, not on REST-route declarations, and use parameter-level customization only when necessary. (`pr-43961.md` rules 3, 6; `pr-47714.md` rule 1; `pr-47793.md` rule 1; `pr-47303.md` rule 1; `pr-45805.md` rule 3; `pr-46063.md` rule 4)
+- **FTR-WIRE-04** Model polymorphism explicitly when consumers need to distinguish payload shapes: use a discriminated base and typed variants, retain subtype discriminator literals, avoid redundant inherited properties, and allow unknown future string values when the contract is extensible. (`pr-46314.md` rules 1, 4; `pr-46316.md` rules 1, 3; `pr-46672.md` rule 2)
+- **FTR-WIRE-05** Use distinct types when codes represent different semantic domains (for example, lifecycle reasons versus operation or aggregate-job status). Do not combine them merely because their wire values look similar. (`pr-46316.md` rule 2)
+- **FTR-WIRE-06** Choose collection shape from the contract: named properties for fixed fields, dictionaries for dynamic uniform key/value maps, and arrays when entries may repeat or carry their own metadata. (`pr-46314.md` rule 3; `pr-47272.md` rule 1)
+- **FTR-WIRE-07** During refactors, preserve existing optionality, length/range constraints, defaults, and documented values unless the service contract intentionally changes. (`pr-46316.md` rule 3; `pr-43961.md` rules 1, 2, 4; `pr-47719.md` rule 1)
+- **FTR-WIRE-08** Model omission, explicit `null`, defaults, and update/no-change semantics separately when the service distinguishes them; do not infer one behavior from another. (`pr-45984.md` rule 4)
+- **FTR-WIRE-09** Unions are extensible by default, and a closed union needs a documented contract rationale (see `enum-best-practices.md`). The input-only feature opt-in key unions in `src/common/servicepatterns.tsp` (`AgentDefinitionOptInKeys`, `FoundryFeaturesOptInKeys`) are deliberately closed, as their suppression justifications document; keep them closed rather than widening them with `string`. (`pr-43961.md` rule 7; `pr-46316.md` rule 1)
+- **FTR-WIRE-10** Treat request and response representations independently. Select schemas and media types for each direction based on actual service support rather than mirroring the request shape. (`pr-45805.md` rule 2)
 
 ## TypeSpec and SDK-facing design
 
-- Document public models, operations, and parameters. Explain behavior, valid values, bounds, defaults, and context; ensure prose agrees with declared types and decorators. (`pr-43961.md:11` rules 1, 2; `pr-46672.md:17`; `pr-46530.md:11`)
-- Declare defaults and constraints only when supported by service behavior. A default must be fixed server behavior, not a dynamically derived value. Do not invent bounds; keep documented limits consistent with the declarations. (`pr-43961.md:11` rule 2; `pr-47719.md:11`; `pr-46925.md:11`)
-- Document serialized structured query parameters, including required URL encoding and whether caller-supplied values override server defaults. (`pr-46433.md:13`)
-- Choose aliases versus models based on generated SDK intent: aliases can support spread-only reuse without introducing a model type; use models or inheritance when consumers need a reusable SDK hierarchy or specialization. (`pr-46672.md:15,26`)
-- Reuse imported/upstream declarations only where their contract matches. Omit or replace incompatible fields, but do not redeclare fields already supplied by an authoritative imported model. (`pr-47071.md:11`)
-- Apply shared operation/job patterns and API-version/error conventions. Use `@list` only for operations that are actually paginated. (`pr-43961.md:11` rule 5; `pr-46314.md:13`)
-- For asynchronous operations returning `Operation-Location`, document the related polling/status-monitor operation and how clients use it. (`pr-39565.md:11`)
-- Keep concrete operations within the intended service interface; a namespace-level operation can unintentionally emit a root `POST /`. (`pr-46247.md:11`)
-- Treat request-body parameter names as potentially SDK-visible method arguments; choose descriptive names and check language-specific naming behavior. (`pr-43961.md:11` rule 6; `pr-46314.md:11` rule 5)
-- For repository-owned linter rulesets, preserve upstream rules and keep rule enablement guidance consistent across rulesets, templates, and documentation. (`pr-46750.md:11` rules 1–3)
+- **FTR-SDK-01** Keep documentation consistent with declarations: documented values, bounds, and defaults must agree with declared types and decorators, and public docs should explain behavior, valid values, and context. (`pr-43961.md` rules 1, 2; `pr-46672.md` rule 4; `pr-46530.md` rule 1)
+- **FTR-SDK-02** Declare defaults and constraints only when supported by service behavior. A default must be fixed server behavior, not a dynamically derived value. Do not invent bounds; keep documented limits consistent with the declarations. (`pr-43961.md` rule 2; `pr-47719.md` rule 1; `pr-46925.md` rule 1)
+- **FTR-SDK-03** Document serialized structured query parameters, including required URL encoding and whether caller-supplied values override server defaults. (`pr-46433.md` rule 2)
+- **FTR-SDK-04** Choose aliases versus models based on generated SDK intent: aliases can support spread-only reuse without introducing a model type; use models or inheritance when consumers need a reusable SDK hierarchy or specialization. (`pr-46672.md` rule 3 and caveats)
+- **FTR-SDK-05** Reuse imported/upstream declarations only where their contract matches. Omit or replace incompatible fields, but do not redeclare fields already supplied by an authoritative imported model. (`pr-47071.md` rule 1)
+- **FTR-SDK-06** For asynchronous operations returning `Operation-Location`, document the related polling/status-monitor operation and how clients use it; structural LRO requirements are in `data-plane-lro-and-paging.md`. (`pr-39565.md` rule 1)
+- **FTR-SDK-07** Keep concrete operations within the intended service interface; a namespace-level operation can unintentionally emit a root `POST /`. (`pr-46247.md` rule 1)
+- **FTR-SDK-08** Treat request-body parameter names as potentially SDK-visible method arguments; choose descriptive names and check language-specific naming behavior. (`pr-43961.md` rule 6; `pr-46314.md` rule 5)
 
 ## Scope and uncertainty
 
-- Language-specific mappings, renames, alternate types, visibility, paging options, and manual SDK entries are scoped customization decisions, not universal REST/TypeSpec rules. (`pr-47619.md:11`; `pr-47135.md:11`; `pr-47575.md:11`)
-- Duration encoding, dictionary mappings, and shared-type mappings depend on the wire contract, emitter, and toolchain. Verify the specific case rather than generalizing. (`pr-46672.md:21`; `pr-47272.md:11`)
-- Preview/GA promotion, API-version changes, and removals require service- and release-specific compatibility analysis; historical examples do not establish a universal rule. (`pr-46830.md`; `pr-46404.md`; `pr-46423.md`)
-- Compatibility decisions are API-version-specific: do not assume legacy request fields must always remain, nor that preview migrations can discard old contracts; verify supported consumers and version guarantees. (`pr-46247.md:17`; `pr-47330.md:13`)
-- Job resource shape changes (for example, separating submitted inputs from persisted resource properties), replacement SDK names, and preservation of legacy client names are scenario-specific; document migration paths where applicable. (`pr-46955.md:11-13`; `pr-47378.md:11`)
-- Dependency changes should keep pins, lockfiles, and generated output synchronized; regeneration is a toolchain check, not evidence that the API contract changed. (`pr-47140.md:13`)
-- Linter enablement feedback conflicts: some material describes project-level opt-in, while other guidance requests repository-wide enablement documentation. Treat the intended policy as unresolved and verify current repository guidance before commenting. (`pr-46750.md:13-15`)
+- **FTR-SCOPE-01** Language-specific mappings, renames, alternate types, visibility, paging options, and manual SDK entries are scoped customization decisions, not universal REST/TypeSpec rules. (`pr-47619.md` rule 1; `pr-47135.md` rule 1; `pr-47575.md` rule 1)
+- **FTR-SCOPE-02** Duration, timestamp, dictionary, and shared-type mappings depend on the wire contract, emitter, and toolchain; verify the specific case rather than generalizing. For time values, use the `src/common/servicepatterns.tsp` scalar that matches the wire encoding (`FoundryTimestamp` for Unix-epoch seconds, `FoundryDurationSeconds` or `FoundryDurationMilliseconds` for integer durations) and plain `utcDateTime` or `duration` otherwise. (`pr-46672.md` rule 6; `pr-47272.md` rule 1; `pr-43961.md` caveats; `pr-46314.md` caveats)
+- **FTR-SCOPE-03** Preview/GA promotion, API-version changes, and removals require service- and release-specific compatibility analysis. (`pr-46830.md`; `pr-46404.md`; `pr-46423.md`)
+- **FTR-SCOPE-04** Compatibility decisions are API-version-specific: do not assume legacy request fields must always remain, nor that preview migrations can discard old contracts; verify supported consumers and version guarantees. (`pr-46247.md` rule 4; `pr-47330.md` rule 2)
+- **FTR-SCOPE-05** Job resource shape changes (for example, separating submitted inputs from persisted resource properties), replacement SDK names, and preservation of legacy client names are scenario-specific; document migration paths where applicable. (`pr-46955.md` rules 1-2; `pr-47378.md` rule 1)
 
 ## Finding-writing checklist
 
-For each potential finding, state the affected TypeSpec element, the concrete contract or SDK consequence, and why the change causes it. Cite the applicable source/spec evidence. Separate confirmed behavior from assumptions, and omit findings that rely only on historical examples or author-reported checks.
+For each potential finding, state the rule ID, the affected TypeSpec element, the concrete contract or SDK consequence, and why the change causes it. Cite the applicable source/spec evidence. Separate confirmed behavior from assumptions, and omit findings that rely only on historical examples or author-reported checks.
