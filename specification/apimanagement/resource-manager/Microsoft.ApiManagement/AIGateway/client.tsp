@@ -40,3 +40,13 @@ using Azure.ClientGenerator.Core;
   "baseUri",
   "csharp"
 );
+@@alternateType(
+  Microsoft.ApiManagement.AiGatewayResource.eTag,
+  Azure.Core.eTag,
+  "csharp"
+);
+@@clientName(
+  Microsoft.ApiManagement.AiGatewayResource.eTag,
+  exact("Etag"),
+  "csharp"
+);
