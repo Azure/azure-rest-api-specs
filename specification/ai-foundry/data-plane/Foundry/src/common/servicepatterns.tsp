@@ -10,6 +10,7 @@ using Azure.Core;
 namespace Azure.AI.ProjectsInternal {
   using Azure.AI.Projects;
 
+  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "API review requires this input-only opt-in contract to accept only the declared feature keys; arbitrary string opt-ins are not supported."
   union FoundryFeaturesOptInKeys {
     evaluations_v1_preview: "Evaluations=V1Preview",
     schedules_v1_preview: "Schedules=V1Preview",
@@ -115,6 +116,7 @@ namespace Azure.AI.Projects {
   // ---- Feature opt-in keys & preview headers ----
 
   /** Feature opt-in keys for agent definition operations supporting conditional preview features. */
+  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "API review requires this input-only opt-in contract to accept only the declared feature keys; arbitrary string opt-ins are not supported."
   union AgentDefinitionOptInKeys {
     a2a_agents_v1_preview: "A2AAgents=V1Preview",
     workflow_agents_v1_preview: "WorkflowAgents=V1Preview",
@@ -242,6 +244,7 @@ namespace Azure.AI.Projects {
     @query limit?: int32 = 20;
   };
 
+  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "PageOrder is the two directions of ordering by created_at (ascending or descending); this value set is inherently immutable."
   union PageOrder {
     /** Return items in ascending creation-time order. */
     "asc",

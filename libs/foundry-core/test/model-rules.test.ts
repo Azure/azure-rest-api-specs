@@ -103,4 +103,35 @@ describe("extensible-output-union", () => {
       ['"small" | "large"', "inline closed union"],
     ]);
   });
+
+  it("ignores request types carried by a templated operation's error model", async () => {
+    const results = await lint(
+      "extensible-output-union",
+      `
+      union InputMode { immediate: "immediate", deferred: "deferred" }
+      model Request { mode: InputMode; }
+      model ApiError { message: string; }
+      op WidgetOperation<Params extends Reflection.Model>(...Params):
+        { id: string } | (ApiError & { @header("x-ms-error-code") code?: string });
+      @route("/widgets") @post op create is WidgetOperation<{ @body request: Request }>;
+      `,
+    );
+    expectFindings(results, []);
+  });
+
+  it("does not reach sibling models through a shared base", async () => {
+    const results = await lint(
+      "extensible-output-union",
+      `
+      union Severity { low: "low", high: "high" }
+      union Color { red: "red", blue: "blue" }
+      @discriminator("kind") model Shape { kind: string; }
+      model Circle extends Shape { kind: "circle"; color: Color; }
+      model Alert extends Shape { kind: "alert"; severity: Severity; }
+      @route("/circles") @get op getCircle(): Circle;
+      @route("/shapes") @post op addShape(@body shape: Shape): void;
+      `,
+    );
+    expectFindings(results, [["Color", 'Add a "string" variant']]);
+  });
 });

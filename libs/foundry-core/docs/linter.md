@@ -39,8 +39,10 @@ routes use. The Azure Core casing check described in
 Some rules depend on the direction in which data travels. The value-casing rule checks values
 that appear in requests or responses. The documentation rules check properties that callers can
 send in a request, and `extensible-output-union` checks unions and enums that can appear in a
-response. Direction follows the operations' parameters and return types, including base and
-derived models, array elements, union variants and property visibility.
+response. Direction follows the operations' parameters and return types, including base models,
+the derived models of a model that is referenced directly, array elements, union variants and
+property visibility. A base model reached only from one of its derived models does not make the
+other derived models reachable.
 
 Findings are reported only for declarations in the project, never for library types such as the
 OpenAI models imported from `@azure-tools/openai-typespec`.

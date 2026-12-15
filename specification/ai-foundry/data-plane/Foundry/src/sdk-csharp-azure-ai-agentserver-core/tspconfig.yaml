@@ -16,6 +16,11 @@ linter:
   extends:
     - "@azure-tools/typespec-azure-rulesets/data-plane"
     - "@azure-tools/typespec-azure-rulesets/client-sdk"
+    - "@azure-tools/typespec-foundry-core/data-plane"
+  enable:
+    # The AgentServer storage contract uses camelCase wire names, so restore the Azure Core casing
+    # defaults that the Foundry Core ruleset replaces with snake_case property names.
+    "@azure-tools/typespec-azure-core/casing-style": true
   disable:
     "@azure-tools/typespec-azure-core/bad-record-type": "State-store values are opaque JSON objects."
     "@azure-tools/typespec-azure-core/no-nullable": "The wire protocol returns null cursors for empty pages."
