@@ -15,8 +15,6 @@ namespace Azure.AI.Projects;
 interface Completions {
   /**Creates a completion for the provided prompt and parameters.
   Returns a completion object, or a sequence of completion objects if the request is streamed.*/
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Auto-suppressed warnings non-applicable rules during import."
   @post
   @summary("Create a completion")

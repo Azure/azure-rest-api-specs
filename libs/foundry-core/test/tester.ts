@@ -5,7 +5,12 @@ import { expect } from "vitest";
 import { $lib, $linter } from "../src/index.ts";
 
 const tester = createTester(resolve(import.meta.dirname, ".."), {
-  libraries: ["@typespec/http", "@azure-tools/typespec-azure-core"],
+  libraries: [
+    "@typespec/http",
+    "@typespec/versioning",
+    "@azure-tools/typespec-azure-core",
+    "@azure-tools/typespec-client-generator-core",
+  ],
 }).files({
   [`node_modules/${$lib.name}/package.json`]: JSON.stringify({
     name: $lib.name,

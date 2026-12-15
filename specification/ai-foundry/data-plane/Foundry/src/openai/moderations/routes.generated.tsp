@@ -15,8 +15,6 @@ namespace Azure.AI.Projects;
 interface Moderations {
   /**Classifies if text and/or image inputs are potentially harmful. Learn
   more in the [moderation guide](https://developers.openai.com/api/docs/guides/moderation).*/
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @post
   @summary("Moderate content")
   createModeration is OpenAIOperation<

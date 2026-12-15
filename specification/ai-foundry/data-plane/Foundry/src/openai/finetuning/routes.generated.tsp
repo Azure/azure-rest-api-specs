@@ -17,8 +17,6 @@ namespace Azure.AI.Projects;
 interface FineTuning {
   /****NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
   Organization owners can use this endpoint to view all permissions for a fine-tuned model checkpoint.*/
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @list
   @route("checkpoints/{fine_tuned_model_checkpoint}/permissions")
   @get
@@ -56,8 +54,6 @@ interface FineTuning {
 
   /****NOTE:** Calling this endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
   This enables organization owners to share fine-tuned models with other projects in their organization.*/
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("checkpoints/{fine_tuned_model_checkpoint}/permissions")
   @post
   @summary("Create checkpoint permissions")
@@ -76,8 +72,6 @@ interface FineTuning {
 
   /****NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
   Organization owners can use this endpoint to delete a permission for a fine-tuned model checkpoint.*/
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("checkpoints/{fine_tuned_model_checkpoint}/permissions/{permission_id}")
   @delete
   @summary("Delete a checkpoint permission")
@@ -97,8 +91,6 @@ interface FineTuning {
   >;
 
   /** List your organization's fine-tuning jobs */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @list
   @route("jobs")
   @get
@@ -128,8 +120,6 @@ interface FineTuning {
   /**Creates a fine-tuning job which begins the process of creating a new model from a given dataset.
   Response includes details of the enqueued job including job status and the name of the fine-tuned models once complete.
   [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)*/
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("jobs")
   @post
   @summary("Create a fine-tuning job")
@@ -143,8 +133,6 @@ interface FineTuning {
 
   /**Get info about a fine-tuning job.
   [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)*/
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("jobs/{fine_tuning_job_id}")
   @get
   @summary("Retrieve a fine-tuning job")
@@ -159,8 +147,6 @@ interface FineTuning {
   >;
 
   /** Immediately cancel a fine-tune job. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("jobs/{fine_tuning_job_id}/cancel")
   @post
   @summary("Cancel a fine-tuning job")
@@ -175,8 +161,6 @@ interface FineTuning {
   >;
 
   /** List checkpoints for a fine-tuning job. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @list
   @route("jobs/{fine_tuning_job_id}/checkpoints")
   @get
@@ -203,8 +187,6 @@ interface FineTuning {
   >;
 
   /** Get status updates for a fine-tuning job. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @list
   @route("jobs/{fine_tuning_job_id}/events")
   @get
@@ -231,8 +213,6 @@ interface FineTuning {
   >;
 
   /** Pause a fine-tune job. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("jobs/{fine_tuning_job_id}/pause")
   @post
   @summary("Pause a fine-tuning job")
@@ -247,8 +227,6 @@ interface FineTuning {
   >;
 
   /** Resume a fine-tune job. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("jobs/{fine_tuning_job_id}/resume")
   @post
   @summary("Resume a fine-tuning job")

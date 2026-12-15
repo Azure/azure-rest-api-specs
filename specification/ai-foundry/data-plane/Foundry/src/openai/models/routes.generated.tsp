@@ -14,16 +14,12 @@ namespace Azure.AI.Projects;
 @tag("Models")
 interface OpenAIModels {
   /** Lists the currently available models, and provides basic information about each one such as the owner and availability. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @list
   @get
   @summary("List models")
   listModels is OpenAIOperation<{}, OpenAI.ListModelsResponse>;
 
   /** Delete a fine-tuned model. You must have the Owner role in your organization to delete a model. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("{model}")
   @delete
   @summary("Delete a fine-tuned model")
@@ -37,8 +33,6 @@ interface OpenAIModels {
   >;
 
   /** Retrieves a model instance, providing basic information about the model such as the owner and permissioning. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("{model}")
   @get
   @summary("Retrieve a model")

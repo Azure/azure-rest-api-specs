@@ -3,7 +3,9 @@ import {
   getLifecycleVisibilityEnum,
   getLocationContext,
   getNamespaceFullName,
+  getSourceLocation,
   isVisible,
+  NoTarget,
   type DiagnosticMessages,
   type DiagnosticTarget,
   type LinterRuleContext,
@@ -234,6 +236,8 @@ export interface TypeUsage {
   output: ReadonlySet<Type>;
   /** Types, properties and variants used only by OpenAI-compatible operations. */
   openAIOnly: ReadonlySet<Type>;
+  /** Operations whose routes are exclusively OpenAI-compatible. */
+  openAIOnlyOperations: ReadonlySet<Operation>;
 }
 
 const usageCache = new WeakMap<Program, TypeUsage>();
@@ -260,6 +264,14 @@ export function getTypeUsage(program: Program): TypeUsage {
   const operations = getHttpOperations(program);
   const foundry = operations.filter((operation) => !isOpenAICompatibleRoute(operation.path));
   const openAI = operations.filter((operation) => isOpenAICompatibleRoute(operation.path));
+  const foundryOperations = new Set(
+    foundry.flatMap((operation) => getOperationLineage(operation.operation)),
+  );
+  const openAIOnlyOperations = new Set(
+    openAI
+      .flatMap((operation) => getOperationLineage(operation.operation))
+      .filter((operation) => !foundryOperations.has(operation)),
+  );
   const requests = (list: HttpOperation[]) =>
     collectReachable(
       program,
@@ -278,9 +290,46 @@ export function getTypeUsage(program: Program): TypeUsage {
   for (const type of [...requests(openAI), ...responses(openAI)]) {
     if (!input.has(type) && !output.has(type)) openAIOnly.add(type);
   }
-  const usage = { input, output, openAIOnly };
+  const usage = { input, output, openAIOnly, openAIOnlyOperations };
   usageCache.set(program, usage);
   return usage;
+}
+
+/**
+ * Creates a predicate that identifies diagnostics targeting declarations used only by
+ * OpenAI-compatible routes.
+ */
+export function createOpenAICompatibleTargetFilter(
+  program: Program,
+): (target: DiagnosticTarget | typeof NoTarget) => boolean {
+  const usage = getTypeUsage(program);
+  const openAINodes = new Set<Node>();
+  for (const type of [...usage.openAIOnly, ...usage.openAIOnlyOperations]) {
+    if (type.node) openAINodes.add(type.node);
+  }
+  const openAILocations = [...openAINodes]
+    .map((node) => getSourceLocation(node))
+    .filter((location) => location !== undefined);
+
+  return (target) => {
+    if (target === NoTarget) return false;
+    if ("entityKind" in target) {
+      if (target.entityKind !== "Type") return false;
+      if (usage.openAIOnly.has(target)) return true;
+      return target.kind === "Operation" && usage.openAIOnlyOperations.has(target);
+    }
+    const node = "node" in target ? target.node : "kind" in target ? target : undefined;
+    for (let current = node; current; current = current.parent) {
+      if (openAINodes.has(current)) return true;
+    }
+    if ("file" in target) {
+      return openAILocations.some(
+        (location) =>
+          location.file === target.file && location.pos <= target.pos && location.end >= target.end,
+      );
+    }
+    return false;
+  };
 }
 
 function collectReachable(program: Program, roots: Type[], filter: VisibilityFilter): Set<Type> {
@@ -296,6 +345,8 @@ function collectReachable(program: Program, roots: Type[], filter: VisibilityFil
         }
         if (type.baseModel) pending.push(type.baseModel);
         pending.push(...type.derivedModels);
+        if (type.sourceModel) pending.push(type.sourceModel);
+        for (const source of type.sourceModels) pending.push(source.model);
         if (type.indexer) pending.push(type.indexer.value);
         for (const argument of type.templateMapper?.args ?? []) {
           if (argument.entityKind === "Type") pending.push(argument);

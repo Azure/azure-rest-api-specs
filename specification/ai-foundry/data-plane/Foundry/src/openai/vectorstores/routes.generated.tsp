@@ -17,8 +17,6 @@ namespace Azure.AI.Projects;
 @tag("Vector stores")
 interface VectorStores {
   /** Returns a list of vector stores. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @list
   @get
   @summary("List vector stores")
@@ -47,8 +45,6 @@ interface VectorStores {
   >;
 
   /** Create a vector store. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @post
   @summary("Create a vector store")
   createVectorStore is OpenAIOperation<
@@ -60,8 +56,6 @@ interface VectorStores {
   >;
 
   /** Delete a vector store. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("{vector_store_id}")
   @delete
   @summary("Delete a vector store")
@@ -76,8 +70,6 @@ interface VectorStores {
   >;
 
   /** Retrieves a vector store. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("{vector_store_id}")
   @get
   @summary("Retrieve a vector store")
@@ -92,8 +84,6 @@ interface VectorStores {
   >;
 
   /** Modifies a vector store. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("{vector_store_id}")
   @post
   @summary("Modify a vector store")
@@ -111,8 +101,6 @@ interface VectorStores {
   >;
 
   /** Create a vector store file batch. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("{vector_store_id}/file_batches")
   @post
   @summary("Create a vector store file batch")
@@ -130,8 +118,6 @@ interface VectorStores {
   >;
 
   /** Retrieves a vector store file batch. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("{vector_store_id}/file_batches/{batch_id}")
   @get
   @summary("Retrieve a vector store file batch")
@@ -151,8 +137,6 @@ interface VectorStores {
   >;
 
   /** Cancel a vector store file batch. This attempts to cancel the processing of files in this batch as soon as possible. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("{vector_store_id}/file_batches/{batch_id}/cancel")
   @post
   @summary("Cancel a vector store file batch")
@@ -172,8 +156,6 @@ interface VectorStores {
   >;
 
   /** Returns a list of vector store files in a batch. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @list
   @route("{vector_store_id}/file_batches/{batch_id}/files")
   @get
@@ -217,8 +199,6 @@ interface VectorStores {
   >;
 
   /** Returns a list of vector store files. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @list
   @route("{vector_store_id}/files")
   @get
@@ -257,8 +237,6 @@ interface VectorStores {
   >;
 
   /** Create a vector store file by attaching a [File](https://developers.openai.com/api/reference/resources/files) to a [vector store](https://developers.openai.com/api/reference/resources/vector_stores). */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("{vector_store_id}/files")
   @post
   @summary("Create a vector store file")
@@ -276,8 +254,6 @@ interface VectorStores {
   >;
 
   /** Delete a vector store file. This will remove the file from the vector store but the file itself will not be deleted. To delete the file, use the [delete file](https://developers.openai.com/api/reference/resources/files/methods/delete) endpoint. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("{vector_store_id}/files/{file_id}")
   @delete
   @summary("Delete a vector store file")
@@ -297,8 +273,6 @@ interface VectorStores {
   >;
 
   /** Retrieves a vector store file. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("{vector_store_id}/files/{file_id}")
   @get
   @summary("Retrieve a vector store file")
@@ -318,8 +292,6 @@ interface VectorStores {
   >;
 
   /** Update attributes on a vector store file. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("{vector_store_id}/files/{file_id}")
   @post
   @summary("Update a vector store file's attributes")
@@ -342,8 +314,6 @@ interface VectorStores {
   >;
 
   /** Retrieve the parsed contents of a vector store file. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("{vector_store_id}/files/{file_id}/content")
   @get
   @summary("Retrieve a vector store file's content")
@@ -363,8 +333,6 @@ interface VectorStores {
   >;
 
   /** Search a vector store for relevant chunks based on a query and file attributes filter. */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("{vector_store_id}/search")
   @post
   @summary("Search a vector store")
