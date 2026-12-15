@@ -47,12 +47,14 @@ interface BillingStatistics {
   /**
    * Gets a billing statistic
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("billingStatistics")
   get is Extension.Read<workspaceExternalResource, BillingStatistic>;
 
   /**
    * Gets all Microsoft Sentinel billing statistics.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("billingStatistics")
   list is Extension.ListByTarget<
     workspaceExternalResource,

@@ -76,6 +76,7 @@ interface Students {
   /**
    * Get the details for a specific student in the specified lab by student alias
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   get is InvoiceSectionStudentOps.Read<
     StudentDetails,
@@ -85,6 +86,7 @@ interface Students {
   /**
    * Create and add a new student to the specified lab or update the details of an existing student in a lab. Note the student must have a valid tenant to accept the lab after they have been added to lab.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   createOrUpdate is InvoiceSectionStudentOps.CreateOrUpdateSync<
     StudentDetails,
@@ -94,6 +96,7 @@ interface Students {
   /**
    * Delete the specified student based on the student alias.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   delete is InvoiceSectionStudentOps.DeleteSync<
     StudentDetails,
@@ -103,6 +106,7 @@ interface Students {
   /**
    * Get a list of details about students that are associated with the specified lab.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   list is InvoiceSectionStudentOps.List<
     StudentDetails,

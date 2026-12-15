@@ -31,6 +31,7 @@ interface AlertRuleTemplates {
   /**
    * Gets the alert rule template.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Alert Rule Templates")
   get is Extension.Read<
@@ -42,6 +43,7 @@ interface AlertRuleTemplates {
   /**
    * Gets all alert rule templates.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Alert Rule Templates")
   list is Extension.ListByTarget<

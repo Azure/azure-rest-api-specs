@@ -64,6 +64,7 @@ interface SloView {
   /**
   POST Actions
   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @post
   @armResourceCollectionAction

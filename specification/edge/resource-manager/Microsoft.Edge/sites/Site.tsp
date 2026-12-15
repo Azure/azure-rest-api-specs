@@ -22,23 +22,28 @@ interface SiteOps<
   Scope extends Azure.ResourceManager.Foundations.SimpleResource,
   ResourceName extends valueof string = ""
 > {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   list is Extension.ListByTarget<
     Scope,
     Site,
     OverrideResourceName = ResourceName
   >;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   get is Extension.Read<Scope, Site, OverrideResourceName = ResourceName>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   createOrUpdate is Extension.CreateOrUpdateAsync<
     Scope,
     Site,
     OverrideResourceName = ResourceName
   >;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   update is Extension.CustomPatchSync<
     Scope,
     Site,
     SiteUpdate,
     OverrideResourceName = ResourceName
   >;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   delete is Extension.DeleteSync<
     Scope,
     Site,

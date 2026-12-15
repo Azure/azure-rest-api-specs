@@ -35,6 +35,7 @@ interface Recommendations {
   /**
    * Gets a recommendation by its id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("recommendations")
   singleRecommendation is Extension.Read<
@@ -46,6 +47,7 @@ interface Recommendations {
   /**
    * Patch a recommendation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("recommendations")
   @patch(#{ implicitOptionality: false })
@@ -59,6 +61,7 @@ interface Recommendations {
   /**
    * Gets a list of all recommendations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("recommendations")
   list is Extension.ListByTarget<
@@ -71,6 +74,7 @@ interface Recommendations {
   /**
    * Reevaluate a recommendation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("triggerEvaluation")
   @tag("recommendations")

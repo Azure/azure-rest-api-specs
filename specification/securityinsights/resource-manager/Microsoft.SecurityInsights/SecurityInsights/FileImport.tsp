@@ -28,11 +28,13 @@ interface FileImports {
   /**
    * Gets a file import.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   get is Extension.Read<workspaceExternalResource, FileImport>;
 
   /**
    * Creates the file import.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   create is Extension.CreateOrReplaceSync<
     workspaceExternalResource,
     FileImport
@@ -41,6 +43,7 @@ interface FileImports {
   /**
    * Delete the file import.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is Extension.DeleteWithoutOkAsync<
@@ -57,6 +60,7 @@ interface FileImports {
   /**
    * Gets all file imports.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   list is Extension.ListByTarget<
     workspaceExternalResource,
     FileImport,

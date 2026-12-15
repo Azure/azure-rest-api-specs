@@ -121,6 +121,7 @@ interface PermissionsOperationGroup {
   /**
    * Gets all permissions the caller has for a resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("Permissions")
   @action("permissions")
   listForResource is PermissionsForResourceOps.List<

@@ -58,6 +58,7 @@ interface TriageRecommendationOps
 interface TriageRecommendations {
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Compatibility: preserves the legacy GET triage recommendation wire shape in API versions 2025-05-01-preview and 2026-02-01-preview; changing it would alter the triageRecommendations_Get operation."
   #deprecated "This operation is no longer supported. The Azure Advisor triage workflow has been retired and there is no replacement API. Clients should stop calling this operation."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @doc("Deprecated: This operation is no longer supported. The Azure Advisor triage workflow has been retired and there is no replacement API. Clients should stop calling this operation.")
   @summary("Get an existing recommendation by id for an existing Resiliency Review Id.")
   @operationId("triageRecommendations_Get")
@@ -65,6 +66,7 @@ interface TriageRecommendations {
 
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Compatibility: preserves the legacy list triage recommendations wire shape in API versions 2025-05-01-preview and 2026-02-01-preview; changing it would alter the triageRecommendations_List operation."
   #deprecated "This operation is no longer supported. The Azure Advisor triage workflow has been retired and there is no replacement API. Clients should stop calling this operation."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @doc("Deprecated: This operation is no longer supported. The Azure Advisor triage workflow has been retired and there is no replacement API. Clients should stop calling this operation.")
   @summary("Get list of recommendations for an existing Resiliency Review Id.")
   @segment("providers/Microsoft.Advisor/triageRecommendations")
@@ -89,6 +91,7 @@ interface TriageRecommendations {
 
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Compatibility: preserves the legacy approve action wire shape in API versions 2025-05-01-preview and 2026-02-01-preview; changing it would alter the triageRecommendations_ApproveTriageRecommendation operation."
   #deprecated "This operation is no longer supported. The Azure Advisor triage workflow has been retired and there is no replacement API. Clients should stop calling this operation."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @doc("Deprecated: This operation is no longer supported. The Azure Advisor triage workflow has been retired and there is no replacement API. Clients should stop calling this operation.")
   @summary("Approve triage recommendation by id.")
   @operationId("triageRecommendations_ApproveTriageRecommendation")
@@ -101,6 +104,7 @@ interface TriageRecommendations {
 
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Compatibility: preserves the legacy reject action wire shape in API versions 2025-05-01-preview and 2026-02-01-preview; changing it would alter the triageRecommendations_RejectTriageRecommendation operation."
   #deprecated "This operation is no longer supported. The Azure Advisor triage workflow has been retired and there is no replacement API. Clients should stop calling this operation."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @doc("Deprecated: This operation is no longer supported. The Azure Advisor triage workflow has been retired and there is no replacement API. Clients should stop calling this operation.")
   @summary("Reject existing triage recommendation by id.")
   @operationId("triageRecommendations_RejectTriageRecommendation")
@@ -113,6 +117,7 @@ interface TriageRecommendations {
 
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Compatibility: preserves the legacy reset action wire shape in API versions 2025-05-01-preview and 2026-02-01-preview; changing it would alter the triageRecommendations_ResetTriageRecommendation operation."
   #deprecated "This operation is no longer supported. The Azure Advisor triage workflow has been retired and there is no replacement API. Clients should stop calling this operation."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @doc("Deprecated: This operation is no longer supported. The Azure Advisor triage workflow has been retired and there is no replacement API. Clients should stop calling this operation.")
   @summary("Reset existing triage recommendation by id.")
   @operationId("triageRecommendations_ResetTriageRecommendation")

@@ -130,6 +130,7 @@ interface Extensions {
   /**
    * Gets Kubernetes Cluster Extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("Extensions")
   @tag("ClusterExtensions")
   get is ExtensionOps.Read<Extension>;
@@ -137,6 +138,7 @@ interface Extensions {
   /**
    * Create a new Kubernetes Cluster Extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("Extensions")
   @tag("ClusterExtensions")
   create is ExtensionOps.CreateOrUpdateAsync<Extension>;
@@ -144,6 +146,7 @@ interface Extensions {
   /**
    * Patch an existing Kubernetes Cluster Extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Extensions")
@@ -165,6 +168,7 @@ interface Extensions {
   /**
    * Delete a Kubernetes Cluster Extension. This will cause the Agent to Uninstall the extension from the cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Extensions")
@@ -189,6 +193,7 @@ interface Extensions {
   /**
    * List all Extensions in the cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("Extensions")
   @tag("ClusterExtensions")
   list is ExtensionOps.List<Extension, Response = ArmResponse<ExtensionsList>>;
@@ -196,6 +201,7 @@ interface Extensions {
   /**
    * Get Async Operation status
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("Extension Operation Status")
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{clusterRp}/{clusterResourceName}/{clusterName}/providers/Microsoft.KubernetesConfiguration/extensions/{extensionName}/operations/{operationId}")

@@ -39,6 +39,7 @@ interface SecurityMLAnalyticsSettings {
   /**
    * Gets the Security ML Analytics Settings.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Security ML Analytics Settings")
   get is Extension.Read<
@@ -50,6 +51,7 @@ interface SecurityMLAnalyticsSettings {
   /**
    * Creates or updates the Security ML Analytics Settings.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Security ML Analytics Settings")
   createOrUpdate is Extension.CreateOrReplaceSync<
@@ -61,6 +63,7 @@ interface SecurityMLAnalyticsSettings {
   /**
    * Delete the Security ML Analytics Settings.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Security ML Analytics Settings")
   delete is Extension.DeleteSync<
@@ -72,6 +75,7 @@ interface SecurityMLAnalyticsSettings {
   /**
    * Gets all Security ML Analytics Settings.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Security ML Analytics Settings")
   list is Extension.ListByTarget<

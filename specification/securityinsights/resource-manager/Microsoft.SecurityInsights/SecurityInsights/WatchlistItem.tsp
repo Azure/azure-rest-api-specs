@@ -35,12 +35,14 @@ interface WatchlistItems {
   /**
    * Get a watchlist item.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is Extension.Read<OperationalInsights, WatchlistItem, Error = CloudError>;
 
   /**
    * Create or update a watchlist item.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is Extension.CreateOrReplaceSync<
     OperationalInsights,
@@ -51,6 +53,7 @@ interface WatchlistItems {
   /**
    * Delete a watchlist item.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is Extension.DeleteSync<
     OperationalInsights,
@@ -61,6 +64,7 @@ interface WatchlistItems {
   /**
    * Get all watchlist Items.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is Extension.ListByTarget<
     OperationalInsights,

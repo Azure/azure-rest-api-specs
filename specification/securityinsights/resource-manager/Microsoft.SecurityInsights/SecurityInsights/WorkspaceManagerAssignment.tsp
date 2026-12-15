@@ -36,12 +36,14 @@ interface WorkspaceManagerAssignments {
   /**
    * Gets a workspace manager assignment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("workspaceManagerAssignments")
   get is Extension.Read<workspaceExternalResource, WorkspaceManagerAssignment>;
 
   /**
    * Creates or updates a workspace manager assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("workspaceManagerAssignments")
   createOrUpdate is Extension.CreateOrReplaceSync<
     workspaceExternalResource,
@@ -51,6 +53,7 @@ interface WorkspaceManagerAssignments {
   /**
    * Deletes a workspace manager assignment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("workspaceManagerAssignments")
   delete is Extension.DeleteSync<
     workspaceExternalResource,
@@ -60,6 +63,7 @@ interface WorkspaceManagerAssignments {
   /**
    * Get all workspace manager assignments for the Sentinel workspace manager.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("workspaceManagerAssignments")
   list is Extension.ListByTarget<
     workspaceExternalResource,
@@ -89,6 +93,7 @@ interface WorkspaceManagerAssignments {
   /**
    * Create a job for the specified workspace manager assignment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @action("jobs")
   @tag("workspaceManagerAssignments")
   create is Extension.ActionSync<

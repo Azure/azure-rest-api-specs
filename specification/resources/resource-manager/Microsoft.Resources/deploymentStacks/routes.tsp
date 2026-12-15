@@ -21,6 +21,7 @@ interface DeploymentStackCommonOps<
   ResourceName extends valueof string = ""
 > {
   /** Gets the Deployment stack with the given name. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   get is Extension.Read<
     Scope,
     DeploymentStack,
@@ -28,6 +29,7 @@ interface DeploymentStackCommonOps<
   >;
 
   /** Lists Deployment stacks at the specified scope. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   list is Extension.ListByTarget<
     Scope,
     DeploymentStack,
@@ -35,6 +37,7 @@ interface DeploymentStackCommonOps<
   >;
 
   /** Runs preflight validation on the Deployment stack template at the specified scope to verify its acceptance to Azure Resource Manager. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "Back compat. There's a 400 response for validation failures."
   @added(Versions.v2024_03_01)
   @action("validate")
@@ -50,6 +53,7 @@ interface DeploymentStackCommonOps<
   >;
 
   /** Creates or updates a Deployment stack at the specified scope. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   createOrUpdate is Extension.CreateOrReplaceAsync<
     Scope,
     DeploymentStack,
@@ -57,6 +61,7 @@ interface DeploymentStackCommonOps<
   >;
 
   /** Deletes a Deployment stack by name at the specified scope. When operation completes, status code 200 returned without content. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "Back compat. Synchronous deletes are possible."
   delete is Extension.DeleteWithoutOkAsync<
     Scope,
@@ -70,6 +75,7 @@ interface DeploymentStackCommonOps<
   >;
 
   /** Exports the template used to create the Deployment stack at the specified scope. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @action("exportTemplate")
   exportTemplate is Extension.ActionSync<
     Scope,

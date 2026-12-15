@@ -19,6 +19,7 @@ interface ScheduledEventOperationGroup {
   /**
    * Post ScheduledEvents Acknowledgement
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the published scheduled event acknowledgement endpoint uses the resourcegroups path segment."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
@@ -54,6 +55,7 @@ interface ScheduledEventOperationGroup {
   /**
    * Post List of ScheduledEvents Acknowledgement
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ScheduledEventsListAcknowledgeError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the published scheduled events list acknowledgement endpoint uses the resourcegroups path segment."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
@@ -96,6 +98,7 @@ interface ApplyUpdatesOperationGroup {
   /**
    * Apply maintenance updates to resource with parent
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the published apply updates endpoint for a resource with a parent uses the resourcegroups path segment."
   @summary("Apply Updates to resource with parent")
@@ -143,6 +146,7 @@ interface ApplyUpdatesOperationGroup {
   /**
    * Apply maintenance updates to resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the published apply updates endpoint for a resource uses the resourcegroups path segment."
   @summary("Apply Updates to resource")
@@ -204,6 +208,7 @@ interface ConfigurationAssignmentForResourceGroupOperationGroup {
   /**
    * Get Configuration records within a subscription and resource group
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the published resource-scoped configuration assignments list endpoint uses the resourcegroups path segment."
   @summary("Get Configuration records within a subscription and resource group")
@@ -243,6 +248,7 @@ interface UpdatesOperationGroup {
   /**
    * Get updates to resources.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the published updates list endpoint for a resource with a parent uses the resourcegroups path segment."
   @summary("Get Updates to resource")
@@ -288,6 +294,7 @@ interface UpdatesOperationGroup {
   /**
    * Get updates to resources.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the published updates list endpoint for a resource uses the resourcegroups path segment."
   @summary("Get Updates to resource")

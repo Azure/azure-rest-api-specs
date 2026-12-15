@@ -77,12 +77,14 @@ interface KubernetesResources {
   /**
    * Get the KubernetesResources for a cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("KubernetesResources")
   get is KubernetesResourceOps.Read<KubernetesResource>;
 
   /**
    * List kubernetesResources containers for the cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("KubernetesResources")
   list is KubernetesResourceOps.List<KubernetesResource>;
 }

@@ -42,6 +42,7 @@ interface CatalogGroupsExtensionOps<Scope extends Azure.ResourceManager.Foundati
   /**
    * List catalog groups at the target scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   list is Extension.ListByTarget<
     Scope,
     CatalogGroup,
@@ -51,6 +52,7 @@ interface CatalogGroupsExtensionOps<Scope extends Azure.ResourceManager.Foundati
   /**
    * Get a specific catalog group at the target scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   get is Extension.Read<Scope, CatalogGroup>;
 }
 

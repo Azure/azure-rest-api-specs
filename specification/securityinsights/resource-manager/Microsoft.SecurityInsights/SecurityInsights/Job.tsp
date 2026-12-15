@@ -36,18 +36,21 @@ interface Jobs {
   /**
    * Gets a job
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("workspaceManagerAssignments")
   get is Extension.Read<workspaceExternalResource, Job>;
 
   /**
    * Deletes the specified job from the specified workspace manager assignment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("workspaceManagerAssignments")
   delete is Extension.DeleteSync<workspaceExternalResource, Job>;
 
   /**
    * Get all jobs for the specified workspace manager assignment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("workspaceManagerAssignments")
   list is Extension.ListByTarget<
     workspaceExternalResource,

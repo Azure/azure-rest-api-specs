@@ -86,6 +86,7 @@ interface ConfigurationAssignments {
   /**
    * Get configuration assignment for resource..
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   getParent is ConfigurationAssignmentOps.Read<
     ConfigurationAssignment,
@@ -95,6 +96,7 @@ interface ConfigurationAssignments {
   /**
    * Register configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   createOrUpdateParent is ConfigurationAssignmentOps.CreateOrUpdateSync<
     ConfigurationAssignment,
@@ -104,6 +106,7 @@ interface ConfigurationAssignments {
   /**
    * Unregister configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   deleteParent is ConfigurationAssignmentOps.DeleteSync<
@@ -117,6 +120,7 @@ interface ConfigurationAssignments {
   /**
    * List configurationAssignments for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   listParent is ConfigurationAssignmentOps.List<
     ConfigurationAssignment,
@@ -172,6 +176,7 @@ interface ConfigurationAssignmentOperationGroup {
   /**
    * Get configuration assignment for resource..
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   get is ConfigurationAssignmentOperationGroupOps.Read<
     ConfigurationAssignment,
@@ -181,6 +186,7 @@ interface ConfigurationAssignmentOperationGroup {
   /**
    * Register configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   createOrUpdate is ConfigurationAssignmentOperationGroupOps.CreateOrUpdateSync<
     ConfigurationAssignment,
@@ -190,6 +196,7 @@ interface ConfigurationAssignmentOperationGroup {
   /**
    * Unregister configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   delete is ConfigurationAssignmentOperationGroupOps.DeleteSync<

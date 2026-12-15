@@ -115,6 +115,7 @@ interface ManagementGroupNetworkManagerConnections {
   /**
    * Get a specified connection created by this management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkManagerConnections")
   get is Extension.Read<
@@ -126,6 +127,7 @@ interface ManagementGroupNetworkManagerConnections {
   /**
    * Create a network manager connection on this management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkManagerConnections")
   createOrUpdate is Extension.CreateOrReplaceSync<
@@ -137,6 +139,7 @@ interface ManagementGroupNetworkManagerConnections {
   /**
    * Delete specified pending connection created by this management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkManagerConnections")
   delete is Extension.DeleteSync<
@@ -148,6 +151,7 @@ interface ManagementGroupNetworkManagerConnections {
   /**
    * List all network manager connections created by this management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkManagerConnections")
   list is Extension.ListByTarget<

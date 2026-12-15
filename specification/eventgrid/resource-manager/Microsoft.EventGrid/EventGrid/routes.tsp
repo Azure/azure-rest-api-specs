@@ -230,6 +230,7 @@ interface TopicsOperationGroup {
   /**
    * List event types for a topic.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @summary("List topic event types.")
   @action("eventTypes")
   @get

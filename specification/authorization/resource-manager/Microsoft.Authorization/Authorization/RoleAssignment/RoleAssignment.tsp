@@ -247,6 +247,7 @@ interface RoleAssignments {
   /**
    * List all role assignments that apply to a resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   listForResource is RoleAssignmentsForResourceOps.List<
     RoleAssignment,
     Parameters = {

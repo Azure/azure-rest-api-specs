@@ -123,6 +123,7 @@ interface SecurityConnectorApplication {
   /**
    * Get a specific application for the requested scope by applicationId
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Applications")
   get is SecurityConnectorApplicationOps.Read<
@@ -133,6 +134,7 @@ interface SecurityConnectorApplication {
   /**
    * Creates or update a security Application on the given security connector.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Applications")
   createOrUpdate is SecurityConnectorApplicationOps.CreateOrUpdateSync<
@@ -143,6 +145,7 @@ interface SecurityConnectorApplication {
   /**
    * Delete an Application over a given scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Applications")
   delete is SecurityConnectorApplicationOps.DeleteSync<
@@ -153,6 +156,7 @@ interface SecurityConnectorApplication {
   /**
    * Get a list of all relevant applications over a security connector level scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Applications")
   list is SecurityConnectorApplicationOps.List<

@@ -30,6 +30,7 @@ interface SubmittedResourceRequestStatuses {
   /**
    * Get API to check the status of a GroupQuota request by requestId.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   get is Extension.Read<
     Extension.ManagementGroup<"managementGroupId">,
     SubmittedResourceRequestStatus

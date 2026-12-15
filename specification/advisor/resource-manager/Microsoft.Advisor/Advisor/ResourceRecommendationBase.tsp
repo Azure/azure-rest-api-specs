@@ -219,6 +219,7 @@ interface ServiceGroupRecommendations {
   /**
    * Obtains recommendations for a service group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "The operation uses the standard ARM default error response."
   list is Extension.ListByTarget<
@@ -260,6 +261,7 @@ interface ServiceGroupRecommendations {
   /**
    * Obtains details of a recommendation for a service group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "The operation uses the standard ARM default error response."
   get is Extension.Read<
@@ -271,6 +273,7 @@ interface ServiceGroupRecommendations {
   /**
    * Updates the state of a recommendation for a service group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published Advisor error response."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "The operation uses the standard ARM default error response."
   update is Extension.CustomPatchSync<

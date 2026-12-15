@@ -86,6 +86,7 @@ interface QuotaTransfers {
   /**
    * Get a quota transfer.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   get is QuotaTransferOps.Read<QuotaTransfer>;
 
   /**
@@ -93,6 +94,7 @@ interface QuotaTransfers {
    * cached outcome and the same `transferId`; a retry with a different financial body
    * returns 409 BodyMismatch.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @Azure.Core.useFinalStateVia("original-uri")
   createOrUpdate is QuotaTransferOps.CreateOrUpdateAsync<QuotaTransfer>;
 
@@ -100,17 +102,20 @@ interface QuotaTransfers {
    * Delete a quota transfer record. Quota is not moved by delete; only the resource entry
    * is removed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   delete is QuotaTransferOps.DeleteSync<QuotaTransfer>;
 
   /**
    * List quota transfers at the (subscription, targetProvider, region) scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   list is QuotaTransferOps.List<QuotaTransfer>;
 
   /**
    * Cancel a Pending quota transfer. Synchronous. Transitions the transfer to Cancelled
    * and returns the refreshed resource envelope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @action("cancel")
   cancel is QuotaTransferOps.ActionSync<
     QuotaTransfer,

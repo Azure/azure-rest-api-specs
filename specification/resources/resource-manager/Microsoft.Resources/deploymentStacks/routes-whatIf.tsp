@@ -20,6 +20,7 @@ interface DeploymentStackWhatIfCommon<
   ResourceName extends valueof string = ""
 > {
   /** Gets the Deployment stack with the given name. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   get is Extension.Read<
     Scope,
     DeploymentStacksWhatIfResult,
@@ -27,6 +28,7 @@ interface DeploymentStackWhatIfCommon<
   >;
 
   /** Lists Deployment stacks at the specified scope. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   list is Extension.ListByTarget<
     Scope,
     DeploymentStacksWhatIfResult,
@@ -34,6 +36,7 @@ interface DeploymentStackWhatIfCommon<
   >;
 
   /** Creates or updates a Deployment stack at the specified scope. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   createOrUpdate is Extension.CreateOrReplaceAsync<
     Scope,
     DeploymentStacksWhatIfResult,
@@ -41,6 +44,7 @@ interface DeploymentStackWhatIfCommon<
   >;
 
   /** Deletes a Deployment stack by name at the specified scope. When operation completes, status code 200 returned without content. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   delete is Extension.DeleteWithoutOkAsync<
     Scope,
     DeploymentStacksWhatIfResult,
@@ -50,6 +54,7 @@ interface DeploymentStackWhatIfCommon<
   >;
 
   /** Returns property-level changes that will be made by the deployment if executed. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @action("whatIf")
   whatIf is Extension.ActionAsync<
     Scope,

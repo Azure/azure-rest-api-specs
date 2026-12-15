@@ -147,18 +147,22 @@ model ServiceGroupParameters is ServiceGroupBaseParameters {
 @doc("Defines operations for managing SLI resources.")
 @armResourceOperations(Sli)
 interface Slis {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @doc("Gets an SLI resource.")
   @route(ServiceGroupRoute)
   get is ArmResourceRead<Sli, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @doc("Creates or updates an SLI resource.")
   @route(ServiceGroupRoute)
   createOrUpdate is ArmResourceCreateOrReplaceSync<Sli, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @doc("Deletes an SLI resource.")
   @route(ServiceGroupRoute)
   delete is ArmResourceDeleteSync<Sli, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @doc("Lists all SLI resources under a parent resource.")
   @route(ServiceGroupRoute)
   listByParent is ArmResourceListByParent<Sli, ServiceGroupParameters>;

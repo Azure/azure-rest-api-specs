@@ -74,18 +74,21 @@ interface SettingsOperationGroup {
   /**
    * Returns the base Settings for the target resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("Settings")
   get is SettingsOps.Read<Settings>;
 
   /**
    * Updates the base Settings of the target resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("Settings")
   update is SettingsOps.CreateOrUpdateSync<Settings>;
 
   /**
    * Update the base Settings of the target resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("Settings")
   patch is SettingsOps.CustomPatchSync<Settings, PatchModel = Settings>;
 }

@@ -36,12 +36,14 @@ interface WorkspaceManagerMembers {
   /**
    * Gets a workspace manager member
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("workspaceManagerMember")
   get is Extension.Read<workspaceExternalResource, WorkspaceManagerMember>;
 
   /**
    * Creates or updates a workspace manager member
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("workspaceManagerMember")
   createOrUpdate is Extension.CreateOrReplaceSync<
     workspaceExternalResource,
@@ -51,6 +53,7 @@ interface WorkspaceManagerMembers {
   /**
    * Deletes a workspace manager member
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("workspaceManagerMember")
   delete is Extension.DeleteSync<
     workspaceExternalResource,
@@ -60,6 +63,7 @@ interface WorkspaceManagerMembers {
   /**
    * Gets all workspace manager members that exist for the given Sentinel workspace manager
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("workspaceManagerMember")
   list is Extension.ListByTarget<
     workspaceExternalResource,

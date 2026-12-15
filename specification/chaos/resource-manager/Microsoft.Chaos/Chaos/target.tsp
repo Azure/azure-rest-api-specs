@@ -18,11 +18,13 @@ interface Targets {
   /**
    * Get a Target resource that extends a tracked regional resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   get is ArmResourceRead<Target, TargetParentResourceParameters>;
 
   /**
    * Create or update a Target resource that extends a tracked regional resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     Target,
     TargetParentResourceParameters
@@ -31,11 +33,13 @@ interface Targets {
   /**
    * Delete a Target resource that extends a tracked regional resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   delete is ArmResourceDeleteSync<Target, TargetParentResourceParameters>;
 
   /**
    * Get a list of Target resources that extend a tracked regional resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   list is ArmResourceListByParent<
     Target,
     {

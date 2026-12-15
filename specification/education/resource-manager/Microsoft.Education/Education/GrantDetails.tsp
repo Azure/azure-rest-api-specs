@@ -78,6 +78,7 @@ interface Grants {
   /**
    * Get details for a specific grant linked to the provided billing account and billing profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   get is BillingProfileGrantOps.Read<
     GrantDetails,
@@ -95,6 +96,7 @@ interface Grants {
   /**
    * Get details for a specific grant linked to the provided billing account and billing profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   list is BillingProfileGrantOps.List<
     GrantDetails,

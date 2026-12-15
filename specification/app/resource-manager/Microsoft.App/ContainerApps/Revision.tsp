@@ -134,6 +134,7 @@ interface FunctionsExtension {
   /**
    * Proxies a Functions host call to the function app backed by the container app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @action("invoke")
   @summary("Proxies a Functions host call to the function app backed by the container app.")

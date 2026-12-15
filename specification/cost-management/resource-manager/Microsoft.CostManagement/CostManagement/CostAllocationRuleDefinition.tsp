@@ -37,6 +37,7 @@ interface CostAllocationRuleDefinitions {
   /**
    * Get a cost allocation rule by rule name and billing account or enterprise enrollment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is Extension.Read<
     CostAllocationRuleDefinitionsOps,
@@ -47,6 +48,7 @@ interface CostAllocationRuleDefinitions {
   /**
    * Create/Update a rule to allocate cost between different resources within a billing account or enterprise enrollment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   createOrUpdate is Extension.CreateOrReplaceSync<
     CostAllocationRuleDefinitionsOps,
@@ -57,6 +59,7 @@ interface CostAllocationRuleDefinitions {
   /**
    * Delete cost allocation rule for billing account or enterprise enrollment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   delete is Extension.DeleteSync<
     CostAllocationRuleDefinitionsOps,
@@ -67,6 +70,7 @@ interface CostAllocationRuleDefinitions {
   /**
    * Get the list of all cost allocation rules for a billing account or enterprise enrollment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is Extension.ListByTarget<
     CostAllocationRuleDefinitionsOps,

@@ -334,15 +334,19 @@ alias ServiceGroup = Extension.ExternalResource<
 @armResourceOperations
 @added(Versions.`2026-03-01-preview`)
 interface DependencyOfRelationshipsByServiceGroup {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   get is Extension.Read<ServiceGroup, DependencyOfRelationship>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   createOrUpdate is Extension.CreateOrReplaceAsync<
     ServiceGroup,
     DependencyOfRelationship
   >;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   delete is Extension.DeleteWithoutOkAsync<
     ServiceGroup,
     DependencyOfRelationship
   >;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   list is Extension.ListByTarget<ServiceGroup, DependencyOfRelationship>;
 }
 

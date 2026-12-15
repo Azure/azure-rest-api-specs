@@ -38,6 +38,7 @@ interface EntityQueries {
   /**
    * Gets an entity query.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is Extension.Read<
     workspaceExternalResource,
@@ -48,6 +49,7 @@ interface EntityQueries {
   /**
    * Creates or updates the entity query.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is Azure.ResourceManager.Legacy.Extension.CreateOrReplaceSync<
     workspaceExternalResource,
@@ -59,6 +61,7 @@ interface EntityQueries {
   /**
    * Delete the entity query.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is Extension.DeleteSync<
     workspaceExternalResource,
@@ -69,6 +72,7 @@ interface EntityQueries {
   /**
    * Gets all entity queries.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is Extension.ListByTarget<
     workspaceExternalResource,

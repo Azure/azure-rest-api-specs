@@ -215,6 +215,7 @@ interface PolicySetDefinitionVersions {
   /**
    * This operation retrieves the policy set definition version in the given management group with the given name and version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   getAtManagementGroup is PolicySetDefinitionVersionManagementGroupOps.Read<
     PolicySetDefinitionVersion,
     Parameters = {
@@ -230,16 +231,19 @@ interface PolicySetDefinitionVersions {
   /**
    * This operation creates or updates a policy set definition version in the given management group with the given name and version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   createOrUpdateAtManagementGroup is PolicySetDefinitionVersionManagementGroupOps.CreateOrUpdateSync<PolicySetDefinitionVersion>;
 
   /**
    * This operation deletes the policy set definition version in the given management group with the given name and version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   deleteAtManagementGroup is PolicySetDefinitionVersionManagementGroupOps.DeleteSync<PolicySetDefinitionVersion>;
 
   /**
    * This operation retrieves a list of all the policy set definition versions for the given policy set definition in a given management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   listByManagementGroup is PolicySetDefinitionVersionManagementGroupOps.List<
     PolicySetDefinitionVersion,
     Parameters = {

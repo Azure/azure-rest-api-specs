@@ -32,6 +32,7 @@ interface EntityQueryTemplates {
   /**
    * Gets an entity query.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("EntityQueries")
   get is Extension.Read<
@@ -43,6 +44,7 @@ interface EntityQueryTemplates {
   /**
    * Gets all entity query templates.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("EntityQueries")
   list is Extension.ListByTarget<

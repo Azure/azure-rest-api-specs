@@ -152,6 +152,7 @@ interface ExtensionTypeVersionForReleaseTrainOperationGroup {
   /**
    * Get details of a version for an Extension Type installable to the cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("ExtensionTypes")
   @tag("ClusterExtensionTypes")
   clusterGetVersion is ExtensionTypeVersionForReleaseTrainOperationGroupOps.Read<ExtensionTypeVersionForReleaseTrain>;
@@ -159,6 +160,7 @@ interface ExtensionTypeVersionForReleaseTrainOperationGroup {
   /**
    * List the version for an Extension Type installable to the cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("ExtensionTypes")
   @tag("ClusterExtensionTypes")
   clusterListVersions is ExtensionTypeVersionForReleaseTrainOperationGroupOps.List<

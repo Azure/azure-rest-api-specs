@@ -38,6 +38,7 @@ interface DataConnectorDefinitions {
   /**
    * Gets a data connector definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ConnectorDefinitions")
   get is Extension.Read<
@@ -49,6 +50,7 @@ interface DataConnectorDefinitions {
   /**
    * Creates or updates the data connector definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ConnectorDefinitions")
   createOrUpdate is Extension.CreateOrReplaceSync<
@@ -60,6 +62,7 @@ interface DataConnectorDefinitions {
   /**
    * Delete the data connector definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ConnectorDefinitions")
   delete is Extension.DeleteSync<
@@ -71,6 +74,7 @@ interface DataConnectorDefinitions {
   /**
    * Gets all data connector definitions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ConnectorDefinitions")
   list is Extension.ListByTarget<

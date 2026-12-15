@@ -144,6 +144,7 @@ interface ExtensionTypeOperationGroup {
   /**
    * Get an Extension Type installable to the cluster based region and type for the cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("ExtensionTypes")
   @tag("ClusterExtensionTypes")
   get is ExtensionTypeOperationGroupOps.Read<ExtensionType>;
@@ -151,6 +152,7 @@ interface ExtensionTypeOperationGroup {
   /**
    * List installable Extension Types for the cluster based region and type for the cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("ExtensionTypes")
   @tag("ClusterExtensionTypes")
   list is ExtensionTypeOperationGroupOps.List<

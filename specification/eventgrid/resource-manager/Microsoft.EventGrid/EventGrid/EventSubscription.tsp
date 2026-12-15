@@ -233,6 +233,7 @@ interface EventSubscriptions {
   /**
    * List all event subscriptions that have been created for a specific domain topic.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @summary("List all event subscriptions for a specific domain topic.")
   listByDomainTopic is EventSubScriptionListyByDomainExtensionOps.List<
     EventSubscription,
@@ -598,6 +599,7 @@ interface EventSubscriptionOperationGroup {
   /**
    * List all event subscriptions that have been created for a specific resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @summary("List all event subscriptions.")
   listByResource is EventSubScriptionExtensionOps.List<
     EventSubscription,

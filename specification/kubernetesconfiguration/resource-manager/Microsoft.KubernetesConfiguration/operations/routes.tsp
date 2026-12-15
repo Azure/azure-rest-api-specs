@@ -56,6 +56,7 @@ interface OperationStatusOperationGroup {
   /**
    * List Async Operations, currently in progress, in a cluster
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("Operations in a Cluster")
   @autoRoute
   @get

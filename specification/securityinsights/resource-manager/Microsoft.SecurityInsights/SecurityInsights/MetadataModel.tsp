@@ -34,6 +34,7 @@ interface MetadataModels {
   /**
    * Get a Metadata.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Metadata")
   get is Extension.Read<OperationalInsights, MetadataModel, Error = CloudError>;
@@ -41,6 +42,7 @@ interface MetadataModels {
   /**
    * Create a Metadata.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Metadata")
   create is Extension.CreateOrReplaceSync<
@@ -52,6 +54,7 @@ interface MetadataModels {
   /**
    * Update an existing Metadata.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Metadata")
   @patch(#{ implicitOptionality: false })
@@ -65,6 +68,7 @@ interface MetadataModels {
   /**
    * Delete a Metadata.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Metadata")
   delete is Extension.DeleteSync<
@@ -76,6 +80,7 @@ interface MetadataModels {
   /**
    * List of all metadata
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Metadata")
   list is Extension.ListByTarget<

@@ -136,24 +136,28 @@ interface VariableValues {
   /**
    * This operation retrieves a single variable value; given its name,  management group it was created at and the variable it's created for.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @summary("Retrieves a variable value.")
   getAtManagementGroup is VariableValueManagementGroupOps.Read<VariableValue>;
 
   /**
    *  This operation creates or updates a variable value with the given management group and name for a given variable. Variable values are scoped to the variable for which they are created for.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @summary("Creates or updates a variable value.")
   createOrUpdateAtManagementGroup is VariableValueManagementGroupOps.CreateOrUpdateSync<VariableValue>;
 
   /**
    * This operation deletes a variable value, given its name, the management group it was created in, and the variable it belongs to. The scope of a variable value is the part of its ID preceding '/providers/Microsoft.Authorization/variables/{variableName}'.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @summary("Deletes a variable value.")
   deleteAtManagementGroup is VariableValueManagementGroupOps.DeleteSync<VariableValue>;
 
   /**
    * This operation retrieves the list of all variable values applicable the variable indicated at the management group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @summary("List variable values at management group level.")
   listForManagementGroup is VariableValueManagementGroupOps.List<VariableValue>;
 }

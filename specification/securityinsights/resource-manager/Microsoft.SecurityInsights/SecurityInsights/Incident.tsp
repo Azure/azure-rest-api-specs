@@ -74,6 +74,7 @@ interface Incidents {
   /**
    * Gets a given incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Incidents")
   get is Extension.Read<OperationalInsights, Incident, Error = CloudError>;
@@ -81,6 +82,7 @@ interface Incidents {
   /**
    * Creates or updates an incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Incidents")
   createOrUpdate is Extension.CreateOrReplaceSync<
@@ -92,6 +94,7 @@ interface Incidents {
   /**
    * Deletes a given incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Incidents")
   delete is Extension.DeleteSync<
@@ -103,6 +106,7 @@ interface Incidents {
   /**
    * Gets all incidents.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Incidents")
   list is Extension.ListByTarget<
@@ -141,6 +145,7 @@ interface Incidents {
   /**
    * Triggers playbook on a specific incident
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("manualTrigger")
@@ -160,6 +165,7 @@ interface Incidents {
   /**
    * Gets all alerts for an incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("alerts")
   @tag("IncidentAlerts")
@@ -174,6 +180,7 @@ interface Incidents {
   /**
    * Gets all bookmarks for an incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("bookmarks")
   @tag("IncidentBookmarks")
@@ -188,6 +195,7 @@ interface Incidents {
   /**
    * Gets all entities for an incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("entities")
   @tag("IncidentEntities")

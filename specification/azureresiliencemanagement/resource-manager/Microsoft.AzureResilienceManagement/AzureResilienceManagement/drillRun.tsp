@@ -24,6 +24,7 @@ interface DrillRunsOld {
   // ONLY Get and POST actions are exposed to the user.
 
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @doc("Get a DrillRun Deprecated: API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version.")
   @summary("Deprecated API version. Use 2026-09-30-preview or a later supported API version.")
@@ -31,6 +32,7 @@ interface DrillRunsOld {
   get is ArmResourceRead<DrillRun, ServiceGroupParameters>;
 
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @doc("List DrillRun resources by Drill Deprecated: API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version.")
   @summary("Deprecated API version. Use 2026-09-30-preview or a later supported API version.")
@@ -41,6 +43,7 @@ interface DrillRunsOld {
   POST Actions
   */
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @removed(Versions.v2026_06_01_preview)
   @renamedFrom(Versions.v2026_06_01_preview, "failOver")
@@ -60,6 +63,7 @@ interface DrillRunsOld {
   >;
 
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @added(Versions.v2026_06_01_preview)
   @sharedRoute
@@ -79,6 +83,7 @@ interface DrillRunsOld {
   >;
 
   #deprecated "The testFailOver operation is deprecated and has no direct replacement in 2026-09-30-preview. Clients must stop calling this operation."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @removed(Versions.v2026_04_01_preview)
   @armResourceAction(DrillRun)
@@ -97,6 +102,7 @@ interface DrillRunsOld {
   >;
 
   #deprecated "The testFailOverCleanup operation is deprecated and has no direct replacement in 2026-09-30-preview. Clients must stop calling this operation."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @removed(Versions.v2026_04_01_preview)
   @armResourceAction(DrillRun)
@@ -115,6 +121,7 @@ interface DrillRunsOld {
   >;
 
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @removed(Versions.v2026_06_01_preview)
   @renamedFrom(Versions.v2026_06_01_preview, "reprotect")
@@ -134,6 +141,7 @@ interface DrillRunsOld {
   >;
 
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @added(Versions.v2026_06_01_preview)
   @sharedRoute
@@ -153,6 +161,7 @@ interface DrillRunsOld {
   >;
 
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @armResourceAction(DrillRun)
   @post
@@ -170,6 +179,7 @@ interface DrillRunsOld {
   >;
 
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @armResourceAction(DrillRun)
   @post
@@ -187,6 +197,7 @@ interface DrillRunsOld {
   >;
 
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @armResourceAction(DrillRun)
   @post
@@ -204,6 +215,7 @@ interface DrillRunsOld {
   >;
 
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @added(Versions.v2026_08_31_preview)
   @armResourceAction(DrillRun)
@@ -222,6 +234,7 @@ interface DrillRunsOld {
   >;
 
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @added(Versions.v2026_08_31_preview)
   @armResourceAction(DrillRun)
@@ -245,14 +258,17 @@ interface DrillRunsOld {
 interface DrillRuns {
   // ONLY Get and POST actions are exposed to the user.
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @sharedRoute
   get is ArmResourceRead<DrillRun, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @sharedRoute
   list is ArmResourceListByParent<DrillRun, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @sharedRoute
   @armResourceAction(DrillRun)
@@ -269,6 +285,7 @@ interface DrillRuns {
     OptionalRequestBody = true
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @sharedRoute
   @armResourceAction(DrillRun)
@@ -285,6 +302,7 @@ interface DrillRuns {
     OptionalRequestBody = true
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @armResourceAction(DrillRun)
   @post
@@ -300,6 +318,7 @@ interface DrillRuns {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @armResourceAction(DrillRun)
   @post
@@ -315,6 +334,7 @@ interface DrillRuns {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @armResourceAction(DrillRun)
   @post
@@ -330,6 +350,7 @@ interface DrillRuns {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @armResourceAction(DrillRun)
   @post
@@ -345,6 +366,7 @@ interface DrillRuns {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @armResourceAction(DrillRun)
   @post
@@ -366,12 +388,14 @@ interface DrillRuns {
 @removed(Versions.v2026_04_01_preview)
 interface DrillRunChildJobs {
   #deprecated "DrillRunChildJob operations are deprecated and removed in 2026-04-01-preview. They have no direct replacement in 2026-09-30-preview."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @doc("Get a DrillRunChildJob Deprecated: DrillRunChildJob operations are deprecated and removed in 2026-04-01-preview. They have no direct replacement in 2026-09-30-preview.")
   @summary("Deprecated with no direct replacement in 2026-09-30-preview.")
   get is ArmResourceRead<DrillRunChildJob, ServiceGroupParameters>;
 
   #deprecated "DrillRunChildJob operations are deprecated and removed in 2026-04-01-preview. They have no direct replacement in 2026-09-30-preview."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @doc("List DrillRunChildJob resources by DrillRun Deprecated: DrillRunChildJob operations are deprecated and removed in 2026-04-01-preview. They have no direct replacement in 2026-09-30-preview.")
   @summary("Deprecated with no direct replacement in 2026-09-30-preview.")
@@ -384,6 +408,7 @@ interface DrillRunChildJobs {
 @renamedFrom(Versions.v2026_09_30_preview, "DrillRunResources")
 interface DrillRunResourcesOld {
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @doc("Get a DrillRunResource Deprecated: API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version.")
   @summary("Deprecated API version. Use 2026-09-30-preview or a later supported API version.")
@@ -391,6 +416,7 @@ interface DrillRunResourcesOld {
   get is ArmResourceRead<DrillRunResource, ServiceGroupParameters>;
 
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @doc("List DrillRunResource resources by DrillRun Deprecated: API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version.")
   @summary("Deprecated API version. Use 2026-09-30-preview or a later supported API version.")
@@ -402,10 +428,12 @@ interface DrillRunResourcesOld {
 @doc("Operations for managing Drill Run resources.")
 @added(Versions.v2026_09_30_preview)
 interface DrillRunResources {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @sharedRoute
   get is ArmResourceRead<DrillRunResource, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @sharedRoute
   list is ArmResourceListByParent<DrillRunResource, ServiceGroupParameters>;
@@ -416,12 +444,14 @@ interface DrillRunResources {
 @removed(Versions.v2026_04_01_preview)
 interface ChaosJobs {
   #deprecated "ChaosJob operations are deprecated and removed in 2026-04-01-preview. They have no direct replacement in 2026-09-30-preview."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @doc("Get a ChaosJob Deprecated: ChaosJob operations are deprecated and removed in 2026-04-01-preview. They have no direct replacement in 2026-09-30-preview.")
   @summary("Deprecated with no direct replacement in 2026-09-30-preview.")
   get is ArmResourceRead<ChaosJob, ServiceGroupParameters>;
 
   #deprecated "ChaosJob operations are deprecated and removed in 2026-04-01-preview. They have no direct replacement in 2026-09-30-preview."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @doc("List ChaosJob resources by DrillRun Deprecated: ChaosJob operations are deprecated and removed in 2026-04-01-preview. They have no direct replacement in 2026-09-30-preview.")
   @summary("Deprecated with no direct replacement in 2026-09-30-preview.")
@@ -433,12 +463,14 @@ interface ChaosJobs {
 @removed(Versions.v2026_04_01_preview)
 interface ChaosJobResources {
   #deprecated "ChaosJobResource operations are deprecated and removed in 2026-04-01-preview. They have no direct replacement in 2026-09-30-preview."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @doc("Get a ChaosJobResource Deprecated: ChaosJobResource operations are deprecated and removed in 2026-04-01-preview. They have no direct replacement in 2026-09-30-preview.")
   @summary("Deprecated with no direct replacement in 2026-09-30-preview.")
   get is ArmResourceRead<ChaosJobResource, ServiceGroupParameters>;
 
   #deprecated "ChaosJobResource operations are deprecated and removed in 2026-04-01-preview. They have no direct replacement in 2026-09-30-preview."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @doc("List ChaosJobResource resources by ChaosJob Deprecated: ChaosJobResource operations are deprecated and removed in 2026-04-01-preview. They have no direct replacement in 2026-09-30-preview.")
   @summary("Deprecated with no direct replacement in 2026-09-30-preview.")
@@ -450,12 +482,14 @@ interface ChaosJobResources {
 @removed(Versions.v2026_04_01_preview)
 interface ChaosJobChildJobs {
   #deprecated "ChaosJobChildJob operations are deprecated and removed in 2026-04-01-preview. They have no direct replacement in 2026-09-30-preview."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @doc("Get a ChaosJobChildJob Deprecated: ChaosJobChildJob operations are deprecated and removed in 2026-04-01-preview. They have no direct replacement in 2026-09-30-preview.")
   @summary("Deprecated with no direct replacement in 2026-09-30-preview.")
   get is ArmResourceRead<ChaosJobChildJob, ServiceGroupParameters>;
 
   #deprecated "ChaosJobChildJob operations are deprecated and removed in 2026-04-01-preview. They have no direct replacement in 2026-09-30-preview."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @route(ServiceGroupRoute)
   @doc("List ChaosJobChildJob resources by ChaosJob Deprecated: ChaosJobChildJob operations are deprecated and removed in 2026-04-01-preview. They have no direct replacement in 2026-09-30-preview.")
   @summary("Deprecated with no direct replacement in 2026-09-30-preview.")

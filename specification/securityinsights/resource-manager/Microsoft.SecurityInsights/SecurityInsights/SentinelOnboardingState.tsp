@@ -114,6 +114,7 @@ interface SentinelOnboardingStates {
   /**
    * Get Sentinel onboarding state
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is Extension.Read<
     OperationalInsights,
@@ -124,6 +125,7 @@ interface SentinelOnboardingStates {
   /**
    * Create Sentinel onboarding state
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   create is SentinelOnboardingStatesOps.CreateOrUpdateSync<
     SentinelOnboardingState,
@@ -135,6 +137,7 @@ interface SentinelOnboardingStates {
   /**
    * Delete Sentinel onboarding state
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is Extension.DeleteSync<
     OperationalInsights,
@@ -145,6 +148,7 @@ interface SentinelOnboardingStates {
   /**
    * Gets all Sentinel onboarding states
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is SentinelOnboardingStatesOperations.ListSinglePage<
     SentinelOnboardingState,

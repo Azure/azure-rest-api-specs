@@ -79,6 +79,7 @@ interface QuotaAllocationRequestStatuses {
   /**
    * Get the quota allocation request status for the subscriptionId by allocationId.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   get is QuotaAllocationRequestStatusesOps.Read<
     QuotaAllocationRequestStatus,
     Parameters = {
@@ -94,6 +95,7 @@ interface QuotaAllocationRequestStatuses {
   /**
    * Get all the quotaAllocationRequests for a resourceProvider/location. The filter paramter for location is required.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   list is QuotaAllocationRequestStatusesOps.List<
     QuotaAllocationRequestStatus,
     Parameters = {

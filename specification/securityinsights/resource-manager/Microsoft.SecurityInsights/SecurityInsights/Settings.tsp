@@ -38,6 +38,7 @@ interface ProductSettings {
   /**
    * Gets a setting.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Settings")
   get is Extension.Read<
@@ -49,6 +50,7 @@ interface ProductSettings {
   /**
    * Updates setting.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Settings")
   update is Extension.CreateOrReplaceSync<
@@ -60,6 +62,7 @@ interface ProductSettings {
   /**
    * Delete setting of the product.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Settings")
   delete is Extension.DeleteSync<
@@ -71,6 +74,7 @@ interface ProductSettings {
   /**
    * List of all the settings
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Settings")
   list is Extension.ListByTarget<

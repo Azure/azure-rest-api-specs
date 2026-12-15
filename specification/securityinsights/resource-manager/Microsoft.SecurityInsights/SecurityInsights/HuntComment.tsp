@@ -37,6 +37,7 @@ interface HuntComments {
   /**
    * Gets a hunt comment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is Extension.Read<
     workspaceExternalResource,
@@ -47,6 +48,7 @@ interface HuntComments {
   /**
    * Creates or updates a hunt relation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is Extension.CreateOrReplaceSync<
     workspaceExternalResource,
@@ -57,6 +59,7 @@ interface HuntComments {
   /**
    * Delete a hunt comment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is Extension.DeleteSync<
     workspaceExternalResource,
@@ -67,6 +70,7 @@ interface HuntComments {
   /**
    * Gets all hunt comments
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is Extension.ListByTarget<
     workspaceExternalResource,

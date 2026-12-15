@@ -87,6 +87,7 @@ interface GroupQuotasEnforcementStatuses {
   /**
    * Gets the GroupQuotas enforcement settings for the ResourceProvider/location. The locations, where GroupQuota enforcement is not enabled will return Not Found.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   get is GroupQuotasEnforcementStatusesOps.Read<GroupQuotasEnforcementStatus>;
 
   /**
@@ -96,6 +97,7 @@ interface GroupQuotasEnforcementStatuses {
    *  1. Remove all the subscriptions from the groupQuota using the delete API for Subscriptions (Check the example - GroupQuotaSubscriptions_Delete).
    *  2. Then delete the GroupQuota (Check the example - GroupQuotas_Delete).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is GroupQuotasEnforcementStatusesOps.CreateOrUpdateAsync<
     GroupQuotasEnforcementStatus,
@@ -116,6 +118,7 @@ interface GroupQuotasEnforcementStatuses {
    *  1. Remove all the subscriptions from the groupQuota using the delete API for Subscriptions (Check the example - GroupQuotaSubscriptions_Delete).
    *  2. Ten delete the GroupQuota (Check the example - GroupQuotas_Delete).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @patch(#{ implicitOptionality: false })
   update is GroupQuotasEnforcementStatusesOps.CustomPatchAsync<
     GroupQuotasEnforcementStatus,

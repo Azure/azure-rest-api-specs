@@ -108,11 +108,13 @@ interface IncomingQuotaTransfers {
   /**
    * Get an incoming quota transfer.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   get is IncomingQuotaTransferOps.Read<IncomingQuotaTransfer>;
 
   /**
    * List incoming quota transfers at the (subscription, targetProvider, region) scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   list is IncomingQuotaTransferOps.List<IncomingQuotaTransfer>;
 
   /**
@@ -126,6 +128,7 @@ interface IncomingQuotaTransfers {
    * must equal `properties.sourceEtag` returned on a prior GET; a stale value yields
    * 412 SourceResourceModified.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @action("approve")
   approve is IncomingQuotaTransferOps.ActionAsync<
     IncomingQuotaTransfer,
@@ -158,6 +161,7 @@ interface IncomingQuotaTransfers {
    * Reject a Pending incoming quota transfer. Synchronous. The `If-Match` header value
    * must equal `properties.sourceEtag` returned on a prior GET.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @action("reject")
   reject is IncomingQuotaTransferOps.ActionSync<
     IncomingQuotaTransfer,

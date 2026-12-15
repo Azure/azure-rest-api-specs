@@ -111,21 +111,25 @@ namespace Microsoft.Monitor {
     /**
      * Gets the trace association at the resource scope.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
     get is TraceAssociationResourceOperations.Read<TraceAssociationResource>;
 
     /**
      * Creates or replaces the trace association at the resource scope.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
     createOrUpdate is TraceAssociationResourceOperations.CreateOrUpdateSync<TraceAssociationResource>;
 
     /**
      * Deletes the trace association at the resource scope.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
     delete is TraceAssociationResourceOperations.DeleteSync<TraceAssociationResource>;
 
     /**
      * Lists the trace associations that apply to the resource scope.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
     list is TraceAssociationResourceOperations.List<TraceAssociationResource>;
   }
 }

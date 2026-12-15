@@ -35,6 +35,7 @@ interface Bookmarks {
   /**
    * Gets a bookmark.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Bookmarks")
   get is Extension.Read<OperationalInsights, Bookmark, Error = CloudError>;
@@ -42,6 +43,7 @@ interface Bookmarks {
   /**
    * Creates or updates the bookmark.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Bookmarks")
   createOrUpdate is Extension.CreateOrReplaceSync<
@@ -53,6 +55,7 @@ interface Bookmarks {
   /**
    * Delete the bookmark.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Bookmarks")
   delete is Extension.DeleteSync<
@@ -64,6 +67,7 @@ interface Bookmarks {
   /**
    * Gets all bookmarks.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Bookmarks")
   list is Extension.ListByTarget<
@@ -76,6 +80,7 @@ interface Bookmarks {
   /**
    * Expand an bookmark
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Bookmark")
   @added(Versions.v2025_10_01_preview)

@@ -94,6 +94,7 @@ interface DatabaseMigrationSqlDbs {
   /**
    * Retrieve the Database Migration resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("DatabaseMigrations")
   get is DatabaseMigrationSqlDbOps.Read<
     DatabaseMigrationSqlDb,
@@ -118,6 +119,7 @@ interface DatabaseMigrationSqlDbs {
   /**
    * Create or Update Database Migration resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("DatabaseMigrations")
   createOrUpdate is DatabaseMigrationSqlDbOps.CreateOrUpdateAsync<
     DatabaseMigrationSqlDb,
@@ -128,6 +130,7 @@ interface DatabaseMigrationSqlDbs {
   /**
    * Delete Database Migration resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("DatabaseMigrations")
   delete is DatabaseMigrationSqlDbOps.DeleteWithoutOkAsync<
@@ -149,6 +152,7 @@ interface DatabaseMigrationSqlDbs {
   /**
    * Stop on going migration for the database.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("DatabaseMigrationsSqlDb_cancel")
   @tag("DatabaseMigrations")
@@ -162,6 +166,7 @@ interface DatabaseMigrationSqlDbs {
   /**
    * Retry on going migration for the database.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("DatabaseMigrationsSqlDb_retry")

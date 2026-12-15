@@ -29,6 +29,7 @@ interface OfficeConsents {
   /**
    * Gets an office365 consent.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Office Consents")
   get is Extension.Read<
@@ -40,6 +41,7 @@ interface OfficeConsents {
   /**
    * Delete the office365 consent.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Office Consents")
   delete is Extension.DeleteSync<
@@ -51,6 +53,7 @@ interface OfficeConsents {
   /**
    * Gets all office365 consents.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Office Consents")
   list is Extension.ListByTarget<

@@ -32,6 +32,7 @@ interface Entities {
   /**
    * Gets an entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Entities")
   @added(Versions.v2025_10_01_preview)
@@ -40,6 +41,7 @@ interface Entities {
   /**
    * Gets all entities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Entities")
   @added(Versions.v2025_10_01_preview)
@@ -59,6 +61,7 @@ interface Entities {
     "entityId",
     "entityIdentifier"
   )
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("manualTrigger")
   runPlaybook is Extension.ActionSync<
     workspaceExternalResource,
@@ -72,6 +75,7 @@ interface Entities {
   /**
    * Expands an entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Entities")
   @added(Versions.v2025_10_01_preview)
@@ -86,6 +90,7 @@ interface Entities {
   /**
    * Get Insights and Activities for an entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @get
   @list
@@ -109,6 +114,7 @@ interface Entities {
   /**
    * Execute Insights for an entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Entities")
   @added(Versions.v2025_10_01_preview)
@@ -123,6 +129,7 @@ interface Entities {
   /**
    * Timeline for an entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("EntitiesGetTimeline_list")

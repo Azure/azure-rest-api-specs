@@ -37,6 +37,7 @@ interface DataConnectors {
   /**
    * Gets a data connector.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Data Connectors")
   get is Extension.Read<OperationalInsights, DataConnector, Error = CloudError>;
@@ -44,6 +45,7 @@ interface DataConnectors {
   /**
    * Creates or updates the data connector.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Data Connectors")
   createOrUpdate is Extension.CreateOrReplaceSync<
@@ -55,6 +57,7 @@ interface DataConnectors {
   /**
    * Delete the data connector.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Data Connectors")
   delete is Extension.DeleteSync<
@@ -66,6 +69,7 @@ interface DataConnectors {
   /**
    * Gets all data connectors.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Data Connectors")
   list is Extension.ListByTarget<
@@ -78,6 +82,7 @@ interface DataConnectors {
   /**
    * Connects a data connector.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published DataConnectors_Connect POST response is HTTP 200 without a body."
   @tag("Data Connectors Connect")
@@ -93,6 +98,7 @@ interface DataConnectors {
   /**
    * Disconnect a data connector.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published DataConnectors_Disconnect POST response is HTTP 200 without a body."
   @tag("Data Connectors Disconnect")

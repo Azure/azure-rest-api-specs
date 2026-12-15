@@ -63,12 +63,14 @@ interface DatabaseMigrationCosmosDbMongos {
   /**
    * Get Database Migration resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("DatabaseMigrations")
   get is DatabaseMigrationCosmosDbMongoOps.Read<DatabaseMigrationCosmosDbMongo>;
 
   /**
    * Create or Update Database Migration resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("DatabaseMigrations")
   create is DatabaseMigrationCosmosDbMongoOps.CreateOrUpdateAsync<
     DatabaseMigrationCosmosDbMongo,
@@ -79,6 +81,7 @@ interface DatabaseMigrationCosmosDbMongos {
   /**
    * Delete Database Migration resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("DatabaseMigrations")
   delete is DatabaseMigrationCosmosDbMongoOps.DeleteWithoutOkAsync<
     DatabaseMigrationCosmosDbMongo,
@@ -95,6 +98,7 @@ interface DatabaseMigrationCosmosDbMongos {
   /**
    * Get Database Migration resources for the scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("DatabaseMigrations")
   getForScope is DatabaseMigrationCosmosDbMongoOps.List<
     DatabaseMigrationCosmosDbMongo,
@@ -140,12 +144,14 @@ interface DatabaseMigrationsMongoToCosmosDbvCoreMongo {
   /**
    * Get Database Migration resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("DatabaseMigrations")
   get is DatabaseMigrationsMongoToCosmosDbvCoreMongoOps.Read<DatabaseMigrationCosmosDbMongo>;
 
   /**
    * Create or Update Database Migration resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("DatabaseMigrations")
   create is DatabaseMigrationsMongoToCosmosDbvCoreMongoOps.CreateOrUpdateAsync<
     DatabaseMigrationCosmosDbMongo,
@@ -156,6 +162,7 @@ interface DatabaseMigrationsMongoToCosmosDbvCoreMongo {
   /**
    * Delete Database Migration resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("DatabaseMigrations")
   delete is DatabaseMigrationsMongoToCosmosDbvCoreMongoOps.DeleteWithoutOkAsync<
     DatabaseMigrationCosmosDbMongo,
@@ -172,6 +179,7 @@ interface DatabaseMigrationsMongoToCosmosDbvCoreMongo {
   /**
    * Get Database Migration resources for the scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   @tag("DatabaseMigrations")
   getForScope is DatabaseMigrationsMongoToCosmosDbvCoreMongoOps.List<
     DatabaseMigrationCosmosDbMongo,

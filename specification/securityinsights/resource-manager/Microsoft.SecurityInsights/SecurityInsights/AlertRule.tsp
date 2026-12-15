@@ -39,6 +39,7 @@ interface AlertRules {
   /**
    * Gets the alert rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Alert Rules")
   get is Extension.Read<OperationalInsights, AlertRule, Error = CloudError>;
@@ -46,6 +47,7 @@ interface AlertRules {
   /**
    * Creates or updates the alert rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Alert Rules")
   createOrUpdate is Extension.CreateOrReplaceSync<
@@ -57,6 +59,7 @@ interface AlertRules {
   /**
    * Delete the alert rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Alert Rules")
   delete is Extension.DeleteSync<
@@ -68,6 +71,7 @@ interface AlertRules {
   /**
    * Gets all alert rules.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Alert Rules")
   list is Extension.ListByTarget<
@@ -80,6 +84,7 @@ interface AlertRules {
   /**
    * triggers analytics rule run
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("alertRule_TriggerRuleRun")
   @tag("trigger analytics rule run")

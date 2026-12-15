@@ -35,6 +35,7 @@ interface ActionResponses {
   /**
    * Gets the action of alert rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Actions")
   get is Extension.Read<
@@ -47,6 +48,7 @@ interface ActionResponses {
    * Creates or updates the action of alert rule.
    */
   // Customized resource creation, since request body isn't the resource itself
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @put
@@ -65,6 +67,7 @@ interface ActionResponses {
   /**
    * Delete the action of alert rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Actions")
   delete is Extension.DeleteSync<
@@ -76,6 +79,7 @@ interface ActionResponses {
   /**
    * Gets all actions of alert rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Actions")
   listByAlertRule is Extension.ListByTarget<

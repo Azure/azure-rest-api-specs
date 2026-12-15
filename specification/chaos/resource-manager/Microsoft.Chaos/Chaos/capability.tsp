@@ -18,11 +18,13 @@ interface Capabilities {
   /**
    * Get a Capability resource that extends a Target resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   get is ArmResourceRead<Capability, CapabilityParentResourceParameters>;
 
   /**
    * Create or update a Capability resource that extends a Target resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     Capability,
     CapabilityParentResourceParameters
@@ -31,6 +33,7 @@ interface Capabilities {
   /**
    * Delete a Capability that extends a Target resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   delete is ArmResourceDeleteSync<
     Capability,
     CapabilityParentResourceParameters
@@ -39,6 +42,7 @@ interface Capabilities {
   /**
    * Get a list of Capability resources that extend a Target resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   list is ArmResourceListByParent<
     Capability,
     {

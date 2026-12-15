@@ -38,6 +38,7 @@ interface ThreatIntelligenceInformationOperations {
   /**
    * View a threat intelligence indicator by name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ThreatIntelligence")
   get is Extension.Read<
@@ -50,6 +51,7 @@ interface ThreatIntelligenceInformationOperations {
   /**
    * Update a threat Intelligence indicator.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: threat indicators use the existing threatIntelligence/main parent resource in the PUT path."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ThreatIntelligence")
@@ -66,6 +68,7 @@ interface ThreatIntelligenceInformationOperations {
   /**
    * Delete a threat intelligence indicator.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ThreatIntelligence")
   delete is Extension.DeleteSync<
@@ -78,6 +81,7 @@ interface ThreatIntelligenceInformationOperations {
   /**
    * Get all threat intelligence indicators.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ThreatIntelligence")
   list is Extension.ListByTarget<
@@ -116,6 +120,7 @@ interface ThreatIntelligenceInformationOperations {
   /**
    * Append tags to a threat intelligence indicator.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published ThreatIntelligenceIndicator_AppendTags POST response is HTTP 200 without a body."
   @tag("ThreatIntelligence")
@@ -131,6 +136,7 @@ interface ThreatIntelligenceInformationOperations {
   /**
    * Replace tags added to a threat intelligence indicator.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ThreatIntelligence")
   replaceTags is Extension.ActionSync<

@@ -102,6 +102,7 @@ interface Labs {
   /**
    * Get the details for a specific lab associated with the provided billing account name, billing profile name, and invoice section name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   get is InvoiceSectionLabOps.Read<
     LabDetails,
@@ -119,6 +120,7 @@ interface Labs {
   /**
    * Create a new lab or update a previously created lab.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   createOrUpdate is InvoiceSectionLabOps.CreateOrUpdateSync<
     LabDetails,
@@ -128,6 +130,7 @@ interface Labs {
   /**
    * Delete a specific lab associated with the provided billing account name, billing profile name, and invoice section name. Note all students must be removed from the lab in order to delete the lab.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   delete is InvoiceSectionLabOps.DeleteSync<
     LabDetails,
@@ -137,6 +140,7 @@ interface Labs {
   /**
    * Get the details for a specific lab associated with the provided billing account name, billing profile name, and invoice section name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   list is InvoiceSectionLabOps.List<
     LabDetails,
@@ -154,6 +158,7 @@ interface Labs {
   /**
    * Get a list of labs associated with the provided billing account name and billing profile name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   listAll is BillingProfileLabOps.List<
     LabDetails,
@@ -177,6 +182,7 @@ interface Labs {
   /**
    * Generate invite code for a lab
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   @action("generateInviteCode")
   generateInviteCode is InvoiceSectionLabOps.ActionSync<

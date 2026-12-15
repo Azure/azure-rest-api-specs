@@ -55,6 +55,7 @@ interface MarkupRules {
   /**
    * Get a markup rule by name for a billing account and billing profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is Extension.Read<
     MarkupRuleBillingProfile,
@@ -65,6 +66,7 @@ interface MarkupRules {
   /**
    * Create or update a markup rule for a billing account and billing profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   createOrUpdate is Extension.CreateOrReplaceSync<
     MarkupRuleBillingProfile,
@@ -75,6 +77,7 @@ interface MarkupRules {
   /**
    * Delete a markup rule for a billing account and billing profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   delete is Extension.DeleteSync<
     MarkupRuleBillingProfile,
@@ -85,6 +88,7 @@ interface MarkupRules {
   /**
    * List all markup rules for a billing account and billing profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is Extension.ListByTarget<
     MarkupRuleBillingProfile,

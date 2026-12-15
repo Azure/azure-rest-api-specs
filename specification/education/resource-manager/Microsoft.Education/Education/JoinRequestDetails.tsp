@@ -77,6 +77,7 @@ interface JoinRequests {
   /**
    * get student join requests
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   get is InvoiceSectionJoinRequestOps.Read<
     JoinRequestDetails,
@@ -86,6 +87,7 @@ interface JoinRequests {
   /**
    * get student join requests
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   list is InvoiceSectionJoinRequestOps.List<
     JoinRequestDetails,
@@ -103,6 +105,7 @@ interface JoinRequests {
   /**
    * Approve student joining the redeemable lab
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   @action("approve")
   approve is InvoiceSectionJoinRequestOps.ActionSync<
@@ -115,6 +118,7 @@ interface JoinRequests {
   /**
    * Deny student joining the redeemable lab
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing" "Back compat: Published extension routing uses legacy scope parameter pattern."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   @action("deny")
   deny is InvoiceSectionJoinRequestOps.ActionSync<
