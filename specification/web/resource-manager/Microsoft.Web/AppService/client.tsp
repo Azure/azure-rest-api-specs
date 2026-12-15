@@ -7334,6 +7334,7 @@ model WebAppKeyInfoProperties {
   "csharp"
 );
 @@clientName(SiteAuthInfo, "SiteAuthenticationConfiguration", "csharp");
+@@clientName(AiIntegration.apiSpecPath, "ApiSpecificationPath", "csharp");
 @@clientName(AiIntegration.siteAuth, "SiteAuthentication", "csharp");
 @@clientName(
   SiteAuthInfo.wellKnownOpenIdConfiguration,
@@ -7342,6 +7343,8 @@ model WebAppKeyInfoProperties {
 );
 @@clientName(McpServerConfig, "McpServerConfiguration", "csharp");
 @@clientName(McpServerConfig.enabled, "IsEnabled", "csharp");
+@@clientName(McpServerConfig.endpoint, "EndpointPath", "csharp");
+@@clientName(McpServerConfig.toolList, "Tools", "csharp");
 @@alternateType(WorkflowEnvelope.location, azureLocation, "csharp");
 @@clientName(ConnectionStringType.DocDb, "DocDB", "csharp");
 @@clientName(
