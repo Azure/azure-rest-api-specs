@@ -617,10 +617,7 @@ interface Caches {
    */
   update is ArmCustomPatchAsync<
     Cache,
-    Azure.ResourceManager.Foundations.ResourceUpdateModel<
-      Cache,
-      CacheProperties
-    >,
+    CacheUpdate,
     LroHeaders = ArmCombinedLroHeaders<FinalResult = Cache> &
       Azure.Core.Foundations.RetryAfterHeader
   >;
@@ -690,3 +687,29 @@ interface Caches {
 @@minLength(Cache.name, 3);
 @@doc(Cache.name, "The name of the cache resource.");
 @@doc(Cache.properties, "Cache properties");
+
+/**
+ * The updatable properties of the Cache.
+ */
+@added(Versions.v2025_12_15_preview)
+@added(Versions.v2026_01_01)
+model CacheUpdateProperties is Azure.ResourceManager.Foundations.ResourceUpdateModelProperties<
+  Cache,
+  CacheProperties
+>;
+
+/**
+ * The type used for update operations of the Cache.
+ */
+@added(Versions.v2025_12_15_preview)
+@added(Versions.v2026_01_01)
+model CacheUpdate
+  is OptionalProperties<UpdateableProperties<OmitProperties<
+    Cache,
+    "Name" | "name" | "properties"
+  >>> {
+  /**
+   * The resource-specific properties for this resource.
+   */
+  properties?: CacheUpdateProperties;
+}

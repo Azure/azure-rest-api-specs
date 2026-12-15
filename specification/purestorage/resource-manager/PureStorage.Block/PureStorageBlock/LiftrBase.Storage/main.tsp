@@ -43,7 +43,11 @@ model Reservation<TProperties extends Model = ReservationProperties>
 @armResourceOperations
 interface Reservations<
   TReservation extends Foundations.Resource = Reservation,
-  TReservationProperties extends Model = ReservationProperties
+  TReservationProperties extends Model = ReservationProperties,
+  TReservationUpdate extends Model = Azure.ResourceManager.Foundations.ResourceUpdateModel<
+    TReservation,
+    TReservationProperties
+  >
 > {
   @doc("Get a reservation")
   get is ArmResourceRead<TReservation>;
@@ -52,13 +56,7 @@ interface Reservations<
   #suppress "@typespec/http/deprecated-implicit-optionality" "Legacy implicit optionality - DO NOT COPY"
   @doc("Update a reservation")
   @patch(#{ implicitOptionality: true })
-  update is ArmCustomPatchAsync<
-    TReservation,
-    Azure.ResourceManager.Foundations.ResourceUpdateModel<
-      TReservation,
-      TReservationProperties
-    >
-  >;
+  update is ArmCustomPatchAsync<TReservation, TReservationUpdate>;
   @doc("Delete a reservation")
   delete is ArmResourceDeleteWithoutOkAsync<TReservation>;
   @doc("List reservations by resource group")

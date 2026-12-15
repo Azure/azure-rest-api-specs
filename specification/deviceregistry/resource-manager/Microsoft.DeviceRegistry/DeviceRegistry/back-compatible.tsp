@@ -86,3 +86,13 @@ using Microsoft.DeviceRegistry;
   Azure.ResourceManager.Foundations.ResourceUpdateModel.properties,
   "autorest"
 );
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Back compatibility"
+@@Azure.ClientGenerator.Core.Legacy.flattenProperty(
+  AssetUpdate.properties,
+  "autorest"
+);
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Back compatibility"
+@@Azure.ClientGenerator.Core.Legacy.flattenProperty(
+  AssetEndpointProfileUpdate.properties,
+  "autorest"
+);

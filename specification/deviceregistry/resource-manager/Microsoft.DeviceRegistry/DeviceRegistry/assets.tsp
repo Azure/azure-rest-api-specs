@@ -377,14 +377,30 @@ interface Assets {
   // since otherwise it extends the ARM TrackedResource type.
   #suppress "@typespec/http/deprecated-implicit-optionality" "Legacy implicit optionality - DO NOT COPY"
   @patch(#{ implicitOptionality: true })
-  update is ArmCustomPatchAsync<
-    Asset,
-    Azure.ResourceManager.Foundations.ResourceUpdateModel<
-      Asset,
-      AssetProperties
-    >
-  >;
+  update is ArmCustomPatchAsync<Asset, AssetUpdate>;
   delete is ArmResourceDeleteWithoutOkAsync<Asset>;
   listByResourceGroup is ArmResourceListByParent<Asset>;
   listBySubscription is ArmListBySubscription<Asset>;
+}
+
+/**
+ * The updatable properties of the Asset.
+ */
+model AssetUpdateProperties is Azure.ResourceManager.Foundations.ResourceUpdateModelProperties<
+  Asset,
+  AssetProperties
+>;
+
+/**
+ * The type used for update operations of the Asset.
+ */
+model AssetUpdate
+  is OptionalProperties<UpdateableProperties<OmitProperties<
+    Asset,
+    "Name" | "name" | "properties"
+  >>> {
+  /**
+   * The resource-specific properties for this resource.
+   */
+  properties?: AssetUpdateProperties;
 }

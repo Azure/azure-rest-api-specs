@@ -44,10 +44,7 @@ interface DrillsOld {
   @sharedRoute
   update is ArmCustomPatchAsync<
     Drill,
-    Azure.ResourceManager.Foundations.ResourceUpdateModel<
-      Drill,
-      DrillPatchProperties
-    >,
+    DrillUpdate,
     ServiceGroupParameters,
     LroHeaders = ArmAsyncOperationHeader &
       ArmLroLocationHeader &
@@ -220,10 +217,7 @@ interface Drills {
   @sharedRoute
   update is ArmCustomPatchAsync<
     Drill,
-    Azure.ResourceManager.Foundations.ResourceUpdateModel<
-      Drill,
-      DrillPatchProperties
-    >,
+    DrillUpdate,
     ServiceGroupParameters,
     LroHeaders = ArmAsyncOperationHeader &
       ArmLroLocationHeader &
@@ -320,4 +314,26 @@ interface Drills {
       ArmLroLocationHeader &
       Azure.Core.Foundations.RetryAfterHeader
   >;
+}
+
+/**
+ * The updatable properties of the Drill.
+ */
+model DrillUpdateProperties is Azure.ResourceManager.Foundations.ResourceUpdateModelProperties<
+  Drill,
+  DrillPatchProperties
+>;
+
+/**
+ * The type used for update operations of the Drill.
+ */
+model DrillUpdate
+  is OptionalProperties<UpdateableProperties<OmitProperties<
+    Drill,
+    "Name" | "name" | "properties"
+  >>> {
+  /**
+   * The resource-specific properties for this resource.
+   */
+  properties?: DrillUpdateProperties;
 }
