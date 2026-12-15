@@ -525,6 +525,7 @@ interface VirtualNetworkGateways {
   /**
    * Disconnect vpn connections of virtual network gateway in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method VirtualNetworkGateways.disconnectVirtualNetworkGatewayVpnConnections; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   disconnectVirtualNetworkGatewayVpnConnections is ArmResourceActionAsync<

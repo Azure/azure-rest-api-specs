@@ -81,6 +81,7 @@ interface SecurityTasks {
   /**
    * Recommended tasks that will help improve the security of the subscription proactively
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Tasks.getSubscriptionLevelTask; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Tasks")
   getSubscriptionLevelTask is SecurityTaskOps.Read<
@@ -109,6 +110,7 @@ interface SecurityTasks {
   /**
    * Recommended tasks that will help improve the security of the subscription proactively
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Tasks.updateSubscriptionLevelTaskState; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Tasks")
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}/{taskUpdateActionType}")
@@ -177,6 +179,7 @@ interface Tasks {
   /**
    * Recommended tasks that will help improve the security of the subscription proactively
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Tasks.getResourceGroupLevelTask; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getResourceGroupLevelTask is TaskOps.Read<
     SecurityTask,
@@ -203,6 +206,7 @@ interface Tasks {
   /**
    * Recommended tasks that will help improve the security of the subscription proactively
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Tasks.updateResourceGroupLevelTaskState; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}/{taskUpdateActionType}")
   updateResourceGroupLevelTaskState is TaskBuildingOps.ActionSync<

@@ -50,6 +50,7 @@ interface NetworkInterfaces {
   /**
    * Get the specified network interface in a cloud service.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method NetworkInterfaces.getCloudServiceNetworkInterface; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getCloudServiceNetworkInterface is NetworkInterfaceOps.Read<
     NetworkInterface,
@@ -67,6 +68,7 @@ interface NetworkInterfaces {
   /**
    * Gets information about all network interfaces in a role instance in a cloud service.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method NetworkInterfaces.listCloudServiceRoleInstanceNetworkInterfaces; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listCloudServiceRoleInstanceNetworkInterfaces is NetworkInterfaceOps.List<
     NetworkInterface,

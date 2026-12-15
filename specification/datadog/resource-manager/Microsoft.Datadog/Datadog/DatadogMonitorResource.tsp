@@ -203,6 +203,7 @@ interface DatadogMonitorResources {
   /**
    * List the resources currently being monitored by the Datadog monitor resource.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Monitors.ListMonitoredResources; renaming it would change the client API."
   @list
   @summary("List the resources currently being monitored by the Datadog monitor resource.")
   listMonitoredResources is ArmResourceActionSync<
