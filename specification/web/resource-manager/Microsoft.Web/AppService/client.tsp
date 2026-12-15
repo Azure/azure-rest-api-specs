@@ -7333,13 +7333,14 @@ model WebAppKeyInfoProperties {
   "AIIntegration",
   "csharp"
 );
-@@clientName(SiteAuthInfo, "SiteAuthenticationConfig", "csharp");
+@@clientName(SiteAuthInfo, "SiteAuthenticationConfiguration", "csharp");
 @@clientName(AiIntegration.siteAuth, "SiteAuthentication", "csharp");
 @@clientName(
   SiteAuthInfo.wellKnownOpenIdConfiguration,
   "WellKnownOpenIdConfigurationUri",
   "csharp"
 );
+@@clientName(McpServerConfig, "McpServerConfiguration", "csharp");
 @@clientName(McpServerConfig.enabled, "IsEnabled", "csharp");
 @@alternateType(WorkflowEnvelope.location, azureLocation, "csharp");
 @@clientName(ConnectionStringType.DocDb, "DocDB", "csharp");
