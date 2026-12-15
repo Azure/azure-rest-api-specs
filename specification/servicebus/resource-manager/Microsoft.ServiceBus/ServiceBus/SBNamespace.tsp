@@ -141,6 +141,7 @@ interface SBNamespaces {
   /**
    * Gets lists of resources that supports Privatelinks.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ServiceBus.SBNamespaces.privateLinkResourcesGet and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Required to preserve wire compatibility with the legacy Service Bus ARM REST contract during OpenAPI-to-TypeSpec conversion; changing this shape would be a breaking change."
   @get

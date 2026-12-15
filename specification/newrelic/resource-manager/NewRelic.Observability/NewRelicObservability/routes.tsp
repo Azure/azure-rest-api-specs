@@ -16,6 +16,7 @@ interface AccountsOperationGroup {
   /**
    * Lists all the New Relic accounts linked to your email address, helping you understand the existing accounts that have been created
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation NewRelic.Observability.AccountsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @get
   @list
@@ -44,6 +45,7 @@ interface OrganizationsOperationGroup {
   /**
    * Lists all the New Relic organizations linked to your email address, helping you understand the existing organizations that have been created
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation NewRelic.Observability.OrganizationsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @get
   @list
@@ -72,6 +74,7 @@ interface PlansOperationGroup {
   /**
    * Lists the plans data linked to your organization, providing an overview of the available plans
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation NewRelic.Observability.PlansOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @get
   @list

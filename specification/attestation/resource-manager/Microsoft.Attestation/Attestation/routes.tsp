@@ -18,6 +18,7 @@ interface AttestationProvidersOperationGroup {
   /**
    * Get the default provider
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Attestation.AttestationProvidersOperationGroup.listDefault and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published CloudError response."
   @autoRoute
   @get

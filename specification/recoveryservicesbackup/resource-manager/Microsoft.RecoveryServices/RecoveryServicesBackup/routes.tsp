@@ -109,6 +109,7 @@ interface BackupProtectionIntent {
   /**
    * Provides a pageable list of all intents that are present within a vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.RecoveryServices.BackupProtectionIntent.list and its existing wire contract while ARM resource operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupProtectionIntents")
   @get
   @list
@@ -209,6 +210,7 @@ interface BackupProtectedItems {
   /**
    * Provides a pageable list of all items that are backed up within a vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.RecoveryServices.BackupProtectedItems.list and its existing wire contract while ARM resource operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupProtectedItems")
   @get
   @list
@@ -405,6 +407,7 @@ interface ProtectableContainers {
   /**
    * Lists the containers that can be registered to Recovery Services Vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.RecoveryServices.ProtectableContainers.list and its existing wire contract while ARM resource operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectableContainers")
   @get
   @list
@@ -543,6 +546,7 @@ interface BackupProtectableItems {
    * Provides a pageable list of protectable objects within your subscription according to the query filter and the
    * pagination parameters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.RecoveryServices.BackupProtectableItems.list and its existing wire contract while ARM resource operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupProtectableItems")
   @get
   @list
@@ -578,6 +582,7 @@ interface BackupProtectionContainers {
   /**
    * Lists the containers registered to Recovery Services Vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.RecoveryServices.BackupProtectionContainers.list and its existing wire contract while ARM resource operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupProtectionContainers")
   @get
   @list
@@ -607,6 +612,7 @@ interface DeletedProtectionContainers {
   /**
    * Lists the soft deleted containers registered to Recovery Services Vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.RecoveryServices.DeletedProtectionContainers.list and its existing wire contract while ARM resource operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupDeletedProtectionContainers")
   @get
   @list

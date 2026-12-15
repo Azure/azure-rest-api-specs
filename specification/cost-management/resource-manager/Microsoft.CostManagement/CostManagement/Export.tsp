@@ -144,6 +144,7 @@ interface Exports {
   /**
    * The operation to get the run history of an export for the defined scope and export name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.CostManagement.Exports.getExecutionHistory and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @get

@@ -18,6 +18,7 @@ interface ReservationOperationGroup {
   /**
    * List the reservations and the roll up counts of reservations group by provisioning states that the user has access to in the current tenant.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Reservations.ReservationOperationGroup.listAll and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @get

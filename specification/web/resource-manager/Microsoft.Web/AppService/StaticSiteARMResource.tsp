@@ -177,6 +177,7 @@ interface StaticSiteARMResources {
   /**
    * Description for Deletes the user entry from the static site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped DELETE operation Microsoft.Web.StaticSiteARMResources.deleteStaticSiteUser and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.deleteStaticSiteUser; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Deletes the user entry from the static site.")
@@ -203,6 +204,7 @@ interface StaticSiteARMResources {
   /**
    * Description for Updates a user entry with the listed roles
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped PATCH operation Microsoft.Web.StaticSiteARMResources.updateStaticSiteUser and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.updateStaticSiteUser; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-path-casing-conflicts" "Legacy"
@@ -293,6 +295,7 @@ interface StaticSiteARMResources {
   /**
    * Description for Gets the functions of a static site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.StaticSiteARMResources.listStaticSiteFunctions and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.listStaticSiteFunctions; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the functions of a static site.")
@@ -365,6 +368,7 @@ interface StaticSiteARMResources {
   /**
    * Description for Gets the private link resources
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.StaticSiteARMResources.getPrivateLinkResources and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the private link resources")
   @get

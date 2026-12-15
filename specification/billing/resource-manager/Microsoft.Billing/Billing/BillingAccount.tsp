@@ -186,6 +186,7 @@ interface BillingAccounts {
   /**
    * The list of billing requests submitted for the billing account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Billing.BillingAccounts.billingRequestsListByBillingAccount and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/billing/")
   @tag("BillingRequest")
@@ -268,6 +269,7 @@ interface BillingAccounts {
   /**
    * List savings plans by billing account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Billing.BillingAccounts.savingsPlansListByBillingAccount and its existing wire contract while ARM resource operation registration is migrated."
   @tag("Savings plan")
   @list
   @get
@@ -340,6 +342,7 @@ interface BillingAccounts {
   /**
    * Lists the reservations in the billing account and the roll up counts of reservations group by provisioning states.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Billing.BillingAccounts.reservationsListByBillingAccount and its existing wire contract while ARM resource operation registration is migrated."
   @tag("Reservations")
   @list
   @get

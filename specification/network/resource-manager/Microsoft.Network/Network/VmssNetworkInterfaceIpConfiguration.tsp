@@ -36,6 +36,7 @@ interface VmssNetworkInterfaceIPConfigurations {
   /**
    * Get the specified network interface ip configuration in a virtual machine scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Network.VmssNetworkInterfaceIPConfigurations.getVirtualMachineScaleSetIpConfiguration and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Preserve the released VMSS OpenAPI operation ID after consolidating the Microsoft.Compute service into Microsoft.Network."
   @featureFile(Features.vmssNetworkConfiguration)
@@ -82,6 +83,7 @@ interface VmssNetworkInterfaceIPConfigurations {
   /**
    * Get the specified network interface ip configuration in a virtual machine scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Network.VmssNetworkInterfaceIPConfigurations.listVirtualMachineScaleSetIpConfigurations and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Preserve the released VMSS OpenAPI operation ID after consolidating the Microsoft.Compute service into Microsoft.Network."
   @featureFile(Features.vmssNetworkConfiguration)

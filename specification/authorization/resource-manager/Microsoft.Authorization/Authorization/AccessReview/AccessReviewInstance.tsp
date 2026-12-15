@@ -146,6 +146,7 @@ interface AccessReviewInstances {
   /**
    * Get access review instance decisions
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.AttributeNamespaces.AccessReviewInstances.accessReviewInstanceDecisionsList and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -170,6 +171,7 @@ interface AccessReviewInstances {
   /**
    * Get access review instance contacted reviewers
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.AttributeNamespaces.AccessReviewInstances.accessReviewInstanceContactedReviewersList and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("GetAccessReviewInstanceContactedReviewers")
   @list
@@ -319,6 +321,7 @@ interface ScopeAccessReviewInstances {
   /**
    * Get access review instance decisions
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.AttributeNamespaces.ScopeAccessReviewInstances.scopeAccessReviewInstanceDecisionsList and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -343,6 +346,7 @@ interface ScopeAccessReviewInstances {
   /**
    * Get access review instance contacted reviewers
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.AttributeNamespaces.ScopeAccessReviewInstances.scopeAccessReviewInstanceContactedReviewersList and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("GetAccessReviewInstanceContactedReviewers")
   @list
@@ -427,6 +431,7 @@ interface AccessReviewInstancesAssignedForMyApproval {
   /**
    * Get access review instance contacted reviewers
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.AttributeNamespaces.AccessReviewInstancesAssignedForMyApproval.reviewersList and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("TenantLevelGetAccessReviewInstanceContactedReviewers")
   @list

@@ -123,6 +123,7 @@ interface WebAppSites {
   /**
    * Method to get all IIS web applications.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.OffAzure.WebAppSites.listByWebAppSite and its existing wire contract while ARM resource operation registration is migrated."
   @tag("WebApplicationsController")
   @list
   @get
@@ -161,6 +162,7 @@ interface WebAppSites {
   /**
    * Method to get all web servers.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.OffAzure.WebAppSites.webServersControllerListByWebAppSite and its existing wire contract while ARM resource operation registration is migrated."
   @tag("WebServersController")
   @list
   @get

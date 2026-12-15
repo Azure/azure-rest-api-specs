@@ -193,6 +193,7 @@ interface PrivilegedResourceFavorites {
    * from the request. There is no API surface for one user to list another
    * user's favorites — favorites are partitioned per caller.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.PrivilegedAccess.PrivilegedResourceFavorites.list and its existing wire contract while ARM resource operation registration is migrated."
   @route("/providers/Microsoft.Authorization/privilegedResourceFavorites")
   @get
   @list
@@ -206,6 +207,7 @@ interface PrivilegedResourceFavorites {
    * Returns `404` if the calling user has not favorited this resource, even
    * if another user has.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.PrivilegedAccess.PrivilegedResourceFavorites.get and its existing wire contract while ARM resource operation registration is migrated."
   @route("/providers/Microsoft.Authorization/privilegedResourceFavorites/{favoriteId}")
   @get
   get(
@@ -231,6 +233,7 @@ interface PrivilegedResourceFavorites {
    * (`400 InvalidRequest` on mismatch) and that the caller has read
    * permission on the resource (`403 Forbidden` otherwise).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped PUT operation Microsoft.PrivilegedAccess.PrivilegedResourceFavorites.createOrUpdate and its existing wire contract while ARM resource operation registration is migrated."
   @route("/providers/Microsoft.Authorization/privilegedResourceFavorites/{favoriteId}")
   @put
   createOrUpdate(
@@ -261,6 +264,7 @@ interface PrivilegedResourceFavorites {
    * Idempotent. Returns `200 OK` when an existing favorite was removed and
    * `204 No Content` when no matching favorite existed for the caller.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped DELETE operation Microsoft.PrivilegedAccess.PrivilegedResourceFavorites.delete and its existing wire contract while ARM resource operation registration is migrated."
   @route("/providers/Microsoft.Authorization/privilegedResourceFavorites/{favoriteId}")
   @delete
   delete(

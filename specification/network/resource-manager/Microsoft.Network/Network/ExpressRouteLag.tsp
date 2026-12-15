@@ -213,6 +213,7 @@ interface ExpressRouteLags {
   /**
    * Retrieves the specified ExpressRouteLagLink resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Network.ExpressRouteLags.linksGet and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteLagLinks")
   @get
@@ -227,6 +228,7 @@ interface ExpressRouteLags {
   /**
    * Retrieve the ExpressRouteLagLink sub-resources of the specified ExpressRouteLag resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Network.ExpressRouteLags.linksList and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteLagLinks")
   @list
@@ -243,6 +245,7 @@ interface ExpressRouteLags {
   /**
    * Retrieves the specified ExpressRouteLagMember resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Network.ExpressRouteLags.membersGet and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteLagMembers")
   @get
@@ -257,6 +260,7 @@ interface ExpressRouteLags {
   /**
    * Retrieve the ExpressRouteLagMember sub-resources of the specified ExpressRouteLagLink resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Network.ExpressRouteLags.membersList and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteLagMembers")
   @list

@@ -77,6 +77,7 @@ interface VaultSettings {
   /**
    * Gets the list of vault setting. This includes the Migration Hub connection settings.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.RecoveryServices.VaultSettings.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of vault setting.")
   @action("replicationVaultSettings")

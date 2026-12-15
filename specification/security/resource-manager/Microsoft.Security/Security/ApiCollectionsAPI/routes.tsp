@@ -18,6 +18,7 @@ interface ApiCollectionsOperationGroup {
   /**
    * Gets a list of API collections within a resource group that have been onboarded to Microsoft Defender for APIs.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation ApiCollectionsAPI.ApiCollectionsOperationGroup.listByResourceGroup and its existing wire contract while ARM resource operation registration is migrated."
   @tag("D4APICollectionList")
   @summary("Gets a list of API collections within a resource group")
   @autoRoute

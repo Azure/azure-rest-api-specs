@@ -131,6 +131,7 @@ interface DeploymentScripts {
   /**
    * Gets deployment script logs for a given deployment script name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation DeploymentScriptsClient.DeploymentScripts.getLogs and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment script operations use the resourcegroups path segment."
   @get
   @action("logs")

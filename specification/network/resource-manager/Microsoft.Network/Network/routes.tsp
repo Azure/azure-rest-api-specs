@@ -63,6 +63,7 @@ interface ApplicationGatewaysOperationGroup {
   /**
    * Lists all available web application firewall rule sets.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Network.ApplicationGatewaysOperationGroup.listAvailableWafRuleSets and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ApplicationGateways")
   @autoRoute
@@ -81,6 +82,7 @@ interface AvailableDelegationsOperationGroup {
   /**
    * Gets all of the available subnet delegations for this subscription in this region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Network.AvailableDelegationsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
@@ -100,6 +102,7 @@ interface AvailableResourceGroupDelegationsOperationGroup {
   /**
    * Gets all of the available subnet delegations for this resource group in this region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Network.AvailableResourceGroupDelegationsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
@@ -119,6 +122,7 @@ interface AvailableServiceAliasesOperationGroup {
   /**
    * Gets all available service aliases for this subscription in this region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Network.AvailableServiceAliasesOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
@@ -134,6 +138,7 @@ interface AvailableServiceAliasesOperationGroup {
   /**
    * Gets all available service aliases for this resource group in this region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Network.AvailableServiceAliasesOperationGroup.listByResourceGroup and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
@@ -154,6 +159,7 @@ interface AzureFirewallFqdnTagsOperationGroup {
   /**
    * Gets all the Azure Firewall FQDN Tags in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Network.AzureFirewallFqdnTagsOperationGroup.listAll and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AzureFirewallFqdnTags")
   @autoRoute
@@ -294,6 +300,7 @@ interface AvailableEndpointServicesOperationGroup {
   /**
    * List what values of endpoint services are available for use.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Network.AvailableEndpointServicesOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
@@ -314,6 +321,7 @@ interface ExpressRouteServiceProvidersOperationGroup {
   /**
    * Gets all the available express route service providers.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Network.ExpressRouteServiceProvidersOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteServiceProviders")
   @autoRoute
@@ -355,6 +363,7 @@ interface NetworkSecurityPerimeterAssociableResourceTypesOperationGroup {
   /**
    * Gets the list of resources that are onboarded with NSP. These resources can be associated with a network security perimeter
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Network.NetworkSecurityPerimeterAssociableResourceTypesOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterAssociableResourceTypes")
   @autoRoute
@@ -422,6 +431,7 @@ interface AvailablePrivateEndpointTypesOperationGroup {
   /**
    * Returns all of the resource types that can be linked to a Private Endpoint in this subscription in this region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Network.AvailablePrivateEndpointTypesOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
@@ -436,6 +446,7 @@ interface AvailablePrivateEndpointTypesOperationGroup {
   /**
    * Returns all of the resource types that can be linked to a Private Endpoint in this subscription in this region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Network.AvailablePrivateEndpointTypesOperationGroup.listByResourceGroup and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
@@ -523,6 +534,7 @@ interface BgpServiceCommunitiesOperationGroup {
   /**
    * Gets all the available bgp service communities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Network.BgpServiceCommunitiesOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("BgpServiceCommunities")
   @autoRoute

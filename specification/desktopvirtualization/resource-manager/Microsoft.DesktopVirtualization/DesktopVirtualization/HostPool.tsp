@@ -69,6 +69,7 @@ interface PrivateLinkResources {
   /**
    * List the private link resources available for this hostpool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.DesktopVirtualization.PrivateLinkResources.listByHostPool and its existing wire contract while ARM resource operation registration is migrated."
   @action("privateLinkResources")
   @get
   @list
@@ -100,6 +101,7 @@ interface PrivateLinkResources {
   /**
    * List the private link resources available for this workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.DesktopVirtualization.PrivateLinkResources.listByWorkspace and its existing wire contract while ARM resource operation registration is migrated."
   @action("privateLinkResources")
   @get
   @list

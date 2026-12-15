@@ -89,6 +89,7 @@ interface DeletedWorkspacesOperationGroup {
   /**
    * Gets recently deleted workspaces in a subscription, available for recovery.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.OperationalInsights.DeletedWorkspacesOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @tag("DeletedWorkspaces")
   @autoRoute
   @list
@@ -101,6 +102,7 @@ interface DeletedWorkspacesOperationGroup {
   /**
    * Gets recently deleted workspaces in a resource group, available for recovery.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.OperationalInsights.DeletedWorkspacesOperationGroup.listByResourceGroup and its existing wire contract while ARM resource operation registration is migrated."
   @tag("DeletedWorkspaces")
   @autoRoute
   @list

@@ -133,6 +133,7 @@ interface EdgeNodesOperationGroup {
   /**
    * Edgenodes are the global Point of Presence (POP) locations used to deliver CDN content to end users.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Cdn.EdgeNodesOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @get
   @action("edgenodes")
@@ -145,6 +146,7 @@ interface ManagedRuleSetsOperationGroup {
   /**
    * Lists all available managed rule sets.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Cdn.ManagedRuleSetsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @get
   @action("cdnWebApplicationFirewallManagedRuleSets")

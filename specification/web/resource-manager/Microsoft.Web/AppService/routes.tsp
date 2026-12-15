@@ -81,6 +81,7 @@ op getSubscriptionDeploymentLocations is ArmProviderActionSync<
 /**
  * Description for get a list of available ASE regions and its supported Skus.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.listAseRegions and its existing wire contract while ARM resource operation registration is migrated."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -100,6 +101,7 @@ op listAseRegions is ArmProviderActionSync<
 /**
  * Description for Gets a list of meters for a given location.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.listBillingMeters and its existing wire contract while ARM resource operation registration is migrated."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -151,6 +153,7 @@ op checkNameAvailability is ArmProviderActionSync<
 /**
  * Get custom hostnames under this subscription
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.listCustomHostNameSites and its existing wire contract while ARM resource operation registration is migrated."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -176,6 +179,7 @@ op listCustomHostNameSites is ArmProviderActionSync<
 /**
  * Description for Get a list of available geographical regions.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.listGeoRegions and its existing wire contract while ARM resource operation registration is migrated."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -262,6 +266,7 @@ op regionalCheckNameAvailability is ArmProviderActionSync<
 /**
  * Description for List all premier add-on offers.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.listPremierAddOnOffers and its existing wire contract while ARM resource operation registration is migrated."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -368,6 +373,7 @@ interface ProviderOperationGroup {
   /**
    * Description for Get available application frameworks and their versions
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.ProviderOperationGroup.getAvailableStacks and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get available application frameworks and their versions")
   @autoRoute
@@ -387,6 +393,7 @@ interface ProviderOperationGroup {
   /**
    * Description for Get available Function app frameworks and their versions
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.ProviderOperationGroup.getFunctionAppStacks and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get available Function app frameworks and their versions")
   @autoRoute
@@ -408,6 +415,7 @@ interface ProviderOperationGroup {
   /**
    * Description for Get available Function app frameworks and their versions for location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.ProviderOperationGroup.getFunctionAppStacksForLocation and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get available Function app frameworks and their versions for location")
   @autoRoute
@@ -431,6 +439,7 @@ interface ProviderOperationGroup {
   /**
    * Description for Get available Web app frameworks and their versions for location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.ProviderOperationGroup.getWebAppStacksForLocation and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get available Web app frameworks and their versions for location")
   @autoRoute
@@ -454,6 +463,7 @@ interface ProviderOperationGroup {
   /**
    * Description for Get available Web app frameworks and their versions
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.ProviderOperationGroup.getWebAppStacks and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get available Web app frameworks and their versions")
   @autoRoute
@@ -475,6 +485,7 @@ interface ProviderOperationGroup {
   /**
    * Description for Get available application frameworks and their versions
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.ProviderOperationGroup.getAvailableStacksOnPrem and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get available application frameworks and their versions")
   @autoRoute
@@ -500,6 +511,7 @@ interface RecommendationsOperationGroup {
   /**
    * Description for List all recommendations for a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.RecommendationsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List all recommendations for a subscription.")
   @autoRoute
@@ -567,6 +579,7 @@ interface ResourceHealthMetadataNonResourceOperationGroup {
   /**
    * Description for List all ResourceHealthMetadata for all sites in the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.ResourceHealthMetadataNonResourceOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List all ResourceHealthMetadata for all sites in the subscription.")
   @autoRoute
@@ -582,6 +595,7 @@ interface ResourceHealthMetadataNonResourceOperationGroup {
   /**
    * Description for List all ResourceHealthMetadata for all sites in the resource group in the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.ResourceHealthMetadataNonResourceOperationGroup.listByResourceGroup and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"

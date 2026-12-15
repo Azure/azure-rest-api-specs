@@ -121,6 +121,7 @@ interface AccessReviewHistoryDefinitions {
   /**
    * Get access review history definition instances by definition Id
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.AttributeNamespaces.AccessReviewHistoryDefinitions.accessReviewHistoryDefinitionInstancesList and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("GetAccessReviewHistoryDefinitionInstances")
   @list
@@ -235,6 +236,7 @@ interface ScopeAccessReviewHistoryDefinitions {
   /**
    * Get access review history definition instances by definition Id
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.AttributeNamespaces.ScopeAccessReviewHistoryDefinitions.scopeAccessReviewHistoryDefinitionInstancesList and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("ScopeGetAccessReviewHistoryDefinitionInstances")
   @list

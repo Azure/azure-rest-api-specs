@@ -266,6 +266,7 @@ interface Clusters {
   /**
    * Gets the network endpoints of all outbound dependencies of a Kusto cluster
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Kusto.Clusters.listOutboundNetworkDependenciesEndpoints and its existing wire contract while ARM resource operation registration is migrated."
   @tag("OutboundNetworkDependenciesEndpoints")
   @list
   @get

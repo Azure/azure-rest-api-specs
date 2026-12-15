@@ -261,6 +261,7 @@ interface GatewayContracts {
   /**
    * Lists a collection of the APIs associated with a gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ApiManagement.GatewayContracts.gatewayApiListByService and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @action("apis")
   @list
@@ -311,6 +312,7 @@ interface GatewayContracts {
   /**
    * Adds an API to the specified Gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped PUT operation Microsoft.ApiManagement.GatewayContracts.gatewayApiCreateOrUpdate and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -329,6 +331,7 @@ interface GatewayContracts {
   /**
    * Deletes the specified API from the specified Gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped DELETE operation Microsoft.ApiManagement.GatewayContracts.gatewayApiDelete and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"

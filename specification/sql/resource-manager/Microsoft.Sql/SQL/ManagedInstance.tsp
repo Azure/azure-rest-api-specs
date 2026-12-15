@@ -141,6 +141,7 @@ interface ManagedInstances {
   /**
    * Gets a list of inaccessible managed databases in a managed instance
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.ManagedInstances.listInaccessibleByInstance and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ManagedDatabases")
   @list
@@ -329,6 +330,7 @@ interface ManagedInstances {
   /**
    * Gets a server trust groups by instance name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.ManagedInstances.listByInstance and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ServerTrustGroups")
   @list

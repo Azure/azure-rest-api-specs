@@ -40,6 +40,7 @@ interface EventSubscriptionsOperationGroup {
   /**
    * List all global event subscriptions under an Azure subscription for a topic type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.EventGrid.EventSubscriptionsOperationGroup.listGlobalBySubscriptionForTopicType and its existing wire contract while ARM resource operation registration is migrated."
   @summary("List all global event subscriptions for a topic type.")
   @autoRoute
   @get
@@ -72,6 +73,7 @@ interface EventSubscriptionsOperationGroup {
   /**
    * List all global event subscriptions under a resource group for a specific topic type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.EventGrid.EventSubscriptionsOperationGroup.listGlobalByResourceGroupForTopicType and its existing wire contract while ARM resource operation registration is migrated."
   @summary("List all global event subscriptions under a resource group for a topic type.")
   @autoRoute
   @get
@@ -104,6 +106,7 @@ interface EventSubscriptionsOperationGroup {
   /**
    * List all event subscriptions from the given location under a specific Azure subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.EventGrid.EventSubscriptionsOperationGroup.listRegionalBySubscription and its existing wire contract while ARM resource operation registration is migrated."
   @summary("List all regional event subscriptions under an Azure subscription.")
   @autoRoute
   @get
@@ -131,6 +134,7 @@ interface EventSubscriptionsOperationGroup {
   /**
    * List all event subscriptions from the given location under a specific Azure subscription and resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.EventGrid.EventSubscriptionsOperationGroup.listRegionalByResourceGroup and its existing wire contract while ARM resource operation registration is migrated."
   @summary("List all regional event subscriptions under an Azure subscription and resource group.")
   @autoRoute
   @get
@@ -158,6 +162,7 @@ interface EventSubscriptionsOperationGroup {
   /**
    * List all event subscriptions from the given location under a specific Azure subscription and topic type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.EventGrid.EventSubscriptionsOperationGroup.listRegionalBySubscriptionForTopicType and its existing wire contract while ARM resource operation registration is migrated."
   @summary("List all regional event subscriptions under an Azure subscription for a topic type.")
   @autoRoute
   @get
@@ -192,6 +197,7 @@ interface EventSubscriptionsOperationGroup {
   /**
    * List all event subscriptions from the given location under a specific Azure subscription and resource group and topic type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.EventGrid.EventSubscriptionsOperationGroup.listRegionalByResourceGroupForTopicType and its existing wire contract while ARM resource operation registration is migrated."
   @summary("List all regional event subscriptions under an Azure subscription and resource group for a topic type.")
   @autoRoute
   @get

@@ -74,6 +74,7 @@ interface DevCenters {
     Response = DevCenterListResult
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.DevCenter.DevCenters.listByDevCenter and its existing wire contract while ARM resource operation registration is migrated."
   @doc("Lists images for a devcenter.")
   @list
   @get

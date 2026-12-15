@@ -1158,6 +1158,7 @@ interface NetAppAccounts {
   /**
    * List all volume groups for given account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.NetApp.NetAppAccounts.listByNetAppAccount and its existing wire contract while ARM resource operation registration is migrated."
   @list
   @get
   @action("volumeGroups")

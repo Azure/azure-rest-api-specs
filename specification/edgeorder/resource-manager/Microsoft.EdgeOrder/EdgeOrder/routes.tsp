@@ -83,6 +83,7 @@ interface OrdersOperationGroup {
   /**
    * List orders at subscription level.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.EdgeOrder.OrdersOperationGroup.listBySubscription and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @get
   @action("orders")
@@ -107,6 +108,7 @@ interface OrdersOperationGroup {
   /**
    * List orders at resource group level.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.EdgeOrder.OrdersOperationGroup.listByResourceGroup and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"

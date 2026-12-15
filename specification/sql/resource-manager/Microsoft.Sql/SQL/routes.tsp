@@ -22,6 +22,7 @@ interface DeletedServersOperationGroup {
   /**
    * Gets a list of all deleted servers in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.DeletedServersOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @tag("DeletedServers")
   @autoRoute
   @get
@@ -73,6 +74,7 @@ interface LongTermRetentionBackupsOperationGroup {
   /**
    * Lists the long term retention backups for a given location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.LongTermRetentionBackupsOperationGroup.listByLocation and its existing wire contract while ARM resource operation registration is migrated."
   @tag("LongTermRetentionBackups")
   @autoRoute
   @get
@@ -119,6 +121,7 @@ interface LongTermRetentionBackupsOperationGroup {
   /**
    * Lists the long term retention backups for a given server.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.LongTermRetentionBackupsOperationGroup.listByServer and its existing wire contract while ARM resource operation registration is migrated."
   @tag("LongTermRetentionBackups")
   @autoRoute
   @get
@@ -172,6 +175,7 @@ interface LongTermRetentionBackupsOperationGroup {
   /**
    * Lists the long term retention backups for a given location based on resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.LongTermRetentionBackupsOperationGroup.listByResourceGroupLocation and its existing wire contract while ARM resource operation registration is migrated."
   @tag("LongTermRetentionBackups")
   @autoRoute
   @get
@@ -218,6 +222,7 @@ interface LongTermRetentionBackupsOperationGroup {
   /**
    * Lists the long term retention backups for a given server based on resource groups.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.LongTermRetentionBackupsOperationGroup.listByResourceGroupServer and its existing wire contract while ARM resource operation registration is migrated."
   @tag("LongTermRetentionBackups")
   @autoRoute
   @get
@@ -280,6 +285,7 @@ interface LongTermRetentionManagedInstanceBackupsOperationGroup {
   /**
    * Lists the long term retention backups for managed databases in a given location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.LongTermRetentionManagedInstanceBackupsOperationGroup.listByLocation and its existing wire contract while ARM resource operation registration is migrated."
   @tag("LongTermRetentionManagedInstanceBackups")
   @autoRoute
   @get
@@ -330,6 +336,7 @@ interface LongTermRetentionManagedInstanceBackupsOperationGroup {
   /**
    * Lists the long term retention backups for a given managed instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.LongTermRetentionManagedInstanceBackupsOperationGroup.listByInstance and its existing wire contract while ARM resource operation registration is migrated."
   @tag("LongTermRetentionManagedInstanceBackups")
   @autoRoute
   @get
@@ -369,6 +376,7 @@ interface LongTermRetentionManagedInstanceBackupsOperationGroup {
   /**
    * Lists the long term retention backups for managed databases in a given location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.LongTermRetentionManagedInstanceBackupsOperationGroup.listByResourceGroupLocation and its existing wire contract while ARM resource operation registration is migrated."
   @tag("LongTermRetentionManagedInstanceBackups")
   @autoRoute
   @get
@@ -419,6 +427,7 @@ interface LongTermRetentionManagedInstanceBackupsOperationGroup {
   /**
    * Lists the long term retention backups for a given managed instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.LongTermRetentionManagedInstanceBackupsOperationGroup.listByResourceGroupInstance and its existing wire contract while ARM resource operation registration is migrated."
   @tag("LongTermRetentionManagedInstanceBackups")
   @autoRoute
   @get

@@ -21,6 +21,7 @@ interface AllowedConnectionsOperationGroup {
   /**
    * Gets the list of all possible traffic between resources for the subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation SecuritySolutionsAPI.AllowedConnectionsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
@@ -39,6 +40,7 @@ interface DiscoveredSecuritySolutionsOperationGroup {
   /**
    * Gets a list of discovered Security Solutions for the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation SecuritySolutionsAPI.DiscoveredSecuritySolutionsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
@@ -57,6 +59,7 @@ interface ExternalSecuritySolutionsOperationGroup {
   /**
    * Gets a list of external security solutions for the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation SecuritySolutionsAPI.ExternalSecuritySolutionsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
@@ -75,6 +78,7 @@ interface JitNetworkAccessPoliciesOperationGroup {
   /**
    * Policies for protecting resources using Just-in-Time access control.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation SecuritySolutionsAPI.JitNetworkAccessPoliciesOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
@@ -88,6 +92,7 @@ interface JitNetworkAccessPoliciesOperationGroup {
   /**
    * Policies for protecting resources using Just-in-Time access control for the subscription, location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation SecuritySolutionsAPI.JitNetworkAccessPoliciesOperationGroup.listByResourceGroup and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
@@ -106,6 +111,7 @@ interface SecuritySolutionsOperationGroup {
   /**
    * Gets a list of Security Solutions for the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation SecuritySolutionsAPI.SecuritySolutionsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
@@ -123,6 +129,7 @@ interface SecuritySolutionsReferenceDataOperationGroup {
   /**
    * Gets a list of all supported Security Solutions for the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation SecuritySolutionsAPI.SecuritySolutionsReferenceDataOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @autoRoute
@@ -138,6 +145,7 @@ interface SecuritySolutionsReferenceDataOperationGroup {
   /**
    * Gets list of all supported Security Solutions for subscription and location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation SecuritySolutionsAPI.SecuritySolutionsReferenceDataOperationGroup.listByHomeRegion and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @tag("SecuritySolutionsReferenceData")
@@ -164,6 +172,7 @@ interface TopologyOperationGroup {
   /**
    * Gets a list that allows to build a topology view of a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation SecuritySolutionsAPI.TopologyOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list

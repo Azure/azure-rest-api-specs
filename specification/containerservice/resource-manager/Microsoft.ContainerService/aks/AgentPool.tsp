@@ -174,6 +174,7 @@ interface AgentPools {
   /**
    * Gets a list of operations in the specified agent pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ContainerService.AgentPools.listByAgentPool and its existing wire contract while ARM resource operation registration is migrated."
   @list
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/agentPools/{agentPoolName}/operations")

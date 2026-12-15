@@ -16,6 +16,7 @@ interface CdnPeeringPrefixesOperationGroup {
   /**
    * Lists all of the advertised prefixes for the specified peering location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Peering.CdnPeeringPrefixesOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @list
   @get
@@ -62,6 +63,7 @@ interface LegacyPeeringsOperationGroup {
   /**
    * Lists all of the legacy peerings under the given subscription matching the specified kind and location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Peering.LegacyPeeringsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @get
   @list
@@ -145,6 +147,7 @@ interface PeeringLocationsOperationGroup {
   /**
    * Lists all of the available peering locations for the specified kind of peering.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Peering.PeeringLocationsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @get
   @list
@@ -173,6 +176,7 @@ interface PeeringServiceCountriesOperationGroup {
   /**
    * Lists all of the available countries for peering service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Peering.PeeringServiceCountriesOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @get
   @list
@@ -188,6 +192,7 @@ interface PeeringServiceLocationsOperationGroup {
   /**
    * Lists all of the available locations for peering service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Peering.PeeringServiceLocationsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @get
   @list
@@ -210,6 +215,7 @@ interface PeeringServiceProvidersOperationGroup {
   /**
    * Lists all of the available peering service locations for the specified kind of peering.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Peering.PeeringServiceProvidersOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @get
   @list

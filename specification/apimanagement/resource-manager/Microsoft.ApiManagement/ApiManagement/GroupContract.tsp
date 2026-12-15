@@ -286,6 +286,7 @@ interface GroupContracts {
   /**
    * Lists a collection of user entities associated with the group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ApiManagement.GroupContracts.list and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @action("users")
   @list
@@ -352,6 +353,7 @@ interface GroupContracts {
   /**
    * Remove existing user from existing group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped DELETE operation Microsoft.ApiManagement.GroupContracts.groupUserDelete and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -536,6 +538,7 @@ interface WorkspaceGroup {
   /**
    * Lists a collection of user entities associated with the group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ApiManagement.WorkspaceGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @action("users")
   @list
@@ -603,6 +606,7 @@ interface WorkspaceGroup {
   /**
    * Remove existing user from existing group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped DELETE operation Microsoft.ApiManagement.WorkspaceGroup.workspaceGroupUserDelete and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"

@@ -95,6 +95,7 @@ interface BackupWorkloadItems {
    * Provides a pageable list of workload item of a specific container according to the query filter and the pagination
    * parameters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.RecoveryServices.BackupWorkloadItems.list and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @action("items")
   @list

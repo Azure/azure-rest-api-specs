@@ -36,6 +36,7 @@ interface UsagesOperationGroup {
   /**
    * Get usages for the requested subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.CognitiveServices.UsagesOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @get
   @action("usages")
@@ -132,6 +133,7 @@ interface LocationBasedModelCapacitiesOperationGroup {
   /**
    * List Location Based ModelCapacities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.CognitiveServices.LocationBasedModelCapacitiesOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @get
   @action("modelCapacities")
@@ -172,6 +174,7 @@ interface ModelCapacitiesOperationGroup {
   /**
    * List ModelCapacities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.CognitiveServices.ModelCapacitiesOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @get
   @list

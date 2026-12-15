@@ -619,6 +619,7 @@ interface ManagedClusters {
   /**
    * To learn more about private clusters, see: https://docs.microsoft.com/azure/aks/private-clusters
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ContainerService.ManagedClusters.privateLinkResourcesList and its existing wire contract while ARM resource operation registration is migrated."
   @tag("privateLinkResources")
   @get
   @action("privateLinkResources")
@@ -644,6 +645,7 @@ interface ManagedClusters {
   /**
    * Gets a list of operations in the specified managedCluster
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ContainerService.ManagedClusters.operationStatusResultList and its existing wire contract while ARM resource operation registration is migrated."
   @tag("ManagedClusters")
   @list
   @get

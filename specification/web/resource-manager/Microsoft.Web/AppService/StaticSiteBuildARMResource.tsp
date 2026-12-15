@@ -112,6 +112,7 @@ interface StaticSiteBuildARMResources {
   /**
    * Description for Gets the functions of a particular static site build.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.StaticSiteBuildARMResources.listStaticSiteBuildFunctions and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method StaticSites.listStaticSiteBuildFunctions; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the functions of a particular static site build.")
