@@ -82,6 +82,15 @@ namespace Azure.AI.Projects {
 
   @@clientName(JobStatus, "AgentsJobStatus");
 
+  // Qualify the generic remote endpoint names with their external-agent context in .NET.
+  @@clientName(RemoteEndpoint, "ExternalAgentRemoteEndpoint", "csharp");
+  @@clientName(A2ARemoteEndpoint, "A2AExternalAgentRemoteEndpoint", "csharp");
+  @@clientName(
+    RemoteEndpointProtocol,
+    "ExternalAgentRemoteEndpointProtocol",
+    "csharp"
+  );
+
   @@clientName(
     ContainerAppAgentDefinition,
     "ContainerApplicationAgentDefinition",
