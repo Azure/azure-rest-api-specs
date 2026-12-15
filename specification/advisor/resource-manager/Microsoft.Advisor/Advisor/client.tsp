@@ -271,6 +271,16 @@ using Microsoft.Advisor;
   "LastRefreshedOn",
   "csharp"
 );
+@@clientName(
+  RecommendationProperties.postponedUntilDateTime,
+  "PostponementEndsOn",
+  "csharp"
+);
+@@clientName(
+  RecommendationStatePropertiesPayload.postponedUntilDateTime,
+  "PostponementEndsOn",
+  "csharp"
+);
 @@alternateType(
   RecommendationProperties.serviceGroupId,
   Azure.Core.armResourceIdentifier,
