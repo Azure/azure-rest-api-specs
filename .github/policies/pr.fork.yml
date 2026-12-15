@@ -1,0 +1,34 @@
+id: pr.fork
+name: Fork Pull Request Policy
+description: Close newly opened pull requests from forks
+owner:
+resource: repository
+disabled: false
+where:
+configuration:
+  resourceManagementConfiguration:
+    eventResponderTasks:
+      - description: Explain the contribution policy and close fork pull requests
+        if:
+          - payloadType: Pull_Request
+          - isAction:
+              action: Opened
+          - isFromFork
+        then:
+          - addReply:
+              reply: >-
+                Hi @${issueAuthor}, thank you for your interest. This pull request is being closed
+                because this repository does not accept pull requests from forks.
+
+                **Microsoft employees:** Push your changes to a branch in
+                [Azure/azure-rest-api-specs](https://github.com/Azure/azure-rest-api-specs)
+                and open a pull request from that branch. If you do not have write access,
+                follow the [Azure SDK access guide](https://aka.ms/azsdk/access).
+
+                **External contributors:** We cannot accept third-party contributions. Please
+                [file an issue](https://github.com/Azure/azure-rest-api-specs/issues/new/choose)
+                describing the change, and feel free to link your fork for reference.
+          - closePullRequest
+
+onFailure:
+onSuccess:

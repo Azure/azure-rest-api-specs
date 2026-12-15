@@ -140,9 +140,9 @@ Azure membership visibility and effective repository access for the PR author,
 commit authors/committers, and reviewers with an `APPROVED` review. Comments,
 requests for changes, pending reviews and dismissed reviews do not add reviewer
 participants. Authors and commit participants remain included independently.
-The check is non-blocking and does not change merge rules, but the access
-requirements are not optional for the internal workflow. External fork
-contributions remain allowed.
+The check is non-blocking and does not change the
+[pull request policy](../CONTRIBUTING.md#pull-requests), but the access
+requirements are not optional for the internal workflow.
 
 The comment starts with a highlighted warning about the risk to PR approvals and
 pipeline runs, then groups findings by affected user and separates access issues
