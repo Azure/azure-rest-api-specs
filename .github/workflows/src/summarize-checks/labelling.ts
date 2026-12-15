@@ -1,4 +1,5 @@
-import type { Core } from "../github.ts";
+import type { Core } from "@azure-tools/github-core/github";
+import { sdkLabels } from "@azure-tools/specs-shared/sdk-types";
 /*
     This file covers two areas of enforcement:
     1. It calculates what set of label rules has been violated by the current PR, for the purposes of updating next steps to merge.
@@ -22,6 +23,10 @@ import {
   TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
   TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
 } from "../label.ts";
+import {
+  TYPESPEC_SUPPRESSIONS_APPROVERS_POLICY_URL,
+  TYPESPEC_SUPPRESSIONS_REVIEW_GUIDANCE,
+} from "../typespec-suppressions/review-guidance.ts";
 import { brchTsg, diagramTsg, notReadyForArmReviewReason, wrapInArmReviewMessage } from "./tsgs.ts";
 
 // #region typedefs
@@ -308,73 +313,6 @@ export class Label {
 
 // #endregion typedefs
 // #region constants
-export const sdkLabels = {
-  "azure-cli-extensions": {
-    breakingChange: undefined,
-    breakingChangeApproved: undefined,
-    breakingChangeSuppression: undefined,
-    breakingChangeSuppressionApproved: undefined,
-    deprecatedBreakingChange: undefined,
-    deprecatedBreakingChangeApproved: undefined,
-  },
-  "azure-resource-manager-schemas": {
-    breakingChange: undefined,
-    breakingChangeApproved: undefined,
-    breakingChangeSuppression: undefined,
-    breakingChangeSuppressionApproved: undefined,
-    deprecatedBreakingChange: undefined,
-    deprecatedBreakingChangeApproved: undefined,
-  },
-  "azure-sdk-for-go": {
-    breakingChange: "BreakingChange-Go-Sdk",
-    breakingChangeApproved: "BreakingChange-Go-Sdk-Approved",
-    breakingChangeSuppression: "BreakingChange-Go-Sdk-Suppression",
-    breakingChangeSuppressionApproved: "BreakingChange-Go-Sdk-Suppression-Approved",
-    deprecatedBreakingChange: "CI-BreakingChange-Go",
-    deprecatedBreakingChangeApproved: "Approved-SdkBreakingChange-Go",
-  },
-  "azure-sdk-for-java": {
-    breakingChange: "BreakingChange-Java-Sdk",
-    breakingChangeApproved: "BreakingChange-Java-Sdk-Approved",
-    breakingChangeSuppression: "BreakingChange-Java-Sdk-Suppression",
-    breakingChangeSuppressionApproved: "BreakingChange-Java-Sdk-Suppression-Approved",
-    deprecatedBreakingChange: "CI-BreakingChange-Java",
-    deprecatedBreakingChangeApproved: "Approved-SdkBreakingChange-Java",
-  },
-  "azure-sdk-for-js": {
-    breakingChange: "BreakingChange-JavaScript-Sdk",
-    breakingChangeApproved: "BreakingChange-JavaScript-Sdk-Approved",
-    breakingChangeSuppression: "BreakingChange-JavaScript-Sdk-Suppression",
-    breakingChangeSuppressionApproved: "BreakingChange-JavaScript-Sdk-Suppression-Approved",
-    deprecatedBreakingChange: "CI-BreakingChange-JavaScript",
-    deprecatedBreakingChangeApproved: "Approved-SdkBreakingChange-JavaScript",
-  },
-  "azure-sdk-for-net": {
-    breakingChange: undefined,
-    breakingChangeApproved: undefined,
-    breakingChangeSuppression: undefined,
-    breakingChangeSuppressionApproved: undefined,
-    deprecatedBreakingChange: undefined,
-    deprecatedBreakingChangeApproved: undefined,
-  },
-  "azure-sdk-for-python": {
-    breakingChange: "BreakingChange-Python-Sdk",
-    breakingChangeApproved: "BreakingChange-Python-Sdk-Approved",
-    breakingChangeSuppression: "BreakingChange-Python-Sdk-Suppression",
-    breakingChangeSuppressionApproved: "BreakingChange-Python-Sdk-Suppression-Approved",
-    deprecatedBreakingChange: "CI-BreakingChange-Python",
-    deprecatedBreakingChangeApproved: "Approved-SdkBreakingChange-Python",
-  },
-  "azure-sdk-for-trenton": {
-    breakingChange: undefined,
-    breakingChangeApproved: undefined,
-    breakingChangeSuppression: undefined,
-    breakingChangeSuppressionApproved: undefined,
-    deprecatedBreakingChange: undefined,
-    deprecatedBreakingChangeApproved: undefined,
-  },
-};
-
 // todo: pull values from eng/tools/openapi-diff-runner/src/types/breaking-change.ts
 export const breakingChangesCheckType: Record<
   BreakingChangesCheckType,
@@ -1245,7 +1183,7 @@ const rulesPri1Namespace: RequiredLabelRule[] = [
 const rulesPri1TypeSpecSuppressions = [
   // When typespec-suppressions-review-required is present, require typespec-suppressions-approved before
   // merge. Mirrors the package-name-review-required/package-name-approved pattern in
-  // rulesPri1Namespace above: the "TypeSpec Suppressions - Set Status" workflow applies the
+  // rulesPri1Namespace above: the "Summarize Checks" workflow applies the
   // typespec-suppressions-review-required prerequisite label whenever the analyzer (in checked-only
   // mode, via check-rules.json) reports a new or changed suppression requiring review, and removes
   // it once no checked suppressions remain. See .github/workflows/src/typespec-suppressions/.
@@ -1255,7 +1193,7 @@ const rulesPri1TypeSpecSuppressions = [
     anyRequiredLabels: [TYPESPEC_SUPPRESSIONS_APPROVED_LABEL],
     name: "TypeSpec suppressions",
     awaitingReview: true,
-    nextStep: "Request approval for the suppressions listed in the TypeSpec review comment.",
+    nextStep: `${TYPESPEC_SUPPRESSIONS_REVIEW_GUIDANCE} The reviewer can apply the approval label if every justification is acceptable.`,
     troubleshootingGuide: renderMarkdownDoc([
       `This PR introduced or changed TypeSpec suppressions that require review.`,
       paragraph(
@@ -1263,8 +1201,9 @@ const rulesPri1TypeSpecSuppressions = [
         `of suppressions, their justifications, and source locations.`,
       ),
       paragraph(
-        `Reviewers: apply the ${labelBadge(TYPESPEC_SUPPRESSIONS_APPROVED_LABEL)} label after`,
-        `confirming every justification is acceptable.`,
+        `The reviewer can apply the ${labelBadge(TYPESPEC_SUPPRESSIONS_APPROVED_LABEL)} label after`,
+        `confirming every justification is acceptable. See the`,
+        `${link("protected-label policy", TYPESPEC_SUPPRESSIONS_APPROVERS_POLICY_URL)} for all authorized teams and users.`,
       ),
     ]),
   },

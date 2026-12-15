@@ -38,6 +38,7 @@ interface NetworkSecurityPerimeterConfigurations {
   /**
    * Return a NetworkSecurityPerimeterConfigurations resourceAssociationName
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getResourceAssociationName is ArmResourceRead<
     NetworkSecurityPerimeterConfiguration,
     Error = ErrorResponse
@@ -46,6 +47,7 @@ interface NetworkSecurityPerimeterConfigurations {
   /**
    * Gets list of current NetworkSecurityPerimeterConfiguration for Namespace
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
     NetworkSecurityPerimeterConfiguration,
     Response = ArmResponse<NetworkSecurityPerimeterConfigurationList>,
@@ -55,6 +57,7 @@ interface NetworkSecurityPerimeterConfigurations {
   /**
    * Refreshes any information about the association.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "Existing long-running operation does not use the standard location header pattern as defined in the original OpenAPI specification."
   @post
   @action("reconcile")

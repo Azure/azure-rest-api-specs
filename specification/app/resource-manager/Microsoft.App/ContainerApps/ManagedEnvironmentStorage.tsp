@@ -30,6 +30,7 @@ interface ManagedEnvironmentsStorages {
   /**
    * Get storage for a managedEnvironment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get storage for a managedEnvironment.")
   get is ArmResourceRead<
     ManagedEnvironmentStorage,
@@ -39,6 +40,7 @@ interface ManagedEnvironmentsStorages {
   /**
    * Create or update storage for a managedEnvironment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Create or update storage for a managedEnvironment.")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     ManagedEnvironmentStorage,
@@ -48,6 +50,7 @@ interface ManagedEnvironmentsStorages {
   /**
    * Delete storage for a managedEnvironment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Delete storage for a managedEnvironment.")
   delete is ArmResourceDeleteSync<
     ManagedEnvironmentStorage,
@@ -57,6 +60,7 @@ interface ManagedEnvironmentsStorages {
   /**
    * Get all storages for a managedEnvironment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all storages for a managedEnvironment.")
   list is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
     ManagedEnvironmentStorage,

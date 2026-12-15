@@ -34,6 +34,7 @@ interface AlertIncidents {
   /**
    * Get the specified alert incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is Extension.Read<
     Extension.ScopeParameter,
     AlertIncident,
@@ -43,6 +44,7 @@ interface AlertIncidents {
   /**
    * Gets alert incidents for a resource scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listForScope is Extension.ListByTarget<
     Extension.ScopeParameter,
     AlertIncident,
@@ -52,6 +54,7 @@ interface AlertIncidents {
   /**
    * Remediate an alert incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   remediate is Extension.ActionSync<
     Extension.ScopeParameter,
     AlertIncident,

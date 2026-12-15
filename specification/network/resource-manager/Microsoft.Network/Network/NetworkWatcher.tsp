@@ -69,6 +69,7 @@ interface NetworkWatchers {
   /**
    * Gets the specified network watcher by resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("NetworkWatchers")
   @autoRoute
   get is ArmResourceRead<NetworkWatcher, Error = ErrorResponse>;
@@ -76,6 +77,7 @@ interface NetworkWatchers {
   /**
    * Creates or updates a network watcher in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("NetworkWatchers")
   @autoRoute
   createOrUpdate is ArmResourceCreateOrReplaceSync<
@@ -86,6 +88,7 @@ interface NetworkWatchers {
   /**
    * Updates a network watcher tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("NetworkWatchers")
   @autoRoute
   @patch(#{ implicitOptionality: false })
@@ -98,6 +101,7 @@ interface NetworkWatchers {
   /**
    * Deletes the specified network watcher resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("NetworkWatchers")
   @autoRoute
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -108,6 +112,7 @@ interface NetworkWatchers {
   /**
    * Gets all network watchers by resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("NetworkWatchers")
   @autoRoute
   list is ArmResourceListByParent<
@@ -119,6 +124,7 @@ interface NetworkWatchers {
   /**
    * Gets all network watchers by subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("NetworkWatchers")
   @autoRoute
   listAll is ArmListBySubscriptionWithResourceName<
@@ -131,6 +137,7 @@ interface NetworkWatchers {
   /**
    * Gets the current network topology by resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("NetworkWatchers")
   @autoRoute
   @action("topology")
@@ -144,6 +151,7 @@ interface NetworkWatchers {
   /**
    * Verify IP flow from the specified VM to a location given the currently configured NSG rules.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("NetworkWatchers")
@@ -165,6 +173,7 @@ interface NetworkWatchers {
   /**
    * Gets the next hop from the specified VM.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("NetworkWatchers")
   @autoRoute
@@ -185,6 +194,7 @@ interface NetworkWatchers {
   /**
    * Gets the configured and effective security group rules on the specified VM.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("NetworkWatchers")
@@ -206,6 +216,7 @@ interface NetworkWatchers {
   /**
    * Initiate troubleshooting on a specified resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("NetworkWatchers")
   @autoRoute
@@ -226,6 +237,7 @@ interface NetworkWatchers {
   /**
    * Get the last completed troubleshooting result on a specified resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("NetworkWatchers")
   @autoRoute
@@ -246,6 +258,7 @@ interface NetworkWatchers {
   /**
    * Configures flow log and traffic analytics (optional) on a specified resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("NetworkWatchers")
   @tag("TrafficAnalytics")
@@ -267,6 +280,7 @@ interface NetworkWatchers {
   /**
    * Queries status of flow log and traffic analytics (optional) on a specified resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("NetworkWatchers")
   @tag("TrafficAnalytics")
@@ -288,6 +302,7 @@ interface NetworkWatchers {
   /**
    * Verifies the possibility of establishing a direct TCP connection from a virtual machine to a given endpoint including another VM or an arbitrary remote server.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("NetworkWatchers")
   @autoRoute
@@ -308,6 +323,7 @@ interface NetworkWatchers {
   /**
    * NOTE: This feature is currently in preview and still being tested for stability. Gets the relative latency score for internet service providers from a specified location to Azure regions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("NetworkWatchers")
   @autoRoute
@@ -328,6 +344,7 @@ interface NetworkWatchers {
   /**
    * NOTE: This feature is currently in preview and still being tested for stability. Lists all available internet service providers for a specified Azure region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("NetworkWatchers")
   @autoRoute
@@ -348,6 +365,7 @@ interface NetworkWatchers {
   /**
    * Gets Network Configuration Diagnostic data to help customers understand and debug network behavior. It provides detailed information on what security rules were applied to a specified traffic flow and the result of evaluating these rules. Customers must provide details of a flow like source, destination, protocol, etc. The API returns whether traffic was allowed or denied, the rules evaluated for the specified flow and the evaluation results.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("NetworkWatchers")
   @autoRoute
@@ -368,6 +386,7 @@ interface NetworkWatchers {
   /**
    * Create and start a packet capture on the specified VM.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("PacketCaptures")
   @Azure.Core.useFinalStateVia("azure-async-operation")
@@ -388,6 +407,7 @@ interface NetworkWatchers {
   /**
    * Gets a packet capture session by name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("PacketCaptures")
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkWatchers/{networkWatcherName}/packetCaptures/{packetCaptureName}")
@@ -401,6 +421,7 @@ interface NetworkWatchers {
   /**
    * Deletes the specified packet capture session.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("PacketCaptures")
   @delete
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkWatchers/{networkWatcherName}/packetCaptures/{packetCaptureName}")
@@ -415,6 +436,7 @@ interface NetworkWatchers {
   /**
    * Stops a specified packet capture session.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("PacketCaptures")
   @action("stop")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkWatchers/{networkWatcherName}/packetCaptures/{packetCaptureName}/stop")
@@ -434,6 +456,7 @@ interface NetworkWatchers {
   /**
    * Query the status of a running packet capture session.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("PacketCaptures")
   @action("queryStatus")
@@ -455,6 +478,7 @@ interface NetworkWatchers {
   /**
    * Lists all packet capture sessions within the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("PacketCaptures")
   @list
   @get
@@ -469,6 +493,7 @@ interface NetworkWatchers {
   /**
    * Creates or updates a connection analyzer in the specified network watcher.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @added(Versions.v2025_09_01)
   @tag("ConnectionAnalyzers")
   @Azure.Core.useFinalStateVia("azure-async-operation")
@@ -491,6 +516,7 @@ interface NetworkWatchers {
   /**
    * Gets the specified connection analyzer by name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @added(Versions.v2025_09_01)
   @tag("ConnectionAnalyzers")
   @get
@@ -505,6 +531,7 @@ interface NetworkWatchers {
   /**
    * Deletes the specified connection analyzer.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @added(Versions.v2025_09_01)
   @tag("ConnectionAnalyzers")
   @delete
@@ -520,6 +547,7 @@ interface NetworkWatchers {
   /**
    * Updates the tags of the specified connection analyzer.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @added(Versions.v2025_09_01)
   @tag("ConnectionAnalyzers")
   @patch(#{ implicitOptionality: false })
@@ -534,6 +562,7 @@ interface NetworkWatchers {
   /**
    * Lists all connection analyzers in the specified network watcher.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @added(Versions.v2025_09_01)
   @tag("ConnectionAnalyzers")
   @list
@@ -553,6 +582,7 @@ interface NetworkWatchers {
   /**
    * Queries the specified connection analyzer for diagnostic results.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @added(Versions.v2025_09_01)
   @tag("ConnectionAnalyzers")
   @Azure.Core.useFinalStateVia("azure-async-operation")
