@@ -255,6 +255,7 @@ interface NetworkInterfacesOperationGroup {
   /**
    * Gets all network interfaces in a cloud service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method NetworkInterfaces.listCloudServiceNetworkInterfaces; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkInterfaces")
@@ -275,6 +276,7 @@ interface PublicIPAddressesOperationGroup {
   /**
    * Gets information about all public IP addresses on a cloud service level.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method PublicIPAddresses.listCloudServicePublicIPAddresses; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"

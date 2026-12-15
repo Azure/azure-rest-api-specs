@@ -30,6 +30,7 @@ using TypeSpec.Versioning;
 @service(#{ title: "MonitorManagementClient" })
 @versioned(Versions)
 // FIXME: Common type version v2 is not supported for now. Set to v3.
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
 @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
 namespace AlertRulesIncidentsApi;
 
