@@ -296,6 +296,14 @@ namespace Microsoft.Compute;
 );
 // Keep storage and disk models local to preserve extensible caching values.
 @@alternateType(
+  DiskControllerTypes,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.DiskControllerType",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
   DiskCreateOptionTypes,
   {
     identity: "Azure.ResourceManager.Compute.Models.DiskCreateOptionType",
@@ -304,9 +312,81 @@ namespace Microsoft.Compute;
   "csharp"
 );
 @@alternateType(
+  DiskDeleteOptionTypes,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.DiskDeleteOptionType",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  DiskDetachOptionTypes,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.DiskDetachOptionType",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  OperatingSystemTypes,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.OperatingSystemType",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  SecurityEncryptionTypes,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.SecurityEncryptionType",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  DiffDiskOptions,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.DiffDiskOption",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  DiffDiskPlacement,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.DiffDiskPlacement",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
   StorageAccountTypes,
   {
     identity: "Azure.ResourceManager.Compute.Models.StorageAccountType",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  EvictionPolicy,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineEvictionPolicyType",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  NetworkInterfaceReference,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineNetworkInterfaceReference",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  VMDiskSecurityProfile,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineDiskSecurityProfile",
     package: "Azure.ResourceManager.Compute",
   },
   "csharp"
@@ -365,6 +445,14 @@ namespace Microsoft.Compute;
   TerminateNotificationProfile,
   {
     identity: "Azure.ResourceManager.Compute.Models.TerminateNotificationProfile",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  ScheduledEventsProfile,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.ComputeScheduledEventsProfile",
     package: "Azure.ResourceManager.Compute",
   },
   "csharp"
@@ -569,7 +657,6 @@ model WritableNetworkSubResourceReference is SubResource;
   "csharp"
 );
 @@clientName(DiffDiskSettings, "BulkActionsDiffDiskSettings", "csharp");
-@@clientName(DiffDiskPlacement, "BulkActionsDiffDiskPlacement", "csharp");
 @@clientName(VirtualHardDisk, "BulkActionsVirtualHardDisk", "csharp");
 @@clientName(
   AdditionalCapabilities,
@@ -658,8 +745,6 @@ model WritableNetworkSubResourceReference is SubResource;
   "ScheduledActionsSchedulePatch",
   "csharp"
 );
-// SUFFIX004: "Options" is reserved for ClientOptions subclasses.
-@@clientName(DiffDiskOptions, "BulkActionsDiffDiskOption", "csharp");
 // ACRONYM002: fix "Bulkaction" casing to match the "BulkAction*" prefix used package-wide.
 @@clientName(BulkactionVMExtension, "BulkActionVMExtension", "csharp");
 // ACRONYM001: 2-letter acronym "Vm" must be uppercase "VM".
@@ -741,11 +826,6 @@ model WritableNetworkSubResourceReference is SubResource;
 @@clientName(
   DataDisk.writeAcceleratorEnabled,
   "IsWriteAcceleratorEnabled",
-  "csharp"
-);
-@@clientName(
-  NetworkInterfaceReferenceProperties.primary,
-  "IsPrimary",
   "csharp"
 );
 @@clientName(
@@ -839,38 +919,10 @@ model WritableNetworkSubResourceReference is SubResource;
 );
 
 @@clientName(CachingTypes, "BulkActionsCachingType", "csharp");
-@@clientName(DiskControllerTypes, "BulkActionsDiskControllerType", "csharp");
-@@clientName(
-  DiskDeleteOptionTypes,
-  "BulkActionsDiskDeleteOptionType",
-  "csharp"
-);
-@@clientName(
-  DiskDetachOptionTypes,
-  "BulkActionsDiskDetachOptionType",
-  "csharp"
-);
 @@clientName(DomainNameLabelScopeTypes, "DomainNameLabelScopeType", "csharp");
-@@clientName(OperatingSystemTypes, "BulkActionsOperatingSystemType", "csharp");
 @@clientName(ProtocolTypes, "BulkActionsWinRMListenerProtocolType", "csharp");
-@@clientName(
-  SecurityEncryptionTypes,
-  "BulkActionsSecurityEncryptionType",
-  "csharp"
-);
 @@clientName(SecurityTypes, "BulkActionsSecurityType", "csharp");
 @@clientName(SettingNames, "BulkActionsSettingName", "csharp");
-
-@@clientName(
-  DiskControllerTypes.SCSI,
-  Azure.ClientGenerator.Core.exact("Scsi"),
-  "csharp"
-);
-@@clientName(
-  SecurityEncryptionTypes.NonPersistedTPM,
-  Azure.ClientGenerator.Core.exact("NonPersistedTpm"),
-  "csharp"
-);
 
 @@clientName(
   BulkCreate.virtualMachinesGetOperationStatus,
