@@ -16,6 +16,27 @@ using Microsoft.ManagedOps;
   "ManagedOpsChangeTrackingInformation",
   "csharp"
 );
+@@clientName(
+  UpdateManagerInformation,
+  "ManagedOpsUpdateManagerInformation",
+  "csharp"
+);
+@@clientName(
+  GuestConfigurationInformation,
+  "ManagedOpsGuestConfigurationInformation",
+  "csharp"
+);
+@@clientName(
+  DefenderForServersInformation,
+  "ManagedOpsDefenderForServersInformation",
+  "csharp"
+);
+@@clientName(
+  DefenderCspmInformation,
+  "ManagedOpsDefenderCspmInformation",
+  "csharp"
+);
+@@clientName(ErrorDetails, "ManagedOpsErrorDetails", "csharp");
 @@clientName(EnablementState, "ManagedOpsEnablementStatus", "csharp");
 @@clientName(ProvisioningState, "ManagedOpsProvisioningState", "csharp");
 @@clientName(ServiceInformation, "ManagedOpsServiceInformation", "csharp");

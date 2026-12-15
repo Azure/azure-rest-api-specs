@@ -1,30 +1,34 @@
-import type { Core, GitHub, WorkflowRuns } from "../github.ts";
-/*
-  Rendering for the dedicated "TypeSpec Suppressions Review" pull request comment.
-
-  This module owns everything related to surfacing TypeSpec suppressions in a
-  standalone sticky PR comment: downloading the analyzer report artifact produced
-  by the "TypeSpec Suppressions - Analyze Code" workflow (located by head_sha, so
-  the comment can also be refreshed on label events) and rendering it into an HTML
-  block suitable for its own comment.
-
-  It is consumed by post-results.js, which resolves PR context, reads the current
-  labels for approval state, and posts/updates the comment. summarize-checks.js no
-  longer embeds this content; it surfaces the check via CHECK_METADATA and the
-  required "TypeSpec Suppressions" commit status instead.
-*/
-
-import { execFile } from "../../../shared/src/exec.ts";
-import { PER_PAGE_MAX } from "../../../shared/src/github.ts";
-import { byDate, invert } from "../../../shared/src/sort.ts";
-import { TYPESPEC_SUPPRESSIONS_APPROVED_LABEL } from "../label.ts";
-
 import { createHash } from "node:crypto";
-import fs from "node:fs/promises";
-import os from "node:os";
-import path from "node:path";
+import {
+  readResponseBytesWithLimit,
+  type RunArtifactMetadata,
+} from "@azure-tools/github-core/artifacts";
+import {
+  commentOrUpdate,
+  parseExistingComments,
+  type IssueCommentsCache,
+} from "@azure-tools/github-core/comment";
+import type { Core, GitHub, WorkflowRuns } from "@azure-tools/github-core/github";
+import { removeLabelIfPresent } from "@azure-tools/github-core/label";
+import { CheckConclusion, CheckStatus } from "../../../shared/src/github.ts";
+import {
+  TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+  TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
+} from "../label.ts";
+import { findLatestWorkflowRun, matchesWorkflowName } from "../set-status.ts";
+import {
+  TYPESPEC_SUPPRESSIONS_APPROVERS_POLICY_URL,
+  TYPESPEC_SUPPRESSIONS_REVIEW_GUIDANCE,
+} from "./review-guidance.ts";
 
-export type WorkflowRunInfo = WorkflowRuns[0];
+/*
+  Rendering, bounded report loading, and trusted stale-approval invalidation
+  for the dedicated "TypeSpec Suppressions Review" pull request comment.
+
+  Reconciled directly inside Summarize Checks so sticky comments, review
+  labels, and commit statuses share one PR snapshot, comments cache, and
+  workflow-run inventory.
+*/
 
 export type TypeSpecRuleMetadata = {
   packageName?: string;
@@ -71,99 +75,185 @@ export type TypeSpecSuppressionsReport = {
   checkedSuppressions?: TypeSpecCheckedSuppressions;
 };
 
-export type TypeSpecSuppressionsCommentResult = {
-  body: string | undefined;
-  requiresApproval: boolean;
-  report: TypeSpecSuppressionsReport;
-  run: WorkflowRunInfo;
-  runUrl: string;
-};
-
 export const TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME = "TypeSpec Suppressions - Analyze Code";
-export const TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME = "typespec-suppressions-report";
+export const TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME = "typespec-suppressions-report.json";
 export const TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER = "TypeSpecSuppressionsReview";
 export const TYPESPEC_SUPPRESSIONS_SECTION_TITLE = "TypeSpec suppressions requiring review";
+export const TYPESPEC_SUPPRESSIONS_RESOLVED_COMMENT_BODY = `## ${TYPESPEC_SUPPRESSIONS_SECTION_TITLE}\n\n✅ No TypeSpec suppressions require review for the latest commit.`;
+export const MAX_SUPPRESSIONS_REPORT_JSON_BYTES = 16 * 1024 * 1024;
+const GITHUB_ACTIONS_BOT_LOGIN = "github-actions[bot]";
 // GitHub caps comment bodies at ~65k characters, so only render a handful of suppressions
 // inline per table (new and changed) and link to the analysis log for the full list.
 const MAX_SUPPRESSIONS_SHOWN = 5;
 
+const SUPPRESSIONS_STATE_MARKER_REGEX =
+  /\n<!-- typespec-suppressions-state: run=(\d+);(?:attempt=(\d+);)?digest=([0-9a-f]{64});approved=(true|false);resolved=(true|false) -->\n<!-- TypeSpecSuppressionsReview -->\s*$/;
+
+export type TypeSpecSuppressionsCommentState = {
+  runId: number;
+  attempt: number;
+  digest: string;
+  approved: boolean;
+  resolved: boolean;
+};
+
+export function formatSuppressionsStateMetadata(state: TypeSpecSuppressionsCommentState): string {
+  return `<!-- typespec-suppressions-state: run=${state.runId};attempt=${state.attempt};digest=${state.digest};approved=${state.approved};resolved=${state.resolved} -->`;
+}
+
+export function parseSuppressionsStateMetadata(
+  commentBody: string | undefined,
+): TypeSpecSuppressionsCommentState | undefined {
+  if (!commentBody) {
+    return undefined;
+  }
+  const match = SUPPRESSIONS_STATE_MARKER_REGEX.exec(commentBody);
+  if (!match) {
+    return undefined;
+  }
+  const runId = Number(match[1]);
+  const attempt = match[2] ? Number(match[2]) : 1;
+  if (
+    !Number.isSafeInteger(runId) ||
+    runId <= 0 ||
+    !Number.isSafeInteger(attempt) ||
+    attempt <= 0
+  ) {
+    return undefined;
+  }
+  return {
+    runId,
+    attempt,
+    digest: match[3],
+    approved: match[4] === "true",
+    resolved: match[5] === "true",
+  };
+}
+
+function parseTimestampMs(timestamp: string | null | undefined): number | undefined {
+  if (!timestamp) {
+    return undefined;
+  }
+  const parsed = Date.parse(timestamp);
+  return Number.isNaN(parsed) ? undefined : parsed;
+}
+
+function pickLatestArtifact(
+  artifacts: ReadonlyArray<RunArtifactMetadata>,
+  name: string,
+  minCreatedAtMs?: number,
+): RunArtifactMetadata | undefined {
+  return artifacts
+    .filter((item) => {
+      if (item.name !== name || item.expired) {
+        return false;
+      }
+      if (minCreatedAtMs !== undefined) {
+        const createdAtMs = parseTimestampMs(item.created_at);
+        if (createdAtMs === undefined || createdAtMs < minCreatedAtMs) {
+          return false;
+        }
+      }
+      return true;
+    })
+    .sort((left, right) => {
+      const dateDiff =
+        (parseTimestampMs(right.updated_at ?? right.created_at) ?? 0) -
+        (parseTimestampMs(left.updated_at ?? left.created_at) ?? 0);
+      return dateDiff !== 0 ? dateDiff : (right.id ?? 0) - (left.id ?? 0);
+    })[0];
+}
+
+function parseSuppressionsReport(rawJson: string): TypeSpecSuppressionsReport {
+  const parsed: unknown = JSON.parse(rawJson);
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("TypeSpec suppressions report must be a JSON object");
+  }
+  const report = parsed as TypeSpecSuppressionsReport;
+  if (
+    typeof report.checkedSuppressions?.requiresApproval !== "boolean" &&
+    typeof report.requiresApproval !== "boolean"
+  ) {
+    throw new Error(
+      "TypeSpec suppressions report must include a boolean requiresApproval decision",
+    );
+  }
+  return report;
+}
+
 /**
- * Downloads a text artifact for a given workflow run.
+ * Downloads and parses the bounded raw JSON TypeSpec suppressions report artifact
+ * (`archive: false`) for a workflow run.
+ * Returns `undefined` when no non-expired report artifact exists on the run.
  */
-export async function downloadArtifactText(
+export async function downloadSuppressionsReport(
   github: GitHub,
   core: Core,
   owner: string,
   repo: string,
   runId: number,
-  artifactName: string,
-): Promise<string> {
-  const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
-    owner,
-    repo,
-    run_id: runId,
-    name: artifactName,
-    per_page: PER_PAGE_MAX,
-  });
+  listRunArtifacts: (runId: number) => Promise<ReadonlyArray<RunArtifactMetadata>>,
+  options?: { minCreatedAtMs?: number },
+): Promise<TypeSpecSuppressionsReport | undefined> {
+  const artifacts = await listRunArtifacts(runId);
 
-  const artifact = artifacts.sort(invert(byDate((item) => item.updated_at || "1970")))[0];
-  if (!artifact) {
-    throw new Error(`Unable to find ${artifactName} artifact for run ID: ${runId}.`);
+  const artifact = pickLatestArtifact(
+    artifacts,
+    TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME,
+    options?.minCreatedAtMs,
+  );
+
+  if (!artifact?.id) {
+    return undefined;
+  }
+
+  if (
+    typeof artifact.size_in_bytes === "number" &&
+    artifact.size_in_bytes > MAX_SUPPRESSIONS_REPORT_JSON_BYTES
+  ) {
+    throw new Error(
+      `Artifact '${artifact.name}' (${artifact.size_in_bytes} bytes) exceeds maximum size of ${MAX_SUPPRESSIONS_REPORT_JSON_BYTES} bytes`,
+    );
   }
 
   const download = await github.rest.actions.downloadArtifact({
     owner,
     repo,
     artifact_id: artifact.id,
+    // The REST API uses "zip" as archive_format even for single-file (archive: false) artifacts.
     archive_format: "zip",
+    request: { parseSuccessResponseBody: false },
   });
 
-  core.info(`Successfully downloaded ${artifactName} artifact ID: ${artifact.id}`);
+  let payloadBytes: Uint8Array;
+  if (download.data instanceof Uint8Array) {
+    if (download.data.byteLength > MAX_SUPPRESSIONS_REPORT_JSON_BYTES) {
+      throw new Error(
+        `Artifact '${artifact.name}' (${download.data.byteLength} bytes) exceeds maximum size of ${MAX_SUPPRESSIONS_REPORT_JSON_BYTES} bytes`,
+      );
+    }
+    payloadBytes = download.data;
+  } else if (download.data instanceof ArrayBuffer) {
+    if (download.data.byteLength > MAX_SUPPRESSIONS_REPORT_JSON_BYTES) {
+      throw new Error(
+        `Artifact '${artifact.name}' (${download.data.byteLength} bytes) exceeds maximum size of ${MAX_SUPPRESSIONS_REPORT_JSON_BYTES} bytes`,
+      );
+    }
+    payloadBytes = new Uint8Array(download.data);
+  } else if (download.data instanceof ReadableStream) {
+    payloadBytes = await readResponseBytesWithLimit(
+      new Response(download.data),
+      MAX_SUPPRESSIONS_REPORT_JSON_BYTES,
+    );
+  } else {
+    throw new Error(`Unexpected download payload for artifact ID: ${artifact.id}`);
+  }
 
-  const tmpZip = path.join(
-    process.env.RUNNER_TEMP || os.tmpdir(),
-    `${artifactName.replace(/[^A-Za-z0-9_.-]/g, "-")}-${runId}.zip`,
+  core.info(
+    `Downloaded ${artifact.name} artifact ID: ${artifact.id} (${payloadBytes.byteLength} bytes)`,
   );
-  const arrayBuffer = download.data as ArrayBuffer;
-  const zipBuffer = Buffer.from(new Uint8Array(arrayBuffer));
-  await fs.writeFile(tmpZip, zipBuffer);
 
-  try {
-    const { stdout } = await execFile("unzip", ["-p", tmpZip]);
-    return stdout;
-  } finally {
-    await fs.unlink(tmpZip);
-  }
-}
-
-export async function getLatestTypeSpecSuppressionsWorkflowRun(
-  github: GitHub,
-  core: Core,
-  owner: string,
-  repo: string,
-  head_sha: string,
-): Promise<WorkflowRunInfo | undefined> {
-  const workflowRuns = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
-    owner,
-    repo,
-    event: "pull_request",
-    head_sha,
-    per_page: PER_PAGE_MAX,
-  });
-
-  const targetRuns = workflowRuns
-    .filter(
-      (workflowRun) =>
-        workflowRun.name === TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME ||
-        workflowRun.name === `[TEST-IGNORE] ${TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME}`,
-    )
-    .sort(invert(byDate((workflowRun) => workflowRun.updated_at)));
-
-  const run = targetRuns[0];
-  if (run) {
-    core.info(`Using TypeSpec suppressions workflow run ${run.id}.`);
-  }
-  return run;
+  return parseSuppressionsReport(new TextDecoder("utf-8", { fatal: true }).decode(payloadBytes));
 }
 
 function escapeHtml(value: string): string {
@@ -244,10 +334,25 @@ export function getSuppressionApprovalFingerprint(report: TypeSpecSuppressionsRe
   });
 }
 
+export function getSuppressionApprovalDigest(report: TypeSpecSuppressionsReport): string {
+  return createHash("sha256").update(getSuppressionApprovalFingerprint(report)).digest("hex");
+}
+
+function getSafeHttpUrl(url: string | undefined): string | undefined {
+  if (!url || !URL.canParse(url)) {
+    return undefined;
+  }
+  const parsed = new URL(url);
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+    return undefined;
+  }
+  return parsed.href;
+}
+
 function renderRuleLabel(suppression: TypeSpecSuppressionRecord): string {
   const label = `<code>${escapeHtml(suppression.ruleName)}</code>`;
-  const documentationUrl = suppression.ruleMetadata?.documentationUrl;
-  return documentationUrl ? `<a href="${documentationUrl}">${label}</a>` : label;
+  const documentationUrl = getSafeHttpUrl(suppression.ruleMetadata?.documentationUrl);
+  return documentationUrl ? `<a href="${escapeHtml(documentationUrl)}">${label}</a>` : label;
 }
 
 function renderSourceLink(
@@ -348,13 +453,20 @@ export function renderSuppressionsCommentBody(
   const totalCount = newSuppressions.length + changedSuppressions.length;
 
   const summaryParts = [approvalState, pluralize(totalCount, "suppression")];
+  const approvalGuidance = isApproved
+    ? `The <code>${TYPESPEC_SUPPRESSIONS_APPROVED_LABEL}</code> label has been applied.`
+    : `${TYPESPEC_SUPPRESSIONS_REVIEW_GUIDANCE} The reviewer can apply <code>${TYPESPEC_SUPPRESSIONS_APPROVED_LABEL}</code> only if every suppression has a compelling justification and no reasonable alternative.`;
 
   const sectionLines = [
     `## ${TYPESPEC_SUPPRESSIONS_SECTION_TITLE}`,
     "",
     `**Status:** ${summaryParts.join(" — ")}`,
     "",
-    `This PR adds or updates the TypeSpec suppressions listed below. <strong>Suppressions are strongly discouraged</strong> — they bypass linter rules that protect API quality and consistency. Authors should avoid adding new suppressions and prefer fixing the underlying issue; reviewers should approve only when there is a clear, compelling justification and no reasonable alternative. Review each linked rule and source location, then apply <code>${TYPESPEC_SUPPRESSIONS_APPROVED_LABEL}</code> only if every justification is acceptable. The <strong>Status</strong> column shows ✅ once the label is applied and ❌ while approval is pending.`,
+    `This PR adds or updates the TypeSpec suppressions listed below. <strong>Suppressions are strongly discouraged</strong> — they bypass linter rules that protect API quality and consistency. Authors should avoid adding new suppressions and prefer fixing the underlying issue.`,
+    "",
+    `<strong>Approval:</strong> ${approvalGuidance} See the [protected-label policy](${TYPESPEC_SUPPRESSIONS_APPROVERS_POLICY_URL}) for all authorized teams and users.`,
+    "",
+    `The <strong>Status</strong> column shows ✅ once the label is applied and ❌ while approval is pending.`,
     "",
   ];
 
@@ -412,123 +524,330 @@ export function renderSuppressionsCommentBody(
 }
 
 /**
- * Locates the latest "TypeSpec Suppressions - Analyze Code" run for the given
- * head_sha, downloads and parses its report artifact, and renders the dedicated
- * comment body.
+ * Reconciles the TypeSpec suppressions sticky comment, `typespec-suppressions-review-required`
+ * label, and trusted digest-based stale-approval invalidation for `headSha`.
  *
- * Returns `undefined` when the analysis result is not yet known (no completed
- * run, or no artifact to parse). Once a report has been successfully parsed,
- * returns an object carrying both the rendered `body` (`undefined` when no
- * suppressions require review) and the definitive `requiresApproval` boolean.
+ * Uses the shared workflow-run selector from `set-status.ts`, tracks `run_attempt` and approval
+ * digest in bot-owned comment metadata so reruns are re-verified against the current attempt's
+ * report, skips artifact downloads on clean PRs and steady-state runs, preserves approval while
+ * an `edited`-triggered rerun on the same head is in flight, verifies PR head freshness before
+ * removing stale approval labels, and isolates label/comment write failures while failing closed
+ * on unverified or invalidated overrides.
  */
-export async function buildSuppressionsComment(
-  github: GitHub,
-  core: Core,
-  owner: string,
-  repo: string,
-  head_sha: string,
-  pullNumber: number,
-  labelNames: string[] = [],
-): Promise<TypeSpecSuppressionsCommentResult | undefined> {
-  const run = await getLatestTypeSpecSuppressionsWorkflowRun(github, core, owner, repo, head_sha);
-  if (!run || run.status !== "completed") {
-    return undefined;
+export async function reconcileTypeSpecSuppressions({
+  github,
+  core,
+  owner,
+  repo,
+  issueNumber,
+  headSha,
+  workflowRuns,
+  currentLabels,
+  commentsCache,
+  listRunArtifacts,
+}: {
+  github: GitHub;
+  core: Core;
+  owner: string;
+  repo: string;
+  issueNumber: number;
+  headSha: string;
+  workflowRuns: WorkflowRuns;
+  currentLabels: readonly string[];
+  commentsCache: IssueCommentsCache;
+  listRunArtifacts: (runId: number) => Promise<ReadonlyArray<RunArtifactMetadata>>;
+}): Promise<{ labels: string[]; unverifiedOverride: boolean; errors: Error[] }> {
+  const labels = [...currentLabels];
+  const errors: Error[] = [];
+  const hasApprovedLabel = labels.includes(TYPESPEC_SUPPRESSIONS_APPROVED_LABEL);
+  const hasReviewRequiredLabel = labels.includes(TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL);
+
+  // Pick the latest run overall (matching set-status.ts) so an older completed run cannot
+  // masquerade as the current head's analysis while a rerun is in progress or cancelled.
+  const latestRun = findLatestWorkflowRun(workflowRuns, TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME);
+
+  if (!latestRun || latestRun.conclusion === CheckConclusion.CANCELLED) {
+    if (hasApprovedLabel) {
+      core.warning(
+        `No completed non-cancelled TypeSpec Suppressions run is available for ${owner}/${repo}#${issueNumber}; failing closed on override approval.`,
+      );
+    }
+    return { labels, unverifiedOverride: hasApprovedLabel, errors };
   }
 
-  let reportContent;
+  if (latestRun.status !== CheckStatus.COMPLETED && !hasApprovedLabel) {
+    return { labels, unverifiedOverride: false, errors };
+  }
+
+  let existingCommentId: number | undefined;
+  let existingCommentBody: string | undefined;
   try {
-    reportContent = await downloadArtifactText(
+    const comments = await commentsCache.get();
+    const botComments = comments.filter(
+      (comment) => comment.user?.login === GITHUB_ACTIONS_BOT_LOGIN,
+    );
+    [existingCommentId, existingCommentBody] = parseExistingComments(
+      botComments,
+      TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER,
+    );
+  } catch (error) {
+    const err = error instanceof Error ? error : new Error(String(error));
+    core.error(`Failed to read existing TypeSpec suppressions comment: ${err.message}`);
+    errors.push(err);
+    return { labels, unverifiedOverride: hasApprovedLabel, errors };
+  }
+
+  const priorState = parseSuppressionsStateMetadata(existingCommentBody);
+
+  if (latestRun.status !== CheckStatus.COMPLETED) {
+    // PR metadata edits (e.g. title/body) start a new analyzer run on the same head_sha. Keep
+    // honoring an existing approval if the bot comment already approved an earlier completed run
+    // on this same head; the digest will be re-verified once the in-flight run completes.
+    const hasApprovedCompletedRunOnHead =
+      priorState?.approved === true &&
+      workflowRuns.some(
+        (run) =>
+          run.id === priorState.runId &&
+          run.status === CheckStatus.COMPLETED &&
+          run.conclusion !== CheckConclusion.CANCELLED &&
+          matchesWorkflowName(run.name, TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME),
+      );
+    if (hasApprovedCompletedRunOnHead) {
+      core.info(
+        `Preserving ${TYPESPEC_SUPPRESSIONS_APPROVED_LABEL} while TypeSpec Suppressions run ${latestRun.id} is ${latestRun.status}; prior run ${priorState.runId} was already approved on this head.`,
+      );
+      return { labels, unverifiedOverride: false, errors };
+    }
+    core.warning(
+      `TypeSpec Suppressions run ${latestRun.id} is ${latestRun.status} without a previously approved completed run on this head for ${owner}/${repo}#${issueNumber}; failing closed on override approval.`,
+    );
+    return { labels, unverifiedOverride: true, errors };
+  }
+
+  // Clean PR fast path: analyzer succeeded and no suppression labels or prior bot comment exist.
+  if (
+    latestRun.conclusion === CheckConclusion.SUCCESS &&
+    !hasApprovedLabel &&
+    !hasReviewRequiredLabel &&
+    existingCommentId === undefined
+  ) {
+    return { labels, unverifiedOverride: false, errors };
+  }
+
+  const currentAttempt = latestRun.run_attempt ?? 1;
+  const alreadyUpToDate =
+    priorState !== undefined &&
+    priorState.runId === latestRun.id &&
+    priorState.attempt === currentAttempt &&
+    (priorState.resolved
+      ? !hasReviewRequiredLabel
+      : priorState.approved === hasApprovedLabel && hasReviewRequiredLabel);
+
+  if (alreadyUpToDate) {
+    core.info(
+      `TypeSpec suppressions feedback already reconciled for run ${latestRun.id} attempt ${currentAttempt}; skipping artifact download.`,
+    );
+    return { labels, unverifiedOverride: false, errors };
+  }
+
+  // Reruns retain artifacts uploaded by previous attempts of the same run ID, so bind report
+  // selection on attempt > 1 to artifacts created at or after this attempt's run_started_at.
+  let minArtifactCreatedAtMs: number | undefined;
+  if (currentAttempt > 1) {
+    minArtifactCreatedAtMs = parseTimestampMs(latestRun.run_started_at);
+    if (minArtifactCreatedAtMs === undefined) {
+      core.warning(
+        `TypeSpec suppressions rerun ${latestRun.id} attempt ${currentAttempt} is missing a valid run_started_at timestamp; failing closed on override approval.`,
+      );
+      return { labels, unverifiedOverride: true, errors };
+    }
+  }
+
+  let report: TypeSpecSuppressionsReport | undefined;
+  try {
+    report = await downloadSuppressionsReport(
       github,
       core,
       owner,
       repo,
-      run.id,
-      TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME,
+      latestRun.id,
+      listRunArtifacts,
+      minArtifactCreatedAtMs !== undefined ? { minCreatedAtMs: minArtifactCreatedAtMs } : undefined,
     );
-  } catch {
-    return undefined;
+  } catch (error) {
+    const err = error instanceof Error ? error : new Error(String(error));
+    core.error(
+      `Failed to load TypeSpec suppressions report for run ${latestRun.id}: ${err.message}`,
+    );
+    errors.push(err);
+    return { labels, unverifiedOverride: true, errors };
   }
 
-  const parsedReport: unknown = JSON.parse(reportContent);
-  const report = parsedReport as TypeSpecSuppressionsReport;
+  if (!report) {
+    core.warning(
+      `TypeSpec suppressions report artifact unavailable for run ${latestRun.id} attempt ${currentAttempt}; failing closed on override approval.`,
+    );
+    return { labels, unverifiedOverride: true, errors };
+  }
 
-  const runUrl = run.html_url ?? `https://github.com/${owner}/${repo}/actions/runs/${run.id}`;
-
-  const body = renderSuppressionsCommentBody(report, {
-    owner,
-    repo,
-    pullNumber,
-    isApproved: labelNames.includes(TYPESPEC_SUPPRESSIONS_APPROVED_LABEL),
-    runUrl,
-  });
-
+  const digest = getSuppressionApprovalDigest(report);
   const requiresApproval = Boolean(getReportedSuppressions(report).requiresApproval);
 
-  return { body, requiresApproval, report, run, runUrl };
-}
+  let invalidateApproval = false;
+  if (hasApprovedLabel) {
+    if (priorState === undefined) {
+      if (existingCommentId !== undefined && requiresApproval) {
+        // One-time migration for open PRs that already had a bot review comment + approval label
+        // before state markers existed: preserve approval and stamp the current digest below.
+        core.info(
+          `Migrating legacy bot-authored TypeSpec suppressions comment on ${owner}/${repo}#${issueNumber}; preserving ${TYPESPEC_SUPPRESSIONS_APPROVED_LABEL} and recording digest for run ${latestRun.id} attempt ${currentAttempt}.`,
+        );
+      } else {
+        invalidateApproval = true;
+        core.info(
+          `No prior bot approval digest recorded for ${owner}/${repo}#${issueNumber}; invalidating approval for run ${latestRun.id} attempt ${currentAttempt}.`,
+        );
+      }
+    } else {
+      const sameRunAttempt =
+        priorState.runId === latestRun.id && priorState.attempt === currentAttempt;
+      const sameDigest = priorState.digest === digest;
+      if (!sameRunAttempt && !sameDigest) {
+        invalidateApproval = true;
+        core.info(
+          `TypeSpec suppression approval digest changed from previous bot state for run ${latestRun.id} attempt ${currentAttempt}.`,
+        );
+      } else if (!sameRunAttempt) {
+        core.info(
+          `TypeSpec suppression approval digest did not change from previous bot state for run ${latestRun.id} attempt ${currentAttempt}.`,
+        );
+      }
+    }
+  }
 
-export async function shouldInvalidateSuppressionApproval(
-  github: GitHub,
-  core: Core,
-  owner: string,
-  repo: string,
-  pullNumber: number,
-  currentRun: WorkflowRunInfo,
-  currentReport: TypeSpecSuppressionsReport,
-): Promise<boolean> {
-  const workflowRuns = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
-    owner,
-    repo,
-    event: "pull_request",
-    branch: currentRun.head_branch ?? undefined,
-    per_page: PER_PAGE_MAX,
+  if (invalidateApproval) {
+    try {
+      const { data: livePr } = await github.rest.pulls.get({
+        owner,
+        repo,
+        pull_number: issueNumber,
+      });
+      if ((livePr.state !== undefined && livePr.state !== "open") || livePr.head.sha !== headSha) {
+        core.info(
+          `Skipping ${TYPESPEC_SUPPRESSIONS_APPROVED_LABEL} removal for ${owner}/${repo}#${issueNumber}; PR is now ${livePr.state ?? "unknown"} at ${livePr.head.sha} (expected open at ${headSha}).`,
+        );
+        return { labels, unverifiedOverride: true, errors };
+      }
+
+      core.info(
+        `Removing ${TYPESPEC_SUPPRESSIONS_APPROVED_LABEL} label because the approval-relevant analysis changed on ${owner}/${repo}#${issueNumber}.`,
+      );
+      await removeLabelIfPresent(
+        github,
+        owner,
+        repo,
+        issueNumber,
+        TYPESPEC_SUPPRESSIONS_APPROVED_LABEL,
+      );
+      const idx = labels.indexOf(TYPESPEC_SUPPRESSIONS_APPROVED_LABEL);
+      if (idx !== -1) {
+        labels.splice(idx, 1);
+      }
+    } catch (error) {
+      const err = error instanceof Error ? error : new Error(String(error));
+      core.error(`Failed to remove stale ${TYPESPEC_SUPPRESSIONS_APPROVED_LABEL}: ${err.message}`);
+      errors.push(err);
+      // Return before mutating review-required or advancing comment state so the comment retains
+      // its previous (runId, attempt, digest) and the next reconciliation retries removal.
+      return { labels, unverifiedOverride: true, errors };
+    }
+  }
+
+  if (requiresApproval && !hasReviewRequiredLabel) {
+    try {
+      await github.rest.issues.addLabels({
+        owner,
+        repo,
+        issue_number: issueNumber,
+        labels: [TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL],
+      });
+      labels.push(TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL);
+    } catch (error) {
+      const err = error instanceof Error ? error : new Error(String(error));
+      core.error(`Failed to add ${TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL}: ${err.message}`);
+      errors.push(err);
+    }
+  } else if (!requiresApproval && hasReviewRequiredLabel) {
+    try {
+      await removeLabelIfPresent(
+        github,
+        owner,
+        repo,
+        issueNumber,
+        TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL,
+      );
+      const idx = labels.indexOf(TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL);
+      if (idx !== -1) {
+        labels.splice(idx, 1);
+      }
+    } catch (error) {
+      const err = error instanceof Error ? error : new Error(String(error));
+      core.error(`Failed to remove ${TYPESPEC_SUPPRESSIONS_REVIEW_REQUIRED_LABEL}: ${err.message}`);
+      errors.push(err);
+    }
+  }
+
+  const isApproved = hasApprovedLabel && !invalidateApproval;
+  const runUrl =
+    latestRun.html_url ?? `https://github.com/${owner}/${repo}/actions/runs/${latestRun.id}`;
+  const stateMetadata = formatSuppressionsStateMetadata({
+    runId: latestRun.id,
+    attempt: currentAttempt,
+    digest,
+    approved: isApproved,
+    resolved: !requiresApproval,
   });
 
-  const previousRuns = workflowRuns
-    .filter(
-      (run) =>
-        run.id !== currentRun.id &&
-        run.status === "completed" &&
-        run.head_branch === currentRun.head_branch &&
-        (!currentRun.head_repository?.id ||
-          !run.head_repository?.id ||
-          run.head_repository.id === currentRun.head_repository.id) &&
-        (run.name === TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME ||
-          run.name === `[TEST-IGNORE] ${TYPESPEC_SUPPRESSIONS_WORKFLOW_NAME}`) &&
-        (!run.pull_requests?.length ||
-          run.pull_requests.some((pullRequest) => pullRequest.number === pullNumber)),
-    )
-    .sort(invert(byDate((run) => run.updated_at)));
-
-  for (const previousRun of previousRuns) {
-    try {
-      const reportContent = await downloadArtifactText(
+  try {
+    if (requiresApproval) {
+      const renderedBody = renderSuppressionsCommentBody(report, {
+        owner,
+        repo,
+        pullNumber: issueNumber,
+        isApproved,
+        runUrl,
+      });
+      if (renderedBody) {
+        await commentOrUpdate(
+          github,
+          core,
+          owner,
+          repo,
+          issueNumber,
+          `${renderedBody}\n${stateMetadata}`,
+          TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER,
+          GITHUB_ACTIONS_BOT_LOGIN,
+          { commentsCache },
+        );
+      }
+    } else {
+      await commentOrUpdate(
         github,
         core,
         owner,
         repo,
-        previousRun.id,
-        TYPESPEC_SUPPRESSIONS_REPORT_ARTIFACT_NAME,
-      );
-      const previousReport = JSON.parse(reportContent) as TypeSpecSuppressionsReport;
-      const changed =
-        getSuppressionApprovalFingerprint(previousReport) !==
-        getSuppressionApprovalFingerprint(currentReport);
-      core.info(
-        `TypeSpec suppression approval content ${changed ? "changed" : "did not change"} between workflow runs ${previousRun.id} and ${currentRun.id}.`,
-      );
-      return changed;
-    } catch (error) {
-      core.warning(
-        `Unable to compare TypeSpec suppression report from workflow run ${previousRun.id}: ${
-          error instanceof Error ? error.message : String(error)
-        }`,
+        issueNumber,
+        `${TYPESPEC_SUPPRESSIONS_RESOLVED_COMMENT_BODY}\n${stateMetadata}`,
+        TYPESPEC_SUPPRESSIONS_COMMENT_IDENTIFIER,
+        GITHUB_ACTIONS_BOT_LOGIN,
+        { commentsCache, onlyIfExists: true },
       );
     }
+  } catch (error) {
+    const err = error instanceof Error ? error : new Error(String(error));
+    core.error(`Failed to update TypeSpec suppressions comment: ${err.message}`);
+    errors.push(err);
   }
 
-  core.info(
-    `No previous TypeSpec suppression report was available for ${owner}/${repo}#${pullNumber}; invalidating approval.`,
-  );
-  return true;
+  return { labels, unverifiedOverride: false, errors };
 }
