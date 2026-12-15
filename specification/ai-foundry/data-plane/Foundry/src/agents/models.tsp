@@ -988,6 +988,7 @@ namespace Azure.AI.Projects {
     #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
     BotServiceTenant: "BotServiceTenant",
 
+    #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; it matches the PascalCase values of this union, and changing it would break clients."
     @doc("Use the Autopilot's instance read policy to authorize inbound Activity Protocol messages.")
     AccessBoundary: "AccessBoundary",
   }
