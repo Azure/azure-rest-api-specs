@@ -207,6 +207,10 @@ using Microsoft.CloudHealth;
   "csharp"
 );
 
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Preserve the public platform signal container as signals are added."
+#suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "Preserve the public platform signal container as signals are added."
+@@clientOption(PlatformSignals, "disable-safe-flatten", true, "csharp");
+
 // JavaScript SDK visibility workaround:
 // For write operations whose body models contain server-side read-only properties
 // that are also required, provide write-specific models that omit those fields so
