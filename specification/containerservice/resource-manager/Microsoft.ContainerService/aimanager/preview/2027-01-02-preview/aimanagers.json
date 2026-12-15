@@ -2432,8 +2432,8 @@
       "properties": {
         "name": {
           "type": "string",
-          "description": "The adapter name, unique across all model deployments in the AI Manager namespace. To use this LoRA adapter, set this name as the `model` in the inference request body.",
-          "maxLength": 63,
+          "description": "The adapter name, a DNS-1123 label of at most 31 characters, unique across all LoRA adapters and model deployments in the AI Manager namespace. If the name is already in use, the adapter fails. To use this LoRA adapter, set this name as the `model` in the inference request body.",
+          "maxLength": 31,
           "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
         },
         "sourceUri": {
