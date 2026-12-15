@@ -12,6 +12,20 @@ using Microsoft.CloudHealth;
 
 @@clientName(Microsoft.CloudHealth, "CloudHealthMgmtClient", "python");
 
+// Java: retain the SDK names while avoiding collisions with version-removed members.
+@@clientName(AzureResourceHealthSignal.enabled, "legacyEnabled", "java");
+@@clientName(AzureResourceHealthSignal.configuration, "enabled", "java");
+@@clientName(
+  ResourceHealthAvailabilityStateSignalBehavior.Enabled,
+  "LegacyEnabled",
+  "java"
+);
+@@clientName(
+  ResourceHealthAvailabilityStateSignalBehavior.Automatic,
+  "Enabled",
+  "java"
+);
+
 // CSharp
 @@clientName(
   AuthenticationSetting,
