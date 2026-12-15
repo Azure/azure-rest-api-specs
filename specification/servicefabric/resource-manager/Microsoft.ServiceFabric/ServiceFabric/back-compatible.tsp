@@ -112,7 +112,6 @@ using Microsoft.ServiceFabric;
 );
 
 @@clientName(ClusterCodeVersions, "ClusterCodeVersionsResult");
-@@clientName(ClusterCodeVersionsListResult, "ClusterCodeVersionsListResult");
 
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "@Azure.ClientGenerator.Core.Legacy.flattenProperty decorator for backwards compatibility with existing spec"
 @@Azure.ClientGenerator.Core.Legacy.flattenProperty(
