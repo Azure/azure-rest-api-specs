@@ -151,9 +151,9 @@ model RankExclusion {
   reason_code: RankExclusionReasonCode;
 
   /**
-    * Blocking parameter paths when parameters caused the exclusion, without parameter values.
-    * Omit for non-parameter exclusions, rather than returning an empty list.
-    * This rule applies to successful Rank responses and error.additionalInfo.exclusions diagnostics.
+   * Blocking parameter paths when parameters caused the exclusion, without parameter values.
+   * Omit for non-parameter exclusions, rather than returning an empty list.
+   * This rule applies to successful Rank responses and error.additionalInfo.exclusions diagnostics.
    */
   incompatible_parameters?: string[];
 }
