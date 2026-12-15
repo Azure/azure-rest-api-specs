@@ -11,6 +11,7 @@ export const $linter = defineLinter({
     "data-plane": {
       extends: ["@azure-tools/typespec-azure-rulesets-original/data-plane"],
       enable: {
+        "@azure-tools/typespec-azure-core/no-localized-doc-links": true,
         "@azure-tools/typespec-azure-core/no-request-body": true,
         "@azure-tools/typespec-azure-core/list-operation-missing-200-response": true,
         "@azure-tools/typespec-azure-core/use-known-enum-default": true,
@@ -24,6 +25,7 @@ export const $linter = defineLinter({
         "@azure-tools/typespec-azure-core/no-request-body": true,
         "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info": true,
         "@azure-tools/typespec-azure-core/list-operation-missing-200-response": true,
+        "@azure-tools/typespec-azure-core/no-localized-doc-links": true,
         "@azure-tools/typespec-azure-resource-manager/no-empty-post-response": true,
         "@azure-tools/typespec-azure-core/use-known-enum-default": true,
         "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put": true,

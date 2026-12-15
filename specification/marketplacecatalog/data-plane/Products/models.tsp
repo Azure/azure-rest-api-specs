@@ -905,6 +905,7 @@ model Image {
 // Market is required in some operations and not in others, so there are 2 models used
 @doc("Marketplace Catalog API")
 model SingleMarketParameter {
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   @query
   @doc("Product market value. The response will include plans/availabilities that can be sold in the specified market. Based on ISO-3166 format. Possible values can be found at https://docs.microsoft.com/en-us/azure/marketplace/marketplace-geo-availability-currencies. Example: 'US'")
   market: string;
@@ -912,6 +913,7 @@ model SingleMarketParameter {
 
 @doc("Marketplace Catalog API")
 model ListingMarketParameter {
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   @query
   @doc("Product market value. The response will include only products that can be sold in the specified market. Based on ISO-3166 format. Possible values can be found at https://docs.microsoft.com/en-us/azure/marketplace/marketplace-geo-availability-currencies. Example: 'US'")
   market?: string;
@@ -919,6 +921,7 @@ model ListingMarketParameter {
 
 @doc("Marketplace Catalog API")
 model ListingSkusMarketParameter {
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   @query
   @doc("Market value. The response will include only skus that can be sold in the specified market. Based on ISO-3166 format. Possible values can be found at https://docs.microsoft.com/en-us/azure/marketplace/marketplace-geo-availability-currencies. Example: 'US'")
   market?: string;
