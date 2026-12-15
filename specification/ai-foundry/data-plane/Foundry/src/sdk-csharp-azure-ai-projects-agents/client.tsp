@@ -464,6 +464,28 @@ namespace Azure.AI.Projects {
   );
   @@clientName(VoiceAgentHandoffCondition.delay_ms, "Delay", "csharp");
   @@clientName(VoiceAgentHandoffEdgeState.delay_ms, "Delay", "csharp");
+  @@clientName(
+    VoiceAgentLifecycleConfig,
+    "VoiceAgentLifecycleConfiguration",
+    "csharp"
+  );
+  @@clientName(VoiceAgentLifecycleIdle.timeout_seconds, "Timeout", "csharp");
+  @@clientName(
+    VoiceAgentLifecycleIdleEngagement.after_seconds,
+    "After",
+    "csharp"
+  );
+  @@clientName(VoiceAgentLifecycleMaxDuration.seconds, "Duration", "csharp");
+  @@clientName(
+    VoiceAgentLifecycleNearEnd.lead_time_seconds,
+    "LeadTime",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentServerEventSessionLifecycleEnded.duration_ms,
+    "Duration",
+    "csharp"
+  );
 
   // Avoid generation of anonymous AzureFunctionDefinitionFunction
   @@alternateType(AzureFunctionDefinition.function, unknown);
