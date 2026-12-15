@@ -14,6 +14,7 @@ interface Conversations {
   /**
    * Creates a new conversation resource.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.createConversation; renaming it would change the client API."
   @summary("Create a conversation")
   @post
   @operationId("createConversation")
@@ -25,6 +26,7 @@ interface Conversations {
   /**
    * Modifies the specified conversation's properties.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.updateConversation; renaming it would change the client API."
   @summary("Update a conversation")
   @route("{conversation_id}")
   @post
@@ -43,6 +45,7 @@ interface Conversations {
   /**
    * Retrieves the specified conversation and its metadata.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.getConversation; renaming it would change the client API."
   @summary("Retrieve a conversation")
   @route("{conversation_id}")
   @get
@@ -60,6 +63,7 @@ interface Conversations {
   /**
    * Removes the specified conversation resource from the current project.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.deleteConversation; renaming it would change the client API."
   @summary("Delete a conversation")
   @route("{conversation_id}")
   @delete
@@ -80,6 +84,7 @@ interface Conversations {
   /**
    * Returns the conversations available in the current project.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.listConversations; renaming it would change the client API."
   @summary("List conversations")
   @get
   @operationId("listConversations")
@@ -97,6 +102,7 @@ interface Conversations {
   /**
    * Adds one or more items to the specified conversation.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.createConversationItems; renaming it would change the client API."
   @summary("Create conversation items")
   @route("{conversation_id}/items")
   @post
@@ -125,6 +131,7 @@ interface Conversations {
   /**
    * Retrieves a specific item from the specified conversation.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.getConversationItem; renaming it would change the client API."
   @summary("Get a conversation item")
   @route("{conversation_id}/items/{item_id}")
   @get
@@ -145,6 +152,7 @@ interface Conversations {
   /**
    * Removes the specified item from a conversation.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.deleteConversationItem; renaming it would change the client API."
   @summary("Delete a conversation item")
   @route("{conversation_id}/items/{item_id}")
   @delete
@@ -165,6 +173,7 @@ interface Conversations {
   /**
    * Returns the items belonging to the specified conversation.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.listConversationItems; renaming it would change the client API."
   @summary("List conversation items")
   @route("{conversation_id}/items")
   @get

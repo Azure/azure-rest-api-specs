@@ -17,6 +17,7 @@ namespace Azure.AI.Projects;
 interface FineTuning {
   /****NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
   Organization owners can use this endpoint to view all permissions for a fine-tuned model checkpoint.*/
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method FineTuning.listFineTuningCheckpointPermissions; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @list
@@ -56,6 +57,7 @@ interface FineTuning {
 
   /****NOTE:** Calling this endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
   This enables organization owners to share fine-tuned models with other projects in their organization.*/
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method FineTuning.createFineTuningCheckpointPermission; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("checkpoints/{fine_tuned_model_checkpoint}/permissions")
@@ -76,6 +78,7 @@ interface FineTuning {
 
   /****NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
   Organization owners can use this endpoint to delete a permission for a fine-tuned model checkpoint.*/
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method FineTuning.deleteFineTuningCheckpointPermission; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("checkpoints/{fine_tuned_model_checkpoint}/permissions/{permission_id}")
@@ -97,6 +100,7 @@ interface FineTuning {
   >;
 
   /** List your organization's fine-tuning jobs */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method FineTuning.listPaginatedFineTuningJobs; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @list
@@ -128,6 +132,7 @@ interface FineTuning {
   /**Creates a fine-tuning job which begins the process of creating a new model from a given dataset.
   Response includes details of the enqueued job including job status and the name of the fine-tuned models once complete.
   [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)*/
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method FineTuning.createFineTuningJob; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("jobs")
@@ -143,6 +148,7 @@ interface FineTuning {
 
   /**Get info about a fine-tuning job.
   [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)*/
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method FineTuning.retrieveFineTuningJob; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("jobs/{fine_tuning_job_id}")
@@ -159,6 +165,7 @@ interface FineTuning {
   >;
 
   /** Immediately cancel a fine-tune job. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method FineTuning.cancelFineTuningJob; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("jobs/{fine_tuning_job_id}/cancel")
@@ -175,6 +182,7 @@ interface FineTuning {
   >;
 
   /** List checkpoints for a fine-tuning job. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method FineTuning.listFineTuningJobCheckpoints; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @list
@@ -203,6 +211,7 @@ interface FineTuning {
   >;
 
   /** Get status updates for a fine-tuning job. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method FineTuning.listFineTuningEvents; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @list
@@ -231,6 +240,7 @@ interface FineTuning {
   >;
 
   /** Pause a fine-tune job. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method FineTuning.pauseFineTuningJob; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("jobs/{fine_tuning_job_id}/pause")
@@ -247,6 +257,7 @@ interface FineTuning {
   >;
 
   /** Resume a fine-tune job. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method FineTuning.resumeFineTuningJob; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   @route("jobs/{fine_tuning_job_id}/resume")

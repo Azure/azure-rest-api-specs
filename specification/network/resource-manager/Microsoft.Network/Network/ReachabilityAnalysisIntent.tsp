@@ -45,6 +45,7 @@ interface ReachabilityAnalysisIntents {
   /**
    * Get the Reachability Analysis Intent.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Get the Reachability Analysis Intent.")
   @tag("ReachabilityAnalysisIntents")
   get is ArmResourceRead<
@@ -55,6 +56,7 @@ interface ReachabilityAnalysisIntents {
   /**
    * Creates Reachability Analysis Intent.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Creates Reachability Analysis Intent.")
   @tag("ReachabilityAnalysisIntents")
   create is ArmResourceCreateOrReplaceSync<
@@ -65,6 +67,7 @@ interface ReachabilityAnalysisIntents {
   /**
    * Deletes Reachability Analysis Intent.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Deletes Reachability Analysis Intent.")
   @tag("ReachabilityAnalysisIntent")
   delete is ArmResourceDeleteSync<
@@ -75,6 +78,7 @@ interface ReachabilityAnalysisIntents {
   /**
    * Gets list of Reachability Analysis Intents .
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Gets list of Reachability Analysis Intents .")
   @tag("ReachabilityAnalysisIntents")
   list is ArmResourceListByParent<

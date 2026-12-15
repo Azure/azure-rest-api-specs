@@ -32,6 +32,7 @@ interface EntityQueryTemplates {
   /**
    * Gets an entity query.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("EntityQueries")
   get is Extension.Read<
     workspaceExternalResource,
@@ -42,6 +43,7 @@ interface EntityQueryTemplates {
   /**
    * Gets all entity query templates.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("EntityQueries")
   list is Extension.ListByTarget<
     workspaceExternalResource,

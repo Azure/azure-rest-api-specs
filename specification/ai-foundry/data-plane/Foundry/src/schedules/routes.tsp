@@ -32,6 +32,7 @@ alias SchedulesCreateOrUpdateParams = {
 interface Schedules {
   /** Deletes the specified schedule resource. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Schedules.deleteSchedule; renaming it would change the client API."
   @summary("Delete a schedule")
   @Http.delete
   delete is FoundryResourceOperation<
@@ -44,6 +45,7 @@ interface Schedules {
 
   /** Retrieves the specified schedule resource. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Schedules.getSchedule; renaming it would change the client API."
   @summary("Get a schedule")
   get is FoundryResourceOperation<
     Schedule,
@@ -56,6 +58,7 @@ interface Schedules {
   /** Returns schedules that match the supplied type and enabled filters. */
   #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Schedules.listSchedules; renaming it would change the client API."
   @summary("List schedules")
   @Rest.listsResource(Schedule)
   list is FoundryResourceList<
@@ -66,6 +69,7 @@ interface Schedules {
 
   /** Creates a new schedule or updates an existing schedule with the supplied definition. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Schedules.createOrUpdateSchedule; renaming it would change the client API."
   @summary("Create or update a schedule")
   @Http.put
   createOrUpdate is FoundryResourceOperation<
@@ -75,6 +79,7 @@ interface Schedules {
   >;
 
   /** Retrieves the specified run for a schedule. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Schedules.getScheduleRun; renaming it would change the client API."
   @summary("Get a schedule run")
   @route("schedules/{schedule_id}/runs/{run_id}")
   @get
@@ -98,6 +103,7 @@ interface Schedules {
   /** Returns schedule runs that match the supplied filters. */
   #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Schedules.listScheduleRuns; renaming it would change the client API."
   @summary("List schedule runs")
   @Rest.listsResource(ScheduleRun)
   listRuns is FoundryResourceList<

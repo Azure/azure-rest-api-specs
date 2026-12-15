@@ -60,6 +60,8 @@ interface DiagnosticCategories {
   /**
    * Description for Get Diagnostics Category
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Diagnostics.getSiteDiagnosticCategory."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get Diagnostics Category")
   getSiteDiagnosticCategory is DiagnosticCategoryOps.Read<
     DiagnosticCategory,
@@ -69,6 +71,8 @@ interface DiagnosticCategories {
   /**
    * Description for Get Diagnostics Categories
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Diagnostics.listSiteDiagnosticCategories."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get Diagnostics Categories")
   listSiteDiagnosticCategories is DiagnosticCategoryOps.List<
     DiagnosticCategory,
@@ -113,6 +117,8 @@ interface DiagnosticCategoryOperationGroup {
   /**
    * Description for Get Diagnostics Category
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Diagnostics.getSiteDiagnosticCategorySlot."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get Diagnostics Category")
   getSiteDiagnosticCategorySlot is DiagnosticCategoryOperationGroupOps.Read<
     DiagnosticCategory,
@@ -122,6 +128,8 @@ interface DiagnosticCategoryOperationGroup {
   /**
    * Description for Get Diagnostics Categories
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Diagnostics.listSiteDiagnosticCategoriesSlot."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get Diagnostics Categories")
   listSiteDiagnosticCategoriesSlot is DiagnosticCategoryOperationGroupOps.List<
     DiagnosticCategory,

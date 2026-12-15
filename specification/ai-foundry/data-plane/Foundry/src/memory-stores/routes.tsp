@@ -11,6 +11,7 @@ namespace Azure.AI.Projects;
 @tag("Memory Stores")
 interface MemoryStores {
   /** Creates a memory store resource with the provided configuration. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method MemoryStores.createMemoryStore; renaming it would change the client API."
   @summary("Create a memory store")
   @operationId("createMemoryStore")
   @post
@@ -23,6 +24,7 @@ interface MemoryStores {
   >;
 
   /** Updates the specified memory store with the supplied configuration changes. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method MemoryStores.updateMemoryStore; renaming it would change the client API."
   @summary("Update a memory store")
   @operationId("updateMemoryStore")
   @post
@@ -35,6 +37,7 @@ interface MemoryStores {
   >;
 
   /** Retrieves the specified memory store and its current configuration. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method MemoryStores.getMemoryStore; renaming it would change the client API."
   @summary("Get a memory store")
   @operationId("getMemoryStore")
   @get
@@ -47,6 +50,7 @@ interface MemoryStores {
   >;
 
   /** Returns the memory stores available to the caller. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method MemoryStores.listMemoryStores; renaming it would change the client API."
   @summary("List memory stores")
   @operationId("listMemoryStores")
   @get
@@ -60,6 +64,7 @@ interface MemoryStores {
   >;
 
   /** Deletes the specified memory store. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method MemoryStores.deleteMemoryStore and MemoryStores.internalDeleteMemoryStore; renaming it would change the client API."
   @summary("Delete a memory store")
   @operationId("deleteMemoryStore")
   @delete

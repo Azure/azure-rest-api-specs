@@ -14,6 +14,7 @@ interface ManagedAgentIdentityBlueprints {
    * Creates or updates a managed agent identity blueprint.
    */
   #suppress "@azure-tools/typespec-foundry-core/route-casing" "Back compat: Existing route; changing the path would break clients."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method ManagedAgentIdentityBlueprints.createOrUpdateManagedAgentIdentityBlueprint; renaming it would change the client API."
   @summary("Create or update a blueprint")
   @put
   @route("/managedAgentIdentityBlueprints/{blueprint_name}")
@@ -31,6 +32,7 @@ interface ManagedAgentIdentityBlueprints {
    * Retrieves a managed agent identity blueprint by name.
    */
   #suppress "@azure-tools/typespec-foundry-core/route-casing" "Back compat: Existing route; changing the path would break clients."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method ManagedAgentIdentityBlueprints.getManagedAgentIdentityBlueprint; renaming it would change the client API."
   @summary("Get a blueprint")
   @get
   @route("/managedAgentIdentityBlueprints/{blueprint_name}")
@@ -46,6 +48,7 @@ interface ManagedAgentIdentityBlueprints {
    * Deletes a managed agent identity blueprint by name.
    */
   #suppress "@azure-tools/typespec-foundry-core/route-casing" "Back compat: Existing route; changing the path would break clients."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method ManagedAgentIdentityBlueprints.deleteManagedAgentIdentityBlueprint; renaming it would change the client API."
   @summary("Delete a blueprint")
   @delete
   @route("/managedAgentIdentityBlueprints/{blueprint_name}")
@@ -61,6 +64,7 @@ interface ManagedAgentIdentityBlueprints {
    * Lists all managed agent identity blueprints.
    */
   #suppress "@azure-tools/typespec-foundry-core/route-casing" "Back compat: Existing route; changing the path would break clients."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method ManagedAgentIdentityBlueprints.listManagedAgentIdentityBlueprints; renaming it would change the client API."
   @summary("List blueprints")
   @get
   @route("/managedAgentIdentityBlueprints")

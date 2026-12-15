@@ -11,8 +11,22 @@ union UserConversationSimulationSource {
   inlineTestCases: UserConversationSimulationInlineTestCasesSource,
 }
 
+/** Simulator strategy used to generate user turns during conversation simulation. The union is extensible for additional simulators. */
+union UserConversationSimulationSimulatorType {
+  string,
+
+  /** Standard task-oriented user conversation simulator. */
+  default: "default",
+
+  /** Adversarial and safety policy boundary simulator (uses service-managed simulator capacity to probe disallowed and allowed rubric behaviors). */
+  adversarial: "adversarial",
+}
+
 /** Configures the number, length, audio effects, and simulated user behavior of conversations. */
 model UserConversationSimulationConfiguration {
+  /** Simulator strategy used to drive the simulated user turns (`default` or `adversarial`). When set on a test case's `simulation_configuration`, overrides the run-level `default_simulation_configuration.simulator_type`. */
+  simulator_type?: UserConversationSimulationSimulatorType;
+
   /** Hard limit on turns in each conversation. When omitted, the service defaults to 20. */
   #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
   #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
