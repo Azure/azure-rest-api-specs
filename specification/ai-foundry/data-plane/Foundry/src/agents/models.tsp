@@ -55,7 +55,8 @@ namespace Azure.AI.Projects {
       AgentDefinitionOptInKeys.digital_worker_v1_preview,
       AgentDefinitionOptInKeys.github_copilot_v1_preview,
       AgentDefinitionOptInKeys.skills_v1_preview,
-      AgentDefinitionOptInKeys.microsoft_copilot_v1_preview
+      AgentDefinitionOptInKeys.microsoft_copilot_v1_preview,
+      AgentDefinitionOptInKeys.external_agents_remote_endpoint_v1_preview
     ],
   };
 
@@ -666,6 +667,12 @@ namespace Azure.AI.Projects {
     call the agent through the referenced project connection, for example to run dataset evaluations with the
     existing agent target. Foundry never hosts the external runtime.
     """)
+  @extension(
+    "x-ms-foundry-meta",
+    #{
+      required_previews: #[AgentDefinitionOptInKeys.external_agents_v1_preview],
+    }
+  )
   model ExternalAgentDefinition extends AgentDefinition {
     kind: AgentKind.external;
 
@@ -683,43 +690,76 @@ namespace Azure.AI.Projects {
       target. When omitted, the agent is registered for trace-based experiences only and Foundry never calls it.
       Evaluating an agent through its remote endpoint also requires the agent to export OpenTelemetry spans with
       `gen_ai.agent.id = <otel_agent_id>` to the project's Application Insights connection.
+      (Preview) Setting `remote_endpoint` requires `Foundry-Features: ExternalAgentsRemoteEndpoint=V1Preview`
+      when creating or updating the agent definition.
       """)
-    @example(#{ protocol: "a2a", connection_name: "returns-agent-a2a" })
-    remote_endpoint?: ExternalAgentRemoteEndpoint;
+    @extension(
+      "x-ms-foundry-meta",
+      #{
+        conditional_previews: #[
+          AgentDefinitionOptInKeys.external_agents_remote_endpoint_v1_preview
+        ],
+      }
+    )
+    remote_endpoint?: RemoteEndpoint;
   }
 
   @doc("The protocol used to invoke an external agent's remote endpoint.")
-  union ExternalAgentRemoteEndpointProtocol {
+  @extension(
+    "x-ms-foundry-meta",
+    #{
+      required_previews: #[
+        AgentDefinitionOptInKeys.external_agents_remote_endpoint_v1_preview
+      ],
+    }
+  )
+  union RemoteEndpointProtocol {
     string,
 
-    @doc("The Agent2Agent (A2A) protocol. The referenced connection must be a `RemoteA2A` connection.")
+    @doc("The Agent2Agent (A2A) protocol. The remote endpoint references a `RemoteA2A` connection.")
     a2a: "a2a",
   }
 
   @doc("""
-    A remote endpoint for an external agent. The endpoint URL and credentials live in the referenced project
-    connection; credentials are never part of the agent definition.
+    A remote endpoint for an external agent, keyed by `protocol`. Endpoint URLs and credentials live in
+    project connections; credentials are never part of the agent definition.
     """)
+  @extension(
+    "x-ms-foundry-meta",
+    #{
+      required_previews: #[
+        AgentDefinitionOptInKeys.external_agents_remote_endpoint_v1_preview
+      ],
+    }
+  )
   @discriminator("protocol")
-  model ExternalAgentRemoteEndpoint {
+  model RemoteEndpoint {
     @doc("The protocol used to invoke the external agent.")
-    protocol: ExternalAgentRemoteEndpointProtocol;
-
-    @doc("""
-      The name of a connection in the same project whose category matches `protocol`. The connection holds
-      the endpoint URL and authentication settings. A connection can be shared by multiple external agents.
-      """)
-    connection_name: string;
+    protocol: RemoteEndpointProtocol;
   }
 
   @doc("""
-    An Agent2Agent (A2A) remote endpoint for an external agent. The referenced connection must be a `RemoteA2A`
-    connection whose target is the A2A interface URL advertised in the agent's Agent Card. The A2A protocol
-    version and binding are read from the Agent Card at invocation time.
+    An Agent2Agent (A2A) remote endpoint for an external agent. The A2A protocol version and binding are read
+    from the agent's Agent Card at invocation time.
     """)
-  model A2AExternalAgentRemoteEndpoint extends ExternalAgentRemoteEndpoint {
+  @extension(
+    "x-ms-foundry-meta",
+    #{
+      required_previews: #[
+        AgentDefinitionOptInKeys.external_agents_remote_endpoint_v1_preview
+      ],
+    }
+  )
+  model A2ARemoteEndpoint extends RemoteEndpoint {
     @doc("The protocol, always `a2a`.")
-    protocol: ExternalAgentRemoteEndpointProtocol.a2a;
+    protocol: RemoteEndpointProtocol.a2a;
+
+    @doc("""
+      The name of a `RemoteA2A` connection in the same project. Its target is the A2A interface URL advertised
+      in the agent's Agent Card, and it holds the authentication settings. A connection can be shared by
+      multiple external agents.
+      """)
+    connection_name: string;
   }
 
   @doc("The hosted agent definition.")

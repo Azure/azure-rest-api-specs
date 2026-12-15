@@ -147,6 +147,10 @@ namespace Azure.AI.FineTuning.Sessions;
   "Opts in to V1 preview agent definitions for externally hosted agents."
 );
 @@doc(
+  Azure.AI.Projects.AgentDefinitionOptInKeys.external_agents_remote_endpoint_v1_preview,
+  "Opts in to the V1 preview of remote endpoints on external agent definitions."
+);
+@@doc(
   Azure.AI.Projects.AgentDefinitionOptInKeys.draft_agents_v1_preview,
   "Opts in to the V1 preview of draft agent definitions."
 );
