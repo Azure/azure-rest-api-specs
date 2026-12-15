@@ -150,6 +150,25 @@ model CyberResiliencyPlanProperties extends RecoveryPlanResiliencyProperties {
   @added(Versions.v2026_11_30_preview)
   @doc("The required subscriptions and locations where recovery is targeted.")
   targetEnvironment: TargetEnvironment;
+
+  @added(Versions.v2026_12_31_preview)
+  @doc("The status of the most recent restore readiness check of the recovery plan.")
+  @visibility(Lifecycle.Read)
+  latestRestoreReadinessStatus?: CyberRecoveryRestoreReadinessStatus;
+}
+
+@added(Versions.v2026_12_31_preview)
+@doc("Details of the most recent restore readiness check of a cyber recovery plan.")
+model CyberRecoveryRestoreReadinessStatus is RecoveryPlanOperationStatus {
+  @added(Versions.v2026_12_31_preview)
+  @doc("The resource ID of the recovery job that ran the restore readiness check.")
+  @visibility(Lifecycle.Read)
+  jobId?: armResourceIdentifier;
+
+  @added(Versions.v2026_12_31_preview)
+  @doc("Whether the restore readiness check was triggered by a user or by the system.")
+  @visibility(Lifecycle.Read)
+  triggeredBy?: JobTriggeredBy;
 }
 
 @added(Versions.v2026_11_30_preview)

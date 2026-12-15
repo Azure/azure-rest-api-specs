@@ -23,6 +23,7 @@ interface Models
     > {
   /** Retrieves the specified model version, returning 404 if it does not exist. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Models.getModelVersion; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
   @summary("Get a model version")
   @extension("x-ms-foundry-meta", ModelsRequiredPreviews)
@@ -41,6 +42,7 @@ interface Models
 
   /** Removes the specified model version. Returns 200 whether the version existed or not. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Models.deleteModelVersion; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "Delete returns 200 with no body by service design"
   @summary("Delete a model version")
@@ -65,6 +67,7 @@ interface Models
   // validation). The `@operationId` override to "Models_updateVersion" reflects the true semantics.
   /** Updates an existing model version identified by its version ID. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Models.updateModelVersion; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
   @summary("Update a model version")
   @operationId("Models_updateVersion")
@@ -81,6 +84,7 @@ interface Models
   #suppress "@azure-tools/typespec-foundry-core/action-separator" "Back compat: Existing route uses a path segment for this action; changing it would break clients."
   #suppress "@azure-tools/typespec-foundry-core/route-casing" "Back compat: Existing route; changing the path would break clients."
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Models.createModelVersionAsync; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Custom async creation action"
   @summary("Create a model version async")
   @route("/models/{name}/versions/{version}/createAsync")
@@ -109,6 +113,7 @@ interface Models
   #suppress "@azure-tools/typespec-foundry-core/action-separator" "Back compat: Existing route uses a path segment for this action; changing it would break clients."
   #suppress "@azure-tools/typespec-foundry-core/route-casing" "Back compat: Existing route; changing the path would break clients."
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Models.startModelPendingUpload; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Custom pending upload action"
   @summary("Start a pending upload")
   @route("/models/{name}/versions/{version}/startPendingUpload")
@@ -135,6 +140,7 @@ interface Models
 
   /** Retrieves temporary credentials for accessing the storage backing the specified model version. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Models.getModelCredentials; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Custom credential action"
   @summary("Get model asset credentials")
   @route("/models/{name}/versions/{version}/credentials")

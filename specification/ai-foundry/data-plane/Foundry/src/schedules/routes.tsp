@@ -32,6 +32,7 @@ alias SchedulesCreateOrUpdateParams = {
 interface Schedules {
   /** Deletes the specified schedule resource. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Schedules.deleteSchedule; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "We need explicit definition for header support"
   @summary("Delete a schedule")
   @Http.delete
@@ -45,6 +46,7 @@ interface Schedules {
 
   /** Retrieves the specified schedule resource. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Schedules.getSchedule; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "We need explicit definition for header support"
   @summary("Get a schedule")
   get is FoundryResourceOperation<
@@ -58,6 +60,7 @@ interface Schedules {
   /** Returns schedules that match the supplied type and enabled filters. */
   #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Schedules.listSchedules; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "We need explicit definition for header support"
   @summary("List schedules")
   @Rest.listsResource(Schedule)
@@ -69,6 +72,7 @@ interface Schedules {
 
   /** Creates a new schedule or updates an existing schedule with the supplied definition. */
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Schedules.createOrUpdateSchedule; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "We need explicit definition for header support"
   @summary("Create or update a schedule")
   @Http.put
@@ -79,6 +83,7 @@ interface Schedules {
   >;
 
   /** Retrieves the specified run for a schedule. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Schedules.getScheduleRun; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Get a schedule run")
   @route("schedules/{schedule_id}/runs/{run_id}")
@@ -103,6 +108,7 @@ interface Schedules {
   /** Returns schedule runs that match the supplied filters. */
   #suppress "@azure-tools/typespec-foundry-core/standard-pagination" "Back compat: Existing list operation; changing its paging parameters or response would break clients."
   #suppress "@azure-tools/typespec-foundry-core/use-data-plane-operation" "Back compat: Existing operation signature; adopting FoundryDataPlaneOperation would change its parameters or error response."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Schedules.listScheduleRuns; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "We need explicit definition for header support"
   @summary("List schedule runs")
   @Rest.listsResource(ScheduleRun)

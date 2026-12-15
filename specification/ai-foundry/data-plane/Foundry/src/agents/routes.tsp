@@ -13,6 +13,7 @@ interface Agents {
   /**
    * Retrieves an agent definition by its unique name.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.getAgent; renaming it would change the client API."
   @summary("Get an agent")
   @get
   @route("/agents/{agent_name}")
@@ -28,6 +29,7 @@ interface Agents {
   /**
    * Creates a new agent or a new version of an existing agent.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.createAgent; renaming it would change the client API."
   @summary("Create an agent")
   @post
   @route("/agents")
@@ -49,6 +51,7 @@ interface Agents {
    * Generates and creates an agent from kind-specific high-level inputs.
    * The generated definition remains fully editable through the standard agent versioning operations.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.generateAgent; renaming it would change the client API."
   @summary("Generate an agent")
   @post
   @route("/agents:generate")
@@ -68,6 +71,7 @@ interface Agents {
    * The request body is multipart/form-data with a JSON metadata part and a binary code part (part order is irrelevant).
    * Maximum upload size is 250 MB.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.createAgentFromCode; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/byos" "Code is uploaded as part of agent creation, not BYOS."
   @summary("Create a new code-based agent")
   @post
@@ -104,6 +108,7 @@ interface Agents {
    * Updates the agent by adding a new version if there are any changes to the agent definition.
    * If no changes, returns the existing agent version.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.updateAgent; renaming it would change the client API."
   @summary("Update an agent")
   @post
   @route("/agents/{agent_name}")
@@ -131,6 +136,7 @@ interface Agents {
    * The request body is multipart/form-data with a JSON metadata part and a binary code part (part order is irrelevant).
    * Maximum upload size is 250 MB.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.updateAgentFromCode; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/byos" "Code is uploaded as part of agent update, not BYOS."
   @summary("Update a code-based agent")
   @post
@@ -173,6 +179,7 @@ interface Agents {
   /**
    * Imports the provided manifest to create an agent and returns the created resource.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.createAgentFromManifest; renaming it would change the client API."
   @summary("Create an agent from a manifest")
   @post
   @route("/agents:import")
@@ -194,6 +201,7 @@ interface Agents {
    * If no changes, returns the existing agent version.
    */
   #suppress "@azure-tools/typespec-foundry-core/action-separator" "Back compat: Existing route uses a path segment for this action; changing it would break clients."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.updateAgentFromManifest; renaming it would change the client API."
   @summary("Update an agent from a manifest")
   @post
   @route("/agents/{agent_name}/import")
@@ -219,6 +227,7 @@ interface Agents {
    * is rejected with HTTP 409 unless `force` is set to true. When force is true, all
    * associated sessions are cascade-deleted along with the agent and its versions.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.deleteAgent and Agents.internalDeleteAgent; renaming it would change the client API."
   @summary("Delete an agent")
   @delete
   @route("/agents/{agent_name}")
@@ -238,6 +247,7 @@ interface Agents {
   /**
    * Returns a paged collection of agent resources.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.listAgents; renaming it would change the client API."
   @summary("List agents")
   @route("/agents")
   @list
@@ -252,6 +262,7 @@ interface Agents {
   /**
    * Creates a new version for the specified agent and returns the created version resource.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.createAgentVersion; renaming it would change the client API."
   @summary("Create an agent version")
   @post
   @route("/agents/{agent_name}/versions")
@@ -284,6 +295,7 @@ interface Agents {
   /**
    * Imports the provided manifest to create a new version for the specified agent.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.createAgentVersionFromManifest; renaming it would change the client API."
   @summary("Create an agent version from manifest")
   @post
   @route("/agents/{agent_name}/versions:import")
@@ -314,6 +326,7 @@ interface Agents {
   /**
    * Retrieves the specified version of an agent by its agent name and version identifier.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.getAgentVersion and Agents.getAgentVersionDetails; renaming it would change the client API."
   @summary("Get an agent version")
   @get
   @route("/agents/{agent_name}/versions/{agent_version}")
@@ -334,6 +347,7 @@ interface Agents {
    * sessions, the request is rejected with HTTP 409 unless `force` is set to true. When
    * force is true, all sessions associated with this version are cascade-deleted.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.deleteAgentVersion and Agents.internalDeleteAgentVersion; renaming it would change the client API."
   @summary("Delete an agent version")
   @delete
   @route("/agents/{agent_name}/versions/{agent_version}")
@@ -356,6 +370,7 @@ interface Agents {
   /**
    * Returns a paged collection of versions for the specified agent.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.listAgentVersions; renaming it would change the client API."
   @summary("List agent versions")
   @get
   @route("/agents/{agent_name}/versions")
@@ -394,6 +409,7 @@ interface Agents {
   /**
    * Applies a merge-patch update to the specified agent endpoint configuration.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.PatchAgent and Agents.patchAgentObject and Agents.updateAgentDetails; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Type kept for backward compatibility"
   @summary("Update an agent endpoint")
   @patch(#{ implicitOptionality: true })
@@ -401,11 +417,18 @@ interface Agents {
   @tag("Agents")
   @extension(
     "x-ms-foundry-meta",
-    #{ conditional_previews: #[AgentDefinitionOptInKeys.a2a_agents_v1_preview] }
+    #{
+      conditional_previews: #[
+        AgentDefinitionOptInKeys.a2a_agents_v1_preview,
+        AgentDefinitionOptInKeys.digital_worker_v1_preview
+      ],
+    }
   )
   patchAgentObject is FoundryDataPlaneOperation<
     {
-      ...WithConditionalFoundryPreviewHeader<AgentDefinitionOptInKeys.a2a_agents_v1_preview>;
+      ...WithConditionalFoundryPreviewHeader<
+        | AgentDefinitionOptInKeys.a2a_agents_v1_preview
+        | AgentDefinitionOptInKeys.digital_worker_v1_preview>;
 
       /** The name of the agent to retrieve. */
       @summary("The name of the agent to retrieve")
@@ -428,6 +451,7 @@ interface Agents {
    * The request body is multipart/form-data with a JSON metadata part and a binary code part (part order is irrelevant).
    * Maximum upload size is 250 MB.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.createAgentVersionFromCode; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/byos" "Code is uploaded as part of agent creation, not BYOS."
   @summary("Create an agent version from code")
   @post
@@ -474,6 +498,7 @@ interface Agents {
    * The SHA-256 digest of the returned bytes matches the `content_hash` on the
    * resolved version's `code_configuration`.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.downloadAgentCode; renaming it would change the client API."
   @summary("Download agent code")
   @get
   @route("/agents/{agent_name}/code:download")
@@ -498,6 +523,7 @@ interface Agents {
    * Enables the specified agent, allowing it to accept new sessions and process requests.
    * This operation is idempotent — enabling an already-enabled agent returns success with no side effects.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.enableAgent; renaming it would change the client API."
   @summary("Enable an agent")
   @post
   @route("/agents/{agent_name}:enable")
@@ -515,6 +541,7 @@ interface Agents {
    * Existing active sessions are allowed to drain gracefully but no new sessions can be created.
    * This operation is idempotent — disabling an already-disabled agent returns success with no side effects.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.disableAgent; renaming it would change the client API."
   @summary("Disable an agent")
   @post
   @route("/agents/{agent_name}:disable")

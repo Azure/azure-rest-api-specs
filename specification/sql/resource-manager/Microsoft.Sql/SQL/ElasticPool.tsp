@@ -150,6 +150,7 @@ interface ElasticPools {
   /**
    * Cancels the asynchronous operation on the elastic pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published ElasticPoolOperations_Cancel POST response is HTTP 200 without a body."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ElasticPoolOperations")
   @Azure.ResourceManager.Legacy.feature(Features.ElasticPoolOperations)
