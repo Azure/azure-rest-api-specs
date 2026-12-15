@@ -13153,11 +13153,60 @@
           "description": "Indicates the type of capacity reservation. Allowed values are 'Block' for block capacity reservations that enable a VM to consume capacity only from this capacity block when it is associated using a capacity reservation group, 'Targeted' for reservations that enable a VM to consume capacity from an explicitly associated capacity reservation group and fall back to the publicly available capacity if the reservation is full, and 'Open' for reservations that a VM consumes when it is eligible from an implicitly associated capacity reservation group with the matching VM size and zone without associating that capacity reservation group and fall back to the publicly available capacity if the reservation is full. The reservation type is immutable and cannot be changed after the capacity reservation group is created."
         },
         "provisioningState": {
-          "type": "string",
+          "$ref": "#/definitions/CapacityReservationGroupProvisioningState",
           "description": "The provisioning state, which only appears in the response.",
           "readOnly": true
         }
       }
+    },
+    "CapacityReservationGroupProvisioningState": {
+      "type": "string",
+      "description": "The provisioning state of the capacity reservation group.",
+      "enum": [
+        "Succeeded",
+        "Failed",
+        "Canceled",
+        "Creating",
+        "Updating",
+        "Deleting"
+      ],
+      "x-ms-enum": {
+        "name": "CapacityReservationGroupProvisioningState",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Succeeded",
+            "value": "Succeeded",
+            "description": "Resource has been created."
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "Resource creation failed."
+          },
+          {
+            "name": "Canceled",
+            "value": "Canceled",
+            "description": "Resource creation was canceled."
+          },
+          {
+            "name": "Creating",
+            "value": "Creating",
+            "description": "The capacity reservation group is being created."
+          },
+          {
+            "name": "Updating",
+            "value": "Updating",
+            "description": "The capacity reservation group is being updated."
+          },
+          {
+            "name": "Deleting",
+            "value": "Deleting",
+            "description": "The capacity reservation group is being deleted."
+          }
+        ]
+      },
+      "readOnly": true
     },
     "CapacityReservationGroupUpdate": {
       "type": "object",

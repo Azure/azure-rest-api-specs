@@ -9253,9 +9253,31 @@ model CapacityReservationGroupProperties {
   /**
    * The provisioning state, which only appears in the response.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "For backward compatibility"
   @visibility(Lifecycle.Read)
-  provisioningState?: string;
+  provisioningState?: CapacityReservationGroupProvisioningState;
+}
+
+/**
+ * The provisioning state of the capacity reservation group.
+ */
+@TypeSpec.OpenAPI.extension("readOnly", true)
+union CapacityReservationGroupProvisioningState {
+  ResourceProvisioningState,
+
+  /**
+   * The capacity reservation group is being created.
+   */
+  Creating: "Creating",
+
+  /**
+   * The capacity reservation group is being updated.
+   */
+  Updating: "Updating",
+
+  /**
+   * The capacity reservation group is being deleted.
+   */
+  Deleting: "Deleting",
 }
 
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "For backward compatibility"

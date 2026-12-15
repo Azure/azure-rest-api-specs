@@ -13020,11 +13020,60 @@
           "description": "Specifies the settings to enable sharing across subscriptions for the capacity reservation group resource. The capacity reservation group resource can be shared only across subscriptions belonging to the same Microsoft Entra ID tenant. Sharing across tenants is not supported. Block capacity reservation does not support sharing across subscriptions. **Note:** Minimum api-version: 2023-09-01. Please refer to https://aka.ms/computereservationsharing for more details."
         },
         "provisioningState": {
-          "type": "string",
+          "$ref": "#/definitions/CapacityReservationGroupProvisioningState",
           "description": "The provisioning state, which only appears in the response.",
           "readOnly": true
         }
       }
+    },
+    "CapacityReservationGroupProvisioningState": {
+      "type": "string",
+      "description": "The provisioning state of the capacity reservation group.",
+      "enum": [
+        "Succeeded",
+        "Failed",
+        "Canceled",
+        "Creating",
+        "Updating",
+        "Deleting"
+      ],
+      "x-ms-enum": {
+        "name": "CapacityReservationGroupProvisioningState",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Succeeded",
+            "value": "Succeeded",
+            "description": "Resource has been created."
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "Resource creation failed."
+          },
+          {
+            "name": "Canceled",
+            "value": "Canceled",
+            "description": "Resource creation was canceled."
+          },
+          {
+            "name": "Creating",
+            "value": "Creating",
+            "description": "The capacity reservation group is being created."
+          },
+          {
+            "name": "Updating",
+            "value": "Updating",
+            "description": "The capacity reservation group is being updated."
+          },
+          {
+            "name": "Deleting",
+            "value": "Deleting",
+            "description": "The capacity reservation group is being deleted."
+          }
+        ]
+      },
+      "readOnly": true
     },
     "CapacityReservationGroupUpdate": {
       "type": "object",
