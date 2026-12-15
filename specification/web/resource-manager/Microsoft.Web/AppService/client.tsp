@@ -7322,7 +7322,6 @@ model WebAppKeyInfoProperties {
   armResourceIdentifier[],
   "csharp"
 );
-@@clientName(AiGateways, "AIGateways", "csharp");
 @@clientName(AiGateway, "AIGateway", "csharp");
 @@clientName(AiGatewayProperties, "AIGatewayProperties", "csharp");
 @@clientName(AiGatewayProperties.aiGatewayId, "AIGatewayId", "csharp");
