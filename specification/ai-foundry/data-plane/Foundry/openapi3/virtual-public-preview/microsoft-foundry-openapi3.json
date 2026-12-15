@@ -111631,6 +111631,13 @@
           "version": {
             "type": "string",
             "description": "The model version, when available."
+          },
+          "parameters_to_drop": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Candidate-specific parameter paths the executor must remove from a fresh copy of the\noriginal inference payload before invoking this model. This is a plan, not an applied change.\nEmpty when no removal is needed, including when require_parameters is true. Unknown native\nparameters are never included. Omitted when compatibility metadata is unavailable."
           }
         },
         "description": "A ranked, eligible model.",
@@ -111654,6 +111661,13 @@
           "reason_code": {
             "$ref": "#/components/schemas/RankExclusionReasonCode",
             "description": "Why the model was excluded. Treat unknown values as exclusions."
+          },
+          "incompatible_parameters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Known parameter paths that prevent eligibility, without parameter values.\nEmpty when the exclusion has no incompatible parameters.\nOmitted when compatibility metadata is unavailable."
           }
         },
         "description": "An offered model that is not eligible for the request.",

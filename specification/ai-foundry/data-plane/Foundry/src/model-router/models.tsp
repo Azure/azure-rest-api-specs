@@ -138,6 +138,14 @@ model RankCandidate {
 
   /** The model version, when available. */
   version?: string;
+
+  /**
+   * Candidate-specific parameter paths the executor must remove from a fresh copy of the
+   * original inference payload before invoking this model. This is a plan, not an applied change.
+   * Empty when no removal is needed, including when require_parameters is true. Unknown native
+   * parameters are never included. Omitted when compatibility metadata is unavailable.
+   */
+  parameters_to_drop?: string[];
 }
 
 /** An offered model that is not eligible for the request. */
@@ -149,6 +157,13 @@ model RankExclusion {
 
   /** Why the model was excluded. Treat unknown values as exclusions. */
   reason_code: RankExclusionReasonCode;
+
+  /**
+   * Known parameter paths that prevent eligibility, without parameter values.
+   * Empty when the exclusion has no incompatible parameters.
+   * Omitted when compatibility metadata is unavailable.
+   */
+  incompatible_parameters?: string[];
 }
 
 /** Effective session affinity for a Rank response. */
