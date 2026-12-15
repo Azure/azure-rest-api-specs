@@ -1132,6 +1132,11 @@ model BackupFindRestorableTimeRangesResponse
   "ResourceGuardOperations",
   "csharp"
 );
+@@alternateType(
+  CrossTenantVaultMappingProperties.sourceTenantId,
+  uuid,
+  "csharp"
+);
 
 @@clientName(
   DppCrossTenantVaultMappingStatus.check,

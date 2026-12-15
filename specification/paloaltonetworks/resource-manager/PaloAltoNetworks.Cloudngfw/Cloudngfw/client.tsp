@@ -45,7 +45,31 @@ using PaloAltoNetworks.Cloudngfw;
   "csharp"
 );
 @@clientName(LogIngestionSettingsResource, "LogIngestionSettings", "csharp");
-@@clientName(AiGatewayLogSettingsResource, "AiGatewayLogSettings", "csharp");
+@@clientName(AiGatewayLogSettingsResource, "AIGatewayLogSettings", "csharp");
+@@clientName(AiGatewayConfig, "AIGatewayConfiguration", "csharp");
+@@clientName(AiGatewayConfigUpdate, "AIGatewayConfigurationPatch", "csharp");
+@@clientName(
+  AiGatewayLogSettingsProperties,
+  "AIGatewayLogSettingsProperties",
+  "csharp"
+);
+@@clientName(
+  AiGatewayLogStorageAccount,
+  "AIGatewayLogStorageAccount",
+  "csharp"
+);
+@@clientName(AiGatewayLogStorageAccount.armId, "Id", "csharp");
+@@clientName(AiGatewayLogTargetType, "AIGatewayLogTargetType", "csharp");
+@@clientName(
+  FirewallDeploymentProperties.aigwConfig,
+  "AIGatewayConfiguration",
+  "csharp"
+);
+@@clientName(
+  FirewallResourceUpdateProperties.aigwConfig,
+  "AIGatewayConfiguration",
+  "csharp"
+);
 @@clientName(
   FirewallStatusResource,
   "PaloAltoNetworksFirewallStatus",
@@ -56,6 +80,12 @@ using PaloAltoNetworks.Cloudngfw;
 @@clientName(GlobalRulestackResource, "GlobalRulestack", "csharp");
 @@clientName(LocalRulesResource, "LocalRulestackRule", "csharp");
 @@clientName(LocalRulestackResource, "LocalRulestack", "csharp");
+@@clientName(OfferPlanGroup, "PaloAltoNetworksMarketplaceOffer", "csharp");
+@@clientName(
+  OfferPlanGroupProperties,
+  "PaloAltoNetworksMarketplaceOfferProperties",
+  "csharp"
+);
 @@clientName(PostRulesResource, "PostRulestackRule", "csharp");
 @@clientName(
   PrefixListGlobalRulestackResource,
@@ -185,6 +215,7 @@ using PaloAltoNetworks.Cloudngfw;
 @@clientName(LogType.DLP, "Dlp", "csharp");
 @@clientName(LogDestinationV2, "PaloAltoNetworksDcrLogDestination", "csharp");
 @@clientName(MarketplaceDetails, "PanFirewallMarketplaceDetails", "csharp");
+@@clientName(MarketplacePlanInfo, "PaloAltoNetworksMarketplacePlan", "csharp");
 @@clientName(MonitorLog, "MonitorLogConfiguration", "csharp");
 @@alternateType(MonitorLog.id, Azure.Core.armResourceIdentifier, "csharp");
 @@clientName(MonitorLogV2, "PaloAltoNetworksMonitorDcrLog", "csharp");
@@ -194,6 +225,24 @@ using PaloAltoNetworks.Cloudngfw;
 @@clientName(NetworkType, "FirewallNetworkType", "csharp");
 @@clientName(NetworkType.VNET, "Vnet", "csharp");
 @@clientName(NetworkType.VWAN, "Vwan", "csharp");
+@@clientName(FirewallMode.CNGFW, "Cngfw", "csharp");
+@@clientName(FirewallMode.AIRSM, "Airsm", "csharp");
+@@clientName(
+  StrataCloudManagerConfig,
+  "StrataCloudManagerConfiguration",
+  "csharp"
+);
+@@clientName(StrataCloudManagerConfig.scmLinkCode, "LinkCode", "csharp");
+@@clientName(
+  FirewallDeploymentProperties.strataCloudManagerConfig,
+  "StrataCloudManagerConfiguration",
+  "csharp"
+);
+@@clientName(
+  FirewallResourceUpdateProperties.strataCloudManagerConfig,
+  "StrataCloudManagerConfiguration",
+  "csharp"
+);
 @@clientName(PanoramaConfig, "FirewallPanoramaConfiguration", "csharp");
 @@clientName(PanoramaStatus, "FirewallPanoramaStatus", "csharp");
 @@clientName(PlanData, "FirewallBillingPlanInfo", "csharp");
@@ -221,7 +270,8 @@ using PaloAltoNetworks.Cloudngfw;
   Azure.Core.armResourceIdentifier,
   "csharp"
 );
-@@clientName(ScmLinkCodeRequest, "ScmLinkCodeContent", "csharp");
+@@clientName(ScmLinkCodeRequest, "StrataCloudManagerLinkCodeContent", "csharp");
+@@clientName(ScmLinkCodeRequest.scmLinkCode, "LinkCode", "csharp");
 @@clientName(ScopeType, "RulestackScopeType", "csharp");
 @@clientName(ScopeType.LOCAL, "Local", "csharp");
 @@clientName(ScopeType.GLOBAL, "Global", "csharp");
