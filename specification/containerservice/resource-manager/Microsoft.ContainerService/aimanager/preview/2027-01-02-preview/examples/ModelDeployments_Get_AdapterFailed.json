@@ -25,11 +25,11 @@
           "adapters": [
             {
               "name": "legal",
-              "adapterUri": "https://example.services.ai.azure.com/api/projects/proj-default/models/legal-adapter/versions/1/credentials?api-version=2025-11-15-preview"
+              "sourceUri": "https://example.services.ai.azure.com/api/projects/proj-default/models/legal-adapter/versions/1/credentials?api-version=2025-11-15-preview"
             },
             {
               "name": "support",
-              "adapterUri": "https://example.services.ai.azure.com/api/projects/proj-default/models/llama-support-adapter/versions/4/credentials?api-version=2025-11-15-preview"
+              "sourceUri": "https://example.services.ai.azure.com/api/projects/proj-default/models/llama-support-adapter/versions/4/credentials?api-version=2025-11-15-preview"
             }
           ],
           "status": {
@@ -53,7 +53,7 @@
                 "error": {
                   "code": "LoraAdapterIncompatibleBaseModel",
                   "message": "The adapter 'support' was trained from base model 'Qwen/Qwen3.8-27B', which does not match the base model 'meta-llama/Llama-3.1-8B-Instruct' of the deployed model.",
-                  "target": "properties.adapters[support].adapterUri"
+                  "target": "properties.adapters[support].sourceUri"
                 }
               }
             ]

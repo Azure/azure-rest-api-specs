@@ -2436,15 +2436,15 @@
           "maxLength": 63,
           "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
         },
-        "adapterUri": {
+        "sourceUri": {
           "type": "string",
           "format": "uri",
-          "description": "The URI of the adapter in Microsoft Foundry, e.g. `https://example.services.ai.azure.com/api/projects/proj-default/models/private-qwen/versions/1/credentials?api-version=2025-11-15-preview`. The adapter is downloaded through the `ModelSource` specified by `properties.modelSourceResourceId`, which must have permission to access this URI."
+          "description": "The source URI of the adapter in Microsoft Foundry, from which the adapter is downloaded, e.g. `https://example.services.ai.azure.com/api/projects/proj-default/models/private-qwen/versions/1/credentials?api-version=2025-11-15-preview`. The adapter is downloaded through the `ModelSource` specified by `properties.modelSourceResourceId`, which must have permission to access this URI."
         }
       },
       "required": [
         "name",
-        "adapterUri"
+        "sourceUri"
       ]
     },
     "AdapterState": {

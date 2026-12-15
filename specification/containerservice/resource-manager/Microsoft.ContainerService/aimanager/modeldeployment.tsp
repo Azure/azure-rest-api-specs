@@ -174,8 +174,8 @@ model Adapter {
   @doc("The adapter name, unique across all model deployments in the AI Manager namespace. To use this LoRA adapter, set this name as the `model` in the inference request body.")
   name: string;
 
-  @doc("The URI of the adapter in Microsoft Foundry, e.g. `https://example.services.ai.azure.com/api/projects/proj-default/models/private-qwen/versions/1/credentials?api-version=2025-11-15-preview`. The adapter is downloaded through the `ModelSource` specified by `properties.modelSourceResourceId`, which must have permission to access this URI.")
-  adapterUri: url;
+  @doc("The source URI of the adapter in Microsoft Foundry, from which the adapter is downloaded, e.g. `https://example.services.ai.azure.com/api/projects/proj-default/models/private-qwen/versions/1/credentials?api-version=2025-11-15-preview`. The adapter is downloaded through the `ModelSource` specified by `properties.modelSourceResourceId`, which must have permission to access this URI.")
+  sourceUri: url;
 }
 
 @doc("The runtime status of a LoRA adapter, aggregated across the replicas of the deployment.")
