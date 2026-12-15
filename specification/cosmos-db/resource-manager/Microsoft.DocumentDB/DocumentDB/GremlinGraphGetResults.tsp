@@ -40,7 +40,7 @@ model GremlinGraphGetResults
   identity?: ManagedServiceIdentity;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface GremlinGraphGetResultsOperationGroup {
   /**
    * Gets the Gremlin graph under an existing Azure Cosmos DB database account.
@@ -81,6 +81,7 @@ interface GremlinGraphGetResultsOperationGroup {
   /**
    * Retrieves continuous backup information for a gremlin graph.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   retrieveContinuousBackupInformation is ArmResourceActionAsync<
     GremlinGraphGetResults,
     ContinuousBackupRestoreLocation,

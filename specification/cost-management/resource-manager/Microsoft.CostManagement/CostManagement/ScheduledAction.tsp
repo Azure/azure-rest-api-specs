@@ -64,6 +64,7 @@ interface ScheduledActions {
   /**
    * Get the private scheduled action by name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseWithNestedDetails for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @externalDocs("https://docs.microsoft.com/rest/api/cost-management/")
   get is ScheduledActionOps.Read<
@@ -74,6 +75,7 @@ interface ScheduledActions {
   /**
    * Create or update a private scheduled action.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseWithNestedDetails for its error response."
   createOrUpdate is ScheduledActionOps.CreateOrUpdateSync<
     ScheduledAction,
     Parameters = {
@@ -90,6 +92,7 @@ interface ScheduledActions {
   /**
    * Delete a private scheduled action.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseWithNestedDetails for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @externalDocs("https://docs.microsoft.com/rest/api/cost-management/")
   delete is ScheduledActionOps.DeleteSync<
@@ -100,6 +103,7 @@ interface ScheduledActions {
   /**
    * List all private scheduled actions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseWithNestedDetails for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @externalDocs("https://docs.microsoft.com/rest/api/cost-management/")
   list is ScheduledActionOps.List<
@@ -118,6 +122,7 @@ interface ScheduledActions {
   /**
    * Processes a private scheduled action.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseWithNestedDetails for its error response."
   @action("execute")
   run is ScheduledActionOps.ActionSync<
     ScheduledAction,
@@ -161,6 +166,7 @@ interface ScheduledActionOperationGroup {
   /**
    * Get the shared scheduled action from the given scope by name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseWithNestedDetails for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @externalDocs("https://docs.microsoft.com/rest/api/cost-management/")
   getByScope is ScheduledActionOperationGroupOps.Read<
@@ -171,6 +177,7 @@ interface ScheduledActionOperationGroup {
   /**
    * Create or update a shared scheduled action within the given scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseWithNestedDetails for its error response."
   createOrUpdateByScope is ScheduledActionOperationGroupOps.CreateOrUpdateSync<
     ScheduledAction,
     Parameters = {
@@ -187,6 +194,7 @@ interface ScheduledActionOperationGroup {
   /**
    * Delete a scheduled action within the given scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseWithNestedDetails for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @externalDocs("https://docs.microsoft.com/rest/api/cost-management/")
   deleteByScope is ScheduledActionOperationGroupOps.DeleteSync<
@@ -197,6 +205,7 @@ interface ScheduledActionOperationGroup {
   /**
    * List all shared scheduled actions within the given scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseWithNestedDetails for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @externalDocs("https://docs.microsoft.com/rest/api/cost-management/")
   listByScope is ScheduledActionOperationGroupOps.List<
@@ -215,6 +224,7 @@ interface ScheduledActionOperationGroup {
   /**
    * Runs a shared scheduled action within the given scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseWithNestedDetails for its error response."
   @action("execute")
   runByScope is ScheduledActionOperationGroupOps.ActionSync<
     ScheduledAction,

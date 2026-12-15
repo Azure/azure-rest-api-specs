@@ -20,6 +20,7 @@ interface VirtualNetworks {
   /**
    * Gets the specified virtual network by resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworks")
   get is ArmResourceRead<
     VirtualNetwork,
@@ -27,6 +28,7 @@ interface VirtualNetworks {
       /**
        * Expands referenced resources.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing VirtualNetworks.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     },
@@ -36,6 +38,7 @@ interface VirtualNetworks {
   /**
    * Creates or updates a virtual network in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworks")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     VirtualNetwork,
@@ -45,6 +48,7 @@ interface VirtualNetworks {
   /**
    * Updates a virtual network tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworks")
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
@@ -56,6 +60,7 @@ interface VirtualNetworks {
   /**
    * Deletes the specified virtual network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("VirtualNetworks")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -70,12 +75,14 @@ interface VirtualNetworks {
   /**
    * Gets all virtual networks in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworks")
   list is ArmResourceListByParent<VirtualNetwork, Error = CloudError>;
 
   /**
    * Gets all virtual networks in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworks")
   listAll is ArmListBySubscriptionWithResourceName<
     VirtualNetwork,
@@ -86,6 +93,7 @@ interface VirtualNetworks {
   /**
    * Checks whether a private IP address is available for use.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @get
   @action("CheckIPAddressAvailability")
@@ -107,6 +115,7 @@ interface VirtualNetworks {
   /**
    * Lists usage stats.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @get
   @action("usages")
@@ -120,6 +129,7 @@ interface VirtualNetworks {
   /**
    * Gets the Ddos Protection Status of all IP Addresses under the Virtual Network
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @action("ddosProtectionStatus")
   listDdosProtectionStatus is ArmResourceActionAsync<
@@ -147,6 +157,7 @@ interface VirtualNetworks {
   /**
    * Move IP configurations from one virtual network to another.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "azure-async-operation used for LRO polling"
   @added(Versions.v2025_09_01)
   @tag("VirtualNetworks")
@@ -171,6 +182,7 @@ interface EffectiveConfigurations {
   /**
    * List all effective connectivity configurations applied on a virtual network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("ListNetworkManagerEffectiveConnectivityConfigurations")
   @tag("NetworkManagerEffectiveConnectivityConfiguration")
@@ -194,6 +206,7 @@ interface EffectiveConfigurations {
   /**
    * List all effective security admin rules applied on a virtual network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("ListNetworkManagerEffectiveSecurityAdminRules")
   @tag("NetworkManagerEffectiveSecurityAdminRules")

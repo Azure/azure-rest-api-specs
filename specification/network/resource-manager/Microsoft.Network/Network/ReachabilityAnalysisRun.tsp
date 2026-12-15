@@ -45,12 +45,14 @@ interface ReachabilityAnalysisRuns {
   /**
    * Gets Reachability Analysis Run.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Gets Reachability Analysis Run.")
   get is ArmResourceRead<ReachabilityAnalysisRun, Error = CommonErrorResponse>;
 
   /**
    * Creates Reachability Analysis Runs.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Creates Reachability Analysis Runs.")
   create is ArmResourceCreateOrReplaceSync<
     ReachabilityAnalysisRun,
@@ -60,6 +62,7 @@ interface ReachabilityAnalysisRuns {
   /**
    * Deletes Reachability Analysis Run.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Deletes Reachability Analysis Run.")
   delete is ArmResourceDeleteWithoutOkAsync<
     ReachabilityAnalysisRun,
@@ -69,6 +72,7 @@ interface ReachabilityAnalysisRuns {
   /**
    * Gets list of Reachability Analysis Runs.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Gets list of Reachability Analysis Runs.")
   list is ArmResourceListByParent<
     ReachabilityAnalysisRun,
