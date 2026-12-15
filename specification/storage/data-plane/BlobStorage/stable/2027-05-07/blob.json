@@ -3225,6 +3225,16 @@
         "responses": {
           "201": {
             "description": "Session created successfully.",
+            "headers": {
+              "x-ms-request-priority": {
+                "x-ms-client-name": "EffectiveRequestPriority",
+                "type": "integer",
+                "format": "int32",
+                "minimum": 0,
+                "maximum": 7,
+                "description": "Reports the effective request priority from 0 through 7. Priority 0 is the highest priority, 3 is the default priority, and 7 is the lowest priority."
+              }
+            },
             "schema": {
               "$ref": "#/definitions/CreateSessionResponse"
             }
