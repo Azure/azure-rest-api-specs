@@ -151,9 +151,9 @@ model RankExclusion {
   reason_code: RankExclusionReasonCode;
 
   /**
-   * Known parameter paths that prevent eligibility, without parameter values.
-   * Empty when the exclusion has no incompatible parameters.
-   * Omitted when compatibility metadata is unavailable.
+    * Blocking parameter paths when parameters caused the exclusion, without parameter values.
+    * Omit for non-parameter exclusions, rather than returning an empty list.
+    * This rule applies to successful Rank responses and error.additionalInfo.exclusions diagnostics.
    */
   incompatible_parameters?: string[];
 }

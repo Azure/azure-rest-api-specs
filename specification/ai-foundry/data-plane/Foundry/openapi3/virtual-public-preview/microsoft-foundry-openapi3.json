@@ -111659,7 +111659,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Known parameter paths that prevent eligibility, without parameter values.\nEmpty when the exclusion has no incompatible parameters.\nOmitted when compatibility metadata is unavailable."
+            "description": "Blocking parameter paths when parameters caused the exclusion, without parameter values.\nOmit for non-parameter exclusions, rather than returning an empty list.\nThis rule applies to successful Rank responses and error.additionalInfo.exclusions diagnostics."
           }
         },
         "description": "An offered model that is not eligible for the request.",

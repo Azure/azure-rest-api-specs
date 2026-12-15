@@ -92332,9 +92332,9 @@ components:
           items:
             type: string
           description: |-
-            Known parameter paths that prevent eligibility, without parameter values.
-            Empty when the exclusion has no incompatible parameters.
-            Omitted when compatibility metadata is unavailable.
+            Blocking parameter paths when parameters caused the exclusion, without parameter values.
+            Omit for non-parameter exclusions, rather than returning an empty list.
+            This rule applies to successful Rank responses and error.additionalInfo.exclusions diagnostics.
       description: An offered model that is not eligible for the request.
       x-ms-foundry-meta:
         required_previews:
