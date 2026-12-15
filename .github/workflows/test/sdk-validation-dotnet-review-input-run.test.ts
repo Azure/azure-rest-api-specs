@@ -23,8 +23,13 @@ function createDispatch(inputs: Record<string, unknown>, run: object = INPUT_RUN
   context.eventName = "workflow_dispatch";
   context.payload = {
     inputs,
-    repository: { id: REPOSITORY_ID, default_branch: "main" },
-  } as typeof context.payload;
+    repository: {
+      id: REPOSITORY_ID,
+      default_branch: "main",
+      name: "repo",
+      owner: { login: "owner" },
+    },
+  };
   const github = createMockGithub();
   github.rest.actions.getWorkflowRun.mockResolvedValue({ data: run });
   return { context, github };

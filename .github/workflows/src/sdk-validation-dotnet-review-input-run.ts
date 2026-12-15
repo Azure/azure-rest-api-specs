@@ -19,6 +19,13 @@ function parsePositiveInteger(value: unknown, label: string): number {
   return parsed;
 }
 
+function getDispatchInput(context: GitHubScriptArgs["context"], name: string): unknown {
+  const inputs: unknown = context.payload.inputs;
+  return typeof inputs === "object" && inputs !== null
+    ? (inputs as Record<string, unknown>)[name]
+    : undefined;
+}
+
 /**
  * Verifies that a dispatched review targets an input run produced by the default-branch
  * handoff workflow in this repository. Dispatch inputs are caller-controlled, so the review
@@ -28,9 +35,11 @@ export async function resolveSdkReviewInputRun({
   github,
   context,
 }: Pick<GitHubScriptArgs, "context" | "github">): Promise<SdkReviewInputRun> {
-  const inputs = context.payload.inputs ?? {};
-  const runId = parsePositiveInteger(inputs.input_run_id, "input run ID");
-  const runAttempt = parsePositiveInteger(inputs.input_run_attempt, "input run attempt");
+  const runId = parsePositiveInteger(getDispatchInput(context, "input_run_id"), "input run ID");
+  const runAttempt = parsePositiveInteger(
+    getDispatchInput(context, "input_run_attempt"),
+    "input run attempt",
+  );
   const repository = context.payload.repository;
   if (!repository?.id || !repository.default_branch) {
     throw new Error("Workflow dispatch payload is missing repository identity");
@@ -53,7 +62,7 @@ export async function resolveSdkReviewInputRun({
   if (run.head_branch !== repository.default_branch) {
     throw new Error(`Input run ${runId} did not run on ${repository.default_branch}`);
   }
-  if (runAttempt > run.run_attempt) {
+  if (runAttempt > (run.run_attempt ?? 0)) {
     throw new Error(`Input run ${runId} has no attempt ${runAttempt}`);
   }
   return { runAttempt, runId };
