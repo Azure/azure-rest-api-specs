@@ -71,6 +71,7 @@ interface GraphResources {
   /**
    * Deletes an existing Azure Cosmos DB Graph Resource.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method GraphResources.deleteGraphResource; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   deleteGraphResource is ArmResourceDeleteWithoutOkAsync<
     GraphResourceGetResults,

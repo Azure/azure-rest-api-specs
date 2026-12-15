@@ -15,15 +15,18 @@ namespace Microsoft.Network;
 @featureFile(Features.networkGateway)
 @armResourceOperations(#{ omitTags: true })
 interface VirtualNetworkTaps {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkTap")
   get is ArmResourceRead<VirtualNetworkTap, Error = CloudError>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkTap")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     VirtualNetworkTap,
     Error = CloudError
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkTap")
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
@@ -32,6 +35,7 @@ interface VirtualNetworkTaps {
     Error = CloudError
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("VirtualNetworkTap")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -46,6 +50,7 @@ interface VirtualNetworkTaps {
   /**
    * Gets all the VirtualNetworkTaps in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkTaps")
   listByResourceGroup is ArmResourceListByParent<
     VirtualNetworkTap,
@@ -55,6 +60,7 @@ interface VirtualNetworkTaps {
   /**
    * Gets all the VirtualNetworkTaps in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkTaps")
   listAll is ArmListBySubscriptionWithResourceName<
     VirtualNetworkTap,
