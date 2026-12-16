@@ -118,8 +118,9 @@ interface DscNodes {
   @tag("NodeReports")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/dscnodereportoperations")
   @get
-  nodeReportsGet is ArmResourceRead<
+  nodeReportsGet is ArmResourceReadWithResourceName<
     DscNode,
+    "DscNodeReport",
     BaseParameters = Azure.ResourceManager.Foundations.DefaultBaseParameters<DscNode>,
     Response = ArmResponse<DscNodeReport>,
     Parameters = {
