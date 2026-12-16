@@ -535,10 +535,12 @@ interface Agents {
 
   /**
    * Creates a new session for an agent endpoint.
-   * Hosted keeps its existing version_indicator request and response.
-   * Managed requires an explicit version_indicator for an existing version of the route Agent.
-   * It validates the complete definition from that version or the Session according to definition_source,
-   * without a merge. Managed rejects caller-supplied id and agent_session_id and always generates the routing ID.
+   * Hosted uses version_indicator to select the agent version.
+   * Managed uses agent_version to select a version of the route Agent and uses the latest version
+   * if agent_version is omitted or null. Managed version_indicator is optional metadata, not a version selector.
+   * The selected version's definition_source determines whether the complete definition comes from
+   * the version or from the request, without a merge.
+   * Managed rejects caller-supplied id and agent_session_id and always generates the routing ID.
    * Managed creation returns the Session with 201; Environment preparation and turns can proceed asynchronously.
    * Managed requests use existing endpoint interact/action authorization and enforce creator isolation.
    */

@@ -184,13 +184,17 @@ union SessionInput {
   SessionInputMessage[],
 }
 
-/** Creates a Managed Session using an explicit version reference under the route Agent. The service generates the Session ID; caller-supplied id and agent_session_id are rejected. */
+/** Creates a Managed Session for the route Agent. The service generates the Session ID; caller-supplied id and agent_session_id are rejected. */
 @extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
 model SessionCreateConfig {
-  /** Required exact version of the route Agent, including a session-source version when supplying an inline definition. */
-  version_indicator: VersionRefIndicator;
+  /** The version of the route Agent to use. It must not be empty or whitespace-only. Omit it or use null to select the latest version. */
+  @pattern("\\S")
+  agent_version?: string | null;
 
-  /** Required for session-source versions and rejected for agent-source versions. No definition_source, partial override or merge is accepted here. */
+  /** Optional metadata echoed in the Session response. It does not select the agent version. */
+  version_indicator?: VersionRefIndicator;
+
+  /** Required if the selected version is session-source and rejected if it is agent-source. No definition_source, partial override or merge is accepted here. */
   agent_definition?: ManagedAgentDefinition;
 
   /** Optional Environment selection. Omission selects a managed Environment with on_demand provisioning. To disable allocation, use type managed with provisioning_mode never. */
@@ -447,7 +451,7 @@ union AgentSession {
 }
 
 /** The request shape selected by the owning Agent's definition kind. */
-#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "The route Agent selects Hosted or Managed validation without a new wire discriminator; both require version_indicator and Hosted retains its existing model hierarchy."
+#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "The route Agent selects Hosted or Managed validation without a new wire discriminator or a change to the Hosted model hierarchy."
 union AgentSessionCreateContent {
   CreateAgentSessionRequest,
   SessionCreateConfig,

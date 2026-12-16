@@ -7253,10 +7253,12 @@ paths:
       summary: Create a session
       description: |-
         Creates a new session for an agent endpoint.
-        Hosted keeps its existing version_indicator request and response.
-        Managed requires an explicit version_indicator for an existing version of the route Agent.
-        It validates the complete definition from that version or the Session according to definition_source,
-        without a merge. Managed rejects caller-supplied id and agent_session_id and always generates the routing ID.
+        Hosted uses version_indicator to select the agent version.
+        Managed uses agent_version to select a version of the route Agent and uses the latest version
+        if agent_version is omitted or null. Managed version_indicator is optional metadata, not a version selector.
+        The selected version's definition_source determines whether the complete definition comes from
+        the version or from the request, without a merge.
+        Managed rejects caller-supplied id and agent_session_id and always generates the routing ID.
         Managed creation returns the Session with 201; Environment preparation and turns can proceed asynchronously.
         Managed requests use existing endpoint interact/action authorization and enforce creator isolation.
       parameters:
@@ -99654,15 +99656,19 @@ components:
       description: An older create invocation.
     SessionCreateConfig:
       type: object
-      required:
-        - version_indicator
       properties:
+        agent_version:
+          anyOf:
+            - type: string
+            - type: 'null'
+          pattern: \S
+          description: The version of the route Agent to use. It must not be empty or whitespace-only. Omit it or use null to select the latest version.
         version_indicator:
           $ref: '#/components/schemas/VersionRefIndicator'
-          description: Required exact version of the route Agent, including a session-source version when supplying an inline definition.
+          description: Optional metadata echoed in the Session response. It does not select the agent version.
         agent_definition:
           $ref: '#/components/schemas/ManagedAgentDefinition'
-          description: Required for session-source versions and rejected for agent-source versions. No definition_source, partial override or merge is accepted here.
+          description: Required if the selected version is session-source and rejected if it is agent-source. No definition_source, partial override or merge is accepted here.
         environment:
           $ref: '#/components/schemas/PlatformEnvironment'
           description: Optional Environment selection. Omission selects a managed Environment with on_demand provisioning. To disable allocation, use type managed with provisioning_mode never.
@@ -99674,7 +99680,7 @@ components:
           additionalProperties:
             type: string
           description: Descriptive Session labels, not copied version metadata or permission grants.
-      description: Creates a Managed Session using an explicit version reference under the route Agent. The service generates the Session ID; caller-supplied id and agent_session_id are rejected.
+      description: Creates a Managed Session for the route Agent. The service generates the Session ID; caller-supplied id and agent_session_id are rejected.
       x-ms-foundry-meta:
         required_previews:
           - ManagedAgents=V1Preview
