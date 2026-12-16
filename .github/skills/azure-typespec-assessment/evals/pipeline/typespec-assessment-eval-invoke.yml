@@ -4,13 +4,21 @@ parameters:
 
 steps:
   - script: |
+      node -e "import('../scripts/skill-dependencies.ts').then(m => m.ensureSkillDependencies())"
+      CASE_ARGS=""
+      for f in cases/*.eval.yaml; do
+        if [ -f "$f" ]; then
+          CASE_ARGS="$CASE_ARGS -e $f"
+        fi
+      done
       node "$(Build.SourcesDirectory)/eng/common/scripts/eval/invoke-eval-shard.ts" \
-        --eval-args "$(evalArgs) --skill-dir $(Build.SourcesDirectory)/.github/skills" \
+        --eval-args "$(evalArgs)$CASE_ARGS --skill-dir $(Build.SourcesDirectory)/.github/skills" \
         --shard-name "$(shardName)" \
         --output-dir "$(Build.SourcesDirectory)/artifacts/vally-results/$(shardName)" \
         --threshold 1
     displayName: "vally eval $(shardName)"
     workingDirectory: $(Build.SourcesDirectory)/${{ parameters.vallyRoot }}
     env:
-      GITHUB_TOKEN: $(azuresdk-copilot-github-pat)
+      COPILOT_GITHUB_TOKEN: $(COPILOT_GITHUB_TOKEN)
+      VALLY_ARGUMENTS_JSON: '["--workers", 3]'
       npm_config_userconfig: $(resolvedNpmrcPath)
