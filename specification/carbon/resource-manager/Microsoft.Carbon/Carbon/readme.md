@@ -28,7 +28,7 @@ These are the global settings for the Carbon Optimization API.
 title: CarbonOptimizationClient
 openapi-type: arm
 openapi-subtype: rpaas
-tag: package-2026-10-01-preview
+tag: package-2025-04-01
 ```
 
 ### Tag: package-2025-04-01
