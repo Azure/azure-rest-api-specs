@@ -140,15 +140,15 @@ model UnifiedResilienceItemZonalResiliencyPosture {
   @doc("Count of resources that have not been evaluated for zonal resiliency.")
   notEvaluatedResourceCount?: int64;
 
-  @doc("Count of resources that were explicitly excluded from zonal resiliency by the user.")
-  @added(Versions.v2026_12_31_preview)
-  excludedResourceCount?: int64;
-
   @doc("Count of resources that require user confirmation for zonal resiliency.")
   userConfirmationNeededCount?: int64;
 
   @doc("The date and time when the zonal resiliency posture was last evaluated.")
   evaluationDateTime?: utcDateTime;
+
+  @doc("Count of resources that were explicitly excluded from zonal resiliency by the user. These resources are not included in notEvaluatedResourceCount.")
+  @added(Versions.v2026_12_31_preview)
+  excludedResourceCount?: int64;
 }
 
 @added(Versions.v2026_10_31_preview)
