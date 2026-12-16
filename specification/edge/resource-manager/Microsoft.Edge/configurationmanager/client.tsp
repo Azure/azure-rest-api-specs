@@ -233,21 +233,6 @@ using Microsoft.Edge;
   "BulkReviewSolutionContent",
   "csharp"
 );
-@@clientDoc(
-  BulkReviewSolutionParameter,
-  "Bulk review solution parameter",
-  DocumentationMode.replace
-);
-@@clientDoc(
-  BulkReviewSolutionParameter.targets,
-  "Targets to which solution needs to be reviewed",
-  DocumentationMode.replace
-);
-@@clientDoc(
-  BulkReviewTargetDetails,
-  "Bulk review target details",
-  DocumentationMode.replace
-);
 @@clientName(InstallSolutionParameter, "InstallSolutionContent", "csharp");
 @@clientName(
   BulkDeploySolutionParameter,
