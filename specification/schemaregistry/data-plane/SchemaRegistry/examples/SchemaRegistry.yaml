@@ -37,7 +37,7 @@ GetSchemaById:
           Schema-Group-Name: sample-sr-group
           Schema-Name: sample-json-schema
           Schema-Version: 4
-        body: '{"title":"Person","type":"object","properties":{"firstName":{"type":"string",},"lastName":{"type":"string",},"age":{"type":"integer","minimum":0}}}'
+        body: '{"title":"Person","type":"object","properties":{"firstName":{"type":"string"},"lastName":{"type":"string"},"age":{"type":"integer","minimum":0} } }'
   - title: Get Schema by ID
     since: "2023-07-01"
     id: GetSchemaById
@@ -101,7 +101,7 @@ GetSchemaByVersion:
           Schema-Name: sample-json-schema
           Schema-Version: 25
           Schema-Version-Location: https://sample-namespace.servicebus.windows.net/$schemagroups/sample-sr-group/schemas/sample-json-schema/versions/?api-version={api-version}
-        body: '{"title":"Person","type":"object","properties":{"firstName":{"type":"string",},"lastName":{"type":"string",},"age":{"type":"integer","minimum":0}}}'
+        body: '{"title":"Person","type":"object","properties":{"firstName":{"type":"string"},"lastName":{"type":"string"},"age":{"type":"integer","minimum":0} } }'
   - title: Get Schema by Version
     since: "2023-07-01"
     id: GetSchemaByVersion
@@ -153,7 +153,7 @@ GetSchemaPropertiesByContent:
       path:
         groupName: sample-sr-group
         schemaName: sample-json-schema
-      body: '{"title":"Person","type":"object","properties":{"firstName":{"type":"string",},"lastName":{"type":"string",},"age":{"type":"integer","minimum":0}}}'
+      body: '{"title":"Person","type":"object","properties":{"firstName":{"type":"string"},"lastName":{"type":"string"},"age":{"type":"integer","minimum":0} } }'
     responses:
       204:
         headers:
@@ -273,7 +273,7 @@ RegisterSchema:
       path:
         groupName: sample-sr-group
         schemaName: sample-json-schema
-      body: '{"title":"Person","type":"object","properties":{"firstName":{"type":"string",},"lastName":{"type":"string",},"age":{"type":"integer","minimum":0}}}'
+      body: '{"title":"Person","type":"object","properties":{"firstName":{"type":"string"},"lastName":{"type":"string"},"age":{"type":"integer","minimum":0} } }'
     responses:
       204:
         headers:
