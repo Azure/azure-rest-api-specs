@@ -2614,6 +2614,22 @@ paths:
           schema:
             type: string
           explode: false
+        - name: client_system_tools
+          in: query
+          required: false
+          description: |-
+            Opts this direct WebSocket session into client-side execution of a supported declared system tool.
+            Currently accepts only `transfer` and requires a WebSocket session without a handoff graph or managed
+            prompt-agent delegation. In preview and requires `VoiceAgents=V1Preview`.
+          schema:
+            $ref: '#/components/schemas/VoiceAgentClientSystemTool'
+            x-ms-foundry-meta:
+              required_previews:
+                - VoiceAgents=V1Preview
+          x-ms-foundry-meta:
+            required_previews:
+              - VoiceAgents=V1Preview
+          explode: false
         - name: Sec-WebSocket-Protocol
           in: header
           required: false
@@ -4322,6 +4338,22 @@ paths:
           description: Overrides Foundry conversation and audio persistence for this session.
           schema:
             type: boolean
+          explode: false
+        - name: client_system_tools
+          in: query
+          required: false
+          description: |-
+            Opts this direct WebSocket session into client-side execution of a supported declared system tool.
+            Currently accepts only `transfer` and requires a WebSocket session without managed prompt-agent
+            delegation. In preview and requires `VoiceAgents=V1Preview`.
+          schema:
+            $ref: '#/components/schemas/VoiceAgentClientSystemTool'
+            x-ms-foundry-meta:
+              required_previews:
+                - VoiceAgents=V1Preview
+          x-ms-foundry-meta:
+            required_previews:
+              - VoiceAgents=V1Preview
           explode: false
         - name: api-version
           in: query
@@ -40382,6 +40414,11 @@ components:
       enum:
         - session.avatar.connect
         - rtc.call.sdp.create
+        - system_tool.result
+        - system_tool.cancel
+      x-ms-foundry-meta:
+        conditional_previews:
+          - VoiceAgents=V1Preview
     Azure.AI.ProjectsInternal.VoiceAgentServerEventTypeExtension:
       type: string
       enum:
@@ -40407,6 +40444,10 @@ components:
         - session.handoff.started
         - session.handoff.completed
         - session.handoff.aborted
+        - session.system_tools.ready
+        - system_tool.requested
+        - system_tool.result.acknowledged
+        - system_tool.cancelled
       x-ms-foundry-meta:
         conditional_previews:
           - VoiceAgents=V1Preview
@@ -73005,6 +73046,8 @@ components:
           response.create: '#/components/schemas/OpenAI.RealtimeClientEventResponseCreate'
           session.update: '#/components/schemas/OpenAI.RealtimeClientEventSessionUpdate'
           rtc.call.sdp.create: '#/components/schemas/VoiceAgentClientEventRtcCallSdpCreate'
+          system_tool.result: '#/components/schemas/VoiceAgentClientEventSystemToolResult'
+          system_tool.cancel: '#/components/schemas/VoiceAgentClientEventSystemToolCancel'
           session.avatar.connect: '#/components/schemas/VoiceAgentClientEventSessionAvatarConnect'
       description: A realtime client event.
     OpenAI.RealtimeClientEventConversationItemCreate:
@@ -74772,6 +74815,10 @@ components:
           response.animation_viseme.delta: '#/components/schemas/VoiceAgentServerEventResponseAnimationVisemeDelta'
           response.animation_viseme.done: '#/components/schemas/VoiceAgentServerEventResponseAnimationVisemeDone'
           response.video.delta: '#/components/schemas/VoiceAgentServerEventResponseVideoDelta'
+          session.system_tools.ready: '#/components/schemas/VoiceAgentServerEventSessionSystemToolsReady'
+          system_tool.requested: '#/components/schemas/VoiceAgentServerEventSystemToolRequested'
+          system_tool.result.acknowledged: '#/components/schemas/VoiceAgentServerEventSystemToolResultAcknowledged'
+          system_tool.cancelled: '#/components/schemas/VoiceAgentServerEventSystemToolCancelled'
           conversation.created: '#/components/schemas/OpenAI.RealtimeServerEventConversationCreated'
           input_audio_buffer.dtmf_event_received: '#/components/schemas/OpenAI.RealtimeServerEventInputAudioBufferDtmfEventReceived'
           error: '#/components/schemas/OpenAI.RealtimeServerEventRealtimeServerEventError'
@@ -90962,7 +91009,7 @@ components:
           type: string
           minLength: 1
           maxLength: 256
-          description: 'Source: nonempty resource-account GUID. Transfer: user/resource-account GUID or 28:orgid:{guid}.'
+          description: 'Source: nonempty resource-account GUID. Transfer: bare user/resource-account GUID, `8:{orgid|dod|gcch}:{guid}` (Teams user), or `28:{orgid|dod|gcch}:{guid}` (Teams app or resource account).'
       allOf:
         - $ref: '#/components/schemas/TelephonyAddress'
       description: Teams source/transfer identity, validated by role and provider. Not supported for outbound recipients.
@@ -91122,6 +91169,181 @@ components:
       description: Extensible endpoint address kinds. Address type describes the endpoint independently of the provider.
       x-ms-foundry-meta:
         conditional_previews:
+          - VoiceAgents=V1Preview
+    TelephonyAmdCategory:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - human
+            - machine-screening
+            - machine-ivr
+            - machine-vm
+            - wait
+            - uncertain
+            - machine-unavailable
+      description: Answering-party classification emitted by outbound answering-machine detection. Additional string codes may be returned.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    TelephonyAmdEvent:
+      type: object
+      required:
+        - detection_id
+        - event_seq
+        - category
+        - reason
+        - prediction
+        - voicemail_playout
+      properties:
+        detection_id:
+          type: string
+          description: Identifies one detector instance on this call.
+        event_seq:
+          type: integer
+          format: int64
+          minimum: 1
+          description: Monotonic sequence number within this detector.
+        category:
+          anyOf:
+            - $ref: '#/components/schemas/TelephonyAmdCategory'
+            - type: 'null'
+          description: Decisive classification on success, or null when detection ends without a decisive classification.
+        reason:
+          type: string
+          description: Why the event was reported (for example `prediction`, `menu_observed`, `finished`, `application_handoff`, `inference_timeout`, `max_uncertain_turns`, `idle_timeout`, `timeout`, `participant_disconnected`, or `internal_error`).
+        prediction:
+          anyOf:
+            - $ref: '#/components/schemas/TelephonyAmdPrediction'
+            - type: 'null'
+          description: This turn's observation, or the last reported turn when detection ends.
+        menu:
+          $ref: '#/components/schemas/TelephonyAmdMenu'
+          description: Present on `amd_menu_observed` events.
+        voicemail_playout:
+          anyOf:
+            - $ref: '#/components/schemas/TelephonyAmdVoicemailPlayout'
+            - type: 'null'
+          description: Voicemail playback outcome on completion; observation mode never initiates playback.
+      description: An answering-machine detection observation attached to an authorized telephony call record.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    TelephonyAmdMenu:
+      type: object
+      required:
+        - menu_id
+        - turn_id
+      properties:
+        menu_id:
+          type: string
+          description: Opaque identifier, stable for a repeat of this menu on this detection.
+        turn_id:
+          type: integer
+          format: int64
+          minimum: 1
+          description: Called-party turn that offered these options.
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/TelephonyAmdMenuOption'
+          description: "Offered choices, returned only when persisted (`store: true`) and authorized for this reader's voice-session access."
+      description: A menu observed on the current outbound call leg.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    TelephonyAmdMenuOption:
+      type: object
+      required:
+        - label
+        - dtmf
+      properties:
+        label:
+          type: string
+          description: The option as described by the called party.
+        dtmf:
+          type: string
+          description: One telephone keypad digit.
+      description: A keypad option explicitly offered by a called-party menu.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    TelephonyAmdPrediction:
+      type: object
+      required:
+        - turn_id
+        - category
+        - stage
+        - reason
+        - speech_duration_ms
+        - delay_ms
+        - inference_duration_ms
+      properties:
+        turn_id:
+          type: integer
+          format: int64
+          minimum: 1
+          description: Monotonic called-party turn number.
+        category:
+          $ref: '#/components/schemas/TelephonyAmdCategory'
+          description: Answering-party classification for this turn.
+        stage:
+          anyOf:
+            - $ref: '#/components/schemas/TelephonyAmdStage'
+            - type: 'null'
+          description: Current machine stage, if one has been established.
+        reason:
+          type: string
+          description: Why this prediction was emitted (for example `prediction`, `inference_timeout`, `inference_error`, or `reused`).
+        speech_duration_ms:
+          anyOf:
+            - type: integer
+              format: int64
+            - type: 'null'
+          minimum: 0
+          description: Measured duration of the called-party audio in milliseconds, when available.
+        delay_ms:
+          anyOf:
+            - type: integer
+              format: int64
+            - type: 'null'
+          minimum: 0
+          description: Time between evidence arrival and classification in milliseconds, when available.
+        inference_duration_ms:
+          anyOf:
+            - type: integer
+              format: int64
+            - type: 'null'
+          minimum: 0
+          description: Time spent on inference in milliseconds, when available.
+      description: Content-free observation of a settled called-party utterance.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    TelephonyAmdStage:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - machine-screening
+            - machine-ivr
+            - machine-vm
+      description: Current machine stage established during outbound answering-machine detection.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    TelephonyAmdVoicemailPlayout:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - not_attempted
+            - not_played
+            - played
+            - unknown
+      description: Voicemail message playback outcome reported when outbound AMD completes.
+      x-ms-foundry-meta:
+        required_previews:
           - VoiceAgents=V1Preview
     TelephonyBinding:
       type: object
@@ -91512,6 +91734,12 @@ components:
           format: int32
           minimum: 0
           description: The provider subcode associated with the event.
+        amd:
+          $ref: '#/components/schemas/TelephonyAmdEvent'
+          description: Answering-party observation, present when the event belongs to outbound answering-machine detection. In preview and requires `VoiceAgents=V1Preview`.
+          x-ms-foundry-meta:
+            required_previews:
+              - VoiceAgents=V1Preview
       description: A bounded durable observation in the lifecycle of one telephony call.
     TelephonyCallLifecycleEventName:
       anyOf:
@@ -91529,7 +91757,13 @@ components:
             - telephony.call.transfer
             - telephony.call.hangup
             - telephony.call.disconnect
+            - amd_prediction
+            - amd_menu_observed
+            - amd_completed
       description: A provider-neutral lifecycle event name. Known values are stable; additional values may be added over time.
+      x-ms-foundry-meta:
+        conditional_previews:
+          - VoiceAgents=V1Preview
     TelephonyCallLifecycleEventOutcome:
       anyOf:
         - type: string
@@ -93686,6 +93920,85 @@ components:
         - virtual-public-preview
         - v1
       description: Microsoft Foundry API versions
+    VoiceAgentAmdMode:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - observe
+            - managed
+      description: Execution mode for outbound answering-machine detection.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentAmdObserveUntil:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - first_decision
+            - terminal
+      description: Observation boundary when `answering_machine_detection` runs in `observe` mode.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentAmdRecordingWindow:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - tone
+            - tone_or_invitation
+      description: Recording trigger rule for an agent-handled voicemail stage.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentAmdStageHandler:
+      type: object
+      properties:
+        handler:
+          $ref: '#/components/schemas/VoiceAgentAmdStageHandlerType'
+          description: Stage owner. Defaults to `agent`.
+          default: agent
+        instructions:
+          type: string
+          minLength: 1
+          maxLength: 4096
+          description: Stage-specific guidance for the main voice agent, limited to 4096 UTF-8 bytes. Accepted only when `handler` is `agent`.
+        recording_window:
+          $ref: '#/components/schemas/VoiceAgentAmdRecordingWindow'
+          description: Recording window policy for an agent-handled `voicemail` stage. Defaults to `tone`. Rejected on `screening`, `ivr`, or `application` handlers.
+      description: Per-stage handler configuration for managed outbound answering-machine detection.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentAmdStageHandlerType:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - agent
+            - application
+      description: Owner for a managed outbound AMD call stage.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentAmdStages:
+      type: object
+      properties:
+        screening:
+          $ref: '#/components/schemas/VoiceAgentAmdStageHandler'
+          description: Handler for a call-screening prompt.
+        ivr:
+          $ref: '#/components/schemas/VoiceAgentAmdStageHandler'
+          description: Handler for an automated IVR menu.
+        voicemail:
+          $ref: '#/components/schemas/VoiceAgentAmdStageHandler'
+          description: Handler for a voicemail greeting.
+      description: Per-stage ownership for managed outbound answering-machine detection. Omitted stages default to the `agent` handler.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     VoiceAgentAnimationConfig:
       type: object
       properties:
@@ -93707,6 +94020,38 @@ components:
         - blendshapes
         - viseme_id
       description: An animation output produced by a voice-agent session.
+    VoiceAgentAnsweringMachineDetectionSystemTool:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          enum:
+            - answering_machine_detection
+          description: The service-managed control action. Always `answering_machine_detection`.
+        mode:
+          $ref: '#/components/schemas/VoiceAgentAmdMode'
+          description: Observe by default. Managed mode requires a capable call owner and is rejected before dialing when unsupported. Mutually exclusive with `on_voicemail`.
+        observe_until:
+          $ref: '#/components/schemas/VoiceAgentAmdObserveUntil'
+          description: 'Observe until the first decisive classification (default), or continue through machine stages until a terminal outcome. Valid only with `mode: observe` and mutually exclusive with `on_voicemail`.'
+        stages:
+          $ref: '#/components/schemas/VoiceAgentAmdStages'
+          description: 'Managed-mode per-stage handlers. Omitted stages use the `agent` handler. Valid only with `mode: managed` and mutually exclusive with `on_voicemail`.'
+        on_voicemail:
+          $ref: '#/components/schemas/VoiceAgentVoicemailAction'
+          description: Apply one explicit action when the first decisive result is voicemail. Mutually exclusive with `mode`, `observe_until`, and `stages`. Without an action, the default is observation only.
+      allOf:
+        - $ref: '#/components/schemas/VoiceAgentSystemTool'
+      description: |-
+        Detects the answering party over multiple turns on outbound telephone calls. Never exposed as a model-callable tool;
+        declare at most once at the top level of the agent (not inside inline Handoff subagents). `timeout_seconds` is not
+        supported on this declaration, and `description` is accepted only when `on_voicemail` is set. `on_voicemail` is
+        mutually exclusive with `mode`, `observe_until`, and `stages`.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     VoiceAgentAudioConfig:
       type: object
       properties:
@@ -94125,6 +94470,10 @@ components:
           type: boolean
           description: Persists conversation content and audio in Foundry, not native Live recordings. Defaults to false.
           default: false
+        dtmf_events:
+          type: boolean
+          description: Whether telephone keypad presses are forwarded to the voice agent as user text. Defaults to false. Keys reserved by `collect_dtmf` are not forwarded.
+          default: false
       discriminator:
         propertyName: sub_protocol
         mapping:
@@ -94150,6 +94499,8 @@ components:
         - $ref: '#/components/schemas/VoiceAgentClientEventSessionUpdate'
         - $ref: '#/components/schemas/VoiceAgentClientEventSessionAvatarConnect'
         - $ref: '#/components/schemas/VoiceAgentClientEventRtcCallSdpCreate'
+        - $ref: '#/components/schemas/VoiceAgentClientEventSystemToolResult'
+        - $ref: '#/components/schemas/VoiceAgentClientEventSystemToolCancel'
       description: A stable v1 message sent by a client over a voice-agent WebSocket.
       x-foundry-event-direction: client
     VoiceAgentClientEventRtcCallSdpCreate:
@@ -94214,9 +94565,108 @@ components:
           $ref: '#/components/schemas/VoiceAgentSessionUpdate'
           description: The voice-agent session settings to update.
       description: The `session.update` client event.
+    VoiceAgentClientEventSystemToolCancel:
+      type: object
+      required:
+        - type
+        - call_id
+        - name
+      properties:
+        type:
+          type: string
+          enum:
+            - system_tool.cancel
+        event_id:
+          type: string
+        call_id:
+          type: string
+          description: Correlation identifier matching `system_tool.requested.call_id`.
+        name:
+          $ref: '#/components/schemas/VoiceAgentClientSystemTool'
+          description: The delegated system-tool name.
+      allOf:
+        - $ref: '#/components/schemas/OpenAI.RealtimeClientEvent'
+      description: The `system_tool.cancel` client event cancelling an in-flight client-executed system tool.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentClientEventSystemToolResult:
+      type: object
+      required:
+        - type
+        - call_id
+        - name
+        - status
+      properties:
+        type:
+          type: string
+          enum:
+            - system_tool.result
+        event_id:
+          type: string
+        call_id:
+          type: string
+          description: Correlation identifier matching `system_tool.requested.call_id`.
+        name:
+          $ref: '#/components/schemas/VoiceAgentClientSystemTool'
+          description: The delegated system-tool name.
+        status:
+          $ref: '#/components/schemas/VoiceAgentClientTransferStatus'
+          description: Terminal execution status.
+      allOf:
+        - $ref: '#/components/schemas/OpenAI.RealtimeClientEvent'
+      description: The `system_tool.result` client event reporting the terminal outcome of a client-executed system tool.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     VoiceAgentClientEventTypeExtensions:
       $ref: '#/components/schemas/Azure.AI.ProjectsInternal.VoiceAgentClientEventTypeExtension'
       description: Voice-specific members added to the OpenAI client-event discriminator.
+    VoiceAgentClientSystemTool:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - transfer
+      description: A system tool that a direct WebSocket client may opt in to execute locally via `client_system_tools`.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentClientSystemToolCancellationReason:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - deadline_exceeded
+            - delegation_changed
+            - client_cancelled
+      description: Reason a client-executed system-tool request was cancelled.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentClientSystemToolExecutionMode:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - client
+      description: Execution owner reported in `session.system_tools.ready`.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentClientTransferStatus:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - transferred
+            - not_answered
+            - not_executed
+            - failed_or_uncertain
+      description: Terminal status reported by the client for a delegated `transfer` system tool.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     VoiceAgentCollectDtmfStartArguments:
       type: object
       required:
@@ -94263,7 +94713,6 @@ components:
       type: object
       required:
         - secret
-        - from_phone_number
       properties:
         secret:
           type: boolean
@@ -94278,9 +94727,11 @@ components:
           maximum: 300
           description: The collection timeout in seconds, from 1 to 300, including receiver setup. Overrides the agent timeout; if both are omitted, defaults to 60 seconds. Duplicate calls do not reset the timeout.
         from_phone_number:
-          type: string
+          anyOf:
+            - type: string
+            - type: 'null'
           pattern: ^\+[1-9][0-9]{1,14}$
-          description: The expected SMS sender in canonical E.164 form, explicitly selected at start without Caller ID fallback. This is routing, not authenticated identity.
+          description: Optional assertion of the current telephone peer in canonical E.164 form. Omit or set to null to use the current telephone peer's Caller ID; another sender is not supported. This is routing, not authenticated identity.
       description: Model-call SMS collection arguments, validated before receiver setup. The model supplies the sender, not the collected SMS.
     VoiceAgentCollectSmsSystemTool:
       type: object
@@ -94339,7 +94790,7 @@ components:
           description: The model to use for this agent. Required with `model_type` for a model-backed voice agent and omitted when `conversation_engine` is provided. The model must support realtime or cascaded voice.
         conversation_engine:
           $ref: '#/components/schemas/VoiceConversationEngine'
-          description: The engine that owns conversation handling for this voice agent. Exactly one of this property and the model-backed configuration (`model_type` with `model`) must be provided. When this property is provided, `model_type`, `model`, `instructions`, `tools`, and `tool_choice` must be omitted, and `greeting.tool_choice` cannot be `required`, because the engine owns the conversation logic. The initial implementation supports a hosted-agent engine.
+          description: The engine that owns conversation handling for this voice agent. Exactly one of this property and the model-backed configuration (`model_type` with `model`) must be provided. When this property is provided, `model_type`, `model`, `instructions`, and `tool_choice` must be omitted, `tools` may only declare the automatic `answering_machine_detection` system tool (for `hosted_agent`), and `greeting.tool_choice` cannot be `required`, because the engine owns the conversation logic. The initial implementation supports a hosted-agent engine.
         greeting:
           $ref: '#/components/schemas/VoiceAgentGreetingConfig'
           description: Optional session-start greeting. Template mode speaks exact rendered text; LLM-generated mode asks the session model to author the opening response and may use configured tools.
@@ -95157,6 +95608,34 @@ components:
       allOf:
         - $ref: '#/components/schemas/VoiceAgentSystemTool'
       description: Switches supported conversation language settings.
+    VoiceAgentLiveAnsweringMachineDetectionSystemTool:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          enum:
+            - answering_machine_detection
+          description: The service-managed control action. Always `answering_machine_detection`.
+        mode:
+          $ref: '#/components/schemas/VoiceAgentAmdMode'
+          description: Observe by default. Managed mode requires a capable call owner and is rejected before dialing when unsupported. Mutually exclusive with `on_voicemail`.
+        observe_until:
+          $ref: '#/components/schemas/VoiceAgentAmdObserveUntil'
+          description: 'Observe until the first decisive classification (default), or continue through machine stages until a terminal outcome. Valid only with `mode: observe` and mutually exclusive with `on_voicemail`.'
+        stages:
+          $ref: '#/components/schemas/VoiceAgentAmdStages'
+          description: 'Managed-mode per-stage handlers. Omitted stages use the `agent` handler. Valid only with `mode: managed` and mutually exclusive with `on_voicemail`.'
+        on_voicemail:
+          $ref: '#/components/schemas/VoiceAgentVoicemailAction'
+          description: Apply one explicit action when the first decisive result is voicemail. Mutually exclusive with `mode`, `observe_until`, and `stages`. Without an action, the default is observation only.
+      allOf:
+        - $ref: '#/components/schemas/VoiceAgentLiveSystemTool'
+      description: Detects the answering party over multiple turns on outbound telephone calls for a Live voice agent. Does not require delegation.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     VoiceAgentLiveClientDelegation:
       type: object
       required:
@@ -95199,8 +95678,43 @@ components:
         required_previews:
           - VoiceAgents=V1Preview
     VoiceAgentLiveClientEvent:
-      $ref: '#/components/schemas/OpenAI.LiveClientEvent'
+      anyOf:
+        - $ref: '#/components/schemas/OpenAI.LiveClientEvent'
+        - $ref: '#/components/schemas/VoiceAgentClientEventSystemToolResult'
+        - $ref: '#/components/schemas/VoiceAgentClientEventSystemToolCancel'
       description: A client event sent over a GPT Live voice-agent WebSocket.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentLiveCollectDtmfSystemTool:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          enum:
+            - collect_dtmf
+          description: The service-managed control action. Always `collect_dtmf`.
+      allOf:
+        - $ref: '#/components/schemas/VoiceAgentLiveSystemTool'
+      description: Collects keypad digits on the current call for a Live voice agent.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentLiveCollectSmsSystemTool:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          enum:
+            - collect_sms
+          description: The service-managed control action. Always `collect_sms`.
+      allOf:
+        - $ref: '#/components/schemas/VoiceAgentLiveSystemTool'
+      description: Collects one complete SMS from the current telephone peer on a Live voice agent.
       x-ms-foundry-meta:
         required_previews:
           - VoiceAgents=V1Preview
@@ -95308,6 +95822,18 @@ components:
         delegation:
           $ref: '#/components/schemas/VoiceAgentLiveDelegation'
           description: Delegation settings. Omit for client mode. responses.model is a backend deployment name in the Live resource, not a model catalog ID.
+        system_tools:
+          type: array
+          items:
+            $ref: '#/components/schemas/VoiceAgentLiveSystemTool'
+          description: |-
+            Optional Foundry-owned controls executed by the service or an explicitly opted-in client session. Unlike Realtime
+            `tools`, entries in `system_tools` have no `type` discriminator. `answering_machine_detection` does not require
+            delegation; callable system tools require service-owned delegation (`responses` or `foundry_managed_agent`). Live
+            `system_tools` is in preview and requires `VoiceAgents=V1Preview`.
+          x-ms-foundry-meta:
+            required_previews:
+              - VoiceAgents=V1Preview
       allOf:
         - $ref: '#/components/schemas/VoiceAgentBaseDefinition'
       description: |-
@@ -95443,6 +95969,38 @@ components:
       x-ms-foundry-meta:
         required_previews:
           - VoiceAgents=V1Preview
+    VoiceAgentLiveDigitRecognitionSystemTool:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          enum:
+            - digit_recognition
+          description: The service-managed control action. Always `digit_recognition`.
+      allOf:
+        - $ref: '#/components/schemas/VoiceAgentLiveSystemTool'
+      description: Retrieves the unchanged transcript of the last user audio turn on a Live voice agent.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentLiveEndConversationSystemTool:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          enum:
+            - end_conversation
+          description: The service-managed control action. Always `end_conversation`.
+      allOf:
+        - $ref: '#/components/schemas/VoiceAgentLiveSystemTool'
+      description: Ends the active Live conversation.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     VoiceAgentLiveFoundryManagedAgentDelegationItem:
       type: object
       required:
@@ -95504,6 +96062,22 @@ components:
       allOf:
         - $ref: '#/components/schemas/VoiceAgentLiveConversationItem'
       description: A stored user speech segment.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentLiveLanguageDetectionSystemTool:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          enum:
+            - language_detection
+          description: The service-managed control action. Always `language_detection`.
+      allOf:
+        - $ref: '#/components/schemas/VoiceAgentLiveSystemTool'
+      description: Switches supported conversation language settings on a Live voice agent.
       x-ms-foundry-meta:
         required_previews:
           - VoiceAgents=V1Preview
@@ -95593,8 +96167,45 @@ components:
       x-ms-foundry-meta:
         required_previews:
           - VoiceAgents=V1Preview
+    VoiceAgentLiveSendDtmfSystemTool:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          enum:
+            - send_dtmf
+          description: The service-managed control action. Always `send_dtmf`.
+      allOf:
+        - $ref: '#/components/schemas/VoiceAgentLiveSystemTool'
+      description: Sends literal or templated keypad digits on a Live voice agent.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentLiveSendSmsSystemTool:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          enum:
+            - send_sms
+          description: The service-managed control action. Always `send_sms`.
+      allOf:
+        - $ref: '#/components/schemas/VoiceAgentLiveSystemTool'
+      description: Sends a text message from the Agent's SMS-capable number on a Live voice agent.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     VoiceAgentLiveServerEvent:
-      $ref: '#/components/schemas/OpenAI.LiveServerEvent'
+      anyOf:
+        - $ref: '#/components/schemas/OpenAI.LiveServerEvent'
+        - $ref: '#/components/schemas/VoiceAgentServerEventSessionSystemToolsReady'
+        - $ref: '#/components/schemas/VoiceAgentServerEventSystemToolRequested'
+        - $ref: '#/components/schemas/VoiceAgentServerEventSystemToolResultAcknowledged'
+        - $ref: '#/components/schemas/VoiceAgentServerEventSystemToolCancelled'
       description: A server event received over a GPT Live voice-agent WebSocket.
       x-ms-foundry-meta:
         required_previews:
@@ -95657,6 +96268,65 @@ components:
             - type: 'null'
           description: Delegation owner. foundry_managed_agent sessions report the pinned target, including the resolved agent_version.
       description: Live session resource reported to Foundry clients. GPT Live runs native client delegation for foundry_managed_agent sessions; Foundry reports the effective owner.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentLiveSystemTool:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          $ref: '#/components/schemas/VoiceAgentSystemToolName'
+          description: The service-managed control action. Known values are stable; additional values may be added over time.
+        description:
+          type: string
+          description: An optional description of the system tool.
+        timeout_seconds:
+          $ref: '#/components/schemas/FoundryDurationSeconds'
+          description: The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. Not supported on `answering_machine_detection`.
+          maximum: 300
+          minimum: 1
+      discriminator:
+        propertyName: name
+        mapping:
+          end_conversation: '#/components/schemas/VoiceAgentLiveEndConversationSystemTool'
+          language_detection: '#/components/schemas/VoiceAgentLiveLanguageDetectionSystemTool'
+          digit_recognition: '#/components/schemas/VoiceAgentLiveDigitRecognitionSystemTool'
+          collect_sms: '#/components/schemas/VoiceAgentLiveCollectSmsSystemTool'
+          collect_dtmf: '#/components/schemas/VoiceAgentLiveCollectDtmfSystemTool'
+          transfer: '#/components/schemas/VoiceAgentLiveTransferSystemTool'
+          send_dtmf: '#/components/schemas/VoiceAgentLiveSendDtmfSystemTool'
+          send_sms: '#/components/schemas/VoiceAgentLiveSendSmsSystemTool'
+          answering_machine_detection: '#/components/schemas/VoiceAgentLiveAnsweringMachineDetectionSystemTool'
+      description: A Foundry-owned control declared in a Live voice agent's `system_tools` array. Discriminated by `name` without a `type` field.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentLiveTransferSystemTool:
+      type: object
+      required:
+        - name
+        - targets
+      properties:
+        name:
+          type: string
+          enum:
+            - transfer
+          description: The service-managed control action. Always `transfer`.
+        require_handoff:
+          type: boolean
+          description: Require a non-blank handoff summary in each model-generated transfer call. Defaults to false; does not guarantee delivery to the recipient.
+          default: false
+        targets:
+          type: array
+          items:
+            $ref: '#/components/schemas/VoiceAgentTransferTarget'
+          minItems: 1
+          description: The non-empty set of logical targets that the model may select.
+      allOf:
+        - $ref: '#/components/schemas/VoiceAgentLiveSystemTool'
+      description: Requests a transfer to an explicitly configured logical target on a Live voice agent.
       x-ms-foundry-meta:
         required_previews:
           - VoiceAgents=V1Preview
@@ -96228,6 +96898,10 @@ components:
         - $ref: '#/components/schemas/VoiceAgentServerEventSessionHandoffStarted'
         - $ref: '#/components/schemas/VoiceAgentServerEventSessionHandoffCompleted'
         - $ref: '#/components/schemas/VoiceAgentServerEventSessionHandoffAborted'
+        - $ref: '#/components/schemas/VoiceAgentServerEventSessionSystemToolsReady'
+        - $ref: '#/components/schemas/VoiceAgentServerEventSystemToolRequested'
+        - $ref: '#/components/schemas/VoiceAgentServerEventSystemToolResultAcknowledged'
+        - $ref: '#/components/schemas/VoiceAgentServerEventSystemToolCancelled'
       description: A stable v1 message sent by the service over a voice-agent transport. In WebSocket transport mode, messages are JSON text frames on the WebSocket. In WebRTC transport mode, JSON event messages are exchanged over the peer-to-peer data channel while the signaling WebSocket carries only SDP.
       x-ms-foundry-meta:
         conditional_previews:
@@ -96923,6 +97597,34 @@ components:
       allOf:
         - $ref: '#/components/schemas/OpenAI.RealtimeServerEvent'
       description: The `session.subagent.started` server event.
+    VoiceAgentServerEventSessionSystemToolsReady:
+      type: object
+      required:
+        - type
+        - event_id
+        - execution
+        - tools
+      properties:
+        type:
+          type: string
+          enum:
+            - session.system_tools.ready
+        event_id:
+          type: string
+        execution:
+          $ref: '#/components/schemas/VoiceAgentClientSystemToolExecutionMode'
+          description: The execution owner. Always `client`.
+        tools:
+          type: array
+          items:
+            $ref: '#/components/schemas/VoiceAgentClientSystemTool'
+          description: System tools delegated to the client for this session.
+      allOf:
+        - $ref: '#/components/schemas/OpenAI.RealtimeServerEvent'
+      description: The `session.system_tools.ready` server event announcing client-executed system tools on the session.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     VoiceAgentServerEventSystemToolArgumentsDelta:
       type: object
       required:
@@ -97006,6 +97708,110 @@ components:
       allOf:
         - $ref: '#/components/schemas/OpenAI.RealtimeServerEvent'
       description: The completed intent arguments for a system tool, not provider success or a request for a customer function result.
+    VoiceAgentServerEventSystemToolCancelled:
+      type: object
+      required:
+        - type
+        - event_id
+        - call_id
+        - name
+        - reason
+      properties:
+        type:
+          type: string
+          enum:
+            - system_tool.cancelled
+        event_id:
+          type: string
+        call_id:
+          type: string
+          description: Correlation identifier matching `system_tool.requested.call_id`.
+        name:
+          $ref: '#/components/schemas/VoiceAgentClientSystemTool'
+          description: The delegated system-tool name.
+        reason:
+          $ref: '#/components/schemas/VoiceAgentClientSystemToolCancellationReason'
+          description: Why the request was cancelled.
+      allOf:
+        - $ref: '#/components/schemas/OpenAI.RealtimeServerEvent'
+      description: The `system_tool.cancelled` server event notifying the client that a delegated system-tool request ended without a client result.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentServerEventSystemToolRequested:
+      type: object
+      required:
+        - type
+        - event_id
+        - call_id
+        - name
+        - response_id
+        - target
+        - reason
+        - expires_at
+      properties:
+        type:
+          type: string
+          enum:
+            - system_tool.requested
+        event_id:
+          type: string
+        call_id:
+          type: string
+          description: Correlation identifier for this system-tool invocation.
+        name:
+          $ref: '#/components/schemas/VoiceAgentClientSystemTool'
+          description: The delegated system-tool name.
+        response_id:
+          type: string
+          description: Identifier of the model response that triggered this request.
+        target:
+          type: string
+          description: Configured logical transfer target name selected by the model.
+        reason:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: Optional model-provided handoff summary or reason.
+        expires_at:
+          $ref: '#/components/schemas/FoundryTimestamp'
+          description: Unix timestamp (in seconds) after which the request expires as `failed_or_uncertain`.
+      allOf:
+        - $ref: '#/components/schemas/OpenAI.RealtimeServerEvent'
+      description: The `system_tool.requested` server event asking the client to execute a declared transfer target.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentServerEventSystemToolResultAcknowledged:
+      type: object
+      required:
+        - type
+        - event_id
+        - call_id
+        - name
+        - status
+      properties:
+        type:
+          type: string
+          enum:
+            - system_tool.result.acknowledged
+        event_id:
+          type: string
+        call_id:
+          type: string
+          description: Correlation identifier matching `system_tool.result.call_id`.
+        name:
+          $ref: '#/components/schemas/VoiceAgentClientSystemTool'
+          description: The delegated system-tool name.
+        status:
+          $ref: '#/components/schemas/VoiceAgentClientTransferStatus'
+          description: Accepted terminal status.
+      allOf:
+        - $ref: '#/components/schemas/OpenAI.RealtimeServerEvent'
+      description: The `system_tool.result.acknowledged` server event confirming receipt of `system_tool.result`.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     VoiceAgentServerEventTypeExtensions:
       $ref: '#/components/schemas/Azure.AI.ProjectsInternal.VoiceAgentServerEventTypeExtension'
       description: Voice-specific members added to the OpenAI server-event discriminator.
@@ -97498,6 +98304,7 @@ components:
           transfer: '#/components/schemas/VoiceAgentTransferSystemTool'
           send_dtmf: '#/components/schemas/VoiceAgentSendDtmfSystemTool'
           send_sms: '#/components/schemas/VoiceAgentSendSmsSystemTool'
+          answering_machine_detection: '#/components/schemas/VoiceAgentAnsweringMachineDetectionSystemTool'
       allOf:
         - $ref: '#/components/schemas/VoiceAgentTool'
       description: A service-managed control that acts on the active voice session without customer code or external authentication.
@@ -97568,7 +98375,11 @@ components:
             - collect_dtmf
             - send_dtmf
             - send_sms
+            - answering_machine_detection
       description: A service-managed voice-session control action. Known values are stable; additional values may be added over time.
+      x-ms-foundry-meta:
+        conditional_previews:
+          - VoiceAgents=V1Preview
     VoiceAgentTemplateGreetingConfig:
       type: object
       required:
@@ -97911,6 +98722,102 @@ components:
         - `avatar-voice-sync`: all `azure-standard` fields except `voice` and `style`, plus `personal_voice_model`;
           the voice name is derived from the avatar.
         - `azure-realtime-native`: `voice` and `speed`.
+    VoiceAgentVoicemailAction:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          $ref: '#/components/schemas/VoiceAgentVoicemailActionType'
+          description: The voicemail action type.
+      discriminator:
+        propertyName: type
+        mapping:
+          hangup: '#/components/schemas/VoiceAgentVoicemailHangupAction'
+          leave_message: '#/components/schemas/VoiceAgentVoicemailLeaveMessageAction'
+          agent_decides: '#/components/schemas/VoiceAgentVoicemailAgentDecidesAction'
+      description: Explicit action to take when the first decisive answering-machine detection result is voicemail.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentVoicemailActionType:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - hangup
+            - leave_message
+            - agent_decides
+      description: Action type taken when the first decisive AMD result is voicemail.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentVoicemailAgentDecidesAction:
+      type: object
+      required:
+        - type
+        - instructions
+      properties:
+        type:
+          type: string
+          enum:
+            - agent_decides
+          description: The voicemail action type. Always `agent_decides`.
+        instructions:
+          type: string
+          minLength: 1
+          maxLength: 450
+          description: Instructions for the main voice agent when voicemail is detected. Non-blank, at most 450 UTF-8 bytes.
+      allOf:
+        - $ref: '#/components/schemas/VoiceAgentVoicemailAction'
+      description: Pass the voicemail verdict and instructions to the main voice agent so it continues the call using its configured tools.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentVoicemailHangupAction:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum:
+            - hangup
+          description: The voicemail action type. Always `hangup`.
+      allOf:
+        - $ref: '#/components/schemas/VoiceAgentVoicemailAction'
+      description: Hang up without leaving a voicemail message.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentVoicemailLeaveMessageAction:
+      type: object
+      required:
+        - type
+        - message
+      properties:
+        type:
+          type: string
+          enum:
+            - leave_message
+          description: The voicemail action type. Always `leave_message`.
+        message:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: Literal message to play when voicemail recording starts. Non-blank, at most 500 UTF-8 bytes.
+        message_timeout_seconds:
+          $ref: '#/components/schemas/FoundryDurationSeconds'
+          description: Maximum message playback duration in seconds, from 1 to 120. Defaults to 60 seconds.
+          maximum: 120
+          minimum: 1
+          default: 60
+      allOf:
+        - $ref: '#/components/schemas/VoiceAgentVoicemailAction'
+      description: Leave the configured literal message once the voicemail recording window opens, then hang up after playback.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     VoiceAgentWebSocketSubprotocol:
       type: string
       enum:

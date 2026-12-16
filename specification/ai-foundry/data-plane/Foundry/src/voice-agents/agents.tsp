@@ -125,6 +125,9 @@ model VoiceAgentBaseDefinition extends AgentDefinition {
 
   @doc("Persists conversation content and audio in Foundry, not native Live recordings. Defaults to false.")
   store?: boolean = false;
+
+  @doc("Whether telephone keypad presses are forwarded to the voice agent as user text. Defaults to false. Keys reserved by `collect_dtmf` are not forwarded.")
+  dtmf_events?: boolean = false;
 }
 
 @doc("Voice protocol; realtime includes cascaded models.")
@@ -149,7 +152,7 @@ model VoiceAgentDefinition extends VoiceAgentBaseDefinition {
   @doc("The model to use for this agent. Required with `model_type` for a model-backed voice agent and omitted when `conversation_engine` is provided. The model must support realtime or cascaded voice.")
   `model`?: string;
 
-  @doc("The engine that owns conversation handling for this voice agent. Exactly one of this property and the model-backed configuration (`model_type` with `model`) must be provided. When this property is provided, `model_type`, `model`, `instructions`, `tools`, and `tool_choice` must be omitted, and `greeting.tool_choice` cannot be `required`, because the engine owns the conversation logic. The initial implementation supports a hosted-agent engine.")
+  @doc("The engine that owns conversation handling for this voice agent. Exactly one of this property and the model-backed configuration (`model_type` with `model`) must be provided. When this property is provided, `model_type`, `model`, `instructions`, and `tool_choice` must be omitted, `tools` may only declare the automatic `answering_machine_detection` system tool (for `hosted_agent`), and `greeting.tool_choice` cannot be `required`, because the engine owns the conversation logic. The initial implementation supports a hosted-agent engine.")
   conversation_engine?: VoiceConversationEngine;
 
   @doc("Optional session-start greeting. Template mode speaks exact rendered text; LLM-generated mode asks the session model to author the opening response and may use configured tools.")
@@ -232,6 +235,15 @@ model VoiceAgentLiveDefinition extends VoiceAgentBaseDefinition {
 
   @doc("Delegation settings. Omit for client mode. responses.model is a backend deployment name in the Live resource, not a model catalog ID.")
   delegation?: VoiceAgentLiveDelegation;
+
+  @doc("""
+    Optional Foundry-owned controls executed by the service or an explicitly opted-in client session. Unlike Realtime
+    `tools`, entries in `system_tools` have no `type` discriminator. `answering_machine_detection` does not require
+    delegation; callable system tools require service-owned delegation (`responses` or `foundry_managed_agent`). Live
+    `system_tools` is in preview and requires `VoiceAgents=V1Preview`.
+    """)
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  system_tools?: VoiceAgentLiveSystemTool[];
 }
 
 // Generate the concrete models for SDK-specific subtype dispatch.
@@ -726,6 +738,7 @@ model VoiceAgentDigitRecognitionSystemTool extends VoiceAgentSystemTool {
 }
 
 @doc("A service-managed voice-session control action. Known values are stable; additional values may be added over time.")
+@extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
 union VoiceAgentSystemToolName {
   string,
 
@@ -752,6 +765,9 @@ union VoiceAgentSystemToolName {
 
   @doc("Sends a text message from the Agent's SMS-capable number.")
   send_sms: "send_sms",
+
+  @doc("Classifies successive called-party turns on an explicitly enabled outbound telephone call. In preview and requires `VoiceAgents=V1Preview`.")
+  answering_machine_detection: "answering_machine_detection",
 }
 
 @doc("Bare session variable name, such as `verification_code`, without a namespace or braces. Tool arguments reference it with `{{name}}`.")
@@ -859,6 +875,267 @@ model VoiceAgentSendDtmfSystemTool extends VoiceAgentSystemTool {
 model VoiceAgentSendSmsSystemTool extends VoiceAgentSystemTool {
   @doc("The service-managed control action. Always `send_sms`.")
   name: VoiceAgentSystemToolName.send_sms;
+}
+
+@doc("Execution mode for outbound answering-machine detection.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+union VoiceAgentAmdMode {
+  string,
+
+  @doc("Report answering-party observations without initiating automatic stage actions.")
+  observe: "observe",
+
+  @doc("Use configured per-stage handlers to manage call screening, IVR menus, and voicemail greetings.")
+  managed: "managed",
+}
+
+@doc("Observation boundary when `answering_machine_detection` runs in `observe` mode.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+union VoiceAgentAmdObserveUntil {
+  string,
+
+  @doc("Stop observing after the first decisive answering-party classification.")
+  first_decision: "first_decision",
+
+  @doc("Continue observing across machine stages until a terminal outcome is reached.")
+  terminal: "terminal",
+}
+
+@doc("Owner for a managed outbound AMD call stage.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+union VoiceAgentAmdStageHandlerType {
+  string,
+
+  @doc("Let the main voice agent handle the stage.")
+  agent: "agent",
+
+  @doc("Hand control of the stage back to the calling application.")
+  application: "application",
+}
+
+@doc("Recording trigger rule for an agent-handled voicemail stage.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+union VoiceAgentAmdRecordingWindow {
+  string,
+
+  @doc("Require a voicemail recording tone (beep) before speaking.")
+  tone: "tone",
+
+  @doc("Allow either a voicemail recording tone or an explicit voicemail invitation followed by confirmed silence.")
+  tone_or_invitation: "tone_or_invitation",
+}
+
+@doc("Per-stage handler configuration for managed outbound answering-machine detection.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentAmdStageHandler {
+  @doc("Stage owner. Defaults to `agent`.")
+  handler?: VoiceAgentAmdStageHandlerType = VoiceAgentAmdStageHandlerType.agent;
+
+  @doc("Stage-specific guidance for the main voice agent, limited to 4096 UTF-8 bytes. Accepted only when `handler` is `agent`.")
+  @minLength(1)
+  @maxLength(4096)
+  instructions?: string;
+
+  @doc("Recording window policy for an agent-handled `voicemail` stage. Defaults to `tone`. Rejected on `screening`, `ivr`, or `application` handlers.")
+  recording_window?: VoiceAgentAmdRecordingWindow;
+}
+
+@doc("Per-stage ownership for managed outbound answering-machine detection. Omitted stages default to the `agent` handler.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentAmdStages {
+  @doc("Handler for a call-screening prompt.")
+  screening?: VoiceAgentAmdStageHandler;
+
+  @doc("Handler for an automated IVR menu.")
+  ivr?: VoiceAgentAmdStageHandler;
+
+  @doc("Handler for a voicemail greeting.")
+  voicemail?: VoiceAgentAmdStageHandler;
+}
+
+@doc("Action type taken when the first decisive AMD result is voicemail.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+union VoiceAgentVoicemailActionType {
+  string,
+
+  @doc("Hang up immediately without leaving a message.")
+  hangup: "hangup",
+
+  @doc("Play a configured literal message after the recording window opens, then hang up.")
+  leave_message: "leave_message",
+
+  @doc("Deliver the voicemail verdict and instructions to the main voice agent so it can continue the call.")
+  agent_decides: "agent_decides",
+}
+
+@doc("Explicit action to take when the first decisive answering-machine detection result is voicemail.")
+@discriminator("type")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentVoicemailAction {
+  @doc("The voicemail action type.")
+  type: VoiceAgentVoicemailActionType;
+}
+
+@doc("Hang up without leaving a voicemail message.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentVoicemailHangupAction extends VoiceAgentVoicemailAction {
+  @doc("The voicemail action type. Always `hangup`.")
+  type: VoiceAgentVoicemailActionType.hangup;
+}
+
+@doc("Leave the configured literal message once the voicemail recording window opens, then hang up after playback.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentVoicemailLeaveMessageAction extends VoiceAgentVoicemailAction {
+  @doc("The voicemail action type. Always `leave_message`.")
+  type: VoiceAgentVoicemailActionType.leave_message;
+
+  @doc("Literal message to play when voicemail recording starts. Non-blank, at most 500 UTF-8 bytes.")
+  @minLength(1)
+  @maxLength(500)
+  message: string;
+
+  @doc("Maximum message playback duration in seconds, from 1 to 120. Defaults to 60 seconds.")
+  @extension("minimum", 1)
+  @extension("maximum", 120)
+  message_timeout_seconds?: FoundryDurationSeconds = FoundryDurationSeconds.fromISO("PT60S");
+}
+
+@doc("Pass the voicemail verdict and instructions to the main voice agent so it continues the call using its configured tools.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentVoicemailAgentDecidesAction extends VoiceAgentVoicemailAction {
+  @doc("The voicemail action type. Always `agent_decides`.")
+  type: VoiceAgentVoicemailActionType.agent_decides;
+
+  @doc("Instructions for the main voice agent when voicemail is detected. Non-blank, at most 450 UTF-8 bytes.")
+  @minLength(1)
+  @maxLength(450)
+  instructions: string;
+}
+
+@doc("""
+  Detects the answering party over multiple turns on outbound telephone calls. Never exposed as a model-callable tool;
+  declare at most once at the top level of the agent (not inside inline Handoff subagents). `timeout_seconds` is not
+  supported on this declaration, and `description` is accepted only when `on_voicemail` is set. `on_voicemail` is
+  mutually exclusive with `mode`, `observe_until`, and `stages`.
+  """)
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentAnsweringMachineDetectionSystemTool
+  extends VoiceAgentSystemTool {
+  @doc("The service-managed control action. Always `answering_machine_detection`.")
+  name: VoiceAgentSystemToolName.answering_machine_detection;
+
+  @doc("Observe by default. Managed mode requires a capable call owner and is rejected before dialing when unsupported. Mutually exclusive with `on_voicemail`.")
+  mode?: VoiceAgentAmdMode;
+
+  @doc("Observe until the first decisive classification (default), or continue through machine stages until a terminal outcome. Valid only with `mode: observe` and mutually exclusive with `on_voicemail`.")
+  observe_until?: VoiceAgentAmdObserveUntil;
+
+  @doc("Managed-mode per-stage handlers. Omitted stages use the `agent` handler. Valid only with `mode: managed` and mutually exclusive with `on_voicemail`.")
+  stages?: VoiceAgentAmdStages;
+
+  @doc("Apply one explicit action when the first decisive result is voicemail. Mutually exclusive with `mode`, `observe_until`, and `stages`. Without an action, the default is observation only.")
+  on_voicemail?: VoiceAgentVoicemailAction;
+}
+
+@doc("A Foundry-owned control declared in a Live voice agent's `system_tools` array. Discriminated by `name` without a `type` field.")
+@discriminator("name")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentLiveSystemTool {
+  @doc("The service-managed control action. Known values are stable; additional values may be added over time.")
+  name: VoiceAgentSystemToolName;
+
+  @doc("An optional description of the system tool.")
+  description?: string;
+
+  @doc("The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. Not supported on `answering_machine_detection`.")
+  @extension("minimum", 1)
+  @extension("maximum", 300)
+  timeout_seconds?: FoundryDurationSeconds;
+}
+
+@doc("Ends the active Live conversation.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentLiveEndConversationSystemTool extends VoiceAgentLiveSystemTool {
+  @doc("The service-managed control action. Always `end_conversation`.")
+  name: VoiceAgentSystemToolName.end_conversation;
+}
+
+@doc("Switches supported conversation language settings on a Live voice agent.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentLiveLanguageDetectionSystemTool
+  extends VoiceAgentLiveSystemTool {
+  @doc("The service-managed control action. Always `language_detection`.")
+  name: VoiceAgentSystemToolName.language_detection;
+}
+
+@doc("Retrieves the unchanged transcript of the last user audio turn on a Live voice agent.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentLiveDigitRecognitionSystemTool
+  extends VoiceAgentLiveSystemTool {
+  @doc("The service-managed control action. Always `digit_recognition`.")
+  name: VoiceAgentSystemToolName.digit_recognition;
+}
+
+@doc("Collects one complete SMS from the current telephone peer on a Live voice agent.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentLiveCollectSmsSystemTool extends VoiceAgentLiveSystemTool {
+  @doc("The service-managed control action. Always `collect_sms`.")
+  name: VoiceAgentSystemToolName.collect_sms;
+}
+
+@doc("Collects keypad digits on the current call for a Live voice agent.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentLiveCollectDtmfSystemTool extends VoiceAgentLiveSystemTool {
+  @doc("The service-managed control action. Always `collect_dtmf`.")
+  name: VoiceAgentSystemToolName.collect_dtmf;
+}
+
+@doc("Requests a transfer to an explicitly configured logical target on a Live voice agent.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentLiveTransferSystemTool extends VoiceAgentLiveSystemTool {
+  @doc("The service-managed control action. Always `transfer`.")
+  name: VoiceAgentSystemToolName.transfer;
+
+  @doc("Require a non-blank handoff summary in each model-generated transfer call. Defaults to false; does not guarantee delivery to the recipient.")
+  require_handoff?: boolean = false;
+
+  @doc("The non-empty set of logical targets that the model may select.")
+  @minItems(1)
+  targets: VoiceAgentTransferTarget[];
+}
+
+@doc("Sends literal or templated keypad digits on a Live voice agent.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentLiveSendDtmfSystemTool extends VoiceAgentLiveSystemTool {
+  @doc("The service-managed control action. Always `send_dtmf`.")
+  name: VoiceAgentSystemToolName.send_dtmf;
+}
+
+@doc("Sends a text message from the Agent's SMS-capable number on a Live voice agent.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentLiveSendSmsSystemTool extends VoiceAgentLiveSystemTool {
+  @doc("The service-managed control action. Always `send_sms`.")
+  name: VoiceAgentSystemToolName.send_sms;
+}
+
+@doc("Detects the answering party over multiple turns on outbound telephone calls for a Live voice agent. Does not require delegation.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentLiveAnsweringMachineDetectionSystemTool
+  extends VoiceAgentLiveSystemTool {
+  @doc("The service-managed control action. Always `answering_machine_detection`.")
+  name: VoiceAgentSystemToolName.answering_machine_detection;
+
+  @doc("Observe by default. Managed mode requires a capable call owner and is rejected before dialing when unsupported. Mutually exclusive with `on_voicemail`.")
+  mode?: VoiceAgentAmdMode;
+
+  @doc("Observe until the first decisive classification (default), or continue through machine stages until a terminal outcome. Valid only with `mode: observe` and mutually exclusive with `on_voicemail`.")
+  observe_until?: VoiceAgentAmdObserveUntil;
+
+  @doc("Managed-mode per-stage handlers. Omitted stages use the `agent` handler. Valid only with `mode: managed` and mutually exclusive with `on_voicemail`.")
+  stages?: VoiceAgentAmdStages;
+
+  @doc("Apply one explicit action when the first decisive result is voicemail. Mutually exclusive with `mode`, `observe_until`, and `stages`. Without an action, the default is observation only.")
+  on_voicemail?: VoiceAgentVoicemailAction;
 }
 
 @doc("A reference to a Foundry toolbox, which is a versioned bundle of tools executed through its MCP endpoint.")
