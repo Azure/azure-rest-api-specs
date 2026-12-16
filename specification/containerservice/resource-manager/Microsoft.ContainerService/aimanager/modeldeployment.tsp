@@ -162,6 +162,10 @@ model ModelDeploymentStatus {
   estimatedProvisionTimeSeconds?: int32;
 
   @visibility(Lifecycle.Read)
+  @doc("The highest LoRA rank (`r`) among all LoRA adapters in the model deployment.")
+  maxLoraRank?: int32;
+
+  @visibility(Lifecycle.Read)
   @identifiers(#["name"])
   @doc("The runtime status of each LoRA adapter in `properties.adapters`.")
   adapters?: AdapterStatus[];
@@ -187,10 +191,6 @@ model AdapterStatus {
   @visibility(Lifecycle.Read)
   @doc("The current state of the adapter.")
   state: AdapterState;
-
-  @visibility(Lifecycle.Read)
-  @doc("The LoRA rank (`r`) of the adapter.")
-  rank?: int32;
 
   @visibility(Lifecycle.Read)
   @doc("The details of the failure. Set only when `state` is `Failed`.")

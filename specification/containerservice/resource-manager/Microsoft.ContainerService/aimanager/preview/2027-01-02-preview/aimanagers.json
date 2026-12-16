@@ -2490,12 +2490,6 @@
           "description": "The current state of the adapter.",
           "readOnly": true
         },
-        "rank": {
-          "type": "integer",
-          "format": "int32",
-          "description": "The LoRA rank (`r`) of the adapter.",
-          "readOnly": true
-        },
         "error": {
           "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorDetail",
           "description": "The details of the failure. Set only when `state` is `Failed`.",
@@ -3320,6 +3314,12 @@
           "type": "integer",
           "format": "int32",
           "description": "Estimated total time, in seconds, for the deployment to become ready end-to-end (GPU vm provisioning, image/weight pull, engine warm-up).",
+          "readOnly": true
+        },
+        "maxLoraRank": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The highest LoRA rank (`r`) among all LoRA adapters in the model deployment.",
           "readOnly": true
         },
         "adapters": {

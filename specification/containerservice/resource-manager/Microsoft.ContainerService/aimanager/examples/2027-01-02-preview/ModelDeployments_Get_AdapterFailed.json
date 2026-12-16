@@ -40,16 +40,15 @@
             "quantization": "fp16",
             "desiredReplicas": 2,
             "currentReplicas": 2,
+            "maxLoraRank": 16,
             "adapters": [
               {
                 "name": "legal",
-                "state": "Ready",
-                "rank": 16
+                "state": "Ready"
               },
               {
                 "name": "support",
                 "state": "Failed",
-                "rank": 16,
                 "error": {
                   "code": "LoraAdapterIncompatibleBaseModel",
                   "message": "The adapter 'support' was trained from base model 'Qwen/Qwen3.8-27B', which does not match the base model 'meta-llama/Llama-3.1-8B-Instruct' of the deployed model.",
