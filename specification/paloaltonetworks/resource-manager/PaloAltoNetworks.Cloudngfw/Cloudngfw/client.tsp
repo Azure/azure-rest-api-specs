@@ -4,6 +4,45 @@ import "@azure-tools/typespec-client-generator-core";
 using Azure.ClientGenerator.Core;
 using PaloAltoNetworks.Cloudngfw;
 
+// Go acronym naming
+@@clientName(
+  AiGatewayLogSettingsResource,
+  "AIGatewayLogSettingsResource",
+  "go"
+);
+@@clientName(
+  AiGatewayLogSettingsResources,
+  "AIGatewayLogSettingsResources",
+  "go"
+);
+@@clientName(AiGatewayConfig, "AIGatewayConfig", "go");
+@@clientName(AiGatewayConfigUpdate, "AIGatewayConfigUpdate", "go");
+@@clientName(AiGatewayLogTargetType, "AIGatewayLogTargetType", "go");
+@@clientName(
+  AiGatewayLogStorageAccount,
+  "AIGatewayLogStorageAccount",
+  "go"
+);
+@@clientName(
+  AiGatewayLogSettingsProperties,
+  "AIGatewayLogSettingsProperties",
+  "go"
+);
+@@clientName(
+  AiGatewayLogStorageAccount.armId,
+  "ARMID",
+  "go"
+);
+@@clientName(FirewallDeploymentProperties.aigwConfig, "AIGWConfig", "go");
+@@clientName(
+  FirewallResourceUpdateProperties.aigwConfig,
+  "AIGWConfig",
+  "go"
+);
+@@clientName(ScmLinkCodeRequest, "SCMLinkCodeRequest", "go");
+@@clientName(ScmLinkCodeRequest.scmLinkCode, "SCMLinkCode", "go");
+@@clientName(StrataCloudManagerConfig.scmLinkCode, "SCMLinkCode", "go");
+
 @@clientName(
   PaloAltoNetworks.Cloudngfw,
   "PaloAltoNetworksNgfwMgmtClient",

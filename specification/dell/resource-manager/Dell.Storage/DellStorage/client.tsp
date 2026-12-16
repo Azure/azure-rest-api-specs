@@ -6,6 +6,8 @@ using Azure.Core;
 using LiftrBase;
 using LiftrBase.Storage;
 
+@@clientName(MarketplaceDetails.saasResourceId, "SaaSResourceID", "go");
+
 @@clientName(Dell.Storage, "DellStorageMgmtClient", "python");
 @@clientName(Dell.Storage, "DellStorageMgmtClient", "java");
 
