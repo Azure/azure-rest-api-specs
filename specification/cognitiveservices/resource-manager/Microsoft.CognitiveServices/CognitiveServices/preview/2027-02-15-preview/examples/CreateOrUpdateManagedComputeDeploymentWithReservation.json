@@ -13,14 +13,14 @@
         "deploymentTemplate": "azureml://registries/azureml-openai-oss/deploymenttemplates/gpt-oss-120b-short-context/versions/1",
         "acceleratorType": "H100_80GB",
         "versionUpgradeOption": "OnceNewDefaultVersionAvailable",
-        "reservationId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resourceGroupName/providers/Microsoft.CognitiveServices/managedComputeCapacityReservations/h100-prod"
+        "reservationId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resourceGroupName/providers/Microsoft.CognitiveServices/managedComputeCapacityReservations/h100-prod",
+        "growReservation": true
       },
       "sku": {
         "name": "GlobalManagedCompute",
         "capacity": 1
       }
-    },
-    "growReservation": true
+    }
   },
   "responses": {
     "200": {

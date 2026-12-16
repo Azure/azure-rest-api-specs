@@ -128,9 +128,13 @@ model ManagedComputeCapacityReservationDeploymentTypeProperties {
   @visibility(Lifecycle.Read, Lifecycle.Create)
   capacityAllocation: ManagedComputeCapacityReservationCapacityAllocation;
 
-  /** The managed compute deployments attached to the reservation. */
+  /**
+   * The managed compute deployments attached to the reservation. Returned on both get and list
+   * operations.
+   */
   @visibility(Lifecycle.Read)
-  attachedDeployments?: ManagedComputeCapacityReservationAttachedDeployments;
+  @identifiers(#["deploymentId"])
+  attachedDeployments?: ManagedComputeCapacityReservationAttachedDeployment[];
 }
 
 /** How held accelerators are allocated for a managed compute capacity reservation. */
@@ -180,17 +184,6 @@ model ManagedComputeCapacityReservationProvisioningDetails {
   lastOperationTimestamp?: utcDateTime;
 }
 
-/** The managed compute deployments attached to a reservation. */
-@added(Versions.v2027_02_15_preview)
-model ManagedComputeCapacityReservationAttachedDeployments {
-  /** The number of attached deployments. */
-  count: int32;
-
-  /** The attached deployments. Returned on single-resource reads. */
-  @identifiers(#["deploymentId"])
-  value?: ManagedComputeCapacityReservationAttachedDeployment[];
-}
-
 /** A managed compute deployment attached to a reservation. */
 @added(Versions.v2027_02_15_preview)
 model ManagedComputeCapacityReservationAttachedDeployment {
@@ -230,20 +223,6 @@ model ManagedComputeCapacityReservationSkuUpdate {
   capacity?: int32;
 }
 
-/** Optional parameters for deleting a managed compute capacity reservation. */
-@added(Versions.v2027_02_15_preview)
-model ManagedComputeCapacityReservationDeleteParameters {
-  /**
-   * When `true`, attached deployments are detached and kept as standalone pay-as-you-go
-   * deployments, and only unused capacity and quota are released. If the service cannot safely
-   * hand over the backing capacity of running deployments, deletion fails with
-   * `409 ReservationReleaseUnavailable` and the reservation remains intact. When `false`
-   * (default), deletion fails with `409 ReservationInUse` while deployments are attached.
-   */
-  @query("keepDeployments")
-  keepDeployments?: boolean = false;
-}
-
 @added(Versions.v2027_02_15_preview)
 @armResourceOperations
 interface ManagedComputeCapacityReservations {
@@ -281,12 +260,28 @@ interface ManagedComputeCapacityReservations {
   >;
 
   /**
-   * Deletes the specified managed compute capacity reservation and releases its held capacity. Deleting a
-   * `Requested` reservation removes its pending request.
+   * Deletes the specified managed compute capacity reservation and releases its held capacity.
+   * Deleting a `Requested` reservation removes its pending request. Deletion fails with
+   * `409 ReservationInUse` while deployments are attached; use the `release` action to detach
+   * them to standalone pay-as-you-go deployments and delete the reservation atomically.
    */
   delete is ArmResourceDeleteWithoutOkAsync<
     ManagedComputeCapacityReservation,
-    Parameters = ManagedComputeCapacityReservationDeleteParameters,
+    LroHeaders = ArmCombinedLroHeaders<ArmOperationStatus, void> &
+      Azure.Core.Foundations.RetryAfterHeader
+  >;
+
+  /**
+   * Atomically detaches the deployments attached to the specified managed compute capacity
+   * reservation, keeping them as standalone pay-as-you-go deployments, releases the reservation's
+   * unused capacity and quota, and deletes the reservation. If the service cannot safely hand over
+   * the backing capacity of running deployments, the operation fails with
+   * `409 ReservationReleaseUnavailable` and the reservation remains intact.
+   */
+  release is ArmResourceActionAsync<
+    ManagedComputeCapacityReservation,
+    void,
+    void,
     LroHeaders = ArmCombinedLroHeaders<ArmOperationStatus, void> &
       Azure.Core.Foundations.RetryAfterHeader
   >;

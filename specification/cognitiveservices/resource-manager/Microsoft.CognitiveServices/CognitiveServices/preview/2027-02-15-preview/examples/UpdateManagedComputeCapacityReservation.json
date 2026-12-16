@@ -36,9 +36,15 @@
           "deploymentTypeProperties": {
             "acceleratorType": "H100_80GB",
             "capacityAllocation": "Flexible",
-            "attachedDeployments": {
-              "count": 1
-            }
+            "attachedDeployments": [
+              {
+                "deploymentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/accounts/myAccount/managedComputeDeployments/gpt-oss-120b-global",
+                "projectId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/accounts/myAccount",
+                "modelId": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/2",
+                "acceleratorCount": 8,
+                "instanceCount": 1
+              }
+            ]
           }
         }
       }

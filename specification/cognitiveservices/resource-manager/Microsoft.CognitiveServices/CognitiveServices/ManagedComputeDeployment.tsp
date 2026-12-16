@@ -69,20 +69,7 @@ interface ManagedComputeDeployments {
   /**
    * Creates or updates a managed compute deployment associated with the Cognitive Services account.
    */
-  createOrUpdate is ArmResourceCreateOrReplaceAsync<
-    ManagedComputeDeployment,
-    Parameters = {
-      /**
-       * When `true` and `properties.reservationId` is set, grows the reservation by the missing
-       * accelerator count if the additional demand exceeds its free capacity. Requires
-       * `properties.reservationId`; otherwise the request fails with
-       * `400 InvalidReservationOperation`. Defaults to `false`.
-       */
-      @added(Versions.v2027_02_15_preview)
-      @query("growReservation")
-      growReservation?: boolean = false;
-    }
-  >;
+  createOrUpdate is ArmResourceCreateOrReplaceAsync<ManagedComputeDeployment>;
 
   /**
    * Updates the specified managed compute deployment associated with the Cognitive Services account.

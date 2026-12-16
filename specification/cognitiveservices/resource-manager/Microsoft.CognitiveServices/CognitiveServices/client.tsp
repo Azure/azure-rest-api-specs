@@ -1515,6 +1515,16 @@ op regenerateKeyCustom(
   CognitiveServicesClientCustomizations.CognitiveServicesManagedComputeCapacityOfferScope,
   "csharp"
 );
+@@alternateType(
+  ManagedComputeCapacityReservationAttachedDeployment.deploymentId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  ManagedComputeCapacityReservationAttachedDeployment.projectId,
+  armResourceIdentifier,
+  "csharp"
+);
 @@clientName(
   RaiEgressHeaderValueRef,
   "RaiEgressHeaderValueReference",
