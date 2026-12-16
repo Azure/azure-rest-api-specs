@@ -78,12 +78,14 @@ interface Grants {
   /**
    * Get details for a specific grant linked to the provided billing account and billing profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   get is BillingProfileGrantOps.Read<
     GrantDetails,
     Parameters = {
       /**
        * May be used to include information about budget that has been allocated.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Grants.get.includeAllocatedBudget retains the includeAllocatedBudget query parameter for GET operations; preserve wire compatibility."
       @query("includeAllocatedBudget")
       includeAllocatedBudget?: boolean;
     },
@@ -93,6 +95,7 @@ interface Grants {
   /**
    * Get details for a specific grant linked to the provided billing account and billing profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   list is BillingProfileGrantOps.List<
     GrantDetails,
     Parameters = {
@@ -109,6 +112,7 @@ interface Grants {
   /**
    * Get a list of grants that Microsoft has provided.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   listAll is EducationGrantOps.List<
     GrantDetails,
     Parameters = {

@@ -44,6 +44,7 @@ interface Artifacts {
       /**
        * Specify the $expand query. Example: 'properties($select=title)'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Artifacts.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     }

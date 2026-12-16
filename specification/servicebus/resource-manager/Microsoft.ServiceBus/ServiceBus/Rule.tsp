@@ -35,11 +35,13 @@ interface Rules {
   /**
    * Retrieves the description for the specified rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<Rule, Error = ErrorResponse>;
 
   /**
    * Creates a new rule and updates an existing rule
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "Required to preserve wire compatibility with the legacy Service Bus ARM REST contract during OpenAPI-to-TypeSpec conversion; changing this shape would be a breaking change."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     Rule,
@@ -50,11 +52,13 @@ interface Rules {
   /**
    * Deletes an existing rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   delete is ArmResourceDeleteSync<Rule, Error = ErrorResponse>;
 
   /**
    * List all the rules within given topic-subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listBySubscriptions is ArmResourceListByParent<
     Rule,
     Parameters = {

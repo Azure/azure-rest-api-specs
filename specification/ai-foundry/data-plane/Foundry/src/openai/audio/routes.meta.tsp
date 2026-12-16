@@ -12,15 +12,17 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Audio.createSpeech,
   "x-oaiMeta",
   #{
-    name: "Create speech",
     group: "audio",
     examples: #[
       #{
         title: "Default",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/audio/speech \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/audio/speech \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -H "Content-Type: application/json" \\
               -d '{
                 "model": "gpt-4o-mini-tts",
@@ -31,27 +33,42 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
+            from pathlib import Path
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
             
-            client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+            
+            openai = OpenAI(
+                base_url=endpoint,
+                api_key=token_provider
             )
-            speech = client.audio.speech.create(
-                input="input",
-                model="tts-1",
-                voice="alloy",
-            )
-            print(speech)
-            content = speech.read()
-            print(content)
+            
+            speech_file_path = Path(__file__).parent / "speech.mp3"
+            with openai.audio.speech.with_streaming_response.create(
+              model="gpt-4o-mini-tts",
+              voice="alloy",
+              input="The quick brown fox jumped over the lazy dog."
+            ) as response:
+              response.stream_to_file(speech_file_path)
+            
             """,
           javascript: """
             import fs from "fs";
             import path from "path";
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             const speechFile = path.resolve("./speech.mp3");
             
@@ -74,10 +91,22 @@ namespace Azure.AI.Projects;
             
             using OpenAI.Audio;
             
+            #pragma warning disable OPENAI001
+            
+            const string deploymentName = "<deployment-name>";
+            const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            
+            BearerTokenPolicy tokenPolicy = new(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
             AudioClient client = new(
-                model: "gpt-4o-mini-tts",
-                apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-            );
+                model: deploymentName,
+                authenticationPolicy: tokenPolicy,
+                options: new OpenAIClientOptions()
+                {
+                    Endpoint = new Uri($"{endpoint}"),
+                });
             
             BinaryData speech = client.GenerateSpeech(
                 text: "The quick brown fox jumped over the lazy dog.",
@@ -85,89 +114,11 @@ namespace Azure.AI.Projects;
             );
             
             using FileStream stream = File.OpenWrite("speech.mp3");
+            using Azure.Identity;
+            using OpenAI;
+            using System.ClientModel.Primitives;
             speech.ToStream().CopyTo(stream);
             
-            """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const speech = await client.audio.speech.create({
-              input: 'input',
-              model: 'tts-1',
-              voice: 'alloy',
-            });
-            
-            console.log(speech);
-            
-            const content = await speech.blob();
-            console.log(content);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	speech, err := client.Audio.Speech.New(context.TODO(), openai.AudioSpeechNewParams{
-            		Input: "input",
-            		Model: openai.SpeechModelTTS1,
-            		Voice: openai.AudioSpeechNewParamsVoiceUnion{
-            			OfAudioSpeechNewsVoiceString2: openai.String("alloy"),
-            		},
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", speech)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.core.http.HttpResponse;
-            import com.openai.models.audio.speech.SpeechCreateParams;
-            import com.openai.models.audio.speech.SpeechModel;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    SpeechCreateParams params = SpeechCreateParams.builder()
-                        .input("input")
-                        .model(SpeechModel.TTS_1)
-                        .voice(SpeechCreateParams.Voice.UnionMember1.ALLOY)
-                        .build();
-                    HttpResponse speech = client.audio().speech().create(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            speech = openai.audio.speech.create(input: "input", model: :"tts-1", voice: :alloy)
-            
-            puts(speech)
             """,
         },
       },
@@ -175,8 +126,11 @@ namespace Azure.AI.Projects;
         title: "SSE Stream Format",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/audio/speech \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/audio/speech \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -H "Content-Type: application/json" \\
               -d '{
                 "model": "gpt-4o-mini-tts",
@@ -185,103 +139,6 @@ namespace Azure.AI.Projects;
                 "stream_format": "sse"
               }'
             
-            """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const speech = await client.audio.speech.create({
-              input: 'input',
-              model: 'tts-1',
-              voice: 'alloy',
-            });
-            
-            console.log(speech);
-            
-            const content = await speech.blob();
-            console.log(content);
-            """,
-          python: """
-            import os
-            from openai import OpenAI
-            
-            client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-            )
-            speech = client.audio.speech.create(
-                input="input",
-                model="tts-1",
-                voice="alloy",
-            )
-            print(speech)
-            content = speech.read()
-            print(content)
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	speech, err := client.Audio.Speech.New(context.TODO(), openai.AudioSpeechNewParams{
-            		Input: "input",
-            		Model: openai.SpeechModelTTS1,
-            		Voice: openai.AudioSpeechNewParamsVoiceUnion{
-            			OfAudioSpeechNewsVoiceString2: openai.String("alloy"),
-            		},
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", speech)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.core.http.HttpResponse;
-            import com.openai.models.audio.speech.SpeechCreateParams;
-            import com.openai.models.audio.speech.SpeechModel;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    SpeechCreateParams params = SpeechCreateParams.builder()
-                        .input("input")
-                        .model(SpeechModel.TTS_1)
-                        .voice(SpeechCreateParams.Voice.UnionMember1.ALLOY)
-                        .build();
-                    HttpResponse speech = client.audio().speech().create(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            speech = openai.audio.speech.create(input: "input", model: :"tts-1", voice: :alloy)
-            
-            puts(speech)
             """,
         },
       }
@@ -293,38 +150,54 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Audio.createTranscription,
   "x-oaiMeta",
   #{
-    name: "Create transcription",
     group: "audio",
     examples: #[
       #{
         title: "Default",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/audio/transcriptions \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/audio/transcriptions \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -H "Content-Type: multipart/form-data" \\
               -F file="@/path/to/file/audio.mp3" \\
               -F model="gpt-4o-transcribe"
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for transcription in client.audio.transcriptions.create(
-                file=b"Example data",
-                model="gpt-4o-transcribe",
-            ):
-              print(transcription)
+            
+            audio_file = open("speech.mp3", "rb")
+            transcript = client.audio.transcriptions.create(
+              model="gpt-4o-transcribe",
+              file=audio_file
+            )
+            
             """,
           javascript: """
             import fs from "fs";
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             async function main() {
               const transcription = await openai.audio.transcriptions.create({
@@ -341,94 +214,32 @@ namespace Azure.AI.Projects;
             using System;
             
             using OpenAI.Audio;
+            using Azure.Identity;
+            using OpenAI;
+            using System.ClientModel.Primitives;
             string audioFilePath = "audio.mp3";
             
+            #pragma warning disable OPENAI001
+            
+            const string deploymentName = "<deployment-name>";
+            const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            
+            BearerTokenPolicy tokenPolicy = new(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
             AudioClient client = new(
-                model: "gpt-4o-transcribe",
-                apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-            );
+                model: deploymentName,
+                authenticationPolicy: tokenPolicy,
+                options: new OpenAIClientOptions()
+                {
+                    Endpoint = new Uri($"{endpoint}"),
+                });
             
             AudioTranscription transcription = client.TranscribeAudio(audioFilePath);
             
             Console.WriteLine($"{transcription.Text}");
             
-            """,
-          `node.js`: """
-            import fs from 'fs';
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const transcription = await client.audio.transcriptions.create({
-              file: fs.createReadStream('speech.mp3'),
-              model: 'gpt-4o-transcribe',
-            });
-            
-            console.log(transcription);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"bytes"
-            	"context"
-            	"fmt"
-            	"io"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	transcription, err := client.Audio.Transcriptions.New(context.TODO(), openai.AudioTranscriptionNewParams{
-            		File:  io.Reader(bytes.NewBuffer([]byte("Example data"))),
-            		Model: openai.AudioModelGPT4oTranscribe,
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", transcription)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.audio.AudioModel;
-            import com.openai.models.audio.transcriptions.TranscriptionCreateParams;
-            import com.openai.models.audio.transcriptions.TranscriptionCreateResponse;
-            import java.io.ByteArrayInputStream;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    TranscriptionCreateParams params = TranscriptionCreateParams.builder()
-                        .file(new ByteArrayInputStream("Example data".getBytes()))
-                        .model(AudioModel.GPT_4O_TRANSCRIBE)
-                        .build();
-                    TranscriptionCreateResponse transcription = client.audio().transcriptions().create(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            transcription = openai.audio.transcriptions.create(file: StringIO.new("Example data"), model: :"gpt-4o-transcribe")
-            
-            puts(transcription)
             """,
         },
         response: """
@@ -452,8 +263,11 @@ namespace Azure.AI.Projects;
         title: "Diarization",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/audio/transcriptions \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/audio/transcriptions \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -H "Content-Type: multipart/form-data" \\
               -F file="@/path/to/file/meeting.wav" \\
               -F model="gpt-4o-transcribe-diarize" \\
@@ -464,23 +278,51 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
+            import base64
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for transcription in client.audio.transcriptions.create(
-                file=b"Example data",
-                model="gpt-4o-transcribe",
-            ):
-              print(transcription)
+            
+            def to_data_url(path: str) -> str:
+              with open(path, "rb") as fh:
+                return "data:audio/wav;base64," + base64.b64encode(fh.read()).decode("utf-8")
+            
+            with open("meeting.wav", "rb") as audio_file:
+              transcript = client.audio.transcriptions.create(
+                model="gpt-4o-transcribe-diarize",
+                file=audio_file,
+                response_format="diarized_json",
+                chunking_strategy="auto",
+                extra_body={
+                  "known_speaker_names": ["agent"],
+                  "known_speaker_references": [to_data_url("agent.wav")],
+                },
+              )
+            
+            print(transcript.segments)
+            
             """,
           javascript: """
             import fs from "fs";
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             const speakerRef = fs.readFileSync("agent.wav").toString("base64");
             
@@ -497,83 +339,6 @@ namespace Azure.AI.Projects;
             
             console.log(transcript.segments);
             
-            """,
-          `node.js`: """
-            import fs from 'fs';
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const transcription = await client.audio.transcriptions.create({
-              file: fs.createReadStream('speech.mp3'),
-              model: 'gpt-4o-transcribe',
-            });
-            
-            console.log(transcription);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"bytes"
-            	"context"
-            	"fmt"
-            	"io"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	transcription, err := client.Audio.Transcriptions.New(context.TODO(), openai.AudioTranscriptionNewParams{
-            		File:  io.Reader(bytes.NewBuffer([]byte("Example data"))),
-            		Model: openai.AudioModelGPT4oTranscribe,
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", transcription)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.audio.AudioModel;
-            import com.openai.models.audio.transcriptions.TranscriptionCreateParams;
-            import com.openai.models.audio.transcriptions.TranscriptionCreateResponse;
-            import java.io.ByteArrayInputStream;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    TranscriptionCreateParams params = TranscriptionCreateParams.builder()
-                        .file(new ByteArrayInputStream("Example data".getBytes()))
-                        .model(AudioModel.GPT_4O_TRANSCRIBE)
-                        .build();
-                    TranscriptionCreateResponse transcription = client.audio().transcriptions().create(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            transcription = openai.audio.transcriptions.create(file: StringIO.new("Example data"), model: :"gpt-4o-transcribe")
-            
-            puts(transcription)
             """,
         },
         response: """
@@ -621,8 +386,11 @@ namespace Azure.AI.Projects;
         title: "Streaming",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/audio/transcriptions \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/audio/transcriptions \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -H "Content-Type: multipart/form-data" \\
               -F file="@/path/to/file/audio.mp3" \\
               -F model="gpt-4o-mini-transcribe" \\
@@ -630,23 +398,41 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for transcription in client.audio.transcriptions.create(
-                file=b"Example data",
-                model="gpt-4o-transcribe",
-            ):
-              print(transcription)
+            
+            audio_file = open("speech.mp3", "rb")
+            stream = client.audio.transcriptions.create(
+              file=audio_file,
+              model="gpt-4o-mini-transcribe",
+              stream=True
+            )
+            
+            for event in stream:
+              print(event)
+            
             """,
           javascript: """
             import fs from "fs";
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             const stream = await openai.audio.transcriptions.create({
               file: fs.createReadStream("audio.mp3"),
@@ -658,83 +444,6 @@ namespace Azure.AI.Projects;
               console.log(event);
             }
             
-            """,
-          `node.js`: """
-            import fs from 'fs';
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const transcription = await client.audio.transcriptions.create({
-              file: fs.createReadStream('speech.mp3'),
-              model: 'gpt-4o-transcribe',
-            });
-            
-            console.log(transcription);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"bytes"
-            	"context"
-            	"fmt"
-            	"io"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	transcription, err := client.Audio.Transcriptions.New(context.TODO(), openai.AudioTranscriptionNewParams{
-            		File:  io.Reader(bytes.NewBuffer([]byte("Example data"))),
-            		Model: openai.AudioModelGPT4oTranscribe,
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", transcription)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.audio.AudioModel;
-            import com.openai.models.audio.transcriptions.TranscriptionCreateParams;
-            import com.openai.models.audio.transcriptions.TranscriptionCreateResponse;
-            import java.io.ByteArrayInputStream;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    TranscriptionCreateParams params = TranscriptionCreateParams.builder()
-                        .file(new ByteArrayInputStream("Example data".getBytes()))
-                        .model(AudioModel.GPT_4O_TRANSCRIBE)
-                        .build();
-                    TranscriptionCreateResponse transcription = client.audio().transcriptions().create(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            transcription = openai.audio.transcriptions.create(file: StringIO.new("Example data"), model: :"gpt-4o-transcribe")
-            
-            puts(transcription)
             """,
         },
         response: """
@@ -808,8 +517,11 @@ namespace Azure.AI.Projects;
         title: "Logprobs",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/audio/transcriptions \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/audio/transcriptions \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -H "Content-Type: multipart/form-data" \\
               -F file="@/path/to/file/audio.mp3" \\
               -F "include[]=logprobs" \\
@@ -818,23 +530,41 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for transcription in client.audio.transcriptions.create(
-                file=b"Example data",
-                model="gpt-4o-transcribe",
-            ):
-              print(transcription)
+            
+            audio_file = open("speech.mp3", "rb")
+            transcript = client.audio.transcriptions.create(
+              file=audio_file,
+              model="gpt-4o-transcribe",
+              response_format="json",
+              include=["logprobs"]
+            )
+            
+            print(transcript)
+            
             """,
           javascript: """
             import fs from "fs";
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             async function main() {
               const transcription = await openai.audio.transcriptions.create({
@@ -848,83 +578,6 @@ namespace Azure.AI.Projects;
             }
             main();
             
-            """,
-          `node.js`: """
-            import fs from 'fs';
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const transcription = await client.audio.transcriptions.create({
-              file: fs.createReadStream('speech.mp3'),
-              model: 'gpt-4o-transcribe',
-            });
-            
-            console.log(transcription);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"bytes"
-            	"context"
-            	"fmt"
-            	"io"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	transcription, err := client.Audio.Transcriptions.New(context.TODO(), openai.AudioTranscriptionNewParams{
-            		File:  io.Reader(bytes.NewBuffer([]byte("Example data"))),
-            		Model: openai.AudioModelGPT4oTranscribe,
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", transcription)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.audio.AudioModel;
-            import com.openai.models.audio.transcriptions.TranscriptionCreateParams;
-            import com.openai.models.audio.transcriptions.TranscriptionCreateResponse;
-            import java.io.ByteArrayInputStream;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    TranscriptionCreateParams params = TranscriptionCreateParams.builder()
-                        .file(new ByteArrayInputStream("Example data".getBytes()))
-                        .model(AudioModel.GPT_4O_TRANSCRIBE)
-                        .build();
-                    TranscriptionCreateResponse transcription = client.audio().transcriptions().create(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            transcription = openai.audio.transcriptions.create(file: StringIO.new("Example data"), model: :"gpt-4o-transcribe")
-            
-            puts(transcription)
             """,
         },
         response: """
@@ -990,8 +643,11 @@ namespace Azure.AI.Projects;
         title: "Word timestamps",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/audio/transcriptions \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/audio/transcriptions \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -H "Content-Type: multipart/form-data" \\
               -F file="@/path/to/file/audio.mp3" \\
               -F "timestamp_granularities[]=word" \\
@@ -1000,23 +656,41 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for transcription in client.audio.transcriptions.create(
-                file=b"Example data",
-                model="gpt-4o-transcribe",
-            ):
-              print(transcription)
+            
+            audio_file = open("speech.mp3", "rb")
+            transcript = client.audio.transcriptions.create(
+              file=audio_file,
+              model="whisper-1",
+              response_format="verbose_json",
+              timestamp_granularities=["word"]
+            )
+            
+            print(transcript.words)
+            
             """,
           javascript: """
             import fs from "fs";
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             async function main() {
               const transcription = await openai.audio.transcriptions.create({
@@ -1035,13 +709,28 @@ namespace Azure.AI.Projects;
             using System;
             
             using OpenAI.Audio;
+            using Azure.Identity;
+            using OpenAI;
+            using System.ClientModel.Primitives;
             
             string audioFilePath = "audio.mp3";
             
+            #pragma warning disable OPENAI001
+            
+            const string deploymentName = "<deployment-name>";
+            const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            
+            BearerTokenPolicy tokenPolicy = new(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
             AudioClient client = new(
-                model: "whisper-1",
-                apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-            );
+                model: deploymentName,
+                authenticationPolicy: tokenPolicy,
+                options: new OpenAIClientOptions()
+                {
+                    Endpoint = new Uri($"{endpoint}"),
+                });
             
             AudioTranscriptionOptions options = new()
             {
@@ -1054,106 +743,23 @@ namespace Azure.AI.Projects;
             Console.WriteLine($"{transcription.Text}");
             
             """,
-          `node.js`: """
-            import fs from 'fs';
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const transcription = await client.audio.transcriptions.create({
-              file: fs.createReadStream('speech.mp3'),
-              model: 'gpt-4o-transcribe',
-            });
-            
-            console.log(transcription);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"bytes"
-            	"context"
-            	"fmt"
-            	"io"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	transcription, err := client.Audio.Transcriptions.New(context.TODO(), openai.AudioTranscriptionNewParams{
-            		File:  io.Reader(bytes.NewBuffer([]byte("Example data"))),
-            		Model: openai.AudioModelGPT4oTranscribe,
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", transcription)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.audio.AudioModel;
-            import com.openai.models.audio.transcriptions.TranscriptionCreateParams;
-            import com.openai.models.audio.transcriptions.TranscriptionCreateResponse;
-            import java.io.ByteArrayInputStream;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    TranscriptionCreateParams params = TranscriptionCreateParams.builder()
-                        .file(new ByteArrayInputStream("Example data".getBytes()))
-                        .model(AudioModel.GPT_4O_TRANSCRIBE)
-                        .build();
-                    TranscriptionCreateResponse transcription = client.audio().transcriptions().create(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            transcription = openai.audio.transcriptions.create(file: StringIO.new("Example data"), model: :"gpt-4o-transcribe")
-            
-            puts(transcription)
-            """,
         },
         response: """
           {
             "task": "transcribe",
             "language": "english",
-            "duration": 8.470000267028809,
-            "text": "The beach was a popular spot on a hot summer day. People were swimming in the ocean, building sandcastles, and playing beach volleyball.",
+            "duration": 0.5,
+            "text": "Hello.",
             "words": [
               {
-                "word": "The",
+                "word": "Hello",
                 "start": 0.0,
-                "end": 0.23999999463558197
-              },
-              ...
-              {
-                "word": "volleyball",
-                "start": 7.400000095367432,
-                "end": 7.900000095367432
+                "end": 0.5
               }
             ],
             "usage": {
               "type": "duration",
-              "seconds": 9
+              "seconds": 1
             }
           }
           
@@ -1163,8 +769,11 @@ namespace Azure.AI.Projects;
         title: "Segment timestamps",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/audio/transcriptions \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/audio/transcriptions \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -H "Content-Type: multipart/form-data" \\
               -F file="@/path/to/file/audio.mp3" \\
               -F "timestamp_granularities[]=segment" \\
@@ -1173,23 +782,41 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for transcription in client.audio.transcriptions.create(
-                file=b"Example data",
-                model="gpt-4o-transcribe",
-            ):
-              print(transcription)
+            
+            audio_file = open("speech.mp3", "rb")
+            transcript = client.audio.transcriptions.create(
+              file=audio_file,
+              model="whisper-1",
+              response_format="verbose_json",
+              timestamp_granularities=["segment"]
+            )
+            
+            print(transcript.words)
+            
             """,
           javascript: """
             import fs from "fs";
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             async function main() {
               const transcription = await openai.audio.transcriptions.create({
@@ -1208,13 +835,28 @@ namespace Azure.AI.Projects;
             using System;
             
             using OpenAI.Audio;
+            using Azure.Identity;
+            using OpenAI;
+            using System.ClientModel.Primitives;
             
             string audioFilePath = "audio.mp3";
             
+            #pragma warning disable OPENAI001
+            
+            const string deploymentName = "<deployment-name>";
+            const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            
+            BearerTokenPolicy tokenPolicy = new(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
             AudioClient client = new(
-                model: "whisper-1",
-                apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-            );
+                model: deploymentName,
+                authenticationPolicy: tokenPolicy,
+                options: new OpenAIClientOptions()
+                {
+                    Endpoint = new Uri($"{endpoint}"),
+                });
             
             AudioTranscriptionOptions options = new()
             {
@@ -1227,90 +869,13 @@ namespace Azure.AI.Projects;
             Console.WriteLine($"{transcription.Text}");
             
             """,
-          `node.js`: """
-            import fs from 'fs';
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const transcription = await client.audio.transcriptions.create({
-              file: fs.createReadStream('speech.mp3'),
-              model: 'gpt-4o-transcribe',
-            });
-            
-            console.log(transcription);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"bytes"
-            	"context"
-            	"fmt"
-            	"io"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	transcription, err := client.Audio.Transcriptions.New(context.TODO(), openai.AudioTranscriptionNewParams{
-            		File:  io.Reader(bytes.NewBuffer([]byte("Example data"))),
-            		Model: openai.AudioModelGPT4oTranscribe,
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", transcription)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.audio.AudioModel;
-            import com.openai.models.audio.transcriptions.TranscriptionCreateParams;
-            import com.openai.models.audio.transcriptions.TranscriptionCreateResponse;
-            import java.io.ByteArrayInputStream;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    TranscriptionCreateParams params = TranscriptionCreateParams.builder()
-                        .file(new ByteArrayInputStream("Example data".getBytes()))
-                        .model(AudioModel.GPT_4O_TRANSCRIBE)
-                        .build();
-                    TranscriptionCreateResponse transcription = client.audio().transcriptions().create(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            transcription = openai.audio.transcriptions.create(file: StringIO.new("Example data"), model: :"gpt-4o-transcribe")
-            
-            puts(transcription)
-            """,
         },
         response: """
           {
             "task": "transcribe",
             "language": "english",
-            "duration": 8.470000267028809,
-            "text": "The beach was a popular spot on a hot summer day. People were swimming in the ocean, building sandcastles, and playing beach volleyball.",
+            "duration": 3.32,
+            "text": "The beach was a popular spot on a hot summer day.",
             "segments": [
               {
                 "id": 0,
@@ -1325,12 +890,11 @@ namespace Azure.AI.Projects;
                 "avg_logprob": -0.2860786020755768,
                 "compression_ratio": 1.2363636493682861,
                 "no_speech_prob": 0.00985979475080967
-              },
-              ...
+              }
             ],
             "usage": {
               "type": "duration",
-              "seconds": 9
+              "seconds": 4
             }
           }
           
@@ -1344,36 +908,52 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Audio.createTranslation,
   "x-oaiMeta",
   #{
-    name: "Create translation",
     group: "audio",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/audio/translations \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/audio/translations \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: multipart/form-data" \\
             -F file="@/path/to/file/german.m4a" \\
             -F model="whisper-1"
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          translation = client.audio.translations.create(
-              file=b"Example data",
-              model="whisper-1",
+          
+          audio_file = open("speech.mp3", "rb")
+          transcript = client.audio.translations.create(
+            model="whisper-1",
+            file=audio_file
           )
-          print(translation)
+          
           """,
         javascript: """
           import fs from "fs";
           import OpenAI from "openai";
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           async function main() {
               const translation = await openai.audio.translations.create({
@@ -1390,95 +970,33 @@ namespace Azure.AI.Projects;
           using System;
           
           using OpenAI.Audio;
+          using Azure.Identity;
+          using OpenAI;
+          using System.ClientModel.Primitives;
           
           string audioFilePath = "audio.mp3";
           
+          #pragma warning disable OPENAI001
+          
+          const string deploymentName = "<deployment-name>";
+          const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          
+          BearerTokenPolicy tokenPolicy = new(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
           AudioClient client = new(
-              model: "whisper-1",
-              apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-          );
+              model: deploymentName,
+              authenticationPolicy: tokenPolicy,
+              options: new OpenAIClientOptions()
+              {
+                  Endpoint = new Uri($"{endpoint}"),
+              });
           
           AudioTranscription transcription = client.TranscribeAudio(audioFilePath);
           
           Console.WriteLine($"{transcription.Text}");
           
-          """,
-        `node.js`: """
-          import fs from 'fs';
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const translation = await client.audio.translations.create({
-            file: fs.createReadStream('speech.mp3'),
-            model: 'whisper-1',
-          });
-          
-          console.log(translation);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"bytes"
-          	"context"
-          	"fmt"
-          	"io"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	translation, err := client.Audio.Translations.New(context.TODO(), openai.AudioTranslationNewParams{
-          		File:  io.Reader(bytes.NewBuffer([]byte("Example data"))),
-          		Model: openai.AudioModelWhisper1,
-          	})
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", translation)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.audio.AudioModel;
-          import com.openai.models.audio.translations.TranslationCreateParams;
-          import com.openai.models.audio.translations.TranslationCreateResponse;
-          import java.io.ByteArrayInputStream;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  TranslationCreateParams params = TranslationCreateParams.builder()
-                      .file(new ByteArrayInputStream("Example data".getBytes()))
-                      .model(AudioModel.WHISPER_1)
-                      .build();
-                  TranslationCreateResponse translation = client.audio().translations().create(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          translation = openai.audio.translations.create(file: StringIO.new("Example data"), model: :"whisper-1")
-          
-          puts(translation)
           """,
       },
       response: """

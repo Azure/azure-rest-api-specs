@@ -1,6 +1,10 @@
 import { isFullGitSha } from "../../../shared/src/git.ts";
-import { getWorkflowRunArtifactInputs } from "../context.ts";
-import type { Context, GitHub, GitHubScriptArgs } from "../github.ts";
+import { getWorkflowRunArtifactInputs } from "../../../packages/github-core/src/context.ts";
+import type {
+  Context,
+  GitHub,
+  GitHubScriptArgs,
+} from "../../../packages/github-core/src/github.ts";
 
 /** Dispatches a workflow on the default branch so only trusted base-branch code runs. */
 async function dispatchOnDefaultBranch(
@@ -35,11 +39,22 @@ export async function dispatchUniversalSignoff({ github, context, core }: GitHub
     core.info("No trusted reviewer correlation; Universal dispatch skipped");
     return;
   }
+  await dispatchUniversalSignoffForPr(
+    { github, context, core },
+    { prNumber: String(issueNumber), headSha },
+  );
+}
+
+/** Re-evaluates Universal ARM signoff after Summarize Checks updates a required status. */
+export async function dispatchUniversalSignoffForPr(
+  { github, context, core }: GitHubScriptArgs,
+  { prNumber, headSha }: { prNumber: string; headSha: string },
+) {
   await dispatchOnDefaultBranch(github, context, "arm-universal-auto-signoff.yaml", {
-    pr_number: String(issueNumber),
+    pr_number: prNumber,
     head_sha: headSha,
   });
-  core.info(`Dispatched Universal signoff for PR #${issueNumber} at ${headSha}`);
+  core.info(`Dispatched Universal signoff for PR #${prNumber} at ${headSha}`);
 }
 
 /** Hands this Universal run's label artifacts to Update Labels. */

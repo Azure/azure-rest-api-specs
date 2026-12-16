@@ -40,7 +40,7 @@ model CassandraKeyspaceGetResults
   identity?: ManagedServiceIdentity;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface CassandraKeyspaceGetResultsOperationGroup {
   /**
    * Gets the Cassandra keyspaces under an existing Azure Cosmos DB database account with the provided name.

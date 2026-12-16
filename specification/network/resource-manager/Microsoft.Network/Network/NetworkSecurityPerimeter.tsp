@@ -38,11 +38,13 @@ interface NetworkSecurityPerimeters {
   /**
    * Gets the specified network security perimeter by the name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<NetworkSecurityPerimeter, Error = CloudError>;
 
   /**
    * Creates or updates a Network Security Perimeter.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @removed(Versions.v2026_07_01)
   @renamedFrom(Versions.v2026_07_01, "createOrUpdate")
   @sharedRoute
@@ -56,6 +58,7 @@ interface NetworkSecurityPerimeters {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "The service returns 202 Accepted because perimeter creation is asynchronous when business continuity and disaster recovery is enabled for the subscription."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "The service includes the network security perimeter in its 202 Accepted response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_07_01)
   @sharedRoute
   @Azure.Core.useFinalStateVia("azure-async-operation")
@@ -89,6 +92,7 @@ interface NetworkSecurityPerimeters {
   /**
    * Patch Tags for a Network Security Perimeter.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   patch is ArmCustomPatchSync<
     NetworkSecurityPerimeter,
@@ -99,6 +103,7 @@ interface NetworkSecurityPerimeters {
   /**
    * Deletes a network security perimeter.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -107,6 +112,7 @@ interface NetworkSecurityPerimeters {
       /**
        * Deletes the resource even if it contains any child associations.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing NetworkSecurityPerimeters.delete.forceDeletion retains the forceDeletion query parameter for DELETE operations; preserve wire compatibility."
       @query("forceDeletion")
       forceDeletion?: boolean;
     },
@@ -121,6 +127,7 @@ interface NetworkSecurityPerimeters {
   /**
    * List network security perimeters in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     NetworkSecurityPerimeter,
     Parameters = {
@@ -144,6 +151,7 @@ interface NetworkSecurityPerimeters {
   /**
    * List all network security perimeters in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listBySubscription is ArmListBySubscriptionWithResourceName<
     NetworkSecurityPerimeter,
     OverrideResourceName = "NetworkSecurityPerimeter",

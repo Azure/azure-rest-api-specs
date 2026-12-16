@@ -93,12 +93,14 @@ interface ContainerAppsFunctions {
   /**
    * Gets the details of a specific function in a Container App revision.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get a specific function of a Container App Revision.")
   get is ContainerAppsFunctionOps.Read<ContainerAppsFunction>;
 
   /**
    * Lists the functions available in a specific Container App revision.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List the functions for a given Container App Revision.")
   list is ContainerAppsFunctionOps.List<
     ContainerAppsFunction,
@@ -108,12 +110,14 @@ interface ContainerAppsFunctions {
   /**
    * Gets the details of a specific function from the latest Container App revision.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get a specific function of a Container App from the latest Revision.")
   getAzureFunctionsOnContainerApps is ContainerAppsFunctionOperationGroupOps.Read<ContainerAppsFunction>;
 
   /**
    * Lists the functions available in the latest revision of a Container App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List the functions for a given Container App from the latest Revision.")
   listAzureFunctionsOnContainerApps is ContainerAppsFunctionOperationGroupOps.List<
     ContainerAppsFunction,

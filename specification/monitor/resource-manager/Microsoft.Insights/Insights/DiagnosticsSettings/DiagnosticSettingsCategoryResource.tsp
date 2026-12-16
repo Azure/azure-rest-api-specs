@@ -30,6 +30,7 @@ interface DiagnosticSettingsCategoryResources {
   /**
    * Gets the diagnostic settings category for the specified resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("DiagnosticSettingsCategories")
   get is Extension.Read<
     Extension.ScopeParameter,
@@ -40,6 +41,7 @@ interface DiagnosticSettingsCategoryResources {
   /**
    * Lists the diagnostic settings categories for the specified resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("DiagnosticSettingsCategories")
   list is Extension.ListByTarget<
     Extension.ScopeParameter,
