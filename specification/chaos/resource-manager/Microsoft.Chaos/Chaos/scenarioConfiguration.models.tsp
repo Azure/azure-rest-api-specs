@@ -464,13 +464,13 @@ model ResourceStateError {
 @added(Versions.v2027_01_01)
 model ScenarioErrorActionAssociation {
   /**
-   * Whether the complete contributor set is recorded. An unknown status does not establish complete association.
+   * Whether the complete contributor set is recorded. Check this first: only Complete makes actions meaningful. Any other value, including an unknown future value, establishes nothing about which authored Actions contributed, whether actions is absent or empty.
    */
   @visibility(Lifecycle.Read)
   status: ScenarioErrorActionAssociationStatus;
 
   /**
-   * The exact contributor set for this error cause. Present only when status is Complete. An empty set is valid only when it is positively known that no authored Action contributed; it must not represent missing or uncertain evidence.
+   * The exact contributor set for this error cause. Interpret it only when status is Complete; an empty set then means it is positively known that no authored Action contributed. For any other status the service omits this property, so an absent or empty set carries no information. Some clients expose an absent collection as empty, so check status before reading this set.
    */
   @visibility(Lifecycle.Read)
   @identifiers(#["actionName", "relation"])
@@ -503,17 +503,17 @@ union ScenarioErrorActionAssociationStatus {
   string,
 
   /**
-   * The complete contributor set is recorded and actions is present.
+   * The complete contributor set is recorded in actions. An empty set means it is positively known that no authored Action contributed.
    */
   Complete: "Complete",
 
   /**
-   * The complete contributor set cannot be determined. The actions property is omitted.
+   * The complete contributor set cannot be determined. The service omits actions; an absent or empty set carries no information.
    */
   Indeterminate: "Indeterminate",
 
   /**
-   * Contributor evidence was not recorded for this result. The actions property is omitted.
+   * Contributor evidence was not recorded for this result. The service omits actions; an absent or empty set carries no information.
    */
   NotRecorded: "NotRecorded",
 }

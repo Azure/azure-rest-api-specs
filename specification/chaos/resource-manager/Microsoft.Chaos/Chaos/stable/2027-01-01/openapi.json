@@ -6751,12 +6751,12 @@
       "properties": {
         "status": {
           "$ref": "#/definitions/ScenarioErrorActionAssociationStatus",
-          "description": "Whether the complete contributor set is recorded. An unknown status does not establish complete association.",
+          "description": "Whether the complete contributor set is recorded. Check this first: only Complete makes actions meaningful. Any other value, including an unknown future value, establishes nothing about which authored Actions contributed, whether actions is absent or empty.",
           "readOnly": true
         },
         "actions": {
           "type": "array",
-          "description": "The exact contributor set for this error cause. Present only when status is Complete. An empty set is valid only when it is positively known that no authored Action contributed; it must not represent missing or uncertain evidence.",
+          "description": "The exact contributor set for this error cause. Interpret it only when status is Complete; an empty set then means it is positively known that no authored Action contributed. For any other status the service omits this property, so an absent or empty set carries no information. Some clients expose an absent collection as empty, so check status before reading this set.",
           "items": {
             "$ref": "#/definitions/ScenarioErrorActionReference"
           },
@@ -6786,17 +6786,17 @@
           {
             "name": "Complete",
             "value": "Complete",
-            "description": "The complete contributor set is recorded and actions is present."
+            "description": "The complete contributor set is recorded in actions. An empty set means it is positively known that no authored Action contributed."
           },
           {
             "name": "Indeterminate",
             "value": "Indeterminate",
-            "description": "The complete contributor set cannot be determined. The actions property is omitted."
+            "description": "The complete contributor set cannot be determined. The service omits actions; an absent or empty set carries no information."
           },
           {
             "name": "NotRecorded",
             "value": "NotRecorded",
-            "description": "Contributor evidence was not recorded for this result. The actions property is omitted."
+            "description": "Contributor evidence was not recorded for this result. The service omits actions; an absent or empty set carries no information."
           }
         ]
       }

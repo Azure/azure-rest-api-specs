@@ -22,7 +22,7 @@ The code is not a permission classification and does not establish authorization
 
 ### Authored-Action association
 
-`PermissionError.actionAssociation` and `ResourceStateError.actionAssociation` are optional and read-only. `Complete` carries the exact recorded contributor set for that error cause. An empty complete set requires positive evidence that no authored Action contributed; it must not stand for missing evidence. `Indeterminate` and `NotRecorded` omit `actions`. An omitted association or an unknown future status does not establish completeness.
+`PermissionError.actionAssociation` and `ResourceStateError.actionAssociation` are optional and read-only. Read `status` first; it is authoritative. Only `Complete` makes `actions` meaningful: it carries the exact recorded contributor set for that error cause, and an empty set then means it is positively known that no authored Action contributed. The service omits `actions` for `Indeterminate` and `NotRecorded`. Some SDKs expose an absent collection as an empty list, so an empty or absent `actions` proves nothing unless `status` is `Complete`. The same applies to an unknown future status or an omitted association.
 
 Workspace discovery permission warnings omit `actionAssociation`. Discovery has no scenario-authored Action set; do not infer `Complete` or an empty `actions` list for those warnings.
 
