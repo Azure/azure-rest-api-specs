@@ -17,6 +17,9 @@ headers each time you create an edge version, including the first:
 | `x-ms-oai-entra-tenant-id` | Microsoft Entra tenant ID of the cluster extension |
 
 These are request headers, not agent definition or response properties.
+Agents in the same project that use the same registered cluster URL and
+extension tenant and client IDs share one stable `target.id`. Each new agent
+supplies those three headers, not `target.id`; no new ID is assigned per agent.
 Trying to change the bound cluster returns
 `409 Conflict`. Supplying target headers for a version that does not use the
 `edge_maf` harness returns `400 Bad Request`.
