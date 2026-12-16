@@ -262,7 +262,6 @@ namespace Microsoft.Compute;
   Azure.Core.armResourceIdentifier,
   "csharp"
 );
-@@alternateType(WinRMListener.certificateUrl, url, "csharp");
 @@alternateType(
   CapacityRecommendationParameters.desiredLocations,
   Azure.Core.azureLocation[],
@@ -635,10 +634,11 @@ model ComputeHardwareProfileReference is HardwareProfile;
   },
   "csharp"
 );
+// Reuse Compute's closed WinRM protocol and unattended setting enums through the Windows profile.
 @@alternateType(
-  PatchSettings,
+  WindowsConfiguration,
   {
-    identity: "Azure.ResourceManager.Compute.Models.PatchSettings",
+    identity: "Azure.ResourceManager.Compute.Models.WindowsConfiguration",
     package: "Azure.ResourceManager.Compute",
   },
   "csharp"
@@ -724,14 +724,6 @@ model ComputeHardwareProfileReference is HardwareProfile;
   "csharp"
 );
 
-// Keep unmapped VM profile types distinct from the Compute SDK types.
-@@clientName(
-  AdditionalUnattendContent,
-  "BulkActionAdditionalUnattendContent",
-  "csharp"
-);
-@@clientName(WindowsConfiguration, "BulkActionWindowsConfiguration", "csharp");
-@@clientName(WinRMListener, "BulkActionWinRMListener", "csharp");
 @@clientName(
   PublicIPAddressSkuName,
   "BulkActionPublicIPAddressSkuName",
@@ -850,11 +842,6 @@ model ComputeHardwareProfileReference is HardwareProfile;
   "DoesRequireGuestProvisionSignal",
   "csharp"
 );
-@@clientName(
-  WindowsConfiguration.provisionVMAgent,
-  "IsProvisionVMAgent",
-  "csharp"
-);
 
 // =====================================================================
 // .NET Management SDK review (AZC0030) suffix fixes (C# only)
@@ -920,8 +907,6 @@ model ComputeHardwareProfileReference is HardwareProfile;
 );
 
 @@clientName(DomainNameLabelScopeTypes, "DomainNameLabelScopeType", "csharp");
-@@clientName(ProtocolTypes, "BulkActionWinRMListenerProtocolType", "csharp");
-@@clientName(SettingNames, "BulkActionSettingName", "csharp");
 
 @@clientName(
   BulkCreate.virtualMachinesGetOperationStatus,
