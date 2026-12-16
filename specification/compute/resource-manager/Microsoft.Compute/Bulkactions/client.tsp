@@ -287,31 +287,15 @@ namespace Microsoft.Compute;
   Azure.ResourceManager.Foundations.ManagedServiceIdentity,
   "csharp"
 );
-// The shared disk models use Compute's closed CachingType and OS type.
-@@alternateType(
-  StorageProfile,
-  {
-    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineStorageProfile",
-    package: "Azure.ResourceManager.Compute",
-  },
-  "csharp"
-);
-@@alternateType(
-  OSDisk,
-  {
-    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineOSDisk",
-    package: "Azure.ResourceManager.Compute",
-  },
-  "csharp"
-);
-@@alternateType(
-  DataDisk,
-  {
-    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineDataDisk",
-    package: "Azure.ResourceManager.Compute",
-  },
-  "csharp"
-);
+// Keep disk models local because Compute's disk serializers use closed caching and OS enums.
+@@clientName(StorageProfile, "BulkActionVirtualMachineStorageProfile", "csharp");
+@@clientName(OSDisk, "BulkActionVirtualMachineOSDisk", "csharp");
+@@clientName(DataDisk, "BulkActionVirtualMachineDataDisk", "csharp");
+@@clientName(CachingTypes, "BulkActionCachingType", "csharp");
+@@clientName(OSDisk.writeAcceleratorEnabled, "IsWriteAcceleratorEnabled", "csharp");
+@@clientName(DataDisk.writeAcceleratorEnabled, "IsWriteAcceleratorEnabled", "csharp");
+@@clientName(DataDisk.toBeDetached, "IsToBeDetached", "csharp");
+@@alternateType(VirtualHardDisk.uri, url, "csharp");
 // Compute exposes UserAssignedIdentityResourceId as string.
 @@alternateType(
   SecurityProfile,
@@ -365,6 +349,14 @@ namespace Microsoft.Compute;
   VirtualMachineIpTag,
   {
     identity: "Azure.ResourceManager.Compute.Models.VirtualMachineIPTag",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  NetworkProfile,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineNetworkProfile",
     package: "Azure.ResourceManager.Compute",
   },
   "csharp"
