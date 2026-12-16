@@ -1,7 +1,7 @@
-import { createRule, paramMessage } from "@typespec/compiler";
+import { paramMessage } from "@typespec/compiler";
 import { createReporter, getRuleUrl } from "./rule-helpers.ts";
 import { formatRoute } from "./routes.ts";
-import { getOperationAnalysis } from "./operation-analysis.ts";
+import { createFoundryHttpRule } from "./http-rule.ts";
 import { toSnakeCase } from "./naming.ts";
 
 /** Verbs that name an action rather than a resource when they start the final route segment. */
@@ -70,7 +70,7 @@ function isActionSegment(segment: string): boolean {
   return actionVerbs.has(words[0]) && (words.length === 1 || !last.endsWith("s"));
 }
 
-export const actionSeparatorRule = createRule({
+export const actionSeparatorRule = createFoundryHttpRule({
   name: "action-separator",
   severity: "warning",
   description: "Actions must use the `:` separator on the resource path, not a `/` segment.",
@@ -80,25 +80,19 @@ export const actionSeparatorRule = createRule({
   },
   create(context) {
     const report = createReporter(context);
-    const { program } = context;
     return {
-      operation(op) {
-        for (const {
-          httpOperation,
-          route: { segments, action },
-        } of getOperationAnalysis(program).byOperation.get(op) ?? []) {
-          const last = segments.at(-1);
-          if (action !== undefined || last?.kind !== "static" || !isActionSegment(last.value)) {
-            continue;
-          }
-          report({
-            target: httpOperation.operation,
-            format: {
-              segment: last.value,
-              suggestion: `${formatRoute(segments.slice(0, -1))}:${toSnakeCase(last.value)}`,
-            },
-          });
+      httpOperation({ httpOperation, route: { segments, action } }) {
+        const last = segments.at(-1);
+        if (action !== undefined || last?.kind !== "static" || !isActionSegment(last.value)) {
+          return;
         }
+        report({
+          target: httpOperation.operation,
+          format: {
+            segment: last.value,
+            suggestion: `${formatRoute(segments.slice(0, -1))}:${toSnakeCase(last.value)}`,
+          },
+        });
       },
     };
   },

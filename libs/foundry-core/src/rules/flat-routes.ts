@@ -1,8 +1,8 @@
-import { createRule, paramMessage } from "@typespec/compiler";
+import { paramMessage } from "@typespec/compiler";
 import { createReporter, getRuleUrl } from "./rule-helpers.ts";
-import { getOperationAnalysis } from "./operation-analysis.ts";
+import { createFoundryHttpRule } from "./http-rule.ts";
 
-export const flatRoutesRule = createRule({
+export const flatRoutesRule = createFoundryHttpRule({
   name: "flat-routes",
   severity: "warning",
   description:
@@ -13,18 +13,14 @@ export const flatRoutesRule = createRule({
   },
   create(context) {
     const report = createReporter(context);
-    const { program } = context;
     return {
-      operation(op) {
-        for (const { httpOperation, route } of getOperationAnalysis(program).byOperation.get(op) ??
-          []) {
-          const [first, second] = route.segments;
-          if (first?.kind !== "static" || second?.kind !== "static") continue;
-          report({
-            target: httpOperation.operation,
-            format: { first: first.value, second: second.value },
-          });
-        }
+      httpOperation({ httpOperation, route }) {
+        const [first, second] = route.segments;
+        if (first?.kind !== "static" || second?.kind !== "static") return;
+        report({
+          target: httpOperation.operation,
+          format: { first: first.value, second: second.value },
+        });
       },
     };
   },

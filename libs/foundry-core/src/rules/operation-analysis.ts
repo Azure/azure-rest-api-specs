@@ -4,7 +4,7 @@ import { classifyJobOperation, type JobLifecycleOperation } from "./jobs.ts";
 import { parseRoute, type ParsedRoute } from "./routes.ts";
 import { isInProject } from "./rule-helpers.ts";
 
-interface FoundryOperation {
+export interface FoundryOperation {
   httpOperation: HttpOperation;
   route: ParsedRoute;
   job: JobLifecycleOperation | undefined;

@@ -1,7 +1,7 @@
-import { createRule, getProperty, isList, paramMessage } from "@typespec/compiler";
+import { getProperty, isList, paramMessage } from "@typespec/compiler";
 import type { HttpOperation, HttpStatusCodesEntry } from "@typespec/http";
 import { createReporter, getRuleUrl } from "./rule-helpers.ts";
-import { getOperationAnalysis } from "./operation-analysis.ts";
+import { createFoundryHttpRule } from "./http-rule.ts";
 
 const pagedResultProperties = ["data", "first_id", "last_id", "has_more"];
 const pageQueryParameters = ["limit", "order", "after", "before"];
@@ -25,7 +25,7 @@ function returnsPagedResult(httpOperation: HttpOperation): boolean {
   );
 }
 
-export const standardPaginationRule = createRule({
+export const standardPaginationRule = createFoundryHttpRule({
   name: "standard-pagination",
   severity: "warning",
   description:
@@ -41,26 +41,24 @@ export const standardPaginationRule = createRule({
     const reportParameters = createReporter(context);
     const { program } = context;
     return {
-      operation(op) {
-        for (const { httpOperation } of getOperationAnalysis(program).byOperation.get(op) ?? []) {
-          const operation = httpOperation.operation;
-          if (!isList(program, operation)) continue;
-          if (!returnsPagedResult(httpOperation)) {
-            reportResponse({ messageId: "response", target: operation });
-          }
-          const queryNames = new Set(
-            httpOperation.parameters.parameters
-              .filter((parameter) => parameter.type === "query")
-              .map((parameter) => parameter.name),
-          );
-          const missing = pageQueryParameters.filter((name) => !queryNames.has(name));
-          if (missing.length > 0) {
-            reportParameters({
-              messageId: "parameters",
-              target: operation,
-              format: { missing: missing.map((name) => `"${name}"`).join(", ") },
-            });
-          }
+      httpOperation({ httpOperation }) {
+        const operation = httpOperation.operation;
+        if (!isList(program, operation)) return;
+        if (!returnsPagedResult(httpOperation)) {
+          reportResponse({ messageId: "response", target: operation });
+        }
+        const queryNames = new Set(
+          httpOperation.parameters.parameters
+            .filter((parameter) => parameter.type === "query")
+            .map((parameter) => parameter.name),
+        );
+        const missing = pageQueryParameters.filter((name) => !queryNames.has(name));
+        if (missing.length > 0) {
+          reportParameters({
+            messageId: "parameters",
+            target: operation,
+            format: { missing: missing.map((name) => `"${name}"`).join(", ") },
+          });
         }
       },
     };
