@@ -278,8 +278,9 @@ interface ManagedComputeCapacityReservations {
    * the backing capacity of running deployments, the operation fails with
    * `409 ReservationReleaseUnavailable` and the reservation remains intact.
    */
-  release is ArmResourceActionNoResponseContentAsync<
+  release is ArmResourceActionAsync<
     ManagedComputeCapacityReservation,
+    void,
     void,
     LroHeaders = ArmCombinedLroHeaders<ArmOperationStatus, void> &
       Azure.Core.Foundations.RetryAfterHeader
