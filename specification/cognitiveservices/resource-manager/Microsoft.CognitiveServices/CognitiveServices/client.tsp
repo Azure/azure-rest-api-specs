@@ -44,6 +44,30 @@ namespace CognitiveServicesClientCustomizations {
     /** Capacity aggregated within a data zone. */
     DataZone: "DataZone",
   }
+
+  /** Model capacity calculator. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "customization"
+  op calculateModelCapacityCustom(
+    ...ApiVersionParameter,
+    ...SubscriptionIdParameter,
+    ...Azure.ResourceManager.Legacy.Provider,
+
+    /** Properties of Cognitive Services account deployment model. */
+    `model`?: DeploymentModel,
+
+    /** The name of SKU. */
+    skuName?: string,
+
+    /** List of Model Capacity Calculator Workload. */
+    @identifiers(#[])
+    workloads?: ModelCapacityCalculatorWorkload[],
+
+    /** The scope of the model to calculate capacity for. Use 'Finetune' to size a deployment of a fine-tuned model, and set 'model' to its base model. Defaults to 'Base' when omitted. */
+    @TypeSpec.Versioning.added(Versions.v2027_02_15_preview)
+    modelScope?: ModelScope,
+  ): CalculateModelCapacityResult;
 }
 
 @@clientName(
@@ -117,22 +141,12 @@ op checkSkuAvailabilityCustom(
   kind: string,
 ): SkuAvailabilityListResult;
 @@override(checkSkuAvailability, checkSkuAvailabilityCustom, "javascript");
-#suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
-#suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
-#suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "customization"
-#suppress "@azure-tools/typespec-azure-core/documentation-required" "override"
-op calculateModelCapacityCustom(
-  ...ApiVersionParameter,
-  ...SubscriptionIdParameter,
-  ...Azure.ResourceManager.Legacy.Provider,
-  `model`?: DeploymentModel,
-  skuName?: string,
 
-  @identifiers(#[])
-  workloads?: ModelCapacityCalculatorWorkload[],
-): CalculateModelCapacityResult;
-
-@@override(calculateModelCapacity, calculateModelCapacityCustom, "javascript");
+@@override(
+  calculateModelCapacity,
+  CognitiveServicesClientCustomizations.calculateModelCapacityCustom,
+  "javascript"
+);
 
 // Exclude read-only response fields recursively from the JavaScript PUT input.
 @@alternateType(
@@ -999,6 +1013,7 @@ op regenerateKeyCustom(
 @@clientName(RaiPolicyContentFilter.blocking, "IsBlocking", "csharp");
 @@clientName(RaiPolicyContentFilter.enabled, "IsEnabled", "csharp");
 @@clientName(QuotaScopeType, "CognitiveServicesQuotaScopeType", "csharp");
+@@clientName(ModelScope, "CognitiveServicesModelScope", "csharp");
 
 @@scope(ComputeOperations.get, "!csharp"); // Core lib supports query operation status, so scope out this operation for .NET.
 
