@@ -1,7 +1,6 @@
-import { createRule } from "@typespec/compiler";
 import { createReporter, getRuleUrl } from "./rule-helpers.ts";
 import { findTemplateInLineage, type TemplateReference } from "./templates.ts";
-import { getOperationAnalysis } from "./operation-analysis.ts";
+import { createFoundryHttpRule } from "./http-rule.ts";
 
 /** Every approved Foundry operation template, including preview and job templates, uses these. */
 const dataPlaneOperation: TemplateReference = {
@@ -9,7 +8,7 @@ const dataPlaneOperation: TemplateReference = {
   qualifiedNames: ["Microsoft.Foundry.Core.Foundations.Operation"],
 };
 
-export const useDataPlaneOperationRule = createRule({
+export const useDataPlaneOperationRule = createFoundryHttpRule({
   name: "use-data-plane-operation",
   severity: "warning",
   description:
@@ -21,14 +20,11 @@ export const useDataPlaneOperationRule = createRule({
   },
   create(context) {
     const report = createReporter(context);
-    const { program } = context;
     return {
-      operation(op) {
-        for (const { httpOperation } of getOperationAnalysis(program).byOperation.get(op) ?? []) {
-          const operation = httpOperation.operation;
-          if (findTemplateInLineage(operation, dataPlaneOperation) === undefined) {
-            report({ target: operation });
-          }
+      httpOperation({ httpOperation }) {
+        const operation = httpOperation.operation;
+        if (findTemplateInLineage(operation, dataPlaneOperation) === undefined) {
+          report({ target: operation });
         }
       },
     };

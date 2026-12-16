@@ -1,8 +1,8 @@
-import { createRule, paramMessage } from "@typespec/compiler";
+import { paramMessage } from "@typespec/compiler";
 import { createReporter, getRuleUrl } from "./rule-helpers.ts";
-import { getOperationAnalysis } from "./operation-analysis.ts";
+import { createFoundryHttpRule } from "./http-rule.ts";
 
-export const jobRouteNamingRule = createRule({
+export const jobRouteNamingRule = createFoundryHttpRule({
   name: "job-route-naming",
   severity: "warning",
   description:
@@ -14,30 +14,26 @@ export const jobRouteNamingRule = createRule({
   },
   create(context) {
     const report = createReporter(context);
-    const { program } = context;
     return {
-      operation(op) {
-        for (const { httpOperation, route } of getOperationAnalysis(program).byOperation.get(op) ??
-          []) {
-          for (const { kind, value } of route.segments) {
-            if (kind !== "static") continue;
-            const name = value.toLowerCase();
-            if (name === "jobs") {
-              report({
-                messageId: "bare",
-                target: httpOperation.operation,
-                format: { segment: value },
-              });
-              break;
-            }
-            if (/(?:^|_)job$/.test(name)) {
-              report({
-                messageId: "singular",
-                target: httpOperation.operation,
-                format: { segment: value, suggestion: `${value}s` },
-              });
-              break;
-            }
+      httpOperation({ httpOperation, route }) {
+        for (const { kind, value } of route.segments) {
+          if (kind !== "static") continue;
+          const name = value.toLowerCase();
+          if (name === "jobs") {
+            report({
+              messageId: "bare",
+              target: httpOperation.operation,
+              format: { segment: value },
+            });
+            break;
+          }
+          if (/(?:^|_)job$/.test(name)) {
+            report({
+              messageId: "singular",
+              target: httpOperation.operation,
+              format: { segment: value, suggestion: `${value}s` },
+            });
+            break;
           }
         }
       },

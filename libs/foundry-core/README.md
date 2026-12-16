@@ -102,10 +102,12 @@ dependency after `pnpm install`.
 
 ## Adding a lint rule
 
-1. Define the rule with `createRule` from `@typespec/compiler` in
-   `src/rules/<rule-name>.ts`, using `.ts` imports for local modules. Report
-   findings through `createReporter` from `src/rules/rule-helpers.ts`, so that the
-   rule reports each declaration once.
+1. Define the rule in `src/rules/<rule-name>.ts`, using `.ts` imports for local
+   modules. Use `createFoundryHttpRule` from `src/rules/http-rule.ts` for rules
+   that inspect HTTP operations; it supplies cached Foundry operation, route,
+   and job analysis. Use `createRule` from `@typespec/compiler` for other rules.
+   Report findings through `createReporter` from `src/rules/rule-helpers.ts`, so
+   that the rule reports each declaration once.
 2. Import and register it in the `rules` array in `src/linter.ts`, which also
    adds it to the `data-plane` ruleset.
 3. Document it in [docs/linter.md](docs/linter.md); the rule's `url` links to
