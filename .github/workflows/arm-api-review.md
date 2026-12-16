@@ -219,6 +219,34 @@ jobs:
           retention-days: 1
           overwrite: true
 
+  finalize_preparation_failure:
+    needs: [pre_activation, prepare_arm_review, activation, agent]
+    if: >-
+      always() &&
+      needs.pre_activation.outputs.activated == 'true' &&
+      (needs.prepare_arm_review.result == 'failure' ||
+       needs.prepare_arm_review.result == 'cancelled')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: .github
+      - name: Resolve ARM status after helper preparation failure
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          retries: 3
+          script: |
+            const { finalizeUnpublishedArmSemanticReview } =
+              await import('${{ github.workspace }}/.github/workflows/src/arm-auto-signoff/arm-semantic-review-workflow.ts');
+            await finalizeUnpublishedArmSemanticReview({ github, context, core });
+
   # Pre-activation posts a Pending `ARM Semantic Review` status, but the record job
   # only runs when the agent emitted a semantic item and threat detection passed.
   # The conclusion job runs after every other job regardless of their results, so it
