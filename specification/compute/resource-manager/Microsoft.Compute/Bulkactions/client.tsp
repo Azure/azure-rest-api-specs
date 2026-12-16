@@ -288,12 +288,24 @@ namespace Microsoft.Compute;
   "csharp"
 );
 // Keep disk models local because Compute's disk serializers use closed caching and OS enums.
-@@clientName(StorageProfile, "BulkActionVirtualMachineStorageProfile", "csharp");
+@@clientName(
+  StorageProfile,
+  "BulkActionVirtualMachineStorageProfile",
+  "csharp"
+);
 @@clientName(OSDisk, "BulkActionVirtualMachineOSDisk", "csharp");
 @@clientName(DataDisk, "BulkActionVirtualMachineDataDisk", "csharp");
 @@clientName(CachingTypes, "BulkActionCachingType", "csharp");
-@@clientName(OSDisk.writeAcceleratorEnabled, "IsWriteAcceleratorEnabled", "csharp");
-@@clientName(DataDisk.writeAcceleratorEnabled, "IsWriteAcceleratorEnabled", "csharp");
+@@clientName(
+  OSDisk.writeAcceleratorEnabled,
+  "IsWriteAcceleratorEnabled",
+  "csharp"
+);
+@@clientName(
+  DataDisk.writeAcceleratorEnabled,
+  "IsWriteAcceleratorEnabled",
+  "csharp"
+);
 @@clientName(DataDisk.toBeDetached, "IsToBeDetached", "csharp");
 @@alternateType(VirtualHardDisk.uri, url, "csharp");
 // Compute exposes UserAssignedIdentityResourceId as string.
