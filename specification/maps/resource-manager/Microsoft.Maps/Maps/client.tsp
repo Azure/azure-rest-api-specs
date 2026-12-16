@@ -87,6 +87,11 @@ using Azure.ClientGenerator.Core;
   "MapsInfrastructureEncryption",
   "csharp"
 );
+@@clientName(
+  Azure.ResourceManager.ResourceProvisioningState,
+  "MapsProvisioningState",
+  "csharp"
+);
 
 // Remove OperationResult/OperationStatus LRO polling operations from C# generation
 @@scope(Microsoft.Maps.OperationResultOperationGroup.get, "!csharp");
