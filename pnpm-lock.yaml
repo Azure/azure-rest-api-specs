@@ -200,6 +200,9 @@ catalogs:
     '@azure-tools/typespec-azure-rulesets-original':
       specifier: npm:@azure-tools/typespec-azure-rulesets@0.75.0
       version: 0.75.0
+    '@azure-tools/typespec-breaking-change':
+      specifier: 0.2.0
+      version: 0.2.0
     '@azure-tools/typespec-client-generator-cli':
       specifier: 0.33.1
       version: 0.33.1
@@ -287,6 +290,9 @@ catalogs:
     '@typespec/http':
       specifier: 1.19.0
       version: 1.19.0
+    '@typespec/http-canonicalization':
+      specifier: 0.16.6
+      version: 0.16.6
     '@typespec/http-client':
       specifier: 0.17.2
       version: 0.17.2
@@ -470,6 +476,9 @@ importers:
       '@azure-tools/typespec-azure-rulesets-original':
         specifier: 'catalog:'
         version: '@azure-tools/typespec-azure-rulesets@0.75.0(@azure-tools/typespec-azure-core@0.75.0(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11))))(@typespec/rest@0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11))))))(@azure-tools/typespec-azure-resource-manager@0.75.0(b2a030903f63faf96e377f0f5a0f6fad))(@azure-tools/typespec-client-generator-core@0.75.0(6185ede588453c2dceac97d216318486))(@typespec/compiler@1.19.0(@types/node@26.6.11))'
+      '@azure-tools/typespec-breaking-change':
+        specifier: 'catalog:'
+        version: 0.2.0(a9e636046fc41574e8ecd2bac7ceaba0)
       '@azure-tools/typespec-client-generator-cli':
         specifier: 'catalog:'
         version: 0.33.1(3a0f630a58e297e74f76016d93e45f9b)
@@ -518,6 +527,9 @@ importers:
       '@typespec/http':
         specifier: 'catalog:'
         version: 1.19.0(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11)))
+      '@typespec/http-canonicalization':
+        specifier: 'catalog:'
+        version: 0.16.6(@alloy-js/core@0.26.0)(@alloy-js/typescript@0.26.0)(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11))))
       '@typespec/http-client':
         specifier: 'catalog:'
         version: 0.17.2(@alloy-js/core@0.26.0)(@alloy-js/typescript@0.26.0)(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/emitter-framework@0.23.0(@alloy-js/core@0.26.0)(@alloy-js/typescript@0.26.0)(@typespec/compiler@1.19.0(@types/node@26.6.11)))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11))))
@@ -1384,6 +1396,16 @@ packages:
       '@azure-tools/typespec-azure-resource-manager': ^0.75.0
       '@azure-tools/typespec-client-generator-core': ^0.75.0
       '@typespec/compiler': ^1.19.0
+
+  '@azure-tools/typespec-breaking-change@0.2.0':
+    resolution: {integrity: sha512-Yb2XhDN5pMdTEiJTg0jHqlOPk+7lzc4J8+B/gmoZP7L3JQPJsYseyOhqikkThr5v52iiu6H7xlBWavFb+Qpj+Q==}
+    hasBin: true
+    peerDependencies:
+      '@azure-tools/typespec-azure-core': ^0.75.0
+      '@typespec/compiler': ^1.19.0
+      '@typespec/http': ^1.19.0
+      '@typespec/http-canonicalization': ^0.16.6
+      '@typespec/versioning': ^0.89.0
 
   '@azure-tools/typespec-client-generator-cli@0.33.1':
     resolution: {integrity: sha1-d86PxyFIlQth/VrwkOre8+TGv/Y=}
@@ -2861,6 +2883,12 @@ packages:
     peerDependencies:
       '@typespec/compiler': ^1.19.0
 
+  '@typespec/http-canonicalization@0.16.6':
+    resolution: {integrity: sha512-Vmr+JDQL+BbdFWjnvgQOwZ+1DILjTME6POP4bqa79nFINRKzc2hnC3awMCgBLSFDx6q78YPqMV2WCR/WQdx0VQ==}
+    peerDependencies:
+      '@typespec/compiler': ^1.19.0
+      '@typespec/http': ^1.19.0
+
   '@typespec/http-client@0.17.2':
     resolution: {integrity: sha512-ez+RGcCsOL7NSaeDjNi0wDhIjAQ7NMi8noY9rh6tWx+GiqOvpAMqn8FTBlPudx5CVBmeHQ0ud0eOC5ArGlW4iw==}
     peerDependencies:
@@ -2885,6 +2913,11 @@ packages:
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@typespec/compiler': ^1.19.0
+
+  '@typespec/mutator-framework@0.17.1':
+    resolution: {integrity: sha1-sYTUlZTTfW+4a4wDK5OxI9lNKlA=}
+    peerDependencies:
+      '@typespec/compiler': ^1.16.0
 
   '@typespec/openapi3@1.19.0':
     resolution: {integrity: sha512-rPzi0TK8n6zjeKNXFQc12NcARnAEnsoDLzFkS+3L3fNw6yql90rkMWIp4j05AWZomAnia8ZF0Cdt/S4rXr8keA==}
@@ -4953,6 +4986,15 @@ snapshots:
       '@azure-tools/typespec-client-generator-core': 0.75.0(6185ede588453c2dceac97d216318486)
       '@typespec/compiler': 1.19.0(@types/node@26.6.11)
 
+  '@azure-tools/typespec-breaking-change@0.2.0(a9e636046fc41574e8ecd2bac7ceaba0)':
+    dependencies:
+      '@azure-tools/typespec-azure-core': 0.75.0(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11))))(@typespec/rest@0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11)))))
+      '@typespec/compiler': 1.19.0(@types/node@26.6.11)
+      '@typespec/http': 1.19.0(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11)))
+      '@typespec/http-canonicalization': 0.16.6(@alloy-js/core@0.26.0)(@alloy-js/typescript@0.26.0)(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11))))
+      '@typespec/versioning': 0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11))
+      yargs: 18.2.0
+
   '@azure-tools/typespec-client-generator-cli@0.33.1(3a0f630a58e297e74f76016d93e45f9b)':
     dependencies:
       '@azure-tools/typespec-autorest': 0.75.0(3a0f630a58e297e74f76016d93e45f9b)
@@ -6381,6 +6423,18 @@ snapshots:
     dependencies:
       '@typespec/compiler': 1.19.0(@types/node@26.6.11)
 
+  '@typespec/http-canonicalization@0.16.6(@alloy-js/core@0.26.0)(@alloy-js/typescript@0.26.0)(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11))))':
+    dependencies:
+      '@typespec/compiler': 1.19.0(@types/node@26.6.11)
+      '@typespec/emitter-framework': 0.23.0(@alloy-js/core@0.26.0)(@alloy-js/typescript@0.26.0)(@typespec/compiler@1.19.0(@types/node@26.6.11))
+      '@typespec/http': 1.19.0(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11)))
+      '@typespec/mutator-framework': 0.17.1(@typespec/compiler@1.19.0(@types/node@26.6.11))
+    transitivePeerDependencies:
+      - '@alloy-js/core'
+      - '@alloy-js/csharp'
+      - '@alloy-js/python'
+      - '@alloy-js/typescript'
+
   '@typespec/http-client@0.17.2(@alloy-js/core@0.26.0)(@alloy-js/typescript@0.26.0)(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/emitter-framework@0.23.0(@alloy-js/core@0.26.0)(@alloy-js/typescript@0.26.0)(@typespec/compiler@1.19.0(@types/node@26.6.11)))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11))))':
     dependencies:
       '@alloy-js/core': 0.26.0
@@ -6396,6 +6450,10 @@ snapshots:
       '@typespec/streams': 0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11))
 
   '@typespec/library-linter@0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11))':
+    dependencies:
+      '@typespec/compiler': 1.19.0(@types/node@26.6.11)
+
+  '@typespec/mutator-framework@0.17.1(@typespec/compiler@1.19.0(@types/node@26.6.11))':
     dependencies:
       '@typespec/compiler': 1.19.0(@types/node@26.6.11)
 
