@@ -314,6 +314,11 @@ using Azure.Core;
   "csharp"
 );
 @@clientName(MhsmNetworkRuleSet, "ManagedHsmNetworkRuleSet", "csharp");
+@@clientName(
+  MhsmPublicNetworkIpAddressType,
+  "ManagedHsmPublicNetworkIPAddressType",
+  "csharp"
+);
 @@clientName(MhsmNetworkRuleSet.ipRules, "IPRules", "csharp");
 @@clientName(NetworkRuleSet.ipRules, "IPRules", "csharp");
 @@alternateType(VaultProperties.tenantId, uuid, "csharp");
