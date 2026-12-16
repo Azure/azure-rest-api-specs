@@ -7,8 +7,8 @@ For SDK generation configuration and documentation, refer to this file and updat
 ## Creating versions of an edge prompt agent
 
 Use `POST /agents/{agent_name}/versions` with `definition.kind` set to `prompt`
-and `definition.harness.type` set to `edge_maf`. When creating the first version
-of a new agent, supply all three request headers to bind the agent to its target:
+and `definition.harness.type` set to `edge_maf`. Supply the same three target
+headers each time you create an edge version, including the first:
 
 | Header                     | Value                                              |
 | -------------------------- | -------------------------------------------------- |
@@ -16,11 +16,23 @@ of a new agent, supply all three request headers to bind the agent to its target
 | `x-ms-oai-entra-client-id` | Application (client) ID of the cluster extension   |
 | `x-ms-oai-entra-tenant-id` | Microsoft Entra tenant ID of the cluster extension |
 
-These are request headers, not agent definition or response properties. Omit
-them when [creating a later version](../../examples/v1/Agents_CreateAgentVersion_EdgeMafHarness.json);
-the service reuses the saved target. Trying to change the bound cluster returns
+These are request headers, not agent definition or response properties.
+Trying to change the bound cluster returns
 `409 Conflict`. Supplying target headers for a version that does not use the
 `edge_maf` harness returns `400 Bad Request`.
 
-The edge example uses `local/maintenance-model` (`<connection-name>/<model-name>`).
+The [version-create example](../../examples/v1/Agents_CreateAgentVersion_EdgeMafHarness.json)
+uses `local/maintenance-model` (`<connection-name>/<model-name>`).
 The `local` Connection must already exist before creating this version.
+
+## Reading an agent's edge target
+
+`GET /agents/{agent_name}` and `GET /agents` do not require target headers.
+An agent with a bound edge target visible to the caller in this project can
+return `"target": {"id": "equipment-site"}`. The ID is a stable identifier,
+not proof of access. The response omits `target` for non-edge agents, unbound
+agents, and targets the caller cannot see. It never returns the target's host,
+extension client ID, tenant ID, or credentials in this reference.
+
+`target` is a read-only property of the agent resource, not part of an agent
+definition, agent version, or invocation.

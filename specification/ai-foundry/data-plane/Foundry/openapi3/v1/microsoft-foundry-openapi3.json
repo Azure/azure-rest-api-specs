@@ -37033,6 +37033,11 @@
             "maxLength": 63,
             "description": "The name of the agent."
           },
+          "target": {
+            "$ref": "#/components/schemas/AgentTargetReference",
+            "description": "The agent's bound edge target. Omitted for non-edge agents, agents without a bound target, or when the target is not visible to the caller.",
+            "readOnly": true
+          },
           "state": {
             "$ref": "#/components/schemas/AgentState",
             "description": "The operational state of the agent. Controls whether the agent endpoint accepts or rejects requests.",
@@ -39273,6 +39278,20 @@
           }
         ],
         "description": "Indicates the source of an agent's operational state. Empty when the state is not derived from a specific source."
+      },
+      "AgentTargetReference": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The stable identifier of the registered target. The identifier does not grant access to the target.",
+            "readOnly": true
+          }
+        },
+        "description": "A reference to a registered edge target visible to the caller in this project."
       },
       "AgentTaxonomyInput": {
         "type": "object",

@@ -198,6 +198,13 @@ namespace Azure.AI.Projects {
     agent_blueprint: "agent_blueprint",
   }
 
+  @doc("A reference to a registered edge target visible to the caller in this project.")
+  model AgentTargetReference {
+    @doc("The stable identifier of the registered target. The identifier does not grant access to the target.")
+    @visibility(Lifecycle.Read)
+    id: string;
+  }
+
   model AgentObject {
     @doc("The object type, which is always 'agent'.")
     object: AgentObjectType.agent;
@@ -208,6 +215,10 @@ namespace Azure.AI.Projects {
     @doc("The name of the agent.")
     @maxLength(63)
     name: string;
+
+    @doc("The agent's bound edge target. Omitted for non-edge agents, agents without a bound target, or when the target is not visible to the caller.")
+    @visibility(Lifecycle.Read)
+    target?: AgentTargetReference;
 
     @doc("The operational state of the agent. Controls whether the agent endpoint accepts or rejects requests.")
     @visibility(Lifecycle.Read)
