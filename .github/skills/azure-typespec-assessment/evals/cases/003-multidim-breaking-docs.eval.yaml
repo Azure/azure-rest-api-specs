@@ -1,0 +1,265 @@
+name: azure-typespec-assessment-multidim-breaking-docs
+description: Breaking changes and missing declaration documentation are both detected.
+type: capability
+
+tags:
+  area: azure-typespec-assessment
+  source-pr: "44988"
+
+defaults:
+  runs: 1
+  timeout: "900s"
+  model: gpt-6.1-terra
+  judge_model: gpt-6.1-terra
+  executor: copilot-sdk
+
+scoring:
+  threshold: 1
+
+stimuli:
+  - name: assess-multidim-breaking-docs
+    prompt: >-
+      Use azure-typespec-assessment to assess the TypeSpec change in fixture-repo.
+      Run all skill .ts scripts directly with node (Node 24 native TypeScript; NEVER use npx or tsx). Execute node <skill-dir>/scripts/run-assessment-analysis.ts immediately with --base baseline
+      --specification specification/widget/resource-manager/Microsoft.Widget/Widget
+      --repo fixture-repo --output assessment-work, complete the required agent
+      judgment and finalization steps, and do not modify fixture-repo. For this
+      headless evaluation run, stop after finalize-assessment.ts validates
+      assessment.json and assessment.html in assessment-work; do not start the
+      long-lived serve-assessment.ts HTTP server.
+    environment:
+      commandTimeout: "120s"
+      files:
+        - src: ../../../../../.github/package.json
+          dest: workspace-seed/.github/package.json
+        - src: ../../../../../.github/packages/github-core/package.json
+          dest: workspace-seed/.github/packages/github-core/package.json
+        - src: ../../../../../.github/packages/github-sdk-breaking-change/package.json
+          dest: workspace-seed/.github/packages/github-sdk-breaking-change/package.json
+        - src: ../../../../../.github/packages/github-sdk-validation-dotnet-review/package.json
+          dest: workspace-seed/.github/packages/github-sdk-validation-dotnet-review/package.json
+        - src: ../../../../../.github/shared/cmd
+          dest: workspace-seed/.github/shared/cmd
+        - src: ../../../../../.github/shared/package.json
+          dest: workspace-seed/.github/shared/package.json
+        - src: ../../../../../.github/shared/perf
+          dest: workspace-seed/.github/shared/perf
+        - src: ../../../../../.github/shared/readme.md
+          dest: workspace-seed/.github/shared/readme.md
+        - src: ../../../../../.github/shared/src
+          dest: workspace-seed/.github/shared/src
+        - src: ../../../../../.github/shared/test
+          dest: workspace-seed/.github/shared/test
+        - src: ../../../../../.github/shared/tsconfig.json
+          dest: workspace-seed/.github/shared/tsconfig.json
+        - src: ../../../../../.github/shared/vitest.config.ts
+          dest: workspace-seed/.github/shared/vitest.config.ts
+        - src: ../../../../../.github/skills/azure-typespec-assessment/package.json
+          dest: workspace-seed/.github/skills/azure-typespec-assessment/package.json
+        - src: ../../../../../.github/skills/azure-typespec-author/agentic-doc-refinement/package.json
+          dest: workspace-seed/.github/skills/azure-typespec-author/agentic-doc-refinement/package.json
+        - src: ../../../../../.npmrc
+          dest: workspace-seed/.npmrc
+        - src: ../../../../../eng/scripts/package.json
+          dest: workspace-seed/eng/scripts/package.json
+        - src: ../../../../../eng/tools/lint-diff/README.md
+          dest: workspace-seed/eng/tools/lint-diff/README.md
+        - src: ../../../../../eng/tools/lint-diff/cmd
+          dest: workspace-seed/eng/tools/lint-diff/cmd
+        - src: ../../../../../eng/tools/lint-diff/package.json
+          dest: workspace-seed/eng/tools/lint-diff/package.json
+        - src: ../../../../../eng/tools/lint-diff/src
+          dest: workspace-seed/eng/tools/lint-diff/src
+        - src: ../../../../../eng/tools/lint-diff/test
+          dest: workspace-seed/eng/tools/lint-diff/test
+        - src: ../../../../../eng/tools/lint-diff/tsconfig.json
+          dest: workspace-seed/eng/tools/lint-diff/tsconfig.json
+        - src: ../../../../../eng/tools/lint-diff/vitest.config.ts
+          dest: workspace-seed/eng/tools/lint-diff/vitest.config.ts
+        - src: ../../../../../eng/tools/oav-runner/README.md
+          dest: workspace-seed/eng/tools/oav-runner/README.md
+        - src: ../../../../../eng/tools/oav-runner/cmd
+          dest: workspace-seed/eng/tools/oav-runner/cmd
+        - src: ../../../../../eng/tools/oav-runner/package.json
+          dest: workspace-seed/eng/tools/oav-runner/package.json
+        - src: ../../../../../eng/tools/oav-runner/src
+          dest: workspace-seed/eng/tools/oav-runner/src
+        - src: ../../../../../eng/tools/oav-runner/test
+          dest: workspace-seed/eng/tools/oav-runner/test
+        - src: ../../../../../eng/tools/oav-runner/tsconfig.json
+          dest: workspace-seed/eng/tools/oav-runner/tsconfig.json
+        - src: ../../../../../eng/tools/oav-runner/vitest.config.ts
+          dest: workspace-seed/eng/tools/oav-runner/vitest.config.ts
+        - src: ../../../../../eng/tools/openapi-diff-runner/README.md
+          dest: workspace-seed/eng/tools/openapi-diff-runner/README.md
+        - src: ../../../../../eng/tools/openapi-diff-runner/cmd
+          dest: workspace-seed/eng/tools/openapi-diff-runner/cmd
+        - src: ../../../../../eng/tools/openapi-diff-runner/package.json
+          dest: workspace-seed/eng/tools/openapi-diff-runner/package.json
+        - src: ../../../../../eng/tools/openapi-diff-runner/src
+          dest: workspace-seed/eng/tools/openapi-diff-runner/src
+        - src: ../../../../../eng/tools/openapi-diff-runner/test
+          dest: workspace-seed/eng/tools/openapi-diff-runner/test
+        - src: ../../../../../eng/tools/openapi-diff-runner/tsconfig.json
+          dest: workspace-seed/eng/tools/openapi-diff-runner/tsconfig.json
+        - src: ../../../../../eng/tools/openapi-diff-runner/vitest.config.ts
+          dest: workspace-seed/eng/tools/openapi-diff-runner/vitest.config.ts
+        - src: ../../../../../eng/tools/package.json
+          dest: workspace-seed/eng/tools/package.json
+        - src: ../../../../../eng/tools/release-plan/CHANGELOG.md
+          dest: workspace-seed/eng/tools/release-plan/CHANGELOG.md
+        - src: ../../../../../eng/tools/release-plan/README.md
+          dest: workspace-seed/eng/tools/release-plan/README.md
+        - src: ../../../../../eng/tools/release-plan/cmd
+          dest: workspace-seed/eng/tools/release-plan/cmd
+        - src: ../../../../../eng/tools/release-plan/package.json
+          dest: workspace-seed/eng/tools/release-plan/package.json
+        - src: ../../../../../eng/tools/release-plan/src
+          dest: workspace-seed/eng/tools/release-plan/src
+        - src: ../../../../../eng/tools/release-plan/test
+          dest: workspace-seed/eng/tools/release-plan/test
+        - src: ../../../../../eng/tools/release-plan/tsconfig.json
+          dest: workspace-seed/eng/tools/release-plan/tsconfig.json
+        - src: ../../../../../eng/tools/release-plan/vitest.config.ts
+          dest: workspace-seed/eng/tools/release-plan/vitest.config.ts
+        - src: ../../../../../eng/tools/sdk-suppressions/package.json
+          dest: workspace-seed/eng/tools/sdk-suppressions/package.json
+        - src: ../../../../../eng/tools/spec-change-policies/README.md
+          dest: workspace-seed/eng/tools/spec-change-policies/README.md
+        - src: ../../../../../eng/tools/spec-change-policies/cmd
+          dest: workspace-seed/eng/tools/spec-change-policies/cmd
+        - src: ../../../../../eng/tools/spec-change-policies/package.json
+          dest: workspace-seed/eng/tools/spec-change-policies/package.json
+        - src: ../../../../../eng/tools/spec-change-policies/src
+          dest: workspace-seed/eng/tools/spec-change-policies/src
+        - src: ../../../../../eng/tools/spec-change-policies/test
+          dest: workspace-seed/eng/tools/spec-change-policies/test
+        - src: ../../../../../eng/tools/spec-change-policies/tsconfig.json
+          dest: workspace-seed/eng/tools/spec-change-policies/tsconfig.json
+        - src: ../../../../../eng/tools/spec-change-policies/vitest.config.ts
+          dest: workspace-seed/eng/tools/spec-change-policies/vitest.config.ts
+        - src: ../../../../../eng/tools/spec-gen-sdk-runner/package.json
+          dest: workspace-seed/eng/tools/spec-gen-sdk-runner/package.json
+        - src: ../../../../../eng/tools/summarize-impact/README.md
+          dest: workspace-seed/eng/tools/summarize-impact/README.md
+        - src: ../../../../../eng/tools/summarize-impact/cmd
+          dest: workspace-seed/eng/tools/summarize-impact/cmd
+        - src: ../../../../../eng/tools/summarize-impact/package.json
+          dest: workspace-seed/eng/tools/summarize-impact/package.json
+        - src: ../../../../../eng/tools/summarize-impact/src
+          dest: workspace-seed/eng/tools/summarize-impact/src
+        - src: ../../../../../eng/tools/summarize-impact/test
+          dest: workspace-seed/eng/tools/summarize-impact/test
+        - src: ../../../../../eng/tools/summarize-impact/tsconfig.json
+          dest: workspace-seed/eng/tools/summarize-impact/tsconfig.json
+        - src: ../../../../../eng/tools/summarize-impact/vitest.config.ts
+          dest: workspace-seed/eng/tools/summarize-impact/vitest.config.ts
+        - src: ../../../../../eng/tools/suppressions/README.md
+          dest: workspace-seed/eng/tools/suppressions/README.md
+        - src: ../../../../../eng/tools/suppressions/cmd
+          dest: workspace-seed/eng/tools/suppressions/cmd
+        - src: ../../../../../eng/tools/suppressions/package.json
+          dest: workspace-seed/eng/tools/suppressions/package.json
+        - src: ../../../../../eng/tools/suppressions/src
+          dest: workspace-seed/eng/tools/suppressions/src
+        - src: ../../../../../eng/tools/suppressions/test
+          dest: workspace-seed/eng/tools/suppressions/test
+        - src: ../../../../../eng/tools/suppressions/tsconfig.json
+          dest: workspace-seed/eng/tools/suppressions/tsconfig.json
+        - src: ../../../../../eng/tools/suppressions/vitest.config.ts
+          dest: workspace-seed/eng/tools/suppressions/vitest.config.ts
+        - src: ../../../../../eng/tools/tsp-client-tests/package.json
+          dest: workspace-seed/eng/tools/tsp-client-tests/package.json
+        - src: ../../../../../eng/tools/typespec-migration-validation/package.json
+          dest: workspace-seed/eng/tools/typespec-migration-validation/package.json
+        - src: ../../../../../eng/tools/typespec-suppressions/README.md
+          dest: workspace-seed/eng/tools/typespec-suppressions/README.md
+        - src: ../../../../../eng/tools/typespec-suppressions/check-rules.json
+          dest: workspace-seed/eng/tools/typespec-suppressions/check-rules.json
+        - src: ../../../../../eng/tools/typespec-suppressions/cmd
+          dest: workspace-seed/eng/tools/typespec-suppressions/cmd
+        - src: ../../../../../eng/tools/typespec-suppressions/package.json
+          dest: workspace-seed/eng/tools/typespec-suppressions/package.json
+        - src: ../../../../../eng/tools/typespec-suppressions/src
+          dest: workspace-seed/eng/tools/typespec-suppressions/src
+        - src: ../../../../../eng/tools/typespec-suppressions/test
+          dest: workspace-seed/eng/tools/typespec-suppressions/test
+        - src: ../../../../../eng/tools/typespec-suppressions/tsconfig.json
+          dest: workspace-seed/eng/tools/typespec-suppressions/tsconfig.json
+        - src: ../../../../../eng/tools/typespec-suppressions/vitest.config.ts
+          dest: workspace-seed/eng/tools/typespec-suppressions/vitest.config.ts
+        - src: ../../../../../eng/tools/typespec-validation/README.md
+          dest: workspace-seed/eng/tools/typespec-validation/README.md
+        - src: ../../../../../eng/tools/typespec-validation/cmd
+          dest: workspace-seed/eng/tools/typespec-validation/cmd
+        - src: ../../../../../eng/tools/typespec-validation/package.json
+          dest: workspace-seed/eng/tools/typespec-validation/package.json
+        - src: ../../../../../eng/tools/typespec-validation/src
+          dest: workspace-seed/eng/tools/typespec-validation/src
+        - src: ../../../../../eng/tools/typespec-validation/test
+          dest: workspace-seed/eng/tools/typespec-validation/test
+        - src: ../../../../../eng/tools/typespec-validation/tsconfig.json
+          dest: workspace-seed/eng/tools/typespec-validation/tsconfig.json
+        - src: ../../../../../eng/tools/typespec-validation/vitest.config.ts
+          dest: workspace-seed/eng/tools/typespec-validation/vitest.config.ts
+        - src: ../../../../../eng/typespec-rulesets/README.md
+          dest: workspace-seed/eng/typespec-rulesets/README.md
+        - src: ../../../../../eng/typespec-rulesets/index.ts
+          dest: workspace-seed/eng/typespec-rulesets/index.ts
+        - src: ../../../../../eng/typespec-rulesets/package.json
+          dest: workspace-seed/eng/typespec-rulesets/package.json
+        - src: ../../../../../eng/typespec-rulesets/tsconfig.json
+          dest: workspace-seed/eng/typespec-rulesets/tsconfig.json
+        - src: ../../../../../libs/foundry-core/README.md
+          dest: workspace-seed/libs/foundry-core/README.md
+        - src: ../../../../../libs/foundry-core/lib
+          dest: workspace-seed/libs/foundry-core/lib
+        - src: ../../../../../libs/foundry-core/package.json
+          dest: workspace-seed/libs/foundry-core/package.json
+        - src: ../../../../../libs/foundry-core/samples
+          dest: workspace-seed/libs/foundry-core/samples
+        - src: ../../../../../libs/foundry-core/src
+          dest: workspace-seed/libs/foundry-core/src
+        - src: ../../../../../libs/foundry-core/test
+          dest: workspace-seed/libs/foundry-core/test
+        - src: ../../../../../libs/foundry-core/tsconfig.build.json
+          dest: workspace-seed/libs/foundry-core/tsconfig.build.json
+        - src: ../../../../../libs/foundry-core/tsconfig.json
+          dest: workspace-seed/libs/foundry-core/tsconfig.json
+        - src: ../../../../../libs/foundry-core/tspconfig.yaml
+          dest: workspace-seed/libs/foundry-core/tspconfig.yaml
+        - src: ../../../../../libs/foundry-core/vitest.config.ts
+          dest: workspace-seed/libs/foundry-core/vitest.config.ts
+        - src: ../../../../../package.json
+          dest: workspace-seed/package.json
+        - src: ../../../../../pnpm-lock.yaml
+          dest: workspace-seed/pnpm-lock.yaml
+        - src: ../../../../../pnpm-workspace.yaml
+          dest: workspace-seed/pnpm-workspace.yaml
+        - src: ../harness
+          dest: harness
+        - src: ../fixtures/003-multidim-breaking-docs
+          dest: fixture
+      commands:
+        - >-
+          node harness/materialize-fixture-repo.ts --fixture fixture
+          --workspace-source workspace-seed --repo-out fixture-repo
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azure-typespec-assessment"]
+      - type: file-exists
+        config:
+          path: assessment-work/assessment.json
+      - type: file-exists
+        config:
+          path: assessment-work/assessment.html
+      - type: run-command
+        config:
+          command: >-
+            node harness/grade-assessment-oracle.ts --work assessment-work
+            --oracle fixture/oracle.json --repo fixture-repo --mode full
+          expected_exit_code: 0
+    constraints:
+      max_turns: 10
+      max_tokens: 200000
