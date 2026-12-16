@@ -378,6 +378,9 @@ union NamespaceLinkingStateValue {
 
   @doc("Linking failed.")
   Failed: "Failed",
+
+  @doc("Linking succeeded. The linked resource was later reported deleted.")
+  LinkedResourceDeleted: "LinkedResourceDeleted",
 }
 
 @added(Versions.v2026_11_01)
