@@ -1,0 +1,12 @@
+emit:
+  - "@azure-tools/typespec-autorest"
+options:
+  "@azure-tools/typespec-autorest":
+    emitter-output-dir: "{output-dir}/openapi"
+  "@azure-tools/typespec-client-generator-core":
+    emitter-output-dir: "{output-dir}/tcgc"
+  "@azure-tools/typespec-ts":
+    flavor: azure
+linter:
+  extends:
+    - "@azure-tools/typespec-azure-rulesets/resource-manager"
