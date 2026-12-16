@@ -138,21 +138,26 @@ union healthcareEntityCategory {
   BodyStructure: "BodyStructure",
 
   /** Age */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Age: "Age",
 
   /** Gender */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Gender: "Gender",
 
   /** Examination name */
   ExaminationName: "ExaminationName",
 
   /** Date */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Date: "Date",
 
   /** Direction */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Direction: "Direction",
 
   /** Frequency */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Frequency: "Frequency",
 
   /** Measurement value */
@@ -165,12 +170,14 @@ union healthcareEntityCategory {
   RelationalOperator: "RelationalOperator",
 
   /** Time */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Time: "Time",
 
   /** Gene or protein */
   GeneOrProtein: "GeneOrProtein",
 
   /** Variant */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Variant: "Variant",
 
   /** Administrative event */
@@ -183,6 +190,7 @@ union healthcareEntityCategory {
   HealthcareProfession: "HealthcareProfession",
 
   /** Diagnosis */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Diagnosis: "Diagnosis",
 
   /** Symptom or sign */
@@ -198,6 +206,7 @@ union healthcareEntityCategory {
   MedicationName: "MedicationName",
 
   /** Dosage */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Dosage: "Dosage",
 
   /** Medication form */
@@ -213,14 +222,17 @@ union healthcareEntityCategory {
   TreatmentName: "TreatmentName",
 
   /** Ethnicity */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2023_04_01)
   Ethnicity: "Ethnicity",
 
   /** Course */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2023_04_01)
   Course: "Course",
 
   /** Expression */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2023_04_01)
   Expression: "Expression",
 
@@ -233,10 +245,12 @@ union healthcareEntityCategory {
   ConditionScale: "ConditionScale",
 
   /** Allergen */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2023_04_01)
   Allergen: "Allergen",
 
   /** Employment */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2023_04_01)
   Employment: "Employment",
 
@@ -271,6 +285,7 @@ union relationType {
   string,
 
   /** Abbreviation */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Abbreviation: "Abbreviation",
 
   /** Direction of body structure */

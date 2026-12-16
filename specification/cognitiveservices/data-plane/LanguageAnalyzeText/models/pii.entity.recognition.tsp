@@ -781,15 +781,19 @@ union PiiCategoriesExclude {
   UAPassportNumberInternational: "UAPassportNumberInternational",
 
   /** Organization */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Organization: "Organization",
 
   /** Email */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Email: "Email",
 
   /** URL */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   URL: "URL",
 
   /** Age */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Age: "Age",
 
   /** Phone Number */
@@ -799,12 +803,15 @@ union PiiCategoriesExclude {
   IPAddress: "IPAddress",
 
   /** Date */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Date: "Date",
 
   /** Person */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Person: "Person",
 
   /** Address */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Address: "Address",
 
   /** Date Of Birth */
@@ -824,6 +831,7 @@ union PiiCategoriesExclude {
   DriversLicenseNumber: "DriversLicenseNumber",
 
   /** Neighborhood */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2026_05_15_preview)
   Neighborhood: "Neighborhood",
 
@@ -832,10 +840,12 @@ union PiiCategoriesExclude {
   SortCode: "SortCode",
 
   /** PIN */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2026_05_01)
   PIN: "PIN",
 
   /** VIN */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2026_05_15_preview)
   VIN: "VIN",
 
@@ -864,6 +874,7 @@ union PiiCategoriesExclude {
   GovernmentIssuedId: "GovernmentIssuedId",
 
   /** Password */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2026_05_01)
   Password: "Password",
 
@@ -892,18 +903,22 @@ union PiiCategoriesExclude {
   MedicareBeneficiaryId: "USMedicareBeneficiaryId",
 
   /** Location */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2026_05_01)
   Location: "Location",
 
   /** City */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2026_05_01)
   City: "City",
 
   /** State */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2026_05_01)
   State: "State",
 
   /** Airport */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2026_05_01)
   Airport: "Airport",
 

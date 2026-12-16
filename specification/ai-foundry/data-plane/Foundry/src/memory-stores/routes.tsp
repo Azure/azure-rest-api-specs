@@ -55,6 +55,7 @@ interface MemoryStores {
   /** Returns the memory stores available to the caller. */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method MemoryStores.listMemoryStores; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listMemoryStores response contract for backward compatibility."
   @summary("List memory stores")
   @operationId("listMemoryStores")
   @get
@@ -180,6 +181,7 @@ interface MemoryStores {
 
   /** Returns memory items from the specified memory store. */
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listMemories response contract for backward compatibility."
   @summary("List memory items")
   @operationId("listMemories")
   @post
