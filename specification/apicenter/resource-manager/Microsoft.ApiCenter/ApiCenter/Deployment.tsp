@@ -26,6 +26,7 @@ model Deployment is ProxyResource<DeploymentProperties> {
 interface Deployments {
   @doc("Returns details of the API deployment.")
   get is ArmResourceRead<Deployment>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserves the existing hand-written HEAD existence-check operation and its generated API and SDK shape."
   @doc("Checks if specified API deployment exists.")
   @head
   head(
