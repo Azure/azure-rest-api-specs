@@ -497,15 +497,31 @@ interface SecurityPoliciesInterface {
   >;
   #suppress "@typespec/http/deprecated-implicit-optionality" "Legacy implicit optionality - DO NOT COPY"
   @patch(#{ implicitOptionality: true })
-  update is ArmCustomPatchSync<
-    SecurityPolicy,
-    Azure.ResourceManager.Foundations.ResourceUpdateModel<
-      SecurityPolicy,
-      SecurityPolicyProperties
-    >
-  >;
+  update is ArmCustomPatchSync<SecurityPolicy, SecurityPolicyUpdate>;
   delete is ArmResourceDeleteWithoutOkAsync<SecurityPolicy>;
   listByTrafficController is ArmResourceListByParent<SecurityPolicy>;
+}
+
+/**
+ * The updatable properties of the SecurityPolicy.
+ */
+model SecurityPolicyUpdateProperties is Azure.ResourceManager.Foundations.ResourceUpdateModelProperties<
+  SecurityPolicy,
+  SecurityPolicyProperties
+>;
+
+/**
+ * The type used for update operations of the SecurityPolicy.
+ */
+model SecurityPolicyUpdate
+  is OptionalProperties<UpdateableProperties<OmitProperties<
+    SecurityPolicy,
+    "Name" | "name" | "properties"
+  >>> {
+  /**
+   * The resource-specific properties for this resource.
+   */
+  properties?: SecurityPolicyUpdateProperties;
 }
 
 @armResourceOperations
