@@ -67,13 +67,7 @@ interface ConfigTemplates {
   createOrUpdate is ArmResourceCreateOrReplaceAsync<ConfigTemplate>;
 
   @doc("update a Config Template Resource")
-  update is ArmCustomPatchSync<
-    ConfigTemplate,
-    Azure.ResourceManager.Foundations.ResourceUpdateModel<
-      ConfigTemplate,
-      ConfigTemplateProperties
-    >
-  >;
+  update is ArmCustomPatchSync<ConfigTemplate, ConfigTemplateUpdate>;
 
   @doc("Create or update a Config Template Version Resource with the specified UpdateType")
   createVersion is ArmResourceActionAsync<
@@ -97,4 +91,27 @@ interface ConfigTemplates {
 
   @doc("List by subscription")
   listBySubscription is ArmListBySubscription<ConfigTemplate>;
+}
+
+/**
+ * The updatable properties of the ConfigTemplate.
+ */
+model ConfigTemplateUpdateProperties
+  is Azure.ResourceManager.Foundations.ResourceUpdateModelProperties<
+    ConfigTemplate,
+    ConfigTemplateProperties
+  >;
+
+/**
+ * The type used for update operations of the ConfigTemplate.
+ */
+model ConfigTemplateUpdate
+  is OptionalProperties<UpdateableProperties<OmitProperties<
+    ConfigTemplate,
+    "Name" | "name" | "properties"
+  >>> {
+  /**
+   * The resource-specific properties for this resource.
+   */
+  properties?: ConfigTemplateUpdateProperties;
 }

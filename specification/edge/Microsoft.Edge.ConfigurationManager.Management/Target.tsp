@@ -181,13 +181,7 @@ interface Targets {
   createOrUpdate is ArmResourceCreateOrReplaceAsync<Target>;
 
   @doc("update a Target Resource")
-  update is ArmCustomPatchAsync<
-    Target,
-    Azure.ResourceManager.Foundations.ResourceUpdateModel<
-      Target,
-      TargetProperties
-    >
-  >;
+  update is ArmCustomPatchAsync<Target, TargetUpdate>;
 
   @doc("Delete a Target Resource")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -257,4 +251,27 @@ interface Targets {
     SolutionVersionParameter,
     SolutionVersion
   >;
+}
+
+/**
+ * The updatable properties of the Target.
+ */
+model TargetUpdateProperties
+  is Azure.ResourceManager.Foundations.ResourceUpdateModelProperties<
+    Target,
+    TargetProperties
+  >;
+
+/**
+ * The type used for update operations of the Target.
+ */
+model TargetUpdate
+  is OptionalProperties<UpdateableProperties<OmitProperties<
+    Target,
+    "Name" | "name" | "properties"
+  >>> {
+  /**
+   * The resource-specific properties for this resource.
+   */
+  properties?: TargetUpdateProperties;
 }

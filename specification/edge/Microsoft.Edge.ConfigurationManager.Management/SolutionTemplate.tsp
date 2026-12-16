@@ -83,13 +83,7 @@ interface SolutionTemplates {
   createOrUpdate is ArmResourceCreateOrReplaceAsync<SolutionTemplate>;
 
   @doc("update a Solution Template Resource")
-  update is ArmCustomPatchSync<
-    SolutionTemplate,
-    Azure.ResourceManager.Foundations.ResourceUpdateModel<
-      SolutionTemplate,
-      SolutionTemplateProperties
-    >
-  >;
+  update is ArmCustomPatchSync<SolutionTemplate, SolutionTemplateUpdate>;
 
   @doc("Create a Solution Template Version Resource")
   createVersion is ArmResourceActionAsync<
@@ -112,4 +106,27 @@ interface SolutionTemplates {
 
   @doc("List by subscription")
   listBySubscription is ArmListBySubscription<SolutionTemplate>;
+}
+
+/**
+ * The updatable properties of the SolutionTemplate.
+ */
+model SolutionTemplateUpdateProperties
+  is Azure.ResourceManager.Foundations.ResourceUpdateModelProperties<
+    SolutionTemplate,
+    SolutionTemplateProperties
+  >;
+
+/**
+ * The type used for update operations of the SolutionTemplate.
+ */
+model SolutionTemplateUpdate
+  is OptionalProperties<UpdateableProperties<OmitProperties<
+    SolutionTemplate,
+    "Name" | "name" | "properties"
+  >>> {
+  /**
+   * The resource-specific properties for this resource.
+   */
+  properties?: SolutionTemplateUpdateProperties;
 }

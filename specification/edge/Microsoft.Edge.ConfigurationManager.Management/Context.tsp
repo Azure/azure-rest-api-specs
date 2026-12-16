@@ -74,13 +74,7 @@ interface Contexts {
   createOrUpdate is ArmResourceCreateOrReplaceAsync<Context>;
 
   @doc("update an Context Resource")
-  update is ArmCustomPatchAsync<
-    Context,
-    Azure.ResourceManager.Foundations.ResourceUpdateModel<
-      Context,
-      ContextProperties
-    >
-  >;
+  update is ArmCustomPatchAsync<Context, ContextUpdate>;
 
   @doc("List by specified resource group")
   listByResourceGroup is ArmResourceListByParent<Context>;
@@ -90,4 +84,27 @@ interface Contexts {
 
   @doc("Delete Context Resource")
   delete is ArmResourceDeleteWithoutOkAsync<Context>;
+}
+
+/**
+ * The updatable properties of the Context.
+ */
+model ContextUpdateProperties
+  is Azure.ResourceManager.Foundations.ResourceUpdateModelProperties<
+    Context,
+    ContextProperties
+  >;
+
+/**
+ * The type used for update operations of the Context.
+ */
+model ContextUpdate
+  is OptionalProperties<UpdateableProperties<OmitProperties<
+    Context,
+    "Name" | "name" | "properties"
+  >>> {
+  /**
+   * The resource-specific properties for this resource.
+   */
+  properties?: ContextUpdateProperties;
 }
