@@ -1,13 +1,12 @@
 import { createRule, paramMessage } from "@typespec/compiler";
-import { classifyJobOperation, jobTemplateDisplayNames, jobTemplates } from "./jobs.ts";
+import { jobTemplateDisplayNames, jobTemplates } from "./jobs.ts";
+import { createReporter, getRuleUrl } from "./rule-helpers.ts";
 import {
-  createReporter,
   derivesFromModelTemplate,
   findTemplateInLineage,
-  getFoundryHttpOperations,
-  getRuleUrl,
   getTemplateArgument,
-} from "./utils.ts";
+} from "./templates.ts";
+import { getOperationAnalysis } from "./operation-analysis.ts";
 
 export const useJobTemplatesRule = createRule({
   name: "use-job-templates",
@@ -21,10 +20,10 @@ export const useJobTemplatesRule = createRule({
   },
   create(context) {
     const report = createReporter(context);
+    const { program } = context;
     return {
-      exit(program) {
-        for (const httpOperation of getFoundryHttpOperations(program)) {
-          const job = classifyJobOperation(httpOperation);
+      operation(op) {
+        for (const { job } of getOperationAnalysis(program).byOperation.get(op) ?? []) {
           if (job === undefined) continue;
           const template = findTemplateInLineage(job.operation, jobTemplates[job.kind]);
           if (template === undefined) {

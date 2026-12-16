@@ -1,5 +1,6 @@
 import { createRule, paramMessage } from "@typespec/compiler";
-import { createReporter, getFoundryHttpOperations, getRuleUrl, parseRoute } from "./utils.ts";
+import { createReporter, getRuleUrl } from "./rule-helpers.ts";
+import { getOperationAnalysis } from "./operation-analysis.ts";
 
 export const flatRoutesRule = createRule({
   name: "flat-routes",
@@ -12,10 +13,12 @@ export const flatRoutesRule = createRule({
   },
   create(context) {
     const report = createReporter(context);
+    const { program } = context;
     return {
-      exit(program) {
-        for (const httpOperation of getFoundryHttpOperations(program)) {
-          const [first, second] = parseRoute(httpOperation.path).segments;
+      operation(op) {
+        for (const { httpOperation, route } of getOperationAnalysis(program).byOperation.get(op) ??
+          []) {
+          const [first, second] = route.segments;
           if (first?.kind !== "static" || second?.kind !== "static") continue;
           report({
             target: httpOperation.operation,

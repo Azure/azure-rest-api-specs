@@ -1,5 +1,6 @@
-import { createRule } from "@typespec/compiler";
-import { createReporter, getDocText, getRuleUrl, getTypeUsage } from "./utils.ts";
+import { createRule, getDoc } from "@typespec/compiler";
+import { createReporter, getRuleUrl } from "./rule-helpers.ts";
+import { getTypeUsage } from "./type-usage.ts";
 
 const serviceDefaultPhrase = /if omitted, the service defaults to/i;
 
@@ -15,14 +16,13 @@ export const documentServiceDefaultRule = createRule({
   },
   create(context) {
     const report = createReporter(context);
+    const { program } = context;
     return {
-      exit(program) {
-        for (const property of getTypeUsage(program).input) {
-          if (property.kind !== "ModelProperty") continue;
-          if (!property.optional || property.defaultValue === undefined) continue;
-          if (serviceDefaultPhrase.test(getDocText(program, property))) continue;
-          report({ target: property });
-        }
+      modelProperty(property) {
+        if (!getTypeUsage(program).input.has(property)) return;
+        if (!property.optional || property.defaultValue === undefined) return;
+        if (serviceDefaultPhrase.test(getDoc(program, property) ?? "")) return;
+        report({ target: property });
       },
     };
   },

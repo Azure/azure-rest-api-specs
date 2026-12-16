@@ -1,5 +1,6 @@
 import { createRule, paramMessage, type Union } from "@typespec/compiler";
-import { createReporter, getRuleUrl, getTypeUsage } from "./utils.ts";
+import { createReporter, getRuleUrl } from "./rule-helpers.ts";
+import { getTypeUsage } from "./type-usage.ts";
 
 /** Returns the number of string literal variants, or undefined if it is not a closed string union. */
 function countClosedStringLiterals(union: Union): number | undefined {
@@ -27,21 +28,21 @@ export const extensibleOutputUnionRule = createRule({
   },
   create(context) {
     const report = createReporter(context);
+    const { program } = context;
     return {
-      exit(program) {
-        for (const type of getTypeUsage(program).output) {
-          if (type.kind === "Enum") {
-            report({ messageId: "enum", target: type, format: { name: type.name } });
-            continue;
-          }
-          if (type.kind !== "Union") continue;
-          const literals = countClosedStringLiterals(type);
-          if (literals === undefined || literals < (type.name ? 1 : 2)) continue;
-          if (type.name) {
-            report({ messageId: "union", target: type, format: { name: type.name } });
-          } else {
-            report({ messageId: "inline", target: type });
-          }
+      enum(type) {
+        if (getTypeUsage(program).output.has(type)) {
+          report({ messageId: "enum", target: type, format: { name: type.name } });
+        }
+      },
+      union(type) {
+        if (!getTypeUsage(program).output.has(type)) return;
+        const literals = countClosedStringLiterals(type);
+        if (literals === undefined || literals < (type.name ? 1 : 2)) return;
+        if (type.name) {
+          report({ messageId: "union", target: type, format: { name: type.name } });
+        } else {
+          report({ messageId: "inline", target: type });
         }
       },
     };

@@ -1,11 +1,7 @@
 import { createRule } from "@typespec/compiler";
-import {
-  createReporter,
-  findTemplateInLineage,
-  getFoundryHttpOperations,
-  getRuleUrl,
-  type TemplateReference,
-} from "./utils.ts";
+import { createReporter, getRuleUrl } from "./rule-helpers.ts";
+import { findTemplateInLineage, type TemplateReference } from "./templates.ts";
+import { getOperationAnalysis } from "./operation-analysis.ts";
 
 /** Every approved Foundry operation template, including preview and job templates, uses these. */
 const dataPlaneOperation: TemplateReference = {
@@ -25,9 +21,10 @@ export const useDataPlaneOperationRule = createRule({
   },
   create(context) {
     const report = createReporter(context);
+    const { program } = context;
     return {
-      exit(program) {
-        for (const httpOperation of getFoundryHttpOperations(program)) {
+      operation(op) {
+        for (const { httpOperation } of getOperationAnalysis(program).byOperation.get(op) ?? []) {
           const operation = httpOperation.operation;
           if (findTemplateInLineage(operation, dataPlaneOperation) === undefined) {
             report({ target: operation });

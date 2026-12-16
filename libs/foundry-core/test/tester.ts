@@ -1,7 +1,17 @@
-import { getSourceLocation, type Diagnostic, type Program, type RuleRef } from "@typespec/compiler";
-import { createTester, mockFile } from "@typespec/compiler/testing";
+import {
+  getSourceLocation,
+  type Diagnostic,
+  type Program,
+  type RuleRef,
+  type Type,
+} from "@typespec/compiler";
+import {
+  createLinterRuleTester,
+  createTester,
+  mockFile,
+  type DiagnosticMatch,
+} from "@typespec/compiler/testing";
 import { resolve } from "node:path";
-import { expect } from "vitest";
 import { $lib, $linter } from "../src/index.ts";
 
 const tester = createTester(resolve(import.meta.dirname, ".."), {
@@ -82,21 +92,19 @@ function toResult(diagnostic: Diagnostic): LintResult {
   };
 }
 
-/**
- * Compiles `code` after the HTTP library imports and returns Foundry Core lint findings for the
- * given rule in source order. Throws if the code produces diagnostics from anything else.
- */
-export async function lint(rule: string, code: string): Promise<LintResult[]> {
-  const diagnostics = await diagnose(rule, code);
-  const unexpected = diagnostics.filter(
-    (diagnostic) => !diagnostic.code.startsWith(`${$lib.name}/`),
-  );
-  if (unexpected.length > 0) {
-    throw new Error(
-      unexpected.map((diagnostic) => `${diagnostic.code}: ${diagnostic.message}`).join("\n"),
-    );
-  }
-  return [...diagnostics].sort((a, b) => getPosition(a) - getPosition(b)).map(toResult);
+export async function testRule(name: string, ...imports: string[]) {
+  const rule = $linter.rules.find((candidate) => candidate.name === name);
+  if (!rule) throw new Error(`Unknown Foundry Core rule: ${name}`);
+  const runner = await tester
+    .import("@typespec/http", ...imports)
+    .using("Http")
+    .createInstance();
+  return createLinterRuleTester(runner, rule, $lib.name);
+}
+
+export function at(target: Type, message?: RegExp): DiagnosticMatch {
+  const { pos, end } = getSourceLocation(target);
+  return { pos, end, message };
 }
 
 /**
@@ -133,27 +141,4 @@ export async function lintWithRuleSet(
 export async function compileProgram(code: string): Promise<Program> {
   const { program } = await tester.compile(`import "@typespec/http";\nusing Http;\n${code}`);
   return program;
-}
-
-/** Compiles `code` with one rule enabled and returns every diagnostic. */
-async function diagnose(rule: string, code: string): Promise<readonly Diagnostic[]> {
-  return tester.diagnose(`import "@typespec/http";\nusing Http;\n${code}`, {
-    compilerOptions: { linterRuleSet: { enable: { [`${$lib.name}/${rule}`]: true } } },
-  });
-}
-
-/** Returns the targets of the findings, which keeps most expectations short. */
-export async function lintTargets(rule: string, code: string): Promise<(string | undefined)[]> {
-  return (await lint(rule, code)).map((result) => result.target);
-}
-
-/** Asserts the finding targets in source order and that each message contains its fragment. */
-export function expectFindings(
-  results: LintResult[],
-  expected: [target: string | undefined, messageFragment?: string][],
-): void {
-  expect(results.map((result) => result.target)).toEqual(expected.map(([target]) => target));
-  expected.forEach(([, fragment], index) => {
-    if (fragment !== undefined) expect(results[index].message).toContain(fragment);
-  });
 }

@@ -1,5 +1,6 @@
 import {
   createRule,
+  getDoc,
   getMaxValue,
   getMaxValueExclusive,
   getMinValue,
@@ -7,7 +8,8 @@ import {
   paramMessage,
 } from "@typespec/compiler";
 import { formatNumber, mentionsNumber } from "./documentation.ts";
-import { createReporter, getDocText, getRuleUrl, getTypeUsage } from "./utils.ts";
+import { createReporter, getRuleUrl } from "./rule-helpers.ts";
+import { getTypeUsage } from "./type-usage.ts";
 
 export const documentNumericRangeRule = createRule({
   name: "document-numeric-range",
@@ -20,40 +22,39 @@ export const documentNumericRangeRule = createRule({
   },
   create(context) {
     const report = createReporter(context);
+    const { program } = context;
     return {
-      exit(program) {
-        for (const property of getTypeUsage(program).input) {
-          if (property.kind !== "ModelProperty") continue;
-          const min = getMinValue(program, property);
-          const minExclusive = getMinValueExclusive(program, property);
-          const max = getMaxValue(program, property);
-          const maxExclusive = getMaxValueExclusive(program, property);
-          const bounds = [min, minExclusive, max, maxExclusive].filter(
-            (bound) => bound !== undefined,
-          );
-          if (bounds.length === 0) continue;
-          const doc = getDocText(program, property);
-          if (bounds.every((bound) => mentionsNumber(doc, bound))) continue;
-          const lower =
-            min !== undefined
-              ? `at least ${formatNumber(min)}`
-              : minExclusive !== undefined
-                ? `greater than ${formatNumber(minExclusive)}`
-                : undefined;
-          const upper =
-            max !== undefined
-              ? `at most ${formatNumber(max)}`
-              : maxExclusive !== undefined
-                ? `less than ${formatNumber(maxExclusive)}`
-                : undefined;
-          report({
-            target: property,
-            format: {
-              name: property.name,
-              range: [lower, upper].filter((part) => part !== undefined).join(" and "),
-            },
-          });
-        }
+      modelProperty(property) {
+        if (!getTypeUsage(program).input.has(property)) return;
+        const min = getMinValue(program, property);
+        const minExclusive = getMinValueExclusive(program, property);
+        const max = getMaxValue(program, property);
+        const maxExclusive = getMaxValueExclusive(program, property);
+        const bounds = [min, minExclusive, max, maxExclusive].filter(
+          (bound) => bound !== undefined,
+        );
+        if (bounds.length === 0) return;
+        const doc = getDoc(program, property) ?? "";
+        if (bounds.every((bound) => mentionsNumber(doc, bound))) return;
+        const lower =
+          min !== undefined
+            ? `at least ${formatNumber(min)}`
+            : minExclusive !== undefined
+              ? `greater than ${formatNumber(minExclusive)}`
+              : undefined;
+        const upper =
+          max !== undefined
+            ? `at most ${formatNumber(max)}`
+            : maxExclusive !== undefined
+              ? `less than ${formatNumber(maxExclusive)}`
+              : undefined;
+        report({
+          target: property,
+          format: {
+            name: property.name,
+            range: [lower, upper].filter((part) => part !== undefined).join(" and "),
+          },
+        });
       },
     };
   },

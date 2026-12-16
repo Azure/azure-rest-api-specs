@@ -1,6 +1,7 @@
-import { createRule, isList, paramMessage, type Model } from "@typespec/compiler";
+import { createRule, getProperty, isList, paramMessage } from "@typespec/compiler";
 import type { HttpOperation, HttpStatusCodesEntry } from "@typespec/http";
-import { createReporter, getFoundryHttpOperations, getRuleUrl } from "./utils.ts";
+import { createReporter, getRuleUrl } from "./rule-helpers.ts";
+import { getOperationAnalysis } from "./operation-analysis.ts";
 
 const pagedResultProperties = ["data", "first_id", "last_id", "has_more"];
 const pageQueryParameters = ["limit", "order", "after", "before"];
@@ -11,14 +12,6 @@ function isSuccess(statusCodes: HttpStatusCodesEntry): boolean {
   return statusCodes.start >= 200 && statusCodes.end < 300;
 }
 
-function getPropertyNames(model: Model): Set<string> {
-  const names = new Set<string>();
-  for (let current: Model | undefined = model; current; current = current.baseModel) {
-    for (const name of current.properties.keys()) names.add(name);
-  }
-  return names;
-}
-
 /** Returns true when a success response has the AgentsPagedResult cursor shape. */
 function returnsPagedResult(httpOperation: HttpOperation): boolean {
   return httpOperation.responses.some(
@@ -27,8 +20,7 @@ function returnsPagedResult(httpOperation: HttpOperation): boolean {
       response.responses.some((content) => {
         const type = content.body?.type;
         if (type?.kind !== "Model") return false;
-        const names = getPropertyNames(type);
-        return pagedResultProperties.every((name) => names.has(name));
+        return pagedResultProperties.every((name) => getProperty(type, name) !== undefined);
       }),
   );
 }
@@ -47,9 +39,10 @@ export const standardPaginationRule = createRule({
   create(context) {
     const reportResponse = createReporter(context);
     const reportParameters = createReporter(context);
+    const { program } = context;
     return {
-      exit(program) {
-        for (const httpOperation of getFoundryHttpOperations(program)) {
+      operation(op) {
+        for (const { httpOperation } of getOperationAnalysis(program).byOperation.get(op) ?? []) {
           const operation = httpOperation.operation;
           if (!isList(program, operation)) continue;
           if (!returnsPagedResult(httpOperation)) {

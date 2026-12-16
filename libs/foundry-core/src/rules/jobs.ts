@@ -1,6 +1,7 @@
 import type { Operation } from "@typespec/compiler";
 import type { HttpOperation } from "@typespec/http";
-import { parseRoute, type TemplateReference } from "./utils.ts";
+import type { ParsedRoute } from "./routes.ts";
+import { type TemplateReference } from "./templates.ts";
 
 export type JobOperationKind = "create" | "get" | "list" | "cancel" | "delete";
 
@@ -58,8 +59,8 @@ const jobCollectionPattern = /^(?:[a-z0-9]+_)*jobs$/i;
  */
 export function classifyJobOperation(
   httpOperation: HttpOperation,
+  { segments, action }: ParsedRoute,
 ): JobLifecycleOperation | undefined {
-  const { segments, action } = parseRoute(httpOperation.path);
   let index = -1;
   segments.forEach((segment, i) => {
     if (segment.kind === "static" && jobCollectionPattern.test(segment.value)) index = i;

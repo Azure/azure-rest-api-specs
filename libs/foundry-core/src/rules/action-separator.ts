@@ -1,12 +1,8 @@
 import { createRule, paramMessage } from "@typespec/compiler";
-import {
-  createReporter,
-  formatRoute,
-  getFoundryHttpOperations,
-  getRuleUrl,
-  parseRoute,
-  toSnakeCase,
-} from "./utils.ts";
+import { createReporter, getRuleUrl } from "./rule-helpers.ts";
+import { formatRoute } from "./routes.ts";
+import { getOperationAnalysis } from "./operation-analysis.ts";
+import { toSnakeCase } from "./naming.ts";
 
 /** Verbs that name an action rather than a resource when they start the final route segment. */
 const actionVerbs = new Set([
@@ -84,10 +80,13 @@ export const actionSeparatorRule = createRule({
   },
   create(context) {
     const report = createReporter(context);
+    const { program } = context;
     return {
-      exit(program) {
-        for (const httpOperation of getFoundryHttpOperations(program)) {
-          const { segments, action } = parseRoute(httpOperation.path);
+      operation(op) {
+        for (const {
+          httpOperation,
+          route: { segments, action },
+        } of getOperationAnalysis(program).byOperation.get(op) ?? []) {
           const last = segments.at(-1);
           if (action !== undefined || last?.kind !== "static" || !isActionSegment(last.value)) {
             continue;

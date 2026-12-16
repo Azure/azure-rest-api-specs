@@ -6,7 +6,9 @@ import {
   type Scalar,
   type Type,
 } from "@typespec/compiler";
-import { createReporter, getRuleUrl, getTypeUsage, isHttpMetadataOrBody } from "./utils.ts";
+import { createReporter, getRuleUrl } from "./rule-helpers.ts";
+import { getTypeUsage } from "./type-usage.ts";
+import { isHttpMetadataOrBody } from "./http-properties.ts";
 
 const dateTimeScalars = new Set(["utcDateTime", "offsetDateTime"]);
 

@@ -1,5 +1,6 @@
 import { createRule, paramMessage } from "@typespec/compiler";
-import { createReporter, getFoundryHttpOperations, getRuleUrl, parseRoute } from "./utils.ts";
+import { createReporter, getRuleUrl } from "./rule-helpers.ts";
+import { getOperationAnalysis } from "./operation-analysis.ts";
 
 export const jobRouteNamingRule = createRule({
   name: "job-route-naming",
@@ -13,10 +14,12 @@ export const jobRouteNamingRule = createRule({
   },
   create(context) {
     const report = createReporter(context);
+    const { program } = context;
     return {
-      exit(program) {
-        for (const httpOperation of getFoundryHttpOperations(program)) {
-          for (const { kind, value } of parseRoute(httpOperation.path).segments) {
+      operation(op) {
+        for (const { httpOperation, route } of getOperationAnalysis(program).byOperation.get(op) ??
+          []) {
+          for (const { kind, value } of route.segments) {
             if (kind !== "static") continue;
             const name = value.toLowerCase();
             if (name === "jobs") {

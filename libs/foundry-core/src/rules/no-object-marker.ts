@@ -6,7 +6,8 @@ import {
   type Program,
   type Type,
 } from "@typespec/compiler";
-import { createReporter, getRuleUrl, getTypeUsage } from "./utils.ts";
+import { createReporter, getRuleUrl } from "./rule-helpers.ts";
+import { getTypeUsage } from "./type-usage.ts";
 
 function isSingleStringValue(type: Type): boolean {
   return (

@@ -1,35 +1,32 @@
-import { describe, expect, it } from "vitest";
-import { expectFindings, foundryTemplates, lint, lintTargets } from "./tester.ts";
+import { describe, it } from "vitest";
+import { t } from "@typespec/compiler/testing";
+import { at, testRule, foundryTemplates } from "./tester.ts";
 
 describe("use-data-plane-operation", () => {
   it("flags raw HTTP operations but accepts the Foundry templates and their derivatives", async () => {
-    expect(
-      await lintTargets(
-        "use-data-plane-operation",
-        `
+    const rule = await testRule("use-data-plane-operation");
+    await rule
+      .expect(t.code`
         ${foundryTemplates}
         model Widget { id: string; }
-        @route("/widgets/{id}") @get op raw(@path id: string): Widget;
+        @route("/widgets/{id}") @get op ${t.op("raw")}(@path id: string): Widget;
         @route("/widgets") @get op templated is FoundryDataPlaneOperation<{}, Widget>;
         @route("/widget_jobs/{job_id}") interface WidgetJobs { get is queryJobStatus<Widget>; }
         @route("/openai/v1/widgets") @get op openai(): Widget;
-        `,
-      ),
-    ).toEqual(["raw"]);
+        `)
+      .toEmitDiagnostics(({ raw }) => [at(raw)]);
   });
 
   it("accepts the Foundry Core library operation signature", async () => {
-    expect(
-      await lintTargets(
-        "use-data-plane-operation",
-        `
+    const rule = await testRule("use-data-plane-operation");
+    await rule
+      .expect(`
         namespace Microsoft.Foundry.Core.Foundations {
           op Operation<Params extends Reflection.Model, Response>(...Params): Response;
         }
         @route("/widgets") @get op list is Microsoft.Foundry.Core.Foundations.Operation<{}, string>;
-        `,
-      ),
-    ).toEqual([]);
+        `)
+      .toBeValid();
   });
 });
 
@@ -43,83 +40,79 @@ describe("preview-feature-key", () => {
   `;
 
   it("accepts keys whose member names match the feature and version", async () => {
-    expect(
-      await lintTargets(
-        "preview-feature-key",
-        `
+    const rule = await testRule("preview-feature-key");
+    await rule
+      .expect(`
         union FoundryFeaturesOptInKeys {
           evaluations_v1_preview: "Evaluations=V1Preview",
           github_copilot_v2_preview: "GitHubCopilot=V2Preview",
         }
         ${operation("FoundryFeaturesOptInKeys.evaluations_v1_preview")}
-        `,
-      ),
-    ).toEqual([]);
+        `)
+      .toBeValid();
   });
 
   it("flags malformed values and mismatched member names", async () => {
-    const results = await lint(
-      "preview-feature-key",
-      `
+    const rule = await testRule("preview-feature-key");
+    await rule
+      .expect(t.code`
       union FoundryFeaturesOptInKeys {
-        widgets_v1_preview: "widgets-preview",
-        widget_v2_preview: "Gadgets=V2Preview",
-        gadgets_v1_preview: "Gadgets=V2Preview",
+        ${t.unionVariant("widgets_v1_preview")}: "widgets-preview",
+        ${t.unionVariant("widget_v2_preview")}: "Gadgets=V2Preview",
+        ${t.unionVariant("gadgets_v1_preview")}: "Gadgets=V2Preview",
       }
       ${operation("FoundryFeaturesOptInKeys")}
-      `,
-    );
-    expectFindings(results, [
-      ["widgets_v1_preview", "FeatureName=V<n>Preview"],
-      ["widget_v2_preview", '"gadgets_v2_preview"'],
-      ["gadgets_v1_preview", '"gadgets_v2_preview"'],
-    ]);
+      `)
+      .toEmitDiagnostics(({ widgets_v1_preview, widget_v2_preview, gadgets_v1_preview }) => [
+        at(widgets_v1_preview, /FeatureName=V<n>Preview/),
+        at(widget_v2_preview, /"gadgets_v2_preview"/),
+        at(gadgets_v1_preview, /"gadgets_v2_preview"/),
+      ]);
   });
 
   it("flags a hand-written literal header value", async () => {
-    expect(await lintTargets("preview-feature-key", operation(`"widgets"`))).toEqual([
-      "foundry_features",
-    ]);
+    const rule = await testRule("preview-feature-key");
+    await rule
+      .expect(
+        t.code`@route("/widgets") @post op create(@header("Foundry-Features") ${t.modelProperty("foundry_features")}: "widgets"): void;`,
+      )
+      .toEmitDiagnostics(({ foundry_features }) => [at(foundry_features)]);
   });
 });
 
 describe("standard-pagination", () => {
   it("accepts AgentsPagedResult with the common page query parameters", async () => {
-    expect(
-      await lintTargets(
-        "standard-pagination",
-        `
+    const rule = await testRule("standard-pagination");
+    await rule
+      .expect(`
         ${foundryTemplates}
         model Widget { id: string; }
         @route("/widgets") @get @list op list is FoundryDataPlaneOperation<CommonPageQueryParameters, AgentsPagedResult<Widget>>;
-        `,
-      ),
-    ).toEqual([]);
+        `)
+      .toBeValid();
   });
 
   it("flags other page shapes and missing query parameters", async () => {
-    const results = await lint(
-      "standard-pagination",
-      `
+    const rule = await testRule("standard-pagination");
+    await rule
+      .expect(t.code`
       ${foundryTemplates}
       model Widget { id: string; }
       model WidgetPage { @pageItems value: Widget[]; @nextLink nextLink?: url; }
-      @route("/widgets") @get @list op list is FoundryDataPlaneOperation<{ @query limit?: int32 }, WidgetPage>;
-      `,
-    );
-    expectFindings(results, [
-      ["list", "AgentsPagedResult<T>"],
-      ["list", '"order", "after", "before"'],
-    ]);
+      @route("/widgets") @get @list op ${t.op("list")} is FoundryDataPlaneOperation<{ @query limit?: int32 }, WidgetPage>;
+      `)
+      .toEmitDiagnostics(({ list }) => [
+        at(list, /AgentsPagedResult<T>/),
+        at(list, /"order", "after", "before"/),
+      ]);
   });
 });
 
 describe("use-job-templates", () => {
   it("accepts the job templates with a JobLike model", async () => {
-    expect(
-      await lintTargets(
-        "use-job-templates",
-        `
+    const rule = await testRule("use-job-templates");
+    await rule
+      .expect(`
         ${foundryTemplates}
         model WidgetExportJob is JobLike<string, string>;
         @route("/widget_export_jobs") interface WidgetExportJobs {
@@ -129,52 +122,48 @@ describe("use-job-templates", () => {
           cancel is cancelJob<WidgetExportJob>;
           delete is deleteJob;
         }
-        `,
-      ),
-    ).toEqual([]);
+        `)
+      .toBeValid();
   });
 
   it("flags hand-written lifecycle operations and job models that are not JobLike", async () => {
-    const results = await lint(
-      "use-job-templates",
-      `
+    const rule = await testRule("use-job-templates");
+    await rule
+      .expect(t.code`
       ${foundryTemplates}
-      model WidgetExportJob { id: string; status: string; }
+      model ${t.model("WidgetExportJob")} { id: string; status: string; }
       @route("/widget_export_jobs") interface WidgetExportJobs {
         create is postJob<WidgetExportJob>;
-        @get getStatus is FoundryDataPlaneOperation<{ @path jobId: string }, WidgetExportJob>;
+        @get ${t.op("getStatus")} is FoundryDataPlaneOperation<{ @path jobId: string }, WidgetExportJob>;
         @route("{jobId}/files") @get files is FoundryDataPlaneOperation<{ @path jobId: string }, string[]>;
       }
-      `,
-    );
-    expectFindings(results, [
-      ["WidgetExportJob", "JobLike"],
-      ["getStatus", "queryJobStatus"],
-    ]);
+      `)
+      .toEmitDiagnostics(({ WidgetExportJob, getStatus }) => [
+        at(WidgetExportJob, /JobLike/),
+        at(getStatus, /queryJobStatus/),
+      ]);
   });
 });
 
 describe("complete-job-operations", () => {
   it("flags a job collection that is missing standard operations", async () => {
-    const results = await lint(
-      "complete-job-operations",
-      `
+    const rule = await testRule("complete-job-operations");
+    await rule
+      .expect(t.code`
       ${foundryTemplates}
       model WidgetExportJob is JobLike<string, string>;
       @route("/widget_export_jobs") interface WidgetExportJobs {
-        create is postJob<WidgetExportJob>;
+        ${t.op("create")} is postJob<WidgetExportJob>;
         getStatus is queryJobStatus<WidgetExportJob>;
       }
-      `,
-    );
-    expectFindings(results, [["create", "list, cancel, delete"]]);
+      `)
+      .toEmitDiagnostics(({ create }) => [at(create, /list, cancel, delete/)]);
   });
 
   it("accepts all five operations", async () => {
-    expect(
-      await lintTargets(
-        "complete-job-operations",
-        `
+    const rule = await testRule("complete-job-operations");
+    await rule
+      .expect(`
         ${foundryTemplates}
         model WidgetExportJob is JobLike<string, string>;
         @route("/widget_export_jobs") interface WidgetExportJobs {
@@ -184,8 +173,7 @@ describe("complete-job-operations", () => {
           @route("{job_id}:cancel") cancel is cancelJob<WidgetExportJob>;
           delete is deleteJob;
         }
-        `,
-      ),
-    ).toEqual([]);
+        `)
+      .toBeValid();
   });
 });

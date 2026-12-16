@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { foundryTemplates, lint, lintTargets, lintWithRuleSet, type LintResult } from "./tester.ts";
+import { testRule, foundryTemplates, lintWithRuleSet, type LintResult } from "./tester.ts";
 
 /**
  * The stand-in templates omit doc comments and keep the spec's closed `order` union, which the
@@ -79,23 +79,22 @@ describe("data-plane ruleset", () => {
 
 describe("exceptions", () => {
   it("are suppressed with #suppress on the declaration", async () => {
-    expect(
-      await lintTargets(
-        "route-casing",
-        `
+    const results = await lintWithRuleSet(
+      `
         #suppress "@azure-tools/typespec-foundry-core/route-casing" "External contract"
         @route("/legacyWidgets") @get op list(): void;
-        `,
-      ),
-    ).toEqual([]);
+      `,
+      "data-plane",
+    );
+    expect(results.some((result) => result.rule === "route-casing")).toBe(false);
   });
 });
 
 describe("Foundry Core library templates", () => {
   it("are accepted wherever the spec templates are", async () => {
-    const results = await lint(
-      "use-job-templates",
-      `
+    const rule = await testRule("use-job-templates");
+    await rule
+      .expect(`
       ${foundryTemplates}
       namespace Microsoft.Foundry.Core.StandardOperations {
         @post op PostJob<TJob extends Reflection.Model>(@body job: TJob): TJob;
@@ -106,8 +105,7 @@ describe("Foundry Core library templates", () => {
         create is Microsoft.Foundry.Core.StandardOperations.PostJob<WidgetExportJob>;
         getStatus is Microsoft.Foundry.Core.StandardOperations.QueryJobStatus<WidgetExportJob>;
       }
-      `,
-    );
-    expect(results).toEqual([]);
+      `)
+      .toBeValid();
   });
 });
