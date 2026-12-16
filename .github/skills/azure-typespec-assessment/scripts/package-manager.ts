@@ -270,12 +270,13 @@ export function dependencyInstallCommand(
     name: "pnpm";
     version?: string | null;
   },
-  { storeDir }: { storeDir?: string } = {},
+  { storeDir, offline = false }: { storeDir?: string; offline?: boolean } = {},
 ): ProcessCommand {
   if (!manager.version) throw new Error("pnpm installation requires a version.");
   if (!storeDir) throw new Error("pnpm installation requires a store directory.");
   return pnpmCommand(manager.version, [
     "install",
+    ...(offline ? ["--offline"] : []),
     "--frozen-lockfile",
     "--ignore-scripts",
     "--ignore-pnpmfile",
@@ -322,29 +323,79 @@ export function dependencyCacheRoot(): string {
 function environmentStats(root: string) {
   let fileCount = 0;
   let totalBytes = 0;
-  const hash = crypto.createHash("sha256");
   const walk = (directory: string) => {
-    for (const entry of fs
-      .readdirSync(directory, { withFileTypes: true })
-      .sort((left, right) => left.name.localeCompare(right.name))) {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
       const file = path.join(directory, entry.name);
-      const relative = path.relative(root, file).replaceAll("\\", "/");
-      if (entry.isSymbolicLink()) {
-        hash.update(`link\0${relative}\0${fs.readlinkSync(file)}\0`);
-      } else if (entry.isDirectory()) {
-        hash.update(`directory\0${relative}\0`);
-        walk(file);
-      } else {
-        hash.update(`file\0${relative}\0`);
-        hash.update(fs.readFileSync(file));
-        hash.update("\0");
+      if (entry.isSymbolicLink()) continue;
+      if (entry.isDirectory()) walk(file);
+      else {
         fileCount++;
         totalBytes += fs.statSync(file).size;
       }
     }
   };
   walk(root);
-  return { fileCount, totalBytes, treeHash: hash.digest("hex") };
+  return { fileCount, totalBytes };
+}
+
+function packageLayoutHash(root: string): string {
+  const hash = crypto.createHash("sha256");
+  const entryType = (entry: fs.Dirent) =>
+    entry.isSymbolicLink()
+      ? "link"
+      : entry.isDirectory()
+        ? "directory"
+        : entry.isFile()
+          ? "file"
+          : "other";
+  const recordNodeModules = (directory: string, prefix: string) => {
+    if (!fs.existsSync(directory)) {
+      hash.update(`missing\0${prefix}\0`);
+      return;
+    }
+    for (const entry of fs
+      .readdirSync(directory, { withFileTypes: true })
+      .sort((left, right) => left.name.localeCompare(right.name))) {
+      if (entry.name === ".pnpm" || entry.name === ".modules.yaml") continue;
+      const file = path.join(directory, entry.name);
+      const relative = `${prefix}/${entry.name}`;
+      hash.update(`${entryType(entry)}\0${relative}\0`);
+      if (entry.name.startsWith("@") && entry.isDirectory() && !entry.isSymbolicLink()) {
+        for (const child of fs
+          .readdirSync(file, { withFileTypes: true })
+          .sort((left, right) => left.name.localeCompare(right.name))) {
+          hash.update(`${entryType(child)}\0${relative}/${child.name}\0`);
+        }
+      } else if (entry.name === ".bin" && entry.isDirectory()) {
+        for (const child of fs
+          .readdirSync(file, { withFileTypes: true })
+          .sort((left, right) => left.name.localeCompare(right.name))) {
+          hash.update(`${entryType(child)}\0${relative}/${child.name}\0`);
+        }
+      }
+    }
+  };
+  const modulesFile = path.join(root, ".modules.yaml");
+  hash.update(fs.existsSync(modulesFile) ? fs.readFileSync(modulesFile) : "<missing-modules-yaml>");
+  hash.update("\0");
+  recordNodeModules(root, "node_modules");
+  const virtualStore = path.join(root, ".pnpm");
+  if (!fs.existsSync(virtualStore)) {
+    hash.update("missing\0node_modules/.pnpm\0");
+  } else {
+    for (const entry of fs
+      .readdirSync(virtualStore, { withFileTypes: true })
+      .sort((left, right) => left.name.localeCompare(right.name))) {
+      if (!entry.isDirectory()) continue;
+      const relative = `node_modules/.pnpm/${entry.name}`;
+      hash.update(`snapshot\0${relative}\0`);
+      recordNodeModules(
+        path.join(virtualStore, entry.name, "node_modules"),
+        `${relative}/node_modules`,
+      );
+    }
+  }
+  return hash.digest("hex");
 }
 
 function verifyPnpmMetadata(environment: string) {
@@ -455,6 +506,8 @@ type DependencyRunner = (
   options: { cwd: string; log: string; env: NodeJS.ProcessEnv },
 ) => void | Promise<void>;
 
+const verifiedEnvironments = new Set<string>();
+
 export async function ensureDependencies({
   worktree,
   work,
@@ -494,6 +547,7 @@ export async function ensureDependencies({
   let lockWaitMs = 0;
   let importMs = 0;
   let installMs = 0;
+  let verificationMs = 0;
   let invalidatedReason: string | undefined;
   const prepared = await withDependencyLock(
     path.join(cache, "locks", `${fingerprint}.lock`),
@@ -513,8 +567,8 @@ export async function ensureDependencies({
             !isRecord(record.stats) ||
             typeof record.stats.fileCount !== "number" ||
             typeof record.stats.totalBytes !== "number" ||
-            typeof record.stats.treeHash !== "string" ||
-            !/^[a-f0-9]{64}$/.test(record.stats.treeHash)
+            typeof record.packageLayoutHash !== "string" ||
+            !/^[a-f0-9]{64}$/.test(record.packageLayoutHash)
           )
             throw new Error("Invalid dependency environment manifest.");
           const environment = path.join(entry, record.generation);
@@ -534,19 +588,34 @@ export async function ensureDependencies({
           }
           if (manager.name === "npm") verifyImportedLock(environment, manager);
           preflightToolchain(environment, manager);
-          const stats = environmentStats(path.join(environment, "node_modules"));
-          if (
-            stats.fileCount !== record.stats.fileCount ||
-            stats.totalBytes !== record.stats.totalBytes ||
-            stats.treeHash !== record.stats.treeHash
-          ) {
-            throw new Error("Installed dependency tree changed.");
+          const modules = path.join(environment, "node_modules");
+          const layoutBefore = packageLayoutHash(modules);
+          if (!verifiedEnvironments.has(environment) || layoutBefore !== record.packageLayoutHash) {
+            const verificationStarted = performance.now();
+            await runCommand(
+              dependencyInstallCommand(
+                { name: "pnpm", version },
+                { storeDir: path.join(cache, "store"), offline: true },
+              ),
+              {
+                cwd: environment,
+                log: `${logPrefix}-verify.log`,
+                env,
+              },
+            );
+            verificationMs = Math.round(performance.now() - verificationStarted);
+            preflightToolchain(environment, manager);
+            verifyPnpmMetadata(environment);
+            if (packageLayoutHash(modules) !== record.packageLayoutHash) {
+              throw new Error("Installed dependency package layout changed.");
+            }
+            verifiedEnvironments.add(environment);
           }
           lookupMs = Math.round(performance.now() - lookupStarted);
           return {
             environment,
             reused: true,
-            stats,
+            stats: { fileCount: record.stats.fileCount, totalBytes: record.stats.totalBytes },
           };
         } catch (error) {
           invalidatedReason = error instanceof Error ? error.message : String(error);
@@ -605,11 +674,13 @@ export async function ensureDependencies({
       preflightToolchain(environment, manager);
       verifyPnpmMetadata(environment);
       const stats = environmentStats(path.join(environment, "node_modules"));
+      const layoutHash = packageLayoutHash(path.join(environment, "node_modules"));
       atomicWriteJson(ready, {
         schemaVersion: 1,
         identity: fingerprint,
         generation,
         stats,
+        packageLayoutHash: layoutHash,
         inputHashes: Object.fromEntries(
           [...files.keys()].map((file) => [
             file,
@@ -618,6 +689,7 @@ export async function ensureDependencies({
         ),
         lockHash: sha256([fs.readFileSync(path.join(environment, "pnpm-lock.yaml"))]),
       });
+      verifiedEnvironments.add(environment);
       return { environment, reused: false, stats };
     },
     { ...(lockTimeoutMs === undefined ? {} : { timeoutMs: lockTimeoutMs }), log },
@@ -649,6 +721,7 @@ export async function ensureDependencies({
     lockWaitMs,
     importMs,
     installMs,
+    verificationMs,
     linkMs: Math.round(performance.now() - linkStarted),
     reusedFiles: prepared.reused ? prepared.stats.fileCount : 0,
     reusedBytes: prepared.reused ? prepared.stats.totalBytes : 0,

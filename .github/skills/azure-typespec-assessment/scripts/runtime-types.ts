@@ -833,6 +833,7 @@ export interface DependencySetup {
   lockWaitMs: number;
   importMs: number;
   installMs: number;
+  verificationMs: number;
   linkMs: number;
   reusedFiles: number;
   reusedBytes: number;

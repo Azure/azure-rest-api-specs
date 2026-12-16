@@ -62,9 +62,15 @@ coordinator to choose another location. Use a local disk, not a shared network
 filesystem. Stop assessments before manually removing their cache; existing
 report workspaces contain links to it.
 
+The first hit for an environment in each coordinator process runs a frozen,
+offline pnpm verification after a fast package-layout check. This restores a
+missing transitive package from the shared store without network access.
+Matching baseline and target environments reuse the same verified result, so
+the verification does not run twice in one assessment.
+
 `preparation-manifest.json` and `workflow-state.json` record cache hits/misses,
 rebuild diagnostics, reused logical bytes/files, and dependency/import/compiler
-timings separately. Reused byte counts describe linked files, not physical
+timings separately, including offline verification time. Reused byte counts describe linked files, not physical
 disk-space savings from pnpm hardlinks. Logs stay in the assessment output.
 
 [Browse reports for 13 existing PRs](https://wonderful-coast-0b5cc5a00.3.azurestaticapps.net)
