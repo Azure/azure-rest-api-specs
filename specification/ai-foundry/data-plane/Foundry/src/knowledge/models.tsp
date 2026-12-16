@@ -110,7 +110,7 @@ model KnowledgeBaseCorsConfig {
   /** Origins allowed to access the knowledge base. */
   allowed_origins: string[];
 
-  /** The duration, in seconds, for which a preflight response can be cached. */
+  /** The duration, in seconds, for which a preflight response can be cached. When omitted, Azure AI Search applies its default of 300 seconds (5 minutes). */
   max_age_in_seconds?: FoundryDurationSeconds;
 }
 
@@ -212,7 +212,7 @@ model FileKnowledgeSource extends KnowledgeSource {
   /** The project embedding deployment name, not the backing model name. */
   embedding_model_name: string;
 
-  /** The content extraction mode used during file ingestion. */
+  /** The content extraction mode used during file ingestion. On create, omission uses `minimal`. */
   content_extraction_mode?: KnowledgeSourceContentExtractionMode | null;
 
   /** Metadata for the currently embedded page of files. */
@@ -256,7 +256,7 @@ model AzureBlobKnowledgeSourceParameters {
   /** An optional path prefix within the container. On update, omit to retain the saved prefix or set to null to clear it. */
   folder_path?: string | null;
 
-  /** Whether the source uses ADLS Gen2 semantics. */
+  /** Whether the source uses ADLS Gen2 semantics. On create, omission defaults to false. On update, omit to retain the saved value. */
   is_adls_gen2?: boolean;
 
   /** Source-specific ingestion settings. On update, omit to retain saved settings or set to null to clear user-provided settings while preserving service-managed configuration. */
@@ -278,7 +278,7 @@ model AzureBlobKnowledgeSourceUpdateParameters {
 /** Deployment/model pairs and content extraction settings for managed Blob ingestion. */
 @extension("x-ms-foundry-meta", KnowledgeRequiredPreviews)
 model KnowledgeSourceIngestionParameters {
-  /** The content extraction mode. */
+  /** The content extraction mode. On create, omission uses `minimal`. On update, omit to retain the saved mode. */
   content_extraction_mode?: KnowledgeSourceContentExtractionMode | null;
 
   /** The project embedding deployment name. */
@@ -346,7 +346,7 @@ model KnowledgeSourceUpdate {
   /** File embedding deployment, when supplied. Must match the saved value. */
   embedding_model_name?: string;
 
-  /** The content extraction mode used during file ingestion. */
+  /** The content extraction mode used during file ingestion. Omit to retain the saved mode. */
   content_extraction_mode?: KnowledgeSourceContentExtractionMode | null;
 
   /** Blob location and ingestion settings. */
