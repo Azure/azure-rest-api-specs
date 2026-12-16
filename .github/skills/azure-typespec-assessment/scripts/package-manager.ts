@@ -324,8 +324,8 @@ function environmentStats(root: string) {
   let totalBytes = 0;
   const walk = (directory: string) => {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-      if (entry.isSymbolicLink()) continue;
       const file = path.join(directory, entry.name);
+      if (entry.isSymbolicLink()) continue;
       if (entry.isDirectory()) walk(file);
       else {
         fileCount++;
@@ -335,6 +335,33 @@ function environmentStats(root: string) {
   };
   walk(root);
   return { fileCount, totalBytes };
+}
+
+function dependencyPathHash(root: string): string {
+  const hash = crypto.createHash("sha256");
+  const entryType = (entry: fs.Dirent) =>
+    entry.isSymbolicLink()
+      ? "link"
+      : entry.isDirectory()
+        ? "directory"
+        : entry.isFile()
+          ? "file"
+          : "other";
+  const walk = (directory: string) => {
+    for (const entry of fs
+      .readdirSync(directory, { withFileTypes: true })
+      .sort((left, right) => left.name.localeCompare(right.name))) {
+      const file = path.join(directory, entry.name);
+      const relative = path.relative(root, file).replaceAll("\\", "/");
+      hash.update(`${entryType(entry)}\0${relative}\0`);
+      if (entry.isDirectory() && !entry.isSymbolicLink()) walk(file);
+    }
+  };
+  const modulesFile = path.join(root, ".modules.yaml");
+  hash.update(fs.existsSync(modulesFile) ? fs.readFileSync(modulesFile) : "<missing-modules-yaml>");
+  hash.update("\0");
+  walk(root);
+  return hash.digest("hex");
 }
 
 function verifyPnpmMetadata(environment: string) {
@@ -502,7 +529,9 @@ export async function ensureDependencies({
             !isRecord(record.inputHashes) ||
             !isRecord(record.stats) ||
             typeof record.stats.fileCount !== "number" ||
-            typeof record.stats.totalBytes !== "number"
+            typeof record.stats.totalBytes !== "number" ||
+            typeof record.dependencyPathHash !== "string" ||
+            !/^[a-f0-9]{64}$/.test(record.dependencyPathHash)
           )
             throw new Error("Invalid dependency environment manifest.");
           const environment = path.join(entry, record.generation);
@@ -522,6 +551,11 @@ export async function ensureDependencies({
           }
           if (manager.name === "npm") verifyImportedLock(environment, manager);
           preflightToolchain(environment, manager);
+          if (
+            dependencyPathHash(path.join(environment, "node_modules")) !== record.dependencyPathHash
+          ) {
+            throw new Error("Installed dependency file layout changed.");
+          }
           lookupMs = Math.round(performance.now() - lookupStarted);
           return {
             environment,
@@ -585,11 +619,13 @@ export async function ensureDependencies({
       preflightToolchain(environment, manager);
       verifyPnpmMetadata(environment);
       const stats = environmentStats(path.join(environment, "node_modules"));
+      const pathHash = dependencyPathHash(path.join(environment, "node_modules"));
       atomicWriteJson(ready, {
         schemaVersion: 1,
         identity: fingerprint,
         generation,
         stats,
+        dependencyPathHash: pathHash,
         inputHashes: Object.fromEntries(
           [...files.keys()].map((file) => [
             file,

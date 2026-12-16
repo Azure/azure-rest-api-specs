@@ -62,6 +62,10 @@ coordinator to choose another location. Use a local disk, not a shared network
 filesystem. Stop assessments before manually removing their cache; existing
 report workspaces contain links to it.
 
+Every cache hit checks the complete dependency path/type layout, including files
+inside packages. Missing files rebuild a new immutable generation; published
+generations are never repaired in place.
+
 `preparation-manifest.json` and `workflow-state.json` record cache hits/misses,
 rebuild diagnostics, reused logical bytes/files, and dependency/import/compiler
 timings separately. Reused byte counts describe linked files, not physical
