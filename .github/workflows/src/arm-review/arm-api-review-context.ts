@@ -1,5 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 
+/** Validated workflow correlation used to normalize the generated ARM review prompt context. */
 export type ArmReviewTarget = {
   repository: string;
   pullNumber: string;
@@ -12,6 +13,13 @@ function isPositiveInteger(value: string) {
   return /^[1-9]\d*$/.test(value) && Number.isSafeInteger(Number(value));
 }
 
+/**
+ * Normalizes the single generated GitHub context in the system prompt from a trusted target.
+ * @param prompt Complete generated prompt, including the system prefix and review instructions.
+ * @param target Validated repository, PR number, pinned head SHA, workflow run, and attempt.
+ * @returns The normalized prompt, preserving unrelated fields and all bytes outside the context.
+ * @throws If the target is invalid or generated context is missing, malformed, or conflicting.
+ */
 export function normalizeArmReviewContext(prompt: string, target: ArmReviewTarget): string {
   if (
     !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(target.repository) ||
@@ -80,6 +88,13 @@ export function normalizeArmReviewContext(prompt: string, target: ArmReviewTarge
   return prompt.slice(0, start) + lines.join("\n") + prompt.slice(end);
 }
 
+/**
+ * Normalizes a generated prompt file only after all target and context validation succeeds.
+ * @param path Path to the generated UTF-8 prompt file.
+ * @param target Validated workflow correlation for the review being prepared.
+ * @returns Resolves after writing the normalized prompt.
+ * @throws For invalid context or file I/O failures; validation failures leave the file untouched.
+ */
 export async function prepareArmReviewContext(path: string, target: ArmReviewTarget) {
   const prompt = await readFile(path, "utf8");
   const normalized = normalizeArmReviewContext(prompt, target);

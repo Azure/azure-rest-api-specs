@@ -6,7 +6,7 @@ import {
   normalizeArmReviewContext,
   prepareArmReviewContext,
   type ArmReviewTarget,
-} from "../src/arm-api-review-context.ts";
+} from "../../src/arm-review/arm-api-review-context.ts";
 
 const target: ArmReviewTarget = {
   repository: "Azure/azure-rest-api-specs",

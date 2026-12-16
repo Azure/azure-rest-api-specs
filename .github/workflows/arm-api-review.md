@@ -213,7 +213,7 @@ jobs:
           name: arm-review-helpers
           include-hidden-files: true
           path: |
-            .github/workflows/src/arm-api-review-context.ts
+            .github/workflows/src/arm-review/arm-api-review-context.ts
             .github/workflows/src/arm-api-review-tools.ts
           if-no-files-found: error
           retention-days: 1
@@ -341,7 +341,7 @@ steps:
     with:
       script: |
         const { prepareArmReviewContext } = await import(
-          `${process.env.RUNNER_TEMP}/arm-review-helpers/arm-api-review-context.ts`
+          `${process.env.RUNNER_TEMP}/arm-review-helpers/arm-review/arm-api-review-context.ts`
         );
         await prepareArmReviewContext("/tmp/gh-aw/aw-prompts/prompt.txt", {
           repository: process.env.ARM_REVIEW_REPOSITORY ?? "",
