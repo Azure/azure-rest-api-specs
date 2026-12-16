@@ -7,10 +7,53 @@ using AzureAppConfiguration;
 
 namespace SdkCustomizations;
 
-// Allocation collection names for all SDK languages; wire names stay unchanged.
-@@clientName(FeatureFlagAllocation.group, "groupAllocations");
-@@clientName(FeatureFlagAllocation.percentile, "percentileAllocations");
-@@clientName(FeatureFlagAllocation.user, "userAllocations");
+// Scope SDK names explicitly to preserve released AutoRest output.
+@@clientName(
+  FeatureFlagAllocation.group,
+  "groupAllocations",
+  "csharp, java, python, javascript, go"
+);
+@@clientName(
+  FeatureFlagAllocation.percentile,
+  "percentileAllocations",
+  "csharp, java, python, javascript, go"
+);
+@@clientName(
+  FeatureFlagAllocation.user,
+  "userAllocations",
+  "csharp, java, python, javascript, go"
+);
+
+@@clientName(
+  RequirementType,
+  "FeatureFlagRequirementType",
+  "csharp, java, python, javascript, go"
+);
+@@clientName(
+  StatusOverride,
+  "FeatureFlagStatusOverride",
+  "csharp, java, python, javascript, go"
+);
+@@clientName(
+  UserAllocation,
+  "FeatureFlagUserAllocation",
+  "csharp, java, python, javascript, go"
+);
+@@clientName(
+  GroupAllocation,
+  "FeatureFlagGroupAllocation",
+  "csharp, java, python, javascript, go"
+);
+@@clientName(
+  PercentileAllocation,
+  "FeatureFlagPercentileAllocation",
+  "csharp, java, python, javascript, go"
+);
+@@clientName(
+  FeatureFlagVariantDefinition,
+  "FeatureFlagVariant",
+  "csharp, java, python, javascript, go"
+);
 
 // Java specific customizations
 @@clientName(AzureAppConfiguration, "AzureAppConfiguration", "java");
