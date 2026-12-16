@@ -23,6 +23,15 @@ openapi-type: arm
 tag: package-2026-11-01
 ```
 
+### Tag: package-preview-2027-01-01-preview
+
+These settings apply only when `--tag=package-preview-2027-01-01-preview` is specified on the command line.
+
+```yaml $(tag) == 'package-preview-2027-01-01-preview'
+input-file:
+  - preview/2027-01-01-preview/openapi.json
+```
+
 ### Tag: package-2026-11-01
 
 These settings apply only when `--tag=package-2026-11-01` is specified on the command line.
