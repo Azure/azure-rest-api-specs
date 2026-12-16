@@ -369,11 +369,11 @@ model CustomModelSource {
   kind: CustomModelSourceKind;
 }
 
-@doc("An Azure Machine Learning registry model. Specify either `assetId`, or `registry`, `model` and `tag`; with `registry`, `model` and `tag`, `compute` and `runtime` are required.")
+@doc("An Azure Machine Learning registry model, identified either by its asset ID or by its registry, model name and model version. When identified by registry, model name and model version, `compute` and `runtime` are required.")
 model AzureMlCustomModelSource extends CustomModelSource {
   kind: CustomModelSourceKind.AzureML;
 
-  @doc("Asset ID of a private model registered on the cluster, including an exact version. `compute` and `runtime` are inferred if omitted and must match the model if set. Omit `task`. Responses may return the equivalent `registry`, `model` and `tag`.")
+  @doc("Asset ID of a private model registered on the cluster, including an exact version. `compute` and `runtime` are inferred if omitted and must match the model if set. Omit `task`. Responses may return the equivalent registry, model name and model version instead.")
   @minLength(1)
   @maxLength(256)
   @pattern("^azureml://registries/[A-Za-z0-9][A-Za-z0-9_-]*/models/[A-Za-z0-9][A-Za-z0-9_.-]*/versions/[A-Za-z0-9][A-Za-z0-9_.-]*$")
