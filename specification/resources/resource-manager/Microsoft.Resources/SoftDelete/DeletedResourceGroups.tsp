@@ -67,6 +67,7 @@ model DeletedResourceGroupProperties {
 }
 
 /** Deleted resource group information. */
+@subscriptionResource
 @added(Versions.v2026_10_01_preview)
 model DeletedResourceGroup is ProxyResource<DeletedResourceGroupProperties> {
   /** The unique identifier (GUID) of the soft-deleted resource group. This is not the original resource group name. */
@@ -122,132 +123,106 @@ model DeletedResourceGroupListResult {
   nextLink?: url;
 }
 
+/** A soft-deleted resource scoped under a soft-deleted resource group. */
+@added(Versions.v2026_10_01_preview)
+@parentResource(DeletedResourceGroup)
+model DeletedResourceGroupDeletedResource
+  is ProxyResource<DeletedResourcesProperties> {
+  ...ResourceNameParameter<
+    Resource = DeletedResourceGroupDeletedResource,
+    KeyName = "deletedResourceId",
+    SegmentName = "deletedResources",
+    NamePattern = ""
+  >;
+}
+
+@@doc(
+  DeletedResourceGroupDeletedResource.name,
+  "The unique identifier (GUID) of the soft-deleted resource."
+);
+
 /**
  * Operations on soft-deleted resource groups.
- * Paths use the `/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/` root.
  */
-#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "subscription-scoped operations on soft-deleted records with custom purge/undelete actions; modeled with explicit @route rather than ARM resource templates"
+@armResourceOperations
 @added(Versions.v2026_10_01_preview)
 interface DeletedResourceGroups {
   /** Gets a soft deleted resource group record. */
-  @route("/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}")
-  @get
-  get(
-    ...SubscriptionIdParameter,
-    ...ApiVersionParameter,
-
-    /** The unique identifier (GUID) of the soft-deleted resource group. */
-    @path deletedResourceGroupId: uuid,
-  ): ArmResponse<DeletedResourceGroup> | ErrorResponse;
+  get is ArmResourceRead<DeletedResourceGroup>;
 
   /** Gets all soft-deleted resource group records in a subscription. */
-  @route("/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups")
-  @get
-  @list
-  listBySubscription(
-    ...SubscriptionIdParameter,
-    ...ApiVersionParameter,
+  listBySubscription is ArmResourceListByParent<
+    DeletedResourceGroup,
+    Parameters = {
+      /** The maximum number of deleted resource groups to return. */
+      @minValue(1)
+      @maxValue(1000)
+      @query("$top")
+      top?: int32;
 
-    /** The maximum number of deleted resource groups to return. */
-    @minValue(1)
-    @maxValue(1000)
-    @query("$top")
-    top?: int32,
-
-    /** The opaque continuation token returned in a previous nextLink, used to retrieve the next page of results. */
-    @query("$skiptoken")
-    skiptoken?: string,
-  ): ArmResponse<DeletedResourceGroupListResult> | ErrorResponse;
+      /** The opaque continuation token returned in a previous nextLink, used to retrieve the next page of results. */
+      @query("$skiptoken")
+      skiptoken?: string;
+    },
+    Response = ArmResponse<DeletedResourceGroupListResult>
+  >;
 
   /** Recovers a soft-deleted resource group. */
-  @route("/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}/undelete")
-  @post
-  undelete(
-    ...SubscriptionIdParameter,
-    ...ApiVersionParameter,
-
-    /** The unique identifier (GUID) of the soft-deleted resource group. */
-    @path deletedResourceGroupId: uuid,
-  ):
-    | ArmResponse<DeletedResourceGroupUndeleteResult>
-    | ArmAcceptedLroResponse<
-        "Resource operation accepted.",
-        ArmLroLocationHeader<FinalResult = DeletedResourceGroupUndeleteResult> &
-          Azure.Core.Foundations.RetryAfterHeader
-      >
-    | ErrorResponse;
+  undelete is ArmResourceActionAsync<
+    DeletedResourceGroup,
+    void,
+    ArmResponse<DeletedResourceGroupUndeleteResult>,
+    LroHeaders = ArmLroLocationHeader<FinalResult = DeletedResourceGroupUndeleteResult> &
+      Azure.Core.Foundations.RetryAfterHeader
+  >;
 
   /** Permanently deletes a soft-deleted resource group. */
-  @route("/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}/purge")
-  @post
-  purge(
-    ...SubscriptionIdParameter,
-    ...ApiVersionParameter,
-
-    /** The unique identifier (GUID) of the soft-deleted resource group. */
-    @path deletedResourceGroupId: uuid,
-  ): OkResponse | ArmAcceptedLroResponse | NoContentResponse | ErrorResponse;
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "Preserves the reviewed purge contract (200, 202 with Location, 204) implemented by ARM; carried over from Azure/azure-rest-api-specs-pr#30590."
+  purge is ArmResourceActionAsync<
+    DeletedResourceGroup,
+    void,
+    OkResponse | NoContentResponse,
+    LroHeaders = ArmLroLocationHeader & Azure.Core.Foundations.RetryAfterHeader
+  >;
 }
 
 /**
  * Operations on soft-deleted resources scoped under a soft-deleted resource group.
  */
-#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "nested soft-deleted resource records under a deleted resource group; modeled with explicit @route rather than ARM resource templates"
+@armResourceOperations
 @added(Versions.v2026_10_01_preview)
 interface DeletedResourcesByDeletedResourceGroup {
   /** Gets a soft-deleted resource scoped under a soft-deleted resource group. */
-  @route("/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}/deletedResources/{deletedResourceId}")
-  @get
-  get(
-    ...SubscriptionIdParameter,
-    ...ApiVersionParameter,
-
-    /** The unique identifier (GUID) of the soft-deleted resource group. */
-    @path deletedResourceGroupId: uuid,
-
-    /** The unique identifier (GUID) of the soft-deleted resource. */
-    @path deletedResourceId: string,
-  ): ArmResponse<DeletedResourcesDefinition> | ErrorResponse;
+  get is ArmResourceRead<DeletedResourceGroupDeletedResource>;
 
   /** Lists all soft-deleted resources under a soft-deleted resource group. */
-  @route("/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}/deletedResources")
-  @get
-  @list
-  list(
-    ...SubscriptionIdParameter,
-    ...ApiVersionParameter,
+  list is ArmResourceListByParent<
+    DeletedResourceGroupDeletedResource,
+    Parameters = {
+      /**
+       * The filter to apply on the operation. Supported filters are resourceId eq '{value}' or resourceType eq '{value}'. Only the eq operator and a single key are supported; use '' to escape a single quote.
+       */
+      @query("$filter")
+      filter?: string;
 
-    /** The unique identifier (GUID) of the soft-deleted resource group. */
-    @path deletedResourceGroupId: uuid,
+      /** The maximum number of deleted resources to return. */
+      @minValue(1)
+      @maxValue(1000)
+      @query("$top")
+      top?: int32;
 
-    /**
-     * The filter to apply on the operation. Supported filters are resourceId eq '{value}' or resourceType eq '{value}'. Only the eq operator and a single key are supported; use '' to escape a single quote.
-     */
-    @query("$filter")
-    filter?: string,
-
-    /** The maximum number of deleted resources to return. */
-    @minValue(1)
-    @maxValue(1000)
-    @query("$top")
-    top?: int32,
-
-    /** The opaque continuation token returned in a previous nextLink, used to retrieve the next page of results. */
-    @query("$skiptoken")
-    skiptoken?: string,
-  ): ArmResponse<DeletedResourcesListResult> | ErrorResponse;
+      /** The opaque continuation token returned in a previous nextLink, used to retrieve the next page of results. */
+      @query("$skiptoken")
+      skiptoken?: string;
+    }
+  >;
 
   /** Permanently purges a soft-deleted resource scoped under a soft-deleted resource group. */
-  @route("/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}/deletedResources/{deletedResourceId}/purge")
-  @post
-  purge(
-    ...SubscriptionIdParameter,
-    ...ApiVersionParameter,
-
-    /** The unique identifier (GUID) of the soft-deleted resource group. */
-    @path deletedResourceGroupId: uuid,
-
-    /** The unique identifier (GUID) of the soft-deleted resource. */
-    @path deletedResourceId: string,
-  ): OkResponse | ArmAcceptedLroResponse | NoContentResponse | ErrorResponse;
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "Preserves the reviewed purge contract (200, 202 with Location, 204) implemented by ARM; carried over from Azure/azure-rest-api-specs-pr#30590."
+  purge is ArmResourceActionAsync<
+    DeletedResourceGroupDeletedResource,
+    void,
+    OkResponse | NoContentResponse,
+    LroHeaders = ArmLroLocationHeader & Azure.Core.Foundations.RetryAfterHeader
+  >;
 }

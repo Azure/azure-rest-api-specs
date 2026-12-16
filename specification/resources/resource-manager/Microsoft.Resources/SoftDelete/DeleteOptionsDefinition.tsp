@@ -75,22 +75,16 @@ interface DeleteOptionsDefinitions {
   /**
    * Get delete options of resource.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
-  @operationId("DeleteOptions_Get")
   get is DeleteOptionsOps.Read<DeleteOptionsDefinition>;
 
   /**
    * Create delete options resource.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
-  @operationId("DeleteOptions_Create")
   create is DeleteOptionsOps.CreateOrUpdateSync<DeleteOptionsDefinition>;
 
   /**
    * Delete delete options of resource.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
-  @operationId("DeleteOptions_Delete")
   delete is DeleteOptionsOps.DeleteSync<DeleteOptionsDefinition>;
 }
 

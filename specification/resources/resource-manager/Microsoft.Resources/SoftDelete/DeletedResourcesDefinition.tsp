@@ -39,15 +39,11 @@ interface DeletedResourcesDefinitions {
   /**
    * Get deleted resource.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
-  @operationId("DeletedResources_Get")
   get is ArmResourceRead<DeletedResourcesDefinition>;
 
   /**
    * Get deleted resources by resource group name
    */
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
-  @operationId("DeletedResourcesByResourceGroupName_List")
   list is ArmResourceListByParent<
     DeletedResourcesDefinition,
     Response = ArmResponse<DeletedResourcesListResult>
@@ -56,8 +52,6 @@ interface DeletedResourcesDefinitions {
   /**
    * Get deleted resources by subscription id
    */
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
-  @operationId("DeletedResourcesBySubscriptionId_List")
   deletedResourcesBySubscriptionIdList is ArmListBySubscription<
     DeletedResourcesDefinition,
     Response = ArmResponse<DeletedResourcesListResult>
@@ -66,15 +60,11 @@ interface DeletedResourcesDefinitions {
   /**
    * Deletes soft deleted resource.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
-  @operationId("DeletedResource_Purge")
   purge is ArmResourceActionSync<DeletedResourcesDefinition, void, OkResponse>;
 
   /**
    * Recovers soft deleted resource.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
-  @operationId("DeletedResource_Undelete")
   undelete is ArmResourceActionNoResponseContentAsync<
     DeletedResourcesDefinition,
     void,
@@ -92,8 +82,6 @@ interface DeletedResourcesDefinitions {
 /**
  * The response of a DeletedResourcesDefinition list operation.
  */
-#suppress "@azure-tools/typespec-azure-core/friendly-name" "Pinning the original hand-written list-result model name to avoid a breaking rename."
-@friendlyName("DeletedResourcesListResult")
 model DeletedResourcesListResult {
   @doc("The DeletedResourcesDefinition items on this page")
   @pageItems

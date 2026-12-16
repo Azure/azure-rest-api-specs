@@ -18,11 +18,36 @@ using Microsoft.Resources;
 );
 @@clientLocation(
   DeletedResourcesDefinitions.deletedResourcesBySubscriptionIdList,
-  "DeletedResourcesBySubscriptionId"
+  "DeletedResourcesBySubscriptionId",
+  "!csharp"
 );
 @@clientName(
   DeletedResourcesDefinitions.deletedResourcesBySubscriptionIdList,
-  "List"
+  "List",
+  "!csharp"
 );
-@@clientLocation(DeletedResourcesDefinitions.purge, "DeletedResource");
-@@clientLocation(DeletedResourcesDefinitions.undelete, "DeletedResource");
+@@clientLocation(
+  DeletedResourcesDefinitions.purge,
+  "DeletedResource",
+  "!csharp"
+);
+@@clientLocation(
+  DeletedResourcesDefinitions.undelete,
+  "DeletedResource",
+  "!csharp"
+);
+
+// .NET-only names; the wire contract is unchanged.
+@@clientName(DeletedResourcesDefinition, "DeletedResource", "csharp");
+@@clientName(DeletedResourcesProperties, "DeletedResourceProperties", "csharp");
+@@clientName(DeleteOptionsDefinition, "DeleteOptions", "csharp");
+@@alternateType(
+  DeletedResourcesProperties.originalResourceId,
+  Azure.Core.armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  DeletedResourcesProperties.originalResourceLocation,
+  Azure.Core.azureLocation,
+  "csharp"
+);
