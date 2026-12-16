@@ -43,7 +43,7 @@ alias Reservation = LiftrBase.Storage.Reservation<ReservationProperties>;
 
 @armResourceOperations
 interface Reservations
-  extends LiftrBase.Storage.Reservations<Reservation, ReservationProperties> {
+  extends LiftrBase.Storage.Reservations<Reservation, ReservationProperties, ReservationUpdate> {
   @doc("Limits constraining certain resource properties.")
   @armResourceAction(Reservation)
   @action("getResourceLimits")
@@ -259,13 +259,7 @@ interface StoragePools {
   create is ArmResourceCreateOrUpdateAsync<StoragePool>;
   @doc("Update a storage pool")
   @patch(#{ implicitOptionality: true })
-  update is ArmCustomPatchAsync<
-    StoragePool,
-    Azure.ResourceManager.Foundations.ResourceUpdateModel<
-      StoragePool,
-      StoragePoolProperties
-    >
-  >;
+  update is ArmCustomPatchAsync<StoragePool, StoragePoolUpdate>;
   @doc("Delete a storage pool")
   delete is ArmResourceDeleteWithoutOkAsync<StoragePool>;
   @doc("List storage pools by resource group")
@@ -742,13 +736,7 @@ model AvsDiskDetails {
 interface AvsStorageContainerVolumes {
   @doc("Update a volume in an AVS storage container")
   @patch(#{ implicitOptionality: true })
-  update is ArmCustomPatchAsync<
-    AvsStorageContainerVolume,
-    Azure.ResourceManager.Foundations.ResourceUpdateModel<
-      AvsStorageContainerVolume,
-      VolumeProperties
-    >
-  >;
+  update is ArmCustomPatchAsync<AvsStorageContainerVolume, AvsStorageContainerVolumeUpdate>;
   @doc("Get a volume in an AVS storage container")
   get is ArmResourceRead<AvsStorageContainerVolume>;
   @doc("Delete a volume in an AVS storage container")
@@ -859,13 +847,7 @@ union VolumeContainerType {
 interface AvsVms {
   @doc("Update an AVS VM")
   @patch(#{ implicitOptionality: true })
-  update is ArmCustomPatchAsync<
-    AvsVm,
-    Azure.ResourceManager.Foundations.ResourceUpdateModel<
-      AvsVm,
-      AvsVmProperties
-    >
-  >;
+  update is ArmCustomPatchAsync<AvsVm, AvsVmUpdate>;
   @doc("Get an AVS VM")
   get is ArmResourceRead<AvsVm>;
   @doc("Delete an AVS VM")
@@ -891,13 +873,7 @@ model AvsVmVolume is ProxyResource<VolumeProperties> {
 interface AvsVmVolumes {
   @doc("Update a volume in an AVS VM")
   @patch(#{ implicitOptionality: true })
-  update is ArmCustomPatchAsync<
-    AvsVmVolume,
-    Azure.ResourceManager.Foundations.ResourceUpdateModel<
-      AvsVmVolume,
-      VolumeProperties
-    >
-  >;
+  update is ArmCustomPatchAsync<AvsVmVolume, AvsVmVolumeUpdate>;
   @doc("Get a volume in an AVS VM")
   get is ArmResourceRead<AvsVmVolume>;
   @doc("Delete a volume in an AVS VM")
@@ -911,4 +887,119 @@ interface AvsVmVolumes {
 model AzureProperties {
   @doc("Azure Volume Group ID assigned to the volume.")
   volumeGroupInternalId: string;
+}
+
+/**
+ * The updatable properties of the StoragePool.
+ */
+model StoragePoolUpdateProperties
+  is Azure.ResourceManager.Foundations.ResourceUpdateModelProperties<
+    StoragePool,
+    StoragePoolProperties
+  >;
+
+/**
+ * The type used for update operations of the StoragePool.
+ */
+model StoragePoolUpdate
+  is OptionalProperties<UpdateableProperties<OmitProperties<
+    StoragePool,
+    "Name" | "name" | "properties"
+  >>> {
+  /**
+   * The resource-specific properties for this resource.
+   */
+  properties?: StoragePoolUpdateProperties;
+}
+
+/**
+ * The updatable properties of the AvsStorageContainerVolume.
+ */
+model AvsStorageContainerVolumeUpdateProperties
+  is Azure.ResourceManager.Foundations.ResourceUpdateModelProperties<
+    AvsStorageContainerVolume,
+    VolumeProperties
+  >;
+
+/**
+ * The type used for update operations of the AvsStorageContainerVolume.
+ */
+model AvsStorageContainerVolumeUpdate
+  is OptionalProperties<UpdateableProperties<OmitProperties<
+    AvsStorageContainerVolume,
+    "Name" | "name" | "properties"
+  >>> {
+  /**
+   * The resource-specific properties for this resource.
+   */
+  properties?: AvsStorageContainerVolumeUpdateProperties;
+}
+
+/**
+ * The updatable properties of the AvsVm.
+ */
+model AvsVmUpdateProperties
+  is Azure.ResourceManager.Foundations.ResourceUpdateModelProperties<
+    AvsVm,
+    AvsVmProperties
+  >;
+
+/**
+ * The type used for update operations of the AvsVm.
+ */
+model AvsVmUpdate
+  is OptionalProperties<UpdateableProperties<OmitProperties<
+    AvsVm,
+    "Name" | "name" | "properties"
+  >>> {
+  /**
+   * The resource-specific properties for this resource.
+   */
+  properties?: AvsVmUpdateProperties;
+}
+
+/**
+ * The updatable properties of the AvsVmVolume.
+ */
+model AvsVmVolumeUpdateProperties
+  is Azure.ResourceManager.Foundations.ResourceUpdateModelProperties<
+    AvsVmVolume,
+    VolumeProperties
+  >;
+
+/**
+ * The type used for update operations of the AvsVmVolume.
+ */
+model AvsVmVolumeUpdate
+  is OptionalProperties<UpdateableProperties<OmitProperties<
+    AvsVmVolume,
+    "Name" | "name" | "properties"
+  >>> {
+  /**
+   * The resource-specific properties for this resource.
+   */
+  properties?: AvsVmVolumeUpdateProperties;
+}
+
+/**
+ * The updatable properties of the Reservation.
+ */
+model ReservationUpdateProperties
+  is Azure.ResourceManager.Foundations.ResourceUpdateModelProperties<
+    Reservation,
+    ReservationProperties
+  >;
+
+/**
+ * The type used for update operations of the Reservation.
+ */
+model ReservationUpdate
+  is OptionalProperties<UpdateableProperties<OmitProperties<
+    Reservation,
+    "Name" | "name" | "properties"
+  >>> {
+  /**
+   * The resource-specific properties for this resource.
+   */
+  properties?: ReservationUpdateProperties;
 }
