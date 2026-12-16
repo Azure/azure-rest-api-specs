@@ -314,7 +314,7 @@ model ScenarioErrors {
   @renamedFrom(Versions.v2027_01_01, "permission")
   @visibility(Lifecycle.Read)
   @identifiers(#["resourceId"])
-  permissionBeforeActionAssociation: PermissionError[];
+  permissionErrors: PermissionError[];
 
   /**
    * Recorded permission error causes for this result. Multiple items can refer to the same resource.
@@ -331,7 +331,7 @@ model ScenarioErrors {
   @renamedFrom(Versions.v2027_01_01, "resource")
   @visibility(Lifecycle.Read)
   @identifiers(#["resourceId"])
-  resourceBeforeActionAssociation: ResourceStateError[];
+  resourceStateErrors: ResourceStateError[];
 
   /**
    * Recorded resource error causes for this result. Multiple items can refer to the same resource.
@@ -428,7 +428,7 @@ model ResourceStateError {
   @renamedFrom(Versions.v2027_01_01, "errorCode")
   @typeChangedFrom(Versions.v2026_11_01, int32)
   @visibility(Lifecycle.Read)
-  errorCodeBeforeSemanticCodes: string;
+  legacyErrorCode: string;
 
   /**
    * A Chaos-authored resource error code. This API version returns `UnclassifiedResourceError` instead of the legacy `"-1"` sentinel. Use `errorMessage` for available details about the failure.
