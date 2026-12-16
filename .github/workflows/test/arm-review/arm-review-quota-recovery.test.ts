@@ -420,6 +420,99 @@ describe("one bounded automatic ARM startup recovery", () => {
 });
 
 describe("terminal cleanup of a quota-denied retry startup", () => {
+  it.each([
+    "NotReadyForARMReview",
+    "ARMChangesRequested",
+    "ARMManualSignoffRequired",
+    "ARMSignedOff",
+    "skip-arm-review",
+  ])(
+    "clears only the failed attempt's Pending status before retiring evidence with %s",
+    async (label) => {
+      const { github, pull, pending, run } = recoveryFixture(1);
+      pull.labels.push({ name: label });
+      github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
+        data: { artifacts: [{ id: 12, name: "arm-review-quota-recovery", expired: false }] },
+      });
+      github.rest.repos.createCommitStatus.mockImplementation(({ state }: { state: string }) => {
+        pending.state = state;
+        return Promise.resolve({ data: {} });
+      });
+      expect(await run()).toBe(false);
+      expect(pending.state).toBe("error");
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledOnce();
+      expect(github.rest.actions.deleteArtifact).toHaveBeenCalledExactlyOnceWith({
+        owner: "Azure",
+        repo: "azure-rest-api-specs",
+        artifact_id: 12,
+      });
+      expect(github.rest.repos.createCommitStatus.mock.invocationCallOrder[0]).toBeLessThan(
+        github.rest.actions.deleteArtifact.mock.invocationCallOrder[0],
+      );
+      expect(github.rest.actions.createWorkflowDispatch).not.toHaveBeenCalled();
+      expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([{ state: "closed" }, { draft: true }, { labels: [] }])(
+    "does not require dispatch readiness to close a failed attempt: %j",
+    async (change) => {
+      const { github, pull, run } = recoveryFixture(1);
+      github.rest.pulls.get.mockResolvedValue({ data: { ...pull, ...change } });
+      expect(await run()).toBe(false);
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({ state: "error", sha: identity.headSha }),
+      );
+      expect(github.rest.actions.createWorkflowDispatch).not.toHaveBeenCalled();
+    },
+  );
+
+  it("finishes terminal cleanup when a hold arrives before the final head check", async () => {
+    const { github, pull, run } = recoveryFixture(1);
+    github.rest.pulls.get.mockResolvedValueOnce({ data: pull }).mockResolvedValueOnce({
+      data: { ...pull, labels: [...pull.labels, { name: "NotReadyForARMReview" }] },
+    });
+    expect(await run()).toBe(false);
+    expect(github.rest.pulls.get).toHaveBeenCalledTimes(2);
+    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ state: "error", sha: identity.headSha }),
+    );
+    expect(github.rest.actions.createWorkflowDispatch).not.toHaveBeenCalled();
+  });
+
+  it("preserves a newer owner discovered during held-PR cleanup", async () => {
+    const { github, pull, pending, run } = recoveryFixture(1);
+    pull.labels.push({ name: "NotReadyForARMReview" });
+    github.rest.repos.getCombinedStatusForRef
+      .mockResolvedValueOnce({ data: { statuses: [pending], total_count: 1 } })
+      .mockResolvedValueOnce({
+        data: {
+          statuses: [
+            {
+              ...pending,
+              target_url:
+                "https://github.com/Azure/azure-rest-api-specs/actions/runs/1000/attempts/1",
+            },
+          ],
+          total_count: 1,
+        },
+      });
+    expect(await run()).toBe(false);
+    expect(github.rest.pulls.get).toHaveBeenCalledTimes(2);
+    expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
+    expect(github.rest.actions.createWorkflowDispatch).not.toHaveBeenCalled();
+  });
+
+  it("still rejects cleanup for a different current head", async () => {
+    const { github, pull, run } = recoveryFixture(1);
+    github.rest.pulls.get.mockResolvedValue({
+      data: { ...pull, head: { sha: "b".repeat(40) } },
+    });
+    expect(await run()).toBe(false);
+    expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
+    expect(github.rest.actions.createWorkflowDispatch).not.toHaveBeenCalled();
+  });
+
   it("cleans up a quota-denied dispatched retry without allowing a second handoff", async () => {
     const { github, args, pending, run } = recoveryFixture();
     github.rest.repos.createCommitStatus.mockImplementation(
@@ -500,7 +593,8 @@ describe("terminal cleanup of a quota-denied retry startup", () => {
     { state: "error" },
     { target_url: "https://github.com/Azure/azure-rest-api-specs/actions/runs/1000/attempts/1" },
   ])("does not overwrite completed or newer review evidence: %j", async (change) => {
-    const { github, pending, run } = recoveryFixture(1);
+    const { github, pull, pending, run } = recoveryFixture(1);
+    pull.labels.push({ name: "NotReadyForARMReview" });
     github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
       data: { statuses: [{ ...pending, ...change }], total_count: 1 },
     });
@@ -518,8 +612,12 @@ describe("terminal cleanup of a quota-denied retry startup", () => {
     expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
   });
 
-  it("preserves evidence when the cleanup status cannot be published", async () => {
-    const { github, run } = recoveryFixture(1);
+  it("preserves held-PR evidence when the cleanup status cannot be published", async () => {
+    const { github, pull, run } = recoveryFixture(1);
+    pull.labels.push({ name: "NotReadyForARMReview" });
+    github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
+      data: { artifacts: [{ id: 12, name: "arm-review-quota-recovery", expired: false }] },
+    });
     github.rest.repos.createCommitStatus.mockRejectedValue(new Error("Quota still exhausted"));
     await expect(run()).rejects.toThrow("Quota still exhausted");
     expect(github.rest.actions.createWorkflowDispatch).not.toHaveBeenCalled();
@@ -549,21 +647,31 @@ describe("terminal cleanup of a quota-denied retry startup", () => {
   });
 });
 
+type DiscoveryArtifact = {
+  id: number;
+  name: string;
+  expired: boolean;
+  created_at: string | null;
+  workflow_run: { id: number } | null;
+};
+
 function discoveryFixture(remaining = 1000) {
   const fixture = recoveryFixture();
-  const makeRun = (id: number) => ({
+  const makeArtifact = (id: number): DiscoveryArtifact => ({
     id,
-    actor: { login: "github-actions[bot]" },
-    triggering_actor: { login: "github-actions[bot]" },
+    name: "arm-review-quota-recovery",
+    expired: false,
+    created_at: new Date(now).toISOString(),
+    workflow_run: { id },
   });
   const pages = [
-    Array.from({ length: 20 }, (_, index) => makeRun(index + 1)),
-    Array.from({ length: 20 }, (_, index) => makeRun(index + 21)),
+    Array.from({ length: 20 }, (_, index) => makeArtifact(index + 1)),
+    Array.from({ length: 20 }, (_, index) => makeArtifact(index + 21)),
   ];
-  const evidenceRuns = new Set<number>();
-  const runs = vi.fn(({ page }: { page: number }) =>
+  const trustedRuns = new Set<number>();
+  const artifacts = vi.fn(({ page }: { page: number; per_page: number }) =>
     Promise.resolve({
-      data: { workflow_runs: pages[page - 1] ?? [] },
+      data: { artifacts: pages[page - 1] ?? [] },
     }),
   );
   Object.assign(fixture.github.rest, {
@@ -571,18 +679,16 @@ function discoveryFixture(remaining = 1000) {
       get: vi.fn().mockResolvedValue({ data: { resources: { core: { remaining } } } }),
     },
   });
-  Object.assign(fixture.github.rest.actions, { listWorkflowRuns: runs });
-  fixture.github.rest.actions.listWorkflowRunArtifacts.mockImplementation(
-    ({ run_id }: { run_id: number }) =>
-      Promise.resolve({
-        data: {
-          artifacts: evidenceRuns.has(run_id)
-            ? [{ name: "arm-review-quota-recovery", expired: false }]
-            : [],
-        },
-      }),
+  Object.assign(fixture.github.rest.actions, { listArtifactsForRepo: artifacts });
+  fixture.github.rest.actions.getWorkflowRun.mockImplementation(({ run_id }: { run_id: number }) =>
+    Promise.resolve({
+      data: {
+        ...fixture.source,
+        actor: { login: trustedRuns.has(run_id) ? "github-actions[bot]" : "untrusted" },
+      },
+    }),
   );
-  return { ...fixture, pages, runs, evidenceRuns, makeRun };
+  return { ...fixture, pages, artifacts, trustedRuns, makeArtifact };
 }
 
 describe("bounded quota recovery discovery", () => {
@@ -593,91 +699,224 @@ describe("bounded quota recovery discovery", () => {
       const quota = vi.fn().mockResolvedValue({ data: { resources: { core: { remaining } } } });
       const runs = vi.fn();
       Object.assign(github.rest, { rateLimit: { get: quota } });
-      Object.assign(github.rest.actions, { listWorkflowRuns: runs });
+      Object.assign(github.rest.actions, { listArtifactsForRepo: runs });
       expect(await findArmQuotaRecoveryRuns(args, now)).toEqual([]);
       expect(runs).not.toHaveBeenCalled();
     },
   );
 
   it("stops after five candidates on the first page", async () => {
-    const { github, args } = recoveryFixture();
-    Object.assign(github.rest, {
-      rateLimit: {
-        get: vi.fn().mockResolvedValue({ data: { resources: { core: { remaining: 1000 } } } }),
-      },
-    });
-    const runs = vi.fn().mockResolvedValue({
-      data: {
-        workflow_runs: Array.from({ length: 10 }, (_, index) => ({
-          id: index + 1,
-          actor: { login: "github-actions[bot]" },
-          triggering_actor: { login: "github-actions[bot]" },
-        })),
-      },
-    });
-    Object.assign(github.rest.actions, { listWorkflowRuns: runs });
-    github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
-      data: { artifacts: [{ name: "arm-review-quota-recovery", expired: false }] },
-    });
+    const { github, args, artifacts, trustedRuns } = discoveryFixture();
+    for (const id of [1, 2, 3, 4, 5, 6]) trustedRuns.add(id);
     expect(await findArmQuotaRecoveryRuns(args, now)).toEqual([1, 2, 3, 4, 5]);
-    expect(github.rest.actions.listWorkflowRunArtifacts).toHaveBeenCalledTimes(5);
-    expect(runs).toHaveBeenCalledExactlyOnceWith(
+    expect(github.rest.actions.getWorkflowRun).toHaveBeenCalledTimes(5);
+    expect(artifacts).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({
-        workflow_id: "arm-api-review.lock.yml",
+        name: "arm-review-quota-recovery",
         per_page: 20,
         page: 1,
-        status: "failure",
       }),
     );
   });
 
-  it("finds evidence beyond the first twenty failures", async () => {
-    const { github, args, evidenceRuns, runs } = discoveryFixture(200);
-    evidenceRuns.add(21);
+  it("finds trusted evidence beyond the first twenty artifacts", async () => {
+    const { github, args, trustedRuns, artifacts } = discoveryFixture(200);
+    trustedRuns.add(21);
     expect(await findArmQuotaRecoveryRuns(args, now)).toEqual([21]);
-    expect(runs.mock.calls.map(([request]) => request.page)).toEqual([1, 2]);
-    expect(github.rest.actions.listWorkflowRunArtifacts).toHaveBeenCalledTimes(40);
+    expect(artifacts.mock.calls.map(([request]) => request.page)).toEqual([1, 2]);
+    expect(github.rest.actions.getWorkflowRun).toHaveBeenCalledTimes(40);
   });
 
   it.each([100, 199])("keeps to one page with %i requests remaining", async (remaining) => {
-    const { github, args, evidenceRuns, runs } = discoveryFixture(remaining);
-    evidenceRuns.add(21);
+    const { github, args, trustedRuns, artifacts } = discoveryFixture(remaining);
+    trustedRuns.add(21);
     expect(await findArmQuotaRecoveryRuns(args, now)).toEqual([]);
-    expect(runs).toHaveBeenCalledOnce();
-    expect(github.rest.actions.listWorkflowRunArtifacts).toHaveBeenCalledTimes(20);
+    expect(artifacts).toHaveBeenCalledOnce();
+    expect(github.rest.actions.getWorkflowRun).toHaveBeenCalledTimes(20);
   });
 
-  it("stops artifact reads as soon as the second page fills the candidate batch", async () => {
-    const { github, args, evidenceRuns } = discoveryFixture();
-    for (const run of [21, 22, 23, 24, 25, 26]) evidenceRuns.add(run);
+  it("stops run checks as soon as the second page fills the candidate batch", async () => {
+    const { github, args, trustedRuns } = discoveryFixture();
+    for (const run of [21, 22, 23, 24, 25, 26]) trustedRuns.add(run);
     expect(await findArmQuotaRecoveryRuns(args, now)).toEqual([21, 22, 23, 24, 25]);
-    expect(github.rest.actions.listWorkflowRunArtifacts).toHaveBeenCalledTimes(25);
+    expect(github.rest.actions.getWorkflowRun).toHaveBeenCalledTimes(25);
   });
 
-  it("never scans a third page even when both pages have no evidence", async () => {
-    const { github, args, pages, evidenceRuns, runs, makeRun } = discoveryFixture();
-    pages.push([makeRun(41)]);
-    evidenceRuns.add(41);
+  it("caps a single discovery tick at two artifact pages", async () => {
+    const { github, args, pages, trustedRuns, artifacts, makeArtifact } = discoveryFixture();
+    pages.push([makeArtifact(41)]);
+    trustedRuns.add(41);
     expect(await findArmQuotaRecoveryRuns(args, now)).toEqual([]);
-    expect(runs).toHaveBeenCalledTimes(2);
-    expect(github.rest.actions.listWorkflowRunArtifacts).toHaveBeenCalledTimes(40);
+    expect(artifacts).toHaveBeenCalledTimes(2);
+    expect(github.rest.actions.getWorkflowRun).toHaveBeenCalledTimes(40);
+  });
+
+  it("reaches all 41 eligible records over bounded ticks while failed-run history stays unchanged", async () => {
+    const { github, args, source, pull, pending, artifacts, makeArtifact } = discoveryFixture();
+    const failedRuns = Array.from({ length: 41 }, (_, index) => index + 1);
+    const history = vi.fn().mockResolvedValue({ data: { workflow_runs: failedRuns } });
+    Object.assign(github.rest.actions, { listWorkflowRuns: history });
+    const liveArtifacts = new Map<number, DiscoveryArtifact>();
+    const records = new Map<number, ReturnType<typeof parseArmQuotaRecoveryRecord>>();
+    const statuses = new Map<string, typeof pending>();
+    const headFor = (runId: number) => runId.toString(16).padStart(40, "0");
+    for (const runId of failedRuns) {
+      liveArtifacts.set(runId, makeArtifact(runId));
+      const reservationUrl = `https://github.com/Azure/azure-rest-api-specs/actions/runs/${1000 + runId}`;
+      const record = createArmQuotaRecoveryRecord(
+        quotaError(),
+        {
+          ...identity,
+          sourceRunId: runId,
+          pullNumber: identity.pullNumber + runId,
+          headSha: headFor(runId),
+          reservationUrl,
+        },
+        now,
+      );
+      if (!record) throw new Error("Expected quota record");
+      records.set(runId, record);
+      statuses.set(record.headSha, { ...pending, target_url: reservationUrl });
+    }
+    artifacts.mockImplementation(({ page, per_page }: { page: number; per_page: number }) =>
+      Promise.resolve({
+        data: {
+          artifacts: [...liveArtifacts.values()]
+            .sort((left, right) => right.id - left.id)
+            .slice((page - 1) * per_page, page * per_page),
+        },
+      }),
+    );
+    github.rest.actions.getWorkflowRun.mockResolvedValue({ data: source });
+    github.rest.pulls.get.mockImplementation(({ pull_number }: { pull_number: number }) =>
+      Promise.resolve({
+        data: { ...pull, head: { sha: headFor(pull_number - identity.pullNumber) } },
+      }),
+    );
+    github.rest.repos.getCombinedStatusForRef.mockImplementation(({ ref }: { ref: string }) => {
+      const status = statuses.get(ref);
+      return Promise.resolve({
+        data: { statuses: status ? [status] : [], total_count: status ? 1 : 0 },
+      });
+    });
+    github.rest.repos.createCommitStatus.mockImplementation(
+      ({ sha, state, target_url }: { sha: string; state: string; target_url?: string }) => {
+        const status = statuses.get(sha);
+        if (!status) throw new Error("Unknown test head");
+        status.state = state;
+        status.target_url = target_url ?? "";
+        return Promise.resolve({ data: {} });
+      },
+    );
+    github.rest.actions.listWorkflowRunArtifacts.mockImplementation(
+      ({ run_id }: { run_id: number }) =>
+        Promise.resolve({
+          data: {
+            artifacts: [...liveArtifacts.values()].filter(
+              (artifact) => artifact.workflow_run?.id === run_id,
+            ),
+          },
+        }),
+    );
+    github.rest.actions.deleteArtifact.mockImplementation(
+      ({ artifact_id }: { artifact_id: number }) => {
+        liveArtifacts.delete(artifact_id);
+        return Promise.resolve();
+      },
+    );
+    const dispatched: string[] = [];
+    github.rest.actions.createWorkflowDispatch.mockImplementation(
+      ({ inputs }: { inputs: { pr_number: string } }) => {
+        dispatched.push(inputs.pr_number);
+        return Promise.resolve();
+      },
+    );
+    const batches: number[][] = [];
+    for (let tick = 0; tick < 9; tick++) {
+      const artifactCalls = artifacts.mock.calls.length;
+      const sourceCalls = github.rest.actions.getWorkflowRun.mock.calls.length;
+      const tickTime = now + 31 * 60_000 + tick * 15 * 60_000;
+      const candidates = await findArmQuotaRecoveryRuns(args, tickTime);
+      expect(candidates.length).toBeGreaterThan(0);
+      expect(candidates.length).toBeLessThanOrEqual(5);
+      expect(
+        1 +
+          artifacts.mock.calls.length -
+          artifactCalls +
+          github.rest.actions.getWorkflowRun.mock.calls.length -
+          sourceCalls,
+      ).toBeLessThanOrEqual(43);
+      batches.push(candidates);
+      for (const runId of candidates) {
+        const record = records.get(runId);
+        if (!record) throw new Error("Unknown test evidence");
+        expect(await recoverArmQuotaReview(args, record, runId, false, tickTime)).toBe(true);
+      }
+    }
+    expect(batches[8]).toEqual([1]);
+    expect(new Set(batches.flat()).size).toBe(41);
+    expect(liveArtifacts.size).toBe(0);
+    expect(dispatched).toHaveLength(41);
+    expect(new Set(dispatched).size).toBe(41);
+    expect(failedRuns).toHaveLength(41);
+    expect(history).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { expired: true },
+    { name: "unrelated-artifact" },
+    { created_at: null },
+    { created_at: "not-a-date" },
+    { created_at: new Date(now + 1).toISOString() },
+    { created_at: new Date(now - 6 * 60 * 60_000 - 1).toISOString() },
+    { workflow_run: null },
+    { workflow_run: { id: 0 } },
+  ])("rejects unusable artifact metadata before reading a source run: %j", async (change) => {
+    const { github, args, pages, trustedRuns, makeArtifact } = discoveryFixture();
+    pages[0] = [{ ...makeArtifact(1), ...change }, makeArtifact(2)];
+    trustedRuns.add(2);
+    expect(await findArmQuotaRecoveryRuns(args, now)).toEqual([2]);
+    expect(github.rest.actions.getWorkflowRun).toHaveBeenCalledExactlyOnceWith({
+      ...args.context.repo,
+      run_id: 2,
+    });
+  });
+
+  it.each([
+    { event: "pull_request" },
+    { path: ".github/workflows/other.yaml" },
+    { triggering_actor: { login: "maintainer" } },
+    { repository: { full_name: "other/repo" } },
+  ])("does not admit evidence from an untrusted source: %j", async (change) => {
+    const { github, args, source, pages } = discoveryFixture();
+    pages[0] = pages[0].slice(0, 1);
+    github.rest.actions.getWorkflowRun.mockResolvedValue({ data: { ...source, ...change } });
+    expect(await findArmQuotaRecoveryRuns(args, now)).toEqual([]);
+  });
+
+  it("does not enqueue the same source run twice for duplicate artifacts", async () => {
+    const { github, args, pages, trustedRuns, makeArtifact } = discoveryFixture();
+    pages[0] = [makeArtifact(1), { ...makeArtifact(1), id: 42 }];
+    trustedRuns.add(1);
+    expect(await findArmQuotaRecoveryRuns(args, now)).toEqual([1]);
+    expect(github.rest.actions.getWorkflowRun).toHaveBeenCalledOnce();
   });
 
   it("does not request another page after a short page", async () => {
-    const { github, args, pages, evidenceRuns, runs } = discoveryFixture();
+    const { github, args, pages, trustedRuns, artifacts } = discoveryFixture();
     pages[0] = pages[0].slice(0, 3);
-    evidenceRuns.add(2);
+    trustedRuns.add(2);
     expect(await findArmQuotaRecoveryRuns(args, now)).toEqual([2]);
-    expect(runs).toHaveBeenCalledOnce();
-    expect(github.rest.actions.listWorkflowRunArtifacts).toHaveBeenCalledTimes(3);
+    expect(artifacts).toHaveBeenCalledOnce();
+    expect(github.rest.actions.getWorkflowRun).toHaveBeenCalledTimes(3);
   });
 
-  it("skips non-bot failures without spending artifact requests", async () => {
-    const { github, args, pages, evidenceRuns, runs } = discoveryFixture();
-    for (const run of pages[0]) run.triggering_actor.login = "maintainer";
-    evidenceRuns.add(21);
+  it("skips expired artifacts without spending source-run requests", async () => {
+    const { github, args, pages, trustedRuns, artifacts } = discoveryFixture();
+    for (const artifact of pages[0]) artifact.expired = true;
+    trustedRuns.add(21);
     expect(await findArmQuotaRecoveryRuns(args, now)).toEqual([21]);
-    expect(runs).toHaveBeenCalledTimes(2);
-    expect(github.rest.actions.listWorkflowRunArtifacts).toHaveBeenCalledTimes(20);
+    expect(artifacts).toHaveBeenCalledTimes(2);
+    expect(github.rest.actions.getWorkflowRun).toHaveBeenCalledTimes(20);
   });
 });

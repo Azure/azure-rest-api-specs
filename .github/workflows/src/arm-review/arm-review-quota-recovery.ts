@@ -31,6 +31,23 @@ type RecoveryIdentity = Omit<
   "version" | "stage" | "observedAt" | "resetAt"
 >;
 
+type ReviewerRun = Awaited<
+  ReturnType<GitHubScriptArgs["github"]["rest"]["actions"]["getWorkflowRun"]>
+>["data"];
+
+function isTrustedFailedReviewerRun(source: ReviewerRun, repository: string): boolean {
+  return (
+    source.path === `.github/workflows/${REVIEW_WORKFLOW}` &&
+    source.event === "workflow_dispatch" &&
+    source.status === "completed" &&
+    source.conclusion === "failure" &&
+    source.actor?.login === "github-actions[bot]" &&
+    source.triggering_actor?.login === "github-actions[bot]" &&
+    source.repository.full_name === repository &&
+    source.head_repository?.full_name === repository
+  );
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -123,7 +140,7 @@ export function isArmQuotaRecoveryDue(record: ArmQuotaRecoveryRecord, now = Date
 }
 
 /**
- * Finds at most five bot-owned failures with quota evidence in a quota-bounded two-page scan.
+ * Finds at most five trusted failures by scanning unretired quota artifacts, not run history.
  * @param now Current time in epoch milliseconds, used to restrict discovery to the last six hours.
  * @returns Failed reviewer run IDs whose evidence still requires validation by the consumer.
  * @throws If GitHub cannot supply quota, workflow-run, or artifact metadata.
@@ -142,40 +159,43 @@ export async function findArmQuotaRecoveryRuns(
     Math.floor(quota.resources.core.remaining / MIN_DISCOVERY_QUOTA),
   );
   const candidates: number[] = [];
+  const seen = new Set<number>();
+  const repository = `${context.repo.owner}/${context.repo.repo}`;
   for (let page = 1; page <= maxPages; page++) {
-    const { data } = await github.rest.actions.listWorkflowRuns({
+    const { data } = await github.rest.actions.listArtifactsForRepo({
       ...context.repo,
-      workflow_id: REVIEW_WORKFLOW,
-      event: "workflow_dispatch",
-      status: "failure",
-      created: `>=${new Date(now - 6 * 60 * 60_000).toISOString()}`,
+      name: ARM_QUOTA_RECOVERY_ARTIFACT,
       per_page: DISCOVERY_PAGE_SIZE,
       page,
     });
-    for (const run of data.workflow_runs) {
+    for (const artifact of data.artifacts) {
+      const createdAt = Date.parse(artifact.created_at ?? "");
+      const runId = artifact.workflow_run?.id;
       if (
-        run.actor?.login !== "github-actions[bot]" ||
-        run.triggering_actor?.login !== "github-actions[bot]"
+        artifact.name !== ARM_QUOTA_RECOVERY_ARTIFACT ||
+        artifact.expired ||
+        !Number.isFinite(createdAt) ||
+        createdAt > now ||
+        now - createdAt > 6 * 60 * 60_000 ||
+        !isPositiveInteger(runId) ||
+        seen.has(runId)
       )
         continue;
-      const { data: artifacts } = await github.rest.actions.listWorkflowRunArtifacts({
+      seen.add(runId);
+      const { data: source } = await github.rest.actions.getWorkflowRun({
         ...context.repo,
-        run_id: run.id,
-        per_page: 100,
+        run_id: runId,
       });
-      const evidence = artifacts.artifacts.filter(
-        (artifact) => artifact.name === ARM_QUOTA_RECOVERY_ARTIFACT && !artifact.expired,
-      );
-      if (evidence.length === 1) candidates.push(run.id);
+      if (isTrustedFailedReviewerRun(source, repository)) candidates.push(runId);
       if (candidates.length === 5) return candidates;
     }
-    if (data.workflow_runs.length < DISCOVERY_PAGE_SIZE) break;
+    if (data.artifacts.length < DISCOVERY_PAGE_SIZE) break;
   }
   return candidates;
 }
 
 /**
- * Validates source, head, readiness, and reservation ownership before retrying or cleaning up.
+ * Validates source, current head, and reservation ownership; only dispatch requires readiness.
  * @param value Untrusted startup-quota evidence to validate.
  * @param sourceRunId Failed reviewer run from which the evidence was downloaded.
  * @param dryRun When true, perform eligibility reads without any writes or dispatches.
@@ -207,15 +227,8 @@ export async function recoverArmQuotaReview(
     run_id: sourceRunId,
   });
   if (
-    source.path !== `.github/workflows/${REVIEW_WORKFLOW}` ||
-    source.event !== "workflow_dispatch" ||
-    source.status !== "completed" ||
-    source.conclusion !== "failure" ||
-    source.run_attempt !== record.sourceRunAttempt ||
-    source.actor?.login !== "github-actions[bot]" ||
-    source.triggering_actor?.login !== "github-actions[bot]" ||
-    source.repository.full_name !== repository ||
-    source.head_repository?.full_name !== repository
+    !isTrustedFailedReviewerRun(source, repository) ||
+    source.run_attempt !== record.sourceRunAttempt
   ) {
     core.info("ARM quota recovery source is not a trusted failed automatic startup");
     return false;
@@ -240,13 +253,14 @@ export async function recoverArmQuotaReview(
     return recovered;
   };
   const getPull = () => github.rest.pulls.get({ owner, repo, pull_number: record.pullNumber });
-  const isReady = (pull: Awaited<ReturnType<typeof getPull>>["data"]) => {
+  const isEligible = (pull: Awaited<ReturnType<typeof getPull>>["data"]) => {
+    if (pull.head.sha !== record.headSha || source.head_branch !== pull.base.repo.default_branch)
+      return false;
+    if (record.recoveryAttempt === 1) return true;
     const labels = pull.labels.map((label) => label.name);
     return (
       pull.state === "open" &&
       !pull.draft &&
-      pull.head.sha === record.headSha &&
-      source.head_branch === pull.base.repo.default_branch &&
       ["ARMReview", "WaitForARMFeedback", "ARMInitialReviewRequested"].every((label) =>
         labels.includes(label),
       ) &&
@@ -266,13 +280,13 @@ export async function recoverArmQuotaReview(
     return status?.state === "pending" && status.target_url === record.reservationUrl;
   };
   const { data: pull } = await getPull();
-  if (!isReady(pull) || !(await ownsReservation())) return finish(false);
+  if (!isEligible(pull) || !(await ownsReservation())) return finish(false);
   if (dryRun) {
     core.info(`ARM quota recovery dry run: PR #${record.pullNumber} is eligible`);
     return false;
   }
   const { data: current } = await getPull();
-  if (!isReady(current) || !(await ownsReservation())) return finish(false);
+  if (!isEligible(current) || !(await ownsReservation())) return finish(false);
   if (record.recoveryAttempt === 1) {
     await github.rest.repos.createCommitStatus({
       owner,
