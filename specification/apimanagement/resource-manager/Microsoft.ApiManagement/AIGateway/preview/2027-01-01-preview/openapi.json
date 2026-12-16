@@ -1856,6 +1856,162 @@
         }
       }
     },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/aigateways/{aiGatewayName}/workspaces/{workspaceName}/aliases/{aliasId}/probeSessionRouting": {
+      "post": {
+        "operationId": "AiGatewayAliasResources_ProbeSessionRouting",
+        "tags": [
+          "AiGatewayAliasResources"
+        ],
+        "description": "Tests connectivity to the backend selected by the alias for the caller session.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "aiGatewayName",
+            "in": "path",
+            "description": "The name of the AiGatewayResource",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{1,22}[a-z0-9]$"
+          },
+          {
+            "name": "workspaceName",
+            "in": "path",
+            "description": "The name of the AiGatewayWorkspaceResource",
+            "required": true,
+            "type": "string",
+            "pattern": "^default$"
+          },
+          {
+            "name": "aliasId",
+            "in": "path",
+            "description": "The name of the AiGatewayAliasResource",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]+$"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "sessionId": {
+                  "type": "string",
+                  "description": "The caller session identifier returned by the alias's session backend preference expression. It is not a credential.",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "sessionId"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Operation completed successfully."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Probe the routing for a caller session on an AI Gateway alias": {
+            "$ref": "./examples/AiGatewayAliasProbeSessionRouting.json"
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/aigateways/{aiGatewayName}/workspaces/{workspaceName}/aliases/{aliasId}/validateSessionRouting": {
+      "post": {
+        "operationId": "AiGatewayAliasResources_ValidateSessionRouting",
+        "tags": [
+          "AiGatewayAliasResources"
+        ],
+        "description": "Validates that the alias can select a backend for the caller session without sending a request.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "aiGatewayName",
+            "in": "path",
+            "description": "The name of the AiGatewayResource",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{1,22}[a-z0-9]$"
+          },
+          {
+            "name": "workspaceName",
+            "in": "path",
+            "description": "The name of the AiGatewayWorkspaceResource",
+            "required": true,
+            "type": "string",
+            "pattern": "^default$"
+          },
+          {
+            "name": "aliasId",
+            "in": "path",
+            "description": "The name of the AiGatewayAliasResource",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]+$"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "sessionId": {
+                  "type": "string",
+                  "description": "The caller session identifier returned by the alias's session backend preference expression. It is not a credential.",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "sessionId"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Operation completed successfully."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Validate the routing for a caller session on an AI Gateway alias": {
+            "$ref": "./examples/AiGatewayAliasValidateSessionRouting.json"
+          }
+        }
+      }
+    },
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/aigateways/{aiGatewayName}/workspaces/{workspaceName}/modelProviders": {
       "get": {
         "operationId": "AiGatewayModelProviderResources_ListByWorkspace",
@@ -2780,76 +2936,6 @@
         }
       }
     },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/aigateways/{aiGatewayName}/workspaces/{workspaceName}/refreshAliasRouting": {
-      "post": {
-        "operationId": "AiGatewayWorkspaceResources_RefreshAliasRouting",
-        "tags": [
-          "AiGatewayWorkspaceResources"
-        ],
-        "description": "Refreshes the active routing configuration for an alias from its saved configuration.",
-        "parameters": [
-          {
-            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
-          },
-          {
-            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
-          },
-          {
-            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ResourceGroupNameParameter"
-          },
-          {
-            "name": "aiGatewayName",
-            "in": "path",
-            "description": "The name of the AiGatewayResource",
-            "required": true,
-            "type": "string",
-            "pattern": "^[a-z0-9][a-z0-9-]{1,22}[a-z0-9]$"
-          },
-          {
-            "name": "workspaceName",
-            "in": "path",
-            "description": "The name of the AiGatewayWorkspaceResource",
-            "required": true,
-            "type": "string",
-            "pattern": "^default$"
-          },
-          {
-            "name": "body",
-            "in": "body",
-            "required": true,
-            "schema": {
-              "type": "object",
-              "properties": {
-                "aliasId": {
-                  "type": "string",
-                  "description": "The alias resource's key, as used in the workspace's `/aliases/{aliasId}` path.",
-                  "pattern": "^[a-zA-Z0-9_.-]+$"
-                }
-              },
-              "required": [
-                "aliasId"
-              ]
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Operation completed successfully."
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
-            }
-          }
-        },
-        "x-ms-examples": {
-          "Refresh routing for an AI Gateway alias": {
-            "$ref": "./examples/AiGatewayWorkspaceRefreshAliasRouting.json"
-          }
-        }
-      }
-    },
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/aigateways/{aiGatewayName}/workspaces/{workspaceName}/telemetryExporters": {
       "get": {
         "operationId": "AiGatewayTelemetryExporterResources_ListByWorkspace",
@@ -3739,76 +3825,6 @@
             "schema": {
               "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
             }
-          }
-        }
-      }
-    },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/aigateways/{aiGatewayName}/workspaces/{workspaceName}/validateAliasRouting": {
-      "post": {
-        "operationId": "AiGatewayWorkspaceResources_ValidateAliasRouting",
-        "tags": [
-          "AiGatewayWorkspaceResources"
-        ],
-        "description": "Validates the saved routing configuration for an alias without changing it.",
-        "parameters": [
-          {
-            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
-          },
-          {
-            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
-          },
-          {
-            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ResourceGroupNameParameter"
-          },
-          {
-            "name": "aiGatewayName",
-            "in": "path",
-            "description": "The name of the AiGatewayResource",
-            "required": true,
-            "type": "string",
-            "pattern": "^[a-z0-9][a-z0-9-]{1,22}[a-z0-9]$"
-          },
-          {
-            "name": "workspaceName",
-            "in": "path",
-            "description": "The name of the AiGatewayWorkspaceResource",
-            "required": true,
-            "type": "string",
-            "pattern": "^default$"
-          },
-          {
-            "name": "body",
-            "in": "body",
-            "required": true,
-            "schema": {
-              "type": "object",
-              "properties": {
-                "aliasId": {
-                  "type": "string",
-                  "description": "The alias resource's key, as used in the workspace's `/aliases/{aliasId}` path.",
-                  "pattern": "^[a-zA-Z0-9_.-]+$"
-                }
-              },
-              "required": [
-                "aliasId"
-              ]
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Operation completed successfully."
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
-            }
-          }
-        },
-        "x-ms-examples": {
-          "Validate routing for an AI Gateway alias": {
-            "$ref": "./examples/AiGatewayWorkspaceValidateAliasRouting.json"
           }
         }
       }

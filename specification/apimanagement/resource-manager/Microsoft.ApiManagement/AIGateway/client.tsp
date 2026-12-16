@@ -41,7 +41,7 @@ using Azure.ClientGenerator.Core;
   "csharp"
 );
 @@clientName(
-  Microsoft.ApiManagement.AiGatewayWorkspaceResources.refreshAliasRouting::parameters.aliasId,
-  "aliasIdentifier",
+  Microsoft.ApiManagement.AiGatewayAliasResources.probeSessionRouting::parameters.sessionId,
+  "sessionIdentifier",
   "csharp"
 );

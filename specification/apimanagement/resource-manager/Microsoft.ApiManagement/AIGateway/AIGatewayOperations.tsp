@@ -70,6 +70,34 @@ interface AiGatewayAliasResources {
     Parameters = Azure.ResourceManager.CommonTypes.IfMatchHeader
   >;
   listByWorkspace is ArmResourceListByParent<AiGatewayAliasResource>;
+
+  /** Validates that the alias can select a backend for the caller session without sending a request. */
+  @added(Versions.v2027_01_01_preview)
+  @autoRoute
+  @armResourceAction(AiGatewayAliasResource)
+  @post
+  @action("validateSessionRouting")
+  validateSessionRouting(
+    ...ResourceInstanceParameters<AiGatewayAliasResource>,
+
+    /** The caller session identifier returned by the alias's session backend preference expression. It is not a credential. */
+    @minLength(1)
+    sessionId: string,
+  ): ArmNoContentResponse | ErrorResponse;
+
+  /** Tests connectivity to the backend selected by the alias for the caller session. */
+  @added(Versions.v2027_01_01_preview)
+  @autoRoute
+  @armResourceAction(AiGatewayAliasResource)
+  @post
+  @action("probeSessionRouting")
+  probeSessionRouting(
+    ...ResourceInstanceParameters<AiGatewayAliasResource>,
+
+    /** The caller session identifier returned by the alias's session backend preference expression. It is not a credential. */
+    @minLength(1)
+    sessionId: string,
+  ): ArmNoContentResponse | ErrorResponse;
 }
 
 @added(Versions.v2026_09_01_preview)
@@ -137,34 +165,6 @@ interface AiGatewayWorkspaceResources {
     Parameters = Azure.ResourceManager.CommonTypes.IfMatchHeader
   >;
   listByAiGateway is ArmResourceListByParent<AiGatewayWorkspaceResource>;
-
-  /** Validates the saved routing configuration for an alias without changing it. */
-  @added(Versions.v2027_01_01_preview)
-  @autoRoute
-  @armResourceAction(AiGatewayWorkspaceResource)
-  @post
-  @action("validateAliasRouting")
-  validateAliasRouting(
-    ...ResourceInstanceParameters<AiGatewayWorkspaceResource>,
-
-    /** The alias resource's key, as used in the workspace's `/aliases/{aliasId}` path. */
-    @pattern("^[a-zA-Z0-9_.-]+$")
-    aliasId: string,
-  ): ArmNoContentResponse | ErrorResponse;
-
-  /** Refreshes the active routing configuration for an alias from its saved configuration. */
-  @added(Versions.v2027_01_01_preview)
-  @autoRoute
-  @armResourceAction(AiGatewayWorkspaceResource)
-  @post
-  @action("refreshAliasRouting")
-  refreshAliasRouting(
-    ...ResourceInstanceParameters<AiGatewayWorkspaceResource>,
-
-    /** The alias resource's key, as used in the workspace's `/aliases/{aliasId}` path. */
-    @pattern("^[a-zA-Z0-9_.-]+$")
-    aliasId: string,
-  ): ArmNoContentResponse | ErrorResponse;
 }
 
 @added(Versions.v2026_11_01)
