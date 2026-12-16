@@ -17369,11 +17369,7 @@
         "gpuMode": {
           "$ref": "#/definitions/GpuMode",
           "description": "Specified by admin whether this GPU can be used as DDA, GPU-P with LM. Can only be updated when the GPU is not attached to any VM.",
-          "x-ms-mutability": [
-            "read",
-            "update",
-            "create"
-          ]
+          "readOnly": true
         },
         "ddaDetails": {
           "$ref": "#/definitions/DdaDetails",

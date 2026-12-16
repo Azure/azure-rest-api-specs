@@ -9916,7 +9916,7 @@ model EdgeMachineGpuProperties {
   /**
    * Specified by admin whether this GPU can be used as DDA, GPU-P with LM. Can only be updated when the GPU is not attached to any VM.
    */
-  @visibility(Lifecycle.Read, Lifecycle.Create, Lifecycle.Update)
+  @visibility(Lifecycle.Read)
   gpuMode?: GpuMode;
 
   /**
