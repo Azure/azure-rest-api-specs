@@ -211,8 +211,28 @@ model ResourceTargetingCriteria {
 
 @parentResource(ScenarioConfiguration)
 @singleton("latest")
+@removed(Versions.v2027_01_01)
+@renamedFrom(Versions.v2027_01_01, "Validation")
+model LegacyValidation is ProxyResource<ValidationProperties> {
+  ...ResourceNameParameter<
+    Resource = LegacyValidation,
+    KeyName = "validationName",
+    SegmentName = "validations"
+  >;
+}
+
+/**
+ * A retained scenario-configuration validation result.
+ */
+@added(Versions.v2027_01_01)
+@parentResource(ScenarioConfiguration)
 model Validation is ProxyResource<ValidationProperties> {
-  ...ResourceNameParameter<Validation>;
+  ...ResourceNameParameter<
+    Resource = Validation,
+    KeyName = "validationName",
+    SegmentName = "validations",
+    NamePattern = "^(latest|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+  >;
 }
 
 /**
@@ -223,8 +243,17 @@ model ValidationProperties {
   /**
    * The scenario validation status.
    */
+  @removed(Versions.v2027_01_01)
+  @renamedFrom(Versions.v2027_01_01, "status")
   @visibility(Lifecycle.Read)
   @lroStatus
+  statusBeforeRetainedReads: LegacyScenarioValidationState;
+
+  /**
+   * The validation status. RequiresAttention and NoResolvedResources are completed verdicts, not processing failures. Failed and Canceled mean that processing ended without a verdict.
+   */
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
   status: ScenarioValidationState;
 
   /**
@@ -236,6 +265,14 @@ model ValidationProperties {
   /**
    * Execution plan created from validation. This plan will be executed as-is on next scenario execution.
    */
+  @removed(Versions.v2027_01_01)
+  @renamedFrom(Versions.v2027_01_01, "executionPlanJson")
+  executionPlanJsonBeforeRetainedReads?: string;
+
+  /**
+   * The execution plan recorded by this validation. It describes the plan at validation time; this retained result does not establish which plan a later scenario execution uses.
+   */
+  @added(Versions.v2027_01_01)
   executionPlanJson?: string;
 
   /**
@@ -416,7 +453,9 @@ model ResourceStateError {
 /**
  * Enum of the scenario validation state.
  */
-union ScenarioValidationState {
+@removed(Versions.v2027_01_01)
+@renamedFrom(Versions.v2027_01_01, "ScenarioValidationState")
+union LegacyScenarioValidationState {
   string,
 
   /**
@@ -463,6 +502,64 @@ union ScenarioValidationState {
    */
   @lroSucceeded
   Succeeded: "Succeeded",
+}
+
+/**
+ * The status of a scenario-configuration validation.
+ */
+@added(Versions.v2027_01_01)
+union ScenarioValidationState {
+  string,
+
+  /**
+   * The scenario validation is in a resolving state.
+   */
+  Resolving: "Resolving",
+
+  /**
+   * The scenario validation is in a generating state.
+   */
+  Generating: "Generating",
+
+  /**
+   * The scenario validation is in a validating state.
+   */
+  Validating: "Validating",
+
+  /**
+   * The scenario validation has been accepted.
+   */
+  Accepted: "Accepted",
+
+  /**
+   * The scenario validation has not yet started.
+   */
+  NotStarted: "NotStarted",
+
+  /**
+   * Validation completed and found issues that require attention, such as a known permission denial. Read validationErrors for details. This is a completed verdict, not a processing failure.
+   */
+  RequiresAttention: "RequiresAttention",
+
+  /**
+   * Validation completed and found no resources to perform fault behaviors against. This is a completed verdict, not a processing failure.
+   */
+  NoResolvedResources: "NoResolvedResources",
+
+  /**
+   * Validation completed successfully and the scenario was ready to execute when it was validated. This does not establish current readiness or approval.
+   */
+  Succeeded: "Succeeded",
+
+  /**
+   * Validation processing failed before producing a verdict. Read errors for available diagnostics.
+   */
+  Failed: "Failed",
+
+  /**
+   * Validation processing was canceled before producing a verdict.
+   */
+  Canceled: "Canceled",
 }
 
 /**

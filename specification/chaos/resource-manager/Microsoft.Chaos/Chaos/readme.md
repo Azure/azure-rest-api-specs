@@ -7,7 +7,21 @@ This is the AutoRest configuration file for chaos.
 ## API version 2027-01-01
 
 The 2027-01-01 stable version carries the complete 2026-11-01 contract forward
-without API changes. The 2026-11-01 sections below also apply to 2027-01-01.
+and adds retained scenario-configuration validation reads, described below. The
+2026-11-01 sections below also apply to 2027-01-01.
+
+## Retained scenario-configuration validations in 2027-01-01
+
+In `2027-01-01`, each validation of a scenario configuration is a retained, read-only result at `.../configurations/{scenarioConfigurationName}/validations/{validationName}`. Earlier versions keep their existing validation contract.
+
+- `ScenarioConfigurations_Validate` still returns a bodyless `202`. Its `Location` is an operation-bound polling URL, distinct from the retained validation resource. When polling completes, it returns the typed `Validation` result. The POST itself returns an error response only when the request is rejected before a validation is admitted.
+- `RequiresAttention` (for example, a known permission denial) and `NoResolvedResources` are completed verdicts that return the typed result with their details. They are not failed operations. `Succeeded` means the scenario was ready to execute when it was validated, not that it is currently ready or approved.
+- When processing fails or is canceled after admission, polling the `Location` returns a standard Azure error. This is not a synchronous POST rejection. When available, `error.target` is the canonical retained validation ID. The retained result then reports `Failed` or `Canceled`.
+- A retained result's `executionPlanJson` records the plan at validation time. It does not establish which plan a later execution uses.
+- `ScenarioConfigurationValidations_Get` returns `200` with the current representation, including while processing. It is not an LRO polling endpoint. `latest` is an alias for the most recently durably admitted validation and responses carry the canonical ID. `latest` can change when another validation is admitted; it does not identify, or recover, the validation started by a particular request.
+- `ScenarioConfigurationValidations_List` pages retained validations using an opaque `nextLink`. `latest` is not a separate collection entry. Listing does not extend retention.
+
+Retention duration, Portal and SDK consumption, and rollout are outside this contract.
 
 ## Conditional PUT in 2026-11-01
 
