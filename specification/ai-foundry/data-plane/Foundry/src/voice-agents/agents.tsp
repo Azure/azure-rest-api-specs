@@ -1188,6 +1188,29 @@ model VoiceAgentEndOfUtteranceCriteria {
   not_finished?: VoiceAgentEndOfUtterancePromptText | null;
 }
 
+@doc("Controls when the assistant acknowledges a caller who pauses mid-turn. The sound stays outside the conversation and does not end the turn.")
+model VoiceAgentAssistantBackchannel {
+  @doc("Minimum probability that an acknowledgment fits the pause. Higher values produce fewer sounds.")
+  @minValueExclusive(0)
+  @maxValueExclusive(1)
+  threshold?: float32 = 0.7;
+
+  @doc("Replaces the built-in instructions for deciding whether to acknowledge the caller.")
+  instructions?: VoiceAgentEndOfUtterancePromptText | null;
+
+  @doc("Overrides the criteria for acknowledging the caller or staying silent. Omitted criteria keep their defaults.")
+  criteria?: VoiceAgentAssistantBackchannelCriteria | null;
+}
+
+@doc("Criteria for deciding whether to acknowledge the caller during an unfinished turn.")
+model VoiceAgentAssistantBackchannelCriteria {
+  @doc("When the assistant should make a brief listening sound.")
+  acknowledge?: VoiceAgentEndOfUtterancePromptText | null;
+
+  @doc("When the assistant should stay silent.")
+  stay_silent?: VoiceAgentEndOfUtterancePromptText | null;
+}
+
 @doc("The sensitivity threshold for semantic end-of-utterance detection.")
 union VoiceAgentEndOfUtteranceThresholdLevel {
   string,
@@ -1221,6 +1244,13 @@ model VoiceAgentEndOfUtteranceDetection {
 
   @doc("Replaces the built-in criteria. Only for `microsoft-decision-1.1`.")
   criteria?: VoiceAgentEndOfUtteranceCriteria | null;
+
+  @doc("""
+    Lets the assistant make a brief sound such as "mm-hm" while waiting for the caller to continue.
+    Only `microsoft-decision-1.1` supports this option. Pass `{}` for defaults. Omit it or pass `null` to disable it.
+    Playback requires an Azure speech synthesis voice, audio output, and no avatar.
+    """)
+  assistant_backchannel?: VoiceAgentAssistantBackchannel | null;
 }
 
 /** Options shared by Azure semantic voice activity detection configurations. */

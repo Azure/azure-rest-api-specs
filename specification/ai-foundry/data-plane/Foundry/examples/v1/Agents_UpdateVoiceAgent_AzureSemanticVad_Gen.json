@@ -20,7 +20,14 @@
             "end_of_utterance_detection": {
               "model": "microsoft-decision-1.1",
               "threshold_level": "high",
-              "timeout_ms": 1500
+              "timeout_ms": 3000,
+              "assistant_backchannel": {
+                "threshold": 0.7,
+                "criteria": {
+                  "acknowledge": "Acknowledge a pause after the caller reads a group of digits.",
+                  "stay_silent": "Stay silent when the caller asks for time to find the number."
+                }
+              }
             },
             "speech_duration_ms": 120,
             "remove_filler_words": true,
@@ -49,6 +56,10 @@
             "model": "azure-speech-streaming",
             "language": "en-US"
           }
+        },
+        "output": {
+          "voice_type": "azure-standard",
+          "voice": "en-US-AvaNeural"
         }
       }
     }
@@ -83,7 +94,14 @@
                     "end_of_utterance_detection": {
                       "model": "microsoft-decision-1.1",
                       "threshold_level": "high",
-                      "timeout_ms": 1500
+                      "timeout_ms": 3000,
+                      "assistant_backchannel": {
+                        "threshold": 0.7,
+                        "criteria": {
+                          "acknowledge": "Acknowledge a pause after the caller reads a group of digits.",
+                          "stay_silent": "Stay silent when the caller asks for time to find the number."
+                        }
+                      }
                     },
                     "speech_duration_ms": 120,
                     "remove_filler_words": true,
@@ -112,6 +130,10 @@
                     "model": "azure-speech-streaming",
                     "language": "en-US"
                   }
+                },
+                "output": {
+                  "voice_type": "azure-standard",
+                  "voice": "en-US-AvaNeural"
                 }
               }
             }

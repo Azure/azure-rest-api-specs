@@ -93631,6 +93631,41 @@ components:
         - blendshapes
         - viseme_id
       description: An animation output produced by a voice-agent session.
+    VoiceAgentAssistantBackchannel:
+      type: object
+      properties:
+        threshold:
+          type: number
+          format: float
+          description: Minimum probability that an acknowledgment fits the pause. Higher values produce fewer sounds.
+          exclusiveMinimum: 0
+          exclusiveMaximum: 1
+          default: 0.7
+        instructions:
+          anyOf:
+            - $ref: '#/components/schemas/VoiceAgentEndOfUtterancePromptText'
+            - type: 'null'
+          description: Replaces the built-in instructions for deciding whether to acknowledge the caller.
+        criteria:
+          anyOf:
+            - $ref: '#/components/schemas/VoiceAgentAssistantBackchannelCriteria'
+            - type: 'null'
+          description: Overrides the criteria for acknowledging the caller or staying silent. Omitted criteria keep their defaults.
+      description: Controls when the assistant acknowledges a caller who pauses mid-turn. The sound stays outside the conversation and does not end the turn.
+    VoiceAgentAssistantBackchannelCriteria:
+      type: object
+      properties:
+        acknowledge:
+          anyOf:
+            - $ref: '#/components/schemas/VoiceAgentEndOfUtterancePromptText'
+            - type: 'null'
+          description: When the assistant should make a brief listening sound.
+        stay_silent:
+          anyOf:
+            - $ref: '#/components/schemas/VoiceAgentEndOfUtterancePromptText'
+            - type: 'null'
+          description: When the assistant should stay silent.
+      description: Criteria for deciding whether to acknowledge the caller during an unfinished turn.
     VoiceAgentAudioConfig:
       type: object
       properties:
@@ -94570,6 +94605,14 @@ components:
             - $ref: '#/components/schemas/VoiceAgentEndOfUtteranceCriteria'
             - type: 'null'
           description: Replaces the built-in criteria. Only for `microsoft-decision-1.1`.
+        assistant_backchannel:
+          anyOf:
+            - $ref: '#/components/schemas/VoiceAgentAssistantBackchannel'
+            - type: 'null'
+          description: |-
+            Lets the assistant make a brief sound such as "mm-hm" while waiting for the caller to continue.
+            Only `microsoft-decision-1.1` supports this option. Pass `{}` for defaults. Omit it or pass `null` to disable it.
+            Playback requires an Azure speech synthesis voice, audio output, and no avatar.
       description: Semantic end-of-utterance detection configuration.
     VoiceAgentEndOfUtteranceDetectionModel:
       anyOf:

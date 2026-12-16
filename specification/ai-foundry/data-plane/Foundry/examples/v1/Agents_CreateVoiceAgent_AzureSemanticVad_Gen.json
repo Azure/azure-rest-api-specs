@@ -20,7 +20,8 @@
             "end_of_utterance_detection": {
               "model": "microsoft-decision-1.1",
               "threshold_level": "medium",
-              "timeout_ms": 2000
+              "timeout_ms": 3000,
+              "assistant_backchannel": {}
             },
             "speech_duration_ms": 100,
             "remove_filler_words": true,
@@ -51,6 +52,10 @@
             "model": "azure-speech-streaming",
             "language": "en-US"
           }
+        },
+        "output": {
+          "voice_type": "azure-standard",
+          "voice": "en-US-AvaNeural"
         }
       }
     }
@@ -85,7 +90,8 @@
                     "end_of_utterance_detection": {
                       "model": "microsoft-decision-1.1",
                       "threshold_level": "medium",
-                      "timeout_ms": 2000
+                      "timeout_ms": 3000,
+                      "assistant_backchannel": {}
                     },
                     "speech_duration_ms": 100,
                     "remove_filler_words": true,
@@ -116,6 +122,10 @@
                     "model": "azure-speech-streaming",
                     "language": "en-US"
                   }
+                },
+                "output": {
+                  "voice_type": "azure-standard",
+                  "voice": "en-US-AvaNeural"
                 }
               }
             }
