@@ -1,5 +1,6 @@
 import { createRule, paramMessage, type Model, type Type } from "@typespec/compiler";
-import { createReporter, getRuleUrl, getTypeUsage } from "./utils.ts";
+import { createReporter, getRuleUrl } from "./rule-helpers.ts";
+import { getTypeUsage } from "./type-usage.ts";
 
 /** Finds the named union variant or enum member with a string value, as `Type.member`. */
 function findNamedMember(type: Type, value: string, depth = 0): string | undefined {

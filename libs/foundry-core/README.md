@@ -104,13 +104,15 @@ dependency after `pnpm install`.
 
 1. Define the rule with `createRule` from `@typespec/compiler` in
    `src/rules/<rule-name>.ts`, using `.ts` imports for local modules. Report
-   findings through `createReporter` from `src/rules/utils.ts`, so that the
+   findings through `createReporter` from `src/rules/rule-helpers.ts`, so that the
    rule reports each declaration once.
 2. Import and register it in the `rules` array in `src/linter.ts`, which also
    adds it to the `data-plane` ruleset.
 3. Document it in [docs/linter.md](docs/linter.md); the rule's `url` links to
    the section named after the rule.
-4. Add its tests under `test/`, using the helpers in `test/tester.ts`, and run
+4. Add its tests under `test/` using the compiler's rule tester via `testRule`
+   in `test/tester.ts`. Use ruleset tests for composition and suppression
+   behavior, and run
    the build and test commands above.
 
 Projects that extend the `data-plane` ruleset run a new rule as soon as it

@@ -1,11 +1,7 @@
 import { createRule, paramMessage } from "@typespec/compiler";
-import {
-  createReporter,
-  getFoundryHttpOperations,
-  getRuleUrl,
-  parseRoute,
-  toSnakeCase,
-} from "./utils.ts";
+import { createReporter, getRuleUrl } from "./rule-helpers.ts";
+import { getOperationAnalysis } from "./operation-analysis.ts";
+import { toSnakeCase } from "./naming.ts";
 
 /** Uppercase letters or hyphens mean a segment does not use lowercase `snake_case` words. */
 const nonSnakeCaseSegment = /[A-Z-]/;
@@ -20,10 +16,13 @@ export const routeCasingRule = createRule({
   },
   create(context) {
     const report = createReporter(context);
+    const { program } = context;
     return {
-      exit(program) {
-        for (const httpOperation of getFoundryHttpOperations(program)) {
-          const { segments, action } = parseRoute(httpOperation.path);
+      operation(op) {
+        for (const {
+          httpOperation,
+          route: { segments, action },
+        } of getOperationAnalysis(program).byOperation.get(op) ?? []) {
           const names = segments
             .filter((segment) => segment.kind === "static")
             .map((segment) => segment.value);

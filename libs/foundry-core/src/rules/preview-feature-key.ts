@@ -5,7 +5,9 @@ import {
   type Type,
   type Union,
 } from "@typespec/compiler";
-import { createReporter, getHttpOperations, getRuleUrl, toSnakeCase } from "./utils.ts";
+import { createReporter, getRuleUrl } from "./rule-helpers.ts";
+import { getOperationAnalysis } from "./operation-analysis.ts";
+import { toSnakeCase } from "./naming.ts";
 
 const featureKeyValuePattern = /^([A-Z][A-Za-z0-9]*)=V([1-9][0-9]*)Preview$/;
 const featureKeyNamePattern = /^([a-z][a-z0-9]*(?:_[a-z0-9]+)*)_v([1-9][0-9]*)_preview$/;
@@ -36,7 +38,7 @@ export const previewFeatureKeyRule = createRule({
             report({ messageId: "value", target: header, format: { value: type.value } });
           }
         };
-        for (const httpOperation of getHttpOperations(program)) {
+        for (const httpOperation of getOperationAnalysis(program).all) {
           for (const parameter of httpOperation.parameters.parameters) {
             if (
               parameter.type === "header" &&

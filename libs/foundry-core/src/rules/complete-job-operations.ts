@@ -1,6 +1,7 @@
 import { createRule, paramMessage } from "@typespec/compiler";
-import { classifyJobOperation, type JobLifecycleOperation, type JobOperationKind } from "./jobs.ts";
-import { createReporter, getFoundryHttpOperations, getRuleUrl } from "./utils.ts";
+import { type JobLifecycleOperation, type JobOperationKind } from "./jobs.ts";
+import { createReporter, getRuleUrl } from "./rule-helpers.ts";
+import { getOperationAnalysis } from "./operation-analysis.ts";
 
 const requiredOperations: JobOperationKind[] = ["get", "list", "cancel", "delete"];
 
@@ -18,8 +19,7 @@ export const completeJobOperationsRule = createRule({
     return {
       exit(program) {
         const collections = new Map<string, JobLifecycleOperation[]>();
-        for (const httpOperation of getFoundryHttpOperations(program)) {
-          const job = classifyJobOperation(httpOperation);
+        for (const { job } of getOperationAnalysis(program).project) {
           if (job === undefined) continue;
           const operations = collections.get(job.collection) ?? [];
           operations.push(job);

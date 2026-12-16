@@ -19,10 +19,11 @@ export function createOpenAICompatibleRule(
   return {
     ...rule,
     create(context) {
-      const isOpenAIExclusive = getOpenAIExclusiveTargetFilter(context.program);
+      let isOpenAIExclusive: ReturnType<typeof getOpenAIExclusiveTargetFilter> | undefined;
       return rule.create({
         ...context,
         reportDiagnostic: (diagnostic) => {
+          isOpenAIExclusive ??= getOpenAIExclusiveTargetFilter(context.program);
           if (!isOpenAIExclusive(diagnostic.target)) {
             context.reportDiagnostic(diagnostic);
           }

@@ -1,6 +1,7 @@
 import { createRule, isList, paramMessage, type Model } from "@typespec/compiler";
 import type { HttpOperation, HttpStatusCodesEntry } from "@typespec/http";
-import { createReporter, getFoundryHttpOperations, getRuleUrl } from "./utils.ts";
+import { createReporter, getRuleUrl } from "./rule-helpers.ts";
+import { getOperationAnalysis } from "./operation-analysis.ts";
 
 const pagedResultProperties = ["data", "first_id", "last_id", "has_more"];
 const pageQueryParameters = ["limit", "order", "after", "before"];
@@ -47,9 +48,10 @@ export const standardPaginationRule = createRule({
   create(context) {
     const reportResponse = createReporter(context);
     const reportParameters = createReporter(context);
+    const { program } = context;
     return {
-      exit(program) {
-        for (const httpOperation of getFoundryHttpOperations(program)) {
+      operation(op) {
+        for (const { httpOperation } of getOperationAnalysis(program).byOperation.get(op) ?? []) {
           const operation = httpOperation.operation;
           if (!isList(program, operation)) continue;
           if (!returnsPagedResult(httpOperation)) {
