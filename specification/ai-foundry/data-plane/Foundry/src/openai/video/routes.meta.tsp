@@ -12,20 +12,31 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.VideoGeneration.listVideos,
   "x-oaiMeta",
   #{
-    name: "List videos",
     group: "videos",
     path: "list for the organization.",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/videos \\
-            -H "Authorization: Bearer $OPENAI_API_KEY"
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/videos \\
+            -H "Authorization: Bearer $AZURE_API_KEY"
           
           """,
         javascript: """
           import OpenAI from 'openai';
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           // Automatically fetches more pages as needed.
           for await (const video of openai.videos.list()) {
@@ -34,48 +45,56 @@ namespace Azure.AI.Projects;
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
           page = client.videos.list()
           page = page.data[0]
           print(page.id)
+          
           """,
         go: """
           package main
           
           import (
-          	"context"
-          	"fmt"
+            "context"
+            "fmt"
           
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
+            "github.com/openai/openai-go"
+              "github.com/Azure/azure-sdk-for-go/sdk/azidentity"
+              "github.com/openai/openai-go/v3/azure"
           )
           
           func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	page, err := client.Videos.List(context.TODO(), openai.VideoListParams{})
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
+            client := openai.NewClient()
+            page, err := client.Videos.List(context.TODO(), openai.VideoListParams{
+          
+            })
+            if err != nil {
+              panic(err.Error())
+            }
+            fmt.Printf("%+v
           ", page)
           }
           
           """,
         ruby: """
           require "openai"
+          require "oauth2"
           
-          openai = OpenAI::Client.new(api_key: "My API Key")
+          openai = OpenAI::Client.new
           
           page = openai.videos.list
           
           puts(page)
+          
           """,
         java: """
           package com.openai.example;
@@ -84,6 +103,9 @@ namespace Azure.AI.Projects;
           import com.openai.client.okhttp.OpenAIOkHttpClient;
           import com.openai.models.videos.VideoListPage;
           import com.openai.models.videos.VideoListParams;
+          import com.azure.identity.AuthenticationUtil;
+          import com.azure.identity.DefaultAzureCredentialBuilder;
+          import com.openai.credential.BearerTokenCredential;
           
           public final class Main {
               private Main() {}
@@ -94,18 +116,7 @@ namespace Azure.AI.Projects;
                   VideoListPage page = client.videos().list();
               }
           }
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
           
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          // Automatically fetches more pages as needed.
-          for await (const video of client.videos.list()) {
-            console.log(video.id);
-          }
           """,
       },
       response: """
@@ -115,10 +126,22 @@ namespace Azure.AI.Projects;
               "id": "video_123",
               "object": "video",
               "model": "sora-2",
-              "status": "completed"
+              "status": "completed",
+              "created_at": 1712697600,
+              "completed_at": 1712697840,
+              "progress": 100,
+              "expires_at": null,
+              "error": null,
+              "prompt": "A calico cat playing a piano on stage",
+              "size": "1024x1792",
+              "seconds": "8",
+              "remixed_from_video_id": null
             }
           ],
-          "object": "list"
+          "object": "list",
+          "first_id": "video_123",
+          "last_id": "video_123",
+          "has_more": false
         }
         
         """,
@@ -132,22 +155,33 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.VideoGeneration.createVideo,
   "x-oaiMeta",
   #{
-    name: "Create video",
     group: "videos",
     path: "create",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/videos \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/videos \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -F "model=sora-2" \\
             -F "prompt=A calico cat playing a piano on stage"
           
           """,
         javascript: """
           import OpenAI from 'openai';
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const openai = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const video = await openai.videos.create({ prompt: 'A calico cat playing a piano on stage' });
           
@@ -155,51 +189,57 @@ namespace Azure.AI.Projects;
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
           video = client.videos.create(
-              prompt="x",
+              prompt="A calico cat playing a piano on stage",
           )
           print(video.id)
+          
           """,
         go: """
           package main
           
           import (
-          	"context"
-          	"fmt"
+            "context"
+            "fmt"
           
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
+            "github.com/openai/openai-go"
+              "github.com/Azure/azure-sdk-for-go/sdk/azidentity"
+              "github.com/openai/openai-go/v3/azure"
           )
           
           func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	video, err := client.Videos.New(context.TODO(), openai.VideoNewParams{
-          		Prompt: "x",
-          	})
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
+            client := openai.NewClient()
+            video, err := client.Videos.New(context.TODO(), openai.VideoNewParams{
+              Prompt: "A calico cat playing a piano on stage",
+            })
+            if err != nil {
+              panic(err.Error())
+            }
+            fmt.Printf("%+v
           ", video.ID)
           }
           
           """,
         ruby: """
           require "openai"
+          require "oauth2"
           
-          openai = OpenAI::Client.new(api_key: "My API Key")
+          openai = OpenAI::Client.new
           
-          video = openai.videos.create(prompt: "x")
+          video = openai.videos.create(prompt: "A calico cat playing a piano on stage")
           
           puts(video)
+          
           """,
         java: """
           package com.openai.example;
@@ -208,30 +248,25 @@ namespace Azure.AI.Projects;
           import com.openai.client.okhttp.OpenAIOkHttpClient;
           import com.openai.models.videos.Video;
           import com.openai.models.videos.VideoCreateParams;
+          import com.azure.identity.AuthenticationUtil;
+          import com.azure.identity.DefaultAzureCredentialBuilder;
+          import com.openai.credential.BearerTokenCredential;
           
           public final class Main {
               private Main() {}
           
               public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
+                  String endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
           
-                  VideoCreateParams params = VideoCreateParams.builder()
-                      .prompt("x")
-                      .build();
+              OpenAIClient client = OpenAIOkHttpClient.builder()
+                  .baseUrl(endpoint)
+                  .credential(BearerTokenCredential.create(AuthenticationUtil.getBearerTokenSupplier(
+                      new DefaultAzureCredentialBuilder().build(), "https://ai.azure.com/.default")))
+                  .build();
                   Video video = client.videos().create(params);
               }
           }
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
           
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const video = await client.videos.create({ prompt: 'x' });
-          
-          console.log(video.id);
           """,
       },
       response: """
@@ -244,7 +279,11 @@ namespace Azure.AI.Projects;
           "created_at": 1712697600,
           "size": "1024x1792",
           "seconds": "8",
-          "quality": "standard"
+          "prompt": "A calico cat playing a piano on stage",
+          "completed_at": null,
+          "expires_at": null,
+          "error": null,
+          "remixed_from_video_id": null
         }
         
         """,
@@ -253,622 +292,34 @@ namespace Azure.AI.Projects;
 );
 
 @@extension(
-  Azure.AI.Projects.VideoGeneration.createVideoCharacter,
-  "x-oaiMeta",
-  #{
-    examples: #{
-      response: "",
-      request: #{
-        `node.js`: """
-          import fs from 'fs';
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const response = await client.videos.createCharacter({
-            name: 'x',
-            video: fs.createReadStream('path/to/file'),
-          });
-          
-          console.log(response.id);
-          """,
-        python: """
-          import os
-          from openai import OpenAI
-          
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          response = client.videos.create_character(
-              name="x",
-              video=b"Example data",
-          )
-          print(response.id)
-          """,
-        go: """
-          package main
-          
-          import (
-          	"bytes"
-          	"context"
-          	"fmt"
-          	"io"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	response, err := client.Videos.NewCharacter(context.TODO(), openai.VideoNewCharacterParams{
-          		Name:  "x",
-          		Video: io.Reader(bytes.NewBuffer([]byte("Example data"))),
-          	})
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", response.ID)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.videos.VideoCreateCharacterParams;
-          import com.openai.models.videos.VideoCreateCharacterResponse;
-          import java.io.ByteArrayInputStream;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  VideoCreateCharacterParams params = VideoCreateCharacterParams.builder()
-                      .name("x")
-                      .video(new ByteArrayInputStream("Example data".getBytes()))
-                      .build();
-                  VideoCreateCharacterResponse response = client.videos().createCharacter(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          response = openai.videos.create_character(name: "x", video: StringIO.new("Example data"))
-          
-          puts(response)
-          """,
-      },
-    },
-  }
-);
-
-@@extension(
-  Azure.AI.Projects.VideoGeneration.getVideoCharacter,
-  "x-oaiMeta",
-  #{
-    examples: #{
-      response: "",
-      request: #{
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const response = await client.videos.getCharacter('char_123');
-          
-          console.log(response.id);
-          """,
-        python: """
-          import os
-          from openai import OpenAI
-          
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          response = client.videos.get_character(
-              "char_123",
-          )
-          print(response.id)
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	response, err := client.Videos.GetCharacter(context.TODO(), "char_123")
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", response.ID)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.videos.VideoGetCharacterParams;
-          import com.openai.models.videos.VideoGetCharacterResponse;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  VideoGetCharacterResponse response = client.videos().getCharacter("char_123");
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          response = openai.videos.get_character("char_123")
-          
-          puts(response)
-          """,
-      },
-    },
-  }
-);
-
-@@extension(
-  Azure.AI.Projects.VideoGeneration.createVideoEditMultipart,
-  "x-oaiMeta",
-  #{
-    examples: #{
-      response: "",
-      request: #{
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const video = await client.videos.edit({ prompt: 'x', video: fs.createReadStream('path/to/file') });
-          
-          console.log(video.id);
-          """,
-        python: """
-          import os
-          from openai import OpenAI
-          
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          video = client.videos.edit(
-              prompt="x",
-              video=b"Example data",
-          )
-          print(video.id)
-          """,
-        go: """
-          package main
-          
-          import (
-          	"bytes"
-          	"context"
-          	"fmt"
-          	"io"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	video, err := client.Videos.Edit(context.TODO(), openai.VideoEditParams{
-          		Prompt: "x",
-          		Video: openai.VideoEditParamsVideoUnion{
-          			OfFile: io.Reader(bytes.NewBuffer([]byte("Example data"))),
-          		},
-          	})
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", video.ID)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.videos.Video;
-          import com.openai.models.videos.VideoEditParams;
-          import java.io.ByteArrayInputStream;
-          import java.io.InputStream;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  VideoEditParams params = VideoEditParams.builder()
-                      .prompt("x")
-                      .video(new ByteArrayInputStream("Example data".getBytes()))
-                      .build();
-                  Video video = client.videos().edit(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          video = openai.videos.edit(prompt: "x", video: StringIO.new("Example data"))
-          
-          puts(video)
-          """,
-      },
-    },
-  }
-);
-
-@@extension(
-  Azure.AI.Projects.VideoGeneration.createVideoEditJson,
-  "x-oaiMeta",
-  #{
-    examples: #{
-      response: "",
-      request: #{
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const video = await client.videos.edit({ prompt: 'x', video: fs.createReadStream('path/to/file') });
-          
-          console.log(video.id);
-          """,
-        python: """
-          import os
-          from openai import OpenAI
-          
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          video = client.videos.edit(
-              prompt="x",
-              video=b"Example data",
-          )
-          print(video.id)
-          """,
-        go: """
-          package main
-          
-          import (
-          	"bytes"
-          	"context"
-          	"fmt"
-          	"io"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	video, err := client.Videos.Edit(context.TODO(), openai.VideoEditParams{
-          		Prompt: "x",
-          		Video: openai.VideoEditParamsVideoUnion{
-          			OfFile: io.Reader(bytes.NewBuffer([]byte("Example data"))),
-          		},
-          	})
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", video.ID)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.videos.Video;
-          import com.openai.models.videos.VideoEditParams;
-          import java.io.ByteArrayInputStream;
-          import java.io.InputStream;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  VideoEditParams params = VideoEditParams.builder()
-                      .prompt("x")
-                      .video(new ByteArrayInputStream("Example data".getBytes()))
-                      .build();
-                  Video video = client.videos().edit(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          video = openai.videos.edit(prompt: "x", video: StringIO.new("Example data"))
-          
-          puts(video)
-          """,
-      },
-    },
-  }
-);
-
-@@extension(
-  Azure.AI.Projects.VideoGeneration.createVideoExtendMultipart,
-  "x-oaiMeta",
-  #{
-    examples: #{
-      response: "",
-      request: #{
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const video = await client.videos.extend({
-            prompt: 'x',
-            seconds: '4',
-            video: fs.createReadStream('path/to/file'),
-          });
-          
-          console.log(video.id);
-          """,
-        python: """
-          import os
-          from openai import OpenAI
-          
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          video = client.videos.extend(
-              prompt="x",
-              seconds="4",
-              video=b"Example data",
-          )
-          print(video.id)
-          """,
-        go: """
-          package main
-          
-          import (
-          	"bytes"
-          	"context"
-          	"fmt"
-          	"io"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	video, err := client.Videos.Extend(context.TODO(), openai.VideoExtendParams{
-          		Prompt:  "x",
-          		Seconds: openai.VideoSeconds4,
-          		Video: openai.VideoExtendParamsVideoUnion{
-          			OfFile: io.Reader(bytes.NewBuffer([]byte("Example data"))),
-          		},
-          	})
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", video.ID)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.videos.Video;
-          import com.openai.models.videos.VideoExtendParams;
-          import com.openai.models.videos.VideoSeconds;
-          import java.io.ByteArrayInputStream;
-          import java.io.InputStream;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  VideoExtendParams params = VideoExtendParams.builder()
-                      .prompt("x")
-                      .seconds(VideoSeconds._4)
-                      .video(new ByteArrayInputStream("Example data".getBytes()))
-                      .build();
-                  Video video = client.videos().extend(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          video = openai.videos.extend_(prompt: "x", seconds: :"4", video: StringIO.new("Example data"))
-          
-          puts(video)
-          """,
-      },
-    },
-  }
-);
-
-@@extension(
-  Azure.AI.Projects.VideoGeneration.createVideoExtendJson,
-  "x-oaiMeta",
-  #{
-    examples: #{
-      response: "",
-      request: #{
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const video = await client.videos.extend({
-            prompt: 'x',
-            seconds: '4',
-            video: fs.createReadStream('path/to/file'),
-          });
-          
-          console.log(video.id);
-          """,
-        python: """
-          import os
-          from openai import OpenAI
-          
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          video = client.videos.extend(
-              prompt="x",
-              seconds="4",
-              video=b"Example data",
-          )
-          print(video.id)
-          """,
-        go: """
-          package main
-          
-          import (
-          	"bytes"
-          	"context"
-          	"fmt"
-          	"io"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	video, err := client.Videos.Extend(context.TODO(), openai.VideoExtendParams{
-          		Prompt:  "x",
-          		Seconds: openai.VideoSeconds4,
-          		Video: openai.VideoExtendParamsVideoUnion{
-          			OfFile: io.Reader(bytes.NewBuffer([]byte("Example data"))),
-          		},
-          	})
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", video.ID)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.videos.Video;
-          import com.openai.models.videos.VideoExtendParams;
-          import com.openai.models.videos.VideoSeconds;
-          import java.io.ByteArrayInputStream;
-          import java.io.InputStream;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  VideoExtendParams params = VideoExtendParams.builder()
-                      .prompt("x")
-                      .seconds(VideoSeconds._4)
-                      .video(new ByteArrayInputStream("Example data".getBytes()))
-                      .build();
-                  Video video = client.videos().extend(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          video = openai.videos.extend_(prompt: "x", seconds: :"4", video: StringIO.new("Example data"))
-          
-          puts(video)
-          """,
-      },
-    },
-  }
-);
-
-@@extension(
   Azure.AI.Projects.VideoGeneration.deleteVideo,
   "x-oaiMeta",
   #{
-    name: "Delete video",
     group: "videos",
     path: "delete",
     examples: #{
-      response: "",
+      response: """
+        {
+          "id": "video_123",
+          "object": "video.deleted",
+          "deleted": true
+        }
+        
+        """,
       request: #{
         javascript: """
           import OpenAI from 'openai';
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const client = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const video = await client.videos.delete('video_123');
           
@@ -876,49 +327,55 @@ namespace Azure.AI.Projects;
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
           video = client.videos.delete(
               "video_123",
           )
           print(video.id)
+          
           """,
         go: """
           package main
           
           import (
-          	"context"
-          	"fmt"
+            "context"
+            "fmt"
           
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
+            "github.com/openai/openai-go"
+              "github.com/Azure/azure-sdk-for-go/sdk/azidentity"
+              "github.com/openai/openai-go/v3/azure"
           )
           
           func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	video, err := client.Videos.Delete(context.TODO(), "video_123")
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
+            client := openai.NewClient()
+            video, err := client.Videos.Delete(context.TODO(), "video_123")
+            if err != nil {
+              panic(err.Error())
+            }
+            fmt.Printf("%+v
           ", video.ID)
           }
           
           """,
         ruby: """
           require "openai"
+          require "oauth2"
           
-          openai = OpenAI::Client.new(api_key: "My API Key")
+          openai = OpenAI::Client.new
           
           video = openai.videos.delete("video_123")
           
           puts(video)
+          
           """,
         java: """
           package com.openai.example;
@@ -927,6 +384,9 @@ namespace Azure.AI.Projects;
           import com.openai.client.okhttp.OpenAIOkHttpClient;
           import com.openai.models.videos.VideoDeleteParams;
           import com.openai.models.videos.VideoDeleteResponse;
+          import com.azure.identity.AuthenticationUtil;
+          import com.azure.identity.DefaultAzureCredentialBuilder;
+          import com.openai.credential.BearerTokenCredential;
           
           public final class Main {
               private Main() {}
@@ -937,17 +397,7 @@ namespace Azure.AI.Projects;
                   VideoDeleteResponse video = client.videos().delete("video_123");
               }
           }
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
           
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const video = await client.videos.delete('video_123');
-          
-          console.log(video.id);
           """,
       },
     },
@@ -958,16 +408,41 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.VideoGeneration.getVideo,
   "x-oaiMeta",
   #{
-    name: "Retrieve video",
     group: "videos",
     path: "retrieve matching the provided identifier.",
     examples: #{
-      response: "",
+      response: """
+        {
+          "id": "video_123",
+          "object": "video",
+          "model": "sora-2",
+          "status": "queued",
+          "progress": 0,
+          "created_at": 1712697600,
+          "completed_at": null,
+          "error": null,
+          "expires_at": null,
+          "prompt": "A calico cat playing a piano on stage",
+          "remixed_from_video_id": null,
+          "size": "720x1280",
+          "seconds": "4"
+        }
+        
+        """,
       request: #{
         javascript: """
           import OpenAI from 'openai';
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const client = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const video = await client.videos.retrieve('video_123');
           
@@ -975,49 +450,55 @@ namespace Azure.AI.Projects;
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
           video = client.videos.retrieve(
               "video_123",
           )
           print(video.id)
+          
           """,
         go: """
           package main
           
           import (
-          	"context"
-          	"fmt"
+            "context"
+            "fmt"
           
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
+            "github.com/openai/openai-go"
+              "github.com/Azure/azure-sdk-for-go/sdk/azidentity"
+              "github.com/openai/openai-go/v3/azure"
           )
           
           func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	video, err := client.Videos.Get(context.TODO(), "video_123")
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
+            client := openai.NewClient()
+            video, err := client.Videos.Get(context.TODO(), "video_123")
+            if err != nil {
+              panic(err.Error())
+            }
+            fmt.Printf("%+v
           ", video.ID)
           }
           
           """,
         ruby: """
           require "openai"
+          require "oauth2"
           
-          openai = OpenAI::Client.new(api_key: "My API Key")
+          openai = OpenAI::Client.new
           
           video = openai.videos.retrieve("video_123")
           
           puts(video)
+          
           """,
         java: """
           package com.openai.example;
@@ -1026,6 +507,9 @@ namespace Azure.AI.Projects;
           import com.openai.client.okhttp.OpenAIOkHttpClient;
           import com.openai.models.videos.Video;
           import com.openai.models.videos.VideoRetrieveParams;
+          import com.azure.identity.AuthenticationUtil;
+          import com.azure.identity.DefaultAzureCredentialBuilder;
+          import com.openai.credential.BearerTokenCredential;
           
           public final class Main {
               private Main() {}
@@ -1036,17 +520,7 @@ namespace Azure.AI.Projects;
                   Video video = client.videos().retrieve("video_123");
               }
           }
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
           
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const video = await client.videos.retrieve('video_123');
-          
-          console.log(video.id);
           """,
       },
     },
@@ -1057,16 +531,23 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.VideoGeneration.retrieveVideoContent,
   "x-oaiMeta",
   #{
-    name: "Retrieve video content",
     group: "videos",
     path: "content",
     examples: #{
-      response: "",
       request: #{
         javascript: """
           import OpenAI from 'openai';
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const client = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const response = await client.videos.downloadContent('video_123');
           
@@ -1077,11 +558,15 @@ namespace Azure.AI.Projects;
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
           response = client.videos.download_content(
               video_id="video_123",
@@ -1089,43 +574,51 @@ namespace Azure.AI.Projects;
           print(response)
           content = response.read()
           print(content)
+          
           """,
         go: """
           package main
           
           import (
-          	"context"
-          	"fmt"
+            "context"
+            "fmt"
           
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
+            "github.com/openai/openai-go"
+              "github.com/Azure/azure-sdk-for-go/sdk/azidentity"
+              "github.com/openai/openai-go/v3/azure"
           )
           
           func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	response, err := client.Videos.DownloadContent(
-          		context.TODO(),
-          		"video_123",
-          		openai.VideoDownloadContentParams{},
-          	)
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          
+              tokenCredential, err := azidentity.NewDefaultAzureCredential(nil)
+              if err != nil {
+                  println("Error creating credential.")
+                  panic(err)
+              }
+          
+              client := openai.NewClient(
+                  option.WithBaseURL(endpoint),
+                  azure.WithTokenCredential(tokenCredential),
+              )
+            if err != nil {
+              panic(err.Error())
+            }
+            fmt.Printf("%+v
           ", response)
           }
           
           """,
         ruby: """
           require "openai"
+          require "oauth2"
           
-          openai = OpenAI::Client.new(api_key: "My API Key")
+          openai = OpenAI::Client.new
           
           response = openai.videos.download_content("video_123")
           
           puts(response)
+          
           """,
         java: """
           package com.openai.example;
@@ -1134,6 +627,9 @@ namespace Azure.AI.Projects;
           import com.openai.client.okhttp.OpenAIOkHttpClient;
           import com.openai.core.http.HttpResponse;
           import com.openai.models.videos.VideoDownloadContentParams;
+          import com.azure.identity.AuthenticationUtil;
+          import com.azure.identity.DefaultAzureCredentialBuilder;
+          import com.openai.credential.BearerTokenCredential;
           
           public final class Main {
               private Main() {}
@@ -1144,20 +640,7 @@ namespace Azure.AI.Projects;
                   HttpResponse response = client.videos().downloadContent("video_123");
               }
           }
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
           
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const response = await client.videos.downloadContent('video_123');
-          
-          console.log(response);
-          
-          const content = await response.blob();
-          console.log(content);
           """,
       },
     },
@@ -1168,14 +651,16 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.VideoGeneration.createVideoRemix,
   "x-oaiMeta",
   #{
-    name: "Remix video",
     group: "videos",
     path: "remix using the provided prompt.",
     examples: #{
       request: #{
         curl: """
-          curl -X POST https://api.openai.com/v1/videos/video_123/remix \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl -X POST https://<foundry-resource>.services.ai.azure.com/openai/v1/videos/video_123/remix \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json" \\
             -d '{
               "prompt": "Extend the scene with the cat taking a bow to the cheering audience"
@@ -1184,8 +669,17 @@ namespace Azure.AI.Projects;
           """,
         javascript: """
           import OpenAI from 'openai';
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
           
-          const client = new OpenAI();
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const video = await client.videos.remix('video_123', { prompt: 'Extend the scene with the cat taking a bow to the cheering audience' });
           
@@ -1193,56 +687,66 @@ namespace Azure.AI.Projects;
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
           video = client.videos.remix(
               video_id="video_123",
-              prompt="x",
+              prompt="Extend the scene with the cat taking a bow to the cheering audience",
           )
           print(video.id)
+          
           """,
         go: """
           package main
           
           import (
-          	"context"
-          	"fmt"
+            "context"
+            "fmt"
           
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
+            "github.com/openai/openai-go"
+              "github.com/Azure/azure-sdk-for-go/sdk/azidentity"
+              "github.com/openai/openai-go/v3/azure"
           )
           
           func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	video, err := client.Videos.Remix(
-          		context.TODO(),
-          		"video_123",
-          		openai.VideoRemixParams{
-          			Prompt: "x",
-          		},
-          	)
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          
+              tokenCredential, err := azidentity.NewDefaultAzureCredential(nil)
+              if err != nil {
+                  println("Error creating credential.")
+                  panic(err)
+              }
+          
+              client := openai.NewClient(
+                  option.WithBaseURL(endpoint),
+                  azure.WithTokenCredential(tokenCredential),
+              )
+            if err != nil {
+              panic(err.Error())
+            }
+            fmt.Printf("%+v
           ", video.ID)
           }
           
           """,
         ruby: """
           require "openai"
+          require "oauth2"
           
-          openai = OpenAI::Client.new(api_key: "My API Key")
+          openai = OpenAI::Client.new
           
-          video = openai.videos.remix("video_123", prompt: "x")
+          video = openai.videos.remix("video_123", prompt: "Extend the scene with the cat taking a bow to the cheering audience")
           
           puts(video)
+          
           """,
         java: """
           package com.openai.example;
@@ -1251,31 +755,25 @@ namespace Azure.AI.Projects;
           import com.openai.client.okhttp.OpenAIOkHttpClient;
           import com.openai.models.videos.Video;
           import com.openai.models.videos.VideoRemixParams;
+          import com.azure.identity.AuthenticationUtil;
+          import com.azure.identity.DefaultAzureCredentialBuilder;
+          import com.openai.credential.BearerTokenCredential;
           
           public final class Main {
               private Main() {}
           
               public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
+                  String endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
           
-                  VideoRemixParams params = VideoRemixParams.builder()
-                      .videoId("video_123")
-                      .prompt("x")
-                      .build();
+              OpenAIClient client = OpenAIOkHttpClient.builder()
+                  .baseUrl(endpoint)
+                  .credential(BearerTokenCredential.create(AuthenticationUtil.getBearerTokenSupplier(
+                      new DefaultAzureCredentialBuilder().build(), "https://ai.azure.com/.default")))
+                  .build();
                   Video video = client.videos().remix(params);
               }
           }
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
           
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const video = await client.videos.remix('video_123', { prompt: 'x' });
-          
-          console.log(video.id);
           """,
       },
       response: """
@@ -1288,7 +786,11 @@ namespace Azure.AI.Projects;
           "created_at": 1712698600,
           "size": "720x1280",
           "seconds": "8",
-          "remixed_from_video_id": "video_123"
+          "remixed_from_video_id": "video_123",
+          "prompt": "Extend the scene with the cat taking a bow to the cheering audience",
+          "completed_at": null,
+          "expires_at": null,
+          "error": null
         }
         
         """,

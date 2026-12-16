@@ -12,32 +12,35 @@ import type {
 
 /**
  * Create a runner that invokes azsdk using the AZSDK environment variable when present.
+ * @param testReleasePlan Whether discovery should search test plans
  * @returns Runner function that executes azsdk commands
  */
-export function createAzdskRunner(): AzsdkRunner {
-  return (args: string[]) => runAzdskCommand(args);
+export function createAzdskRunner(testReleasePlan = false): AzsdkRunner {
+  // `release-plan get` reads test mode from the environment, not `--test-release`.
+  return (args: string[]) => runAzdskCommand(args, testReleasePlan);
 }
 
 /**
- * Ensures release plan exists: by PR first, then by path+release type, else create one.
+ * Reuses an unfinished plan by PR or path, or creates a plan when eligible.
  * @param context The release plan command context containing PR, project, and release info
  * @param runner Function to execute azsdk release-plan commands
- * @returns Result indicating whether plan was found by PR, by path, or newly created
+ * @param allowCreate Whether creation is allowed without matching finished history
+ * @returns Result indicating whether a plan was reused, created, or not found
  */
 export function ensureReleasePlan(
   context: ReleasePlanCommandContext,
   runner: AzsdkRunner,
   allowCreate = true,
 ): EnsureReleasePlanResult {
-  if (context.prUrl) {
-    const existingByPr = runGetReleasePlanByPr(context.prUrl, context.apiReleaseType, runner);
-    if (existingByPr) {
-      return {
-        outcome: "existing_by_pr",
-        releasePlan: existingByPr,
-        details: buildDetails(context),
-      };
-    }
+  const existingByPr = context.prUrl
+    ? runGetReleasePlanByPr(context.prUrl, context.apiReleaseType, runner)
+    : null;
+  if (existingByPr && !isFinished(existingByPr)) {
+    return {
+      outcome: "existing_by_pr",
+      releasePlan: existingByPr,
+      details: buildDetails(context),
+    };
   }
 
   const existingByPath = runGetReleasePlanByPath(
@@ -46,7 +49,7 @@ export function ensureReleasePlan(
     context.apiReleaseType,
     runner,
   );
-  if (existingByPath) {
+  if (existingByPath && !isFinished(existingByPath)) {
     return {
       outcome: "existing_by_path",
       releasePlan: existingByPath,
@@ -54,7 +57,15 @@ export function ensureReleasePlan(
     };
   }
 
-  if (!allowCreate) {
+  // Both lookups filter by release type, but PR lookup does not filter by project or version.
+  const prPlan = existingByPr?.release_plan_details;
+  const apiVersion = context.apiVersion.trim().toLowerCase();
+  const hasMatchingFinishedHistory =
+    !["", "all", "multiple-versions"].includes(apiVersion) &&
+    (existingByPath !== null ||
+      (prPlan?.APISpecProjectPath?.replaceAll("\\", "/") === context.tspProjectPath &&
+        prPlan.SpecAPIVersion?.trim().toLowerCase() === apiVersion));
+  if (!allowCreate && !hasMatchingFinishedHistory) {
     return {
       outcome: "not_found",
       releasePlan: null,
@@ -62,12 +73,14 @@ export function ensureReleasePlan(
     };
   }
 
-  const created = runCreateReleasePlan(context, runner);
   return {
-    outcome: "created",
-    releasePlan: created,
+    ...runCreateReleasePlan(context, runner, existingByPr !== null || existingByPath !== null),
     details: buildDetails(context),
   };
+}
+
+function isFinished(plan: ReleasePlanData): boolean {
+  return plan.release_plan_details?.Status?.trim().toLowerCase() === "finished";
 }
 
 /**
@@ -166,20 +179,26 @@ function parseReleasePlanResult(result: CommandResult): ReleasePlanData | null {
 }
 
 /**
- * Creates a new release plan.
+ * Creates a release plan or returns the unfinished plan the CLI found during its duplicate check.
  * @param context The release plan command context with all required parameters
  * @param runner Function to execute azsdk commands
- * @returns Created release plan object
+ * @param foundFinishedPlan Whether discovery found a finished plan before calling create
+ * @returns Release plan and whether it was created or reused
  * @throws Error if creation fails or output cannot be parsed
  */
 function runCreateReleasePlan(
   context: ReleasePlanCommandContext,
   runner: AzsdkRunner,
-): ReleasePlanData {
+  foundFinishedPlan: boolean,
+): Pick<EnsureReleasePlanResult, "outcome" | "releasePlan"> {
   if (!context.prUrl) {
     throw new Error(
       "No pull request URL could be resolved for this commit; cannot create release plan.",
     );
+  }
+
+  if (foundFinishedPlan) {
+    requireFinishedPlanReplacementSupport(runner);
   }
 
   const args = [
@@ -207,23 +226,65 @@ function runCreateReleasePlan(
     throw new Error(`Release plan create failed. ${result.stderr || result.stdout}`);
   }
 
-  try {
-    const parsed: unknown = JSON.parse(result.stdout);
-    if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
-      throw new Error(`Expected JSON object from azsdk output: ${result.stdout}`);
-    }
-    return parsed as ReleasePlanData;
-  } catch {
+  const releasePlan = parseReleasePlanResult(result);
+  if (!releasePlan) {
     throw new Error(`Failed to parse JSON from azsdk output: ${result.stdout}`);
   }
+  if (!releasePlan.release_plan_details?.ReleasePlanId) {
+    throw new Error("Release plan create returned no plan ID.");
+  }
+
+  // azsdk 0.6.61 returns the same JSON shape for creation and reuse. Only its explicit
+  // creation message proves a new plan was created.
+  const message = releasePlan.message;
+  if (message === "Created release plan.") {
+    return { outcome: "created", releasePlan };
+  }
+  if (isFinished(releasePlan)) {
+    throw new Error(
+      "Release plan create returned an existing Finished plan instead of a replacement.",
+    );
+  }
+  if (typeof message === "string") {
+    if (
+      message.startsWith("An existing release plan (ID: ") ||
+      message.startsWith("An active release plan already exists for the TypeSpec project: ")
+    ) {
+      return { outcome: "existing_by_path", releasePlan };
+    }
+    if (
+      message.startsWith(
+        `A ${context.apiReleaseType} release plan already exists for the pull request: `,
+      )
+    ) {
+      return { outcome: "existing_by_pr", releasePlan };
+    }
+  }
+  throw new Error(`Unexpected release plan create response message: ${String(message)}`);
+}
+
+function requireFinishedPlanReplacementSupport(runner: AzsdkRunner): void {
+  const result = runner(["--version"]);
+  const version = result.stdout.trim();
+  const match = /^(\d+)\.(\d+)\.(\d+)(?:\+[\w.-]+)?$/.exec(version);
+  if (result.exitCode === 0 && match) {
+    const [, major, minor, patch] = match.map(Number);
+    if (major > 0 || minor > 6 || (minor === 6 && patch >= 61)) {
+      return;
+    }
+  }
+  throw new Error(
+    `Replacing a finished release plan requires azsdk CLI 0.6.61 or later; found ${version || result.stderr.trim() || "unknown version"}.`,
+  );
 }
 
 /**
  * Run azsdk command synchronously.
  * @param args Command arguments to pass to azsdk
+ * @param testReleasePlan Whether to opt into azsdk test mode
  * @returns Command execution result with exit code and output
  */
-export function runAzdskCommand(args: string[]): CommandResult {
+export function runAzdskCommand(args: string[], testReleasePlan = false): CommandResult {
   const envPath = process.env.PATH || "";
   const home = process.env.HOME || process.env.USERPROFILE || "";
   const homeBin = home ? join(home, "bin") : "";
@@ -235,6 +296,7 @@ export function runAzdskCommand(args: string[]): CommandResult {
     env: {
       ...process.env,
       PATH: mergedPath,
+      ...(testReleasePlan ? { AZSDKTOOLS_AGENT_TESTING: "true" } : {}),
     },
   });
 

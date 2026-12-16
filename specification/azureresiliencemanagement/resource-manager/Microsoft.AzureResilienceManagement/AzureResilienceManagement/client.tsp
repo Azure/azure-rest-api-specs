@@ -204,6 +204,11 @@ using TypeSpec.Versioning;
 );
 @@clientName(FailoverState, "RecoveryResourceFailoverState", "csharp");
 @@clientName(InitialConfig, "DrillInitialConfig", "csharp");
+@@clientName(
+  JobAdditionalDetail,
+  "ResilienceManagementJobAdditionalDetail",
+  "csharp"
+);
 @@clientName(JobErrorInfo, "ResilienceManagementJobErrorInfo", "csharp");
 @@clientName(JobExtendedInfo, "ResilienceManagementJobExtendedInfo", "csharp");
 @@clientName(JobProperties, "ResilienceManagementJobProperties", "csharp");

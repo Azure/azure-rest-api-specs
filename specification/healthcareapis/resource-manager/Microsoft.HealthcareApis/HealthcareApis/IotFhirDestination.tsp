@@ -45,12 +45,14 @@ interface IotFhirDestinations {
   /**
    * Gets the properties of the specified Iot Connector FHIR destination.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @tag("IotConnectors")
   get is ArmResourceRead<IotFhirDestination, Error = ErrorDetails>;
 
   /**
    * Creates or updates an IoT Connector FHIR destination resource with the specified parameters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("IotConnectors")
@@ -73,6 +75,7 @@ interface IotFhirDestinations {
   /**
    * Deletes an IoT Connector FHIR destination.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("IotConnectors")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -87,6 +90,7 @@ interface IotFhirDestinations {
   /**
    * Lists all FHIR destinations for the given IoT Connector
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @tag("IotConnectors")
   listByIotConnector is ArmResourceListByParent<
     IotFhirDestination,
