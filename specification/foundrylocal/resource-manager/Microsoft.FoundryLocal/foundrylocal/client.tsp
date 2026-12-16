@@ -7,6 +7,17 @@ using Microsoft.FoundryLocal;
 @@clientName(Microsoft.FoundryLocal, "FoundryLocalMgmtClient", "python");
 
 @@clientName(ModelDeployment, "FoundryLocalModelDeployment", "csharp");
+@@clientName(
+  ModelDeploymentProperties,
+  "FoundryLocalModelDeploymentProperties",
+  "csharp"
+);
+@@clientName(
+  ModelDeploymentStatus,
+  "FoundryLocalModelDeploymentStatus",
+  "csharp"
+);
+@@clientName(ProvisioningState, "FoundryLocalProvisioningState", "csharp");
 
 @@clientName(
   ResourceRequests,
@@ -23,6 +34,7 @@ using Microsoft.FoundryLocal;
 @@clientName(ComputeType, "ModelDeploymentComputeType", "csharp");
 @@clientName(WorkloadType, "ModelDeploymentWorkloadType", "csharp");
 @@clientName(RuntimeType, "ModelDeploymentRuntimeType", "csharp");
+@@clientName(RuntimeType.OnnxGenai, "OnnxGenAI", "csharp");
 
 @@clientName(MaasModel.backendRef, "backendName", "csharp");
 @@clientName(AzureMlCustomModelSource, "AzureMLCustomModelSource", "csharp");
