@@ -43,11 +43,13 @@ interface Applications {
   /**
    * Gets properties of the specified application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<Application, Error = ErrorResponse>;
 
   /**
    * Creates applications for the HDInsight cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   create is ArmResourceCreateOrReplaceAsync<
     Application,
@@ -63,6 +65,7 @@ interface Applications {
   /**
    * Deletes the specified application on the HDInsight cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     Application,
@@ -76,11 +79,13 @@ interface Applications {
   /**
    * Lists all of the applications for the HDInsight cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listByCluster is ArmResourceListByParent<Application, Error = ErrorResponse>;
 
   /**
    * Gets the async operation status.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getAzureAsyncOperationStatus is ArmResourceRead<
     Application,
     Response = ArmResponse<AsyncOperationResult>,

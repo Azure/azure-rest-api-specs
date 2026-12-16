@@ -23,6 +23,7 @@ interface PrivateEndpointConnections {
   /**
    * Gets the specified private endpoint connection associated with the attestation provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published CloudError response."
   get is PrivateEndpointOperations.Read<
     AttestationProvider,
     Error = CloudError
@@ -31,6 +32,7 @@ interface PrivateEndpointConnections {
   /**
    * Update the state of specified private endpoint connection associated with the attestation provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published CloudError response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   create is PrivateEndpointOperations.CreateOrReplaceSync<
     AttestationProvider,
@@ -41,6 +43,7 @@ interface PrivateEndpointConnections {
   /**
    * Deletes the specified private endpoint connection associated with the attestation provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published CloudError response."
   delete is PrivateEndpointOperations.DeleteSync<
     AttestationProvider,
     Error = CloudError
@@ -49,6 +52,7 @@ interface PrivateEndpointConnections {
   /**
    * List all the private endpoint connections associated with the attestation provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published CloudError response."
   list is PrivateEndpointOperations.ListByParent<
     AttestationProvider,
     Error = CloudError

@@ -71,6 +71,7 @@ interface GovernanceRules {
   /**
    * Get a specific governance rule for the requested scope by ruleId
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is Azure.ResourceManager.Extension.Read<
     Azure.ResourceManager.Extension.ScopeParameter,
     GovernanceRule,
@@ -80,6 +81,7 @@ interface GovernanceRules {
   /**
    * Creates or updates a governance rule over a given scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is Azure.ResourceManager.Extension.CreateOrReplaceSync<
     Azure.ResourceManager.Extension.ScopeParameter,
     GovernanceRule,
@@ -89,6 +91,7 @@ interface GovernanceRules {
   /**
    * Delete a Governance rule over a given scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is Azure.ResourceManager.Extension.DeleteWithoutOkAsync<
     Azure.ResourceManager.Extension.ScopeParameter,
@@ -103,6 +106,7 @@ interface GovernanceRules {
   /**
    * Get a list of all relevant governance rules over a scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is Azure.ResourceManager.Extension.ListByTarget<
     Azure.ResourceManager.Extension.ScopeParameter,
     GovernanceRule,
@@ -113,6 +117,7 @@ interface GovernanceRules {
   /**
    * Execute a governance rule
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   execute is Azure.ResourceManager.Extension.ActionAsyncBase<
     Azure.ResourceManager.Extension.ScopeParameter,
     GovernanceRule,
@@ -125,6 +130,7 @@ interface GovernanceRules {
   /**
    * Get governance rules long run operation result for the requested scope by ruleId and operationId
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @get
   operationResults is GovernanceRuleOperationResultsOps.Read<
     OperationResult,
