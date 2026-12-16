@@ -636,6 +636,9 @@ function contractNeutralSupportingChange(source: SourceChange | undefined, hunkI
     .split("\n")
     .map((line) => line.slice(1).trim())
     .filter(Boolean);
+  if (/(?:^|\/)tspconfig\.ya?ml$/i.test(source?.path ?? "")) {
+    return changed.length > 0;
+  }
   return (
     changed.length > 0 &&
     changed.every(

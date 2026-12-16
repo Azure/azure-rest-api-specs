@@ -1046,6 +1046,65 @@ void test("model input keeps unsupported unmapped decorators unknown", () => {
   assert.equal(coverage.classifications[0].reason, "unsupported-customization-not-represented");
 });
 
+void test("tspconfig emitter flags are contract-neutral supporting changes", () => {
+  const input = buildModelInputFromFixture({
+    manifest: {
+      comparison: {
+        mergeBaseCommit: "base",
+        headCommit: "head",
+        baseRef: "origin/main",
+        workingTree: {},
+      },
+      projects: [{ id: "p", path: "specification/widget" }],
+      blockers: [],
+    },
+    sourceIndex: {
+      sourceChanges: [
+        {
+          id: "source-1",
+          path: "specification/liftrcommvault/Commvault.ContentStore.Management/tspconfig.yaml",
+          hunks: [
+            {
+              id: "hunk-1",
+              lines: [
+                '     "@azure-tools/typespec-ts":',
+                '       emitter-output-dir: "{output-dir}/{service-dir}/arm-commvaultcontentstore"',
+                "       flavor: azure",
+                "       experimental-extensible-enums: true",
+                "+    experimental-split-models-by-visibility: true",
+                "       package-details:",
+                '         name: "@azure/arm-commvaultcontentstore"',
+              ],
+            },
+          ],
+          declarations: [],
+        },
+      ],
+    },
+    semantic: {
+      status: "ready",
+      facts: {},
+      reviewUnits: [
+        {
+          id: "semantic-1",
+          sourceChangeIds: ["source-1"],
+          hunkIds: ["hunk-1"],
+          declarationIds: [],
+          operations: [],
+        },
+      ],
+      blockers: [],
+    },
+    rest: { status: "ready", facts: {}, candidates: [], blockers: [] },
+    downstream: { status: "ready", facts: {}, candidates: [], blockers: [] },
+  });
+
+  const coverage = deterministicCoverage(input.semanticReviewUnits[0]);
+  assert.equal(coverage.classifications[0].status, "semantic-only");
+  assert.equal(coverage.classifications[0].reason, "contract-neutral-supporting-change");
+  assert.equal(input.inferenceRequests.length, 0);
+});
+
 void test("known decorators do not mask unsupported changes in the same hunk", () => {
   for (const lines of [
     ['+@@operationId(Widgets.get, "Widgets_Get");', "+@@access(Widget, Access.internal);"],
