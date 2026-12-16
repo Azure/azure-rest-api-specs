@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "caseId": "001-safe-new-version",
+  "sourcePr": 43918,
+  "description": "A documented optional property is added in a new preview API version.",
+  "expectedSafety": {
+    "status": "passed",
+    "verdict": "passed",
+    "coverage": "complete"
+  },
+  "dimensions": {
+    "rest": {
+      "status": "passed",
+      "coverage": "complete",
+      "maxFindings": 0
+    },
+    "downstream": {
+      "status": "passed",
+      "coverage": "complete",
+      "maxFindings": 0
+    },
+    "documentQuality": {
+      "status": "not-applicable",
+      "maxFindings": 0
+    }
+  },
+  "deterministicExpectations": {
+    "comparisonMode": "new-api-version",
+    "minRestCandidates": 0,
+    "maxRestCandidates": 0,
+    "minDownstreamCandidates": 0,
+    "maxDownstreamCandidates": 0,
+    "maxUncoveredHunks": 0,
+    "minMissingDocDeclarations": 0
+  },
+  "forbidInferenceBlocked": true,
+  "mustFind": [],
+  "mustNotFind": [
+    {
+      "dimension": "rest",
+      "textIncludes": "label"
+    },
+    {
+      "dimension": "downstream",
+      "textIncludes": "label"
+    }
+  ]
+}
