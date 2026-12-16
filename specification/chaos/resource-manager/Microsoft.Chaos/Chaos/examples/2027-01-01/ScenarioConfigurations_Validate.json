@@ -1,19 +1,20 @@
 {
+  "operationId": "ScenarioConfigurations_Validate",
+  "title": "Validate the given scenario configuration.",
   "parameters": {
     "api-version": "2027-01-01",
-    "workspaceName": "exampleWorkspace",
-    "scenarioName": "12345678-1234-1234-1234-123456789012",
-    "scenarioConfigurationName": "config-5678-9012-3456-789012345678",
+    "subscriptionId": "6b052e15-03d3-4f17-b2e1-be7f07588291",
     "resourceGroupName": "exampleRG",
-    "subscriptionId": "6b052e15-03d3-4f17-b2e1-be7f07588291"
+    "workspaceName": "exampleWorkspace",
+    "scenarioName": "vm-safety-check",
+    "scenarioConfigurationName": "vm-safety-config"
   },
   "responses": {
     "202": {
       "headers": {
-        "location": "https://management.azure.com/subscriptions/6b052e15-03d3-4f17-b2e1-be7f07588291/resourceGroups/exampleRG/providers/Microsoft.Chaos/workspaces/exampleWorkspace/scenarios/12345678-1234-1234-1234-123456789012/configurations/config-5678-9012-3456-789012345678/validations/latest?api-version=2027-01-01"
+        "Location": "https://management.azure.com/subscriptions/6b052e15-03d3-4f17-b2e1-be7f07588291/providers/Microsoft.Chaos/locations/eastus/operationResults/00000000-0000-0000-0000-000000001101?api-version=2027-01-01",
+        "Retry-After": 10
       }
     }
-  },
-  "operationId": "ScenarioConfigurations_Validate",
-  "title": "Validate the given scenario configuration."
+  }
 }

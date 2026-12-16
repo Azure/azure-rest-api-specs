@@ -1,0 +1,41 @@
+{
+  "operationId": "ScenarioConfigurationValidations_Get",
+  "title": "Read a validation whose processing failed, or receive 404 when no retained result exists.",
+  "parameters": {
+    "api-version": "2027-01-01",
+    "subscriptionId": "6b052e15-03d3-4f17-b2e1-be7f07588291",
+    "resourceGroupName": "exampleRG",
+    "workspaceName": "exampleWorkspace",
+    "scenarioName": "vm-safety-check",
+    "scenarioConfigurationName": "vm-safety-config",
+    "validationName": "00000000-0000-0000-0000-000000000105"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/6b052e15-03d3-4f17-b2e1-be7f07588291/resourceGroups/exampleRG/providers/Microsoft.Chaos/workspaces/exampleWorkspace/scenarios/vm-safety-check/configurations/vm-safety-config/validations/00000000-0000-0000-0000-000000000105",
+        "name": "00000000-0000-0000-0000-000000000105",
+        "type": "Microsoft.Chaos/workspaces/scenarios/configurations/validations",
+        "properties": {
+          "status": "Failed",
+          "startTime": "2027-01-01T13:00:00Z",
+          "endTime": "2027-01-01T13:00:20Z",
+          "errors": [
+            {
+              "errorCode": "ValidationProcessingFailed",
+              "errorMessage": "Validation could not complete because target resources could not be resolved."
+            }
+          ]
+        }
+      }
+    },
+    "default": {
+      "body": {
+        "error": {
+          "code": "ResourceNotFound",
+          "message": "No retained validation was found for the requested name."
+        }
+      }
+    }
+  }
+}

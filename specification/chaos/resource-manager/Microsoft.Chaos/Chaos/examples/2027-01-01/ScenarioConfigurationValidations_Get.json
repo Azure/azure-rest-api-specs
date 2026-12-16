@@ -1,0 +1,45 @@
+{
+  "operationId": "ScenarioConfigurationValidations_Get",
+  "title": "Read a Succeeded validation by its canonical ID.",
+  "parameters": {
+    "api-version": "2027-01-01",
+    "subscriptionId": "6b052e15-03d3-4f17-b2e1-be7f07588291",
+    "resourceGroupName": "exampleRG",
+    "workspaceName": "exampleWorkspace",
+    "scenarioName": "vm-safety-check",
+    "scenarioConfigurationName": "vm-safety-config",
+    "validationName": "00000000-0000-0000-0000-000000000101"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/6b052e15-03d3-4f17-b2e1-be7f07588291/resourceGroups/exampleRG/providers/Microsoft.Chaos/workspaces/exampleWorkspace/scenarios/vm-safety-check/configurations/vm-safety-config/validations/00000000-0000-0000-0000-000000000101",
+        "name": "00000000-0000-0000-0000-000000000101",
+        "type": "Microsoft.Chaos/workspaces/scenarios/configurations/validations",
+        "properties": {
+          "status": "Succeeded",
+          "startTime": "2027-01-01T09:00:00Z",
+          "endTime": "2027-01-01T09:01:30Z",
+          "resources": [
+            {
+              "id": "/subscriptions/6b052e15-03d3-4f17-b2e1-be7f07588291/resourceGroups/exampleRG/providers/Microsoft.Compute/virtualMachines/exampleVM1"
+            },
+            {
+              "id": "/subscriptions/6b052e15-03d3-4f17-b2e1-be7f07588291/resourceGroups/exampleRG/providers/Microsoft.Compute/virtualMachines/exampleVM2"
+            }
+          ],
+          "excludedResources": [
+            {
+              "id": "/subscriptions/6b052e15-03d3-4f17-b2e1-be7f07588291/resourceGroups/exampleRG/providers/Microsoft.Compute/virtualMachines/exampleProtectedVm"
+            }
+          ],
+          "errors": [],
+          "validationErrors": {
+            "permission": [],
+            "resource": []
+          }
+        }
+      }
+    }
+  }
+}
