@@ -178,8 +178,8 @@ model Adapter {
   @doc("The adapter name, a DNS-1123 label of at most 31 characters, unique across all LoRA adapters and model deployments in the AI Manager namespace. If the name is already in use, the adapter fails. To use this LoRA adapter, set this name as the `model` in the inference request body.")
   name: string;
 
-  @doc("The reference from which the adapter is downloaded, e.g. `https://example.services.ai.azure.com/api/projects/proj-default/models/private-qwen/versions/1/credentials?api-version=2025-11-15-preview`. The adapter is downloaded using the managed identity in `credential.managedIdentity` of the `MicrosoftFoundry` ModelSource specified by `properties.modelSourceResourceId`. The user must grant this managed identity permission to download the adapter.")
-  sourceReference: string;
+  @doc("The adapter identifier, used together with the ModelSource specified by `properties.modelSourceResourceId` to download the adapter. The format depends on the ModelSource type. For `MicrosoftFoundry` sources this is `<adapter>/<version>`, e.g. `legal-adapter/1`, and the user must grant the managed identity in `credential.managedIdentity` of the ModelSource permission to download the adapter.")
+  sourceId: string;
 }
 
 @doc("The runtime status of a LoRA adapter, aggregated across the replicas of the deployment.")
