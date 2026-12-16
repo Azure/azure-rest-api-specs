@@ -322,19 +322,29 @@ export function dependencyCacheRoot(): string {
 function environmentStats(root: string) {
   let fileCount = 0;
   let totalBytes = 0;
+  const hash = crypto.createHash("sha256");
   const walk = (directory: string) => {
-    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-      if (entry.isSymbolicLink()) continue;
+    for (const entry of fs
+      .readdirSync(directory, { withFileTypes: true })
+      .sort((left, right) => left.name.localeCompare(right.name))) {
       const file = path.join(directory, entry.name);
-      if (entry.isDirectory()) walk(file);
-      else {
+      const relative = path.relative(root, file).replaceAll("\\", "/");
+      if (entry.isSymbolicLink()) {
+        hash.update(`link\0${relative}\0${fs.readlinkSync(file)}\0`);
+      } else if (entry.isDirectory()) {
+        hash.update(`directory\0${relative}\0`);
+        walk(file);
+      } else {
+        hash.update(`file\0${relative}\0`);
+        hash.update(fs.readFileSync(file));
+        hash.update("\0");
         fileCount++;
         totalBytes += fs.statSync(file).size;
       }
     }
   };
   walk(root);
-  return { fileCount, totalBytes };
+  return { fileCount, totalBytes, treeHash: hash.digest("hex") };
 }
 
 function verifyPnpmMetadata(environment: string) {
@@ -502,7 +512,9 @@ export async function ensureDependencies({
             !isRecord(record.inputHashes) ||
             !isRecord(record.stats) ||
             typeof record.stats.fileCount !== "number" ||
-            typeof record.stats.totalBytes !== "number"
+            typeof record.stats.totalBytes !== "number" ||
+            typeof record.stats.treeHash !== "string" ||
+            !/^[a-f0-9]{64}$/.test(record.stats.treeHash)
           )
             throw new Error("Invalid dependency environment manifest.");
           const environment = path.join(entry, record.generation);
@@ -522,11 +534,19 @@ export async function ensureDependencies({
           }
           if (manager.name === "npm") verifyImportedLock(environment, manager);
           preflightToolchain(environment, manager);
+          const stats = environmentStats(path.join(environment, "node_modules"));
+          if (
+            stats.fileCount !== record.stats.fileCount ||
+            stats.totalBytes !== record.stats.totalBytes ||
+            stats.treeHash !== record.stats.treeHash
+          ) {
+            throw new Error("Installed dependency tree changed.");
+          }
           lookupMs = Math.round(performance.now() - lookupStarted);
           return {
             environment,
             reused: true,
-            stats: { fileCount: record.stats.fileCount, totalBytes: record.stats.totalBytes },
+            stats,
           };
         } catch (error) {
           invalidatedReason = error instanceof Error ? error.message : String(error);

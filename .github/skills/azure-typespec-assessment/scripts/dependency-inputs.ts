@@ -21,6 +21,12 @@ const CONFIG_FILES = [
   "pnpmfile.mjs",
 ];
 
+function workspaceTargetName(name: string, specifier: string): string {
+  const value = specifier.slice("workspace:".length);
+  const alias = /^(@[^/]+\/[^@]+|[^@]+)@(?:\*|\^|~|[<>=]|\d)/.exec(value);
+  return alias?.[1] ?? name;
+}
+
 function relativePath(root: string, value: string): string {
   const relative = path.relative(root, path.resolve(root, value));
   if (
@@ -112,13 +118,16 @@ export function dependencyInputs(root: string): Map<string, Buffer> {
             path.resolve(root, path.dirname(file), specifier.slice(specifier.indexOf(":") + 1)),
           );
         } else if (specifier.startsWith("workspace:")) {
+          const targetName = workspaceTargetName(name, specifier);
           const candidates = [...files.keys()].filter((entry) => entry.endsWith("/package.json"));
           const dependency = candidates.find((candidate) => {
             const value: unknown = JSON.parse(files.get(candidate)!.toString("utf8"));
-            return isRecord(value) && value.name === name;
+            return isRecord(value) && value.name === targetName;
           });
           if (!dependency)
-            throw new Error(`Workspace dependency ${name} is unavailable in ${root}.`);
+            throw new Error(
+              `Workspace dependency ${name} (${targetName}) is unavailable in ${root}.`,
+            );
           visitPackage(path.dirname(path.join(root, dependency)));
         }
       }

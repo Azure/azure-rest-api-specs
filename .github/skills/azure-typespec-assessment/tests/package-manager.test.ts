@@ -178,6 +178,12 @@ const fakeInstall: NonNullable<Parameters<typeof ensureDependencies>[0]["runComm
   for (const [name, version] of Object.entries(manifest.devDependencies)) {
     write(cwd, path.join("node_modules", name, "package.json"), JSON.stringify({ name, version }));
   }
+  write(
+    cwd,
+    path.join("node_modules", "transitive-package", "package.json"),
+    JSON.stringify({ name: "transitive-package", version: "1.0.0" }),
+  );
+  write(cwd, path.join("node_modules", "transitive-package", "index.js"), "export {};\n");
   write(cwd, path.join("node_modules", ".modules.yaml"), "layoutVersion: 5\n");
 };
 
@@ -382,7 +388,7 @@ void test("an interrupted install is never published and a retry recovers", asyn
   assert.ok(diagnostics[0].includes("Recovering"));
 });
 
-void test.each(["ready", "metadata", "input", "package"] as const)(
+void test.each(["ready", "metadata", "input", "package", "transitive"] as const)(
   "rebuilds corrupt %s without breaking an existing environment link",
   async (corruption) => {
     const cache = fixture(),
@@ -398,12 +404,14 @@ void test.each(["ready", "metadata", "input", "package"] as const)(
       fs.writeFileSync(path.join(oldPath, ".modules.yaml"), "null\n");
     else if (corruption === "input")
       fs.writeFileSync(path.join(path.dirname(oldPath), "package.json"), "{}");
-    else fs.rmSync(path.join(oldPath, "@typespec", "compiler", "package.json"));
+    else if (corruption === "package")
+      fs.rmSync(path.join(oldPath, "@typespec", "compiler", "package.json"));
+    else fs.rmSync(path.join(oldPath, "transitive-package"), { recursive: true });
     const result = await ensureDependencies(options(next, cache));
     assert.equal(result.cacheState, "rebuilt");
     assert.notEqual(fs.realpathSync(path.join(next, "node_modules")), oldPath);
     assert.equal(fs.realpathSync(path.join(first, "node_modules")), oldPath);
-    if (corruption !== "package") preflightToolchain(first);
+    if (!["package", "transitive"].includes(corruption)) preflightToolchain(first);
   },
 );
 
@@ -432,6 +440,29 @@ void test("fingerprints and stages transitive local dependency code, not just pa
     "export const version = 2;",
   );
 });
+
+void test.each([
+  ["bar", "workspace:foo@*", "foo"],
+  ["bar", "workspace:foo@^", "foo"],
+  ["bar", "workspace:foo@~1.0.0", "foo"],
+  ["alias", "workspace:@scope/foo@*", "@scope/foo"],
+] as const)(
+  "fingerprints aliased workspace dependency %s -> %s",
+  (dependencyName, specifier, packageName) => {
+    const root = fixture();
+    lockedWorkspace(root);
+    const manifest = readJsonObject(path.join(root, "package.json"));
+    manifest.dependencies = { [dependencyName]: specifier };
+    write(root, "package.json", JSON.stringify(manifest));
+    write(root, "pnpm-workspace.yaml", "packages:\n  - libs/*\n");
+    const directory = packageName.startsWith("@scope/") ? "libs/scoped" : "libs/foo";
+    write(root, path.join(directory, "package.json"), JSON.stringify({ name: packageName }));
+    write(root, path.join(directory, "index.js"), "export const version = 1;\n");
+    const before = dependencyFingerprint(root);
+    write(root, path.join(directory, "index.js"), "export const version = 2;\n");
+    assert.notEqual(dependencyFingerprint(root), before);
+  },
+);
 
 void test("missing local packages fail explicitly instead of deleting dependency declarations", async () => {
   const root = fixture();
