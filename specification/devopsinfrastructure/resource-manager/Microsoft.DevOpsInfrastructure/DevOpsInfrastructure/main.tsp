@@ -550,10 +550,7 @@ interface Pools {
     LroHeaders = Azure.Core.Foundations.RetryAfterHeader
   >;
   @patch(#{ implicitOptionality: false })
-  update is ArmCustomPatchAsync<
-    Pool,
-    Azure.ResourceManager.Foundations.ResourceUpdateModel<Pool, PoolProperties>
-  >;
+  update is ArmCustomPatchAsync<Pool, PoolUpdate>;
   delete is ArmResourceDeleteWithoutOkAsync<Pool>;
   listByResourceGroup is ArmResourceListByParent<Pool>;
   listBySubscription is ArmListBySubscription<Pool>;
@@ -572,6 +569,28 @@ interface Pools {
     DeleteResourcesDetails,
     ArmDeletedResponse | ErrorResponse
   >;
+}
+
+/**
+ * The updatable properties of the Pool.
+ */
+model PoolUpdateProperties is Azure.ResourceManager.Foundations.ResourceUpdateModelProperties<
+  Pool,
+  PoolProperties
+>;
+
+/**
+ * The type used for update operations of the Pool.
+ */
+model PoolUpdate
+  is OptionalProperties<UpdateableProperties<OmitProperties<
+    Pool,
+    "Name" | "name" | "properties"
+  >>> {
+  /**
+   * The resource-specific properties for this resource.
+   */
+  properties?: PoolUpdateProperties;
 }
 
 @parentResource(Pool)
