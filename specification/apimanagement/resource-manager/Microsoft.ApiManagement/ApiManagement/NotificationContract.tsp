@@ -281,6 +281,7 @@ interface NotificationContracts {
   /**
    * Determine if the Notification Recipient User is subscribed to the notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published HEAD operation Microsoft.ApiManagement.NotificationContracts.checkEntityExists and its existing wire contract while ARM operation registration is migrated."
   @head
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/notifications/{notificationName}/recipientUsers/{userId}")
   checkEntityExists is NotificationRecipientUserOps.ActionSync<
@@ -333,6 +334,7 @@ interface NotificationContracts {
   /**
    * Determine if Notification Recipient Email subscribed to the notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published HEAD operation Microsoft.ApiManagement.NotificationContracts.notificationRecipientEmailCheckEntityExists and its existing wire contract while ARM operation registration is migrated."
   @head
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/notifications/{notificationName}/recipientEmails/{email}")
   notificationRecipientEmailCheckEntityExists is NotificationRecipientEmailOps.ActionSync<
@@ -472,6 +474,7 @@ interface WorkspaceNotification {
   /**
    * Determine if the Notification Recipient User is subscribed to the notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published HEAD operation Microsoft.ApiManagement.WorkspaceNotification.checkEntityExists and its existing wire contract while ARM operation registration is migrated."
   @head
   checkEntityExists(...WorkspaceNotificationRecipientUserParameters):
     | NoContentResponse
@@ -526,6 +529,7 @@ interface WorkspaceNotification {
   /**
    * Determine if Notification Recipient Email subscribed to the notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published HEAD operation Microsoft.ApiManagement.WorkspaceNotification.workspaceNotificationRecipientEmailCheckEntityExists and its existing wire contract while ARM operation registration is migrated."
   @head
   workspaceNotificationRecipientEmailCheckEntityExists(
     ...WorkspaceNotificationRecipientEmailParameters,

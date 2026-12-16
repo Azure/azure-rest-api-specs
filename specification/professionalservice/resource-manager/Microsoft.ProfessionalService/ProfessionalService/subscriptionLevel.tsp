@@ -61,6 +61,7 @@ interface ProfessionalServiceSubscriptionLevelGlobal {
   checkNameAvailability is checkGlobalNameAvailability;
 
   /** Validates a proposed Professional Service purchase within a resource group without creating the resource. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.ProfessionalService.ProfessionalServiceSubscriptionLevelGlobal.validatePurchase and its existing wire contract while ARM operation registration is migrated."
   @post
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ProfessionalService/validate")
   validatePurchase(
@@ -74,6 +75,7 @@ interface ProfessionalServiceSubscriptionLevelGlobal {
   ): ArmResponse<ResourceValidationResult> | ErrorResponse;
 
   /** Validates a proposed Professional Service purchase at subscription scope before a resource group is selected. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.ProfessionalService.ProfessionalServiceSubscriptionLevelGlobal.validatePurchaseBySubscription and its existing wire contract while ARM operation registration is migrated."
   @post
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.ProfessionalService/validate")
   validatePurchaseBySubscription(
@@ -92,6 +94,7 @@ interface ProfessionalServiceSubscriptionLevelGlobal {
 // state is tracked internally by subscription ID + operation ID, not by resource group.
 interface ProfessionalServiceOperationStatuses {
   /** Gets the status of a long-running Professional Service operation at the subscription scope. All async operations, including resource-group-scoped ones, poll through this endpoint. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.ProfessionalService.ProfessionalServiceOperationStatuses.getSubscriptionOperationStatus and its existing wire contract while ARM operation registration is migrated."
   @get
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.ProfessionalService/operationStatuses/{operationId}")
   getSubscriptionOperationStatus(

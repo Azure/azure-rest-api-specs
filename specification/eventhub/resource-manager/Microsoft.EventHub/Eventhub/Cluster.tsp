@@ -122,6 +122,7 @@ interface Clusters {
   /**
    * Replace all specified Event Hubs Cluster settings with those contained in the request body. Leaves the settings not specified in the request body unmodified.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PATCH operation Microsoft.EventHub.Clusters.patch and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@typespec/http/patch-implicit-optional" "PATCH operation properties are explicitly defined as required/optional matching the original OpenAPI specification."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "Existing long-running operation does not use the standard location header pattern as defined in the original OpenAPI specification."

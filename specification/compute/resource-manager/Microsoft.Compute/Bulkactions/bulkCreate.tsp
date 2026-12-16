@@ -222,6 +222,7 @@ interface BulkCreate {
     Response = ArmResponse<LocationBasedBulkCreate>
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Compute.BulkCreate.getAsyncOperationStatus and its existing wire contract while ARM operation registration is migrated."
   @doc("Get the status of an async operation of a BulkCreate.")
   @get
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/bulkCreate/asyncOperations/{asyncOperationId}")

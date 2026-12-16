@@ -58,6 +58,7 @@ interface AvailabilityStatuses {
   /**
    * Lists the current availability status for all the resources in the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.ResourceHealth.AvailabilityStatuses.listBySubscriptionId and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @list
   @get
@@ -84,6 +85,7 @@ interface AvailabilityStatuses {
   /**
    * Lists all historical availability transitions and impacting events for a single resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.ResourceHealth.AvailabilityStatuses.list and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @list
   @get
@@ -113,6 +115,7 @@ interface AvailabilityStatuses {
   /**
    * Lists the current availability status for all the resources in the resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.ResourceHealth.AvailabilityStatuses.listByResourceGroup and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @list
   @get
@@ -173,6 +176,7 @@ interface ChildAvailabilityStatuses {
   /**
    * Lists the historical availability statuses for a single child resource. Use the nextLink property in the response to get the next page of availability status
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.ResourceHealth.ChildAvailabilityStatuses.list and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @list
   @get

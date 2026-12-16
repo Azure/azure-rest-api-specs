@@ -19,6 +19,7 @@ interface OperationResultOperationGroup {
   /**
    * Get the result of a long running azure asynchronous operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Maps.OperationResultOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("AsyncOperations")
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Maps/locations/{location}/operationResults/{operationId}")
@@ -42,6 +43,7 @@ interface OperationStatusOperationGroup {
   /**
    * Get the status of a long running azure asynchronous operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Maps.OperationStatusOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   @tag("AsyncOperations")
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Maps/locations/{location}/operationStatuses/{operationId}")
   @get

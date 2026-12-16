@@ -256,6 +256,7 @@ interface ReaderEndpoints {
 )
 interface ReaderEndpointsList {
   /** Lists the reader endpoints for a primary server and database. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Sql.ReaderEndpointsList.listByDatabase and its existing wire contract while ARM operation registration is migrated."
   @get
   @autoRoute
   @list

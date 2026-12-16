@@ -145,6 +145,7 @@ interface RouteFilters {
   /**
    * Deletes the specified rule from a route filter.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.Network.RouteFilters.routeFilterRulesDelete and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("RouteFilterRules")
   @delete
@@ -183,6 +184,7 @@ interface RouteFilters {
   /**
    * Creates or updates a route in the specified route filter.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Network.RouteFilters.routeFilterRulesCreateOrUpdate and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("RouteFilterRules")

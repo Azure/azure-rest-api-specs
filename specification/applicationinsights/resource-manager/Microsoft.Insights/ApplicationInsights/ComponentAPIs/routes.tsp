@@ -18,6 +18,7 @@ interface AnnotationsOperationGroup {
   /**
    * Gets the list of annotations for a component for given time range
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation ComponentAPIs.AnnotationsOperationGroup.list and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published annotations operation uses AnnotationError."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/Annotations")
   @get
@@ -50,6 +51,7 @@ interface AnnotationsOperationGroup {
    * Create an Annotation of an Application Insights component.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: creating annotations uses the existing Annotations collection PUT path."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation ComponentAPIs.AnnotationsOperationGroup.create and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published annotations operation uses AnnotationError."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/Annotations")
   @put
@@ -78,6 +80,7 @@ interface AnnotationsOperationGroup {
   /**
    * Delete an Annotation of an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation ComponentAPIs.AnnotationsOperationGroup.delete and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published annotations operation does not define an error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/Annotations/{annotationId}")
   @delete
@@ -102,6 +105,7 @@ interface AnnotationsOperationGroup {
   /**
    * Get the annotation for given id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation ComponentAPIs.AnnotationsOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published annotations operation uses AnnotationError."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/Annotations/{annotationId}")
   @get
@@ -130,6 +134,7 @@ interface APIKeysOperationGroup {
   /**
    * Gets a list of API keys of an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation ComponentAPIs.APIKeysOperationGroup.list and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published API keys operation does not define an error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/ApiKeys")
   @get
@@ -149,6 +154,7 @@ interface APIKeysOperationGroup {
   /**
    * Create an API Key of an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation ComponentAPIs.APIKeysOperationGroup.create and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published API keys operation does not define an error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/ApiKeys")
   @post
@@ -170,6 +176,7 @@ interface APIKeysOperationGroup {
   /**
    * Delete an API Key of an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation ComponentAPIs.APIKeysOperationGroup.delete and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published API keys operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/APIKeys/{keyId}")
@@ -195,6 +202,7 @@ interface APIKeysOperationGroup {
   /**
    * Get the API Key for this key id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation ComponentAPIs.APIKeysOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published API keys operation does not define an error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/APIKeys/{keyId}")
   @get
@@ -269,6 +277,7 @@ interface ExportConfigurationsOperationGroup {
   /**
    * Delete a Continuous Export configuration of an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation ComponentAPIs.ExportConfigurationsOperationGroup.delete and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published Continuous Export operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/exportconfiguration/{exportId}")
@@ -294,6 +303,7 @@ interface ExportConfigurationsOperationGroup {
   /**
    * Get the Continuous Export configuration for this export id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation ComponentAPIs.ExportConfigurationsOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published Continuous Export operation does not define an error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/exportconfiguration/{exportId}")
   @get
@@ -318,6 +328,7 @@ interface ExportConfigurationsOperationGroup {
   /**
    * Update the Continuous Export configuration for this export id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation ComponentAPIs.ExportConfigurationsOperationGroup.update and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published Continuous Export operation does not define an error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/exportconfiguration/{exportId}")
   @put
@@ -373,6 +384,7 @@ interface ComponentCurrentBillingFeaturesOperationGroup {
    * Update current billing features for an Application Insights component.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: billing features use the existing currentbillingfeatures PUT path."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation ComponentAPIs.ComponentCurrentBillingFeaturesOperationGroup.update and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published billing features operation does not define an error response."
   @autoRoute
   @put
@@ -470,6 +482,7 @@ interface ProactiveDetectionConfigurationsOperationGroup {
   /**
    * Gets a list of ProactiveDetection configurations of an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation ComponentAPIs.ProactiveDetectionConfigurationsOperationGroup.list and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published Proactive Detection operation does not define an error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/ProactiveDetectionConfigs")
   @get
@@ -493,6 +506,7 @@ interface ProactiveDetectionConfigurationsOperationGroup {
   /**
    * Get the ProactiveDetection configuration for this configuration id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation ComponentAPIs.ProactiveDetectionConfigurationsOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published Proactive Detection operation does not define an error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/ProactiveDetectionConfigs/{ConfigurationId}")
   @get
@@ -520,6 +534,7 @@ interface ProactiveDetectionConfigurationsOperationGroup {
   /**
    * Update the ProactiveDetection configuration for this configuration id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation ComponentAPIs.ProactiveDetectionConfigurationsOperationGroup.update and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published Proactive Detection operation does not define an error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/ProactiveDetectionConfigs/{ConfigurationId}")
   @put
@@ -557,6 +572,7 @@ interface WorkItemConfigurationsOperationGroup {
   /**
    * Gets the list work item configurations that exist for the application
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation ComponentAPIs.WorkItemConfigurationsOperationGroup.list and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published work item configurations operation uses WorkItemConfigurationError."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/WorkItemConfigs")
   @get
@@ -576,6 +592,7 @@ interface WorkItemConfigurationsOperationGroup {
   /**
    * Create a work item configuration for an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation ComponentAPIs.WorkItemConfigurationsOperationGroup.create and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published work item configurations operation does not define an error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/WorkItemConfigs")
   @post
@@ -598,6 +615,7 @@ interface WorkItemConfigurationsOperationGroup {
   /**
    * Gets default work item configurations that exist for the application
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation ComponentAPIs.WorkItemConfigurationsOperationGroup.getDefault and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published work item configurations operation does not define an error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/DefaultWorkItemConfig")
   @get
@@ -615,6 +633,7 @@ interface WorkItemConfigurationsOperationGroup {
   /**
    * Delete a work item configuration of an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation ComponentAPIs.WorkItemConfigurationsOperationGroup.delete and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published work item configurations operation does not define an error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/WorkItemConfigs/{workItemConfigId}")
   @delete
@@ -639,6 +658,7 @@ interface WorkItemConfigurationsOperationGroup {
   /**
    * Gets specified work item configuration for an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation ComponentAPIs.WorkItemConfigurationsOperationGroup.getItem and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published work item configurations operation does not define an error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/WorkItemConfigs/{workItemConfigId}")
   @get
@@ -663,6 +683,7 @@ interface WorkItemConfigurationsOperationGroup {
   /**
    * Update a work item configuration for an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PATCH operation ComponentAPIs.WorkItemConfigurationsOperationGroup.updateItem and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published work item configurations operation does not define an error response."
   #suppress "@typespec/http/deprecated-implicit-optionality" "Legacy implicit optionality - DO NOT COPY"
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/WorkItemConfigs/{workItemConfigId}")

@@ -37,6 +37,7 @@ interface NotebookWorkspaces {
   /**
    * Creates the notebook workspace for a Cosmos DB account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.DocumentDB.NotebookWorkspaces.createOrUpdate and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("NotebookWorkspacesResource")
   @put

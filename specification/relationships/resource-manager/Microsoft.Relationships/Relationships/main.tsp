@@ -370,6 +370,7 @@ interface ContainsRelationships {
     }
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Relationships.ContainsRelationships.listByResourceGroup and its existing wire contract while ARM operation registration is migrated."
   @doc("List ContainsRelationship resources by resource group")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relationships/contains")
   @get

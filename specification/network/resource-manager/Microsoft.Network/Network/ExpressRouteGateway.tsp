@@ -162,6 +162,7 @@ interface ExpressRouteGateways {
   /**
    * Creates a connection between an ExpressRoute gateway and an ExpressRoute circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Network.ExpressRouteGateways.expressRouteConnectionsCreateOrUpdate and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ExpressRouteConnections")
@@ -199,6 +200,7 @@ interface ExpressRouteGateways {
   /**
    * Deletes a connection to a ExpressRoute circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.Network.ExpressRouteGateways.expressRouteConnectionsDelete and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteConnections")
   @delete

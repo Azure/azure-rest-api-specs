@@ -66,6 +66,7 @@ interface PolicyDefinitionVersionsOperationGroup {
   /**
    * This operation lists all the built-in policy definition versions for all built-in policy definitions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.Authorization.PolicyDefinitionVersionsOperationGroup.listAllBuiltins and its existing wire contract while ARM operation registration is migrated."
   @summary("Lists all built-in policy definition versions.")
   @post
   @segment("listPolicyDefinitionVersions")
@@ -74,6 +75,7 @@ interface PolicyDefinitionVersionsOperationGroup {
   /**
    * This operation lists all the policy definition versions for all policy definitions at the management group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.Authorization.PolicyDefinitionVersionsOperationGroup.listAllAtManagementGroup and its existing wire contract while ARM operation registration is migrated."
   @summary("Lists all policy definition versions at management group scope.")
   @post
   @segment("listPolicyDefinitionVersions")
@@ -82,6 +84,7 @@ interface PolicyDefinitionVersionsOperationGroup {
   /**
    * This operation lists all the policy definition versions for all policy definitions within a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.Authorization.PolicyDefinitionVersionsOperationGroup.listAll and its existing wire contract while ARM operation registration is migrated."
   @summary("Lists all policy definition versions within a subscription.")
   @post
   @segment("listPolicyDefinitionVersions")
@@ -93,6 +96,7 @@ interface PolicySetDefinitionVersionsOperationGroup {
   /**
    * This operation lists all the built-in policy set definition versions for all built-in policy set definitions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.Authorization.PolicySetDefinitionVersionsOperationGroup.listAllBuiltins and its existing wire contract while ARM operation registration is migrated."
   @summary("Lists all built-in policy set definition versions.")
   @post
   @segment("listPolicySetDefinitionVersions")
@@ -101,6 +105,7 @@ interface PolicySetDefinitionVersionsOperationGroup {
   /**
    * This operation lists all the policy set definition versions for all policy set definitions at the management group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.Authorization.PolicySetDefinitionVersionsOperationGroup.listAllAtManagementGroup and its existing wire contract while ARM operation registration is migrated."
   @summary("Lists all policy set definition versions at management group scope.")
   @post
   @segment("listPolicySetDefinitionVersions")
@@ -109,6 +114,7 @@ interface PolicySetDefinitionVersionsOperationGroup {
   /**
    * This operation lists all the policy set definition versions for all policy set definitions within a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.Authorization.PolicySetDefinitionVersionsOperationGroup.listAll and its existing wire contract while ARM operation registration is migrated."
   @summary("Lists all policy set definition versions within a subscription.")
   @post
   @segment("listPolicySetDefinitionVersions")

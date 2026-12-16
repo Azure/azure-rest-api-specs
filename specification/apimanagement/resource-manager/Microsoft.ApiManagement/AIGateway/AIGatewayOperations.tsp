@@ -118,7 +118,9 @@ interface AiGatewayPrivateEndpointConnections {
 @added(Versions.v2026_11_01)
 @armResourceOperations
 interface AiGatewayPrivateLinkResources {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.ApiManagement.AiGatewayPrivateLinkResources.get and its existing wire contract while ARM operation registration is migrated."
   get is AiGatewayPrivateLinkOps.Read<AiGatewayResource>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.ApiManagement.AiGatewayPrivateLinkResources.listByAiGateway and its existing wire contract while ARM operation registration is migrated."
   listByAiGateway is AiGatewayPrivateLinkOps.ListByParent<AiGatewayResource>;
 }
 
@@ -298,6 +300,7 @@ interface AiGatewayApiKeyResources {
 @added(Versions.v2026_11_01)
 interface AiGatewayWorkspaceModelOperations {
   /** Lists models from every model provider in an AI Gateway workspace. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.ApiManagement.AiGatewayWorkspaceModelOperations.listByWorkspace and its existing wire contract while ARM operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/aigateways/{aiGatewayName}/workspaces/{workspaceName}/models")
   @get
   @list

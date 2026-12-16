@@ -334,6 +334,7 @@ interface LoadBalancersOperationGroup {
   /**
    * Swaps VIPs between two load balancers.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.Network.LoadBalancersOperationGroup.swapPublicIpAddresses and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("LoadBalancers")
   @post

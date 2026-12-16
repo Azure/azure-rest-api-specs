@@ -26,6 +26,7 @@ model Environment is ProxyResource<EnvironmentProperties> {
 interface Environments {
   @doc("Returns details of the environment.")
   get is ArmResourceRead<Environment>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published HEAD operation Microsoft.ApiCenter.Environments.head and its existing wire contract while ARM operation registration is migrated."
   @doc("Checks if specified environment exists.")
   @head
   head(

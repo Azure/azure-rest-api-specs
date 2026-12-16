@@ -83,6 +83,7 @@ interface OperationResults {
   /**
    * Get the operation result for a long running operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.DBforMySQL.OperationResults.get and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Get the operation result for a long running operation.")
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.DBforMySQL/locations/{locationName}/operationResults/{operationId}")
@@ -100,6 +101,7 @@ interface OperationProgress {
   /**
    * Get the operation result for a long running operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.DBforMySQL.OperationProgress.get and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Get the operation result for a long running operation.")
   @operationId("OperationProgress_Get")

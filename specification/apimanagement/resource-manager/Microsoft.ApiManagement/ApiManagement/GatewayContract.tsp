@@ -294,6 +294,7 @@ interface GatewayContracts {
   /**
    * Checks that API entity specified by identifier is associated with the Gateway entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published HEAD operation Microsoft.ApiManagement.GatewayContracts.gatewayApiGetEntityTag and its existing wire contract while ARM operation registration is migrated."
   @head
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/gateways/{gatewayId}/apis/{apiId}")
   gatewayApiGetEntityTag is GatewayApiOps.ActionSync<

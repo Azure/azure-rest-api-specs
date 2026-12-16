@@ -60,6 +60,7 @@ alias NeuroShieldOperationStatusParameters = {
 @armResourceOperations
 interface NeuroShieldOperationStatuses {
   /** Gets the status of an asynchronous NeuroShield operation. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation NeuroShield.Management.NeuroShieldOperationStatuses.get and its existing wire contract while ARM operation registration is migrated."
   @autoRoute
   @get
   get is ArmReadOperation<

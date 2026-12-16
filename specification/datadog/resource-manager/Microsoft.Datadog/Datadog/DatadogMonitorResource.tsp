@@ -52,6 +52,7 @@ interface DatadogMonitorResources {
   /**
    * Update a monitor resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PATCH operation Microsoft.Datadog.DatadogMonitorResources.update and its existing wire contract while ARM operation registration is migrated."
   @summary("Update a monitor resource.")
   @patch(#{ implicitOptionality: false })
   update is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<

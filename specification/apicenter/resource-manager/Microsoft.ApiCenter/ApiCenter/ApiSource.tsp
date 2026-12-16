@@ -30,6 +30,7 @@ model ApiSource is ProxyResource<ApiSourceProperties> {
 interface ApiSources {
   @doc("Returns details of the API source.")
   get is ArmResourceRead<ApiSource>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published HEAD operation Microsoft.ApiCenter.ApiSources.head and its existing wire contract while ARM operation registration is migrated."
   @doc("Checks if specified API source exists.")
   @head
   head(

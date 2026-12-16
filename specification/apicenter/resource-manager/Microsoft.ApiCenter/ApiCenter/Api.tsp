@@ -26,6 +26,7 @@ model Api is ProxyResource<ApiProperties> {
 interface Apis {
   @doc("Returns details of the API.")
   get is ArmResourceRead<Api>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published HEAD operation Microsoft.ApiCenter.Apis.head and its existing wire contract while ARM operation registration is migrated."
   @doc("Checks if specified API exists.")
   @head
   head(...ResourceInstanceParameters<Api, Foundations.BaseParameters<Api>>):

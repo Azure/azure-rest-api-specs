@@ -386,6 +386,7 @@ interface NetworkWatchers {
   /**
    * Create and start a packet capture on the specified VM.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Network.NetworkWatchers.create and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("PacketCaptures")
@@ -421,6 +422,7 @@ interface NetworkWatchers {
   /**
    * Deletes the specified packet capture session.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.Network.NetworkWatchers.packetCapturesDelete and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("PacketCaptures")
   @delete
@@ -493,6 +495,7 @@ interface NetworkWatchers {
   /**
    * Creates or updates a connection analyzer in the specified network watcher.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.Network.NetworkWatchers.connectionAnalyzersCreate and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @added(Versions.v2025_09_01)
   @tag("ConnectionAnalyzers")
@@ -531,6 +534,7 @@ interface NetworkWatchers {
   /**
    * Deletes the specified connection analyzer.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published DELETE operation Microsoft.Network.NetworkWatchers.connectionAnalyzersDelete and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @added(Versions.v2025_09_01)
   @tag("ConnectionAnalyzers")
@@ -547,6 +551,7 @@ interface NetworkWatchers {
   /**
    * Updates the tags of the specified connection analyzer.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PATCH operation Microsoft.Network.NetworkWatchers.connectionAnalyzersUpdateTags and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @added(Versions.v2025_09_01)
   @tag("ConnectionAnalyzers")
@@ -562,6 +567,7 @@ interface NetworkWatchers {
   /**
    * Lists all connection analyzers in the specified network watcher.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.Network.NetworkWatchers.connectionAnalyzersList and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @added(Versions.v2025_09_01)
   @tag("ConnectionAnalyzers")

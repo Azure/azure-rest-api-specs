@@ -130,6 +130,7 @@ interface ComponentPurgeStatusOperationGroup {
   /**
    * Get status for an ongoing purge operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Components.ComponentPurgeStatusOperationGroup.getPurgeStatus and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published component operation uses ErrorResponseComponents."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/operations/{purgeId}")
   @get

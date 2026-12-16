@@ -31,6 +31,7 @@ interface SkusOperationGroup {
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Non-standard resource operation."
 interface OperationStatusesOperationGroup {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published GET operation Microsoft.DevCenter.OperationStatusesOperationGroup.get and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "This is a valid response per operation status contract."
   @doc("Gets the current status of an async operation.")
   @summary("Get Operation Status")

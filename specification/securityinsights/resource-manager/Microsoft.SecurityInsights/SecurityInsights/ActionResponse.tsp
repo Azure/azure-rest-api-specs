@@ -47,6 +47,7 @@ interface ActionResponses {
    * Creates or updates the action of alert rule.
    */
   // Customized resource creation, since request body isn't the resource itself
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PUT operation Microsoft.SecurityInsights.ActionResponses.createOrUpdate and its existing wire contract while ARM operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @put

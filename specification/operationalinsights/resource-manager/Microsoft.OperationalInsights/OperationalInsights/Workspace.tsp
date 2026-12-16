@@ -316,6 +316,7 @@ interface Workspaces {
   /**
    * Gets the schema for a given workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published POST operation Microsoft.OperationalInsights.Workspaces.schemaGet and its existing wire contract while ARM operation registration is migrated."
   @tag("Workspaces")
   @post
   @autoRoute

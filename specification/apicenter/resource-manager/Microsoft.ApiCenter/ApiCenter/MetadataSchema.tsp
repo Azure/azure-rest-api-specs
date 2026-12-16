@@ -26,6 +26,7 @@ model MetadataSchema is ProxyResource<MetadataSchemaProperties> {
 interface MetadataSchemas {
   @doc("Returns details of the metadata schema.")
   get is ArmResourceRead<MetadataSchema>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published HEAD operation Microsoft.ApiCenter.MetadataSchemas.head and its existing wire contract while ARM operation registration is migrated."
   @doc("Checks if specified metadata schema exists.")
   @head
   head(

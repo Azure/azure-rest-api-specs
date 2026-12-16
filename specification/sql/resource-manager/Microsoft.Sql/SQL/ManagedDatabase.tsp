@@ -272,6 +272,7 @@ interface ManagedDatabases {
   /**
    * Update sensitivity labels of a given database using an operations batch.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PATCH operation Microsoft.Sql.ManagedDatabases.managedDatabaseSensitivityLabelsUpdate and its existing wire contract while ARM operation registration is migrated."
   #suppress "@typespec/http/patch-implicit-optional" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -324,6 +325,7 @@ interface ManagedDatabases {
   /**
    * Update recommended sensitivity labels states of a given database using an operations batch.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserve the published PATCH operation Microsoft.Sql.ManagedDatabases.managedDatabaseRecommendedSensitivityLabelsUpdate and its existing wire contract while ARM operation registration is migrated."
   #suppress "@typespec/http/patch-implicit-optional" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
