@@ -944,7 +944,7 @@ model QuotaProperties {
   properties?: unknown;
 
   /**
-   * Optional comment that explains the reason for the quota request. Returned in the response to the quota request.
+   * Optional reason for the quota request. Returned in the quota update response and the quota request details, but not when reading current quota limits. Don't include personal or confidential information.
    */
   @added(Versions.v2026_12_01_preview)
   comment?: string;
@@ -1045,7 +1045,7 @@ model SubRequest {
   limit?: LimitJsonObject;
 
   /**
-   * Comment submitted with the quota request.
+   * Reason submitted with the quota request. Don't include personal or confidential information.
    */
   @added(Versions.v2026_12_01_preview)
   comment?: string;
