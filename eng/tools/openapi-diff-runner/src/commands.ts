@@ -5,7 +5,7 @@
 
 import { BREAKING_CHANGES_CHECK_TYPES } from "@azure-tools/specs-shared/breaking-change";
 import { SWAGGER_SUPPRESSION_TOOLS } from "@azure-tools/specs-shared/swagger-suppressions";
-import { getSuppressionsForTools } from "@azure-tools/suppressions";
+import { getSuppressionsForTools, isWholeToolSuppression } from "@azure-tools/suppressions";
 import { existsSync } from "node:fs";
 import * as path from "node:path";
 import {
@@ -297,9 +297,7 @@ async function isSwaggerSuppressed(
     [tool, SWAGGER_SUPPRESSION_TOOLS.all],
     absoluteSwaggerPath,
   );
-  const isSuppressed = suppressions.some(
-    (suppression) => !suppression.rules?.length && !suppression.subRules?.length,
-  );
+  const isSuppressed = suppressions.some(isWholeToolSuppression);
 
   if (isSuppressed) {
     logMessage(`Skipping suppressed Swagger file: ${displayPath}`);

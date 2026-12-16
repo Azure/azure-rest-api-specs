@@ -81,14 +81,29 @@ that installation because the coordinator is always the first command.
 Separate invocation retries, dependency setup, compilation, analyzer work,
 Agent/tool waits, and finalization when reporting elapsed time. The preparation
 manifest's `totalMs` includes dependency setup, not just compiler work.
-Preparation detects npm or pnpm from `package.json` and the repository
-lockfile. npm retains the shared cached `node_modules` path; pnpm requires an
-exact `packageManager` version, installs once per sparse worktree with a frozen
-lockfile, and reuses a shared content-addressed store. Both modes disable
-lifecycle scripts and verify required TypeSpec package versions against the
-selected revision's lockfile. The dependency fingerprint includes package
-metadata, lockfile and workspace configuration, platform, and architecture.
-Do not skip compatibility checks or reuse a mismatched toolchain for speed.
+Preparation always installs with pnpm and a frozen lockfile, with lifecycle
+scripts and pnpm hooks disabled. Historical npm lockfiles are imported using
+the host workspace's exact pnpm version; native pnpm revisions retain their own
+package manager version. Conversion rejects package versions outside the
+original lockfile and verifies required toolchain versions before installation.
+It does not promise identical npm and pnpm peer layouts or artifact output.
+Cold/warm compilation must be compared before declaring regression parity.
+
+Dependency identities include Node/platform/libc, exact pnpm version, install
+profile, configuration/environment hashes, workspace manifests, patches, and
+the complete local-package source closure. All non-specification files remain
+available in non-cone sparse worktrees; only requested specification roots are
+populated. Local dependencies are never dropped to make installation succeed.
+
+Prepared environments live in an OS user cache (overridable with `--cache-dir`
+or `AZSDK_ASSESSMENT_CACHE_DIR`). Matching worktrees attach directory links to
+one environment, without copying its node_modules. A per-identity lock
+serializes installation; completed environments are published through an atomic
+ready marker. Installs use permanent generation paths because renaming pnpm
+trees breaks Windows junctions. Invalid/incomplete entries are diagnosed and
+rebuilt in a new generation without deleting environments used by other runs.
+Dead same-host process locks can be recovered; unknown/live owners time out
+with a diagnostic. Retention is manual and cleanup requires stopping consumers.
 
 ## End-to-end flow
 
@@ -189,6 +204,14 @@ run when a hunk has no compatibility impact. Inference runs only for hunks
 whose deterministic coverage status is `unknown`; the Agent records the compact
 decision and the materializer writes `inference.json`.
 
+A source hunk mapped to a declaration or operation is not automatically
+`no-impact` merely because no known REST or downstream candidate rule matched.
+Unless it is deterministically documentation-only, contract-neutral supporting
+source, or an explicitly represented artifact-only change, it remains
+`unknown` and is sent to inference with its complete referenced evidence. This
+prevents the candidate rule catalog from acting as an accidental compatibility
+whitelist.
+
 ## 1. Preparation manifest
 
 File: `preparation-manifest.json`
@@ -211,23 +234,29 @@ File: `preparation-manifest.json`
     }
   },
   "sparseCheckout": {
-    "mode": "cone",
+    "mode": "non-cone",
     "roots": ["specification/<service>"],
     "verified": true
   },
   "dependencySetup": {
     "baseline": {
-      "manager": "npm|pnpm",
-      "managerVersion": "11.8.0|null",
-      "lockFile": "package-lock.json|pnpm-lock.yaml",
+      "manager": "pnpm",
+      "managerVersion": "11.8.0",
+      "lockFile": "pnpm-lock.yaml",
+      "sourceLockFile": "pnpm-lock.yaml",
+      "installMode": "native-pnpm",
+      "cacheState": "miss",
       "fingerprint": "<sha256>",
       "reused": false,
       "durationMs": 1000
     },
     "target": {
-      "manager": "npm|pnpm",
-      "managerVersion": "11.8.0|null",
-      "lockFile": "package-lock.json|pnpm-lock.yaml",
+      "manager": "pnpm",
+      "managerVersion": "11.8.0",
+      "lockFile": "pnpm-lock.yaml",
+      "sourceLockFile": "pnpm-lock.yaml",
+      "installMode": "native-pnpm",
+      "cacheState": "hit",
       "fingerprint": "<sha256>",
       "reused": true,
       "durationMs": 100
@@ -339,7 +368,7 @@ Preparation rules:
    package as a checkout-only support root. Artifact roles may both use the
    current worktree.
 5. Apply dirty overlays only to the temporary current worktree.
-6. Detect and prepare the locked npm or pnpm toolchain for each worktree.
+6. Prepare each revision's locked toolchain using the shared pnpm installer.
 7. Select one source revision and API version for each artifact-comparison
    role.
 8. Compile AutoRest and TCGC with the same source revision and API version for
@@ -348,20 +377,24 @@ Preparation rules:
 
 Dependency setup rules:
 
-1. Select npm when `package-lock.json` is the sole lockfile and no package
-   manager is declared. An exact npm declaration may also select it.
-2. Select pnpm only when `packageManager` declares an exact pnpm version and
-   `pnpm-lock.yaml` is present. Reject missing, ambiguous, or unsupported
-   package-manager inputs.
-3. Run npm with `npm ci`; cache the resulting `node_modules` by dependency
-   fingerprint and junction it into matching sparse worktrees.
-4. Run the declared pnpm version through `npx`, with `--frozen-lockfile`,
-   `--ignore-scripts`, and a shared store. Install separately in each sparse
-   worktree so workspace links resolve in that revision.
-5. Preflight the required TypeSpec packages against the applicable npm or pnpm
-   lockfile before compilation. Multi-document pnpm lockfiles are supported.
-6. On Windows, invoke npm, pnpm, and TypeSpec JavaScript CLIs directly through
-   Node rather than passing `.cmd` arguments through a shell.
+1. Detect the revision's source lockfile. Native pnpm requires an exact
+   `packageManager`; legacy npm v2/v3 package locks are conversion inputs only,
+   never an instruction to run npm ci. Reject ambiguous/unsupported inputs.
+2. Snapshot install configuration, workspace manifests, and local dependency
+   sources before hashing and staging. Preserve local `file:`/`workspace:`
+   dependencies, including their transitive source dependencies.
+3. Under the identity lock, validate the ready marker, snapshotted inputs,
+   installed pnpm lock hash/metadata, and required package versions.
+4. On a miss, stage a new immutable generation. Legacy revisions run pnpm import
+   first; reject changed toolchain versions and newly resolved package versions.
+   Install with `--frozen-lockfile --ignore-scripts --ignore-pnpmfile --prod=false`
+   and a shared store, then preflight before atomically publishing the marker.
+5. Link worktree node_modules to that generation. Never replace a different
+   existing node_modules, silently use stale packages, or borrow head versions.
+6. Use pinned pnpm through npx for cold population and direct Node invocation
+   of its JavaScript CLI on Windows. Warm hits launch no package manager.
+7. Record dependency lookup/import/install/link times and reused logical file
+   counts/bytes separately from compiler evidence and artifact compilation.
 
 API-version policy:
 
@@ -370,7 +403,13 @@ API-version policy:
 2. When current source adds an API version:
    - baseline artifact: current source projected to the previous latest stable
      version;
-   - if no previous stable exists, use the previous latest preview;
+   - if no previous stable exists, use base's latest preview. For a preview-only
+     service, it must strictly precede the target (never the target itself, a
+     later preview, or another version first added by this PR);
+   - project both versions from head. If the selected previous version is not
+     declared in head, record baseline `availability: "unavailable-in-head"`
+     with the planned version and head commit, and compile only the target.
+     Never substitute the comparison-base revision or an older surviving version;
    - target artifact: current source projected to the newest added version.
 3. When an existing API version is modified:
    - baseline artifact: merge-base source projected to the affected version;
@@ -380,6 +419,35 @@ API-version policy:
    - target artifact: current unversioned source.
 5. AutoRest and TCGC always use the same source revision and API version within
    each comparison role.
+6. Existing-preview modifications still compare base and head at the same
+   version. New projects retain an absent baseline and target-only compilation;
+   failed discovery or compilation is a blocker, not evidence of no prior
+   contract and not a trigger for target-only execution.
+7. An existing project's explicitly unavailable head baseline reuses the
+   new-project target-only artifact path without becoming a new project:
+   preserve `classification: existing`, `mode: new-api-version`, discovered
+   versions, and both planned selections. Semantic intents use the real
+   base-to-head source diff and target artifacts; absent before facts do not
+   imply historical absence, additions, or unchanged contracts. Azure Guidelines
+   follows assessed intents, and Documentation Completeness uses independent
+   compiler evidence. Target compiler failures remain genuine scoped blockers.
+8. REST/downstream generate no candidates or inference for an unavailable head
+   baseline. Affected hunks are explicitly blocked, never no-impact. With no
+   comparable project, both dimensions and REST/downstream-only safety are
+   `not-assessed` / `unknown` / `blocked`. Mixed-project findings survive with
+   partial coverage; shared hunks retain available candidates but cannot infer
+   missing compatibility. Other dimensions are not blocked by this absence.
+
+The manifest, normalized AutoRest/TCGC facts, final `artifactComparisons`, and
+report appendix preserve the exact selected version and source commit for each
+role. Preview-only services undergo normal REST/downstream comparison; the lack
+of a stable version is not a compatibility exemption.
+An unavailable head baseline is shown in both compatibility summary cards and
+detailed sections as the muted sentence
+`Not assessed: the baseline API version is not available in head.`
+There is no zero-findings or pass presentation for a wholly unavailable scope.
+Mixed reports retain their real findings and show project-scoped availability
+notes. Other unknown/blocked cases retain the ordinary report layout.
 
 For PR 44988, both artifact roles use the head source:
 
@@ -1005,25 +1073,6 @@ Dimension output:
       "kind": "basic|paging|lro|lropaging"
     }
   },
-  "rootCauses": [
-    {
-      "id": "downstream-root-cause-<hash>",
-      "kind": "method-return-propagation|type-contract-propagation|enum-union-propagation|unresolved",
-      "directCandidateIds": ["downstream-<hash>"],
-      "propagatedCandidateIds": ["downstream-<hash>"],
-      "methodFactIds": ["sdk-fact-<hash>"],
-      "typeFactIds": ["sdk-fact-<hash>"],
-      "referenceEvidence": [
-        {
-          "fromFactId": "sdk-fact-<hash>",
-          "toFactId": "sdk-fact-<hash>",
-          "kind": "parameter|response|property|lro-result|paging-item",
-          "memberName": "segment",
-          "location": "request-path|request-query|request-header|request-body|response-header|response-body"
-        }
-      ]
-    }
-  ],
   "candidates": [
     {
       "id": "downstream-<hash>",
@@ -1192,6 +1241,45 @@ changed-type, and mapped-method counts remain distinct.
 The bounded judgment procedure and candidate-specific compatibility rules are
 defined in [Downstream SDK Breaking Cases](../references/downstream-breaking-cases.md)
 and [Downstream Candidate Rules](../references/downstream-candidate-rules.md).
+
+### Finding-specific TypeSpec source review
+
+New runs use `pipelineVersion: 2`: compatibility judgment and display-source
+completion execute as two sequential steps inside the single AI stage. Step 2a
+judgment decisions use `schemaVersion: 2` and omit source reviews. Immediately
+when `materialize-assessment-results.ts` freezes `assessment-judgment.json`, it
+either records `not-applicable` `source-association.json` (zero confirmed
+REST/downstream breakings) or writes `agent-workspace/source-association-input.json`
+for confirmed REST/downstream findings only. Rejected candidates do not receive
+source tasks. In Step 2b (same AI turn), the agent writes one selection per
+confirmed contract item to `agent-workspace/source-association-decisions.json`
+(`rationale` optional for `keep`) and runs
+`materialize-assessment-results.ts --work <work> --source-association` to cover
+all accepted finding IDs without rewriting frozen judgment. See the
+[Stage 2 workflow](../references/workflow/compliance-and-materialization.md).
+
+The source stage can:
+
+- keep the deterministic proposal unchanged;
+- refine an existing proposal to a clearer complete minimal declaration set;
+- associate declarations when deterministic mapping did not find one;
+- leave an approved finding explicitly unresolved.
+
+Historical single-phase inputs retain their original per-candidate
+`sourceReviews` contract, including `not-applicable` for rejected candidates.
+
+The complete minimal set contains the declarations needed to understand the
+breaking change and its immediate TypeSpec context. It must not be a lone
+contextless changed line, but it must also exclude unrelated declarations from
+the same file or shared diff hunk.
+
+The Agent selects only declaration IDs; it never authors source text. The
+materializer validates candidate coverage and allowed declaration ownership,
+then resolves IDs against the canonical source index. Assembly preserves the
+full canonical finding `sources` for audit and stores the reviewed projection
+separately as `displaySources`. Rendering prefers `displaySources` and clips
+shared hunks to the selected declaration ranges. An unresolved outcome remains
+visible in the report instead of silently falling back to broad source.
 
 ### Semantic and finding relationships
 
@@ -1670,7 +1758,6 @@ File: `model-input.json`
     }
   ],
   "restCandidates": [],
-  "downstreamRootCauses": [],
   "downstreamCandidates": [],
   "complianceSearchRequests": [
     {
@@ -1704,7 +1791,6 @@ File: `model-input.json`
       "facts": 0,
       "semanticReviewUnits": 0,
       "restCandidates": 0,
-      "downstreamRootCauses": 0,
       "downstreamCandidates": 0,
       "complianceSearchRequests": 0
     },
@@ -2037,22 +2123,8 @@ File: `assessment.json`
         {
           "id": "sdk-type-impact-<hash>",
           "type": "Microsoft.Chaos.ScenarioRun",
-          "locations": ["response-body"],
-          "rootCauseIds": ["downstream-root-cause-<hash>"],
           "findingIds": ["downstream-<hash>"],
-          "affectedMethodCount": 2,
-          "affectedMethods": [
-            {
-              "symbol": "Microsoft.Chaos.ScenarioConfigurations.execute",
-              "referenceFactIds": ["sdk-fact-<hash>"]
-            },
-            {
-              "symbol": "Microsoft.Chaos.ScenarioRuns.cancel",
-              "referenceFactIds": ["sdk-fact-<hash>"]
-            }
-          ],
-          "relatedSemanticIntents": ["semantic-<hash>"],
-          "unresolvedRelationshipReason": null
+          "relatedSemanticIntents": ["semantic-<hash>"]
         }
       ],
       "rejectedCandidateCount": 0,
@@ -2231,7 +2303,8 @@ HTML renders changed parameters and method deltas from this structured data;
 the presentation contract is defined in [HTML requirements](#11-html-requirements).
 Method cards are collapsed by default and contain SDK method identity, a
 `Contract area | Before | After` table, a highlighted breaking rationale, and
-related Semantic intent links. They do not show HTTP method, route, REST
+finding-specific relevant TypeSpec source followed by related Semantic intent
+links. They do not show HTTP method, route, REST
 operation identity, or REST findings. Render only changed parameter and method
 rows: additions/removals use `not present` on the missing side, modifications
 show projected before/after signatures, reordering uses one-based positions,
@@ -2320,11 +2393,12 @@ The separate REST/downstream safety contract never changes.
 
 ### REST contract cards
 
-REST breaking findings use the same visual hierarchy as downstream SDK type
-cards. The renderer groups confirmed REST findings by stable wire-contract
-identity, such as a model, enum, request parameter type, or response header
-type. One contract produces one default-collapsed card and retains every
-deterministically affected REST operation.
+REST breaking findings use the same visual hierarchy as downstream SDK cards.
+The renderer separates direct operation changes from model/type changes.
+Operation cards are grouped by normalized REST operation. Model/type cards are
+grouped by stable wire-contract identity, such as a model, enum, request
+parameter type, or response header type, so one shared model change is not
+repeated for every unchanged consumer.
 
 Presentation rules:
 
@@ -2353,9 +2427,10 @@ Presentation rules:
    details element that is collapsed by default. Its summary shows the
    distinct operation count; expanded rows show operation ID, selected API
    version, HTTP method, and path.
-10. The footer contains only human-readable links to related Semantic intents.
-    Do not repeat Changed TypeSpec source links in the REST card; complete
-    source evidence remains in the Semantic intent and appendix.
+10. After the rationale, show one collapsed **Relevant TypeSpec source**
+    disclosure derived only from finding-specific source hunks. Trim unrelated
+    context while preserving changed lines and directly associated decorators.
+    Complete canonical source evidence remains in JSON.
 11. A REST finding without a proven contract identity remains visible as a
     default-collapsed `Unmapped REST contract change` card. Do not infer a
     contract from source-file coincidence.
@@ -2399,6 +2474,23 @@ method/path, concise mapping reason, REST before/after delta or explicit
 unchanged statement, and downstream outcome. It is deterministic supporting
 evidence, not a separate Semantic or Azure Guidelines assessment, and it does not
 repeat TypeSpec code.
+
+### Downstream method and type rendering
+
+Downstream presentation has two independent groups:
+
+- **Method changes** contains only direct normalized SDK method contract
+  changes.
+- **Model and type changes** contains each changed SDK model, enum, union,
+  client, or other public type once, with affected methods listed beneath the
+  type rather than repeated as full method cards.
+
+Every card follows the same order: changed-only Before/After rows, concise
+breaking rationale, collapsed finding-specific **Relevant TypeSpec source**,
+then relationship details. Raw numeric TCGC `usage` remains available, and the
+deterministic normalized facts also expose decoded flag names plus explicit
+input/output booleans. Unknown usage bits remain visible and are never silently
+discarded.
 
 ### Shared contract rows
 
@@ -2609,7 +2701,7 @@ Never label a head-source artifact as a base-commit artifact.
 | Azure Guidelines retrieval       | `references/agentic-search.md`, `references/reference-document-links.md`                                        |
 | Source-only documentation checks | `references/document-quality.md`, `scripts/document-quality-input.ts`, `scripts/document-quality-assessment.ts` |
 | Output contract                  | `references/output-contract.md`, `scripts/*.schema.json`                                                        |
-| Skill dependency bootstrap       | `scripts/skill-dependencies.ts`, `scripts/npm-command.ts`                                                       |
+| Skill dependency bootstrap       | `scripts/skill-dependencies.ts`, `scripts/pnpm-command.ts`, `scripts/dependency-lock.ts`                        |
 | Deterministic preparation        | `scripts/prepare-assessment.ts`, `scripts/package-manager.ts`, `scripts/run-assessment-analysis.ts`             |
 | Dimension analyzers              | `scripts/analyze-*.ts`                                                                                          |
 | Assembly and validation          | `scripts/assemble-assessment.ts`, `scripts/validate-assessment.ts`                                              |

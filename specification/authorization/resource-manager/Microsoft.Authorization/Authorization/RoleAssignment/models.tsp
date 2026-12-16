@@ -19,6 +19,7 @@ model RoleAssignmentProperties {
   /**
    * The role assignment scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only scope; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   scope?: string;
 

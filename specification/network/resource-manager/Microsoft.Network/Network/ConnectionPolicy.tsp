@@ -39,11 +39,13 @@ interface ConnectionPolicies {
   /**
    * Retrieves the details of a ConnectionPolicy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<ConnectionPolicy, Error = CloudError>;
 
   /**
    * Creates a ConnectionPolicy if it doesn't exist else updates the existing one.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     ConnectionPolicy,
     Error = CloudError
@@ -52,6 +54,7 @@ interface ConnectionPolicies {
   /**
    * Deletes a ConnectionPolicy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteWithoutOkAsync<
     ConnectionPolicy,
     Error = CloudError
@@ -60,6 +63,7 @@ interface ConnectionPolicies {
   /**
    * Retrieves the details of all ConnectionPolicies.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     ConnectionPolicy,
     Response = ArmResponse<ListConnectionPoliciesResult>,

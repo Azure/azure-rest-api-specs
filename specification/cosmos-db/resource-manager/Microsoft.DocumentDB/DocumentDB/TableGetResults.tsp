@@ -40,7 +40,7 @@ model TableGetResults
   identity?: ManagedServiceIdentity;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface TableGetResultsOperationGroup {
   /**
    * Gets the Tables under an existing Azure Cosmos DB database account with the provided name.
@@ -81,6 +81,7 @@ interface TableGetResultsOperationGroup {
   /**
    * Retrieves continuous backup information for a table.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   retrieveContinuousBackupInformation is ArmResourceActionAsync<
     TableGetResults,
     ContinuousBackupRestoreLocation,

@@ -46,3 +46,8 @@ suppressions:
         - "Type of parameter authType of interface ConnectionPropertiesV2 is changed from \"PAT\" | \"ManagedIdentity\" | \"UsernamePassword\" | \"None\" | \"SAS\" | \"AccountKey\" | \"ServicePrincipal\" | \"AccessKey\" | \"ApiKey\" | \"CustomKeys\" | \"OAuth2\" | \"AAD\" to ConnectionAuthType"
         - "Interface RaiPolicyProperties no longer has parameter customTopics"
         - "Type alias \"ConnectionPropertiesV2Union\" has been changed"
+  azure-sdk-for-java:
+    - package: azure-resourcemanager-cognitiveservices
+      breaking-changes:
+        - "`models.RaiPolicies`: `delete(java.lang.String,java.lang.String,java.lang.String,com.azure.core.util.Context)` was removed"
+        - "`models.RaiPolicies`: `deleteByIdWithResponse(java.lang.String,com.azure.core.util.Context)` was removed"

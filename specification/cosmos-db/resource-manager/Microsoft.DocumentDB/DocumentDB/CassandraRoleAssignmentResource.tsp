@@ -27,7 +27,7 @@ model CassandraRoleAssignmentResource
   >;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface CassandraRoleAssignmentResources {
   /**
    * Retrieves the properties of an existing Azure Cosmos DB Cassandra Role Assignment with the given Id.

@@ -42,11 +42,13 @@ interface HubIpConfigurations {
   /**
    * Retrieves the details of a Virtual Hub Ip configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<HubIpConfiguration, Error = CloudError>;
 
   /**
    * Creates a VirtualHubIpConfiguration resource if it doesn't exist else updates the existing VirtualHubIpConfiguration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     HubIpConfiguration,
     Error = CloudError
@@ -55,6 +57,7 @@ interface HubIpConfigurations {
   /**
    * Deletes a VirtualHubIpConfiguration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     HubIpConfiguration,
@@ -68,6 +71,7 @@ interface HubIpConfigurations {
   /**
    * Retrieves the details of all VirtualHubIpConfigurations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     HubIpConfiguration,
     Response = ArmResponse<ListVirtualHubIpConfigurationResults>,

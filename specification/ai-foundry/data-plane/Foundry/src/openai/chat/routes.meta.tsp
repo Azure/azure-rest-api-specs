@@ -13,90 +13,33 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.ChatGenerated.listChatCompletions,
   "x-oaiMeta",
   #{
-    name: "List Chat Completions",
     group: "chat",
     path: "list",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/chat/completions \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/chat/completions \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json"
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          page = client.chat.completions.list()
-          page = page.data[0]
-          print(page.id)
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          // Automatically fetches more pages as needed.
-          for await (const chatCompletion of client.chat.completions.list()) {
-            console.log(chatCompletion.id);
-          }
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
+              base_url=endpoint,
+              api_key=token_provider
           )
           
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	page, err := client.Chat.Completions.List(context.TODO(), openai.ChatCompletionListParams{})
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", page)
-          }
+          completions = client.chat.completions.list()
+          print(completions)
           
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.chat.completions.ChatCompletionListPage;
-          import com.openai.models.chat.completions.ChatCompletionListParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  ChatCompletionListPage page = client.chat().completions().list();
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          page = openai.chat.completions.list
-          
-          puts(page)
           """,
       },
       response: """
@@ -106,7 +49,7 @@ namespace Azure.AI.Projects;
             {
               "object": "chat.completion",
               "id": "chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2",
-              "model": "gpt-5.4",
+              "model": "gpt-6-astra",
               "created": 1738960610,
               "request_id": "req_ded8ab984ec4bf840f37566c1011c417",
               "tool_choice": null,
@@ -163,7 +106,6 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Chat.createChatCompletion,
   "x-oaiMeta",
   #{
-    name: "Create chat completion",
     group: "chat",
     path: "create",
     examples: #[
@@ -171,11 +113,14 @@ namespace Azure.AI.Projects;
         title: "Default",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/chat/completions \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/chat/completions \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
-                "model": "VAR_chat_model_id",
+                "model": "gpt-6-astra",
                 "messages": [
                   {
                     "role": "developer",
@@ -190,30 +135,45 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for completion in client.chat.completions.create(
-                messages=[{
-                    "content": "string",
-                    "role": "developer",
-                }],
-                model="gpt-5.4",
-            ):
-              print(completion)
+            
+            completion = client.chat.completions.create(
+              model="gpt-6-astra",
+              messages=[
+                {"role": "developer", "content": "You are a helpful assistant."},
+                {"role": "user", "content": "Hello!"}
+              ]
+            )
+            
+            print(completion.choices[0].message)
+            
             """,
           javascript: """
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             async function main() {
               const completion = await openai.chat.completions.create({
                 messages: [{ role: "developer", content: "You are a helpful assistant." }],
-                model: "VAR_chat_model_id",
+                model: "gpt-6-astra",
                 store: true,
               });
             
@@ -228,11 +188,26 @@ namespace Azure.AI.Projects;
             using System.Collections.Generic;
             
             using OpenAI.Chat;
+            using Azure.Identity;
+            using OpenAI;
+            using System.ClientModel.Primitives;
+            
+            #pragma warning disable OPENAI001
+            
+            const string deploymentName = "<deployment-name>";
+            const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            
+            BearerTokenPolicy tokenPolicy = new(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
             
             ChatClient client = new(
-                model: "gpt-5.4",
-                apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-            );
+                model: deploymentName,
+                authenticationPolicy: tokenPolicy,
+                options: new OpenAIClientOptions()
+                {
+                    Endpoint = new Uri($"{endpoint}"),
+                });
             
             List<ChatMessage> messages =
             [
@@ -245,93 +220,13 @@ namespace Azure.AI.Projects;
             Console.WriteLine(completion.Content[0].Text);
             
             """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const chatCompletion = await client.chat.completions.create({
-              messages: [{ content: 'string', role: 'developer' }],
-              model: 'gpt-5.4',
-            });
-            
-            console.log(chatCompletion);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            	"github.com/openai/openai-go/shared"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	chatCompletion, err := client.Chat.Completions.New(context.TODO(), openai.ChatCompletionNewParams{
-            		Messages: []openai.ChatCompletionMessageParamUnion{{
-            			OfDeveloper: &openai.ChatCompletionDeveloperMessageParam{
-            				Content: openai.ChatCompletionDeveloperMessageParamContentUnion{
-            					OfString: openai.String("string"),
-            				},
-            			},
-            		}},
-            		Model: shared.ChatModelGPT5_4,
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", chatCompletion)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.ChatModel;
-            import com.openai.models.chat.completions.ChatCompletion;
-            import com.openai.models.chat.completions.ChatCompletionCreateParams;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
-                        .addDeveloperMessage("string")
-                        .model(ChatModel.GPT_5_4)
-                        .build();
-                    ChatCompletion chatCompletion = client.chat().completions().create(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            chat_completion = openai.chat.completions.create(messages: [{content: "string", role: :developer}], model: :"gpt-5.4")
-            
-            puts(chat_completion)
-            """,
         },
         response: """
           {
             "id": "chatcmpl-B9MBs8CjcvOU2jLn4n570S5qMJKcT",
             "object": "chat.completion",
             "created": 1741569952,
-            "model": "gpt-5.4",
+            "model": "gpt-6-astra",
             "choices": [
               {
                 "index": 0,
@@ -369,11 +264,14 @@ namespace Azure.AI.Projects;
         title: "Image input",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/chat/completions \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/chat/completions \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
-                "model": "gpt-5.4",
+                "model": "gpt-6-astra",
                 "messages": [
                   {
                     "role": "user",
@@ -396,29 +294,56 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for completion in client.chat.completions.create(
-                messages=[{
-                    "content": "string",
-                    "role": "developer",
-                }],
-                model="gpt-5.4",
-            ):
-              print(completion)
+            
+            response = client.chat.completions.create(
+                model="gpt-6-astra",
+                messages=[
+                    {
+                        "role": "user",
+                        "content": [
+                            {"type": "text", "text": "What's in this image?"},
+                            {
+                                "type": "image_url",
+                                "image_url": {
+                                    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Gfp-wisconsin-madison-the-nature-boardwalk.jpg/2560px-Gfp-wisconsin-madison-the-nature-boardwalk.jpg",
+                                }
+                            },
+                        ],
+                    }
+                ],
+                max_tokens=300,
+            )
+            
+            print(response.choices[0])
+            
             """,
           javascript: """
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             async function main() {
               const response = await openai.chat.completions.create({
-                model: "gpt-5.4",
+                model: "gpt-6-astra",
                 messages: [
                   {
                     role: "user",
@@ -444,11 +369,26 @@ namespace Azure.AI.Projects;
             using System.Collections.Generic;
             
             using OpenAI.Chat;
+            using Azure.Identity;
+            using OpenAI;
+            using System.ClientModel.Primitives;
+            
+            #pragma warning disable OPENAI001
+            
+            const string deploymentName = "<deployment-name>";
+            const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            
+            BearerTokenPolicy tokenPolicy = new(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
             
             ChatClient client = new(
-                model: "gpt-5.4",
-                apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-            );
+                model: deploymentName,
+                authenticationPolicy: tokenPolicy,
+                options: new OpenAIClientOptions()
+                {
+                    Endpoint = new Uri($"{endpoint}"),
+                });
             
             List<ChatMessage> messages =
             [
@@ -464,93 +404,13 @@ namespace Azure.AI.Projects;
             Console.WriteLine(completion.Content[0].Text);
             
             """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const chatCompletion = await client.chat.completions.create({
-              messages: [{ content: 'string', role: 'developer' }],
-              model: 'gpt-5.4',
-            });
-            
-            console.log(chatCompletion);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            	"github.com/openai/openai-go/shared"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	chatCompletion, err := client.Chat.Completions.New(context.TODO(), openai.ChatCompletionNewParams{
-            		Messages: []openai.ChatCompletionMessageParamUnion{{
-            			OfDeveloper: &openai.ChatCompletionDeveloperMessageParam{
-            				Content: openai.ChatCompletionDeveloperMessageParamContentUnion{
-            					OfString: openai.String("string"),
-            				},
-            			},
-            		}},
-            		Model: shared.ChatModelGPT5_4,
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", chatCompletion)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.ChatModel;
-            import com.openai.models.chat.completions.ChatCompletion;
-            import com.openai.models.chat.completions.ChatCompletionCreateParams;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
-                        .addDeveloperMessage("string")
-                        .model(ChatModel.GPT_5_4)
-                        .build();
-                    ChatCompletion chatCompletion = client.chat().completions().create(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            chat_completion = openai.chat.completions.create(messages: [{content: "string", role: :developer}], model: :"gpt-5.4")
-            
-            puts(chat_completion)
-            """,
         },
         response: """
           {
             "id": "chatcmpl-B9MHDbslfkBeAs8l4bebGdFOJ6PeG",
             "object": "chat.completion",
             "created": 1741570283,
-            "model": "gpt-5.4",
+            "model": "gpt-6-astra",
             "choices": [
               {
                 "index": 0,
@@ -588,11 +448,14 @@ namespace Azure.AI.Projects;
         title: "Streaming",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/chat/completions \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/chat/completions \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
-                "model": "VAR_chat_model_id",
+                "model": "gpt-6-astra",
                 "messages": [
                   {
                     "role": "developer",
@@ -608,29 +471,46 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for completion in client.chat.completions.create(
-                messages=[{
-                    "content": "string",
-                    "role": "developer",
-                }],
-                model="gpt-5.4",
-            ):
-              print(completion)
+            
+            completion = client.chat.completions.create(
+              model="gpt-6-astra",
+              messages=[
+                {"role": "developer", "content": "You are a helpful assistant."},
+                {"role": "user", "content": "Hello!"}
+              ],
+              stream=True
+            )
+            
+            for chunk in completion:
+              print(chunk.choices[0].delta)
+            
             """,
           javascript: """
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             async function main() {
               const completion = await openai.chat.completions.create({
-                model: "VAR_chat_model_id",
+                model: "gpt-6-astra",
                 messages: [
                   {"role": "developer", "content": "You are a helpful assistant."},
                   {"role": "user", "content": "Hello!"}
@@ -653,11 +533,26 @@ namespace Azure.AI.Projects;
             using System.Threading.Tasks;
             
             using OpenAI.Chat;
+            using Azure.Identity;
+            using OpenAI;
+            using System.ClientModel.Primitives;
+            
+            #pragma warning disable OPENAI001
+            
+            const string deploymentName = "<deployment-name>";
+            const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            
+            BearerTokenPolicy tokenPolicy = new(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
             
             ChatClient client = new(
-                model: "gpt-5.4",
-                apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-            );
+                model: deploymentName,
+                authenticationPolicy: tokenPolicy,
+                options: new OpenAIClientOptions()
+                {
+                    Endpoint = new Uri($"{endpoint}"),
+                });
             
             List<ChatMessage> messages =
             [
@@ -676,95 +571,18 @@ namespace Azure.AI.Projects;
             }
             
             """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const chatCompletion = await client.chat.completions.create({
-              messages: [{ content: 'string', role: 'developer' }],
-              model: 'gpt-5.4',
-            });
-            
-            console.log(chatCompletion);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            	"github.com/openai/openai-go/shared"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	chatCompletion, err := client.Chat.Completions.New(context.TODO(), openai.ChatCompletionNewParams{
-            		Messages: []openai.ChatCompletionMessageParamUnion{{
-            			OfDeveloper: &openai.ChatCompletionDeveloperMessageParam{
-            				Content: openai.ChatCompletionDeveloperMessageParamContentUnion{
-            					OfString: openai.String("string"),
-            				},
-            			},
-            		}},
-            		Model: shared.ChatModelGPT5_4,
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", chatCompletion)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.ChatModel;
-            import com.openai.models.chat.completions.ChatCompletion;
-            import com.openai.models.chat.completions.ChatCompletionCreateParams;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
-                        .addDeveloperMessage("string")
-                        .model(ChatModel.GPT_5_4)
-                        .build();
-                    ChatCompletion chatCompletion = client.chat().completions().create(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            chat_completion = openai.chat.completions.create(messages: [{content: "string", role: :developer}], model: :"gpt-5.4")
-            
-            puts(chat_completion)
-            """,
         },
         response: """
-          {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1694268190,"model":"gpt-4o-mini", "system_fingerprint": "fp_44709d6fcb", "choices":[{"index":0,"delta":{"role":"assistant","content":""},"logprobs":null,"finish_reason":null}]}
+          data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1694268190,"model":"gpt-6-astra", "system_fingerprint": "fp_44709d6fcb", "choices":[{"index":0,"delta":{"role":"assistant","content":""},"logprobs":null,"finish_reason":null}]}
           
-          {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1694268190,"model":"gpt-4o-mini", "system_fingerprint": "fp_44709d6fcb", "choices":[{"index":0,"delta":{"content":"Hello"},"logprobs":null,"finish_reason":null}]}
+          data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1694268190,"model":"gpt-6-astra", "system_fingerprint": "fp_44709d6fcb", "choices":[{"index":0,"delta":{"content":"Hello"},"logprobs":null,"finish_reason":null}]}
           
-          ....
+          : Intermediate chat completion chunks omitted.
           
-          {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1694268190,"model":"gpt-4o-mini", "system_fingerprint": "fp_44709d6fcb", "choices":[{"index":0,"delta":{},"logprobs":null,"finish_reason":"stop"}]}
+          data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1694268190,"model":"gpt-6-astra", "system_fingerprint": "fp_44709d6fcb", "choices":[{"index":0,"delta":{},"logprobs":null,"finish_reason":"stop"}]}
+          
+          data: [DONE]
+          
           
           """,
       },
@@ -772,11 +590,14 @@ namespace Azure.AI.Projects;
         title: "Functions",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/chat/completions \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/chat/completions \\
             -H "Content-Type: application/json" \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -d '{
-              "model": "gpt-5.4",
+              "model": "gpt-6-astra",
               "messages": [
                 {
                   "role": "user",
@@ -811,25 +632,60 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for completion in client.chat.completions.create(
-                messages=[{
-                    "content": "string",
-                    "role": "developer",
-                }],
-                model="gpt-5.4",
-            ):
-              print(completion)
+            
+            tools = [
+              {
+                "type": "function",
+                "function": {
+                  "name": "get_current_weather",
+                  "description": "Get the current weather in a given location",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "location": {
+                        "type": "string",
+                        "description": "The city and state, e.g. San Francisco, CA",
+                      },
+                      "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]},
+                    },
+                    "required": ["location"],
+                  },
+                }
+              }
+            ]
+            messages = [{"role": "user", "content": "What's the weather like in Boston today?"}]
+            completion = client.chat.completions.create(
+              model="gpt-6-astra",
+              messages=messages,
+              tools=tools,
+              tool_choice="auto"
+            )
+            
+            print(completion)
+            
             """,
           javascript: """
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             async function main() {
               const messages = [{"role": "user", "content": "What's the weather like in Boston today?"}];
@@ -855,7 +711,7 @@ namespace Azure.AI.Projects;
               ];
             
               const response = await openai.chat.completions.create({
-                model: "gpt-5.4",
+                model: "gpt-6-astra",
                 messages: messages,
                 tools: tools,
                 tool_choice: "auto",
@@ -872,11 +728,26 @@ namespace Azure.AI.Projects;
             using System.Collections.Generic;
             
             using OpenAI.Chat;
+            using Azure.Identity;
+            using OpenAI;
+            using System.ClientModel.Primitives;
+            
+            #pragma warning disable OPENAI001
+            
+            const string deploymentName = "<deployment-name>";
+            const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            
+            BearerTokenPolicy tokenPolicy = new(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
             
             ChatClient client = new(
-                model: "gpt-5.4",
-                apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-            );
+                model: deploymentName,
+                authenticationPolicy: tokenPolicy,
+                options: new OpenAIClientOptions()
+                {
+                    Endpoint = new Uri($"{endpoint}"),
+                });
             
             ChatTool getCurrentWeatherTool = ChatTool.CreateFunctionTool(
                 functionName: "get_current_weather",
@@ -916,93 +787,13 @@ namespace Azure.AI.Projects;
             ChatCompletion completion = client.CompleteChat(messages, options);
             
             """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const chatCompletion = await client.chat.completions.create({
-              messages: [{ content: 'string', role: 'developer' }],
-              model: 'gpt-5.4',
-            });
-            
-            console.log(chatCompletion);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            	"github.com/openai/openai-go/shared"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	chatCompletion, err := client.Chat.Completions.New(context.TODO(), openai.ChatCompletionNewParams{
-            		Messages: []openai.ChatCompletionMessageParamUnion{{
-            			OfDeveloper: &openai.ChatCompletionDeveloperMessageParam{
-            				Content: openai.ChatCompletionDeveloperMessageParamContentUnion{
-            					OfString: openai.String("string"),
-            				},
-            			},
-            		}},
-            		Model: shared.ChatModelGPT5_4,
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", chatCompletion)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.ChatModel;
-            import com.openai.models.chat.completions.ChatCompletion;
-            import com.openai.models.chat.completions.ChatCompletionCreateParams;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
-                        .addDeveloperMessage("string")
-                        .model(ChatModel.GPT_5_4)
-                        .build();
-                    ChatCompletion chatCompletion = client.chat().completions().create(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            chat_completion = openai.chat.completions.create(messages: [{content: "string", role: :developer}], model: :"gpt-5.4")
-            
-            puts(chat_completion)
-            """,
         },
         response: """
           {
             "id": "chatcmpl-abc123",
             "object": "chat.completion",
             "created": 1699896916,
-            "model": "gpt-4o-mini",
+            "model": "gpt-6-astra",
             "choices": [
               {
                 "index": 0,
@@ -1044,47 +835,70 @@ namespace Azure.AI.Projects;
         title: "Logprobs",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/chat/completions \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/chat/completions \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
-                "model": "VAR_chat_model_id",
+                "model": "gpt-6-sol",
                 "messages": [
                   {
                     "role": "user",
                     "content": "Hello!"
                   }
                 ],
+                "reasoning_effort": "none",
                 "logprobs": true,
                 "top_logprobs": 2
               }'
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for completion in client.chat.completions.create(
-                messages=[{
-                    "content": "string",
-                    "role": "developer",
-                }],
-                model="gpt-5.4",
-            ):
-              print(completion)
+            
+            completion = client.chat.completions.create(
+              model="gpt-6-sol",
+              messages=[
+                {"role": "user", "content": "Hello!"}
+              ],
+              reasoning_effort="none",
+              logprobs=True,
+              top_logprobs=2
+            )
+            
+            print(completion.choices[0].message)
+            print(completion.choices[0].logprobs)
+            
             """,
           javascript: """
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             async function main() {
               const completion = await openai.chat.completions.create({
                 messages: [{ role: "user", content: "Hello!" }],
-                model: "VAR_chat_model_id",
+                model: "gpt-6-sol",
+                reasoning_effort: "none",
                 logprobs: true,
                 top_logprobs: 2,
               });
@@ -1100,11 +914,26 @@ namespace Azure.AI.Projects;
             using System.Collections.Generic;
             
             using OpenAI.Chat;
+            using Azure.Identity;
+            using OpenAI;
+            using System.ClientModel.Primitives;
+            
+            #pragma warning disable OPENAI001
+            
+            const string deploymentName = "<deployment-name>";
+            const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            
+            BearerTokenPolicy tokenPolicy = new(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
             
             ChatClient client = new(
-                model: "gpt-5.4",
-                apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-            );
+                model: deploymentName,
+                authenticationPolicy: tokenPolicy,
+                options: new OpenAIClientOptions()
+                {
+                    Endpoint = new Uri($"{endpoint}"),
+                });
             
             List<ChatMessage> messages =
             [
@@ -1113,6 +942,7 @@ namespace Azure.AI.Projects;
             
             ChatCompletionOptions options = new()
             {
+                ReasoningEffortLevel = ChatReasoningEffortLevel.None,
                 IncludeLogProbabilities = true,
                 TopLogProbabilityCount = 2
             };
@@ -1122,93 +952,13 @@ namespace Azure.AI.Projects;
             Console.WriteLine(completion.Content[0].Text);
             
             """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const chatCompletion = await client.chat.completions.create({
-              messages: [{ content: 'string', role: 'developer' }],
-              model: 'gpt-5.4',
-            });
-            
-            console.log(chatCompletion);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            	"github.com/openai/openai-go/shared"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	chatCompletion, err := client.Chat.Completions.New(context.TODO(), openai.ChatCompletionNewParams{
-            		Messages: []openai.ChatCompletionMessageParamUnion{{
-            			OfDeveloper: &openai.ChatCompletionDeveloperMessageParam{
-            				Content: openai.ChatCompletionDeveloperMessageParamContentUnion{
-            					OfString: openai.String("string"),
-            				},
-            			},
-            		}},
-            		Model: shared.ChatModelGPT5_4,
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", chatCompletion)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.ChatModel;
-            import com.openai.models.chat.completions.ChatCompletion;
-            import com.openai.models.chat.completions.ChatCompletionCreateParams;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
-                        .addDeveloperMessage("string")
-                        .model(ChatModel.GPT_5_4)
-                        .build();
-                    ChatCompletion chatCompletion = client.chat().completions().create(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            chat_completion = openai.chat.completions.create(messages: [{content: "string", role: :developer}], model: :"gpt-5.4")
-            
-            puts(chat_completion)
-            """,
         },
         response: """
           {
             "id": "chatcmpl-123",
             "object": "chat.completion",
             "created": 1702685778,
-            "model": "gpt-4o-mini",
+            "model": "gpt-6-sol",
             "choices": [
               {
                 "index": 0,
@@ -1377,7 +1127,8 @@ namespace Azure.AI.Projects;
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "refusal": null
                 },
                 "finish_reason": "stop"
               }
@@ -1391,8 +1142,7 @@ namespace Azure.AI.Projects;
                 "accepted_prediction_tokens": 0,
                 "rejected_prediction_tokens": 0
               }
-            },
-            "system_fingerprint": null
+            }
           }
           
           """,
@@ -1405,89 +1155,34 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.ChatGenerated.deleteChatCompletion,
   "x-oaiMeta",
   #{
-    name: "Delete chat completion",
     group: "chat",
     examples: #{
       request: #{
         curl: """
-          curl -X DELETE https://api.openai.com/v1/chat/completions/chat_abc123 \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl -X DELETE https://<foundry-resource>.services.ai.azure.com/openai/v1/chat/completions/chat_abc123 \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json"
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          chat_completion_deleted = client.chat.completions.delete(
-              "completion_id",
-          )
-          print(chat_completion_deleted.id)
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const chatCompletionDeleted = await client.chat.completions.delete('completion_id');
-          
-          console.log(chatCompletionDeleted.id);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
+              base_url=endpoint,
+              api_key=token_provider
           )
           
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	chatCompletionDeleted, err := client.Chat.Completions.Delete(context.TODO(), "completion_id")
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", chatCompletionDeleted.ID)
-          }
+          completions = client.chat.completions.list()
+          first_id = completions[0].id
+          delete_response = client.chat.completions.delete(completion_id=first_id)
+          print(delete_response)
           
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.chat.completions.ChatCompletionDeleteParams;
-          import com.openai.models.chat.completions.ChatCompletionDeleted;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  ChatCompletionDeleted chatCompletionDeleted = client.chat().completions().delete("completion_id");
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          chat_completion_deleted = openai.chat.completions.delete("completion_id")
-          
-          puts(chat_completion_deleted)
           """,
       },
       response: """
@@ -1506,96 +1201,41 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.ChatGenerated.getChatCompletion,
   "x-oaiMeta",
   #{
-    name: "Get chat completion",
     group: "chat",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/chat/completions/chatcmpl-abc123 \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/chat/completions/chatcmpl-abc123 \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json"
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          chat_completion = client.chat.completions.retrieve(
-              "completion_id",
-          )
-          print(chat_completion.id)
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const chatCompletion = await client.chat.completions.retrieve('completion_id');
-          
-          console.log(chatCompletion.id);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
+              base_url=endpoint,
+              api_key=token_provider
           )
           
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	chatCompletion, err := client.Chat.Completions.Get(context.TODO(), "completion_id")
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", chatCompletion.ID)
-          }
+          completions = client.chat.completions.list()
+          first_id = completions[0].id
+          first_completion = client.chat.completions.retrieve(completion_id=first_id)
+          print(first_completion)
           
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.chat.completions.ChatCompletion;
-          import com.openai.models.chat.completions.ChatCompletionRetrieveParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  ChatCompletion chatCompletion = client.chat().completions().retrieve("completion_id");
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          chat_completion = openai.chat.completions.retrieve("completion_id")
-          
-          puts(chat_completion)
           """,
       },
       response: """
         {
           "object": "chat.completion",
           "id": "chatcmpl-abc123",
-          "model": "gpt-4o-2024-08-06",
+          "model": "gpt-6-astra",
           "created": 1738960610,
           "request_id": "req_ded8ab984ec4bf840f37566c1011c417",
           "tool_choice": null,
@@ -1641,118 +1281,42 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.ChatGenerated.updateChatCompletion,
   "x-oaiMeta",
   #{
-    name: "Update chat completion",
     group: "chat",
     examples: #{
       request: #{
         curl: """
-          curl -X POST https://api.openai.com/v1/chat/completions/chat_abc123 \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl -X POST https://<foundry-resource>.services.ai.azure.com/openai/v1/chat/completions/chat_abc123 \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json" \\
             -d '{"metadata": {"foo": "bar"}}'
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          chat_completion = client.chat.completions.update(
-              completion_id="completion_id",
-              metadata={
-                  "foo": "string"
-              },
-          )
-          print(chat_completion.id)
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const chatCompletion = await client.chat.completions.update('completion_id', {
-            metadata: { foo: 'string' },
-          });
-          
-          console.log(chatCompletion.id);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          	"github.com/openai/openai-go/shared"
+              base_url=endpoint,
+              api_key=token_provider
           )
           
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	chatCompletion, err := client.Chat.Completions.Update(
-          		context.TODO(),
-          		"completion_id",
-          		openai.ChatCompletionUpdateParams{
-          			Metadata: shared.Metadata{
-          				"foo": "string",
-          			},
-          		},
-          	)
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", chatCompletion.ID)
-          }
+          completions = client.chat.completions.list()
+          first_id = completions[0].id
+          updated_completion = client.chat.completions.update(completion_id=first_id, request_body={"metadata": {"foo": "bar"}})
+          print(updated_completion)
           
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.core.JsonValue;
-          import com.openai.models.chat.completions.ChatCompletion;
-          import com.openai.models.chat.completions.ChatCompletionUpdateParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  ChatCompletionUpdateParams params = ChatCompletionUpdateParams.builder()
-                      .completionId("completion_id")
-                      .metadata(ChatCompletionUpdateParams.Metadata.builder()
-                          .putAdditionalProperty("foo", JsonValue.from("string"))
-                          .build())
-                      .build();
-                  ChatCompletion chatCompletion = client.chat().completions().update(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          chat_completion = openai.chat.completions.update("completion_id", metadata: {foo: "string"})
-          
-          puts(chat_completion)
           """,
       },
       response: """
         {
           "object": "chat.completion",
           "id": "chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2",
-          "model": "gpt-4o-2024-08-06",
+          "model": "gpt-6-astra",
           "created": 1738960610,
           "request_id": "req_ded8ab984ec4bf840f37566c1011c417",
           "tool_choice": null,
@@ -1800,97 +1364,35 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.ChatGenerated.getChatCompletionMessages,
   "x-oaiMeta",
   #{
-    name: "Get chat messages",
     group: "chat",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/chat/completions/chat_abc123/messages \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/chat/completions/chat_abc123/messages \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json"
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          page = client.chat.completions.messages.list(
-              completion_id="completion_id",
-          )
-          page = page.data[0]
-          print(page)
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          // Automatically fetches more pages as needed.
-          for await (const chatCompletionStoreMessage of client.chat.completions.messages.list(
-            'completion_id',
-          )) {
-            console.log(chatCompletionStoreMessage);
-          }
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
+              base_url=endpoint,
+              api_key=token_provider
           )
           
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	page, err := client.Chat.Completions.Messages.List(
-          		context.TODO(),
-          		"completion_id",
-          		openai.ChatCompletionMessageListParams{},
-          	)
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", page)
-          }
+          completions = client.chat.completions.list()
+          first_id = completions[0].id
+          first_completion = client.chat.completions.retrieve(completion_id=first_id)
+          messages = client.chat.completions.messages.list(completion_id=first_id)
+          print(messages)
           
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.chat.completions.messages.MessageListPage;
-          import com.openai.models.chat.completions.messages.MessageListParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  MessageListPage page = client.chat().completions().messages().list("completion_id");
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          page = openai.chat.completions.messages.list("completion_id")
-          
-          puts(page)
           """,
       },
       response: """

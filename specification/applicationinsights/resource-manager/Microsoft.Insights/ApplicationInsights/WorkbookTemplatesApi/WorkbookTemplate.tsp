@@ -28,11 +28,13 @@ interface WorkbookTemplates {
   /**
    * Get a single workbook template by its resourceName.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published workbook template operation uses WorkbookTemplateError."
   get is ArmResourceRead<WorkbookTemplate, Error = WorkbookTemplateError>;
 
   /**
    * Create a new workbook template.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published workbook template operation uses WorkbookTemplateError."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     WorkbookTemplate,
     Error = WorkbookTemplateError
@@ -41,6 +43,7 @@ interface WorkbookTemplates {
   /**
    * Updates a workbook template that has already been added.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published workbook template operation uses WorkbookTemplateError."
   @patch(#{ implicitOptionality: false })
   update is Azure.ResourceManager.Legacy.CustomPatchSync<
     WorkbookTemplate,
@@ -52,6 +55,7 @@ interface WorkbookTemplates {
   /**
    * Delete a workbook template.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published workbook template operation uses WorkbookTemplateError."
   delete is ArmResourceDeleteSync<
     WorkbookTemplate,
     Error = WorkbookTemplateError
@@ -60,6 +64,7 @@ interface WorkbookTemplates {
   /**
    * Get all Workbook templates defined within a specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published workbook template operation uses WorkbookTemplateError."
   listByResourceGroup is ArmResourceListByParent<
     WorkbookTemplate,
     Response = ArmResponse<WorkbookTemplatesListResult>,
