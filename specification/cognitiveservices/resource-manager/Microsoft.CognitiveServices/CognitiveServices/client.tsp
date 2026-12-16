@@ -1259,6 +1259,11 @@ op regenerateKeyCustom(
   "csharp"
 );
 @@clientName(
+  AccountProperties.purviewEnforcementEnabled,
+  "IsPurviewEnforcementEnabled",
+  "csharp"
+);
+@@clientName(
   AccountProperties.a365LoggingEnabled,
   "IsA365LoggingEnabled",
   "csharp"
