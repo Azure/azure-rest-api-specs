@@ -679,6 +679,11 @@ model ServerProperties {
   @visibility(Lifecycle.Create, Lifecycle.Update)
   zonePlacementPolicy?: ZonePlacementPolicy;
 
+  /** TCP port on which the PostgreSQL database engine of the server listens for client connections. Can only be set when the server is created. */
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read, Lifecycle.Create)
+  databasePort?: int32;
+
   /**
    * Role of the server in a replication set.
    */
