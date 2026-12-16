@@ -38,6 +38,7 @@ interface HybridConnectionLimitsOperationGroup {
   /**
    * Description for Get the maximum number of Hybrid Connections allowed in an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the maximum number of Hybrid Connections allowed in an App Service plan.")
   getHybridConnectionPlanLimit is ArmResourceRead<
     HybridConnectionLimits,

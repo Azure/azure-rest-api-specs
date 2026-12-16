@@ -140,7 +140,7 @@ export function isArmQuotaRecoveryDue(record: ArmQuotaRecoveryRecord, now = Date
 }
 
 /**
- * Finds at most five trusted failures by scanning unretired quota artifacts, not run history.
+ * Finds at most five trusted failures by scanning remaining quota artifacts, not run history.
  * @param now Current time in epoch milliseconds, used to restrict discovery to the last six hours.
  * @returns Failed reviewer run IDs whose evidence still requires validation by the consumer.
  * @throws If GitHub cannot supply quota, workflow-run, or artifact metadata.

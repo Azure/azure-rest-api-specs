@@ -13,6 +13,7 @@ import {
   MAX_SNAPSHOT_FILE_BYTES,
   MAX_SPEC_GEN_SDK_ARTIFACT_BYTES,
   extractAndValidateSdkReviewInputArchive,
+  getTypeSpecProjectRoots,
   PACKAGES_ARTIFACT_NAME,
   parseAndValidateAdoBuildDetailsUrl,
   runSdkValidationDotnetReviewHandoffImpl,
@@ -38,6 +39,9 @@ const SAMPLE_SNAPSHOT_FILES = {
   "Azure.Widget/review-input/Azure.Widget.csproj": strToU8("<Project />"),
   "Azure.Widget/review-input/src/Generated/WidgetClient.cs": strToU8(
     "public class WidgetClient {}",
+  ),
+  "Azure.Widget/review-input/tsp-location.yaml": strToU8(
+    "directory: specification/widget/Widget.Management\n",
   ),
 };
 const SAMPLE_SNAPSHOT_BYTES = Object.values(SAMPLE_SNAPSHOT_FILES).reduce(
@@ -181,6 +185,15 @@ function createStreamingZip(entries: Record<string, Uint8Array>): Promise<Uint8A
 }
 
 describe("sdk-validation-dotnet-review-handoff", () => {
+  it("preserves SDK review for packages without TypeSpec provenance", () => {
+    const inputDirectory = createTempOutputDir();
+    const reviewInputDirectory = path.join(inputDirectory, "Azure.Widget", "review-input");
+    fs.mkdirSync(reviewInputDirectory, { recursive: true });
+    fs.writeFileSync(path.join(reviewInputDirectory, "Azure.Widget.csproj"), "<Project />");
+
+    expect(getTypeSpecProjectRoots(createSampleArtifact(), inputDirectory)).toEqual([]);
+  });
+
   beforeEach(() => {
     mockFetch.mockReset();
   });
@@ -346,7 +359,7 @@ describe("sdk-validation-dotnet-review-handoff", () => {
         artifact,
         createTempOutputDir(),
       ),
-    ).toThrow("expected 2 files");
+    ).toThrow("expected 3 files");
   });
 
   it("extracts snapshots using the selected failed-attempt artifact prefix", () => {
@@ -526,10 +539,14 @@ describe("sdk-validation-dotnet-review-handoff", () => {
       data: {
         number: 47607,
         state: "open",
+        changed_files: 0,
         head: { sha: SAMPLE_HEAD_SHA },
-        base: { repo: { full_name: "owner/repo" } },
+        base: { ref: "main", sha: "1".repeat(40), repo: { full_name: "owner/repo" } },
       },
     });
+    mockGithub.rest.repos.getContent.mockRejectedValue(
+      Object.assign(new Error("Not Found"), { status: 404 }),
+    );
     mockFetch.mockImplementation((url) => {
       const requestUrl = getRequestUrl(url);
       if (requestUrl.includes("artifacts?api-version=7.0")) {
@@ -567,6 +584,36 @@ describe("sdk-validation-dotnet-review-handoff", () => {
     expect(result.status).toBe("validated");
     expect(result.entryCount).toBe(1);
     expect(JSON.parse(fs.readFileSync(result.artifactPath!, "utf8"))).toEqual(artifact);
+    expect(JSON.parse(fs.readFileSync(result.typeSpecContextPath!, "utf8"))).toEqual({
+      schemaVersion: 1,
+      source: {
+        specPrNumber: 47607,
+        specHeadSha: SAMPLE_HEAD_SHA,
+        specBaseRef: "main",
+        specMergeBaseSha: "1".repeat(40),
+      },
+      projects: [
+        {
+          root: "specification/widget/Widget.Management",
+          files: [],
+        },
+      ],
+      files: [],
+    });
+    expect(JSON.parse(fs.readFileSync(result.publicationContextPath!, "utf8"))).toEqual({
+      schemaVersion: 1,
+      source: {
+        specPrNumber: 47607,
+        specHeadSha: SAMPLE_HEAD_SHA,
+        specBaseRef: "main",
+        specMergeBaseSha: "1".repeat(40),
+      },
+      handoff: {
+        adoBuildId: SAMPLE_BUILD_ID,
+        workflowRunId: 123,
+        workflowRunAttempt: 1,
+      },
+    });
     expect(
       fs.existsSync(
         path.join(result.inputDirectory!, "Azure.Widget", "review-input", "Azure.Widget.csproj"),
@@ -585,6 +632,71 @@ describe("sdk-validation-dotnet-review-handoff", () => {
     expect(mockGithub.rest.repos.createCommitStatus).not.toHaveBeenCalled();
   });
 
+  it("preserves publication identity before a missing packages artifact fails the handoff", async () => {
+    const mockGithub = createMockGithub();
+    const mockContext = createMockContext();
+    const mockCore = createMockCore();
+    const outputRootDir = createTempOutputDir();
+    const artifact = createSampleArtifact();
+    mockContext.payload = createSampleCheckRunPayload();
+    mockGithub.rest.pulls.get.mockResolvedValue({
+      data: {
+        number: 47607,
+        state: "open",
+        changed_files: 0,
+        head: { sha: SAMPLE_HEAD_SHA },
+        base: { ref: "main", sha: "1".repeat(40), repo: { full_name: "owner/repo" } },
+      },
+    });
+    mockFetch.mockImplementation((url) => {
+      const requestUrl = getRequestUrl(url);
+      if (requestUrl.includes("artifacts?api-version=7.0")) {
+        return Promise.resolve(
+          createArtifactListResponse([
+            {
+              name: SPEC_GEN_SDK_ARTIFACT_NAME,
+              downloadUrl: "https://artifacts.example.com/spec-gen",
+            },
+          ]),
+        );
+      }
+      if (requestUrl.includes("/spec-gen") && requestUrl.includes("format=file")) {
+        return Promise.resolve(
+          new Response(JSON.stringify(artifact), {
+            status: 200,
+            headers: { "content-length": String(JSON.stringify(artifact).length) },
+          }),
+        );
+      }
+      return Promise.resolve(new Response("Not Found", { status: 404 }));
+    });
+
+    await expect(
+      runSdkValidationDotnetReviewHandoffImpl({
+        github: mockGithub,
+        context: mockContext,
+        core: mockCore,
+        outputRootDir,
+        retryOptions: { initialDelayMs: 1 },
+        fetchImpl: mockFetch,
+      }),
+    ).rejects.toThrow("No matching 'packages' artifact");
+
+    const publicationContextPath = path.join(
+      outputRootDir,
+      `publication-context-build-${SAMPLE_BUILD_ID}`,
+      "sdk-review-publication-context.json",
+    );
+    expect(fs.existsSync(publicationContextPath)).toBe(true);
+    expect(mockCore.setOutput).toHaveBeenCalledWith(
+      "publication_context_path",
+      publicationContextPath,
+    );
+    expect(mockFetch.mock.calls.some(([url]) => getRequestUrl(url).includes("format=zip"))).toBe(
+      false,
+    );
+  });
+
   it("rejects stale PRs before downloading artifacts", async () => {
     const mockGithub = createMockGithub();
     const mockContext = createMockContext();
@@ -594,8 +706,9 @@ describe("sdk-validation-dotnet-review-handoff", () => {
       data: {
         number: 47607,
         state: "open",
+        changed_files: 0,
         head: { sha: "9".repeat(40) },
-        base: { repo: { full_name: "owner/repo" } },
+        base: { ref: "main", sha: "1".repeat(40), repo: { full_name: "owner/repo" } },
       },
     });
 
@@ -610,6 +723,7 @@ describe("sdk-validation-dotnet-review-handoff", () => {
     expect(result.status).toBe("skipped");
     expect(result.reason).toContain("Skipping stale or closed PR #47607");
     expect(mockFetch).not.toHaveBeenCalled();
+    expect(mockGithub.rest.repos.compareCommitsWithBasehead).not.toHaveBeenCalled();
   });
 
   it("skips review when SDK generation produced no reviewable packages", async () => {
@@ -621,7 +735,16 @@ describe("sdk-validation-dotnet-review-handoff", () => {
       apiViewRequestData: [],
     });
 
-    mockContext.payload = createSampleCheckRunPayload({ pull_requests: [] });
+    mockContext.payload = createSampleCheckRunPayload();
+    mockGithub.rest.pulls.get.mockResolvedValue({
+      data: {
+        number: 47607,
+        state: "open",
+        changed_files: 0,
+        head: { sha: SAMPLE_HEAD_SHA },
+        base: { ref: "main", sha: "1".repeat(40), repo: { full_name: "owner/repo" } },
+      },
+    });
     mockFetch.mockImplementation((url) => {
       const requestUrl = getRequestUrl(url);
       if (requestUrl.includes("artifacts?api-version=7.0")) {
@@ -660,7 +783,8 @@ describe("sdk-validation-dotnet-review-handoff", () => {
     expect(mockFetch.mock.calls.some(([url]) => getRequestUrl(url).includes("format=zip"))).toBe(
       false,
     );
-    expect(mockGithub.rest.pulls.get).not.toHaveBeenCalled();
+    expect(mockGithub.rest.pulls.get).toHaveBeenCalledTimes(1);
+    expect(mockGithub.rest.repos.compareCommitsWithBasehead).not.toHaveBeenCalled();
   });
 
   it("enforces the existing artifact byte limit", async () => {
@@ -672,8 +796,9 @@ describe("sdk-validation-dotnet-review-handoff", () => {
       data: {
         number: 47607,
         state: "open",
+        changed_files: 0,
         head: { sha: SAMPLE_HEAD_SHA },
-        base: { repo: { full_name: "owner/repo" } },
+        base: { ref: "main", sha: "1".repeat(40), repo: { full_name: "owner/repo" } },
       },
     });
     mockFetch.mockImplementation((url) => {

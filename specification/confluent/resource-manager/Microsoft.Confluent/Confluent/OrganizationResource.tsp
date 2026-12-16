@@ -61,6 +61,7 @@ interface OrganizationResourceAPIKeyActions {
   /**
    * Get API key details of a kafka or schema registry cluster
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @get
@@ -75,6 +76,7 @@ interface OrganizationResourceAPIKeyActions {
   /**
    * Deletes API key of a kafka or schema registry cluster
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @delete
@@ -126,6 +128,7 @@ interface OrganizationResourceRoleBindingIdActions {
   /**
    * Organization role bindings
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @delete
   deleteRoleBinding is OrganizationResourceRoleBindingIdOps.DeleteSync<
@@ -140,6 +143,7 @@ interface OrganizationResources {
   /**
    * Get the properties of a specific Organization resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   get is ArmResourceRead<
     OrganizationResource,
@@ -149,6 +153,7 @@ interface OrganizationResources {
   /**
    * Create Organization resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   create is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<
     OrganizationResource,
@@ -159,6 +164,7 @@ interface OrganizationResources {
   /**
    * Update Organization resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })
   update is Azure.ResourceManager.Legacy.CustomPatchSync<
@@ -171,6 +177,7 @@ interface OrganizationResources {
   /**
    * Delete Organization resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -185,6 +192,7 @@ interface OrganizationResources {
   /**
    * List all Organizations under the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   listByResourceGroup is ArmResourceListByParent<
     OrganizationResource,
@@ -194,6 +202,7 @@ interface OrganizationResources {
   /**
    * List all organizations under the specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   listBySubscription is ArmListBySubscription<
     OrganizationResource,
@@ -203,6 +212,7 @@ interface OrganizationResources {
   /**
    * cloud provider regions available for creating Schema Registry clusters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   listRegions is ArmResourceActionSync<
     OrganizationResource,
@@ -214,6 +224,7 @@ interface OrganizationResources {
   /**
    * Organization users details
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("access/default/listUsers")
   listUsers is ArmResourceActionSync<
@@ -226,6 +237,7 @@ interface OrganizationResources {
   /**
    * Organization service accounts details
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("access/default/listServiceAccounts")
   listServiceAccounts is ArmResourceActionSync<
@@ -238,6 +250,7 @@ interface OrganizationResources {
   /**
    * Organization accounts invitation details
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("access/default/listInvitations")
   listInvitations is ArmResourceActionSync<
@@ -250,6 +263,7 @@ interface OrganizationResources {
   /**
    * Invite user to the organization
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("access/default/createInvitation")
   inviteUser is ArmResourceActionSync<
@@ -262,6 +276,7 @@ interface OrganizationResources {
   /**
    * Environment list of an organization
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("access/default/listEnvironments")
   listEnvironments is ArmResourceActionSync<
@@ -274,6 +289,7 @@ interface OrganizationResources {
   /**
    * Cluster details
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("access/default/listClusters")
   listClusters is ArmResourceActionSync<
@@ -286,6 +302,7 @@ interface OrganizationResources {
   /**
    * Organization role bindings
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("access/default/listRoleBindings")
   listRoleBindings is ArmResourceActionSync<
@@ -298,6 +315,7 @@ interface OrganizationResources {
   /**
    * Organization role bindings
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("access/default/createRoleBinding")
   createRoleBinding is ArmResourceActionSync<
@@ -310,6 +328,7 @@ interface OrganizationResources {
   /**
    * Organization role bindings
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("access/default/listRoleBindingNameList")
   listRoleBindingNameList is ArmResourceActionSync<

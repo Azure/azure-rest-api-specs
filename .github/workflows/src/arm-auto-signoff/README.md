@@ -155,7 +155,7 @@ set the repository variable `ARM_QUOTA_RECOVERY_ENABLED` to `true`. A manual run
 run; disabling that preview still requires the repository variable before any recovery writes.
 
 Recovery waits until the server-provided reset time plus one minute, requires at least 100 core
-requests remaining before discovery, and scans at most two pages of 20 unretired artifacts named
+requests remaining before discovery, and scans at most two pages of 20 remaining artifacts named
 `arm-review-quota-recovery`. It checks each distinct source run before selecting at most five
 candidates. Expired, malformed, unrelated, or older-than-six-hour artifact metadata is skipped
 before source lookup. The second page requires at least 200 requests remaining at discovery start;
