@@ -36183,7 +36183,8 @@
           "propertyName": "type",
           "mapping": {
             "microsoft_copilot_preview": "#/components/schemas/MicrosoftCopilotHarness",
-            "github_copilot_preview": "#/components/schemas/GitHubCopilotHarness"
+            "github_copilot_preview": "#/components/schemas/GitHubCopilotHarness",
+            "edge_maf": "#/components/schemas/EdgeMafHarness"
           }
         },
         "description": "A managed runtime and agent loop used to execute a prompt agent.",
@@ -37066,6 +37067,11 @@
             "type": "string",
             "maxLength": 63,
             "description": "The name of the agent."
+          },
+          "target": {
+            "$ref": "#/components/schemas/AgentTargetReference",
+            "description": "The agent's bound edge target. Omitted for non-edge agents, agents without a bound target, or when the target is not visible to the caller.",
+            "readOnly": true
           },
           "state": {
             "$ref": "#/components/schemas/AgentState",
@@ -39307,6 +39313,20 @@
           }
         ],
         "description": "Indicates the source of an agent's operational state. Empty when the state is not derived from a specific source."
+      },
+      "AgentTargetReference": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The stable identifier of the registered target. The identifier does not grant access to the target.",
+            "readOnly": true
+          }
+        },
+        "description": "A reference to a registered edge target visible to the caller in this project."
       },
       "AgentTaxonomyInput": {
         "type": "object",
@@ -44487,6 +44507,27 @@
             "Routines=V2Preview"
           ]
         }
+      },
+      "EdgeMafHarness": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "edge_maf"
+            ],
+            "description": "The type of managed harness. Always `edge_maf`."
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AgentHarness"
+          }
+        ],
+        "description": "The managed Microsoft Agent Framework harness for running prompt agents at the edge."
       },
       "EgressPolicy": {
         "type": "object",

@@ -1,0 +1,39 @@
+{
+  "title": "Create a new version of an existing edge prompt agent",
+  "operationId": "Agents_createAgentVersion_Agents_createAgentVersionFromCode",
+  "parameters": {
+    "api-version": "v1",
+    "agent_name": "equipment-assistant",
+    "x-ms-oai-backend-host": "https://equipment.example.com",
+    "x-ms-oai-entra-client-id": "11111111-1111-4111-8111-111111111111",
+    "x-ms-oai-entra-tenant-id": "22222222-2222-4222-8222-222222222222",
+    "definition": {
+      "kind": "prompt",
+      "model": "local/maintenance-model",
+      "instructions": "Summarize equipment maintenance records.",
+      "harness": {
+        "type": "edge_maf"
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "object": "agent.version",
+        "id": "equipment-assistant:2",
+        "name": "equipment-assistant",
+        "version": "2",
+        "created_at": 1791792000,
+        "metadata": {},
+        "definition": {
+          "kind": "prompt",
+          "model": "local/maintenance-model",
+          "instructions": "Summarize equipment maintenance records.",
+          "harness": {
+            "type": "edge_maf"
+          }
+        }
+      }
+    }
+  }
+}

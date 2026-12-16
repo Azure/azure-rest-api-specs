@@ -1,0 +1,39 @@
+{
+  "title": "Get an edge prompt agent with a visible target",
+  "operationId": "Agents_getAgent",
+  "parameters": {
+    "api-version": "v1",
+    "agent_name": "equipment-assistant"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "object": "agent",
+        "id": "equipment-assistant",
+        "name": "equipment-assistant",
+        "state": "enabled",
+        "configuration_state": "enabled",
+        "target": {
+          "id": "equipment-site"
+        },
+        "versions": {
+          "latest": {
+            "object": "agent.version",
+            "id": "equipment-assistant:2",
+            "name": "equipment-assistant",
+            "version": "2",
+            "created_at": 1791792000,
+            "metadata": {},
+            "definition": {
+              "kind": "prompt",
+              "model": "local/maintenance-model",
+              "harness": {
+                "type": "edge_maf"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
