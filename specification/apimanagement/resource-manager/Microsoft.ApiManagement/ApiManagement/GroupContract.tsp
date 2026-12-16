@@ -95,7 +95,8 @@ alias GroupUserOps = Azure.ResourceManager.Legacy.RoutedOperations<
   GroupUserParameters,
   ResourceRoute = #{
     route: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}/users",
-  }
+  },
+  RoutedResourceName = "ApiManagementGroupUser"
 >;
 
 alias WorkspaceGroupUserParentParameters = {
@@ -149,7 +150,8 @@ alias WorkspaceGroupUserOps = Azure.ResourceManager.Legacy.RoutedOperations<
   WorkspaceGroupUserParameters,
   ResourceRoute = #{
     route: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}/users",
-  }
+  },
+  RoutedResourceName = "ServiceWorkspaceGroupUser"
 >;
 
 @armResourceOperations(#{ allowStaticRoutes: true })
@@ -286,13 +288,8 @@ interface GroupContracts {
   /**
    * Lists a collection of user entities associated with the group.
    */
-  @get
-  @action("users")
-  @list
-  list is GroupContractOps.ActionSync<
+  list is GroupUserOps.List<
     GroupContract,
-    void,
-    ArmResponse<UserCollection>,
     Parameters = {
       /**
        * |     Field     |     Usage     |     Supported operators     |     Supported functions     |</br>|-------------|-------------|-------------|-------------|</br>| name | filter | ge, le, eq, ne, gt, lt | substringof, contains, startswith, endswith |</br>| firstName | filter | ge, le, eq, ne, gt, lt | substringof, contains, startswith, endswith |</br>| lastName | filter | ge, le, eq, ne, gt, lt | substringof, contains, startswith, endswith |</br>| email | filter | ge, le, eq, ne, gt, lt | substringof, contains, startswith, endswith |</br>| registrationDate | filter | ge, le, eq, ne, gt, lt |     |</br>| note | filter | ge, le, eq, ne, gt, lt | substringof, contains, startswith, endswith |</br>
@@ -313,53 +310,34 @@ interface GroupContracts {
       @minValue(0)
       @query("$skip")
       $skip?: int32;
-    }
+    },
+    Response = ArmResponse<UserCollection>
   >;
 
   /**
    * Checks that user entity specified by identifier is associated with the group entity.
    */
-  @head
-  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}/users/{userId}")
-  checkEntityExists is GroupUserOps.ActionSync<
+  checkEntityExists is GroupUserOps.CheckExistence<
     GroupContract,
-    void,
     Response = NoContentResponse | NotFoundResponse
   >;
 
   /**
    * Add existing user to existing group
    */
-  @put
-  create is GroupContractOps.CreateOrUpdateSync<
+  create is GroupUserOps.CreateOrUpdateSync<
     GroupContract,
     Request = void,
     Response =
       | ArmResponse<UserContract>
-      | ArmResourceCreatedSyncResponse<UserContract>,
-    Parameters = {
-      /**
-       * User identifier. Must be unique in the current API Management service instance.
-       */
-      @maxLength(80)
-      @minLength(1)
-      @path
-      @segment("users")
-      userId: string;
-    }
+      | ArmResourceCreatedSyncResponse<UserContract>
   >;
 
   /**
    * Remove existing user from existing group.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-  @delete
-  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}/users/{userId}")
-  groupUserDelete is GroupUserOps.ActionSync<
+  groupUserDelete is GroupUserOps.DeleteSync<
     GroupContract,
-    void,
     Response = OkResponse | NoContentResponse
   >;
 }
@@ -536,13 +514,8 @@ interface WorkspaceGroup {
   /**
    * Lists a collection of user entities associated with the group.
    */
-  @get
-  @action("users")
-  @list
-  list is WorkspaceGroupOps.ActionSync<
+  list is WorkspaceGroupUserOps.List<
     GroupContract,
-    void,
-    ArmResponse<UserCollection>,
     Parameters = {
       /**
        * |     Field     |     Usage     |     Supported operators     |     Supported functions     |</br>|-------------|-------------|-------------|-------------|</br>| name | filter | ge, le, eq, ne, gt, lt | substringof, contains, startswith, endswith |</br>| firstName | filter | ge, le, eq, ne, gt, lt | substringof, contains, startswith, endswith |</br>| lastName | filter | ge, le, eq, ne, gt, lt | substringof, contains, startswith, endswith |</br>| email | filter | ge, le, eq, ne, gt, lt | substringof, contains, startswith, endswith |</br>| registrationDate | filter | ge, le, eq, ne, gt, lt |     |</br>| note | filter | ge, le, eq, ne, gt, lt | substringof, contains, startswith, endswith |</br>
@@ -563,17 +536,15 @@ interface WorkspaceGroup {
       @minValue(0)
       @query("$skip")
       $skip?: int32;
-    }
+    },
+    Response = ArmResponse<UserCollection>
   >;
 
   /**
    * Checks that user entity specified by identifier is associated with the group entity.
    */
-  @head
-  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}/users/{userId}")
-  checkEntityExists is WorkspaceGroupUserOps.ActionSync<
+  checkEntityExists is WorkspaceGroupUserOps.CheckExistence<
     GroupContract,
-    void,
     Response = NoContentResponse | NotFoundResponse
   >;
 
@@ -581,36 +552,19 @@ interface WorkspaceGroup {
    * Add existing user to existing group
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-  @put
-  create is WorkspaceGroupOps.CreateOrUpdateSync<
+  create is WorkspaceGroupUserOps.CreateOrUpdateSync<
     GroupContract,
     Request = void,
     Response =
       | ArmResponse<UserContract>
-      | ArmResourceCreatedSyncResponse<UserContract>,
-    Parameters = {
-      /**
-       * User identifier. Must be unique in the current API Management service instance.
-       */
-      @maxLength(80)
-      @minLength(1)
-      @path
-      @segment("users")
-      userId: string;
-    }
+      | ArmResourceCreatedSyncResponse<UserContract>
   >;
 
   /**
    * Remove existing user from existing group.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-  @delete
-  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}/users/{userId}")
-  workspaceGroupUserDelete is WorkspaceGroupUserOps.ActionSync<
+  workspaceGroupUserDelete is WorkspaceGroupUserOps.DeleteSync<
     GroupContract,
-    void,
     Response = OkResponse | NoContentResponse
   >;
 }

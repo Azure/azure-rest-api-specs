@@ -497,7 +497,8 @@ interface WorkspaceNotification {
       @path
       @segment("recipientUsers")
       userId: string;
-    }
+    },
+    OverrideResourceName = "ServiceWorkspaceNotificationRecipientUser"
   >;
 
   /**
@@ -548,7 +549,8 @@ interface WorkspaceNotification {
       @path
       @segment("recipientEmails")
       email: string;
-    }
+    },
+    OverrideResourceName = "ServiceWorkspaceNotificationRecipientEmail"
   >;
 
   /**
