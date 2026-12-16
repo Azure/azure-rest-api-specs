@@ -27,6 +27,11 @@ enum Versions {
   v2025_04_01: "2025-04-01",
 
   /**
+   * The 2026-05-01-preview API version.
+   */
+  v2026_05_01_preview: "2026-05-01-preview",
+
+  /**
    * The 2026-10-01-preview API version.
    */
   @Azure.Core.previewVersion
@@ -225,7 +230,7 @@ union OrderByColumnEnum {
 }
 
 @doc("Sorting is supported for columns in billing account scoped ItemDetailsReport. This object includes the column names that sorting is allowed for. Select one of these supported values. The ResourceGroup column is not supported for billing account scope.")
-@added(Versions.v2026_10_01_preview)
+@added(Versions.v2026_05_01_preview)
 union BillingAccountOrderByColumnEnum {
   @doc("The itemName filed in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information.")
   ItemName: "ItemName",
@@ -246,7 +251,7 @@ union BillingAccountOrderByColumnEnum {
 }
 
 @doc("Supported category types for billing account scoped queries. The ResourceGroup and Resource category types are not supported for billing account scope.")
-@added(Versions.v2026_10_01_preview)
+@added(Versions.v2026_05_01_preview)
 union BillingAccountCategoryTypeEnum {
   @doc("Emissions aggregated at the subscription level.")
   Subscription: "Subscription",
@@ -285,7 +290,7 @@ model ItemDetailsQueryFilter extends QueryFilter {
 }
 
 @doc("Query filter parameter for billing account scoped carbon emissions queries. The billing account ID is derived from the URL scope parameter.")
-@added(Versions.v2026_10_01_preview)
+@added(Versions.v2026_05_01_preview)
 @discriminator("reportType")
 model BillingAccountQueryFilter {
   @doc("The ReportType requested for carbon emissions data. Required. Specifies how data is aggregated and displayed in the output, as explained in the ReportTypeEnum.")
@@ -312,7 +317,7 @@ model BillingAccountQueryFilter {
 }
 
 @doc("Query filter parameter to configure OverallSummaryReport queries scoped to a billing account.")
-@added(Versions.v2026_10_01_preview)
+@added(Versions.v2026_05_01_preview)
 model BillingAccountOverallSummaryReportQueryFilter
   extends BillingAccountQueryFilter {
   @doc("Specifies that the report type is an overall summary report for carbon emissions data.")
@@ -320,7 +325,7 @@ model BillingAccountOverallSummaryReportQueryFilter
 }
 
 @doc("Query filter parameter to configure MonthlySummaryReport queries scoped to a billing account.")
-@added(Versions.v2026_10_01_preview)
+@added(Versions.v2026_05_01_preview)
 model BillingAccountMonthlySummaryReportQueryFilter
   extends BillingAccountQueryFilter {
   @doc("Specifies that the report type is a monthly summary report for carbon emissions data.")
@@ -328,7 +333,7 @@ model BillingAccountMonthlySummaryReportQueryFilter
 }
 
 @doc("Query filter parameter to configure TopItemsSummaryReport queries scoped to a billing account.")
-@added(Versions.v2026_10_01_preview)
+@added(Versions.v2026_05_01_preview)
 model BillingAccountTopItemsSummaryReportQueryFilter
   extends BillingAccountQueryFilter {
   @doc("Specifies that the report type is a top items summary report for carbon emissions data.")
@@ -344,7 +349,7 @@ model BillingAccountTopItemsSummaryReportQueryFilter
 }
 
 @doc("Query filter parameter to configure TopItemsMonthlySummaryReport queries scoped to a billing account.")
-@added(Versions.v2026_10_01_preview)
+@added(Versions.v2026_05_01_preview)
 model BillingAccountTopItemsMonthlySummaryReportQueryFilter
   extends BillingAccountQueryFilter {
   @doc("Specifies that the report type is a top items monthly summary report for carbon emissions data.")
@@ -360,7 +365,7 @@ model BillingAccountTopItemsMonthlySummaryReportQueryFilter
 }
 
 @doc("Query filter parameter to configure ItemDetailsReport queries scoped to a billing account.")
-@added(Versions.v2026_10_01_preview)
+@added(Versions.v2026_05_01_preview)
 model BillingAccountItemDetailsReportQueryFilter
   extends BillingAccountQueryFilter {
   @doc("Specifies that the report type is an item details report for carbon emissions data.")
@@ -703,7 +708,7 @@ interface CarbonService {
     | ErrorResponse;
 
   @doc("API for Carbon Emissions Reports scoped to a billing account.")
-  @added(Versions.v2026_10_01_preview)
+  @added(Versions.v2026_05_01_preview)
   @post
   @route("/{+scope}/providers/Microsoft.Carbon/carbonEmissionReports")
   queryCarbonEmissionReportsByBillingAccount(
