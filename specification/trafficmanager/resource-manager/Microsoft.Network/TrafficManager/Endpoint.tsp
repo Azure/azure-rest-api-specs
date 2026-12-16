@@ -60,12 +60,14 @@ interface Endpoints {
   /**
    * Gets a Traffic Manager endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is EndpointsOps.Read<Endpoint>;
 
   /**
    * Create or update a Traffic Manager endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: Traffic Manager endpoints use the existing path with a variable endpointType resource segment."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is EndpointsOps.CreateOrUpdateSync<Endpoint>;
@@ -73,6 +75,7 @@ interface Endpoints {
   /**
    * Update a Traffic Manager endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is EndpointsOps.CustomPatchSync<Endpoint, PatchModel = Endpoint>;
@@ -80,6 +83,7 @@ interface Endpoints {
   /**
    * Deletes a Traffic Manager endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   delete is EndpointsOps.DeleteSync<

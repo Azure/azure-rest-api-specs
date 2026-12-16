@@ -15,6 +15,7 @@ interface PolicyTrackedResourcesOperationGroup {
   /**
    * Queries policy tracked resources under the management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupName}/providers/Microsoft.PolicyInsights/policyTrackedResources/{policyTrackedResourcesResource}/queryResults")
   @list
@@ -134,6 +135,7 @@ interface PolicyTrackedResourcesOperationGroup {
   /**
    * Queries policy tracked resources under the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses QueryFailure for its error response."
   @route("/{+resourceId}/providers/Microsoft.PolicyInsights/policyTrackedResources/{policyTrackedResourcesResource}/queryResults")
   @list

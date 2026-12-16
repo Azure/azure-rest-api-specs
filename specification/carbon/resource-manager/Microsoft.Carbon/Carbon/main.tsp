@@ -652,6 +652,7 @@ model CarbonEmissionDataAvailableDateRange {
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Resource POST operation must be decorated with @armResourceAction or @armResourceCollectionAction."
 interface CarbonService {
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @doc("API for Carbon Emissions Reports")
   @post
   @route("/providers/Microsoft.Carbon/carbonEmissionReports")
@@ -663,6 +664,7 @@ interface CarbonService {
     queryParameters: QueryFilter,
   ): CarbonEmissionDataListResult | ErrorResponse;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @doc("API for query carbon emission data available date range")
   @post
   @route("/providers/Microsoft.Carbon/queryCarbonEmissionDataAvailableDateRange")
@@ -670,6 +672,7 @@ interface CarbonService {
     | ArmResponse<CarbonEmissionDataAvailableDateRange>
     | ErrorResponse;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @doc("API for Carbon Emissions Reports scoped to a billing account.")
   @added(Versions.v2026_05_01_preview)
   @post

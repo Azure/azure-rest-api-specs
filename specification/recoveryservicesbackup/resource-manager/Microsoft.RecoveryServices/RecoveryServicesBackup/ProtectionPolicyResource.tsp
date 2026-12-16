@@ -165,6 +165,7 @@ interface ProtectionPolicyOperationStatuses {
    * or failed. You can refer to the Operation Status enum for all the possible states of an operation. Some operations
    * create jobs. This method returns the list of jobs associated with operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @get
   get is ProtectionPolicyOperationStatusOps.Read<OperationStatus>;
 }

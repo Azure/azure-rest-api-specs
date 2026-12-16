@@ -49,12 +49,14 @@ interface Databases {
   /**
    * Returns a database.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @tag("Databases")
   get is ArmResourceRead<Database>;
 
   /**
    * Creates or updates a database.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Databases")
@@ -85,6 +87,7 @@ interface Databases {
   /**
    * Updates a database.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Databases")
   @patch(#{ implicitOptionality: false })
@@ -118,6 +121,7 @@ interface Databases {
   /**
    * Deletes the database with the given name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Databases")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -133,6 +137,7 @@ interface Databases {
   /**
    * Returns the list of databases of the given Kusto cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @tag("Databases")
   listByCluster is ArmResourceListByParent<
     Database,
@@ -156,6 +161,7 @@ interface Databases {
   /**
    * Returns a list of database principals of the given Kusto cluster and database.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @tag("Databases")
   @list
   listPrincipals is ArmResourceActionSync<
@@ -167,6 +173,7 @@ interface Databases {
   /**
    * Add Database principals permissions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @tag("Databases")
   addPrincipals is ArmResourceActionSync<
     Database,
@@ -177,6 +184,7 @@ interface Databases {
   /**
    * Remove Database principals permissions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @tag("Databases")
   removePrincipals is ArmResourceActionSync<
     Database,
@@ -187,6 +195,7 @@ interface Databases {
   /**
    * Generates an invitation token that allows attaching a follower database to this database.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @tag("Databases")
   inviteFollower is ArmResourceActionSync<
     Database,
@@ -197,6 +206,7 @@ interface Databases {
   /**
    * Checks that the database principal assignment is valid and is not already in use.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @tag("DatabasePrincipalAssignments")
   @action("checkPrincipalAssignmentNameAvailability")
   checkNameAvailability is ArmResourceActionSync<
@@ -208,6 +218,7 @@ interface Databases {
   /**
    * Checks that the script name is valid and is not already in use.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @tag("Scripts")
   scriptsCheckNameAvailability is ArmResourceActionSync<
     Database,
@@ -218,6 +229,7 @@ interface Databases {
   /**
    * Checks that the data connection parameters are valid.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("DataConnections_dataConnectionValidation")
   @tag("DataConnections")
@@ -237,6 +249,7 @@ interface Databases {
   /**
    * Checks that the data connection name is valid and is not already in use.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @tag("DataConnections")
   @action("checkNameAvailability")
   dataConnectionsCheckNameAvailability is ArmResourceActionSync<

@@ -18,6 +18,7 @@ interface PrivateLinkScopeOperationStatusOperationGroup {
   /**
    * Get the status of an azure asynchronous operation associated with a private link scope operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/privateLinkScopeOperationStatuses/{asyncOperationId}")
   @get
   @tag("asyncOperations")

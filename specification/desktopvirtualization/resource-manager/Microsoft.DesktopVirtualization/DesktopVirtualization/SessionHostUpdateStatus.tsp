@@ -54,6 +54,7 @@ interface SessionHostManagementUpdateStatuses {
   /**
    * Get a SessionHostManagementUpdateStatus.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "casing issue"
   @OpenAPI.operationId("SessionHostManagementsUpdateStatus_Get")
   @get

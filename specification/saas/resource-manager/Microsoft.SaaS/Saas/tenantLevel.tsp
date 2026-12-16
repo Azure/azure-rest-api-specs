@@ -59,6 +59,7 @@ interface SaasTenantLevel {
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Custom operation status routes"
 interface SaasOperationStatuses {
   /** Gets the status of a long-running SaaS operation at the tenant scope. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @get
   @route("/providers/Microsoft.SaaS/operationStatuses/{operationId}")
   getTenantOperationStatus(
@@ -69,6 +70,7 @@ interface SaasOperationStatuses {
     | ErrorResponse;
 
   /** Gets the status of a long-running SaaS operation at the subscription scope. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @get
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.SaaS/operationStatuses/{operationId}")
   getSubscriptionOperationStatus(

@@ -41,6 +41,7 @@ interface Operations {
   /**
    * Get the list of available Service Fabric resource provider API operations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @summary("Lists all of the available Service Fabric resource provider API operations.")
   @route("/providers/Microsoft.ServiceFabric/operations")
   @get

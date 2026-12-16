@@ -57,6 +57,7 @@ interface SessionHostManagementProvisioningStatuses {
   /**
    * Get the session host provisioning status for a given hostpool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "casing issue"
   @OpenAPI.operationId("SessionHostProvisioningStatuses_Get")
   @get

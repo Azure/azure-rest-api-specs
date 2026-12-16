@@ -58,6 +58,7 @@ interface GroupIdInformations {
   /**
    * Get the specified private link resource for the given IotHub
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Get the specified private link resource")
   @tag("GET")
@@ -66,6 +67,7 @@ interface GroupIdInformations {
   /**
    * List private link resources for the given IotHub
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("List private link resources")
   @tag("GET")

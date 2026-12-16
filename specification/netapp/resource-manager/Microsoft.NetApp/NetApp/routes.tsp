@@ -102,6 +102,7 @@ interface NetAppResourceUsagesOperationGroup {
   /**
    * Get current subscription usage of the specific type
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @summary("Get specific type of usage")
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.NetApp/locations/{location}/usages/{usageType}")
   @get

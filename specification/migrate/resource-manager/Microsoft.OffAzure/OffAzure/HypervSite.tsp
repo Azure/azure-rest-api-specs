@@ -246,6 +246,7 @@ interface HypervSites {
   /**
    * Method to get operation status.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @tag("HypervOperationsStatusController")
   getHypervOperationsStatus is HypervOperationsStatusOps.Read<
     OperationStatus,

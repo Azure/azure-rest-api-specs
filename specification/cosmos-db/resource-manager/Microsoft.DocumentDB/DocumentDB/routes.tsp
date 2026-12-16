@@ -19,6 +19,7 @@ interface DatabaseAccountsOperationGroup {
   /**
    * Checks that the Azure Cosmos DB account name already exists. A valid account name may contain only lowercase letters, numbers, and the '-' character, and must be between 3 and 50 characters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @route("/providers/Microsoft.DocumentDB/databaseAccountNames/{accountName}")
   @head
   checkNameExists(

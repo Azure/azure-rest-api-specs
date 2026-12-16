@@ -60,6 +60,7 @@ alias NeuroShieldOperationStatusParameters = {
 @armResourceOperations
 interface NeuroShieldOperationStatuses {
   /** Gets the status of an asynchronous NeuroShield operation. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @autoRoute
   @get
   get is ArmReadOperation<

@@ -86,6 +86,7 @@ interface OperationsOld {
 @removed(Versions.v2026_09_30_preview)
 @renamedFrom(Versions.v2026_09_30_preview, "OperationStatus")
 interface OperationStatusOld {
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @summary("Deprecated API version. Use 2026-09-30-preview or a later supported API version.")
   @sharedRoute
@@ -115,6 +116,7 @@ interface Operations extends Azure.ResourceManager.Operations {}
 @armResourceOperations
 @added(Versions.v2026_09_30_preview)
 interface OperationStatus {
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @sharedRoute
   @doc("Returns the current status of an async operation.")
   @autoRoute

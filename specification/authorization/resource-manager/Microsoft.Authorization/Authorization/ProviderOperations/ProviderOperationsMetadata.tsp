@@ -53,6 +53,7 @@ interface ProviderOperationsMetadataOperationGroup {
   /**
    * Gets provider operations metadata for the specified resource provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ProviderOperationsMetadata")
   get is ArmResourceRead<
@@ -64,6 +65,7 @@ interface ProviderOperationsMetadataOperationGroup {
   /**
    * Gets provider operations metadata for all resource providers.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @tag("ProviderOperationsMetadata")
   list is ArmResourceListByParent<
     ProviderOperationsMetadata,

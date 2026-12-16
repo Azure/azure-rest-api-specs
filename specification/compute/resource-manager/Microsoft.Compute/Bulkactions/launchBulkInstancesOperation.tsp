@@ -340,6 +340,7 @@ interface LaunchBulkInstancesOperation {
     Response = ArmResponse<LocationBasedLaunchBulkInstancesOperation>
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @doc("Get the status of a LaunchBulkInstancesOperation.")
   @get
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/launchBulkInstancesOperations/asyncOperations/{asyncOperationId}")
@@ -406,6 +407,7 @@ interface LaunchBulkInstancesOperation {
     ...LaunchLocationParameter,
   ): ArmResponse<LaunchBulkInstancesOperationListResult> | ErrorResponse;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @doc("List VirtualMachine resources of a LaunchBulkInstancesOperation.")
   @autoRoute
   @listsResource(VirtualMachine)

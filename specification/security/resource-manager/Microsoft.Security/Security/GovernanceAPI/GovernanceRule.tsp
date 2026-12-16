@@ -130,6 +130,7 @@ interface GovernanceRules {
   /**
    * Get governance rules long run operation result for the requested scope by ruleId and operationId
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @get
   operationResults is GovernanceRuleOperationResultsOps.Read<

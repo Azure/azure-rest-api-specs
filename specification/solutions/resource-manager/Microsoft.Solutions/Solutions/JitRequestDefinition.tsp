@@ -48,6 +48,7 @@ interface JitRequestDefinitions {
   /**
    * Gets the JIT request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   get is ArmResourceRead<
     JitRequestDefinition,
     Response = ArmResponse<JitRequestDefinition> | NotFoundResponse
@@ -56,6 +57,7 @@ interface JitRequestDefinitions {
   /**
    * Creates or updates the JIT request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("jitRequests_CreateOrUpdate")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<JitRequestDefinition>;
@@ -63,6 +65,7 @@ interface JitRequestDefinitions {
   /**
    * Updates the JIT request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     JitRequestDefinition,
@@ -72,6 +75,7 @@ interface JitRequestDefinitions {
   /**
    * Deletes the JIT request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("jitRequests_Delete")
   delete is ArmResourceDeleteSync<JitRequestDefinition>;
@@ -79,6 +83,7 @@ interface JitRequestDefinitions {
   /**
    * Lists all JIT requests within the resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("jitRequests_ListByResourceGroup")
   listByResourceGroup is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<JitRequestDefinition>;
@@ -86,6 +91,7 @@ interface JitRequestDefinitions {
   /**
    * Lists all JIT requests within the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("jitRequests_ListBySubscription")
   listBySubscription is Azure.ResourceManager.Legacy.ArmListSinglePageBySubscription<JitRequestDefinition>;

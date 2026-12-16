@@ -36,6 +36,7 @@ interface IPv6FirewallRules {
   /**
    * Gets an IPv6 firewall rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   get is ArmResourceRead<
     IPv6FirewallRule,
     Parameters = {
@@ -51,6 +52,7 @@ interface IPv6FirewallRules {
   /**
    * Creates or updates an IPv6 firewall rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     IPv6FirewallRule,
     Parameters = {
@@ -67,6 +69,7 @@ interface IPv6FirewallRules {
   /**
    * Deletes an IPv6 firewall rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   delete is ArmResourceDeleteSync<
     IPv6FirewallRule,
     Parameters = {
@@ -82,6 +85,7 @@ interface IPv6FirewallRules {
   /**
    * Gets a list of IPv6 firewall rules.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @action("ipv6FirewallRules")
   listByServer is ArmResourceListByParent<IPv6FirewallRule>;
 }

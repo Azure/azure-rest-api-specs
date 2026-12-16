@@ -121,6 +121,7 @@ interface PermissionsOperationGroup {
   /**
    * Gets all permissions the caller has for a resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @tag("Permissions")
   @action("permissions")
   listForResource is PermissionsForResourceOps.List<

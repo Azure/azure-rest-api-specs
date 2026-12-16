@@ -26,6 +26,7 @@ model Workspace is ProxyResource<WorkspaceProperties> {
 interface Workspaces {
   @doc("Returns details of the workspace.")
   get is ArmResourceRead<Workspace>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @doc("Checks if specified workspace exists.")
   @head
   head(

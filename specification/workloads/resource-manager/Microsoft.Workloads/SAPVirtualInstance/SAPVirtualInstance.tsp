@@ -77,6 +77,7 @@ interface SAPVirtualInstances {
   /**
    * Gets the sizing recommendations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   getSizingRecommendations is ArmResourceActionSync<
     SubscriptionLocationResource,
     SAPSizingRecommendationRequest,
@@ -95,6 +96,7 @@ interface SAPVirtualInstances {
   /**
    * Get a list of SAP supported SKUs for ASCS, Application and Database tier.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   getSapSupportedSku is ArmResourceActionSync<
     SubscriptionLocationResource,
     SAPSupportedSkusRequest,
@@ -113,6 +115,7 @@ interface SAPVirtualInstances {
   /**
    * Get the SAP Disk Configuration Layout prod/non-prod SAP System.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   getDiskConfigurations is ArmResourceActionSync<
     SubscriptionLocationResource,
     SAPDiskConfigurationsRequest,
@@ -131,6 +134,7 @@ interface SAPVirtualInstances {
   /**
    * Get the recommended SAP Availability Zone Pair Details for your region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   getAvailabilityZoneDetails is ArmResourceActionSync<
     SubscriptionLocationResource,
     SAPAvailabilityZoneDetailsRequest,

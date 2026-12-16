@@ -827,6 +827,7 @@ interface ScheduledActions {
   @errorsDoc("The request failed. The response contains error details.")
   listBySubscription is ArmListBySubscription<ScheduledAction>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @autoRoute
   @listsResource(ScheduledActionResource)
   @armResourceList(ScheduledActionResource)
@@ -927,6 +928,7 @@ interface ScheduledActionExtension {
 @removed(Versions.`2026-10-16`)
 @armResourceOperations(#{ allowStaticRoutes: true })
 interface ScheduledActionOperationStatus {
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @doc("Gets the status of the specified recurring bulk action operation.")
   @get
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/scheduledActionsOperationStatuses/{operationId}")
@@ -963,6 +965,7 @@ interface Occurrences {
   @errorsDoc("The request failed. The response contains error details.")
   listByScheduledAction is ArmResourceListByParent<Occurrence>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @autoRoute
   @listsResource(OccurrenceResource)
   @armResourceList(OccurrenceResource)

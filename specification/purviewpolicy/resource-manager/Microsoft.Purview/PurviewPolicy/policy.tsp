@@ -14,6 +14,7 @@ namespace Microsoft.Purview;
 @armResourceOperations
 interface PurviewPolicies {
   /** The API lists the Azure purview RBAC policies affecting the scope. The scope can be any valid ARM resource id */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @summary("API to list the purview RBAC policies based on a scope")
   @tag("PolicyListing")
   list is ArmResourceListByParent<

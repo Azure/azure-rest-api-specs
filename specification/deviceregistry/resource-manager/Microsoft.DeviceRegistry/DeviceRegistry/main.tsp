@@ -76,6 +76,7 @@ interface Operations extends Azure.ResourceManager.Operations {}
 
 @armResourceOperations
 interface OperationStatus {
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @doc("Returns the current status of an async operation.")
   @autoRoute
   get(
@@ -97,6 +98,7 @@ interface OperationStatus {
 @added(Versions.v2026_11_01)
 @armResourceOperations
 interface AsyncOperationStatus {
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @doc("Returns the current status of an async operation.")
   @autoRoute
   get(

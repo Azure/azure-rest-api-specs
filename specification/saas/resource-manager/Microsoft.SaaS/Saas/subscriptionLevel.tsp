@@ -62,6 +62,7 @@ interface SaasSubscriptionLevelGlobal {
   checkNameAvailability is checkGlobalNameAvailability;
 
   /** Validates a proposed SaaS purchase within a resource group without creating the resource. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @post
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SaaS/validate")
   validatePurchase(
@@ -75,6 +76,7 @@ interface SaasSubscriptionLevelGlobal {
   ): ArmResponse<ResourceValidationResult> | ErrorResponse;
 
   /** Validates a proposed SaaS purchase at subscription scope before a resource group is selected. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @post
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.SaaS/validate")
   validatePurchaseBySubscription(

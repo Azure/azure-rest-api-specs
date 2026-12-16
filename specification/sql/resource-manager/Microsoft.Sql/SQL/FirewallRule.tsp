@@ -34,6 +34,7 @@ interface FirewallRules {
   /**
    * Gets a firewall rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   get is ArmResourceRead<
     FirewallRule,
     Parameters = {
@@ -49,6 +50,7 @@ interface FirewallRules {
   /**
    * Creates or updates a firewall rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     FirewallRule,
     Parameters = {
@@ -64,6 +66,7 @@ interface FirewallRules {
   /**
    * Deletes a firewall rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   delete is ArmResourceDeleteSync<
     FirewallRule,
     Parameters = {
@@ -79,6 +82,7 @@ interface FirewallRules {
   /**
    * Gets a list of firewall rules.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @action("firewallRules")
   listByServer is ArmResourceListByParent<FirewallRule>;
 }

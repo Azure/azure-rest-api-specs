@@ -21,6 +21,7 @@ interface StaticSitesAsyncOperations {
   /**
    * Gets the status of a static site async operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @autoRoute
   @summary("Gets the status of a static site async operation.")
@@ -42,6 +43,7 @@ interface StaticSitesAsyncOperations {
   /**
    * Gets the result of a static site async operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @autoRoute
   @summary("Gets the result of a static site async operation.")

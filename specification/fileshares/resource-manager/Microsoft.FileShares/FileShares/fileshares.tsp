@@ -479,6 +479,7 @@ interface FileShareSnapshots {
 interface Operations {
   // This operation was pulled from "extends Azure.ResourceManager.Operations" so that a @doc description can
   // be added to generate a description in swagger. Primarily done to satisfy lint in azure-rest-api-specs-pr repo.
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @tag("Operations")
   @autoRoute
   @armResourceList(OperationListResult)

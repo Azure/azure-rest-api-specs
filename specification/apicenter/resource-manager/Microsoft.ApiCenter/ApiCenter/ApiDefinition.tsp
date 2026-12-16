@@ -26,6 +26,7 @@ model ApiDefinition is ProxyResource<ApiDefinitionProperties> {
 interface ApiDefinitions {
   @doc("Returns details of the API definition.")
   get is ArmResourceRead<ApiDefinition>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "FIXME: Associate this operation with a registered resource or mark it as a provider operation"
   @doc("Checks if specified API definition exists.")
   @head
   head(
