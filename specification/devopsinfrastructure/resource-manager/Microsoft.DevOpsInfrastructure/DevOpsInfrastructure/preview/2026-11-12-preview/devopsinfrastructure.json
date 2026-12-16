@@ -643,7 +643,7 @@
             "description": "The content of the action request",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/DeleteResourcesDetails"
+              "$ref": "#/definitions/PurgeAgentsDetails"
             }
           }
         ],
@@ -1753,6 +1753,25 @@
           }
         ]
       }
+    },
+    "PurgeAgentsDetails": {
+      "type": "object",
+      "description": "Request body for purging agents from a pool.",
+      "properties": {
+        "resourceIds": {
+          "type": "array",
+          "description": "Resource IDs of the agents to purge, as returned by ResourceDetails_ListByPool.",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "format": "arm-id",
+            "description": "A type definition that refers the id to an Azure Resource Manager resource."
+          }
+        }
+      },
+      "required": [
+        "resourceIds"
+      ]
     },
     "Quota": {
       "type": "object",

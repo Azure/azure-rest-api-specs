@@ -580,11 +580,7 @@ interface Pools {
 
   @doc("Purges the specified agents from the pool. Each resource ID must identify an agent in this pool. Their virtual machines are deleted and replaced according to the pool's scaling settings.")
   @added(Microsoft.DevOpsInfrastructure.Versions.v2026_11_12_preview)
-  purge is ArmResourceActionSync<
-    Pool,
-    DeleteResourcesDetails,
-    NoContentResponse
-  >;
+  purge is ArmResourceActionSync<Pool, PurgeAgentsDetails, NoContentResponse>;
 }
 
 @parentResource(Pool)
@@ -660,6 +656,14 @@ interface ResourceDetails {
 model DeleteResourcesDetails {
   @doc("List of resource IDs to delete.")
   resourceIds: string[];
+}
+
+@doc("Request body for purging agents from a pool.")
+@added(Microsoft.DevOpsInfrastructure.Versions.v2026_11_12_preview)
+model PurgeAgentsDetails {
+  @doc("Resource IDs of the agents to purge, as returned by ResourceDetails_ListByPool.")
+  @minItems(1)
+  resourceIds: armResourceIdentifier[];
 }
 
 /** Represents how SKU capacity scales. */

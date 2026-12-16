@@ -95,6 +95,8 @@ using Microsoft.DevOpsInfrastructure;
 
 @@clientName(DeleteResourcesDetails, "DevOpsDeleteResourcesDetails", "csharp");
 
+@@clientName(PurgeAgentsDetails, "DevOpsPoolPurgeContent", "csharp");
+
 @@clientName(ResourceStatus, "DevOpsResourceStatus", "csharp");
 
 @@clientName(ResourceSku, "DevOpsResourceSku", "csharp");
