@@ -27,10 +27,10 @@ enum Versions {
   v2025_04_01: "2025-04-01",
 
   /**
-   * The 2026-05-01-preview API version.
+   * The 2026-10-01-preview API version.
    */
   @Azure.Core.previewVersion
-  v2026_05_01_preview: "2026-05-01-preview",
+  v2026_10_01_preview: "2026-10-01-preview",
 }
 
 interface Operations extends Azure.ResourceManager.Operations {}
@@ -74,6 +74,18 @@ union EmissionScopeEnum {
 
   @doc("Scope3 carbon emission")
   Scope3: "Scope3",
+
+  string,
+}
+
+@doc("Supported methodologies for calculating Scope2 carbon emissions, as defined by the GHG Protocol. Used with QueryParameter to select how Scope2 emissions are computed.")
+@added(Versions.v2026_10_01_preview)
+union Scope2MethodologyEnum {
+  @doc("Market-based methodology for Scope2 carbon emissions calculation.")
+  Market: "market",
+
+  @doc("Location-based methodology for Scope2 carbon emissions calculation.")
+  Location: "location",
 
   string,
 }
@@ -132,6 +144,10 @@ model QueryFilter {
 
   @doc("List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes.")
   carbonScopeList: EmissionScopeEnum[];
+
+  @doc("Methodology used to calculate Scope2 carbon emissions. Optional. See supported values in Scope2MethodologyEnum (e.g., market, location).")
+  @added(Versions.v2026_10_01_preview)
+  scope2Methodology?: Scope2MethodologyEnum;
 }
 
 @doc("Query filter parameter to configure OverallSummaryReport queries.")
@@ -209,7 +225,7 @@ union OrderByColumnEnum {
 }
 
 @doc("Sorting is supported for columns in billing account scoped ItemDetailsReport. This object includes the column names that sorting is allowed for. Select one of these supported values. The ResourceGroup column is not supported for billing account scope.")
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01_preview)
 union BillingAccountOrderByColumnEnum {
   @doc("The itemName filed in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information.")
   ItemName: "ItemName",
@@ -230,7 +246,7 @@ union BillingAccountOrderByColumnEnum {
 }
 
 @doc("Supported category types for billing account scoped queries. The ResourceGroup and Resource category types are not supported for billing account scope.")
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01_preview)
 union BillingAccountCategoryTypeEnum {
   @doc("Emissions aggregated at the subscription level.")
   Subscription: "Subscription",
@@ -269,7 +285,7 @@ model ItemDetailsQueryFilter extends QueryFilter {
 }
 
 @doc("Query filter parameter for billing account scoped carbon emissions queries. The billing account ID is derived from the URL scope parameter.")
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01_preview)
 @discriminator("reportType")
 model BillingAccountQueryFilter {
   @doc("The ReportType requested for carbon emissions data. Required. Specifies how data is aggregated and displayed in the output, as explained in the ReportTypeEnum.")
@@ -289,10 +305,14 @@ model BillingAccountQueryFilter {
 
   @doc("List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes.")
   carbonScopeList: EmissionScopeEnum[];
+
+  @doc("Methodology used to calculate Scope2 carbon emissions. Optional. See supported values in Scope2MethodologyEnum (e.g., market, location).")
+  @added(Versions.v2026_10_01_preview)
+  scope2Methodology?: Scope2MethodologyEnum;
 }
 
 @doc("Query filter parameter to configure OverallSummaryReport queries scoped to a billing account.")
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01_preview)
 model BillingAccountOverallSummaryReportQueryFilter
   extends BillingAccountQueryFilter {
   @doc("Specifies that the report type is an overall summary report for carbon emissions data.")
@@ -300,7 +320,7 @@ model BillingAccountOverallSummaryReportQueryFilter
 }
 
 @doc("Query filter parameter to configure MonthlySummaryReport queries scoped to a billing account.")
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01_preview)
 model BillingAccountMonthlySummaryReportQueryFilter
   extends BillingAccountQueryFilter {
   @doc("Specifies that the report type is a monthly summary report for carbon emissions data.")
@@ -308,7 +328,7 @@ model BillingAccountMonthlySummaryReportQueryFilter
 }
 
 @doc("Query filter parameter to configure TopItemsSummaryReport queries scoped to a billing account.")
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01_preview)
 model BillingAccountTopItemsSummaryReportQueryFilter
   extends BillingAccountQueryFilter {
   @doc("Specifies that the report type is a top items summary report for carbon emissions data.")
@@ -324,7 +344,7 @@ model BillingAccountTopItemsSummaryReportQueryFilter
 }
 
 @doc("Query filter parameter to configure TopItemsMonthlySummaryReport queries scoped to a billing account.")
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01_preview)
 model BillingAccountTopItemsMonthlySummaryReportQueryFilter
   extends BillingAccountQueryFilter {
   @doc("Specifies that the report type is a top items monthly summary report for carbon emissions data.")
@@ -340,7 +360,7 @@ model BillingAccountTopItemsMonthlySummaryReportQueryFilter
 }
 
 @doc("Query filter parameter to configure ItemDetailsReport queries scoped to a billing account.")
-@added(Versions.v2026_05_01_preview)
+@added(Versions.v2026_10_01_preview)
 model BillingAccountItemDetailsReportQueryFilter
   extends BillingAccountQueryFilter {
   @doc("Specifies that the report type is an item details report for carbon emissions data.")
@@ -432,6 +452,18 @@ model CarbonEmissionData {
 
   @doc("The change in carbon emissions between the current and previous period, calculated as: latestMonthEmissions - previousMonthEmissions.")
   monthlyEmissionsChangeValue?: float64;
+
+  @doc("Scope1 carbon emissions for the specified query parameters, measured in kgCO2E. Returned only when Scope1 is included in carbonScopeList.")
+  @added(Versions.v2026_10_01_preview)
+  scope1Emissions?: float64;
+
+  @doc("Scope2 carbon emissions for the specified query parameters, measured in kgCO2E. Returned only when Scope2 is included in carbonScopeList.")
+  @added(Versions.v2026_10_01_preview)
+  scope2Emissions?: float64;
+
+  @doc("Scope3 carbon emissions for the specified query parameters, measured in kgCO2E. Returned only when Scope3 is included in carbonScopeList.")
+  @added(Versions.v2026_10_01_preview)
+  scope3Emissions?: float64;
 }
 
 @doc("Response for Overall Carbon Emissions Summary")
@@ -671,7 +703,7 @@ interface CarbonService {
     | ErrorResponse;
 
   @doc("API for Carbon Emissions Reports scoped to a billing account.")
-  @added(Versions.v2026_05_01_preview)
+  @added(Versions.v2026_10_01_preview)
   @post
   @route("/{+scope}/providers/Microsoft.Carbon/carbonEmissionReports")
   queryCarbonEmissionReportsByBillingAccount(
