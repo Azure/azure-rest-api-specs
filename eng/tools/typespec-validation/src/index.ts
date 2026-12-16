@@ -1,6 +1,6 @@
 import { parseArgsWithHelp, type CliOption } from "@azure-tools/specs-shared/cli";
 import { ConsoleLogger, type ILogger } from "@azure-tools/specs-shared/logger";
-import { type Suppression } from "@azure-tools/suppressions";
+import { isWholeToolSuppression, type Suppression } from "@azure-tools/suppressions";
 import debug from "debug";
 import { stat } from "node:fs/promises";
 import { availableParallelism } from "node:os";
@@ -394,7 +394,7 @@ export async function main({ fix: defaultFix }: RuleExecutionOptions = {}) {
   const suppressions: Suppression[] = await getSuppressions(absolutePath);
 
   // Suppressions for the whole tool must have no rules or sub-rules
-  const toolSuppressions = suppressions.filter((s) => !s.rules?.length && !s.subRules?.length);
+  const toolSuppressions = suppressions.filter(isWholeToolSuppression);
 
   if (toolSuppressions && toolSuppressions[0]) {
     // Use reason from first matching suppression and ignore rest

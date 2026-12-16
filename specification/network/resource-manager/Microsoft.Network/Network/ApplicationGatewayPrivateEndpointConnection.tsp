@@ -38,6 +38,7 @@ interface ApplicationGatewayPrivateEndpointConnections {
   /**
    * Gets the specified private endpoint connection on application gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     ApplicationGatewayPrivateEndpointConnection,
     Error = CloudError
@@ -46,6 +47,7 @@ interface ApplicationGatewayPrivateEndpointConnections {
   /**
    * Updates the specified private endpoint connection on application gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   update is ArmResourceCreateOrReplaceAsync<
@@ -60,6 +62,7 @@ interface ApplicationGatewayPrivateEndpointConnections {
   /**
    * Deletes the specified private endpoint connection on application gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     ApplicationGatewayPrivateEndpointConnection,
@@ -73,6 +76,7 @@ interface ApplicationGatewayPrivateEndpointConnections {
   /**
    * Lists all private endpoint connections on an application gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     ApplicationGatewayPrivateEndpointConnection,
     Error = CloudError

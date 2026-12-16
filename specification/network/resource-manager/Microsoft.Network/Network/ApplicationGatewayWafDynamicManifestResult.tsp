@@ -62,6 +62,7 @@ interface ApplicationGatewayWafDynamicManifestResults {
   /**
    * Gets the regional application gateway waf manifest.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ApplicationGatewayWafDynamicManifestResultOps.Read<
     ApplicationGatewayWafDynamicManifestResult,
     OverrideErrorType = CloudError
@@ -70,6 +71,7 @@ interface ApplicationGatewayWafDynamicManifestResults {
   /**
    * Gets the regional application gateway waf manifest.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   applicationGatewayWafDynamicManifestsGet is ArmResourceListByParent<
     ApplicationGatewayWafDynamicManifestResult,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters,

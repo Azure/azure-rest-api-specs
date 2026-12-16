@@ -107,6 +107,7 @@ interface SwapResources {
   /**
    * Gets the SwapResource which identifies the slot type for the specified cloud service. The slot type on a cloud service can either be Staging or Production
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published VipSwap_Get path uses the resource-group parameter {groupName}."
   @tag("VipSwap")
   get is CloudServiceOps.Read<SwapResource, ErrorType = CloudError>;
@@ -114,6 +115,7 @@ interface SwapResources {
   /**
    * Performs vip swap operation on swappable cloud services.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published VipSwap_Create path uses the resource-group parameter {groupName}."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -132,6 +134,7 @@ interface SwapResources {
   /**
    * Gets the list of SwapResource which identifies the slot type for the specified cloud service. The slot type on a cloud service can either be Staging or Production
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name" "Back compat: The published VipSwap_List path uses the resource-group parameter {groupName}."
   @tag("VipSwap")
   @action("cloudServiceSlots")
