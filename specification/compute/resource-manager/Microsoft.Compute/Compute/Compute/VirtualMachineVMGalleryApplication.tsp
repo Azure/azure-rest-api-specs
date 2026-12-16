@@ -118,7 +118,7 @@ interface VirtualMachineVMGalleryApplications {
   >;
 
   /**
-   * Updates a gallery application on a virtual machine. A request containing only tags is completed synchronously.
+   * Updates a gallery application on a virtual machine.
    */
   @added(Versions.v2026_09_01)
   @patch(#{ implicitOptionality: false })
