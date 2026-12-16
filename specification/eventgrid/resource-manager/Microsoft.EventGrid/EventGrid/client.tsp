@@ -585,36 +585,6 @@ union PrivateEndpointConnectionsParentTypeCsharp {
   "csharp"
 );
 @@clientName(IpAddressType, "EventGridNamespaceIPAddressType", "csharp");
-@@clientDoc(
-  UpdateAutoScaleConfiguration,
-  "Auto-scale settings to update on the namespace resource.",
-  DocumentationMode.replace,
-  "csharp"
-);
-@@clientDoc(
-  AutoScaleConfiguration.minimumThroughputUnits,
-  "Minimum number of Throughput Units for auto-scaling. Valid only when auto-scaling is enabled.",
-  DocumentationMode.replace,
-  "csharp"
-);
-@@clientDoc(
-  AutoScaleConfiguration.maximumThroughputUnits,
-  "Maximum number of Throughput Units for auto-scaling. Valid only when auto-scaling is enabled.",
-  DocumentationMode.replace,
-  "csharp"
-);
-@@clientDoc(
-  UpdateAutoScaleConfiguration.minimumThroughputUnits,
-  "Minimum number of Throughput Units for auto-scaling. Valid only when auto-scaling is enabled.",
-  DocumentationMode.replace,
-  "csharp"
-);
-@@clientDoc(
-  UpdateAutoScaleConfiguration.maximumThroughputUnits,
-  "Maximum number of Throughput Units for auto-scaling. Valid only when auto-scaling is enabled.",
-  DocumentationMode.replace,
-  "csharp"
-);
 @@alternateType(
   WebhookAuthenticationSettings.azureActiveDirectoryApplicationIdOrUri,
   url,
