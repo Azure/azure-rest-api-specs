@@ -1,4 +1,4 @@
-import { createRule, paramMessage, type Model, type Type } from "@typespec/compiler";
+import { createRule, getProperty, paramMessage, type Type } from "@typespec/compiler";
 import { createReporter, getRuleUrl } from "./rule-helpers.ts";
 import { getTypeUsage } from "./type-usage.ts";
 
@@ -46,14 +46,12 @@ export const useUnionVariantReferenceRule = createRule({
         if (type.kind !== "String" || model?.node === undefined) return;
         if (property.node?.parent !== model.node) return;
         if (getTypeUsage(program).openAIOnly.has(property)) return;
-        for (let base: Model | undefined = model.baseModel; base; base = base.baseModel) {
-          const inherited = base.properties.get(property.name);
-          if (inherited === undefined) continue;
-          const reference = findNamedMember(inherited.type, type.value);
-          if (reference !== undefined) {
-            report({ target: property, format: { reference, value: type.value } });
-          }
-          return;
+        if (model.baseModel === undefined) return;
+        const inherited = getProperty(model.baseModel, property.name);
+        if (inherited === undefined) return;
+        const reference = findNamedMember(inherited.type, type.value);
+        if (reference !== undefined) {
+          report({ target: property, format: { reference, value: type.value } });
         }
       },
     };
