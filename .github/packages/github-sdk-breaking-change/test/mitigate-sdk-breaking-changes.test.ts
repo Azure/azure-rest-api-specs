@@ -2,6 +2,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { ExecFileOptions, ExecResult } from "@azure-tools/specs-shared/exec";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { parse } from "yaml";
 
 const { execFileMock } = vi.hoisted(() => ({
   execFileMock:
@@ -50,7 +51,8 @@ beforeEach(async () => {
               breakingChange: "Model changed",
               category: "spec change",
               suggestedFix: "Restore compatibility",
-              originBreaks: ["- Model property removed", "- Method signature changed"],
+              originBreaks: ["Model property removed", "Method signature changed"],
+              suppressionStatus: "none",
             },
           ],
         },
@@ -84,6 +86,7 @@ describe("mitigateSdkBreakingChanges", () => {
         sdkPackage: "",
         analysisStatus,
         breakingChanges: [],
+        HasUnsuppressedBreakingChange: false,
       });
       await writeFile(analysisResultPath, JSON.stringify(analysis));
 
@@ -150,6 +153,34 @@ describe("mitigateSdkBreakingChanges", () => {
       ].join("\n\n"),
     );
     expect(core.summary.write).toHaveBeenCalledOnce();
+  });
+
+  it("preserves suppression entries as YAML strings", async () => {
+    const originBreaks = [
+      "CP0002: Member 'X' was removed.",
+      "true",
+      "Removed member # details",
+      "First line\nSecond line",
+    ];
+    const analysis = AnalysisResultSchema.parse(
+      JSON.parse(await readFile(analysisResultPath, "utf8")),
+    );
+    analysis.projects[0].breakingChanges[0].originBreaks = originBreaks;
+    await writeFile(analysisResultPath, JSON.stringify(analysis));
+
+    await mitigateSdkBreakingChanges({
+      core,
+      analysisResultPath,
+      mitigationResultPath,
+      mitigationWorkflowUrl: "https://github.com/owner/repo/actions/runs/456",
+      specificationRepositoryPath,
+      resultDirPath: temporaryDirectory,
+      azureSdkCliPath: join(temporaryDirectory, "azsdk"),
+    });
+
+    const summary = String(core.summary.addRaw.mock.calls[0][0]);
+    const snippet = /```yaml\n([\s\S]*?)```/.exec(summary)?.[1];
+    expect(parse(snippet ?? "")).toEqual(originBreaks);
   });
 
   it("logs command errors and continues", async () => {
@@ -239,7 +270,8 @@ describe("mitigateSdkBreakingChanges", () => {
                 breakingChange: "Model changed",
                 category: "spec change",
                 suggestedFix: "Restore compatibility",
-                originBreaks: ["- Model property removed"],
+                originBreaks: ["Model property removed"],
+                suppressionStatus: "none",
               },
             ],
           },
@@ -262,13 +294,53 @@ describe("mitigateSdkBreakingChanges", () => {
       JSON.parse(await readFile(mitigationResultPath, "utf8")),
     );
     expect(result.status).toBe("failure");
-    expect(result.errorMessage).toContain("Missing.Service");
+    expect(result.message).toContain("Missing.Service");
     expect(consoleErrorMock).toHaveBeenCalledWith(
       "SDK breaking-change mitigation failed.",
       expect.any(Error),
     );
     expect(core.summary.addRaw).toHaveBeenCalledExactlyOnceWith(
       `## SDK breaking-change mitigation\n\n**Analyzed commit:** \`${"a".repeat(40)}\``,
+    );
+    expect(core.summary.write).toHaveBeenCalledOnce();
+  });
+
+  it("skips mitigation when the analysis has no unsuppressed breaking changes", async () => {
+    const analysis = AnalysisResultSchema.parse(
+      JSON.parse(await readFile(analysisResultPath, "utf8")),
+    );
+    analysis.HasUnsuppressedBreakingChange = false;
+    await writeFile(analysisResultPath, JSON.stringify(analysis));
+    await mkdir(join(temporaryDirectory, "results"), { recursive: true });
+
+    await mitigateSdkBreakingChanges({
+      core,
+      analysisResultPath,
+      mitigationResultPath,
+      mitigationWorkflowUrl: "https://github.com/owner/repo/actions/runs/456",
+      specificationRepositoryPath,
+      resultDirPath: temporaryDirectory,
+      azureSdkCliPath: join(temporaryDirectory, "azsdk"),
+    });
+
+    const result = MitigationResultSchema.parse(
+      JSON.parse(await readFile(mitigationResultPath, "utf8")),
+    );
+    expect(result).toEqual({
+      schemaVersion: 1,
+      status: "skipped",
+      prNumber: 42,
+      headSha: "a".repeat(40),
+      sdkLanguage: "Java",
+      mitigationWorkflowUrl: "https://github.com/owner/repo/actions/runs/456",
+      message: "No unsuppressed breaking changes to mitigate.",
+      projects: [],
+      customizationCode: "",
+    });
+    expect(execFileMock).not.toHaveBeenCalled();
+    expect(core.setFailed).not.toHaveBeenCalled();
+    expect(core.summary.addRaw).toHaveBeenCalledExactlyOnceWith(
+      `## SDK breaking-change mitigation\n\n**Analyzed commit:** \`${"a".repeat(40)}\`\n\nNo unsuppressed breaking changes detected. Skipping mitigation.`,
     );
     expect(core.summary.write).toHaveBeenCalledOnce();
   });
