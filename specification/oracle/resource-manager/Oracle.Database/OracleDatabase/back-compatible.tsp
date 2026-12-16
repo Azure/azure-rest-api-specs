@@ -144,3 +144,13 @@ using Oracle.Database;
   Azure.ResourceManager.Foundations.ResourceUpdateModel.properties,
   "autorest"
 );
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Back compatibility"
+@@Azure.ClientGenerator.Core.Legacy.flattenProperty(
+  NetworkAnchorUpdate.properties,
+  "autorest"
+);
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Back compatibility"
+@@Azure.ClientGenerator.Core.Legacy.flattenProperty(
+  DbSystemUpdate.properties,
+  "autorest"
+);
