@@ -33,6 +33,7 @@ interface VMInsightsOnboardingStatuses {
   /**
    * Retrieves the VM Insights onboarding status for the specified resource or resource scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResponseWithError for its error response."
   @tag("VM Insights Onboarding")
   getOnboardingStatus is Extension.Read<
     Extension.ScopeParameter,

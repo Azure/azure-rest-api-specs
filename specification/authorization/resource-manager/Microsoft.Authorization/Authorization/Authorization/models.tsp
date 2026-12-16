@@ -753,6 +753,7 @@ model RoleAssignmentScheduleRequestProperties {
   /**
    * The role assignment schedule request scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only scope; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   scope?: string;
 
@@ -1057,6 +1058,7 @@ model RoleEligibilityScheduleRequestProperties {
   /**
    * The role eligibility schedule request scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only scope; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   scope?: string;
 
@@ -1349,6 +1351,7 @@ model RoleManagementPolicyAssignmentProperties {
   /**
    * The role management policy scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published policy assignment PUT accepts scope in both the path and the request body."
   scope?: string;
 
   /**

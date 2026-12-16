@@ -20,6 +20,11 @@ enum Versions {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/version-progression" "Existing API"
   v2025_03_21: "2025-03-21",
+
+  /**
+   * The 2026-03-01-preview API version.
+   */
+  v2026_03_01_preview: "2026-03-01-preview",
 }
 
 /**
@@ -113,12 +118,14 @@ model MarketplaceDetails {
   /**
    * Plan Id
    */
-  planId: string;
+  @madeOptional(Dell.Storage.Versions.v2026_03_01_preview)
+  planId?: string;
 
   /**
    * Offer Id
    */
-  offerId: string;
+  @madeOptional(Dell.Storage.Versions.v2026_03_01_preview)
+  offerId?: string;
 
   /**
    * Publisher Id
@@ -133,7 +140,8 @@ model MarketplaceDetails {
   /**
    * Plan Name
    */
-  planName: string;
+  @madeOptional(Dell.Storage.Versions.v2026_03_01_preview)
+  planName?: string;
 
   /**
    * Marketplace subscription status
@@ -150,6 +158,12 @@ model MarketplaceDetails {
    * Term Unit
    */
   termUnit?: string;
+
+  /**
+   * SaaS Resource Id for the marketplace subscription
+   */
+  @added(Dell.Storage.Versions.v2026_03_01_preview)
+  saasResourceId?: string;
 }
 
 /**

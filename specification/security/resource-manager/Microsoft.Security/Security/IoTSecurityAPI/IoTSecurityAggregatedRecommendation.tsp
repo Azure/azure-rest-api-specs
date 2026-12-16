@@ -41,6 +41,7 @@ interface IoTSecurityAggregatedRecommendations {
   /**
    * Use this method to get the aggregated security analytics recommendation of yours IoT Security solution. This aggregation is performed by recommendation name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Aggregated Recommendation")
   get is ArmResourceRead<
     IoTSecurityAggregatedRecommendation,
@@ -50,6 +51,7 @@ interface IoTSecurityAggregatedRecommendations {
   /**
    * Use this method to get the list of aggregated security analytics recommendations of yours IoT Security solution.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Aggregated Recommendation")
   list is ArmResourceListByParent<
     IoTSecurityAggregatedRecommendation,

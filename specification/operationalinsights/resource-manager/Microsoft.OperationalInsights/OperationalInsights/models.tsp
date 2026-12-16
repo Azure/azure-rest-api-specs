@@ -1530,6 +1530,7 @@ model LinkedStorageAccountsProperties {
   /**
    * Linked storage accounts type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only data source type; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   dataSourceType?: DataSourceType;
 
@@ -1716,6 +1717,7 @@ model LogAnalyticsQueryPackQueryProperties {
   /**
    * The unique ID of your application. This field cannot be changed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only query ID; the rule also checks response-only properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-duplicate-property" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @visibility(Lifecycle.Read)
   id?: string;

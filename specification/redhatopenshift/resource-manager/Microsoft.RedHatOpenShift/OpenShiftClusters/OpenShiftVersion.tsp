@@ -49,12 +49,14 @@ interface OpenShiftVersions {
   /**
    * This operation returns installable OpenShift version as a string.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Gets an available OpenShift version to install in the specified location.")
   get is OpenShiftVersionsOps.Read<OpenShiftVersion>;
 
   /**
    * The operation returns the installable OpenShift versions as a string.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Lists all OpenShift versions available to install in the specified location.")
   list is OpenShiftVersionsOps.List<
     OpenShiftVersion,
