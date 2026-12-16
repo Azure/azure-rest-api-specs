@@ -117,7 +117,7 @@ namespace Azure.AI.Projects {
 
   /** A project-scoped knowledge base attached to an agent. */
   @extension("x-ms-foundry-meta", PreviewTool)
-  model KnowledgeBaseTool extends OpenAI.Tool {
+  model KnowledgeBasePreviewTool extends OpenAI.Tool {
     /** The native Knowledge tool discriminator. */
     type: "knowledge_base_preview";
 

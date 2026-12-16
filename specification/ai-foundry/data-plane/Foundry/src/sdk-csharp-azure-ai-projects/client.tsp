@@ -1,3 +1,4 @@
+import "@typespec/http-client";
 import "../common/service.tsp";
 import "../sdk-common/error.default.tsp";
 import "../agent-insights/routes.tsp";
@@ -292,6 +293,109 @@ namespace Azure.AI.Projects;
 );
 
 @@clientName(MemoryStoreDeleteScopeResponse.deleted, "IsDeleted", "csharp");
+
+// --------------------------------------------------------------------------------
+// Knowledge bases and knowledge sources sub‐clients (Private Preview)
+// --------------------------------------------------------------------------------
+
+@@TypeSpec.HttpClient.experimental(
+  KnowledgeBases,
+  #{ emitterScope: "@typespec/http-client-csharp", diagnosticId: "AAIP001" }
+);
+@@TypeSpec.HttpClient.experimental(
+  KnowledgeSources,
+  #{ emitterScope: "@typespec/http-client-csharp", diagnosticId: "AAIP001" }
+);
+
+@@clientName(KnowledgeBases.get, "getKnowledgeBase", "csharp");
+@@clientName(KnowledgeBases.list, "listKnowledgeBases", "csharp");
+@@clientName(KnowledgeSources.get, "getKnowledgeSource", "csharp");
+@@clientName(KnowledgeSources.list, "listKnowledgeSources", "csharp");
+
+// The SDK hand-writes a public UploadFile that formats Content-Disposition.
+@@access(KnowledgeSources.uploadFile, Access.internal, "csharp");
+
+// ApiError generates as the package-internal FoundryOpenAIError.
+@@alternateType(KnowledgeSourceStatusResult.error, unknown, "csharp");
+
+@@clientName(
+  KnowledgeSourceReference.enable_image_serving,
+  "IsImageServingEnabled",
+  "csharp"
+);
+@@clientName(
+  KnowledgeSourceReference.enable_freshness,
+  "IsFreshnessEnabled",
+  "csharp"
+);
+@@clientName(KnowledgeBaseCorsConfig.max_age_in_seconds, "MaxAge", "csharp");
+@@clientName(
+  KnowledgeSourceSynchronizationError.doc_id,
+  "DocumentId",
+  "csharp"
+);
+@@clientName(
+  KnowledgeSourceSynchronizationState.start_time,
+  "StartedAt",
+  "csharp"
+);
+@@clientName(
+  KnowledgeSourceCompletedSynchronizationState.start_time,
+  "StartedAt",
+  "csharp"
+);
+@@clientName(
+  KnowledgeSourceCompletedSynchronizationState.end_time,
+  "EndedAt",
+  "csharp"
+);
+
+@@clientName(
+  AzureBlobKnowledgeSourceParameters,
+  "AzureBlobKnowledgeSourceConfiguration",
+  "csharp"
+);
+@@clientName(
+  AzureBlobKnowledgeSourceUpdateParameters,
+  "AzureBlobKnowledgeSourceConfigurationUpdate",
+  "csharp"
+);
+@@clientName(
+  KnowledgeSourceIngestionParameters,
+  "KnowledgeSourceIngestionConfiguration",
+  "csharp"
+);
+@@clientName(
+  WebKnowledgeSourceParameters,
+  "WebKnowledgeSourceConfiguration",
+  "csharp"
+);
+@@clientName(
+  AzureBlobKnowledgeSource.azure_blob_parameters,
+  "AzureBlobConfiguration",
+  "csharp"
+);
+@@clientName(
+  KnowledgeSourceUpdate.azure_blob_parameters,
+  "AzureBlobConfiguration",
+  "csharp"
+);
+@@clientName(
+  AzureBlobKnowledgeSourceParameters.ingestion_parameters,
+  "IngestionConfiguration",
+  "csharp"
+);
+@@clientName(
+  AzureBlobKnowledgeSourceUpdateParameters.ingestion_parameters,
+  "IngestionConfiguration",
+  "csharp"
+);
+@@clientName(WebKnowledgeSource.web_parameters, "WebConfiguration", "csharp");
+@@clientName(
+  KnowledgeSourceUpdate.web_parameters,
+  "WebConfiguration",
+  "csharp"
+);
 // --------------------------------------------------------------------------------
 // Schedules sub‐client
 // --------------------------------------------------------------------------------

@@ -48596,7 +48596,7 @@ components:
       x-ms-foundry-meta:
         required_previews:
           - Knowledge=V2Preview
-    KnowledgeBaseTool:
+    KnowledgeBasePreviewTool:
       type: object
       required:
         - type
@@ -84775,7 +84775,7 @@ components:
       discriminator:
         propertyName: type
         mapping:
-          knowledge_base_preview: '#/components/schemas/KnowledgeBaseTool'
+          knowledge_base_preview: '#/components/schemas/KnowledgeBasePreviewTool'
           microsoft_copilot_toolset_preview: '#/components/schemas/MicrosoftCopilotToolsetPreview'
           github_copilot_toolset_preview: '#/components/schemas/GitHubCopilotToolsetPreview'
           bing_grounding: '#/components/schemas/BingGroundingTool'
