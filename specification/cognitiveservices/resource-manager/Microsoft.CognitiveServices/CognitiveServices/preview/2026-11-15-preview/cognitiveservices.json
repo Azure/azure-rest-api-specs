@@ -4555,7 +4555,7 @@
         "tags": [
           "AccountCostControls"
         ],
-        "description": "Updates an account-owned cost control. Omitting properties preserves all existing cost control properties; setting properties to null or an empty object ({}) clears them all.\nA non-empty properties object updates selected fields, preserving omitted fields; a successful update that leaves the cost control unchanged retains its entity tag.\nThe complete merged result may contain at most one notification, including disabled notifications, and one Block action.\nExceeding either limit returns HTTP 400 without changing the stored definition.",
+        "description": "Updates an account-owned cost control. Omitting properties returns HTTP 400; setting properties to null or an empty object ({}) resets optional settings while preserving required budget properties.\nA non-empty properties object updates selected fields, preserving omitted fields; a successful update that leaves the cost control unchanged retains its entity tag.\nThe complete merged result may contain at most one notification, including disabled notifications, and one Block action.\nExceeding either limit returns HTTP 400 without changing the stored definition.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
@@ -10016,7 +10016,7 @@
         "tags": [
           "ProjectCostControls"
         ],
-        "description": "Updates a Foundry project cost control. Omitting properties preserves all existing cost control properties; setting properties to null or an empty object ({}) clears them all.\nA non-empty properties object updates selected fields, preserving omitted fields; a successful update that leaves the cost control unchanged retains its entity tag.\nThe complete merged result may contain at most one notification, including disabled notifications, and one Block action.\nExceeding either limit returns HTTP 400 without changing the stored definition.",
+        "description": "Updates a Foundry project cost control. Omitting properties returns HTTP 400; setting properties to null or an empty object ({}) resets optional settings while preserving required budget properties.\nA non-empty properties object updates selected fields, preserving omitted fields; a successful update that leaves the cost control unchanged retains its entity tag.\nThe complete merged result may contain at most one notification, including disabled notifications, and one Block action.\nExceeding either limit returns HTTP 400 without changing the stored definition.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
@@ -19642,11 +19642,11 @@
     },
     "CostControlPatch": {
       "type": "object",
-      "description": "A partial budget update. Omitting properties preserves all existing budget properties.\nSetting properties to null or an empty object ({}) clears all existing budget properties.\nA non-empty properties object updates the supplied fields according to their merge semantics; omitted fields retain their existing values.",
+      "description": "A partial budget update. The properties member is required; omitting it returns HTTP 400.\nSetting properties to null or an empty object ({}) resets optional settings while preserving required budget properties.\nA non-empty properties object updates the supplied fields according to their merge semantics; omitted fields retain their existing values.",
       "properties": {
         "properties": {
           "$ref": "#/definitions/CostControlPatchProperties",
-          "description": "The budget properties to update. Omission preserves existing properties.\nNull or an empty object ({}) clears all existing properties.",
+          "description": "The budget properties to update. This member is required; omitting it returns HTTP 400.\nNull or an empty object ({}) resets optional settings while preserving required budget properties.",
           "x-nullable": true
         }
       }

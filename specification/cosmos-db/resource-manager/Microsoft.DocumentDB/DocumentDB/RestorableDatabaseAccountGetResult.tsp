@@ -37,6 +37,7 @@ interface RestorableDatabaseAccountGetResults {
   /**
    * Retrieves the properties of an existing Azure Cosmos DB restorable database account.  This call requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/read/*' permission.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getByLocation is ArmResourceRead<
     RestorableDatabaseAccountGetResult,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters,
@@ -46,6 +47,7 @@ interface RestorableDatabaseAccountGetResults {
   /**
    * Lists all the restorable Azure Cosmos DB database accounts available under the subscription and in a region.  This call requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/read' permission.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   listByLocation is ArmResourceListByParent<
     RestorableDatabaseAccountGetResult,
@@ -57,6 +59,7 @@ interface RestorableDatabaseAccountGetResults {
   /**
    * Show the event feed of all mutations done on all the Azure Cosmos DB SQL databases under the restorable account.  This helps in scenario where database was accidentally deleted to get the deletion time.  This API requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @get
   @action("restorableSqlDatabases")
@@ -71,6 +74,7 @@ interface RestorableDatabaseAccountGetResults {
   /**
    * Show the event feed of all mutations done on all the Azure Cosmos DB SQL containers under a specific database.  This helps in scenario where container was accidentally deleted.  This API requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @get
   @action("restorableSqlContainers")
@@ -104,6 +108,7 @@ interface RestorableDatabaseAccountGetResults {
   /**
    * Return a list of database and container combo that exist on the account at the given timestamp and location. This helps in scenarios to validate what resources exist at given timestamp and location. This API requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @get
   @action("restorableSqlResources")
@@ -119,6 +124,7 @@ interface RestorableDatabaseAccountGetResults {
   /**
    * Show the event feed of all mutations done on all the Azure Cosmos DB MongoDB databases under the restorable account.  This helps in scenario where database was accidentally deleted to get the deletion time.  This API requires  'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @get
   @action("restorableMongodbDatabases")
@@ -133,6 +139,7 @@ interface RestorableDatabaseAccountGetResults {
   /**
    * Show the event feed of all mutations done on all the Azure Cosmos DB MongoDB collections under a specific database.  This helps in scenario where container was accidentally deleted.  This API requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @get
   @action("restorableMongodbCollections")
@@ -148,6 +155,7 @@ interface RestorableDatabaseAccountGetResults {
   /**
    * Return a list of database and collection combo that exist on the account at the given timestamp and location. This helps in scenarios to validate what resources exist at given timestamp and location. This API requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @get
   @action("restorableMongodbResources")
@@ -163,6 +171,7 @@ interface RestorableDatabaseAccountGetResults {
   /**
    * Show the event feed of all mutations done on all the Azure Cosmos DB Gremlin databases under the restorable account. This helps in scenario where database was accidentally deleted to get the deletion time. This API requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @get
   @action("restorableGremlinDatabases")
@@ -177,6 +186,7 @@ interface RestorableDatabaseAccountGetResults {
   /**
    * Show the event feed of all mutations done on all the Azure Cosmos DB Gremlin graphs under a specific database. This helps in scenario where container was accidentally deleted. This API requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @get
   @action("restorableGraphs")
@@ -210,6 +220,7 @@ interface RestorableDatabaseAccountGetResults {
   /**
    * Return a list of gremlin database and graphs combo that exist on the account at the given timestamp and location. This helps in scenarios to validate what resources exist at given timestamp and location. This API requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @get
   @action("restorableGremlinResources")
@@ -225,6 +236,7 @@ interface RestorableDatabaseAccountGetResults {
   /**
    * Show the event feed of all mutations done on all the Azure Cosmos DB Tables. This helps in scenario where table was accidentally deleted. This API requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @get
   @action("restorableTables")
@@ -252,6 +264,7 @@ interface RestorableDatabaseAccountGetResults {
   /**
    * Return a list of tables that exist on the account at the given timestamp and location. This helps in scenarios to validate what resources exist at given timestamp and location. This API requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @get
   @action("restorableTableResources")

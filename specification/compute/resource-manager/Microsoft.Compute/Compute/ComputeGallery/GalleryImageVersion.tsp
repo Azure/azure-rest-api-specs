@@ -33,12 +33,14 @@ interface GalleryImageVersions {
   /**
    * Retrieves information about a gallery image version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ComputeResourceRead<
     GalleryImageVersion,
     Parameters = {
       /**
        * The expand expression to apply on the operation.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing GalleryImageVersions.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: ReplicationStatusTypes;
     }
@@ -47,6 +49,7 @@ interface GalleryImageVersions {
   /**
    * Create or update a gallery image version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "For backward compatibility"
   createOrUpdate is ComputeResourceCreateOrReplaceAsync<
@@ -68,6 +71,7 @@ interface GalleryImageVersions {
   /**
    * Update a gallery image version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ComputeCustomPatchAsync<
     GalleryImageVersion,
@@ -80,6 +84,7 @@ interface GalleryImageVersions {
   /**
    * Delete a gallery image version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   delete is ComputeResourceDeleteAsync<
     GalleryImageVersion,
@@ -87,6 +92,7 @@ interface GalleryImageVersions {
       /**
        * Specifies whether to bypass the gallery's soft-delete policy and permanently delete the gallery image version. If true, the version is not retained in the recycle bin and cannot be restored. If false or omitted, the version is soft-deleted when the gallery's soft-delete policy is enabled and permanently deleted when the policy is disabled.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing GalleryImageVersions.delete.bypassSoftDelete retains the bypassSoftDelete query parameter for DELETE operations; preserve wire compatibility."
       @added(Versions.v2026_03_03)
       @query("bypassSoftDelete")
       bypassSoftDelete?: boolean;
@@ -100,6 +106,7 @@ interface GalleryImageVersions {
   /**
    * List gallery image versions in a gallery image definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByGalleryImage is ComputeResourceListByParent<
     GalleryImageVersion,
     Response = ArmResponse<GalleryImageVersionList>

@@ -5,7 +5,6 @@ import type {
   GitHub,
   GitHubScriptArgs,
   RestEndpointMethodTypes,
-  WebhookEvent,
   WorkflowRuns,
 } from "@azure-tools/github-core/github";
 /*
@@ -15,7 +14,7 @@ import type {
 
   It will trigger on:
 
-  - label addition / removal to a PR
+  - PR events (including label addition / removal), relayed by the unprivileged "Summarize Checks - Events" workflow
   - when one of a set of required workflows configured in .github/workflows/summarize-checks.yaml completes
 
   While handling the incoming trigger, it will:
@@ -30,7 +29,6 @@ import type {
 */
 
 // #region imports/constants
-import { execFile } from "../../../shared/src/exec.ts";
 import { isFullGitSha } from "../../../shared/src/git.ts";
 import { CheckConclusion, PER_PAGE_MAX } from "../../../shared/src/github.ts";
 import {
@@ -46,8 +44,7 @@ import {
 } from "../../../shared/src/markdown.ts";
 import { intersect } from "../../../shared/src/set.ts";
 import { byDate, invert } from "../../../shared/src/sort.ts";
-import { parseSignoffDispatchInputs } from "../arm-auto-signoff/arm-signoff-dispatch.ts";
-import { parseResolvedTargetFromEnv } from "./resolve-target.ts";
+import { extractSummarizeChecksTarget, parseResolvedTargetFromEnv } from "./resolve-target.ts";
 import {
   commentOrUpdate,
   createIssueCommentsCache,
@@ -61,18 +58,20 @@ import {
 } from "../contributor-readiness.ts";
 import { statusBadge, type CommentStatus } from "./comment-status.ts";
 import { buildSdkBreakingChangesSummary, hasSdkBreakingChanges } from "./sdk-breaking-changes.ts";
-import { extractInputs } from "@azure-tools/github-core/context";
 import { TYPESPEC_SUPPRESSIONS_APPROVED_LABEL } from "../label.ts";
 import { reconcileBreakingChangeLabels } from "./breaking-change-labels.ts";
 import {
   MONITORED_STATUS_CHECKS,
   selectChecksForEvent,
-  syncMonitoredStatusesImpl,
+  syncMonitoredStatuses,
 } from "../set-status.ts";
 import { reconcileTypeSpecSuppressions } from "../typespec-suppressions/suppressions-comment.ts";
 import {
   ImpactAssessmentSchema,
   brChRevApproval,
+  type ImpactAssessment,
+  type LabelContext,
+  type RequiredLabelRule,
   getViolatedRequiredLabelsRules,
   processImpactAssessment,
   verRevApproval,
@@ -89,10 +88,6 @@ import {
   typeSpecSuppressionsTsg,
   specChangePoliciesTsg,
 } from "./tsgs.ts";
-
-import fs from "node:fs/promises";
-import os from "node:os";
-import path from "node:path";
 
 export type CheckMetadata = {
   precedence: number;
@@ -127,8 +122,6 @@ export type WorkflowRunInfo = {
   createdAt: string;
   updatedAt: string;
 };
-
-export type RequiredLabelRule = import("./labelling.ts").RequiredLabelRule;
 
 export type CheckRunResult = {
   name: string;
@@ -302,13 +295,6 @@ const CHECK_METADATA: CheckMetadata[] = [
   },
 ];
 
-// during renderAutomatedMergingRequirementsMetCheck we resolve the result of
-// automated merge requirements met by from the result of and(requiredChecks).
-// if any are pending, automated merging requirements is pending. This is ripe for complete removal
-// in favor of just honoring the `required` checks results directly.
-
-const EXCLUDED_CHECK_NAMES: string[] = [];
-
 // #endregion
 // #region core
 
@@ -324,7 +310,6 @@ export type SummarizeChecksOutputs = {
 
 export type SummarizeChecksSharedState = {
   pr?: PullRequestSnapshot;
-  labelNames?: string[];
   commentsCache?: IssueCommentsCache;
   workflowRuns?: WorkflowRuns;
   outputs?: SummarizeChecksOutputs;
@@ -348,25 +333,9 @@ export default async function summarizeChecks({
   };
 
   try {
-    const preResolved = parseResolvedTargetFromEnv(process.env, context.repo);
-    let owner: string;
-    let repo: string;
-    let issue_number: number;
-    let head_sha: string;
-
-    if (preResolved) {
-      ({ owner, repo, issue_number, head_sha } = preResolved);
-    } else {
-      const extracted = await extractInputs(github, context, core);
-      ({ owner, repo, issue_number, head_sha } = extracted);
-
-      // Dispatched by Update Labels, which has no PR payload.
-      if (context.eventName === "workflow_dispatch") {
-        ({ issue_number, head_sha } = parseSignoffDispatchInputs(
-          (context.payload as WebhookEvent<"workflow-dispatch">).inputs,
-        ));
-      }
-    }
+    const { owner, repo, issue_number, head_sha } =
+      parseResolvedTargetFromEnv(process.env, context.repo) ??
+      (await extractSummarizeChecksTarget({ github, context, core }));
 
     if (!issue_number) {
       core.warning(`No issue number found for this event. Exiting summarize-checks.js early.`);
@@ -443,7 +412,7 @@ export default async function summarizeChecks({
       deferredErrors.push(listError);
     }
 
-    let currentLabels = pr.labels.map((label) => (typeof label === "string" ? label : label.name));
+    let currentLabels = getLabelNames(pr);
     const unverifiedOverrideContexts = new Set<string>();
 
     if (workflowRuns) {
@@ -482,7 +451,7 @@ export default async function summarizeChecks({
         ? new Set<string>()
         : new Set(selectChecksForEvent(context).map((check) => check.requiredStatusName));
       try {
-        const statusResult = await syncMonitoredStatusesImpl({
+        const statusResult = await syncMonitoredStatuses({
           owner,
           repo,
           head_sha: effectiveHeadSha,
@@ -492,7 +461,6 @@ export default async function summarizeChecks({
           core,
           checks: MONITORED_STATUS_CHECKS,
           eventTargetedContexts,
-          armSignoffEligible: true,
           unverifiedOverrideContexts,
           prLabels: currentLabels,
           workflowRuns,
@@ -509,41 +477,23 @@ export default async function summarizeChecks({
 
     // Refresh the live PR after status sync so summary mutations never act on a PR that closed,
     // advanced to a newer head SHA, or received external label updates while statuses were syncing.
+    // summarizeChecksImpl skips all mutations when the refreshed PR is closed or its head moved.
     const { data: summaryPr } = await github.rest.pulls.get({
       owner,
       repo,
       pull_number: issue_number,
     });
-    if (summaryPr.state !== undefined && summaryPr.state !== "open") {
-      core.info(
-        `Skipping summary mutations for closed PR #${issue_number} (${summaryPr.state}) after status sync.`,
-      );
-    } else if (summaryPr.head.sha !== effectiveHeadSha) {
-      core.info(
-        `Skipping summary mutations for ${effectiveHeadSha}; PR head advanced to ${summaryPr.head.sha} during status sync.`,
-      );
-    } else {
-      const summaryLabels = summaryPr.labels.map((label) =>
-        typeof label === "string" ? label : label.name,
-      );
-      await summarizeChecksImpl(
-        github,
-        core,
-        owner,
-        repo,
-        issue_number,
-        effectiveHeadSha,
-        context.eventName,
-        target_url,
-        {
-          pr: summaryPr,
-          labelNames: summaryLabels,
-          commentsCache,
-          workflowRuns,
-          outputs,
-        },
-      );
-    }
+    await summarizeChecksImpl(
+      github,
+      core,
+      owner,
+      repo,
+      issue_number,
+      effectiveHeadSha,
+      context.eventName,
+      target_url,
+      { pr: summaryPr, commentsCache, workflowRuns, outputs },
+    );
 
     if (deferredErrors.length === 1) {
       throw deferredErrors[0];
@@ -621,10 +571,7 @@ export async function summarizeChecksImpl(
       targetBranch: pr.base.ref,
     };
     const targetBranch = reviewContext.targetBranch;
-    let labelNames =
-      shared?.labelNames !== undefined
-        ? [...shared.labelNames]
-        : pr.labels.map((label) => (typeof label === "string" ? label : label.name));
+    let labelNames = getLabelNames(pr);
 
     const [requiredCheckRuns, fyiCheckRuns, impactAssessment] = await getCheckRunTuple(
       github,
@@ -633,7 +580,6 @@ export async function summarizeChecksImpl(
       repo,
       head_sha,
       targetBranch,
-      EXCLUDED_CHECK_NAMES,
       issue_number,
       shared?.workflowRuns,
     );
@@ -691,25 +637,13 @@ export async function summarizeChecksImpl(
     let sdkBreakingChangesSummary: string | undefined = undefined;
     const hasSdkBreakingChange = hasSdkBreakingChanges(labelNames);
     if (hasSdkBreakingChange) {
-      /* check for stale workflow-run handoff SHA */
-      const { data: pull } = await github.rest.pulls.get({
-        owner,
-        repo,
-        pull_number: issue_number,
-      });
-      if (pull.head.sha !== head_sha) {
-        core.warning(
-          `Skipping SDK breaking-change summary for stale commit ${head_sha}; current PR head is ${pull.head.sha}.`,
-        );
-      } else {
-        const comments = await commentsCache.get();
-        sdkBreakingChangesSummary = buildSdkBreakingChangesSummary(
-          labelNames,
-          comments ?? [],
-          head_sha,
-          prUrl,
-        );
-      }
+      const comments = await commentsCache.get();
+      sdkBreakingChangesSummary = buildSdkBreakingChangesSummary(
+        labelNames,
+        comments ?? [],
+        head_sha,
+        prUrl,
+      );
     }
 
     const [commentBody, automatedChecksMet] = createNextStepsComment(
@@ -733,7 +667,6 @@ export async function summarizeChecksImpl(
     core.summary.addRaw(`\n${commentBody}\n\n`);
     await core.summary.write();
 
-    // this will remain commented until we're comfortable with the change.
     await commentOrUpdate(
       github,
       core,
@@ -813,19 +746,8 @@ export async function updateCommitStatus(
   );
 }
 
-export async function getExistingLabels(
-  github: GitHub,
-  owner: string,
-  repo: string,
-  issue_number: number,
-): Promise<string[]> {
-  const labels = await github.paginate(github.rest.issues.listLabelsOnIssue, {
-    owner,
-    repo,
-    issue_number: issue_number,
-    per_page: PER_PAGE_MAX,
-  });
-  return labels.map((label) => label.name);
+function getLabelNames(pr: PullRequestSnapshot): string[] {
+  return pr.labels.map((label) => (typeof label === "string" ? label : label.name));
 }
 
 // #endregion
@@ -845,15 +767,15 @@ function warnIfLabelSetsIntersect(labelsToAdd: Set<string>, labelsToRemove: Set<
 
 export function updateLabels(
   existingLabels: string[],
-  impactAssessment: import("./labelling.ts").ImpactAssessment | undefined,
+  impactAssessment: ImpactAssessment | undefined,
   context: ReviewContext,
-): import("./labelling.ts").LabelContext {
+): LabelContext {
   // logic for this function originally present in:
   //  - private/openapi-kebab/src/bots/pipeline/pipelineBotOnPRLabelEvent.ts
   //  - public/rest-api-specs-scripts/src/prSummary.ts
   // it has since been simplified and moved here to handle all label addition and subtraction given a PR context
 
-  const labelContext: import("./labelling.ts").LabelContext = {
+  const labelContext: LabelContext = {
     present: new Set(existingLabels),
     toAdd: new Set(),
     toRemove: new Set(),
@@ -906,12 +828,9 @@ export async function getCheckRunTuple(
   repo: string,
   head_sha: string,
   targetBranch: string,
-  excludedCheckNames: string[],
   issue_number: number,
   prefetchedWorkflowRuns?: WorkflowRuns,
-): Promise<
-  [CheckRunData[], CheckRunData[], import("./labelling.ts").ImpactAssessment | undefined]
-> {
+): Promise<[CheckRunData[], CheckRunData[], ImpactAssessment | undefined]> {
   // This function was originally a version of getRequiredAndFyiAndAutomatedMergingRequirementsMetCheckRuns
   // but has been simplified for clarity and purpose.
 
@@ -919,7 +838,7 @@ export async function getCheckRunTuple(
 
   let impactAssessmentWorkflowRun: number | undefined = undefined;
 
-  let impactAssessment: import("./labelling.ts").ImpactAssessment | undefined = undefined;
+  let impactAssessment: ImpactAssessment | undefined = undefined;
 
   let allCheckRuns: CheckRun[] = await github.paginate(github.rest.checks.listForRef, {
     owner: owner,
@@ -1111,7 +1030,7 @@ export async function getCheckRunTuple(
 
   if (impactAssessmentWorkflowRun) {
     core.info(
-      `Impact Assessment Workflow Run ID is present: ${impactAssessmentWorkflowRun}. Downloading job summary artifact`,
+      `Impact Assessment Workflow Run ID is present: ${impactAssessmentWorkflowRun}. Downloading impact assessment artifact`,
     );
     impactAssessment = await getImpactAssessment(
       github,
@@ -1139,15 +1058,12 @@ export async function getCheckRunTuple(
     requiredCheckNames = [IMPACT_CHECK_NAME];
   }
 
-  const filteredReqCheckRuns = unifiedCheckRuns.filter(
-    (checkRun) =>
-      !excludedCheckNames.includes(checkRun.name) && requiredCheckNames.includes(checkRun.name),
+  const filteredReqCheckRuns = unifiedCheckRuns.filter((checkRun) =>
+    requiredCheckNames.includes(checkRun.name),
   );
   const filteredFyiCheckRuns = unifiedCheckRuns.filter(
     (checkRun) =>
-      !excludedCheckNames.includes(checkRun.name) &&
-      !requiredCheckNames.includes(checkRun.name) &&
-      FYI_CHECK_NAMES.includes(checkRun.name),
+      !requiredCheckNames.includes(checkRun.name) && FYI_CHECK_NAMES.includes(checkRun.name),
   );
 
   return [filteredReqCheckRuns, filteredFyiCheckRuns, impactAssessment];
@@ -1559,7 +1475,7 @@ function buildLabelRequirementSummaries(
 
 // #region artifact downloading
 /**
- * Downloads the raw summary.json artifact, falling back to legacy job-summary ZIPs.
+ * Downloads and parses the raw summary.json artifact.
  * @param runId - The workflow run databaseId
  * @returns The parsed job summary data
  */
@@ -1569,8 +1485,8 @@ export async function getImpactAssessment(
   owner: string,
   repo: string,
   runId: number,
-): Promise<import("./labelling.ts").ImpactAssessment> {
-  let jobSummaryArtifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
+): Promise<ImpactAssessment> {
+  const jobSummaryArtifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
     owner,
     repo,
     run_id: runId,
@@ -1578,33 +1494,16 @@ export async function getImpactAssessment(
     per_page: PER_PAGE_MAX,
   });
 
-  // Remove the legacy lookup and ZIP reader after the one-month migration:
-  // https://github.com/Azure/azure-rest-api-specs/issues/46973.
-  if (jobSummaryArtifacts.length === 0) {
-    jobSummaryArtifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
-      owner,
-      repo,
-      run_id: runId,
-      name: "job-summary",
-      per_page: PER_PAGE_MAX,
-    });
-  }
-
   // If multiple artifacts with same name, select latest updated
   const jobSummaryArtifact = jobSummaryArtifacts.sort(
     invert(byDate((a) => a.updated_at || "1970")),
   )[0];
 
   if (!jobSummaryArtifact) {
-    throw new Error(
-      `Unable to find summary.json or legacy job-summary artifact for run ID: ${runId}.`,
-    );
+    throw new Error(`Unable to find summary.json artifact for run ID: ${runId}.`);
   }
 
-  if (
-    jobSummaryArtifact.name === "summary.json" &&
-    jobSummaryArtifact.size_in_bytes > MAX_IMPACT_ASSESSMENT_BYTES
-  ) {
+  if (jobSummaryArtifact.size_in_bytes > MAX_IMPACT_ASSESSMENT_BYTES) {
     throw new Error(`summary.json in artifact ID: ${jobSummaryArtifact.id} exceeds 16 MiB.`);
   }
 
@@ -1627,27 +1526,10 @@ export async function getImpactAssessment(
     `Successfully downloaded ${jobSummaryArtifact.name} artifact ID: ${jobSummaryArtifact.id}`,
   );
 
-  if (jobSummaryArtifact.name === "summary.json") {
-    if (bytes.byteLength > MAX_IMPACT_ASSESSMENT_BYTES) {
-      throw new Error(`summary.json in artifact ID: ${jobSummaryArtifact.id} exceeds 16 MiB.`);
-    }
-    return ImpactAssessmentSchema.parse(JSON.parse(new TextDecoder().decode(bytes)));
+  if (bytes.byteLength > MAX_IMPACT_ASSESSMENT_BYTES) {
+    throw new Error(`summary.json in artifact ID: ${jobSummaryArtifact.id} exceeds 16 MiB.`);
   }
 
-  core.info(`Reading legacy job-summary ZIP artifact for run ID: ${runId}.`);
-  const tmpDir = await fs.mkdtemp(
-    path.join(process.env.RUNNER_TEMP || os.tmpdir(), "job-summary-"),
-  );
-  try {
-    const tmpZip = path.join(tmpDir, "summary.zip");
-    await fs.writeFile(tmpZip, bytes);
-    const { stdout } = await execFile("unzip", ["-p", tmpZip, "summary.json"], {
-      maxBuffer: MAX_IMPACT_ASSESSMENT_BYTES,
-    });
-
-    return ImpactAssessmentSchema.parse(JSON.parse(stdout));
-  } finally {
-    await fs.rm(tmpDir, { recursive: true, force: true });
-  }
+  return ImpactAssessmentSchema.parse(JSON.parse(new TextDecoder().decode(bytes)));
 }
 // #endregion

@@ -18,6 +18,7 @@ interface ReservationOperationGroup {
   /**
    * List the reservations and the roll up counts of reservations group by provisioning states that the user has access to in the current tenant.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @get
   @list
@@ -68,6 +69,7 @@ interface ReservationOperationGroup {
 /**
  * Get the regions and skus that are available for RI purchase for the specified Azure subscription.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" ""
@@ -116,6 +118,7 @@ op getCatalog(
 /**
  * Get applicable `Reservation`s that are applied to this subscription or a resource group under this subscription.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
 @summary("Get list of applicable `Reservation`s.")
 @autoRoute
 @get
@@ -132,6 +135,7 @@ interface ReservationOrderOperationGroup {
   /**
    * Calculate price for placing a `ReservationOrder`.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @summary("Calculate price for a `ReservationOrder`.")
   @autoRoute
   @action("calculatePrice")
@@ -149,6 +153,7 @@ interface CalculateExchangeOperationGroup {
    * Calculates price for exchanging `Reservations` if there are no policy errors.
    *
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "For backward compatibility"
   @summary("Calculates the refund amounts and price of the new purchases.")
   @autoRoute
@@ -170,6 +175,7 @@ interface ExchangeOperationGroup {
    * Returns one or more `Reservations` in exchange for one or more `Reservation` purchases.
    *
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "For backward compatibility"
   @summary("Exchange Reservation(s)")
   @autoRoute

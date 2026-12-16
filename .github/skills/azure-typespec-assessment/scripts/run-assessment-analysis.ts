@@ -83,6 +83,7 @@ type AssessmentAnalysisOptions = {
   specification?: string;
   invocation?: Record<string, unknown>;
   model_input_budget_bytes?: string | number;
+  cache_dir?: string;
   [key: string]: unknown;
 };
 type InputAccounting = {
@@ -1685,6 +1686,9 @@ export async function runAssessmentAnalysis(options: AssessmentAnalysisOptions) 
     failure: undefined,
   });
   const manifest = await prepareAssessment({ ...resolvedOptions, output });
+  transitionWorkflowState(output, "preparing", {
+    telemetry: { dependencySetup: manifest.dependencySetup, ...manifest.timings },
+  });
   if (manifest.status === "no-changes") {
     const result = {
       schemaVersion: 1,
@@ -1816,6 +1820,7 @@ function assessmentOptionsFromArgs(args: CliArguments): AssessmentAnalysisOption
     "head",
     "specification",
     "model_input_budget_bytes",
+    "cache_dir",
   ]) {
     if (args[name] !== undefined && typeof args[name] !== "string") {
       throw new TypeError(`--${name.replaceAll("_", "-")} requires a value.`);
