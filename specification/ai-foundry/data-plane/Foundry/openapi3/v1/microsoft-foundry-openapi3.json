@@ -41814,7 +41814,7 @@
           },
           "is_adls_gen2": {
             "type": "boolean",
-            "description": "Whether the source uses ADLS Gen2 semantics."
+            "description": "Whether the source uses ADLS Gen2 semantics. On create, omission defaults to false. On update, omit to retain the saved value."
           },
           "ingestion_parameters": {
             "anyOf": [
@@ -41863,7 +41863,7 @@
           },
           "is_adls_gen2": {
             "type": "boolean",
-            "description": "Whether the source uses ADLS Gen2 semantics."
+            "description": "Whether the source uses ADLS Gen2 semantics. On create, omission defaults to false. On update, omit to retain the saved value."
           },
           "ingestion_parameters": {
             "anyOf": [
@@ -41907,7 +41907,7 @@
           },
           "is_adls_gen2": {
             "type": "boolean",
-            "description": "Whether the source uses ADLS Gen2 semantics."
+            "description": "Whether the source uses ADLS Gen2 semantics. On create, omission defaults to false. On update, omit to retain the saved value."
           },
           "ingestion_parameters": {
             "anyOf": [
@@ -49219,7 +49219,7 @@
                 "type": "null"
               }
             ],
-            "description": "The content extraction mode used during file ingestion."
+            "description": "The content extraction mode used during file ingestion. On create, omission uses `minimal`."
           },
           "files": {
             "type": "array",
@@ -51080,7 +51080,7 @@
           },
           "max_age_in_seconds": {
             "$ref": "#/components/schemas/FoundryDurationSeconds",
-            "description": "The duration, in seconds, for which a preflight response can be cached."
+            "description": "The duration, in seconds, for which a preflight response can be cached. When omitted, Azure AI Search applies its default of 300 seconds (5 minutes)."
           }
         },
         "description": "Cross-origin access settings for the knowledge base.",
@@ -51535,7 +51535,7 @@
                 "type": "null"
               }
             ],
-            "description": "The content extraction mode."
+            "description": "The content extraction mode. On create, omission uses `minimal`. On update, omit to retain the saved mode."
           },
           "embedding_model": {
             "anyOf": [
@@ -51951,7 +51951,7 @@
                 "type": "null"
               }
             ],
-            "description": "The content extraction mode used during file ingestion."
+            "description": "The content extraction mode used during file ingestion. Omit to retain the saved mode."
           },
           "azure_blob_parameters": {
             "$ref": "#/components/schemas/AzureBlobKnowledgeSourceUpdateParameters",
