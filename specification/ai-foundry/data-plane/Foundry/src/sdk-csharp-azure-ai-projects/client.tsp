@@ -212,6 +212,11 @@ namespace Azure.AI.Projects;
 
 @@clientName(ItemGenerationParams, "ItemGenerationConfiguration", "csharp");
 @@clientName(
+  ItemGenerationParamsType,
+  "ItemGenerationConfigurationType",
+  "csharp"
+);
+@@clientName(
   ResponseRetrievalItemGenerationParams,
   "ResponseRetrievalItemGenerationConfiguration",
   "csharp"
@@ -230,6 +235,11 @@ namespace Azure.AI.Projects;
 @@clientName(
   OpenAI.CreateChatCompletionRequestResponseFormat,
   "ChatCompletionResponseFormat",
+  "csharp"
+);
+@@clientName(
+  OpenAI.CreateChatCompletionRequestResponseFormatType,
+  "ChatCompletionResponseFormatType",
   "csharp"
 );
 @@clientName(OpenAI.FunctionObject, "FunctionDefinition", "csharp");
