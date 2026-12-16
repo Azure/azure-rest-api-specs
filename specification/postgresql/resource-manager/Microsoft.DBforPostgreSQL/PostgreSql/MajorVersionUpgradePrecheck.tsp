@@ -68,6 +68,44 @@ model PolicyDetail {
 
   @doc("Description of what the policy validates.")
   policyDescription?: string;
+
+  @doc("The outcome of this policy validation. Failed policies use errorCode and errorMessage to describe the blocker.")
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
+  status?: MajorVersionUpgradePrecheckPolicyStatus;
+
+  @doc("The information if a policy has an Information or Warning status.")
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
+  message?: string;
+
+  @doc("Names of resources affected by the policy finding.")
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
+  affectedResources?: string[];
+
+  @doc("Guidance describing what can be done about the policy finding.")
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
+  recommendedAction?: string;
+}
+
+@doc("The outcome of an individual major version upgrade precheck policy. Only Failed blocks the upgrade.")
+@added(Versions.v2027_01_01)
+union MajorVersionUpgradePrecheckPolicyStatus {
+  string,
+
+  @doc("The check passed without a finding. The passed property is true.")
+  Passed: "Passed",
+
+  @doc("The information about expected upgrade behavior. The passed property is true and the upgrade can proceed.")
+  Information: "Information",
+
+  @doc("The check identified a risk that should be reviewed. The passed property is true and the upgrade can proceed.")
+  Warning: "Warning",
+
+  @doc("The check identified a blocker that must be resolved before upgrading. The passed property is false.")
+  Failed: "Failed",
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "Major Version Upgrade Precheck are read-only resources that do not have a provisioning lifecycle."

@@ -28,14 +28,34 @@
                 {
                   "policyName": "NotSupportedExtensionPrecheckPolicy",
                   "passed": true,
-                  "errorCode": 0,
+                  "status": "Passed",
                   "policyDescription": "Confirm that server extensions are supported for this upgrade path."
                 },
                 {
                   "policyName": "NoReplicationSlotsPrecheckPolicy",
                   "passed": true,
-                  "errorCode": 0,
+                  "status": "Passed",
                   "policyDescription": "Confirm there are no logical replication slots."
+                },
+                {
+                  "policyName": "MemoryHeadroom",
+                  "passed": true,
+                  "status": "Warning",
+                  "message": "The server has limited memory headroom for the target version.",
+                  "affectedResources": [
+                    "exampleserver"
+                  ],
+                  "recommendedAction": "Review workload memory usage and consider scaling compute before upgrading."
+                },
+                {
+                  "policyName": "OptimizerStatistics",
+                  "passed": true,
+                  "status": "Information",
+                  "message": "Query performance can vary until optimizer statistics are refreshed after the upgrade.",
+                  "affectedResources": [
+                    "postgres"
+                  ],
+                  "recommendedAction": "Run ANALYZE on databases after the upgrade to refresh optimizer statistics."
                 }
               ]
             }
@@ -65,86 +85,91 @@
                 {
                   "policyName": "NotSupportedExtensionPrecheckPolicy",
                   "passed": true,
-                  "errorCode": 0,
+                  "status": "Passed",
                   "policyDescription": "Confirm that server extensions are supported for this upgrade path."
                 },
                 {
                   "policyName": "NoReplicationSlotsPrecheckPolicy",
                   "passed": true,
-                  "errorCode": 0,
+                  "status": "Passed",
                   "policyDescription": "Confirm there are no logical replication slots."
                 },
                 {
                   "policyName": "NotSupportedRegDataTypesPrecheckPolicy",
                   "passed": true,
-                  "errorCode": 0,
+                  "status": "Passed",
                   "policyDescription": "Confirm there are no incompatible reg* (OID-referencing) data types."
                 },
                 {
                   "policyName": "NoPreparedTransactionsPrecheckPolicy",
                   "passed": true,
-                  "errorCode": 0,
+                  "status": "Passed",
                   "policyDescription": "Confirm there are no prepared transactions."
                 },
                 {
                   "policyName": "NoPendingRestartSettingsPrecheckPolicy",
                   "passed": true,
-                  "errorCode": 0,
+                  "status": "Passed",
                   "policyDescription": "Confirm there are no server settings pending restart."
                 },
                 {
                   "policyName": "NoExtensionSchemaAndSearchPathMismatchPolicy",
                   "passed": true,
-                  "errorCode": 0,
+                  "status": "Passed",
                   "policyDescription": "Confirm required extension schemas (e.g., PostGIS) are included in the server search_path."
                 },
                 {
                   "policyName": "NoExtensionDependentObjectsPrecheckPolicy",
                   "passed": true,
-                  "errorCode": 0,
+                  "status": "Passed",
                   "policyDescription": "Confirm there are no objects that depend on extensions that aren't supported for this upgrade path."
                 },
                 {
                   "policyName": "NoViewDependentObjectsPrecheckPolicy",
                   "passed": false,
+                  "status": "Failed",
                   "errorCode": 1020,
                   "errorMessage": "Upgrading with views dependent upon test_activity_view is not allowed. Found dependent object public in database postgres. Please drop this view prior to reattempting the upgrade. Refer documentation - https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-major-version-upgrade#unsupported-server-configurations",
-                  "policyDescription": "Confirm there are no view-dependent objects."
+                  "policyDescription": "Confirm there are no view-dependent objects.",
+                  "affectedResources": [
+                    "postgres.public.test_activity_view"
+                  ],
+                  "recommendedAction": "Drop the dependent view before retrying the upgrade."
                 },
                 {
                   "policyName": "NoEventTriggersPolicy",
                   "passed": true,
-                  "errorCode": 0,
+                  "status": "Passed",
                   "policyDescription": "Confirm there are no event triggers."
                 },
                 {
                   "policyName": "NoSharedPreloadLibraryMismatchPolicy",
                   "passed": true,
-                  "errorCode": 0,
+                  "status": "Passed",
                   "policyDescription": "Confirm extensions in schemas are added to shared_preload_libraries."
                 },
                 {
                   "policyName": "NotCorrectObjectsOwnershipPrecheckPolicy",
                   "passed": true,
-                  "errorCode": 0,
+                  "status": "Passed",
                   "policyDescription": "Confirm initial extension owners still have access to extensions."
                 },
                 {
                   "policyName": "NoOrphanedSecurityLabelPrecheckPolicy",
                   "passed": true,
-                  "errorCode": 0,
+                  "status": "Passed",
                   "policyDescription": "Confirm there are no orphaned security labels."
                 },
                 {
                   "policyName": "NoNonExistentSchemaDependencies",
                   "passed": true,
-                  "errorCode": 0,
+                  "status": "Passed",
                   "policyDescription": "Confirm objects do not depend on non-existent schemas."
                 },
                 {
                   "policyName": "NotSupportedSubscriptionOwnerPrecheckPolicy",
                   "passed": true,
-                  "errorCode": 0,
+                  "status": "Passed",
                   "policyDescription": "Confirm logical replication subscriptions are owned by superuser."
                 }
               ]
