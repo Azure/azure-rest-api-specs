@@ -1,7 +1,9 @@
 import "@azure-tools/typespec-azure-core";
+import "@typespec/versioning";
 
 using TypeSpec.Rest;
 using TypeSpec.Http;
+using TypeSpec.Versioning;
 using Azure.Core;
 using Azure.ResourceManager;
 
@@ -118,6 +120,16 @@ model SaasResourceProperties {
 
   /** The product code. Primary purchase identifier for GA — used to resolve term details server-side. */
   productCode?: string;
+
+  /** The entitlement product code for the next renewal term. Must be a valid renewal target for productCode. If omitted on creation, the service derives the default renewal term from the catalog. */
+  @added(Versions.v2026_12_01)
+  renewalProductCode?: string;
+
+  /** Optional availability token associated with the purchase. Accepted on create and update, never returned in resource responses, and must not be logged. */
+  @added(Versions.v2026_12_01)
+  @visibility(Lifecycle.Create, Lifecycle.Update)
+  @secret
+  availabilityToken?: string;
 
   /** Optional update intent specifying how term dates are handled during plan or term updates. */
   intent?: PatchIntent;

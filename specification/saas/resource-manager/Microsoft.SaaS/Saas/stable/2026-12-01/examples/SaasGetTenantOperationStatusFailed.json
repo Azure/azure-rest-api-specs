@@ -1,0 +1,23 @@
+{
+  "operationId": "SaasOperationStatuses_GetTenantOperationStatus",
+  "title": "Poll a failed billing-scoped SaaS purchase",
+  "parameters": {
+    "operationId": "e24b5b6b-2dfc-41ea-c457-46d0c42494af",
+    "api-version": "2026-12-01"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/providers/Microsoft.SaaS/operationStatuses/e24b5b6b-2dfc-41ea-c457-46d0c42494af",
+        "name": "e24b5b6b-2dfc-41ea-c457-46d0c42494af",
+        "status": "Failed",
+        "startTime": "2025-06-15T10:30:00Z",
+        "error": {
+          "code": "PurchaseFailed",
+          "message": "The SaaS purchase could not be completed. Verify the billing scope and offer eligibility before retrying."
+        },
+        "endTime": "2026-12-01T10:31:00Z"
+      }
+    }
+  }
+}

@@ -9,6 +9,7 @@ import "./common.tsp";
 import "./saasResource.tsp";
 import "./subscriptionLevel.tsp";
 import "./tenantLevel.tsp";
+import "./billingAccountLevel.tsp";
 import "./client.tsp";
 
 using TypeSpec.Rest;
@@ -28,6 +29,9 @@ namespace Microsoft.SaaS;
 enum Versions {
   /** 2026-04-01 GA version */
   v2026_04_01: "2026-04-01",
+
+  /** 2026-12-01 GA version with billing-scoped SaaS purchases. */
+  v2026_12_01: "2026-12-01",
 }
 
 interface Operations extends Azure.ResourceManager.Operations {}

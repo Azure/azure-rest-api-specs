@@ -84,6 +84,7 @@ using Microsoft.SaaS;
 // Resources (remove Resource infix from Data/Collection)
 @@clientName(SaasResource, "Saas", "csharp");
 @@clientName(SaasTenantResource, "SaasTenant", "csharp");
+@@clientName(SaasBillingResource, "SaasBilling", "csharp");
 
 // Hide LRO polling operation status endpoints from C# SDK public API
 @@scope(SaasOperationStatuses.getTenantOperationStatus, "!csharp");

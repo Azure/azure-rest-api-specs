@@ -1,0 +1,21 @@
+{
+  "operationId": "SaasBillingAccountLevel_ListAccessToken",
+  "title": "Generate a publisher fulfillment token for a billing-scoped SaaS purchase",
+  "parameters": {
+    "billingAccountName": "11111111-2222-3333-4444-555555555555:66666666-7777-8888-9999-000000000000",
+    "billingProfileName": "ABCD-EFGH-IJK-LMN",
+    "invoiceSectionName": "QRST-UVWX-YZA-BCD",
+    "resourceName": "contoso-saas",
+    "api-version": "2026-12-01"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "publisherOfferBaseUri": "https://contoso.com/saas",
+        "token": "<publisher-fulfillment-token>",
+        "offerUriWithToken": "https://contoso.com/saas?token=<publisher-fulfillment-token>",
+        "expiryTime": "2026-12-01T11:30:00Z"
+      }
+    }
+  }
+}
