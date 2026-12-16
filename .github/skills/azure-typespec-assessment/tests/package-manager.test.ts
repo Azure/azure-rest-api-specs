@@ -178,6 +178,12 @@ const fakeInstall: NonNullable<Parameters<typeof ensureDependencies>[0]["runComm
   for (const [name, version] of Object.entries(manifest.devDependencies)) {
     write(cwd, path.join("node_modules", name, "package.json"), JSON.stringify({ name, version }));
   }
+  write(
+    cwd,
+    path.join("node_modules", "transitive-package", "package.json"),
+    JSON.stringify({ name: "transitive-package", version: "1.0.0" }),
+  );
+  write(cwd, path.join("node_modules", "transitive-package", "index.js"), "export {};\n");
   write(cwd, path.join("node_modules", ".modules.yaml"), "layoutVersion: 5\n");
 };
 
@@ -382,7 +388,7 @@ void test("an interrupted install is never published and a retry recovers", asyn
   assert.ok(diagnostics[0].includes("Recovering"));
 });
 
-void test.each(["ready", "metadata", "input", "package"] as const)(
+void test.each(["ready", "input", "package"] as const)(
   "rebuilds corrupt %s without breaking an existing environment link",
   async (corruption) => {
     const cache = fixture(),
@@ -394,8 +400,6 @@ void test.each(["ready", "metadata", "input", "package"] as const)(
     const oldPath = fs.realpathSync(path.join(first, "node_modules"));
     const ready = path.join(cache, "v1", "environments", previous.fingerprint, "ready.json");
     if (corruption === "ready") fs.writeFileSync(ready, "{broken");
-    else if (corruption === "metadata")
-      fs.writeFileSync(path.join(oldPath, ".modules.yaml"), "null\n");
     else if (corruption === "input")
       fs.writeFileSync(path.join(path.dirname(oldPath), "package.json"), "{}");
     else fs.rmSync(path.join(oldPath, "@typespec", "compiler", "package.json"));
@@ -406,6 +410,101 @@ void test.each(["ready", "metadata", "input", "package"] as const)(
     if (corruption !== "package") preflightToolchain(first);
   },
 );
+
+void test.each(["metadata", "transitive", "internal"] as const)(
+  "rebuilds changed or missing %s files without mutating the published generation",
+  async (corruption) => {
+    const cache = fixture(),
+      first = fixture(),
+      next = fixture();
+    lockedWorkspace(first);
+    lockedWorkspace(next);
+    const initial = await ensureDependencies(options(first, cache));
+    const environment = fs.realpathSync(path.join(first, "node_modules"));
+    if (corruption === "metadata") {
+      fs.writeFileSync(path.join(environment, ".modules.yaml"), "layoutVersion: 4\n");
+    } else if (corruption === "transitive") {
+      fs.rmSync(path.join(environment, "transitive-package"), { recursive: true });
+    } else {
+      fs.rmSync(path.join(environment, "transitive-package", "index.js"));
+    }
+    const commands: string[][] = [];
+    const result = await ensureDependencies({
+      ...options(next, cache),
+      runCommand: (command, args) => {
+        commands.push(command.args);
+        return fakeInstall(command, args);
+      },
+    });
+    assert.equal(result.fingerprint, initial.fingerprint);
+    assert.equal(result.cacheState, "rebuilt");
+    assert.equal(result.reused, false);
+    assert.notEqual(fs.realpathSync(path.join(next, "node_modules")), environment);
+    assert.equal(commands.length, 1);
+    assert.equal(commands[0].includes("--offline"), false);
+    if (corruption === "metadata") {
+      assert.equal(
+        fs.readFileSync(path.join(environment, ".modules.yaml"), "utf8"),
+        "layoutVersion: 4\n",
+      );
+    } else if (corruption === "transitive") {
+      assert.equal(fs.existsSync(path.join(environment, "transitive-package")), false);
+    } else {
+      assert.equal(fs.existsSync(path.join(environment, "transitive-package", "index.js")), false);
+    }
+    const rebuilt = fs.realpathSync(path.join(next, "node_modules"));
+    assert.equal(fs.existsSync(path.join(rebuilt, "transitive-package", "package.json")), true);
+    assert.equal(fs.existsSync(path.join(rebuilt, "transitive-package", "index.js")), true);
+  },
+);
+
+void test("rebuilds a retargeted dependency link without mutating the published generation", async () => {
+  const cache = fixture(),
+    first = fixture(),
+    next = fixture();
+  lockedWorkspace(first);
+  lockedWorkspace(next);
+  const runInstallWithLink: typeof fakeInstall = async (command, args) => {
+    await fakeInstall(command, args);
+    const modules = path.join(args.cwd, "node_modules");
+    const alternate = path.join(modules, "alternate-package");
+    write(
+      alternate,
+      "package.json",
+      JSON.stringify({ name: "alternate-package", version: "1.0.0" }),
+    );
+    const link = path.join(modules, "dependency-link");
+    fs.symlinkSync(
+      path.join(modules, "transitive-package"),
+      link,
+      process.platform === "win32" ? "junction" : "dir",
+    );
+  };
+  await ensureDependencies({ ...options(first, cache), runCommand: runInstallWithLink });
+  const published = fs.realpathSync(path.join(first, "node_modules"));
+  const link = path.join(published, "dependency-link");
+  fs.unlinkSync(link);
+  fs.symlinkSync(
+    path.join(published, "alternate-package"),
+    link,
+    process.platform === "win32" ? "junction" : "dir",
+  );
+  const result = await ensureDependencies({
+    ...options(next, cache),
+    runCommand: runInstallWithLink,
+  });
+  assert.equal(result.cacheState, "rebuilt");
+  assert.equal(
+    fs.realpathSync(path.join(published, "dependency-link")),
+    path.join(published, "alternate-package"),
+  );
+  const rebuilt = fs.realpathSync(path.join(next, "node_modules"));
+  assert.notEqual(rebuilt, published);
+  assert.equal(
+    fs.realpathSync(path.join(rebuilt, "dependency-link")),
+    path.join(rebuilt, "transitive-package"),
+  );
+});
 
 void test("fingerprints and stages transitive local dependency code, not just package manifests", async () => {
   const root = fixture(),

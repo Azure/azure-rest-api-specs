@@ -100,8 +100,11 @@ or `AZSDK_ASSESSMENT_CACHE_DIR`). Matching worktrees attach directory links to
 one environment, without copying its node_modules. A per-identity lock
 serializes installation; completed environments are published through an atomic
 ready marker. Installs use permanent generation paths because renaming pnpm
-trees breaks Windows junctions. Invalid/incomplete entries are diagnosed and
-rebuilt in a new generation without deleting environments used by other runs.
+trees breaks Windows junctions. Every cache hit compares the complete dependency
+path/type layout, including files inside packages.
+Missing files, invalid inputs, lock metadata, required toolchain packages, or
+completion markers rebuild into a new immutable generation without modifying
+or deleting environments used by other runs.
 Dead same-host process locks can be recovered; unknown/live owners time out
 with a diagnostic. Retention is manual and cleanup requires stopping consumers.
 
