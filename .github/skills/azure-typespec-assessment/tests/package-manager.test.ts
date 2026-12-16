@@ -458,6 +458,54 @@ void test.each(["metadata", "transitive", "internal"] as const)(
   },
 );
 
+void test("rebuilds a retargeted dependency link without mutating the published generation", async () => {
+  const cache = fixture(),
+    first = fixture(),
+    next = fixture();
+  lockedWorkspace(first);
+  lockedWorkspace(next);
+  const runInstallWithLink: typeof fakeInstall = async (command, args) => {
+    await fakeInstall(command, args);
+    const modules = path.join(args.cwd, "node_modules");
+    const alternate = path.join(modules, "alternate-package");
+    write(
+      alternate,
+      "package.json",
+      JSON.stringify({ name: "alternate-package", version: "1.0.0" }),
+    );
+    const link = path.join(modules, "dependency-link");
+    fs.symlinkSync(
+      path.join(modules, "transitive-package"),
+      link,
+      process.platform === "win32" ? "junction" : "dir",
+    );
+  };
+  await ensureDependencies({ ...options(first, cache), runCommand: runInstallWithLink });
+  const published = fs.realpathSync(path.join(first, "node_modules"));
+  const link = path.join(published, "dependency-link");
+  fs.unlinkSync(link);
+  fs.symlinkSync(
+    path.join(published, "alternate-package"),
+    link,
+    process.platform === "win32" ? "junction" : "dir",
+  );
+  const result = await ensureDependencies({
+    ...options(next, cache),
+    runCommand: runInstallWithLink,
+  });
+  assert.equal(result.cacheState, "rebuilt");
+  assert.equal(
+    fs.realpathSync(path.join(published, "dependency-link")),
+    path.join(published, "alternate-package"),
+  );
+  const rebuilt = fs.realpathSync(path.join(next, "node_modules"));
+  assert.notEqual(rebuilt, published);
+  assert.equal(
+    fs.realpathSync(path.join(rebuilt, "dependency-link")),
+    path.join(rebuilt, "transitive-package"),
+  );
+});
+
 void test("fingerprints and stages transitive local dependency code, not just package manifests", async () => {
   const root = fixture(),
     cache = fixture();

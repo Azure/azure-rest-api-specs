@@ -354,6 +354,17 @@ function dependencyPathHash(root: string): string {
       const file = path.join(directory, entry.name);
       const relative = path.relative(root, file).replaceAll("\\", "/");
       hash.update(`${entryType(entry)}\0${relative}\0`);
+      if (entry.isSymbolicLink()) {
+        const resolved = path.resolve(path.dirname(file), fs.readlinkSync(file));
+        const relativeTarget = path.relative(root, resolved);
+        const target =
+          relativeTarget !== ".." &&
+          !relativeTarget.startsWith(`..${path.sep}`) &&
+          !path.isAbsolute(relativeTarget)
+            ? `root:${relativeTarget.replaceAll("\\", "/")}`
+            : `external:${resolved.replaceAll("\\", "/")}`;
+        hash.update(`${target}\0`);
+      }
       if (entry.isDirectory() && !entry.isSymbolicLink()) walk(file);
     }
   };
