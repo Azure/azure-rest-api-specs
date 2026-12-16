@@ -195,6 +195,7 @@ using Microsoft.CloudHealth;
 );
 @@clientName(LookBackWindow, "DynamicThresholdLookBackWindow", "csharp");
 @@clientName(PublicNetworkAccess, "HealthModelPublicNetworkAccess", "csharp");
+@@clientName(GenevaMetricDimension.operator, "filterOperator", "csharp");
 @@clientName(GenevaMetricsEnvironment.Int, "Integration", "csharp");
 @@clientName(GenevaMetricsEnvironment.UsSec, "USSec", "csharp");
 @@clientName(GenevaMetricsEnvironment.UsNat, "USNat", "csharp");
