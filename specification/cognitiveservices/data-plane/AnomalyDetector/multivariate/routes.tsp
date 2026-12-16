@@ -19,6 +19,7 @@ op MultivariateServiceAction<TParams, TResponse>(...TParams):
 
 // Operations
 
+#suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Multivariate.getMultivariateBatchDetectionResult; renaming it would change the client API."
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Does not fit any standard operation pattern"
 // This operation does not fit any standard operation pattern.
 // The closest match is probably GetResourceOperationStatus, but that can't be used because
@@ -37,6 +38,7 @@ op getMultivariateBatchDetectionResult(
   resultId: uuid,
 ): MultivariateDetectionResult | ResponseError;
 
+#suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Multivariate.trainMultivariateModel; renaming it would change the client API."
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Azure core RpcOperation does not support custom error response"
 // https://github.com/Azure/typespec-azure/issues/2795
 @route("/multivariate/models")
@@ -72,6 +74,7 @@ op trainMultivariateModel is MultivariateServiceAction<
   }
 >;
 
+#suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Multivariate.listMultivariateModels; renaming it would change the client API."
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Does not fit any standard operation pattern"
 // This operation does not fit any standard operation pattern.
 // The closest match is probably ResourceList, but that can't be used because
@@ -87,6 +90,7 @@ op listMultivariateModels(...SkipQueryParameter, ...TopQueryParameter):
   | ModelList
   | ResponseError;
 
+#suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Multivariate.deleteMultivariateModel; renaming it would change the client API."
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Does not fit any standard operation pattern"
 // This operation does not fit any standard operation pattern.
 // The closest match is probably ResourceDelete, but that can't be used because
@@ -107,6 +111,7 @@ op deleteMultivariateModel(
     }
   | ResponseError;
 
+#suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Multivariate.getMultivariateModel; renaming it would change the client API."
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Does not fit any standard operation pattern"
 // This operation does not fit any standard operation pattern.
 // The closest match is probably ResourceGet, but that can't be used because
@@ -124,6 +129,7 @@ op getMultivariateModel(
   modelId: string,
 ): AnomalyDetectionModel | ResponseError;
 
+#suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Multivariate.detectMultivariateBatchAnomaly; renaming it would change the client API."
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Does not fit any standard operation pattern"
 // This operation does not fit any standard operation pattern.
 // The closest match is probably LongRunningResourceAction, but that can't be used because
@@ -163,6 +169,7 @@ op detectMultivariateBatchAnomaly(
     }
   | ResponseError;
 
+#suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Multivariate.detectMultivariateLastAnomaly; renaming it would change the client API."
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Does not fit any standard operation pattern"
 // This operation does not fit any standard operation pattern.
 // The closest match is probably ResourceAction, but that can't be used because

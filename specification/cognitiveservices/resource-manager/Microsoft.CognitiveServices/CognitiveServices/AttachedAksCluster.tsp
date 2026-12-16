@@ -75,6 +75,7 @@ interface AttachedAksClusters {
     AttachedAksCluster,
     Parameters = {
       /** Retains the physical AKS and AI Manager resources. Only Keep is supported. */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing attached AKS cluster DELETE requests use clusterDisposition=Keep to retain the physical AKS and AI Manager resources."
       @query
       clusterDisposition?: "Keep";
     },

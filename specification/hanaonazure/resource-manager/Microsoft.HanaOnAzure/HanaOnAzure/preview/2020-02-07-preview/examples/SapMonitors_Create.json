@@ -1,8 +1,11 @@
 {
+  "title": "Create a SAP Monitor",
+  "operationId": "SapMonitors_Create",
   "parameters": {
     "api-version": "2020-02-07-preview",
     "resourceGroupName": "myResourceGroup",
     "sapMonitorName": "mySapMonitor",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
     "sapMonitorParameter": {
       "location": "westus",
       "properties": {
@@ -15,8 +18,7 @@
       "tags": {
         "key": "value"
       }
-    },
-    "subscriptionId": "00000000-0000-0000-0000-000000000000"
+    }
   },
   "responses": {
     "200": {
@@ -41,6 +43,9 @@
       }
     },
     "201": {
+      "headers": {
+        "Location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.HanaOnAzure/locations/eastus/operationStatus/default/operationId/00000000-0000-0000-0000-000000000000?api-version=2020-02-07-preview"
+      },
       "body": {
         "name": "myHanaInstance",
         "type": "Microsoft.HanaOnAzure/hanaInstances",
@@ -59,12 +64,7 @@
         "tags": {
           "key": "value"
         }
-      },
-      "headers": {
-        "Location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.HanaOnAzure/locations/eastus/operationStatus/default/operationId/00000000-0000-0000-0000-000000000000?api-version=2020-02-07-preview"
       }
     }
-  },
-  "operationId": "SapMonitors_Create",
-  "title": "Create a SAP Monitor"
+  }
 }

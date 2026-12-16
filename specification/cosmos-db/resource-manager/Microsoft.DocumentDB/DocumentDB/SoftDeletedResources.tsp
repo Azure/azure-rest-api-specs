@@ -283,6 +283,7 @@ model SoftDeletedSqlContainersListResult
 @added(Versions.v2026_09_01_preview)
 @removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
+@tag("SoftDeletedDatabaseAccounts")
 interface SoftDeletedDatabaseAccounts {
   /**
    * Retrieves the properties of a soft-deleted Azure Cosmos DB database account by location and accountName. This call requires 'Microsoft.DocumentDB/locations/softDeletedDatabaseAccounts/read' permission.
@@ -419,6 +420,7 @@ interface SoftDeletedDatabaseAccounts {
 @added(Versions.v2026_09_01_preview)
 @removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
+@tag("SoftDeletedSqlDatabases")
 interface SoftDeletedSqlDatabases {
   /**
    * Retrieves the properties of a soft-deleted Azure Cosmos DB SQL database. This call requires 'Microsoft.DocumentDB/locations/softDeletedDatabaseAccounts/softDeletedSqlDatabases/read' permission.
@@ -566,6 +568,7 @@ interface SoftDeletedSqlDatabases {
 @added(Versions.v2026_09_01_preview)
 @removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
+@tag("SoftDeletedSqlContainers")
 interface SoftDeletedSqlContainers {
   /**
    * Retrieves the properties of a soft-deleted Azure Cosmos DB SQL container. This call requires 'Microsoft.DocumentDB/locations/softDeletedDatabaseAccounts/softDeletedSqlDatabases/softDeletedSqlContainers/read' permission.

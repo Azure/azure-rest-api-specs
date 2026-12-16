@@ -40,7 +40,7 @@ model GremlinDatabaseGetResults
   identity?: ManagedServiceIdentity;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface GremlinDatabaseGetResultsOperationGroup {
   /**
    * Gets the Gremlin databases under an existing Azure Cosmos DB database account with the provided name.

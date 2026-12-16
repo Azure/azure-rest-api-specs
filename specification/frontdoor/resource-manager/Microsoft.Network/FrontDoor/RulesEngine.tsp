@@ -35,12 +35,14 @@ interface RulesEngines {
   /**
    * Gets a Rules Engine Configuration with the specified name within the specified Front Door.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("FrontDoors")
   get is ArmResourceRead<RulesEngine, Error = ErrorResponse>;
 
   /**
    * Creates a new Rules Engine Configuration with the specified name within the specified Front Door.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -65,6 +67,7 @@ interface RulesEngines {
   /**
    * Deletes an existing Rules Engine Configuration with the specified parameters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("FrontDoors")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -77,6 +80,7 @@ interface RulesEngines {
   /**
    * Lists all of the Rules Engine Configurations within a Front Door.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("FrontDoors")
   listByFrontDoor is ArmResourceListByParent<
     RulesEngine,

@@ -74,11 +74,13 @@ interface Vaults {
   /**
    * Gets the specified Azure key vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<Vault, Error = CloudError>;
 
   /**
    * Create or update a key vault in the specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     Vault,
     Request = VaultCreateOrUpdateParameters,
@@ -95,6 +97,7 @@ interface Vaults {
   /**
    * Update a key vault in the specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     Vault,
@@ -106,11 +109,13 @@ interface Vaults {
   /**
    * Deletes the specified Azure key vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<Vault, Error = CloudError>;
 
   /**
    * The List operation gets information about the vaults associated with the subscription and within the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     Vault,
     Parameters = {
@@ -126,6 +131,7 @@ interface Vaults {
   /**
    * The List operation gets information about the vaults associated with the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listBySubscription is ArmListBySubscription<
     Vault,
     Parameters = {
@@ -141,6 +147,7 @@ interface Vaults {
   /**
    * Update access policies in a key vault in the specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @put
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/accessPolicies/{operationKind}")
   updateAccessPolicy is VaultsOps.ActionSync<
@@ -155,6 +162,7 @@ interface Vaults {
   /**
    * Gets the private link resources supported for the key vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @get
   @action("privateLinkResources")
   listByVault is ArmResourceActionSync<
