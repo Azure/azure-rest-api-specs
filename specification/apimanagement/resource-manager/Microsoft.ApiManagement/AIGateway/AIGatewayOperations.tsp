@@ -137,6 +137,34 @@ interface AiGatewayWorkspaceResources {
     Parameters = Azure.ResourceManager.CommonTypes.IfMatchHeader
   >;
   listByAiGateway is ArmResourceListByParent<AiGatewayWorkspaceResource>;
+
+  /** Validates the saved routing configuration for an alias without changing it. */
+  @added(Versions.v2027_01_01_preview)
+  @autoRoute
+  @armResourceAction(AiGatewayWorkspaceResource)
+  @post
+  @action("validateAliasRouting")
+  validateAliasRouting(
+    ...ResourceInstanceParameters<AiGatewayWorkspaceResource>,
+
+    /** The alias resource's key, as used in the workspace's `/aliases/{aliasId}` path. */
+    @pattern("^[a-zA-Z0-9_.-]+$")
+    aliasId: string,
+  ): ArmNoContentResponse | ErrorResponse;
+
+  /** Refreshes the active routing configuration for an alias from its saved configuration. */
+  @added(Versions.v2027_01_01_preview)
+  @autoRoute
+  @armResourceAction(AiGatewayWorkspaceResource)
+  @post
+  @action("refreshAliasRouting")
+  refreshAliasRouting(
+    ...ResourceInstanceParameters<AiGatewayWorkspaceResource>,
+
+    /** The alias resource's key, as used in the workspace's `/aliases/{aliasId}` path. */
+    @pattern("^[a-zA-Z0-9_.-]+$")
+    aliasId: string,
+  ): ArmNoContentResponse | ErrorResponse;
 }
 
 @added(Versions.v2026_11_01)

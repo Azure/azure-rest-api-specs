@@ -26,6 +26,11 @@ enum Versions {
   /** The 2026-11-01 API version. */
   @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v6)
   v2026_11_01: "2026-11-01",
+
+  /** The 2027-01-01-preview API version. */
+  @previewVersion
+  @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v6)
+  v2027_01_01_preview: "2027-01-01-preview",
 }
 
 @armResourceOperations(#{ omitTags: true })
