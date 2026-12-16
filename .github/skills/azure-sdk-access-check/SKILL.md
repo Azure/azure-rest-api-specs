@@ -51,10 +51,10 @@ Start with: "If any line is ❌ or ⚠️, re-check the instructions at https://
 
 **Public org membership** (case-insensitive match on the org list):
 
-| Org | Status |
-|---|---|
+| Org       | Status                                                   |
+| --------- | -------------------------------------------------------- |
 | Microsoft | ✅ Public / ❌ Not publicly listed / ⚠️ Could not verify |
-| Azure | ✅ Public / ❌ Not publicly listed / ⚠️ Could not verify |
+| Azure     | ✅ Public / ❌ Not publicly listed / ⚠️ Could not verify |
 
 This check only sees **public** memberships, so it can't tell "not joined" apart from "joined but private". For each org that is ❌ or ⚠️, tell the user:
 
@@ -81,11 +81,11 @@ gh api --method PUT "orgs/<Org>/public_members/<username>"
 
 **Repository permissions** (✅ for `write` or `admin`, ❌ otherwise, ⚠️ for Could not verify):
 
-| Repository | Permission |
-|---|---|
-| Azure/azure-sdk-for-net | … |
-| Azure/azure-rest-api-specs | … |
-| microsoft/mcp | … |
+| Repository                 | Permission |
+| -------------------------- | ---------- |
+| Azure/azure-sdk-for-net    | …          |
+| Azure/azure-rest-api-specs | …          |
+| microsoft/mcp              | …          |
 
 Note: these three repositories are only a sample. Azure SDK team access covers all of the team's repositories.
 
