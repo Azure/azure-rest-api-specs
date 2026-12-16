@@ -173,12 +173,31 @@ interface AssetEndpointProfiles {
   @patch(#{ implicitOptionality: true })
   update is ArmCustomPatchAsync<
     AssetEndpointProfile,
-    Azure.ResourceManager.Foundations.ResourceUpdateModel<
-      AssetEndpointProfile,
-      AssetEndpointProfileProperties
-    >
+    AssetEndpointProfileUpdate
   >;
   delete is ArmResourceDeleteWithoutOkAsync<AssetEndpointProfile>;
   listByResourceGroup is ArmResourceListByParent<AssetEndpointProfile>;
   listBySubscription is ArmListBySubscription<AssetEndpointProfile>;
+}
+
+/**
+ * The updatable properties of the AssetEndpointProfile.
+ */
+model AssetEndpointProfileUpdateProperties is Azure.ResourceManager.Foundations.ResourceUpdateModelProperties<
+  AssetEndpointProfile,
+  AssetEndpointProfileProperties
+>;
+
+/**
+ * The type used for update operations of the AssetEndpointProfile.
+ */
+model AssetEndpointProfileUpdate
+  is OptionalProperties<UpdateableProperties<OmitProperties<
+    AssetEndpointProfile,
+    "Name" | "name" | "properties"
+  >>> {
+  /**
+   * The resource-specific properties for this resource.
+   */
+  properties?: AssetEndpointProfileUpdateProperties;
 }
