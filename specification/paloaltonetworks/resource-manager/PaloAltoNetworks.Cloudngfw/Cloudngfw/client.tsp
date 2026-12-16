@@ -18,27 +18,15 @@ using PaloAltoNetworks.Cloudngfw;
 @@clientName(AiGatewayConfig, "AIGatewayConfig", "go");
 @@clientName(AiGatewayConfigUpdate, "AIGatewayConfigUpdate", "go");
 @@clientName(AiGatewayLogTargetType, "AIGatewayLogTargetType", "go");
-@@clientName(
-  AiGatewayLogStorageAccount,
-  "AIGatewayLogStorageAccount",
-  "go"
-);
+@@clientName(AiGatewayLogStorageAccount, "AIGatewayLogStorageAccount", "go");
 @@clientName(
   AiGatewayLogSettingsProperties,
   "AIGatewayLogSettingsProperties",
   "go"
 );
-@@clientName(
-  AiGatewayLogStorageAccount.armId,
-  "ARMID",
-  "go"
-);
+@@clientName(AiGatewayLogStorageAccount.armId, "ARMID", "go");
 @@clientName(FirewallDeploymentProperties.aigwConfig, "AIGWConfig", "go");
-@@clientName(
-  FirewallResourceUpdateProperties.aigwConfig,
-  "AIGWConfig",
-  "go"
-);
+@@clientName(FirewallResourceUpdateProperties.aigwConfig, "AIGWConfig", "go");
 @@clientName(ScmLinkCodeRequest, "SCMLinkCodeRequest", "go");
 @@clientName(ScmLinkCodeRequest.scmLinkCode, "SCMLinkCode", "go");
 @@clientName(StrataCloudManagerConfig.scmLinkCode, "SCMLinkCode", "go");
