@@ -482,7 +482,6 @@ export async function prepareAssessment({
     ["dependencyLookupMs", "lookupMs"],
     ["dependencyImportMs", "importMs"],
     ["dependencyInstallMs", "installMs"],
-    ["dependencyVerificationMs", "verificationMs"],
   ] as const) {
     manifest.timings[timing] = dependencyRecords.reduce((sum, record) => sum + record[field], 0);
   }

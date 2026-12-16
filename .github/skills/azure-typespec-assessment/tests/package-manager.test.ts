@@ -178,12 +178,6 @@ const fakeInstall: NonNullable<Parameters<typeof ensureDependencies>[0]["runComm
   for (const [name, version] of Object.entries(manifest.devDependencies)) {
     write(cwd, path.join("node_modules", name, "package.json"), JSON.stringify({ name, version }));
   }
-  write(
-    cwd,
-    path.join("node_modules", "transitive-package", "package.json"),
-    JSON.stringify({ name: "transitive-package", version: "1.0.0" }),
-  );
-  write(cwd, path.join("node_modules", "transitive-package", "index.js"), "export {};\n");
   write(cwd, path.join("node_modules", ".modules.yaml"), "layoutVersion: 5\n");
 };
 
@@ -388,7 +382,7 @@ void test("an interrupted install is never published and a retry recovers", asyn
   assert.ok(diagnostics[0].includes("Recovering"));
 });
 
-void test.each(["ready", "input", "package"] as const)(
+void test.each(["ready", "metadata", "input", "package"] as const)(
   "rebuilds corrupt %s without breaking an existing environment link",
   async (corruption) => {
     const cache = fixture(),
@@ -400,6 +394,8 @@ void test.each(["ready", "input", "package"] as const)(
     const oldPath = fs.realpathSync(path.join(first, "node_modules"));
     const ready = path.join(cache, "v1", "environments", previous.fingerprint, "ready.json");
     if (corruption === "ready") fs.writeFileSync(ready, "{broken");
+    else if (corruption === "metadata")
+      fs.writeFileSync(path.join(oldPath, ".modules.yaml"), "null\n");
     else if (corruption === "input")
       fs.writeFileSync(path.join(path.dirname(oldPath), "package.json"), "{}");
     else fs.rmSync(path.join(oldPath, "@typespec", "compiler", "package.json"));
@@ -408,40 +404,6 @@ void test.each(["ready", "input", "package"] as const)(
     assert.notEqual(fs.realpathSync(path.join(next, "node_modules")), oldPath);
     assert.equal(fs.realpathSync(path.join(first, "node_modules")), oldPath);
     if (corruption !== "package") preflightToolchain(first);
-  },
-);
-
-void test.each(["metadata", "transitive"] as const)(
-  "repairs missing or changed %s packages with one frozen offline verification",
-  async (corruption) => {
-    const cache = fixture(),
-      first = fixture(),
-      next = fixture();
-    lockedWorkspace(first);
-    lockedWorkspace(next);
-    const initial = await ensureDependencies(options(first, cache));
-    const environment = fs.realpathSync(path.join(first, "node_modules"));
-    if (corruption === "metadata") {
-      fs.writeFileSync(path.join(environment, ".modules.yaml"), "layoutVersion: 4\n");
-    } else {
-      fs.rmSync(path.join(environment, "transitive-package"), { recursive: true });
-    }
-    const commands: string[][] = [];
-    const result = await ensureDependencies({
-      ...options(next, cache),
-      runCommand: (command, args) => {
-        commands.push(command.args);
-        return fakeInstall(command, args);
-      },
-    });
-    assert.equal(result.fingerprint, initial.fingerprint);
-    assert.equal(result.cacheState, "hit");
-    assert.equal(result.reused, true);
-    assert.equal(fs.realpathSync(path.join(next, "node_modules")), environment);
-    assert.equal(commands.length, 1);
-    assert.ok(commands[0].includes("--offline"));
-    assert.ok(result.verificationMs >= 0);
-    assert.equal(fs.existsSync(path.join(environment, "transitive-package", "package.json")), true);
   },
 );
 
