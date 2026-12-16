@@ -48,6 +48,7 @@ interface TopicTypeInfos {
   /**
    * List event types for a topic type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.EventGrid.TopicTypeInfos.listEventTypes and its existing wire contract while ARM resource operation registration is migrated."
   @summary("List event types.")
   @list
   @get

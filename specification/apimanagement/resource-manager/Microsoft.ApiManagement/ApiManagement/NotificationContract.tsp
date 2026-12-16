@@ -270,6 +270,7 @@ interface NotificationContracts {
   /**
    * Gets the list of the Notification Recipient User subscribed to the notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ApiManagement.NotificationContracts.listByNotification and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @action("recipientUsers")
   listByNotification is NotificationContractOps.ActionSync<
@@ -292,6 +293,7 @@ interface NotificationContracts {
   /**
    * Adds the API Management User to the list of Recipients for the Notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped PUT operation Microsoft.ApiManagement.NotificationContracts.notificationRecipientUserCreateOrUpdate and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -308,6 +310,7 @@ interface NotificationContracts {
   /**
    * Removes the API Management user from the list of Notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped DELETE operation Microsoft.ApiManagement.NotificationContracts.delete and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -322,6 +325,7 @@ interface NotificationContracts {
   /**
    * Gets the list of the Notification Recipient Emails subscribed to a notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ApiManagement.NotificationContracts.notificationRecipientEmailListByNotification and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @action("recipientEmails")
   notificationRecipientEmailListByNotification is NotificationContractOps.ActionSync<
@@ -344,6 +348,7 @@ interface NotificationContracts {
   /**
    * Adds the Email address to the list of Recipients for the Notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped PUT operation Microsoft.ApiManagement.NotificationContracts.notificationRecipientEmailCreateOrUpdate and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -360,6 +365,7 @@ interface NotificationContracts {
   /**
    * Removes the email from the list of Notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped DELETE operation Microsoft.ApiManagement.NotificationContracts.notificationRecipientEmailDelete and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -461,6 +467,7 @@ interface WorkspaceNotification {
   /**
    * Gets the list of the Notification Recipient User subscribed to the notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ApiManagement.WorkspaceNotification.listByNotification and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @action("recipientUsers")
   listByNotification is WorkspaceNotificationOps.ActionSync<
@@ -503,6 +510,7 @@ interface WorkspaceNotification {
   /**
    * Removes the API Management user from the list of Notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped DELETE operation Microsoft.ApiManagement.WorkspaceNotification.delete and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -515,6 +523,7 @@ interface WorkspaceNotification {
   /**
    * Gets the list of the Notification Recipient Emails subscribed to a notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ApiManagement.WorkspaceNotification.workspaceNotificationRecipientEmailListByNotification and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @action("recipientEmails")
   workspaceNotificationRecipientEmailListByNotification is WorkspaceNotificationOps.ActionSync<
@@ -554,6 +563,7 @@ interface WorkspaceNotification {
   /**
    * Removes the email from the list of Notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped DELETE operation Microsoft.ApiManagement.WorkspaceNotification.workspaceNotificationRecipientEmailDelete and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"

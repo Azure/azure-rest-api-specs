@@ -20,6 +20,7 @@ interface UsagesOperationGroup {
   /**
    * Gets the current usage information as well as limits for AML resources for given subscription and location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.MachineLearningServices.UsagesOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @list
   @get
@@ -62,6 +63,7 @@ interface QuotasOperationGroup {
   /**
    * Gets the currently assigned Workspace Quotas based on VMFamily.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.MachineLearningServices.QuotasOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @list
   @get

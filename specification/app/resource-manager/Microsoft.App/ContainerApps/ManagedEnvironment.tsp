@@ -123,6 +123,7 @@ interface ManagedEnvironments {
   /**
    * Get all workload Profile States for a Managed Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.App.ManagedEnvironments.listWorkloadProfileStates and its existing wire contract while ARM resource operation registration is migrated."
   @list
   @get
   @action("workloadProfileStates")
@@ -160,6 +161,7 @@ interface ManagedEnvironments {
   /**
    * List private link resources for a given managed environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.App.ManagedEnvironments.list and its existing wire contract while ARM resource operation registration is migrated."
   @list
   @get
   @action("privateLinkResources")

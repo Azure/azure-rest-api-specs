@@ -44,6 +44,7 @@ interface NeuroShieldFindingOperations<Resource extends Azure.ResourceManager.Fo
   /**
    * Lists findings across all protected resources under a NeuroShield resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation NeuroShield.Management.NeuroShieldFindings.listByNeuroShield and its existing wire contract while ARM resource operation registration is migrated."
   @summary("List findings by NeuroShield")
   @sharedRoute
   @list

@@ -145,6 +145,7 @@ interface SignalRResources {
   /**
    * Get the private link resources that need to be created for a resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.SignalRService.SignalRResources.list and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @list
   @action("privateLinkResources")

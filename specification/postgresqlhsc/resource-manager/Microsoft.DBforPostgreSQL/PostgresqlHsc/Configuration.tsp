@@ -45,6 +45,7 @@ interface Configurations {
   /**
    * List all the configurations of a server in cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.DBforPostgreSQL.Configurations.listByServer and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @action("configurations")
   @list

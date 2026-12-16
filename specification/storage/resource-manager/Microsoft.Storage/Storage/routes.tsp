@@ -36,6 +36,7 @@ interface DeletedAccountsOperationGroup {
   /**
    * Lists deleted accounts under the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Storage.DeletedAccountsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @get

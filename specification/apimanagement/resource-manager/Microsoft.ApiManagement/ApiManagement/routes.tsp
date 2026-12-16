@@ -18,6 +18,7 @@ interface ApiExportOperationGroup {
   /**
    * Gets the details of the API specified by its identifier in the format specified to the Storage Blob with SAS Key valid for 5 minutes.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ApiManagement.ApiExportOperationGroup.get and its existing wire contract while ARM resource operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/apis/{apiId}?export=true")
   @get
   get(
@@ -62,6 +63,7 @@ interface DeletedServicesOperationGroup {
   /**
    * Lists all soft-deleted services available for undelete for the given subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ApiManagement.DeletedServicesOperationGroup.listBySubscription and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @get
   @action("deletedservices")
@@ -117,6 +119,7 @@ interface WorkspaceApiExportOperationGroup {
   /**
    * Gets the details of the API specified by its identifier in the format specified to the Storage Blob with SAS Key valid for 5 minutes.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ApiManagement.WorkspaceApiExportOperationGroup.get and its existing wire contract while ARM resource operation registration is migrated."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/apis/{apiId}?export=true")
   @get
   get(

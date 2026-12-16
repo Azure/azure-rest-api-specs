@@ -136,6 +136,7 @@ interface BillingProfiles {
   /**
    * The list of billing requests submitted for the billing profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Billing.BillingProfiles.billingRequestsListByBillingProfile and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/billing/")
   @tag("BillingRequest")
@@ -218,6 +219,7 @@ interface BillingProfiles {
   /**
    * Lists the invoices for a billing profile for a given start date and end date. The operation is supported for billing accounts with agreement type Microsoft Partner Agreement or Microsoft Customer Agreement.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Billing.BillingProfiles.invoicesListByBillingProfile and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/billing/")
   @tag("Invoice")
@@ -282,6 +284,7 @@ interface BillingProfiles {
   /**
    * Lists the products for a billing profile. These don't include products billed based on usage. The operation is supported for billing accounts with agreement type Microsoft Customer Agreement or Microsoft Partner Agreement.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Billing.BillingProfiles.productsListByBillingProfile and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/billing/")
   @tag("Product")
@@ -335,6 +338,7 @@ interface BillingProfiles {
   /**
    * Lists the reservations for a billing profile and the roll up counts of reservations group by provisioning state.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Billing.BillingProfiles.reservationsListByBillingProfile and its existing wire contract while ARM resource operation registration is migrated."
   @tag("Reservations")
   @list
   @get
@@ -386,6 +390,7 @@ interface BillingProfiles {
   /**
    * Lists the billed or unbilled transactions by billing profile name for given start and end date. Transactions include purchases, refunds and Azure usage charges. Unbilled transactions are listed under pending invoice Id and do not include tax. Tax is added to the amount once an invoice is generated.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Billing.BillingProfiles.transactionsListByBillingProfile and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/billing/")
   @tag("Transaction")

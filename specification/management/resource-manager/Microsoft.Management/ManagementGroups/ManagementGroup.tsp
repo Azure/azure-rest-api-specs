@@ -134,6 +134,7 @@ interface ManagementGroups {
    * List all entities that descend from a management group.
    *
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Management.ManagementGroups.getDescendants and its existing wire contract while ARM resource operation registration is migrated."
   @list
   @get
   @action("descendants")
@@ -163,6 +164,7 @@ interface ManagementGroups {
    * Gets all the hierarchy settings defined at the Management Group level. Settings can only be set on the root Management Group of the hierarchy.
    *
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Management.ManagementGroups.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @get
   @action("settings")

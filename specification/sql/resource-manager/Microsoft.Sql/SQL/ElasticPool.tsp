@@ -120,6 +120,7 @@ interface ElasticPools {
   /**
    * Gets a list of databases in an elastic pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.ElasticPools.listByElasticPool and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Databases")
   @list
@@ -135,6 +136,7 @@ interface ElasticPools {
   /**
    * Gets a list of operations performed on the elastic pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.ElasticPools.elasticPoolOperationsListByElasticPool and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ElasticPoolOperations")
   @list

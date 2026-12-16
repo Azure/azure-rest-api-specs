@@ -182,6 +182,7 @@ interface Databases {
   /**
    * List database columns
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.Databases.listByDatabase and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("DatabaseColumns")
   @list
@@ -270,6 +271,7 @@ interface Databases {
   /**
    * Gets a list of operations performed on the database.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.Databases.databaseOperationsListByDatabase and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("DatabaseOperations")
   @list
@@ -392,6 +394,7 @@ interface Databases {
   /**
    * Gets database usages.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.Databases.databaseUsagesListByDatabase and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("DatabaseUsages")
   @list
@@ -428,6 +431,7 @@ interface Databases {
   /**
    * Gets the sensitivity labels of a given database
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.Databases.listCurrentByDatabase and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("SensitivityLabels")
   @list
@@ -474,6 +478,7 @@ interface Databases {
   /**
    * Gets the sensitivity labels of a given database
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.Databases.listRecommendedByDatabase and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("SensitivityLabels")
   @list
@@ -522,6 +527,7 @@ interface Databases {
   /**
    * Gets the sensitivity labels of a given database
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.Databases.sensitivityLabelsListByDatabase and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("SensitivityLabels")
   @list
@@ -544,6 +550,7 @@ interface Databases {
   /**
    * Gets all synapselink workspaces for a database.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.Databases.synapseLinkWorkspacesListByDatabase and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("SynapseLinkWorkspaces")
   @list

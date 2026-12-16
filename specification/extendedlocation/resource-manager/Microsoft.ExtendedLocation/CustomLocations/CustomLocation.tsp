@@ -93,6 +93,7 @@ interface CustomLocations {
   /**
    * Gets the list of the Enabled Resource Types.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ExtendedLocation.CustomLocations.listEnabledResourceTypes and its existing wire contract while ARM resource operation registration is migrated."
   @summary("Gets the list of Enabled Resource Types.")
   @tag("customLocations")
   @list

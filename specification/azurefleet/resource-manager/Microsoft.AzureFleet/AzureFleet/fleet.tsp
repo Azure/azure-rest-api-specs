@@ -650,6 +650,7 @@ interface Fleets {
   listBySubscription is ArmListBySubscription<Fleet>;
 
   /** List VirtualMachineScaleSet resources by Fleet */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.AzureFleet.Fleets.listVirtualMachineScaleSets and its existing wire contract while ARM resource operation registration is migrated."
   @action("virtualMachineScaleSets")
   @get
   @list
@@ -660,6 +661,7 @@ interface Fleets {
   >;
 
   /** List VirtualMachine resources of a Launch mode Fleet. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.AzureFleet.Fleets.listVirtualMachines and its existing wire contract while ARM resource operation registration is migrated."
   @added(Versions.v2026_04_01_preview)
   @action("virtualMachines")
   @list

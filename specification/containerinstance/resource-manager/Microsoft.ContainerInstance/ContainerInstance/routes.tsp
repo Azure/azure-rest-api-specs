@@ -18,6 +18,7 @@ interface ContainerGroupsOperationGroup {
   /**
    * Get a list of container groups in the specified subscription. This operation returns properties of each container group including containers, image registry credentials, restart policy, IP address type, OS type, state, and volumes.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ContainerInstance.ContainerGroupsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Get a list of container groups in the specified subscription.")
   @autoRoute
@@ -32,6 +33,7 @@ interface ContainerGroupsOperationGroup {
   /**
    * Get a list of container groups in a specified subscription and resource group. This operation returns properties of each container group including containers, image registry credentials, restart policy, IP address type, OS type, state, and volumes.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ContainerInstance.ContainerGroupsOperationGroup.listByResourceGroup and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Get a list of container groups in the specified subscription and resource group.")
   @autoRoute

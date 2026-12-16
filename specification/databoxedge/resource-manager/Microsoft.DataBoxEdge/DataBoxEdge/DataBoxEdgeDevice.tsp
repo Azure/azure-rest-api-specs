@@ -253,6 +253,7 @@ interface DataBoxEdgeDevices {
   /**
    * Gets all the nodes currently configured under this Data Box Edge device
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.DataBoxEdge.DataBoxEdgeDevices.listByDataBoxEdgeDevice and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @get

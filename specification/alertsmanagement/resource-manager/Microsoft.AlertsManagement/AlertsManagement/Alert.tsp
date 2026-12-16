@@ -410,6 +410,7 @@ interface AlertOperationGroup {
   /**
    * Get the enrichments of an alert. It returns a collection of one object named default.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.AlertsManagement.AlertOperationGroup.getEnrichments and its existing wire contract while ARM resource operation registration is migrated."
   @list
   @get
   @action("enrichments")

@@ -205,6 +205,7 @@ interface ApiManagementServiceResources {
   /**
    * Status of all policies of API Management services.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ApiManagement.ApiManagementServiceResources.listByService and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @action("allPolicies")
   @list
@@ -380,6 +381,7 @@ interface ApiManagementServiceResources {
   /**
    * Lists all policy descriptions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ApiManagement.ApiManagementServiceResources.policyDescriptionListByService and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @action("policyDescriptions")
   policyDescriptionListByService is ArmResourceActionSync<
@@ -408,6 +410,7 @@ interface ApiManagementServiceResources {
   /**
    * Lists a collection of portalsettings defined within a service instance..
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ApiManagement.ApiManagementServiceResources.portalSettingsListByService and its existing wire contract while ARM resource operation registration is migrated."
   #deprecated "deprecated"
   @get
   @action("portalsettings")
@@ -478,6 +481,7 @@ interface ApiManagementServiceResources {
   /**
    * Updates all the quota counter values specified with the existing quota counter key to a value in the specified service instance. This should be used for reset of the quota counter values.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped PATCH operation Microsoft.ApiManagement.ApiManagementServiceResources.quotaByCounterKeysUpdate and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -511,6 +515,7 @@ interface ApiManagementServiceResources {
   /**
    * Updates an existing quota counter value in the specified service instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped PATCH operation Microsoft.ApiManagement.ApiManagementServiceResources.quotaByPeriodKeysUpdate and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"

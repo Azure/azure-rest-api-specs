@@ -266,6 +266,7 @@ interface Workspaces {
   /**
    * Get all the deployments under the workspace scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.MachineLearningServices.Workspaces.getInWorkspace and its existing wire contract while ARM resource operation registration is migrated."
   @removed(Versions.v2025_12_01)
   @added(Versions.v2026_01_15_preview)
   @removed(Versions.v2026_03_01)
@@ -306,6 +307,7 @@ interface Workspaces {
    * Other RPs, such as Azure Storage, have multiple - one for Blobs, other for Queues, etc.
    * Defined in the "[NRP] Private Endpoint Design" doc, topic "GET API for GroupIds".
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.MachineLearningServices.Workspaces.privateLinkResourcesList and its existing wire contract while ARM resource operation registration is migrated."
   @list
   @get
   @action("privateLinkResources")

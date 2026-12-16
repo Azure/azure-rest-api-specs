@@ -18,6 +18,7 @@ interface AlertRuleRecommendationsOperationGroup {
   /**
    * Retrieve alert rule recommendations for a resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.AlertsManagement.AlertRuleRecommendationsOperationGroup.listByResource and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @get
   @action("alertRuleRecommendations")
@@ -29,6 +30,7 @@ interface AlertRuleRecommendationsOperationGroup {
   /**
    * Retrieve alert rule recommendations for a target type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.AlertsManagement.AlertRuleRecommendationsOperationGroup.listByTargetType and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @get
   @action("alertRuleRecommendations")

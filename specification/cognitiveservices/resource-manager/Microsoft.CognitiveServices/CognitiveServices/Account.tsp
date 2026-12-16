@@ -238,6 +238,7 @@ interface Accounts {
   /**
    * Get usages for the requested Cognitive Services account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.CognitiveServices.Accounts.listUsages and its existing wire contract while ARM resource operation registration is migrated."
   @tag("CognitiveServicesAccounts")
   @get
   @action("usages")
@@ -270,6 +271,7 @@ interface Accounts {
   /**
    * Gets the private link resources that need to be created for a Cognitive Services account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.CognitiveServices.Accounts.privateLinkResourcesList and its existing wire contract while ARM resource operation registration is migrated."
   @tag("PrivateLinkResources")
   @get
   @action("privateLinkResources")

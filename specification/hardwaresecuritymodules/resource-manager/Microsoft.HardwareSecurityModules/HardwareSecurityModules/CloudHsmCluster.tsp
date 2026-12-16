@@ -172,6 +172,7 @@ interface CloudHsmClusters {
   /**
    * Gets the private link resources supported for the Cloud Hsm Cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.HardwareSecurityModules.CloudHsmClusters.listByCloudHsmCluster and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @get
   @action("privateLinkResources")

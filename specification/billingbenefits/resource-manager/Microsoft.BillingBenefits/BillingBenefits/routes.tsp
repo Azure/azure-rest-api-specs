@@ -19,6 +19,7 @@ interface SavingsPlanOperationGroup {
   /**
    * List savings plans.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.BillingBenefits.SavingsPlanOperationGroup.listAll and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @get
   @list
@@ -70,6 +71,7 @@ interface DiscountsOperationGroup {
   /**
    * List discounts that are applicable for a given scope. Currently supported scopes: billing accounts
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.BillingBenefits.DiscountsOperationGroup.scopeList and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -105,6 +107,7 @@ interface ContributorsOperationGroup {
   /**
    * List contributors under applicable MACCs for a given billing account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.BillingBenefits.ContributorsOperationGroup.listFromApplicableMacc and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -160,6 +163,7 @@ interface ApplicableMaccsOperationGroup {
   /**
    * List maccs that are applicable for a given billing account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.BillingBenefits.ApplicableMaccsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -194,6 +198,7 @@ interface CreditsOperationGroup {
   /**
    * List applicable credits for the provided scope. Currently supported scopes: BillingAccountResourceId
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.BillingBenefits.CreditsOperationGroup.listApplicable and its existing wire contract while ARM resource operation registration is migrated."
   @route("/{scope}/providers/Microsoft.BillingBenefits/applicableCredits")
   @get
   @list
@@ -213,6 +218,7 @@ interface ConditionalCreditsOperationGroup {
   /**
    * List conditional credits that are applicable for a given scope. Currently supported scopes: billing accounts
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.BillingBenefits.ConditionalCreditsOperationGroup.scopeList and its existing wire contract while ARM resource operation registration is migrated."
   @route("/{scope}/providers/Microsoft.BillingBenefits/applicableConditionalCredits")
   @get
   @list
@@ -232,6 +238,7 @@ interface ConditionalCreditContributorsOperationGroup {
   /**
    * List contributors under applicable conditional credits for a given billing account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.BillingBenefits.ConditionalCreditContributorsOperationGroup.listFromApplicableConditionalCredit and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"

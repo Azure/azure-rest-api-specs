@@ -125,6 +125,7 @@ interface ProcessInfos {
   /**
    * Description for List the threads in a process by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.ProcessInfos.listInstanceProcessThreads and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("List the threads in a process by its ID for a specific scaled-out instance in a web site.")
   @get
@@ -225,6 +226,7 @@ interface ProcessInfoOperationGroup {
   /**
    * Description for List the threads in a process by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.ProcessInfoOperationGroup.listProcessThreads and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("List the threads in a process by its ID for a specific scaled-out instance in a web site.")
   @get
@@ -338,6 +340,7 @@ interface InstanceProcessSlotOperationGroup {
   /**
    * Description for List the threads in a process by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.InstanceProcessSlotOperationGroup.listInstanceProcessThreadsSlot and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("List the threads in a process by its ID for a specific scaled-out instance in a web site.")
   @get
@@ -444,6 +447,7 @@ interface ProcessSlotOperationGroup {
   /**
    * Description for List the threads in a process by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.ProcessSlotOperationGroup.listProcessThreadsSlot and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("List the threads in a process by its ID for a specific scaled-out instance in a web site.")
   @get

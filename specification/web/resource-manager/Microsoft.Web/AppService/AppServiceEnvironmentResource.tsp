@@ -288,6 +288,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Gets the private link resources
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.AppServiceEnvironmentResources.getPrivateLinkResources and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the private link resources")
   @get
@@ -335,6 +336,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Get all App Service plans in an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.AppServiceEnvironmentResources.listAppServicePlans and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all App Service plans in an App Service Environment.")
   @get
@@ -350,6 +352,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Get all apps in an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.AppServiceEnvironmentResources.listWebApps and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all apps in an App Service Environment.")
   @get
@@ -417,6 +420,7 @@ interface AppServiceEnvironmentRecommendations {
   /**
    * Description for Get past recommendations for an app, optionally specified by the time range.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.AppServiceEnvironmentRecommendations.listHistoryForHostingEnvironment and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Get past recommendations for an app, optionally specified by the time range.")
@@ -450,6 +454,7 @@ interface AppServiceEnvironmentRecommendations {
   /**
    * Description for Get all recommendations for a hosting environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Web.AppServiceEnvironmentRecommendations.listRecommendedRulesForHostingEnvironment and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Get all recommendations for a hosting environment.")

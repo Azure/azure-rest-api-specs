@@ -19,6 +19,7 @@ interface VaultsOperationGroup {
   /**
    * Gets information about the deleted vaults in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.KeyVault.VaultsOperationGroup.listDeleted and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @get
@@ -86,6 +87,7 @@ interface ManagedHsmsOperationGroup {
   /**
    * The List operation gets information about the deleted managed HSMs associated with the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.KeyVault.ManagedHsmsOperationGroup.listDeleted and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ManagedHsmError for its error response."
   @autoRoute
   @get

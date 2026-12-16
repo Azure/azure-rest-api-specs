@@ -21,6 +21,7 @@ interface SecureScoreControlsOperationGroup {
   /**
    * Get all security controls within a scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation SecureScoreAPI.SecureScoreControlsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @get
@@ -46,6 +47,7 @@ interface SecureScoreControlDefinitionsOperationGroup {
   /**
    * List the available security controls, their assessments, and the max score
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation SecureScoreAPI.SecureScoreControlDefinitionsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @get
@@ -58,6 +60,7 @@ interface SecureScoreControlDefinitionsOperationGroup {
   /**
    * For a specified subscription, list the available security controls, their assessments, and the max score
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation SecureScoreAPI.SecureScoreControlDefinitionsOperationGroup.listBySubscription and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @get

@@ -155,6 +155,7 @@ interface ReservationResponses {
   /**
    * List of all the revisions for the `Reservation`.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Reservations.ReservationResponses.listRevisions and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @summary("Get `Reservation` revisions.")
   @tag("Reservation")

@@ -325,6 +325,7 @@ interface TuningOptionsOperationGroup {
   /**
    * Lists available object recommendations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.DBforPostgreSQL.TuningOptionsOperationGroup.listRecommendations and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @list
   @action("recommendations")

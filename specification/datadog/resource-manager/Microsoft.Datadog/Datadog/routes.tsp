@@ -18,6 +18,7 @@ interface MarketplaceAgreementsOperationGroup {
   /**
    * List Datadog marketplace agreements in the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Datadog.MarketplaceAgreementsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @summary("List Datadog marketplace agreements in the subscription.")
   @autoRoute
   @get

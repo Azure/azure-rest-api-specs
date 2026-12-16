@@ -71,6 +71,7 @@ interface ReplicationNetworksOperationGroup {
   /**
    * Lists the networks available in a vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.RecoveryServices.ReplicationNetworksOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of networks. View-only API.")
   @autoRoute
@@ -98,6 +99,7 @@ interface ReplicationNetworkMappingsOperationGroup {
   /**
    * Lists all ASR network mappings in the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.RecoveryServices.ReplicationNetworkMappingsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets all the network mappings under a vault.")
   @autoRoute
@@ -125,6 +127,7 @@ interface ReplicationProtectionContainersOperationGroup {
   /**
    * Lists the protection containers in a vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.RecoveryServices.ReplicationProtectionContainersOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of all protection containers in a vault.")
   @autoRoute
@@ -152,6 +155,7 @@ interface ReplicationMigrationItemsOperationGroup {
   /**
    * Gets the list of migration items in the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.RecoveryServices.ReplicationMigrationItemsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of migration items in the vault.")
   @autoRoute
@@ -197,6 +201,7 @@ interface ReplicationProtectedItemsOperationGroup {
   /**
    * Gets the list of ASR replication protected items in the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.RecoveryServices.ReplicationProtectedItemsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of replication protected items.")
   @autoRoute
@@ -236,6 +241,7 @@ interface ReplicationProtectionClustersOperationGroup {
   /**
    * Gets the list of ASR replication protected clusters in the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.RecoveryServices.ReplicationProtectionClustersOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @summary("Gets the list of Replication protection clusters in vault.")
   @autoRoute
   @get
@@ -274,6 +280,7 @@ interface ReplicationProtectionContainerMappingsOperationGroup {
   /**
    * Lists the protection container mappings in the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.RecoveryServices.ReplicationProtectionContainerMappingsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of all protection container mappings in a vault.")
   @autoRoute
@@ -301,6 +308,7 @@ interface ReplicationRecoveryServicesProvidersOperationGroup {
   /**
    * Lists the registered recovery services providers in the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.RecoveryServices.ReplicationRecoveryServicesProvidersOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of registered recovery services providers in the vault. This is a view only api.")
   @autoRoute
@@ -328,6 +336,7 @@ interface ReplicationStorageClassificationsOperationGroup {
   /**
    * Lists the storage classifications in the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.RecoveryServices.ReplicationStorageClassificationsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of storage classification objects under a vault.")
   @autoRoute
@@ -355,6 +364,7 @@ interface ReplicationStorageClassificationMappingsOperationGroup {
   /**
    * Lists the storage classification mappings in the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.RecoveryServices.ReplicationStorageClassificationMappingsOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of storage classification mappings objects under a vault.")
   @autoRoute
@@ -382,6 +392,7 @@ interface ReplicationvCentersOperationGroup {
   /**
    * Lists the vCenter servers registered in the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.RecoveryServices.ReplicationvCentersOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of vCenter registered under the vault.")
   @autoRoute

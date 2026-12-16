@@ -71,6 +71,7 @@ interface PrivateAccesses {
   /**
    * Gets the private link resources possible under private access resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Chaos.PrivateAccesses.privateLinkResources and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @action("privateLinkResources")
   @list

@@ -124,6 +124,7 @@ interface DataCollectionEndpointResources {
   /**
    * Lists associations for the specified data collection endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation DataCollectionApi.DataCollectionEndpointResources.listByDataCollectionEndpoint and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseCommonV2 for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @list

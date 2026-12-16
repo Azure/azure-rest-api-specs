@@ -244,6 +244,7 @@ interface ScheduledActions {
   @added(Microsoft.ComputeSchedule.Versions.`2025-04-15-preview`)
   listBySubscription is ArmListBySubscription<ScheduledAction>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ComputeSchedule.ScheduledActions.listResources and its existing wire contract while ARM resource operation registration is migrated."
   @added(Microsoft.ComputeSchedule.Versions.`2025-04-15-preview`)
   @doc("List resources attached to Scheduled Actions")
   @get

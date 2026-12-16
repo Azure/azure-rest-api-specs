@@ -108,6 +108,7 @@ interface PrivateEndpoints {
   /**
    * Deletes the specified private dns zone group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped DELETE operation Microsoft.Network.PrivateEndpoints.privateDnsZoneGroupsDelete and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PrivateDnsZoneGroups")
   @delete
@@ -129,6 +130,7 @@ interface PrivateEndpoints {
   /**
    * Gets the private dns zone group resource by specified private dns zone group name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Network.PrivateEndpoints.privateDnsZoneGroupsGet and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PrivateDnsZoneGroups")
   @get
@@ -143,6 +145,7 @@ interface PrivateEndpoints {
   /**
    * Creates or updates a private dns zone group in the specified private endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped PUT operation Microsoft.Network.PrivateEndpoints.privateDnsZoneGroupsCreateOrUpdate and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("PrivateDnsZoneGroups")
@@ -166,6 +169,7 @@ interface PrivateEndpoints {
   /**
    * Gets all private dns zone groups in a private endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Network.PrivateEndpoints.privateDnsZoneGroupsList and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("PrivateDnsZoneGroups")
   @list

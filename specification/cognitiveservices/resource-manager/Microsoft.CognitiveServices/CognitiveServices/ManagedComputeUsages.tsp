@@ -27,6 +27,7 @@ interface ManagedComputeUsagesOperationGroup {
   /**
    * List managed compute quota usages for a subscription and location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.CognitiveServices.ManagedComputeUsagesOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   @autoRoute
   @get
   @action("managedComputeUsages")

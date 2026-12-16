@@ -38,6 +38,7 @@ interface StartMenuItems {
   /**
    * List start menu items in the given application group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.DesktopVirtualization.StartMenuItems.list and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @action("startMenuItems")
   @list

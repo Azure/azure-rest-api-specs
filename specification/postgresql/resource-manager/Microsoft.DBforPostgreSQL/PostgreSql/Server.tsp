@@ -1418,6 +1418,7 @@ interface Servers {
   /**
    * Lists all captured logs for download in a server.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.DBforPostgreSQL.Servers.listByServer and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @list
   @action("logFiles")
@@ -1468,6 +1469,7 @@ interface Servers {
   /**
    * Lists all read replicas of a server.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.DBforPostgreSQL.Servers.replicasListByServer and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @list
   @action("replicas")

@@ -18,6 +18,7 @@ interface EventsOperationGroup {
   /**
    * Lists current service health events for given resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ResourceHealth.EventsOperationGroup.listBySingleResource and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @get
@@ -43,6 +44,7 @@ interface ChildResourcesOperationGroup {
   /**
    * Lists the all the children and its current health status for a parent resource. Use the nextLink property in the response to get the next page of children current health
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ResourceHealth.ChildResourcesOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @get

@@ -29,6 +29,7 @@ interface AvailableWorkloadProfilesOperationGroup {
   /**
    * Get all available workload profiles for a location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.App.AvailableWorkloadProfilesOperationGroup.get and its existing wire contract while ARM resource operation registration is migrated."
   @summary("Get available workload profiles by location.")
   @autoRoute
   @get
@@ -48,6 +49,7 @@ interface AvailableEnvironmentModesOperationGroup {
   /**
    * Gets the environment modes available to a subscription in a location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.App.AvailableEnvironmentModesOperationGroup.list and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get available environment modes by location.")
   @autoRoute
@@ -68,6 +70,7 @@ interface BillingMetersOperationGroup {
   /**
    * Get all billingMeters for a location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.App.BillingMetersOperationGroup.get and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get billing meters by location.")
   @autoRoute

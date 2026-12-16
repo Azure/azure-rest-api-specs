@@ -296,6 +296,7 @@ interface ProductContracts {
   /**
    * Lists a collection of the APIs associated with a product.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ApiManagement.ProductContracts.listByProduct and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @action("apis")
   @list
@@ -364,6 +365,7 @@ interface ProductContracts {
   /**
    * Deletes the specified API from the specified product.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped DELETE operation Microsoft.ApiManagement.ProductContracts.productApiDelete and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -378,6 +380,7 @@ interface ProductContracts {
   /**
    * Lists the collection of developer groups associated with the specified product.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ApiManagement.ProductContracts.productGroupListByProduct and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @action("groups")
   @list
@@ -445,6 +448,7 @@ interface ProductContracts {
   /**
    * Deletes the association between the specified group and product.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped DELETE operation Microsoft.ApiManagement.ProductContracts.productGroupDelete and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -459,6 +463,7 @@ interface ProductContracts {
   /**
    * Lists the collection of subscriptions to the specified product.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.ApiManagement.ProductContracts.list and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @action("subscriptions")
   @list

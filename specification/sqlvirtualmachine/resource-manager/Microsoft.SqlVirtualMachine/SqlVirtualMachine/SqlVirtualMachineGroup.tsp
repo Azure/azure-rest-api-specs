@@ -71,6 +71,7 @@ interface SqlVirtualMachineGroups {
   /**
    * Gets the list of sql virtual machines in a SQL virtual machine group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.SqlVirtualMachine.SqlVirtualMachineGroups.listBySqlVmGroup and its existing wire contract while ARM resource operation registration is migrated."
   @get
   @action("sqlVirtualMachines")
   @list

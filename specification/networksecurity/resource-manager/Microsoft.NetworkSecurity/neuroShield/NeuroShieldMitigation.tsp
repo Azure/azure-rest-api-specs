@@ -44,6 +44,7 @@ interface NeuroShieldMitigationOperations<Resource extends Azure.ResourceManager
   /**
    * Lists mitigations across all protected resources under a NeuroShield resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation NeuroShield.Management.NeuroShieldMitigations.listByNeuroShield and its existing wire contract while ARM resource operation registration is migrated."
   @summary("List mitigations by NeuroShield")
   @sharedRoute
   @list

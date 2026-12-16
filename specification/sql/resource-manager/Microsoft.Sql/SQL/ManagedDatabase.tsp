@@ -94,6 +94,7 @@ interface ManagedDatabases {
   /**
    * List managed database columns
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.ManagedDatabases.listByDatabase and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ManagedDatabaseColumns")
   @list
@@ -200,6 +201,7 @@ interface ManagedDatabases {
   /**
    * Gets a list of security events.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.ManagedDatabases.managedDatabaseSecurityEventsListByDatabase and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ManagedDatabaseSecurityEvents")
   @list
@@ -240,6 +242,7 @@ interface ManagedDatabases {
   /**
    * Gets the sensitivity labels of a given database
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.ManagedDatabases.listCurrentByDatabase and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ManagedDatabaseSensitivityLabels")
   @list
@@ -290,6 +293,7 @@ interface ManagedDatabases {
   /**
    * Gets the sensitivity labels of a given database
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.ManagedDatabases.listRecommendedByDatabase and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ManagedDatabaseSensitivityLabels")
   @list
@@ -342,6 +346,7 @@ interface ManagedDatabases {
   /**
    * Gets the sensitivity labels of a given database
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Sql.ManagedDatabases.managedDatabaseSensitivityLabelsListByDatabase and its existing wire contract while ARM resource operation registration is migrated."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ManagedDatabaseSensitivityLabels")
   @list

@@ -123,6 +123,7 @@ interface Clusters {
   /**
    * Gets the private link resources that need to be created for a Redis Enterprise cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Back compat: Preserve the published resource-shaped GET operation Microsoft.Cache.Clusters.listByCluster and its existing wire contract while ARM resource operation registration is migrated."
   @list
   @get
   @action("privateLinkResources")
