@@ -52268,6 +52268,47 @@ components:
             For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
             subsequent call can include before=obj_foo in order to fetch the previous page of the list.
       description: Parameters for listing the models that Rank supports.
+    LiveToolboxToolInputParam:
+      type: object
+      required:
+        - type
+        - toolbox_name
+        - toolbox_version
+      properties:
+        type:
+          type: string
+          enum:
+            - toolbox
+          description: Identifies a Foundry toolbox reference.
+        toolbox_name:
+          type: string
+          maxLength: 128
+          pattern: ^[A-Za-z][A-Za-z0-9_-]*$
+          description: Toolbox in the agent's project. Also used as the MCP server label.
+        toolbox_version:
+          type: string
+          pattern: ^[1-9][0-9]{0,19}$
+          description: Immutable toolbox version to use for this session.
+        allowed_tools:
+          anyOf:
+            - type: array
+              items:
+                type: string
+            - $ref: '#/components/schemas/OpenAI.MCPToolFilter'
+            - type: 'null'
+        require_approval:
+          anyOf:
+            - $ref: '#/components/schemas/OpenAI.MCPToolRequireApproval'
+            - type: string
+              enum:
+                - always
+                - never
+            - type: 'null'
+          description: If omitted, the voice agent uses `never`. Set `always` or a per-tool policy to require approval for sensitive operations.
+      description: A pinned Foundry toolbox exposed to the Live Responses backend as a single remote MCP server.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     LoraConfig:
       type: object
       properties:
@@ -72698,6 +72739,7 @@ components:
       type: object
       required:
         - type
+        - server_label
       properties:
         type:
           type: string
@@ -72705,6 +72747,37 @@ components:
             - mcp
           x-stainless-const: true
           default: mcp
+        server_label:
+          type: string
+          maxLength: 128
+          pattern: ^[A-Za-z][A-Za-z0-9_-]*$
+          description: A unique label identifying the MCP server in tool calls and approval requests.
+        server_description:
+          type: string
+          description: Optional description of the MCP server, used to provide more context.
+        allowed_tools:
+          anyOf:
+            - type: array
+              items:
+                type: string
+            - $ref: '#/components/schemas/OpenAI.MCPToolFilter'
+            - type: 'null'
+        require_approval:
+          anyOf:
+            - $ref: '#/components/schemas/OpenAI.MCPToolRequireApproval'
+            - type: string
+              enum:
+                - always
+                - never
+            - type: 'null'
+          description: If omitted, the voice agent uses `never` for recognized Foundry IQ knowledge bases and `always` for other MCP servers. An explicit policy takes precedence.
+        server_url:
+          type: string
+          format: uri
+          description: HTTPS endpoint, required unless the connection supplies it. Do not include credentials.
+        project_connection_id:
+          type: string
+          description: Foundry project connection name or ID. Resolved at agent session startup, not in client session updates.
       x-ms-foundry-meta:
         required_previews:
           - VoiceAgents=V1Preview
@@ -72835,6 +72908,7 @@ components:
               - $ref: '#/components/schemas/OpenAI.LiveProgrammaticToolInputParam'
               - $ref: '#/components/schemas/OpenAI.LiveComputerToolInputParam'
               - $ref: '#/components/schemas/OpenAI.LiveApplyPatchToolInputParam'
+              - $ref: '#/components/schemas/LiveToolboxToolInputParam'
           description: Tools available to the Responses backend while it handles tasks delegated by the Live model.
         tool_choice:
           oneOf:
