@@ -94,6 +94,9 @@
       "name": "ScenarioConfigurations"
     },
     {
+      "name": "ScenarioConfigurationValidations"
+    },
+    {
       "name": "ScenarioRuns"
     },
     {
@@ -3945,7 +3948,7 @@
         "tags": [
           "ScenarioConfigurations"
         ],
-        "description": "Validate the given scenario configuration.",
+        "description": "Starts validation of the scenario configuration. The initial 202 has no body. Poll the operation-bound Location URL, which is distinct from the retained validation resource, until completion. A completed validation returns the typed result, including RequiresAttention and NoResolvedResources verdicts with their details. If processing fails or is canceled after admission, polling returns an Azure error whose target identifies the retained validation resource when available; the initial request returns an error only when it is rejected before a validation is admitted. Ordinary validation reads return the current resource while retained; the latest alias does not identify the validation started by a particular request.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
@@ -4015,6 +4018,171 @@
           "final-state-via": "location"
         },
         "x-ms-long-running-operation": true
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/configurations/{scenarioConfigurationName}/validations": {
+      "get": {
+        "operationId": "ScenarioConfigurationValidations_List",
+        "tags": [
+          "ScenarioConfigurationValidations"
+        ],
+        "description": "Lists retained validations for the scenario configuration. Each result has its canonical ID; latest is an alias and is not a separate collection entry. This operation does not extend result retention.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "workspaceName",
+            "in": "path",
+            "description": "String that represents a Workspace resource name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^<>%&:?#/\\\\]+$"
+          },
+          {
+            "name": "scenarioName",
+            "in": "path",
+            "description": "Name of the scenario.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^<>%&:?#/\\\\]+$"
+          },
+          {
+            "name": "scenarioConfigurationName",
+            "in": "path",
+            "description": "Name of the scenario definition.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^<>%&:?#/\\\\]+$"
+          },
+          {
+            "name": "continuationToken",
+            "in": "query",
+            "description": "Opaque continuation token supplied by the returned nextLink.",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ValidationListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "List retained validations using canonical IDs and an opaque nextLink.": {
+            "$ref": "./examples/ScenarioConfigurationValidations_List.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/configurations/{scenarioConfigurationName}/validations/{validationName}": {
+      "get": {
+        "operationId": "ScenarioConfigurationValidations_Get",
+        "tags": [
+          "ScenarioConfigurationValidations"
+        ],
+        "description": "Gets a retained validation by its ID, or uses latest to select the most recently durably admitted validation for the scenario configuration. Returns 200 with the current representation while processing or after completion. Returns 404 if no qualifying retained result exists. The latest alias can change when another validation is admitted and does not identify the validation started by a particular request. This is not an LRO polling endpoint.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "workspaceName",
+            "in": "path",
+            "description": "String that represents a Workspace resource name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^<>%&:?#/\\\\]+$"
+          },
+          {
+            "name": "scenarioName",
+            "in": "path",
+            "description": "Name of the scenario.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^<>%&:?#/\\\\]+$"
+          },
+          {
+            "name": "scenarioConfigurationName",
+            "in": "path",
+            "description": "Name of the scenario definition.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^<>%&:?#/\\\\]+$"
+          },
+          {
+            "name": "validationName",
+            "in": "path",
+            "description": "The service-generated validation result ID. Use latest in the request path for the most recently durably admitted validation; responses contain the canonical result ID.",
+            "required": true,
+            "type": "string",
+            "pattern": "^(latest|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/Validation"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Read a NoResolvedResources verdict.": {
+            "$ref": "./examples/ScenarioConfigurationValidations_Get_NoResolvedResources.json"
+          },
+          "Read a RequiresAttention verdict with permission and resource-state details.": {
+            "$ref": "./examples/ScenarioConfigurationValidations_Get_RequiresAttention.json"
+          },
+          "Read a Succeeded validation by its canonical ID.": {
+            "$ref": "./examples/ScenarioConfigurationValidations_Get.json"
+          },
+          "Read a validation that is still processing.": {
+            "$ref": "./examples/ScenarioConfigurationValidations_Get_InProgress.json"
+          },
+          "Read a validation whose processing failed, or receive 404 when no retained result exists.": {
+            "$ref": "./examples/ScenarioConfigurationValidations_Get_Failed.json"
+          },
+          "Read latest as an alias while returning the canonical validation identity.": {
+            "$ref": "./examples/ScenarioConfigurationValidations_Get_Latest.json"
+          }
+        }
       }
     },
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/runs": {
@@ -7742,7 +7910,7 @@
     },
     "ScenarioValidationState": {
       "type": "string",
-      "description": "Enum of the scenario validation state.",
+      "description": "The status of a scenario-configuration validation.",
       "enum": [
         "Resolving",
         "Generating",
@@ -7751,7 +7919,9 @@
         "NotStarted",
         "RequiresAttention",
         "NoResolvedResources",
-        "Succeeded"
+        "Succeeded",
+        "Failed",
+        "Canceled"
       ],
       "x-ms-enum": {
         "name": "ScenarioValidationState",
@@ -7785,17 +7955,27 @@
           {
             "name": "RequiresAttention",
             "value": "RequiresAttention",
-            "description": "The scenario validation reflects a state that requires attention.\nThis is a terminal failure state indicating validation issues were found."
+            "description": "Validation completed and found issues that require attention, such as a known permission denial. Read validationErrors for details. This is a completed verdict, not a processing failure."
           },
           {
             "name": "NoResolvedResources",
             "value": "NoResolvedResources",
-            "description": "The scenario validation found no valid resources to perform fault behaviors against.\nThis is a terminal failure state."
+            "description": "Validation completed and found no resources to perform fault behaviors against. This is a completed verdict, not a processing failure."
           },
           {
             "name": "Succeeded",
             "value": "Succeeded",
-            "description": "The scenario validation completed successfully and the scenario is ready to execute."
+            "description": "Validation completed successfully and the scenario was ready to execute when it was validated. This does not establish current readiness or approval."
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "Validation processing failed before producing a verdict. Read errors for available diagnostics."
+          },
+          {
+            "name": "Canceled",
+            "value": "Canceled",
+            "description": "Validation processing was canceled before producing a verdict."
           }
         ]
       },
@@ -8049,7 +8229,7 @@
     },
     "Validation": {
       "type": "object",
-      "description": "Concrete proxy resource types can be created by aliasing this type using a specific property type.",
+      "description": "A retained scenario-configuration validation result.",
       "properties": {
         "properties": {
           "$ref": "#/definitions/ValidationProperties",
@@ -8062,13 +8242,34 @@
         }
       ]
     },
+    "ValidationListResult": {
+      "type": "object",
+      "description": "The response of a Validation list operation.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The Validation items on this page",
+          "items": {
+            "$ref": "#/definitions/Validation"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
     "ValidationProperties": {
       "type": "object",
       "description": "Model that represents the properties of the scenario validation.",
       "properties": {
         "status": {
           "$ref": "#/definitions/ScenarioValidationState",
-          "description": "The scenario validation status.",
+          "description": "The validation status. RequiresAttention and NoResolvedResources are completed verdicts, not processing failures. Failed and Canceled mean that processing ended without a verdict.",
           "readOnly": true
         },
         "startTime": {
@@ -8079,7 +8280,7 @@
         },
         "executionPlanJson": {
           "type": "string",
-          "description": "Execution plan created from validation. This plan will be executed as-is on next scenario execution."
+          "description": "The execution plan recorded by this validation. It describes the plan at validation time; this retained result does not establish which plan a later scenario execution uses."
         },
         "endTime": {
           "type": "string",

@@ -1,0 +1,38 @@
+{
+  "operationId": "ScenarioConfigurationValidations_Get",
+  "title": "Read a NoResolvedResources verdict.",
+  "parameters": {
+    "api-version": "2027-01-01",
+    "subscriptionId": "6b052e15-03d3-4f17-b2e1-be7f07588291",
+    "resourceGroupName": "exampleRG",
+    "workspaceName": "exampleWorkspace",
+    "scenarioName": "vm-safety-check",
+    "scenarioConfigurationName": "vm-safety-config",
+    "validationName": "00000000-0000-0000-0000-000000000103"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/6b052e15-03d3-4f17-b2e1-be7f07588291/resourceGroups/exampleRG/providers/Microsoft.Chaos/workspaces/exampleWorkspace/scenarios/vm-safety-check/configurations/vm-safety-config/validations/00000000-0000-0000-0000-000000000103",
+        "name": "00000000-0000-0000-0000-000000000103",
+        "type": "Microsoft.Chaos/workspaces/scenarios/configurations/validations",
+        "properties": {
+          "status": "NoResolvedResources",
+          "startTime": "2027-01-01T11:00:00Z",
+          "endTime": "2027-01-01T11:00:40Z",
+          "resources": [],
+          "excludedResources": [
+            {
+              "id": "/subscriptions/6b052e15-03d3-4f17-b2e1-be7f07588291/resourceGroups/exampleRG/providers/Microsoft.Compute/virtualMachines/exampleProtectedVm"
+            }
+          ],
+          "errors": [],
+          "validationErrors": {
+            "permission": [],
+            "resource": []
+          }
+        }
+      }
+    }
+  }
+}
