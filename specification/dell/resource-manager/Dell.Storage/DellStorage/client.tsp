@@ -114,3 +114,13 @@ using LiftrBase.Storage;
   Azure.ResourceManager.Foundations.ManagedServiceIdentity,
   "csharp"
 );
+@@alternateType(
+  MarketplaceDetails.saasResourceId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  Dell.Storage.LatestLinkedSaaSResponse.saaSResourceId,
+  armResourceIdentifier,
+  "csharp"
+);
