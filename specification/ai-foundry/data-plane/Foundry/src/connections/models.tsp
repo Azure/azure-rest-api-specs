@@ -22,6 +22,7 @@ model Connection {
   @visibility(Lifecycle.Read)
   target: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Whether the connection is tagged as the default connection of its type")
   @visibility(Lifecycle.Read)
   isDefault: boolean;
@@ -49,6 +50,7 @@ model ApiKeyCredentials extends BaseCredentials {
   @visibility(Lifecycle.Read)
   type: CredentialType.apiKey;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("API Key")
   @visibility(Lifecycle.Read)
   @encodedName("application/json", "key")
@@ -106,39 +108,51 @@ model AgenticIdentityPreviewCredentials extends BaseCredentials {
 union ConnectionType {
   string,
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Azure OpenAI Service")
   AzureOpenAI: "AzureOpenAI", //TODO: In Python this results in .AZURE_OPEN_AI. How do I make it .AZURE_OPENAI?
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Azure Blob Storage, with specified container")
   AzureBlobStorage: "AzureBlob",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Azure Blob Storage, with container not specified (used by Agents)")
   AzureStorageAccount: "AzureStorageAccount",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Azure AI Search")
   AzureAISearch: "CognitiveSearch",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("CosmosDB")
   CosmosDB: "CosmosDB",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Generic connection that uses API Key authentication")
   APIKey: "ApiKey",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Application Configuration")
   ApplicationConfiguration: "AppConfig",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Application Insights")
   ApplicationInsights: "AppInsights",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Custom Keys")
   Custom: "CustomKeys",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Remote tool")
   RemoteTool: "RemoteTool_Preview",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("OpenAPI connection")
   OpenAPI: "OpenAPI",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Remote agent-to-agent (A2A) connection")
   RemoteA2A: "RemoteA2A",
 }
@@ -147,32 +161,40 @@ union ConnectionType {
 union CredentialType {
   string,
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("API Key credential")
   apiKey: "ApiKey",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Entra ID credential (formerly known as AAD)")
   entraId: "AAD",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Shared Access Signature (SAS) credential")
   SAS: "SAS",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Custom credential")
   custom: "CustomKeys",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("No credential")
   None: "None",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Agentic identity credential")
   agenticIdentityPreview: "AgenticIdentityToken_Preview",
 }
 
 @doc("SAS Credential definition")
 model SasCredential {
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   #suppress "@azure-tools/typespec-client-generator-core/csharp-no-url-suffix" "Name kept for backward compatibility"
   @doc("SAS uri")
   @visibility(Lifecycle.Read)
   sasUri: string;
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @visibility(Lifecycle.Read)
   @doc("Type of credential")
   type: "SAS";

@@ -88,8 +88,10 @@ union AgentOptimizationSkillValidationId {
   schema: "schema",
   format: "format",
   pii: "pii",
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   lint_scripts: "lint-scripts",
   quality: "quality",
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   security_scan: "security-scan",
   overlap: "overlap",
   package_integrity: "package_integrity",

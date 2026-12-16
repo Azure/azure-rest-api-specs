@@ -50,3 +50,18 @@ imports:
   - "@azure-tools/openai-typespec/views/client-emitters/models/vector-stores"
   - "@azure-tools/openai-typespec/views/client-emitters/models/video"
   - "@azure-tools/openai-typespec/views/client-emitters/models/webhooks"
+linter:
+  extends:
+    - "@azure-tools/typespec-azure-rulesets/data-plane"
+    - "@azure-tools/typespec-azure-rulesets/client-sdk"
+    - "@azure-tools/typespec-foundry-core/data-plane"
+  disable:
+    "@azure-tools/typespec-foundry-core/no-string-discriminator": "Use an extensible union instead of a plain string"
+    "@azure-tools/typespec-foundry-core/bad-record-type": "We do want to use Record<unknown>, and not Record<string>. But this needs further investigation"
+    "@azure-tools/typespec-foundry-core/use-standard-names": "PUT operations that return 200 should start with 'replace' or 'createOrReplace'"
+    "@azure-tools/typespec-foundry-core/documentation-required": "Existing Foundry declarations do not satisfy this rule yet; declarations used only by OpenAI-compatible routes are exempt. Tracked by Azure Boards task 5986046."
+    "@azure-tools/typespec-foundry-core/no-nullable": "Existing Foundry declarations do not satisfy this rule yet; declarations used only by OpenAI-compatible routes are exempt. Tracked by Azure Boards task 5986046."
+    "@azure-tools/typespec-foundry-core/no-closed-literal-union": "Existing Foundry declarations do not satisfy this rule yet; declarations used only by OpenAI-compatible routes are exempt. Tracked by Azure Boards task 5986046."
+    "@azure-tools/typespec-foundry-core/no-openapi": "Existing Foundry declarations do not satisfy this rule yet; declarations used only by OpenAI-compatible routes are exempt. Tracked by Azure Boards task 5986046."
+    "@azure-tools/typespec-foundry-core/no-multiple-discriminator": "Existing Foundry declarations do not satisfy this rule yet; declarations used only by OpenAI-compatible routes are exempt. Tracked by Azure Boards task 5986046."
+    "@azure-tools/typespec-foundry-core/no-unknown": "Existing Foundry declarations do not satisfy this rule yet; declarations used only by OpenAI-compatible routes are exempt. Tracked by Azure Boards task 5986046."

@@ -278,6 +278,7 @@ namespace Azure.AI.ProjectsInternal {
     @doc("The LLM model to use for rubric and data generation (e.g., 'gpt-4o').")
     generation_model: string;
 
+    #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
     @doc("Category determines the generation focus. Default: quality.")
     category?: EvaluationSuiteGenerationCategory = EvaluationSuiteGenerationCategory.quality;
 

@@ -16,20 +16,25 @@ const AllConditionalEvaluationRuleActionPreviews = #{
 union EvaluationRuleActionType {
   string,
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Continuous evaluation.")
   continuousEvaluation: "continuousEvaluation",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Human evaluation.")
   @removed(Versions.v1)
   humanEvaluation: "humanEvaluation",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Human evaluation preview.")
   humanEvaluationPreview: "humanEvaluationPreview",
 
   /** Evaluate agent traces on the rule's schedule. */
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   traceEvaluation: "traceEvaluation",
 
   /** Evaluate dataset inputs on the rule's schedule. */
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   datasetEvaluation: "datasetEvaluation",
 }
 
@@ -44,12 +49,16 @@ model EvaluationRuleAction {
 model ContinuousEvaluationRuleAction extends EvaluationRuleAction {
   type: EvaluationRuleActionType.continuousEvaluation;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Eval Id to add continuous evaluation runs to.")
   evalId: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Maximum number of evaluation runs allowed per hour.")
   maxHourlyRuns?: int32;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Percentage (0-100] chance that a matching event triggers an evaluation. When omitted, the service-default is to evaluate every event, which is equivalent to setting a sampling rate of 100.")
   @minValueExclusive(0)
   @maxValue(100)
@@ -105,6 +114,7 @@ model TraceEvaluationRuleAction extends EvaluationRuleAction {
   type: EvaluationRuleActionType.traceEvaluation;
 
   /** Identifier of the evaluation used to score the selected traces. */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   evalId: string;
 
   /**
@@ -147,6 +157,7 @@ model DatasetEvaluationRuleAction extends EvaluationRuleAction {
   type: EvaluationRuleActionType.datasetEvaluation;
 
   /** Identifier of the evaluation used to score the dataset. */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   evalId: string;
 
   /** Dataset inputs for each scheduled occurrence. Preview source types may appear in responses for existing schedules but are rejected on create and update. */
@@ -161,6 +172,7 @@ model DatasetEvaluationRuleAction extends EvaluationRuleAction {
 model HumanEvaluationRuleAction extends EvaluationRuleAction {
   type: EvaluationRuleActionType.humanEvaluation;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Human evaluation template Id.")
   templateId: AssetId;
 }
@@ -170,6 +182,7 @@ model HumanEvaluationRuleAction extends EvaluationRuleAction {
 model HumanEvaluationPreviewRuleAction extends EvaluationRuleAction {
   type: EvaluationRuleActionType.humanEvaluationPreview;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Human evaluation template Id.")
   templateId: AssetId;
 }
@@ -179,6 +192,7 @@ scalar AssetId extends string;
 
 @doc("Evaluation filter model.")
 model EvaluationRuleFilter {
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Filter by agent name.")
   agentName: string;
 }
@@ -187,6 +201,7 @@ model EvaluationRuleFilter {
 union EvaluationRuleEventType {
   string,
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Response completed.")
   responseCompleted: "responseCompleted",
 
@@ -194,6 +209,7 @@ union EvaluationRuleEventType {
   manual: "manual",
 
   /** Run the rule's action on its schedule. */
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   timerTrigger: "timerTrigger",
 }
 
@@ -205,6 +221,7 @@ model EvaluationRule {
   @visibility(Lifecycle.Read)
   id: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Display Name for the evaluation rule.")
   displayName?: string;
 
@@ -218,6 +235,7 @@ model EvaluationRule {
   @doc("Filter condition of the evaluation rule.")
   filter?: EvaluationRuleFilter;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Event type that the evaluation rule applies to.")
   eventType: EvaluationRuleEventType;
 
@@ -225,6 +243,7 @@ model EvaluationRule {
   schedule?: Trigger;
 
   /** Provisioning state of the rule's schedule. Returned for timerTrigger rules only. */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @visibility(Lifecycle.Read)
   provisioningStatus?: ScheduleProvisioningStatus;
 
@@ -235,6 +254,7 @@ model EvaluationRule {
   @doc("Indicates whether the evaluation rule is enabled. Default is true.")
   enabled: boolean;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @visibility(Lifecycle.Read)
   @doc("System metadata for the evaluation rule.")
   systemData: Record<string>;

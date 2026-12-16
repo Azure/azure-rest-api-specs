@@ -725,8 +725,6 @@ namespace Azure.AI.Projects {
   // LocalShellToolCallOutputStatus - named union to replace inline union
   // --------------------------------------------------------------------------------
 
-  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "Matching OpenAI spec"
-  #suppress "@azure-tools/typespec-azure-core/no-nullable" "Matching OpenAI spec"
   union LocalShellToolCallOutputStatus {
     in_progress: "in_progress",
     completed: "completed",

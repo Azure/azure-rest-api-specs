@@ -9,6 +9,7 @@ scalar SkillName extends string;
 
 @doc("Inline content for defining a simple skill without uploading files. Follows the agentskills.io SKILL.md specification.")
 model SkillInlineContent {
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("A human-readable description of what the skill does and when to use it.")
   @maxLength(1024)
   description: string;
@@ -19,6 +20,7 @@ model SkillInlineContent {
   @doc("License name or reference to a bundled license file.")
   license?: string;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("Environment requirements or compatibility notes for the skill.")
   @maxLength(500)
   compatibility?: string;
@@ -60,6 +62,7 @@ model Skill {
   @doc("The unique name of the skill.")
   name: SkillName;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("A human-readable description of the skill.")
   @maxLength(1024)
   description: string;
@@ -88,6 +91,7 @@ model SkillVersion {
   @doc("The version identifier. Skill versions are immutable.")
   version: string;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("A human-readable description of the skill version.")
   @maxLength(1024)
   description: string;

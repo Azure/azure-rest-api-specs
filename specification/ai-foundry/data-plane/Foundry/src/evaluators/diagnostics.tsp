@@ -187,6 +187,7 @@ union EvaluatorHealthConfidence {
 @doc("A snapshot of existing rubric-health computations. Missing components remain null and are not replaced with zeros.")
 @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
 model EvaluatorHealthMetrics {
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
   @doc("The number of rubric dimensions used by the computation.")
   @minValue(0)
   n_dimensions: int32;
@@ -261,6 +262,7 @@ model DimensionAddedDiagnosticChange extends EvaluatorDiagnostic {
   ...EvaluatorDiagnosticActorProperties;
   type: EvaluatorDiagnosticType.dimension_added;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The public dimension identifier associated with the change. It remains stable until explicitly changed; changing an identifier produces a removal change for the prior identifier and an addition change for the new identifier.")
   @minLength(1)
   @maxLength(128)
@@ -281,6 +283,7 @@ model DimensionUpdatedDiagnosticChange extends EvaluatorDiagnostic {
   ...EvaluatorDiagnosticActorProperties;
   type: EvaluatorDiagnosticType.dimension_updated;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The public dimension identifier associated with the change. It remains stable until explicitly changed; changing an identifier produces a removal change for the prior identifier and an addition change for the new identifier.")
   @minLength(1)
   @maxLength(128)
@@ -304,6 +307,7 @@ model DimensionRemovedDiagnosticChange extends EvaluatorDiagnostic {
   ...EvaluatorDiagnosticActorProperties;
   type: EvaluatorDiagnosticType.dimension_removed;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("The public dimension identifier associated with the change. It remains stable until explicitly changed; changing an identifier produces a removal change for the prior identifier and an addition change for the new identifier.")
   @minLength(1)
   @maxLength(128)

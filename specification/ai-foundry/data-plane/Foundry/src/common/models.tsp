@@ -108,9 +108,11 @@ namespace Azure.AI.Projects {
       details?: OpenAI.Error[],
 
       /** Additional structured information about the failure. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       additionalInfo?: Record<unknown>,
 
       /** Diagnostic information supplied by the service for troubleshooting. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       debugInfo?: Record<unknown>,
     }
   );
@@ -155,18 +157,13 @@ namespace Azure.AI.Projects {
   // are NOT part of the public API spec. They are injected by the platform and resolved
   // server-side. If needed for contracts, they should be added in the contracts entry point.
 
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "OpenAI-based operations are definitionally non-standard"
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "OpenAI Response schemas can be intentionally combined for documentation clarity"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   op OpenAIOperation<
     Params extends Reflection.Model,
     Response,
     ErrorResponse = ApiErrorResponse
   >(...Params): Response | AzureRangeErrorResponse<ErrorResponse>;
 
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "OpenAI-based operations are definitionally non-standard"
   op OpenAIOperationWithPreview<
     AreaPreviewLabel extends FoundryFeaturesOptInKeys,
     Params extends Reflection.Model,
@@ -228,7 +225,9 @@ namespace Azure.AI.Projects {
   };
 
   alias SseResponseOf<T> = {
+    #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
     @header("Content-Type") contentType: "text/event-stream";
+    #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
     @body responseBody: T;
   };
 

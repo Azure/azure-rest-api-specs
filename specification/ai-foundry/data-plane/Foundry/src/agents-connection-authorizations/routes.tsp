@@ -22,7 +22,6 @@ namespace Azure.AI.Projects;
  * Errors use the standard error envelope. A token that isn't issued for the agent's Blueprint, or a subscription
  * without the feature, returns `403` (`forbidden`); an unknown agent returns `404` (`agent_not_found`).
  */
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Get, grant, and revoke are custom operations on a per-user grant owned by the agent endpoint."
 @tag("Connection Authorizations")
 interface ConnectionAuthorizations {
   /**

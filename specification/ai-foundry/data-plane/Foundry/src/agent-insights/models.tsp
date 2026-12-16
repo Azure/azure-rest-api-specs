@@ -262,6 +262,7 @@ model AgentInsightEstimatedCost {
   amount: float64;
 
   /** Currency for the estimated cost amount. Agent Insights estimates are reported in US dollars. */
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   currency: "USD";
 }
 
@@ -326,9 +327,12 @@ alias AgentInsightMonitorCreate = {
   agent_name: string;
 
   /** Whether scheduled insight generation should be armed. Defaults to false. */
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   enabled?: boolean = false;
 
   /** Interval between scheduled insight runs, in hours. Defaults to 6. */
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @minValue(3)
   @maxValue(2160)
   run_interval_hours?: float64 = 6;
@@ -345,6 +349,7 @@ alias AgentInsightMonitorUpdate = {
   enabled?: boolean;
 
   /** Interval between scheduled insight runs, in hours. */
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
   @minValue(3)
   @maxValue(2160)
   run_interval_hours?: float64;
@@ -369,6 +374,7 @@ union AgentInsightRunTrigger {
 
 alias AgentInsightRunCreateParameters = {
   /** Optional finite positive number of hours of trace history to analyze, up to 2,160. Defaults to 168. */
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @minValueExclusive(0)
   @maxValue(2160)
   lookback_hours?: float64 = 168;

@@ -33,6 +33,7 @@ namespace Azure.AI.Projects {
   }
   @@copyVariants(OpenAI.ToolType, _AdditionalToolTypes);
 
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Internal contract: mirrors an existing internal service-to-service payload, so its wire shape cannot change."
   model RemoteToolArgument {
     /** The name of the remote tool. */
     name?: string;
@@ -60,6 +61,7 @@ namespace Azure.AI.Projects {
   }
 
   model RemoteTool extends OpenAI.Tool {
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Internal contract: mirrors an existing internal service-to-service payload, so its wire shape cannot change."
     type: "remote_tool";
     tool_arguments?: RemoteToolArgument[];
   }
@@ -89,7 +91,6 @@ namespace Azure.AI.Projects {
 
     /**The status of the item. One of `in_progress`, `completed`, or
   `incomplete`. Populated when items are returned via API.*/
-    #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "Auto-suppressed warnings non-applicable rules during import."
     #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Auto-suppressed warnings non-applicable rules during import."
     status: "in_progress" | "completed" | "incomplete";
   }
@@ -111,7 +112,6 @@ namespace Azure.AI.Projects {
 
     /**The status of the item. One of `in_progress`, `completed`, or
   `incomplete`. Populated when items are returned via API.*/
-    #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "Auto-suppressed warnings non-applicable rules during import."
     #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Auto-suppressed warnings non-applicable rules during import."
     status: "in_progress" | "completed" | "incomplete";
   }
@@ -127,12 +127,16 @@ namespace Azure.AI.Projects {
   @@copyVariants(OpenAI.ToolChoiceParamType, _AdditionalToolChoiceParamTypes);
 
   model RemoteToolChoiceParam extends OpenAI.ToolChoiceParam {
+    #suppress "@azure-tools/typespec-foundry-core/use-union-variant-reference" "Internal contract: mirrors an existing internal service-to-service payload, so its wire shape cannot change."
     type: "remote_tool";
 
     /** Name of the tool in the remote tool server to use. */
     name: string;
   }
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Internal contract: mirrors an existing internal service-to-service payload, so its wire shape cannot change."
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Internal contract: mirrors an existing internal service-to-service payload, so its wire shape cannot change."
+  #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "Internal contract: mirrors an existing internal service-to-service payload, so its wire shape cannot change."
   @@copyProperties(
     OpenAI.CreateResponse,
     {
@@ -201,6 +205,7 @@ namespace Azure.AI.Projects {
     }
   );
 
+  #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "Internal contract: mirrors an existing internal service-to-service payload, so its wire shape cannot change."
   model InternalServiceMemorySearchTool extends MemorySearchTool {
     memory_store_id?: string;
     chat_summary_enabled?: boolean;
@@ -219,6 +224,7 @@ namespace Azure.AI.Projects {
   );
 
   // Similarly, propagate "sequence_number" to base of stream events
+  #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "Internal contract: mirrors an existing internal service-to-service payload, so its wire shape cannot change."
   @@copyProperties(
     OpenAI.ResponseStreamEvent,
     {

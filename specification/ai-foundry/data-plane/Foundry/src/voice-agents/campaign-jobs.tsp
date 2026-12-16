@@ -132,6 +132,7 @@ union TelephonyCampaignStatus {
 @doc("Agent-owned outbound call Campaign. Creation/replacement authorizes execution after successful preparation.")
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model TelephonyCampaign {
+  #suppress "@azure-tools/typespec-foundry-core/document-string-length" "Documentation predates this rule; state the length limits when this property is next revised."
   @doc("Human-readable name of the provider connection in the current project.")
   @minLength(1)
   @maxLength(256)
@@ -199,6 +200,7 @@ model TelephonyCampaign {
 @doc("Invalid-row diagnostic for current preparation; execution errors are in CallJobs.")
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model TelephonyCampaignValidationError {
+  #suppress "@azure-tools/typespec-foundry-core/document-numeric-range" "Documentation predates this rule; state the bounds when this property is next revised."
   @doc("One-based source row or inline item position.")
   @minValue(1)
   row_number: int64;
@@ -220,6 +222,7 @@ model TelephonyCampaignValidationErrorPage {
 alias TelephonyCampaignValidationErrorQueryParameters = {
   ...OmitProperties<TelephonyCampaignPageQueryParameters, "order">;
 
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Sort invalid rows by their original row_number.")
   @query
   order?: PageOrder = "desc";
@@ -286,6 +289,7 @@ alias TelephonyCampaignCreatedResponse<Status extends int32> = TypeSpec.Http.Res
     @header("Operation-Location")
     operation_location: TypeSpec.Rest.ResourceLocation<TelephonyCampaignOperation>;
 
+    #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
     @doc("This request's preparation ID, unchanged on retries; may differ from Campaign.operation_id.")
     @header("Operation-Id")
     operationId: TelephonyCampaignOperationId;
@@ -307,6 +311,7 @@ alias TelephonyCampaignCancelAcceptedResponse = TypeSpec.Http.AcceptedResponse &
     @header("Operation-Location")
     operation_location: TypeSpec.Rest.ResourceLocation<TelephonyCampaignOperation>;
 
+    #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
     @doc("Stable cancellation operation ID for this accepted request.")
     @header("Operation-Id")
     operationId: TelephonyCampaignOperationId;
@@ -324,6 +329,7 @@ alias TelephonyCampaignDeleteAcceptedResponse = TypeSpec.Http.AcceptedResponse &
     @header("Operation-Location")
     operation_location: TypeSpec.Rest.ResourceLocation<TelephonyCampaignOperation>;
 
+    #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
     @doc("Immutable deletion-operation ID; retries of the same accepted request return the same ID.")
     @header("Operation-Id")
     operationId: TelephonyCampaignOperationId;

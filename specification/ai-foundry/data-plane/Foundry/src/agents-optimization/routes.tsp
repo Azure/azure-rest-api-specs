@@ -6,7 +6,6 @@ using Azure.Core;
 
 namespace Azure.AI.Projects;
 
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "OpenAI-based operations are definitionally non-standard"
 @tag("AgentOptimizationJobs")
 interface AgentOptimizationJobs {
   /**
@@ -46,6 +45,7 @@ interface AgentOptimizationJobs {
   downloadFile is FoundryDataPlaneOperation<
     {
       /** The ID of the parent optimization job. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @path jobId: string;
 
       /** The candidate that owns the file. Omit to request a job-level file. */
@@ -94,7 +94,6 @@ interface AgentOptimizationJobs {
 // Candidate sub-resource operations
 // ---------------------------------------------------------------------------
 
-#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "OpenAI-based operations are definitionally non-standard"
 @tag("AgentOptimizationJobs")
 interface AgentOptimizationJobCandidates {
   /**
@@ -106,6 +105,7 @@ interface AgentOptimizationJobCandidates {
   listCandidates is FoundryDataPlaneOperation<
     {
       /** The ID of the parent optimization job. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @path jobId: string;
 
       /** Comma-separated list of expand keys. Pass `mutations` to populate mutation `value` fields; omit to receive mutation items containing only `type`. Additional expand keys may be added in future previews. */
@@ -125,9 +125,11 @@ interface AgentOptimizationJobCandidates {
   getCandidate is FoundryDataPlaneOperation<
     {
       /** The ID of the parent optimization job. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @path jobId: string;
 
       /** The candidate identifier. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @path candidateId: string;
     },
     AgentOptimizationCandidate
@@ -142,9 +144,11 @@ interface AgentOptimizationJobCandidates {
   promoteCandidate is FoundryDataPlaneOperation<
     {
       /** The ID of the parent optimization job. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @path jobId: string;
 
       /** The candidate identifier. */
+      #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
       @path candidateId: string;
     },
     AgentOptimizationCandidate

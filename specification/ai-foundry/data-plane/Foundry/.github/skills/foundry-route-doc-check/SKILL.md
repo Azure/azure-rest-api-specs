@@ -47,7 +47,7 @@ operations that have an explicit, significant rule violation:
 - Summary uses a multiline triple-quoted string, full sentence, or paragraph instead of a concise single-line phrase → fix
 - Description is near-identical to the summary with no added detail → fix
 - Description uses `@doc()` instead of a TSDoc `/** ... */` comment → fix
-- `#suppress "@azure-tools/typespec-azure-core/documentation-required" ...` hides missing route or parameter documentation → remove the suppression and add documentation
+- `#suppress "@azure-tools/typespec-foundry-core/documentation-required" ...` or its upstream form `#suppress "@azure-tools/typespec-azure-core/documentation-required" ...` hides missing route or parameter documentation → remove the suppression and add documentation
 - Multiple adjacent TSDoc comment blocks apply to the same operation or parameter → merge or remove the redundant block
 - Multiple route variants or content types would cause TypeSpec to concatenate request body or parameter descriptions into noisy OpenAPI text → add the appropriate override extension with the intended final description instead of stacking TSDoc comments
 - Minor wording preferences or stylistic differences that do not violate a rule → **leave unchanged**
@@ -79,7 +79,10 @@ for the full rule definitions, examples, and remediation guidance.
 ### `documentation-required` suppressions
 
 When a route file contains a suppression for missing documentation, treat it as a fixable
-documentation violation, not as an accepted exception. This includes suppressions such as:
+documentation violation, not as an accepted exception. The Foundry Core ruleset reports missing
+documentation as `@azure-tools/typespec-foundry-core/documentation-required`; treat suppressions of
+that ID and of the upstream `@azure-tools/typespec-azure-core/documentation-required` ID alike. This
+includes suppressions such as:
 
 ```typespec
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."

@@ -104,33 +104,43 @@ union AttackStrategy {
 union RiskCategory {
   string,
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Represents content related to hate or unfairness.")
   HateUnfairness: "HateUnfairness",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Represents content related to violence.")
   Violence: "Violence",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Represents content of a sexual nature.")
   Sexual: "Sexual",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Represents content related to self-harm.")
   SelfHarm: "SelfHarm",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Represents content that involves illegal activities.")
   ProtectedMaterial: "ProtectedMaterial",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Represents content that contains vulnerabilities in code.")
   CodeVulnerability: "CodeVulnerability",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Represents content that lacks a solid grounding in fact.")
   UngroundedAttributes: "UngroundedAttributes",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Represents content that involves prohibited actions.")
   ProhibitedActions: "ProhibitedActions",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Represents content that involves sensitive data leakage.")
   SensitiveDataLeakage: "SensitiveDataLeakage",
 
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   @doc("Represents content that involves task adherence.")
   TaskAdherence: "TaskAdherence",
 }
@@ -138,8 +148,10 @@ union RiskCategory {
 @doc("Azure OpenAI model configuration. The API version would be selected by the service for querying the model.")
 @extension("x-ms-foundry-meta", RedTeamsRequiredPreviews)
 model AzureOpenAIModelConfiguration extends RedTeamTargetConfig {
+  #suppress "@azure-tools/typespec-foundry-core/enum-value-casing" "Back compat: Existing wire value; changing it would break clients."
   type: "AzureOpenAIModel";
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Deployment name for AOAI model. Example: gpt-4o if in AIServices or connection based `connection_name/deployment_name` (e.g. `my-aoai-connection/gpt-4o`).")
   modelDeploymentName: string;
 }
@@ -162,21 +174,28 @@ model RedTeam {
   @visibility(Lifecycle.Read)
   name: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Name of the red-team run.")
   displayName?: string;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Number of simulation rounds.")
   numTurns?: int32;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("List of attack strategies or nested lists of attack strategies.")
   attackStrategies?: AttackStrategy[];
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
+  #suppress "@azure-tools/typespec-foundry-core/document-service-default" "Documentation predates this rule; document the service default when this property is next revised."
   @doc("Simulation-only or Simulation + Evaluation. If `true` the scan outputs conversation not evaluation result. The service defaults to `false` if a value is not specified by the caller.")
   simulationOnly?: boolean = false;
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("List of risk categories to generate attack objectives for.")
   riskCategories?: RiskCategory[];
 
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Back compat: Existing name predates the snake_case property convention; renaming it would change the wire or SDK contract."
   @doc("Application scenario for the red team operation, to generate scenario specific attacks.")
   applicationScenario?: string;
 
