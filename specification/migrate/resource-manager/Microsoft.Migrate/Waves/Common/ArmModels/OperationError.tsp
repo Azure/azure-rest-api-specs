@@ -1,4 +1,7 @@
+import "./OperationErrorMessageParameter.tsp";
+
 using TypeSpec.Versioning;
+using Azure.ResourceManager;
 
 namespace Microsoft.Migrate;
 
@@ -33,6 +36,6 @@ model OperationError {
   recommendedActions?: string;
 
   @doc("Parameters used to format the error message.")
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Error message parameter names are defined by the reported error code and match the service's string dictionary contract."
-  messageParameters?: Record<string>;
+  @identifiers(#["name"])
+  messageParameters?: OperationErrorMessageParameter[];
 }

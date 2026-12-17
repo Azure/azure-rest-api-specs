@@ -5324,11 +5324,14 @@
           "description": "Recommended actions to resolve the error."
         },
         "messageParameters": {
-          "type": "object",
+          "type": "array",
           "description": "Parameters used to format the error message.",
-          "additionalProperties": {
-            "type": "string"
-          }
+          "items": {
+            "$ref": "#/definitions/OperationErrorMessageParameter"
+          },
+          "x-ms-identifiers": [
+            "name"
+          ]
         }
       },
       "required": [
@@ -5337,6 +5340,24 @@
         "severity",
         "message",
         "timestamp"
+      ]
+    },
+    "OperationErrorMessageParameter": {
+      "type": "object",
+      "description": "Name-value pair used to format an error message.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Parameter name."
+        },
+        "value": {
+          "type": "string",
+          "description": "Parameter value."
+        }
+      },
+      "required": [
+        "name",
+        "value"
       ]
     },
     "PlanSource": {
