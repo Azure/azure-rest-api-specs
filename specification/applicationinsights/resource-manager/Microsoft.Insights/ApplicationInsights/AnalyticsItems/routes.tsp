@@ -38,18 +38,21 @@ interface AnalyticsItemsOperationGroup {
     /**
      * Enum indicating if this item definition is owned by a specific user or is shared between all users with access to the Application Insights component.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing scope query parameter in the operation contract."
     @query("scope")
     scope?: ItemScope = ItemScope.shared,
 
     /**
      * Enum indicating the type of the Analytics item.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing type query parameter in the operation contract."
     @query("type")
     type?: ItemTypeParameter = ItemTypeParameter.none,
 
     /**
      * Flag indicating whether or not to return the content of each applicable item. If false, only return the item information.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing includeContent query parameter in the operation contract."
     @query("includeContent")
     includeContent?: boolean,
   ): ArmResponse<ApplicationInsightsComponentAnalyticsItem[]>;

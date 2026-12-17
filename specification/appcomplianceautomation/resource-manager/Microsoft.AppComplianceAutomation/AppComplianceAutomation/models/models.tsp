@@ -1807,12 +1807,14 @@ model QueryParameters {
   /**
    * Skip over when retrieving results.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skipToken query parameter in the operation contract."
   @query("$skipToken")
   skipToken?: string;
 
   /**
    * Number of elements to return when retrieving results.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
   @maxValue(100)
   @minValue(1)
   @query("$top")
@@ -1821,6 +1823,7 @@ model QueryParameters {
   /**
    * OData Select statement. Limits the properties on each entry to just those requested, e.g. ?$select=reportName,id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
   @minLength(1)
   @query("$select")
   select?: string;
@@ -1835,6 +1838,7 @@ model QueryParameters {
   /**
    * OData order by query option.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
   @minLength(1)
   @query("$orderby")
   orderby?: string;
@@ -1842,6 +1846,7 @@ model QueryParameters {
   /**
    * The offerGuid which mapping to the reports.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing offerGuid query parameter in the operation contract."
   @minLength(1)
   @query("offerGuid")
   offerGuid?: string;
@@ -1849,6 +1854,7 @@ model QueryParameters {
   /**
    * The tenant id of the report creator.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing reportCreatorTenantId query parameter in the operation contract."
   @minLength(1)
   @query("reportCreatorTenantId")
   reportCreatorTenantId?: string;

@@ -176,6 +176,7 @@ interface VirtualMachines {
       /**
        * The expand expression to apply on operation. 'instanceView' enables fetching run time status of all Virtual Machines, this can only be specified if a valid $filter option is specified
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: ExpandTypeForListVMs;
     },
@@ -192,6 +193,7 @@ interface VirtualMachines {
       /**
        * statusOnly=true enables fetching run time status of all Virtual Machines in the subscription.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing statusOnly query parameter in the operation contract."
       @query("statusOnly")
       statusOnly?: string;
 
@@ -204,6 +206,7 @@ interface VirtualMachines {
       /**
        * The expand expression to apply on operation. 'instanceView' enables fetching run time status of all Virtual Machines, this can only be specified if a valid $filter option is specified
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: ExpandTypesForListVMs;
     },

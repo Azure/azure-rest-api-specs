@@ -42,18 +42,21 @@ interface Job {
       /**
        * OData options.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing odataOptions query parameter in the operation contract."
       @query("odataOptions")
       odataOptions?: string;
 
       /**
        * Continuation token.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing continuationToken query parameter in the operation contract."
       @query("continuationToken")
       continuationToken?: string;
 
       /**
        * Page size.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing pageSize query parameter in the operation contract."
       @query("pageSize")
       pageSize?: int32;
     }

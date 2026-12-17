@@ -80,6 +80,7 @@ interface CapacityReservationGroups {
       /**
        * The expand expression to apply on the operation. Based on the expand param(s) specified we return Virtual Machine or ScaleSet VM Instance or both resource Ids which are associated to capacity reservation group in the response.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: ExpandTypesForGetCapacityReservationGroups;
     },
@@ -96,12 +97,14 @@ interface CapacityReservationGroups {
       /**
        * The expand expression to apply on the operation. Based on the expand param(s) specified we return Virtual Machine or ScaleSet VM Instance or both resource Ids which are associated to capacity reservation group in the response.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: ExpandTypesForGetCapacityReservationGroups;
 
       /**
        * The query option to fetch Capacity Reservation Group Resource Ids. <br> 'CreatedInSubscription' enables fetching Resource Ids for all capacity reservation group resources created in the subscription. <br> 'SharedWithSubscription' enables fetching Resource Ids for all capacity reservation group resources shared with the subscription. <br> 'All' enables fetching Resource Ids for all capacity reservation group resources shared with the subscription and created in the subscription.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing resourceIdsOnly query parameter in the operation contract."
       @query("resourceIdsOnly")
       resourceIdsOnly?: ResourceIdOptionsForGetCapacityReservationGroups;
     },

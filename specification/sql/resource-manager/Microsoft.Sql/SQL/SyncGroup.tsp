@@ -120,24 +120,28 @@ interface SyncGroups {
       /**
        * Get logs generated after this time.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing startTime query parameter in the operation contract."
       @query("startTime")
       startTime: string;
 
       /**
        * Get logs generated before this time.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing endTime query parameter in the operation contract."
       @query("endTime")
       endTime: string;
 
       /**
        * The types of logs to retrieve.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing type query parameter in the operation contract."
       @query("type")
       type: SyncGroupsType;
 
       /**
        * The continuation token for this operation.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing continuationToken query parameter in the operation contract."
       @query("continuationToken")
       continuationToken?: string;
     }

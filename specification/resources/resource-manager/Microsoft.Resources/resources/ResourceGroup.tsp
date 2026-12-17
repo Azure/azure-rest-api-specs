@@ -120,6 +120,7 @@ interface ResourceGroups {
       /**
        * The number of results to return. If null is passed, returns all resource groups.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
     },
@@ -151,12 +152,14 @@ interface ResourceGroups {
       /**
        * Comma-separated list of additional properties to be included in the response. Valid values include `createdTime`, `changedTime` and `provisioningState`. For example, `$expand=createdTime,changedTime`.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: string;
 
       /**
        * The number of results to return. If null is passed, returns all resources.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
     },

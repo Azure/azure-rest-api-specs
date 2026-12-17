@@ -133,6 +133,7 @@ interface TagContracts {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -140,6 +141,7 @@ interface TagContracts {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -262,6 +264,7 @@ interface Tag {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -269,6 +272,7 @@ interface Tag {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -375,6 +379,7 @@ interface TagContractOperation {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -382,6 +387,7 @@ interface TagContractOperation {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -536,6 +542,7 @@ interface TagContractOperationGroup {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -543,6 +550,7 @@ interface TagContractOperationGroup {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -550,6 +558,7 @@ interface TagContractOperationGroup {
       /**
        * Scope like 'apis', 'products' or 'apis/{apiId}
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing scope query parameter in the operation contract."
       @query("scope")
       scope?: string;
     },
@@ -712,6 +721,7 @@ interface WorkspaceTag {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -719,6 +729,7 @@ interface WorkspaceTag {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -726,6 +737,7 @@ interface WorkspaceTag {
       /**
        * Scope like 'apis', 'products' or 'apis/{apiId}
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing scope query parameter in the operation contract."
       @query("scope")
       scope?: string;
     },

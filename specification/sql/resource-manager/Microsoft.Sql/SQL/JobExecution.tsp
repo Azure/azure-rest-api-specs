@@ -105,42 +105,49 @@ interface JobExecutions {
       /**
        * If specified, only job executions created at or after the specified time are included.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing createTimeMin query parameter in the operation contract."
       @query("createTimeMin")
       createTimeMin?: utcDateTime;
 
       /**
        * If specified, only job executions created before the specified time are included.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing createTimeMax query parameter in the operation contract."
       @query("createTimeMax")
       createTimeMax?: utcDateTime;
 
       /**
        * If specified, only job executions completed at or after the specified time are included.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing endTimeMin query parameter in the operation contract."
       @query("endTimeMin")
       endTimeMin?: utcDateTime;
 
       /**
        * If specified, only job executions completed before the specified time are included.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing endTimeMax query parameter in the operation contract."
       @query("endTimeMax")
       endTimeMax?: utcDateTime;
 
       /**
        * If specified, only active or only completed job executions are included.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing isActive query parameter in the operation contract."
       @query("isActive")
       isActive?: boolean;
 
       /**
        * The number of elements in the collection to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @query("$skip")
       $skip?: int64;
 
       /**
        * The number of elements to return from the collection.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int64;
     }
@@ -207,42 +214,49 @@ interface JobStepExecutions {
       /**
        * If specified, only job executions created at or after the specified time are included.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing createTimeMin query parameter in the operation contract."
       @query("createTimeMin")
       createTimeMin?: utcDateTime;
 
       /**
        * If specified, only job executions created before the specified time are included.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing createTimeMax query parameter in the operation contract."
       @query("createTimeMax")
       createTimeMax?: utcDateTime;
 
       /**
        * If specified, only job executions completed at or after the specified time are included.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing endTimeMin query parameter in the operation contract."
       @query("endTimeMin")
       endTimeMin?: utcDateTime;
 
       /**
        * If specified, only job executions completed before the specified time are included.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing endTimeMax query parameter in the operation contract."
       @query("endTimeMax")
       endTimeMax?: utcDateTime;
 
       /**
        * If specified, only active or only completed job executions are included.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing isActive query parameter in the operation contract."
       @query("isActive")
       isActive?: boolean;
 
       /**
        * The number of elements in the collection to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @query("$skip")
       $skip?: int64;
 
       /**
        * The number of elements to return from the collection.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int64;
     }
@@ -315,42 +329,49 @@ interface JobTargetExecutions {
       /**
        * If specified, only job executions created at or after the specified time are included.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing createTimeMin query parameter in the operation contract."
       @query("createTimeMin")
       createTimeMin?: utcDateTime;
 
       /**
        * If specified, only job executions created before the specified time are included.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing createTimeMax query parameter in the operation contract."
       @query("createTimeMax")
       createTimeMax?: utcDateTime;
 
       /**
        * If specified, only job executions completed at or after the specified time are included.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing endTimeMin query parameter in the operation contract."
       @query("endTimeMin")
       endTimeMin?: utcDateTime;
 
       /**
        * If specified, only job executions completed before the specified time are included.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing endTimeMax query parameter in the operation contract."
       @query("endTimeMax")
       endTimeMax?: utcDateTime;
 
       /**
        * If specified, only active or only completed job executions are included.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing isActive query parameter in the operation contract."
       @query("isActive")
       isActive?: boolean;
 
       /**
        * The number of elements in the collection to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @query("$skip")
       $skip?: int64;
 
       /**
        * The number of elements to return from the collection.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int64;
     }
@@ -370,42 +391,49 @@ interface JobTargetExecutions {
       /**
        * If specified, only job executions created at or after the specified time are included.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing createTimeMin query parameter in the operation contract."
       @query("createTimeMin")
       createTimeMin?: utcDateTime;
 
       /**
        * If specified, only job executions created before the specified time are included.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing createTimeMax query parameter in the operation contract."
       @query("createTimeMax")
       createTimeMax?: utcDateTime;
 
       /**
        * If specified, only job executions completed at or after the specified time are included.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing endTimeMin query parameter in the operation contract."
       @query("endTimeMin")
       endTimeMin?: utcDateTime;
 
       /**
        * If specified, only job executions completed before the specified time are included.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing endTimeMax query parameter in the operation contract."
       @query("endTimeMax")
       endTimeMax?: utcDateTime;
 
       /**
        * If specified, only active or only completed job executions are included.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing isActive query parameter in the operation contract."
       @query("isActive")
       isActive?: boolean;
 
       /**
        * The number of elements in the collection to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @query("$skip")
       $skip?: int64;
 
       /**
        * The number of elements to return from the collection.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int64;
     }

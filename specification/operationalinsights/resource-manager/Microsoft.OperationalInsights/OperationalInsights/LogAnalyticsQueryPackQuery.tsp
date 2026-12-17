@@ -64,18 +64,21 @@ interface LogAnalyticsQueryPackQueries {
       /**
        * Maximum items returned in page.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int64;
 
       /**
        * Flag indicating whether or not to return the body of each applicable query. If false, only return the query information.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing includeBody query parameter in the operation contract."
       @query("includeBody")
       includeBody?: boolean;
 
       /**
        * Base64 encoded token used to fetch the next page of items. Default is null.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skipToken query parameter in the operation contract."
       @query("$skipToken")
       $skipToken?: string;
     }

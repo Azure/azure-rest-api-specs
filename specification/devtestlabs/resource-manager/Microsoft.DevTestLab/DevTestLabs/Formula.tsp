@@ -78,6 +78,7 @@ interface Formulas {
       /**
        * Specify the $expand query. Example: 'properties($select=description)'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: string;
 
@@ -90,12 +91,14 @@ interface Formulas {
       /**
        * The maximum number of resources to return from the operation. Example: '$top=10'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
 
       /**
        * The ordering expression for the results, using OData notation. Example: '$orderby=name desc'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
       @query("$orderby")
       $orderby?: string;
     },

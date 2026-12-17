@@ -91,18 +91,21 @@ interface MetadataModels {
       /**
        * Sorts the results. Optional.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
       @query("$orderby")
       $orderby?: string;
 
       /**
        * Returns only the first n results. Optional.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
 
       /**
        * Used to skip n elements in the OData query (offset). Returns a nextLink to the next page of results if there are any left.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @query("$skip")
       $skip?: int32;
     },

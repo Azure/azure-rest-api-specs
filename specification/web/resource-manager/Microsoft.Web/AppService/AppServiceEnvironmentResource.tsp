@@ -363,6 +363,7 @@ interface AppServiceEnvironmentResources {
       /**
        * Comma separated list of app properties to include.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing propertiesToInclude query parameter in the operation contract."
       @query("propertiesToInclude")
       propertiesToInclude?: string;
     },
@@ -435,6 +436,7 @@ interface AppServiceEnvironmentRecommendations {
       /**
        * Specify <code>false</code> to return all recommendations. The default is <code>true</code>, which returns only expired recommendations.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing expiredOnly query parameter in the operation contract."
       @query("expiredOnly")
       expiredOnly?: boolean;
 
@@ -468,6 +470,7 @@ interface AppServiceEnvironmentRecommendations {
       /**
        * Specify <code>true</code> to return only the most critical recommendations. The default is <code>false</code>, which returns all recommendations.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing featured query parameter in the operation contract."
       @query("featured")
       featured?: boolean;
 

@@ -211,6 +211,7 @@ interface Sites {
       /**
        * Custom hostname.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing hostName query parameter in the operation contract."
       @query("hostName")
       hostName?: string;
     },
@@ -1491,6 +1492,7 @@ interface SiteRecommendations {
       /**
        * Specify <code>false</code> to return all recommendations. The default is <code>true</code>, which returns only expired recommendations.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing expiredOnly query parameter in the operation contract."
       @query("expiredOnly")
       expiredOnly?: boolean;
 
@@ -1521,6 +1523,7 @@ interface SiteRecommendations {
       /**
        * Specify <code>true</code> to return only the most critical recommendations. The default is <code>false</code>, which returns all recommendations.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing featured query parameter in the operation contract."
       @query("featured")
       featured?: boolean;
 
@@ -1766,6 +1769,7 @@ interface WebApps {
       /**
        * Specify <strong>true</strong> to include deployment slots in results. The default is false, which only gives you the production slot of all apps.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing includeSlots query parameter in the operation contract."
       @query("includeSlots")
       includeSlots?: boolean;
     },
@@ -1788,6 +1792,7 @@ interface WebApps {
       /**
        * Custom hostname.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing hostName query parameter in the operation contract."
       @query("hostName")
       hostName?: string;
     },

@@ -1815,14 +1815,17 @@ alias VolumeGroupSnapshotsListParameters = {
   @query("$filter")
   filter?: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
   @doc("OData order-by expression (e.g. $orderby=name asc)")
   @query("$orderby")
   orderby?: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
   @doc("Maximum number of results to return per page")
   @query("$top")
   top?: int32;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
   @doc("Number of results to skip (page offset)")
   @query("$skip")
   skip?: int32;

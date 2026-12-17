@@ -27,12 +27,14 @@ interface AccountsOperationGroup {
       /**
        * User Email.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing userEmail query parameter in the operation contract."
       @query("userEmail")
       userEmail: string;
 
       /**
        * Location for NewRelic.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing location query parameter in the operation contract."
       @query("location")
       location: string;
     }
@@ -55,12 +57,14 @@ interface OrganizationsOperationGroup {
       /**
        * User Email.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing userEmail query parameter in the operation contract."
       @query("userEmail")
       userEmail: string;
 
       /**
        * Location for NewRelic.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing location query parameter in the operation contract."
       @query("location")
       location: string;
     }
@@ -83,12 +87,14 @@ interface PlansOperationGroup {
       /**
        * Account Id.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing accountId query parameter in the operation contract."
       @query("accountId")
       accountId?: string;
 
       /**
        * Organization Id.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing organizationId query parameter in the operation contract."
       @query("organizationId")
       organizationId?: string;
     }

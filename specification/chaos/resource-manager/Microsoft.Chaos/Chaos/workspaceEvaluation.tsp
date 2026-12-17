@@ -27,6 +27,7 @@ interface WorkspaceEvaluations {
     WorkspaceEvaluation,
     Parameters = {
       /** Opaque continuation token supplied by the returned nextLink. */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing continuationToken query parameter in the operation contract."
       @query("continuationToken")
       continuationToken?: string;
     }

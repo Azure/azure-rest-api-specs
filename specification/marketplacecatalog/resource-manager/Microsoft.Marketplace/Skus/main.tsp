@@ -39,18 +39,22 @@ interface Skus {
   listByBillingAccount is ArmListByBillingAccount<
     Sku,
     Parameters = {
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing serviceFamily query parameter in the operation contract."
       @doc("The service family to filter by, such as 'Compute'.")
       @query
       serviceFamily: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing service query parameter in the operation contract."
       @doc("The service to filter by, such as 'Virtual Machines'.")
       @query
       service: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing language query parameter in the operation contract."
       @doc(LanguageParameterDescription)
       @query
       language?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing locations query parameter in the operation contract."
       @doc(LocationsParameterDescription)
       @query
       locations?: string[];
@@ -59,14 +63,17 @@ interface Skus {
       @query
       $filter?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
       @doc(SelectOdataParameterDescription)
       @query
       $select?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @doc(ExpandOdataParameterDescription)
       @query
       $expand?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderBy query parameter in the operation contract."
       @doc(OrderByOdataParameterDescription)
       @query
       $orderBy?: string;
@@ -80,18 +87,22 @@ interface Skus {
   listByBillingProfile is ArmListByBillingProfile<
     Sku,
     Parameters = {
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing serviceFamily query parameter in the operation contract."
       @doc("The service family to filter by, such as 'Compute'.")
       @query
       serviceFamily: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing service query parameter in the operation contract."
       @doc("The service to filter by, such as 'Virtual Machines'.")
       @query
       service: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing language query parameter in the operation contract."
       @doc(LanguageParameterDescription)
       @query
       language?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing locations query parameter in the operation contract."
       @doc(LocationsParameterDescription)
       @query
       locations?: string[];
@@ -100,14 +111,17 @@ interface Skus {
       @query
       $filter?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
       @doc(SelectOdataParameterDescription)
       @query
       $select?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @doc(ExpandOdataParameterDescription)
       @query
       $expand?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderBy query parameter in the operation contract."
       @doc(OrderByOdataParameterDescription)
       @query
       $orderBy?: string;

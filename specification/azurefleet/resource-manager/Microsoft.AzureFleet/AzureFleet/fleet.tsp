@@ -677,6 +677,7 @@ alias ListVirtualMachinesParameters = {
   @query
   $filter?: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
   @doc("Skip token for pagination. Uses the token from a previous response to fetch the next page of results.")
   @query
   $skiptoken?: string;

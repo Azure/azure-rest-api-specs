@@ -70,6 +70,7 @@ interface AvailableVersions {
   listByLocation is ArmResourceListByParent<
     Resource = AvailableVersion,
     Parameters = {
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing kubernetesVersion query parameter in the operation contract."
       @doc("Kubernetes version to filter profiles")
       @query("kubernetesVersion")
       kubernetesVersion?: string;

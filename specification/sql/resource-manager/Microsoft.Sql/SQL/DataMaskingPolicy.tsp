@@ -127,6 +127,7 @@ interface DataMaskingPolicies {
       /**
        * The number of elements in the collection to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @added(Versions.v2025_02_01_preview)
       @query("$skip")
       $skip?: int64;

@@ -28,16 +28,19 @@ model GiVersionProperties {
 @added(Versions.v20241201_preview)
 @doc("Provides GiVersion query parameter for list operations.")
 model GiVersionFilter {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing shape query parameter in the operation contract."
   @query
   @doc("If provided, filters the results for the given shape")
   @minLength(1)
   @maxLength(255)
   shape?: SystemShapes;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing zone query parameter in the operation contract."
   @query
   @doc("Filters the result for the given Azure Availability Zone")
   zone?: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing shapeAttribute query parameter in the operation contract."
   @added(Versions.v20250801_preview)
   @query
   @doc("Filters the result for the given Shape Attribute, such as BLOCK_STORAGE or SMART_STORAGE.")

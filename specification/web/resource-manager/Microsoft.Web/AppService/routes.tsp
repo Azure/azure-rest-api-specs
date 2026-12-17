@@ -117,6 +117,7 @@ op listBillingMeters is ArmProviderActionSync<
     /**
      * Azure Location of billable resource
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing billingLocation query parameter in the operation contract."
     @query("billingLocation")
     billingLocation?: string;
 
@@ -124,6 +125,7 @@ op listBillingMeters is ArmProviderActionSync<
      * App Service OS type meters used for
      */
     #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing osType query parameter in the operation contract."
     @query("osType")
     osType?: string;
   },
@@ -167,6 +169,7 @@ op listCustomHostNameSites is ArmProviderActionSync<
     /**
      * Specific hostname
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing hostname query parameter in the operation contract."
     @query("hostname")
     hostname?: string;
   },
@@ -192,30 +195,35 @@ op listGeoRegions is ArmProviderActionSync<
     /**
      * Name of SKU used to filter the regions.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing sku query parameter in the operation contract."
     @query("sku")
     sku?: SkuName;
 
     /**
      * Specify <code>true</code> if you want to filter to only regions that support Linux workers.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing linuxWorkersEnabled query parameter in the operation contract."
     @query("linuxWorkersEnabled")
     linuxWorkersEnabled?: boolean;
 
     /**
      * Specify <code>true</code> if you want to filter to only regions that support Xenon workers.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing xenonWorkersEnabled query parameter in the operation contract."
     @query("xenonWorkersEnabled")
     xenonWorkersEnabled?: boolean;
 
     /**
      * Specify <code>true</code> if you want to filter to only regions that support Linux Consumption Workers.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing linuxDynamicWorkersEnabled query parameter in the operation contract."
     @query("linuxDynamicWorkersEnabled")
     linuxDynamicWorkersEnabled?: boolean;
 
     /**
      * Specify <code>true</code> if you want to filter to only regions that support App Service Plans with <code>IsCustomMode</code> set to <code>true</code>.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing customModeWorkersEnabled query parameter in the operation contract."
     @query("customModeWorkersEnabled")
     customModeWorkersEnabled?: boolean;
   },
@@ -379,6 +387,7 @@ interface ProviderOperationGroup {
     Parameters = {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing osTypeSelected query parameter in the operation contract."
       @query("osTypeSelected")
       osTypeSelected?: ProviderOsTypeSelected;
     },
@@ -400,6 +409,7 @@ interface ProviderOperationGroup {
        * Stack OS Type
        */
       #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing stackOsType query parameter in the operation contract."
       @query("stackOsType")
       stackOsType?: ProviderStackOsType;
     },
@@ -423,6 +433,7 @@ interface ProviderOperationGroup {
        * Stack OS Type
        */
       #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing stackOsType query parameter in the operation contract."
       @query("stackOsType")
       stackOsType?: ProviderStackOsType;
     },
@@ -446,6 +457,7 @@ interface ProviderOperationGroup {
        * Stack OS Type
        */
       #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing stackOsType query parameter in the operation contract."
       @query("stackOsType")
       stackOsType?: ProviderStackOsType;
     },
@@ -467,6 +479,7 @@ interface ProviderOperationGroup {
        * Stack OS Type
        */
       #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing stackOsType query parameter in the operation contract."
       @query("stackOsType")
       stackOsType?: ProviderStackOsType;
     },
@@ -487,6 +500,7 @@ interface ProviderOperationGroup {
     Parameters = {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing osTypeSelected query parameter in the operation contract."
       @query("osTypeSelected")
       osTypeSelected?: ProviderOsTypeSelected;
     },
@@ -513,6 +527,7 @@ interface RecommendationsOperationGroup {
       /**
        * Specify <code>true</code> to return only the most critical recommendations. The default is <code>false</code>, which returns all recommendations.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing featured query parameter in the operation contract."
       @query("featured")
       featured?: boolean;
 

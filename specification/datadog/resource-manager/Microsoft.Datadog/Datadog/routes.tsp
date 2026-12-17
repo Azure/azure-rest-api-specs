@@ -62,6 +62,7 @@ interface CreationSupportedOperationGroup {
       /**
        * Datadog Organization Id
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing datadogOrganizationId query parameter in the operation contract."
       @query("datadogOrganizationId")
       datadogOrganizationId: string;
     }

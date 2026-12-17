@@ -103,12 +103,14 @@ interface MigrationItems {
       /**
        * The pagination token.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing skipToken query parameter in the operation contract."
       @query("skipToken")
       skipToken?: string;
 
       /**
        * The page size.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing takeToken query parameter in the operation contract."
       @query("takeToken")
       takeToken?: string;
 

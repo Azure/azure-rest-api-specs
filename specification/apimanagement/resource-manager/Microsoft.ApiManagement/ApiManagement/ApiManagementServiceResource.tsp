@@ -131,6 +131,7 @@ alias ApiManagementServiceListPagingParameters = {
   /**
    * Number of records to return.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
   @query("$top")
   @minValue(1)
   $top?: int32;
@@ -138,6 +139,7 @@ alias ApiManagementServiceListPagingParameters = {
   /**
    * Skip token for retrieving the next page of results.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skipToken query parameter in the operation contract."
   @query("$skipToken")
   $skipToken?: string;
 };
@@ -234,6 +236,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -241,6 +244,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -248,6 +252,7 @@ interface ApiManagementServiceResources {
       /**
        * Include not tagged APIs.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing includeNotTaggedApis query parameter in the operation contract."
       @query("includeNotTaggedApis")
       includeNotTaggedApis?: boolean;
     }
@@ -390,6 +395,7 @@ interface ApiManagementServiceResources {
       /**
        * Policy scope.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing scope query parameter in the operation contract."
       @query("scope")
       scope?: PolicyScopeContract;
     }
@@ -437,6 +443,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -444,6 +451,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -451,6 +459,7 @@ interface ApiManagementServiceResources {
       /**
        * Include not tagged Products.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing includeNotTaggedProducts query parameter in the operation contract."
       @query("includeNotTaggedProducts")
       includeNotTaggedProducts?: boolean;
     }
@@ -554,6 +563,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -561,6 +571,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -568,6 +579,7 @@ interface ApiManagementServiceResources {
       /**
        * OData order by query option.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
       @query("$orderby")
       $orderby?: string;
     }
@@ -593,6 +605,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -600,6 +613,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -607,6 +621,7 @@ interface ApiManagementServiceResources {
       /**
        * OData order by query option.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
       @query("$orderby")
       $orderby?: string;
     }
@@ -632,6 +647,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -639,6 +655,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -646,6 +663,7 @@ interface ApiManagementServiceResources {
       /**
        * OData order by query option.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
       @query("$orderby")
       $orderby?: string;
     }
@@ -671,6 +689,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -678,6 +697,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -685,6 +705,7 @@ interface ApiManagementServiceResources {
       /**
        * OData order by query option.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
       @query("$orderby")
       $orderby?: string;
     }
@@ -710,6 +731,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -717,6 +739,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -743,6 +766,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -750,6 +774,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -757,6 +782,7 @@ interface ApiManagementServiceResources {
       /**
        * OData order by query option.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
       @query("$orderby")
       $orderby?: string;
     }
@@ -782,6 +808,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -789,6 +816,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -796,12 +824,14 @@ interface ApiManagementServiceResources {
       /**
        * OData order by query option.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
       @query("$orderby")
       $orderby?: string;
 
       /**
        * By time interval. Interval must be multiple of 15 minutes and may not be zero. The value should be in ISO  8601 format (http://en.wikipedia.org/wiki/ISO_8601#Durations).This code can be used to convert TimeSpan to a valid interval string: XmlConvert.ToString(new TimeSpan(hours, minutes, seconds)).
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing interval query parameter in the operation contract."
       @query("interval")
       interval: duration;
     }
@@ -827,6 +857,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -834,6 +865,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -860,6 +892,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -867,6 +900,7 @@ interface ApiManagementServiceResources {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;

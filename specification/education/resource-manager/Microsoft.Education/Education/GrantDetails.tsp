@@ -102,6 +102,7 @@ interface Grants {
       /**
        * May be used to include information about budget that has been allocated.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing includeAllocatedBudget query parameter in the operation contract."
       @query("includeAllocatedBudget")
       includeAllocatedBudget?: boolean;
     },
@@ -119,6 +120,7 @@ interface Grants {
       /**
        * May be used to include information about budget that has been allocated.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing includeAllocatedBudget query parameter in the operation contract."
       @query("includeAllocatedBudget")
       includeAllocatedBudget?: boolean;
     },

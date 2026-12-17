@@ -162,12 +162,14 @@ interface PolicySetDefinitionVersions {
       /**
        * Comma-separated list of additional properties to be included in the response. Supported values are 'LatestDefinitionVersion, EffectiveDefinitionVersion'.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: string;
 
       /**
        * Maximum number of records to return. When the $top filter is not provided, it will return 500 records.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @maxValue(1000)
       @minValue(1)
       @query("$top")
@@ -199,12 +201,14 @@ interface PolicySetDefinitionVersions {
       /**
        * Comma-separated list of additional properties to be included in the response. Supported values are 'LatestDefinitionVersion, EffectiveDefinitionVersion'.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: string;
 
       /**
        * Maximum number of records to return. When the $top filter is not provided, it will return 500 records.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @maxValue(1000)
       @minValue(1)
       @query("$top")
@@ -246,12 +250,14 @@ interface PolicySetDefinitionVersions {
       /**
        * Comma-separated list of additional properties to be included in the response. Supported values are 'LatestDefinitionVersion, EffectiveDefinitionVersion'.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: string;
 
       /**
        * Maximum number of records to return. When the $top filter is not provided, it will return 500 records.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @maxValue(1000)
       @minValue(1)
       @query("$top")

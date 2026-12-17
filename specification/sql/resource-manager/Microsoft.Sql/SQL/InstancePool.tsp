@@ -117,6 +117,7 @@ interface InstancePools {
       /**
        * The child resources to include in the response.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: string;
     }
@@ -139,6 +140,7 @@ interface InstancePools {
       /**
        * Optional request parameter to include managed instance usages within the instance pool.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing expandChildren query parameter in the operation contract."
       @query("expandChildren")
       expandChildren?: boolean;
     }

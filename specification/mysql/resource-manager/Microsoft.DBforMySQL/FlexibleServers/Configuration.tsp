@@ -63,24 +63,28 @@ interface Configurations {
       /**
        * The tags of the server configuration.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing tags query parameter in the operation contract."
       @query("tags")
       tags?: string;
 
       /**
        * The keyword of the server configuration.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing keyword query parameter in the operation contract."
       @query("keyword")
       keyword?: string;
 
       /**
        * The page of the server configuration.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing page query parameter in the operation contract."
       @query("page")
       page?: int32;
 
       /**
        * The pageSize of the server configuration.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing pageSize query parameter in the operation contract."
       @query("pageSize")
       pageSize?: int32;
     },

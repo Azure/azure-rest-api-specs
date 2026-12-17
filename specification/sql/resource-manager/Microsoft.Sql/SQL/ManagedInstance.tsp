@@ -116,6 +116,7 @@ interface ManagedInstances {
       /**
        * The child resources to include in the response.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: string;
     }
@@ -133,6 +134,7 @@ interface ManagedInstances {
       /**
        * The child resources to include in the response.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: string;
     }
@@ -258,42 +260,49 @@ interface ManagedInstances {
       /**
        * How many 'top queries' to return. Default is 5.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing numberOfQueries query parameter in the operation contract."
       @query("numberOfQueries")
       numberOfQueries?: int32;
 
       /**
        * Comma separated list of databases to be included into search. All DB's are included if this parameter is not specified.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing databases query parameter in the operation contract."
       @query("databases")
       databases?: string;
 
       /**
        * Start time for observed period.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing startTime query parameter in the operation contract."
       @query("startTime")
       startTime?: string;
 
       /**
        * End time for observed period.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing endTime query parameter in the operation contract."
       @query("endTime")
       endTime?: string;
 
       /**
        * The time step to be used to summarize the metric values. Default value is PT1H
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing interval query parameter in the operation contract."
       @query("interval")
       interval?: QueryTimeGrainType;
 
       /**
        * Aggregation function to be used, default value is 'sum'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing aggregationFunction query parameter in the operation contract."
       @query("aggregationFunction")
       aggregationFunction?: AggregationFunctionType;
 
       /**
        * Metric to be used for ranking top queries. Default is 'cpu'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing observationMetric query parameter in the operation contract."
       @query("observationMetric")
       observationMetric?: MetricType;
     }

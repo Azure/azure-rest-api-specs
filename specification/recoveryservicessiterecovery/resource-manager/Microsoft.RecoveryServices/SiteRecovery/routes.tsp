@@ -172,12 +172,14 @@ interface ReplicationMigrationItemsOperationGroup {
       /**
        * The pagination token.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing skipToken query parameter in the operation contract."
       @query("skipToken")
       skipToken?: string;
 
       /**
        * The page size.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing takeToken query parameter in the operation contract."
       @query("takeToken")
       takeToken?: string;
 
@@ -217,6 +219,7 @@ interface ReplicationProtectedItemsOperationGroup {
       /**
        * The pagination token. Possible values: "FabricId" or "FabricId_CloudId" or null.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing skipToken query parameter in the operation contract."
       @query("skipToken")
       skipToken?: string;
 
@@ -256,6 +259,7 @@ interface ReplicationProtectionClustersOperationGroup {
       /**
        * The pagination token. Possible values: "FabricId" or "FabricId_CloudId" or null.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing skipToken query parameter in the operation contract."
       @query("skipToken")
       skipToken?: string;
 
@@ -454,6 +458,7 @@ interface SupportedOperatingSystemsOperationGroup {
       /**
        * The instance type.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing instanceType query parameter in the operation contract."
       @query("instanceType")
       instanceType?: string;
     },

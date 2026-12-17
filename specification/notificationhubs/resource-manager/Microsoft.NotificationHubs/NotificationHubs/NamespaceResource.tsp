@@ -33,12 +33,14 @@ alias NamespaceResourceListParameters = {
   /**
    * Skip token for subsequent requests.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skipToken query parameter in the operation contract."
   @query("$skipToken")
   $skipToken?: string;
 
   /**
    * Maximum number of results to return.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
   @query("$top")
   $top?: int32 = 100;
 };
@@ -47,12 +49,14 @@ alias NamespaceResourceListAllParameters = {
   /**
    * Skip token for subsequent requests.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skipToken query parameter in the operation contract."
   @query("$skipToken")
   $skipToken?: string;
 
   /**
    * Maximum number of results to return.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
   @query("$top")
   $top?: int32 = 100;
 };

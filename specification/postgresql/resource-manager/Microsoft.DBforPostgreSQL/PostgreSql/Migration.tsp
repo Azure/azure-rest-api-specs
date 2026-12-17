@@ -1064,6 +1064,7 @@ interface Migrations {
       /**
        * Migration list filter. Indicates if the request should retrieve only active migrations or all migrations. Defaults to Active.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing migrationListFilter query parameter in the operation contract."
       @query("migrationListFilter")
       migrationListFilter?: MigrationListFilter;
     },

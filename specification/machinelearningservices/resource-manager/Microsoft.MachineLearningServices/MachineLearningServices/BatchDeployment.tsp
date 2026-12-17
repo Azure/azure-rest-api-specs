@@ -113,18 +113,21 @@ interface BatchDeployments {
       /**
        * Ordering of list.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderBy query parameter in the operation contract."
       @query("$orderBy")
       $orderBy?: string;
 
       /**
        * Top of list.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
 
       /**
        * Continuation token for pagination.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @query("$skip")
       $skip?: string;
     },

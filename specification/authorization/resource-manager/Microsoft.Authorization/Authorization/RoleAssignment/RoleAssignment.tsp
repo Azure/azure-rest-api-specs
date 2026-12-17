@@ -190,12 +190,14 @@ interface RoleAssignments {
       /**
        * Tenant ID for cross-tenant request
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing tenantId query parameter in the operation contract."
       @query("tenantId")
       tenantId?: string;
 
       /**
        * The skipToken to apply on the operation. Use $skipToken={skiptoken} to return paged role assignments following the skipToken passed. Only supported on provider level calls.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skipToken query parameter in the operation contract."
       @query("$skipToken")
       $skipToken?: string;
     },
@@ -217,6 +219,7 @@ interface RoleAssignments {
       /**
        * Tenant ID for cross-tenant request
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing tenantId query parameter in the operation contract."
       @query("tenantId")
       tenantId?: string;
     },
@@ -239,6 +242,7 @@ interface RoleAssignments {
       /**
        * Tenant ID for cross-tenant request
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing tenantId query parameter in the operation contract."
       @query("tenantId")
       tenantId?: string;
     },
@@ -260,6 +264,7 @@ interface RoleAssignments {
       /**
        * Tenant ID for cross-tenant request
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing tenantId query parameter in the operation contract."
       @query("tenantId")
       tenantId?: string;
     },

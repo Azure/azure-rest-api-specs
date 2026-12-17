@@ -69,6 +69,7 @@ interface Workflows {
       /**
        * The ManagedCluster resource associated with the workflows.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing managedClusterResource query parameter in the operation contract."
       @query("managedClusterResource")
       managedClusterResource?: string;
     }

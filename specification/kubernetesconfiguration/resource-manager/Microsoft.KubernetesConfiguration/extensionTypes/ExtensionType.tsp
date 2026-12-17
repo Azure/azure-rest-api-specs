@@ -68,30 +68,35 @@ interface ExtensionTypes {
       /**
        * Filter results by Publisher ID of a marketplace extension type
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing publisherId query parameter in the operation contract."
       @query("publisherId")
       publisherId?: string;
 
       /**
        * Filter results by Offer or Product ID of a marketplace extension type
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing offerId query parameter in the operation contract."
       @query("offerId")
       offerId?: string;
 
       /**
        * Filter results by Plan ID of a marketplace extension type
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing planId query parameter in the operation contract."
       @query("planId")
       planId?: string;
 
       /**
        * Filter results by release train (default value is stable)
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing releaseTrain query parameter in the operation contract."
       @query("releaseTrain")
       releaseTrain?: string;
 
       /**
        * Filter results by the cluster type for extension types
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing clusterType query parameter in the operation contract."
       @query("clusterType")
       clusterType?: string;
     },
@@ -159,24 +164,28 @@ interface ExtensionTypeOperationGroup {
       /**
        * Filter results by Publisher ID of a marketplace extension type
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing publisherId query parameter in the operation contract."
       @query("publisherId")
       publisherId?: string;
 
       /**
        * Filter results by Offer or Product ID of a marketplace extension type
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing offerId query parameter in the operation contract."
       @query("offerId")
       offerId?: string;
 
       /**
        * Filter results by Plan ID of a marketplace extension type
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing planId query parameter in the operation contract."
       @query("planId")
       planId?: string;
 
       /**
        * Filter results by release train (default value is stable)
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing releaseTrain query parameter in the operation contract."
       @query("releaseTrain")
       releaseTrain?: string;
     },

@@ -32,12 +32,14 @@ interface DeletedWorkbooksOperationGroup {
       /**
        * Category of workbook to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing category query parameter in the operation contract."
       @query("category")
       category?: CategoryType;
 
       /**
        * Tags presents on each workbook returned.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing tags query parameter in the operation contract."
       @query("tags")
       tags?: string[];
     },

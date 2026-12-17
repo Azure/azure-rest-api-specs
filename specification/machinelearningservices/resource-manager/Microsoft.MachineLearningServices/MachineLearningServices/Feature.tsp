@@ -28,36 +28,42 @@ alias FeaturesListParameters = {
   /**
    * Continuation token for pagination.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
   @query("$skip")
   $skip?: string;
 
   /**
    * Comma-separated list of tag names (and optionally values). Example: tag1,tag2=value2
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing tags query parameter in the operation contract."
   @query("tags")
   tags?: string;
 
   /**
    * feature name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing featureName query parameter in the operation contract."
   @query("featureName")
   featureName?: string;
 
   /**
    * Description of the featureset.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing description query parameter in the operation contract."
   @query("description")
   description?: string;
 
   /**
    * [ListViewType.ActiveOnly, ListViewType.ArchivedOnly, ListViewType.All]View type for including/excluding (for example) archived entities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing listViewType query parameter in the operation contract."
   @query("listViewType")
   listViewType?: ListViewType = ListViewType.ActiveOnly;
 
   /**
    * Page size.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing pageSize query parameter in the operation contract."
   @query("pageSize")
   pageSize?: int32 = 1000;
 };

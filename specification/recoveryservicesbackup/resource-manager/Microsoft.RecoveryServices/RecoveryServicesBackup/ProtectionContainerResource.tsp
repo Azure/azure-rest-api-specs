@@ -112,6 +112,7 @@ interface BackupWorkloadItems {
       /**
        * skipToken Filter.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skipToken query parameter in the operation contract."
       @query("$skipToken")
       $skipToken?: string;
     }

@@ -166,6 +166,7 @@ interface MaintenanceEvents {
   list is ArmResourceListByParent<
     MaintenanceEventResource,
     Parameters = {
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing maintenanceStatus query parameter in the operation contract."
       @doc("Filter maintenance events by status.")
       @query("maintenanceStatus")
       maintenanceStatus?: MaintenanceEventStatusFilter;

@@ -16,18 +16,21 @@ alias AgentApplicationsListParameters = {
   /**
    * Number of agent applications to be retrieved in a page of results.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing count query parameter in the operation contract."
   @query("count")
   count?: int32 = 30;
 
   /**
    * Number of agent applications to skip.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
   @query("$skip")
   $skip?: int32;
 
   /**
    * Continuation token for pagination.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skipToken query parameter in the operation contract."
   @query("$skipToken")
   $skipToken?: string;
 
@@ -35,24 +38,28 @@ alias AgentApplicationsListParameters = {
    * Names of agent applications to retrieve.
    */
   #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Query parameter 'names' serialization matches existing service behavior"
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing names query parameter in the operation contract."
   @query(#{ name: "names", explode: true })
   names?: string[];
 
   /**
    * Search text for filtering agent applications.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing searchText query parameter in the operation contract."
   @query("searchText")
   searchText?: string;
 
   /**
    * Field to order by.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing orderBy query parameter in the operation contract."
   @query("orderBy")
   orderBy?: string;
 
   /**
    * Whether to order in ascending order.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing orderByAsc query parameter in the operation contract."
   @query("orderByAsc")
   orderByAsc?: boolean = false;
 };

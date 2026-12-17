@@ -129,18 +129,21 @@ interface Workbooks {
       /**
        * Category of workbook to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing category query parameter in the operation contract."
       @query("category")
       category: CategoryType;
 
       /**
        * Tags presents on each workbook returned.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing tags query parameter in the operation contract."
       @query("tags")
       tags?: string[];
 
       /**
        * Flag indicating whether or not to return the full content for each applicable workbook. If false, only return summary content for workbooks.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing canFetchContent query parameter in the operation contract."
       @query("canFetchContent")
       canFetchContent?: boolean;
     },
@@ -198,24 +201,28 @@ interface WorkbookOperationGroup {
       /**
        * Category of workbook to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing category query parameter in the operation contract."
       @query("category")
       category: CategoryType;
 
       /**
        * Tags presents on each workbook returned.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing tags query parameter in the operation contract."
       @query("tags")
       tags?: string[];
 
       /**
        * Azure Resource Id that will fetch all linked workbooks.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing sourceId query parameter in the operation contract."
       @query("sourceId")
       sourceId?: string;
 
       /**
        * Flag indicating whether or not to return the full content for each applicable workbook. If false, only return summary content for workbooks.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing canFetchContent query parameter in the operation contract."
       @query("canFetchContent")
       canFetchContent?: boolean;
     },

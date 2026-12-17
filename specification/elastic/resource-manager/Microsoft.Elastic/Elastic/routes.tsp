@@ -29,6 +29,7 @@ interface ElasticVersionsOperationGroup {
       /**
        * Region where elastic deployment will take place.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing region query parameter in the operation contract."
       @query("region")
       region: string;
     },

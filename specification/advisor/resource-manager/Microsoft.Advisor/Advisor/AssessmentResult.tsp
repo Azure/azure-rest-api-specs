@@ -59,12 +59,14 @@ interface AssessmentResults {
       /**
        * Limit the result to the specified number of rows.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: string;
 
       /**
        * The page-continuation token to use with a paged version of this API.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
       @query("$skiptoken")
       $skiptoken?: string;
     },

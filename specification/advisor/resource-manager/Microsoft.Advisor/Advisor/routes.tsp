@@ -173,12 +173,14 @@ interface SuppressionsOperationGroup {
       /**
        * The number of suppressions per page if a paged version of this API is being used.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
 
       /**
        * The page-continuation token to use with a paged version of this API.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skipToken query parameter in the operation contract."
       @query("$skipToken")
       $skipToken?: string;
     },

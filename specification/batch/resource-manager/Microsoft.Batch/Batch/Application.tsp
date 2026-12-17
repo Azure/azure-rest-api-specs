@@ -87,6 +87,7 @@ interface Applications {
       /**
        * The maximum number of items to return in the response.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing maxresults query parameter in the operation contract."
       @query("maxresults")
       maxresults?: int32;
     },

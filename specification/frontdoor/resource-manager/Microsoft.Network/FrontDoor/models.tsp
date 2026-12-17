@@ -3743,6 +3743,7 @@ alias GetTimeseriesParameters = {
    * The start DateTime of the Timeseries in UTC
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing startDateTimeUTC query parameter in the operation contract."
   @query("startDateTimeUTC")
   startDateTimeUTC: utcDateTime;
 
@@ -3750,30 +3751,35 @@ alias GetTimeseriesParameters = {
    * The end DateTime of the Timeseries in UTC
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing endDateTimeUTC query parameter in the operation contract."
   @query("endDateTimeUTC")
   endDateTimeUTC: utcDateTime;
 
   /**
    * The aggregation interval of the Timeseries
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing aggregationInterval query parameter in the operation contract."
   @query("aggregationInterval")
   aggregationInterval: TimeseriesAggregationInterval;
 
   /**
    * The type of Timeseries
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing timeseriesType query parameter in the operation contract."
   @query("timeseriesType")
   timeseriesType: TimeseriesType;
 
   /**
    * The specific endpoint
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing endpoint query parameter in the operation contract."
   @query("endpoint")
   endpoint?: string;
 
   /**
    * The country associated with the Timeseries. Values are country ISO codes as specified here- https://www.iso.org/iso-3166-country-codes.html
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing country query parameter in the operation contract."
   @query("country")
   country?: string;
 };
@@ -3786,18 +3792,21 @@ alias GetLatencyScorecardsParameters = {
    * The end DateTime of the Latency Scorecard in UTC
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing endDateTimeUTC query parameter in the operation contract."
   @query("endDateTimeUTC")
   endDateTimeUTC?: string;
 
   /**
    * The country associated with the Latency Scorecard. Values are country ISO codes as specified here- https://www.iso.org/iso-3166-country-codes.html
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing country query parameter in the operation contract."
   @query("country")
   country?: string;
 
   /**
    * The aggregation interval of the Latency Scorecard
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing aggregationInterval query parameter in the operation contract."
   @query("aggregationInterval")
   aggregationInterval: LatencyScorecardAggregationInterval;
 };

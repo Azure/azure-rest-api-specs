@@ -628,16 +628,19 @@ model AttachedAksClusterListQueryParameters {
   filter?: string;
 
   /** OData ordering expression for attachment summaries. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
   @query("$orderby")
   orderby?: string;
 
   /** Maximum number of attachments per page, from 1 to 100. Defaults to 50. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
   @query("$top")
   @minValue(1)
   @maxValue(100)
   top?: int32;
 
   /** Number of attachments to skip. Defaults to zero. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
   @query("$skip")
   @minValue(0)
   skip?: int32;

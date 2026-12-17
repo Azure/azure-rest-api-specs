@@ -81,6 +81,7 @@ interface BlobServices {
       /**
        * Optional. Specified maximum number of containers that can be included in the list.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $maxpagesize query parameter in the operation contract."
       @query("$maxpagesize")
       $maxpagesize?: string;
 
@@ -93,6 +94,7 @@ interface BlobServices {
       /**
        * Optional, used to include the properties for soft deleted blob containers.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $include query parameter in the operation contract."
       @query("$include")
       $include?: ListContainersInclude;
     },

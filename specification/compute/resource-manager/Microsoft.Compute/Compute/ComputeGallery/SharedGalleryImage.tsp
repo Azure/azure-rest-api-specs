@@ -44,6 +44,7 @@ interface SharedGalleryImages {
       /**
        * The query parameter to decide what shared galleries to fetch when doing listing operations.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing sharedTo query parameter in the operation contract."
       @query("sharedTo")
       sharedTo?: SharedToValues;
     },

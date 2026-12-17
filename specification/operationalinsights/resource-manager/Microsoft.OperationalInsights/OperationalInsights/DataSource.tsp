@@ -89,6 +89,7 @@ alias DataSourcesListByWorkspaceParameters = {
   /**
    * Starting point of the collection of data source instances.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
   @query("$skiptoken")
   $skiptoken?: string;
 };

@@ -35,30 +35,35 @@ interface ReservationOperationGroup {
       /**
        * May be used to sort order by reservation properties.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
       @query("$orderby")
       $orderby?: string;
 
       /**
        * To indicate whether to refresh the roll up counts of the reservations group by provisioning states
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing refreshSummary query parameter in the operation contract."
       @query("refreshSummary")
       refreshSummary?: string;
 
       /**
        * The number of reservations to skip from the list before returning results
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
       @query("$skiptoken")
       $skiptoken?: float32;
 
       /**
        * The selected provisioning state
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing selectedState query parameter in the operation contract."
       @query("selectedState")
       selectedState?: string;
 
       /**
        * To number of reservations to return
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing take query parameter in the operation contract."
       @query("take")
       take?: float32;
     },
@@ -83,22 +88,27 @@ op getCatalog(
   ...SubscriptionIdParameter,
 
   /** The type of the resource for which the skus should be provided. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing reservedResourceType query parameter in the operation contract."
   @query("reservedResourceType")
   reservedResourceType?: string,
 
   /** Filters the skus based on the location specified in this parameter. This can be an azure region or global */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing location query parameter in the operation contract."
   @query
   location?: string,
 
   /** Publisher id used to get the third party products */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing publisherId query parameter in the operation contract."
   @query("publisherId")
   publisherId?: string,
 
   /** Offer id used to get the third party products */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing offerId query parameter in the operation contract."
   @query("offerId")
   offerId?: string,
 
   /** Plan id used to get the third party products */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing planId query parameter in the operation contract."
   @query("planId")
   planId?: string,
 
@@ -107,10 +117,12 @@ op getCatalog(
   $filter?: string,
 
   /** The number of reservations to skip from the list before returning results */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
   @query("$skip")
   $skip?: float32,
 
   /** To number of reservations to return */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $take query parameter in the operation contract."
   @query("$take")
   $take?: float32,
 ): ArmResponse<CatalogsResult> | Error;

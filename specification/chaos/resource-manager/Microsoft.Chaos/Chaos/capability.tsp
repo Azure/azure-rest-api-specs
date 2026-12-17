@@ -47,6 +47,7 @@ interface Capabilities {
       /**
        * String that sets the continuation token.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing continuationToken query parameter in the operation contract."
       @query("continuationToken")
       continuationToken?: string;
     },

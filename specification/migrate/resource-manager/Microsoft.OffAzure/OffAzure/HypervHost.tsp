@@ -64,6 +64,7 @@ interface HypervHosts {
       /**
        * filter query
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing filter query parameter in the operation contract."
       @query("filter")
       filter?: string;
     }

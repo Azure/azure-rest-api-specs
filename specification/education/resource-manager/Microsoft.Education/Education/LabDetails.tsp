@@ -144,6 +144,7 @@ interface Labs {
       /**
        * May be used to include budget information.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing includeBudget query parameter in the operation contract."
       @query("includeBudget")
       includeBudget?: boolean;
     },
@@ -161,12 +162,14 @@ interface Labs {
       /**
        * May be used to include budget information.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing includeBudget query parameter in the operation contract."
       @query("includeBudget")
       includeBudget?: boolean;
 
       /**
        * May be used to show deleted items.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing includeDeleted query parameter in the operation contract."
       @query("includeDeleted")
       includeDeleted?: boolean;
     },

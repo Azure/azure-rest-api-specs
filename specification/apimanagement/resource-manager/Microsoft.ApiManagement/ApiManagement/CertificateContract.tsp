@@ -153,6 +153,7 @@ interface CertificateContracts {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -160,6 +161,7 @@ interface CertificateContracts {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -167,6 +169,7 @@ interface CertificateContracts {
       /**
        * When set to true, the response contains only certificates entities which failed refresh.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing isKeyVaultRefreshFailed query parameter in the operation contract."
       @query("isKeyVaultRefreshFailed")
       isKeyVaultRefreshFailed?: boolean;
     },
@@ -330,6 +333,7 @@ interface WorkspaceCertificate {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -337,6 +341,7 @@ interface WorkspaceCertificate {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -344,6 +349,7 @@ interface WorkspaceCertificate {
       /**
        * When set to true, the response contains only certificates entities which failed refresh.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing isKeyVaultRefreshFailed query parameter in the operation contract."
       @query("isKeyVaultRefreshFailed")
       isKeyVaultRefreshFailed?: boolean;
     },

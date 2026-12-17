@@ -52,14 +52,17 @@ interface AssessedMachinesV2Operations {
       @query
       $filter?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing pageSize query parameter in the operation contract."
       @doc("Optional parameter for page size.")
       @query
       pageSize?: int32;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing continuationToken query parameter in the operation contract."
       @doc("Optional parameter for continuation token.")
       @query
       continuationToken?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing totalRecordCount query parameter in the operation contract."
       @doc("Total record count.")
       @query
       totalRecordCount?: int32;

@@ -44,6 +44,7 @@ interface FileServiceUsageOperationGroup {
       /**
        * Optional, specifies the maximum number of file service usages to be included in the list response.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $maxpagesize query parameter in the operation contract."
       @query("$maxpagesize")
       $maxpagesize?: int32;
     },

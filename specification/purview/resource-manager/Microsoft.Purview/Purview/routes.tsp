@@ -35,6 +35,7 @@ alias ScopeTenantIdParameters = {
    */
   #suppress "@azure-tools/typespec-azure-core/no-format" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing POST contracts using ScopeTenantIdParameters.scopeTenantId retain the scopeTenantId query parameter for wire compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing scopeTenantId query parameter in the operation contract."
   @format("uuid")
   @query("scopeTenantId")
   scopeTenantId: string;
@@ -58,12 +59,14 @@ interface DefaultAccountsOperationGroup {
       /**
        * The scope for the default account.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing scopeType query parameter in the operation contract."
       @query("scopeType")
       scopeType: ScopeType;
 
       /**
        * The Id of the scope object, for example if the scope is "Subscription" then it is the ID of that subscription.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing scope query parameter in the operation contract."
       @query("scope")
       scope?: string;
     },

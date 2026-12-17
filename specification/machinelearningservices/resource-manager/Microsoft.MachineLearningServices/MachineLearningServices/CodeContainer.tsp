@@ -113,6 +113,7 @@ interface CodeContainers {
       /**
        * Continuation token for pagination.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @query("$skip")
       $skip?: string;
     },
@@ -176,6 +177,7 @@ interface CodeContainerOperationGroup {
       /**
        * Continuation token for pagination.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @query("$skip")
       $skip?: string;
     },

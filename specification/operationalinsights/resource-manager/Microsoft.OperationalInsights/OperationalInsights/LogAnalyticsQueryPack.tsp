@@ -79,6 +79,7 @@ interface LogAnalyticsQueryPacks {
        * Maximum items returned in page.
        */
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing search POST contract uses $top in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int64;
 
@@ -86,6 +87,7 @@ interface LogAnalyticsQueryPacks {
        * Flag indicating whether or not to return the body of each applicable query. If false, only return the query information.
        */
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing search POST contract uses includeBody in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing includeBody query parameter in the operation contract."
       @query("includeBody")
       includeBody?: boolean;
 
@@ -93,6 +95,7 @@ interface LogAnalyticsQueryPacks {
        * Base64 encoded token used to fetch the next page of items. Default is null.
        */
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing search POST contract uses $skipToken in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skipToken query parameter in the operation contract."
       @query("$skipToken")
       $skipToken?: string;
     }

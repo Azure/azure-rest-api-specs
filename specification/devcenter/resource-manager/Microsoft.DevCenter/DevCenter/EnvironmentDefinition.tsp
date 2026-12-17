@@ -131,6 +131,7 @@ interface EnvironmentDefinitionOperationGroup {
   listByCatalog is EnvironmentDefinitionOperationGroupOps.List<
     EnvironmentDefinition,
     Parameters = {
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @doc("The maximum number of resources to return from the operation. Example: '$top=10'.")
       @query("$top")
       $top?: int32;

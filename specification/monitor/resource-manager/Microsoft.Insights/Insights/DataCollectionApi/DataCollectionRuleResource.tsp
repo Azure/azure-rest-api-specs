@@ -147,12 +147,14 @@ interface DataCollectionRuleResources {
       /**
        * (Optional) The continuation token for paginated responses
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skipToken query parameter in the operation contract."
       @query("$skipToken")
       $skipToken?: string;
 
       /**
        * (Optional) The max number of items to return per page
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
     },

@@ -76,24 +76,28 @@ interface ExtensionTypeVersionForReleaseTrains {
       /**
        * Filter results by release train (default value is stable)
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing releaseTrain query parameter in the operation contract."
       @query("releaseTrain")
       releaseTrain?: string;
 
       /**
        * Filter results by the cluster type for extension types
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing clusterType query parameter in the operation contract."
       @query("clusterType")
       clusterType?: string;
 
       /**
        * Filter results by the major version of an extension type
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing majorVersion query parameter in the operation contract."
       @query("majorVersion")
       majorVersion?: string;
 
       /**
        * Filter results by only the latest version (based on other query parameters)
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing showLatest query parameter in the operation contract."
       @query("showLatest")
       showLatest?: boolean;
     },
@@ -167,18 +171,21 @@ interface ExtensionTypeVersionForReleaseTrainOperationGroup {
       /**
        * Filter results by release train (default value is stable)
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing releaseTrain query parameter in the operation contract."
       @query("releaseTrain")
       releaseTrain?: string;
 
       /**
        * Filter results by the major version of an extension type
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing majorVersion query parameter in the operation contract."
       @query("majorVersion")
       majorVersion?: string;
 
       /**
        * Filter results by only the latest version (based on other query parameters)
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing showLatest query parameter in the operation contract."
       @query("showLatest")
       showLatest?: boolean;
     },

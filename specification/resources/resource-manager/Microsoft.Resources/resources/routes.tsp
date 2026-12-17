@@ -25,6 +25,7 @@ interface ProvidersOperationGroup {
     ...ApiVersionParameter,
 
     /** The properties to include in the results. */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
     @query("$expand")
     $expand?: string,
   ): ArmResponse<ProviderListResult> | CloudError;
@@ -116,6 +117,7 @@ interface ProvidersOperationGroup {
     /**
      * The properties to include in the results. For example, use &$expand=metadata in the query string to retrieve resource provider metadata. To include property aliases in response, use $expand=resourceTypes/aliases.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
     @query("$expand")
     $expand?: string,
 
@@ -216,10 +218,12 @@ interface ResourcesOperationGroup {
     $filter?: string,
 
     /** Comma-separated list of additional properties to be included in the response. Valid values include `createdTime`, `changedTime` and `provisioningState`. For example, `$expand=createdTime,changedTime`. */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
     @query("$expand")
     $expand?: string,
 
     /** The number of recommendations per page if a paged version of this API is being used. */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
     @query("$top")
     $top?: int32,
   ): ArmResponse<ResourceListResult> | CloudError;

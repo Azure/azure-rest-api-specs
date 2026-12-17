@@ -102,12 +102,14 @@ model QueryParameters {
   /**
    * Skip over when retrieving results.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skipToken query parameter in the operation contract."
   @query("$skipToken")
   skipToken?: string;
 
   /**
    * Number of elements to return when retrieving results.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
   @maxValue(100)
   @minValue(1)
   @query("$top")

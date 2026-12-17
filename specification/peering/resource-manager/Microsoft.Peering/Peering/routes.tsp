@@ -27,6 +27,7 @@ interface CdnPeeringPrefixesOperationGroup {
       /**
        * The peering location.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing peeringLocation query parameter in the operation contract."
       @query("peeringLocation")
       peeringLocation: string;
     }
@@ -75,24 +76,28 @@ interface LegacyPeeringsOperationGroup {
       /**
        * The location of the peering.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing peeringLocation query parameter in the operation contract."
       @query("peeringLocation")
       peeringLocation: string;
 
       /**
        * The kind of the peering.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing kind query parameter in the operation contract."
       @query("kind")
       kind: LegacyPeeringsKind;
 
       /**
        * The ASN number associated with a legacy peering.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing asn query parameter in the operation contract."
       @query("asn")
       asn?: int32;
 
       /**
        * The direct peering type.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing directPeeringType query parameter in the operation contract."
       @query("directPeeringType")
       directPeeringType?: DirectPeeringType;
     }
@@ -158,12 +163,14 @@ interface PeeringLocationsOperationGroup {
       /**
        * The kind of the peering.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing kind query parameter in the operation contract."
       @query("kind")
       kind: PeeringLocationsKind;
 
       /**
        * The type of direct peering.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing directPeeringType query parameter in the operation contract."
       @query("directPeeringType")
       directPeeringType?: PeeringLocationsDirectPeeringType;
     }
@@ -201,6 +208,7 @@ interface PeeringServiceLocationsOperationGroup {
       /**
        * The country of interest, in which the locations are to be present.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing country query parameter in the operation contract."
       @query("country")
       country?: string;
     }

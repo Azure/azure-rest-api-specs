@@ -52,6 +52,7 @@ interface Runs {
       /**
        * $top is supported for get list of runs, which limits the maximum number of runs to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
     },

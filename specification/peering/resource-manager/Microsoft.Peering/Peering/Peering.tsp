@@ -79,30 +79,35 @@ interface Peerings {
       /**
        * The optional prefix that can be used to filter the routes.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing prefix query parameter in the operation contract."
       @query("prefix")
       prefix?: string;
 
       /**
        * The optional AS path that can be used to filter the routes.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing asPath query parameter in the operation contract."
       @query("asPath")
       asPath?: string;
 
       /**
        * The optional origin AS validation state that can be used to filter the routes.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing originAsValidationState query parameter in the operation contract."
       @query("originAsValidationState")
       originAsValidationState?: string;
 
       /**
        * The optional RPKI validation state that can be used to filter the routes.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing rpkiValidationState query parameter in the operation contract."
       @query("rpkiValidationState")
       rpkiValidationState?: string;
 
       /**
        * The optional page continuation token that is used in the event of paginated result.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skipToken query parameter in the operation contract."
       @query("$skipToken")
       $skipToken?: string;
     }
@@ -122,6 +127,7 @@ interface Peerings {
       /**
        * Flag to enable consolidation prefixes
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing consolidate query parameter in the operation contract."
       @query("consolidate")
       consolidate?: boolean;
     }

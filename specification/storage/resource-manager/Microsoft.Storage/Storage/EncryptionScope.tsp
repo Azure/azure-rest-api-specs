@@ -61,6 +61,7 @@ interface EncryptionScopes {
       /**
        * Optional, specifies the maximum number of encryption scopes that will be included in the list response.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $maxpagesize query parameter in the operation contract."
       @maxValue(5000)
       @minValue(1)
       @query("$maxpagesize")
@@ -75,6 +76,7 @@ interface EncryptionScopes {
       /**
        * Optional, when specified, will list encryption scopes with the specific state. Defaults to All
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $include query parameter in the operation contract."
       @query("$include")
       $include?: ListEncryptionScopesInclude;
     },

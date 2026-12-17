@@ -44,6 +44,7 @@ interface Offerings {
       /**
        * The filter to apply to the operation. Example: '$filter=kind eq 'v1'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing filter query parameter in the operation contract."
       @query("filter")
       filter?: string;
     }

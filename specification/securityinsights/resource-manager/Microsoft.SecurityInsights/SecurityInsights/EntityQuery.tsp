@@ -78,6 +78,7 @@ interface EntityQueries {
       /**
        * The entity query kind we want to fetch
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing kind query parameter in the operation contract."
       @query("kind")
       kind?: EntityQueryTemplateKind;
     },

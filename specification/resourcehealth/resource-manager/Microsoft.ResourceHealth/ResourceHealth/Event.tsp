@@ -89,6 +89,7 @@ interface EventOperationGroup {
       /**
        * Specifies from when to return events (default is 3 days), based on the lastUpdateTime property. For example, queryStartTime = 7/24/2020 OR queryStartTime=7%2F24%2F2020
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing queryStartTime query parameter in the operation contract."
       @query("queryStartTime")
       queryStartTime?: string;
     },
@@ -213,6 +214,7 @@ interface TenantEventOperationGroup {
       /**
        * Specifies from when to return events (default is 3 days), based on the lastUpdateTime property. For example, queryStartTime = 7/24/2020 OR queryStartTime=7%2F24%2F2020
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing queryStartTime query parameter in the operation contract."
       @query("queryStartTime")
       queryStartTime?: string;
     },

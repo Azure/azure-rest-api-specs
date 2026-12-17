@@ -77,6 +77,7 @@ interface ScopedResources {
       /**
        * The kind of the private link resource. Not specifying a kind will return scoped resources of all kinds.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing kind query parameter in the operation contract."
       @query("kind")
       kind?: string;
     }

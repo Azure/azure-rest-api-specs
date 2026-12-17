@@ -50,6 +50,7 @@ interface Skus {
       /**
        * Specify $expand=content,contentVersion to populate additional fields related to the marketplace offer.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: string;
     },

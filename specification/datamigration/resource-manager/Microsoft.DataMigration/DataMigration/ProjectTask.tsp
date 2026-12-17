@@ -152,6 +152,7 @@ interface ProjectTasks {
       /**
        * Filter tasks by task type
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing taskType query parameter in the operation contract."
       @query("taskType")
       taskType?: string;
     },
@@ -301,6 +302,7 @@ interface ServiceTasks {
       /**
        * Filter tasks by task type
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing taskType query parameter in the operation contract."
       @query("taskType")
       taskType?: string;
     },

@@ -179,6 +179,7 @@ interface DiscoveryRules {
 }
 
 alias TimestampQueryParam = {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing timestamp query parameter in the operation contract."
   @doc("Timestamp to use for the operation. When specified, the version of the resource at this point in time is retrieved. If not specified, the latest version is used.")
   @query
   timestamp?: utcDateTime;

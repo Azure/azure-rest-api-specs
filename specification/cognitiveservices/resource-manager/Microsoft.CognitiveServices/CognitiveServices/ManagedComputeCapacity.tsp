@@ -47,12 +47,14 @@ model ManagedComputeCapacityListParameters {
   /**
    * The offer name to query capacity for (required).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing offer query parameter in the operation contract."
   @query("offer")
   offer: string;
 
   /**
    * Optional accelerator type filter to narrow results to a specific accelerator type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing acceleratorType query parameter in the operation contract."
   @query("acceleratorType")
   acceleratorType?: string;
 
@@ -60,6 +62,7 @@ model ManagedComputeCapacityListParameters {
    * Optional deployment resource ID. When provided, returns capacity for the specific region
    * where the deployment is hosted rather than the best available region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing deploymentId query parameter in the operation contract."
   @query("deploymentId")
   deploymentId?: string;
 
@@ -72,6 +75,7 @@ model ManagedComputeCapacityListParameters {
    * surrounding whitespace, or the request returns HTTP 400. Capacity is still
    * returned for the deployment's backend region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing location query parameter in the operation contract."
   @added(Versions.v2026_11_01)
   @query("location")
   location?: string;

@@ -43,12 +43,14 @@ interface Experiments {
       /**
        * Optional value that indicates whether to filter results based on if the Experiment is currently running. If null, then the results will not be filtered.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing running query parameter in the operation contract."
       @query("running")
       running?: boolean;
 
       /**
        * String that sets the continuation token.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing continuationToken query parameter in the operation contract."
       @query("continuationToken")
       continuationToken?: string;
     },
@@ -64,12 +66,14 @@ interface Experiments {
       /**
        * Optional value that indicates whether to filter results based on if the Experiment is currently running. If null, then the results will not be filtered.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing running query parameter in the operation contract."
       @query("running")
       running?: boolean;
 
       /**
        * String that sets the continuation token.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing continuationToken query parameter in the operation contract."
       @query("continuationToken")
       continuationToken?: string;
     },

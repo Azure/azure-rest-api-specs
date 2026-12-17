@@ -59,6 +59,7 @@ interface LocalUserOperationGroup {
       /**
        * Optional, specifies the maximum number of local users that will be included in the list response.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $maxpagesize query parameter in the operation contract."
       @maxValue(5000)
       @minValue(1)
       @query("$maxpagesize")
@@ -73,6 +74,7 @@ interface LocalUserOperationGroup {
       /**
        * Optional, when specified, will list local users enabled for the specific protocol. Lists all users by default.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $include query parameter in the operation contract."
       @query("$include")
       $include?: ListLocalUserIncludeParam;
     },

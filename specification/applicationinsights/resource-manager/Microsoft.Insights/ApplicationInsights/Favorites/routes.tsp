@@ -38,24 +38,28 @@ interface FavoritesOperationGroup {
       /**
        * The type of favorite. Value can be either shared or user.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing favoriteType query parameter in the operation contract."
       @query("favoriteType")
       favoriteType?: FavoriteType = FavoriteType.shared;
 
       /**
        * Source type of favorite to return. When left out, the source type defaults to 'other' (not present in this enum).
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing sourceType query parameter in the operation contract."
       @query("sourceType")
       sourceType?: FavoriteSourceType;
 
       /**
        * Flag indicating whether or not to return the full content for each applicable favorite. If false, only return summary content for favorites.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing canFetchContent query parameter in the operation contract."
       @query("canFetchContent")
       canFetchContent?: boolean;
 
       /**
        * Tags that must be present on each favorite returned.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing tags query parameter in the operation contract."
       @query("tags")
       tags?: string[];
     },

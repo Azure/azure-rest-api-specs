@@ -45,14 +45,17 @@ interface ProductList {
   listByTenant(
     ...ApiVersionParameter,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing market query parameter in the operation contract."
     @doc(MarketParameterDescription)
     @query
     market?: string,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing language query parameter in the operation contract."
     @doc(LanguageParameterDescription)
     @query
     language?: string = "en",
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing excludePublicOffersAndPublicPlans query parameter in the operation contract."
     @doc(ExcludePublicParameterDescription)
     @query
     excludePublicOffersAndPublicPlans?: boolean = false,
@@ -61,18 +64,22 @@ interface ProductList {
     @query
     $filter?: string,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
     @doc(SelectOdataParameterDescription)
     @query
     $select?: string,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
     @doc(ExpandOdataParameterDescription)
     @query
     $expand?: string,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderBy query parameter in the operation contract."
     @doc(OrderByOdataParameterDescription)
     @query
     $orderBy?: string,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $search query parameter in the operation contract."
     @doc(SearchParameterDescription)
     @query
     $search?: string,
@@ -85,10 +92,12 @@ interface ProductList {
   listBySubscription is ArmListBySubscriptionCustom<
     Products,
     Parameters = {
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing language query parameter in the operation contract."
       @doc(LanguageParameterDescription)
       @query
       language?: string = "en";
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing excludePublicOffersAndPublicPlans query parameter in the operation contract."
       @doc(ExcludePublicParameterDescription)
       @query
       excludePublicOffersAndPublicPlans?: boolean = false;
@@ -97,18 +106,22 @@ interface ProductList {
       @query
       $filter?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
       @doc(SelectOdataParameterDescription)
       @query
       $select?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @doc(ExpandOdataParameterDescription)
       @query
       $expand?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderBy query parameter in the operation contract."
       @doc(OrderByOdataParameterDescription)
       @query
       $orderBy?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $search query parameter in the operation contract."
       @doc(SearchParameterDescription)
       @query
       $search?: string;
@@ -121,14 +134,17 @@ interface ProductList {
   listByBillingAccount is ArmListByBillingAccount<
     Products,
     Parameters = {
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing language query parameter in the operation contract."
       @doc(LanguageParameterDescription)
       @query
       language?: string = "en";
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing excludePublicOffersAndPublicPlans query parameter in the operation contract."
       @doc(ExcludePublicParameterDescription)
       @query
       excludePublicOffersAndPublicPlans?: boolean = false;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing locations query parameter in the operation contract."
       @doc(LocationsarameterDescription)
       @query
       locations?: string;
@@ -137,18 +153,22 @@ interface ProductList {
       @query
       $filter?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
       @doc(SelectOdataParameterDescription)
       @query
       $select?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @doc(ExpandOdataParameterDescription)
       @query
       $expand?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderBy query parameter in the operation contract."
       @doc(OrderByOdataParameterDescription)
       @query
       $orderBy?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $search query parameter in the operation contract."
       @doc(SearchParameterDescription)
       @query
       $search?: string;
@@ -161,14 +181,17 @@ interface ProductList {
   listByBillingProfile is ArmListByBillingProfile<
     Products,
     Parameters = {
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing language query parameter in the operation contract."
       @doc(LanguageParameterDescription)
       @query
       language?: string = "en";
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing excludePublicOffersAndPublicPlans query parameter in the operation contract."
       @doc(ExcludePublicParameterDescription)
       @query
       excludePublicOffersAndPublicPlans?: boolean = false;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing locations query parameter in the operation contract."
       @doc(LocationsarameterDescription)
       @query
       locations?: string;
@@ -177,18 +200,22 @@ interface ProductList {
       @query
       $filter?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
       @doc(SelectOdataParameterDescription)
       @query
       $select?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @doc(ExpandOdataParameterDescription)
       @query
       $expand?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderBy query parameter in the operation contract."
       @doc(OrderByOdataParameterDescription)
       @query
       $orderBy?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $search query parameter in the operation contract."
       @doc(SearchParameterDescription)
       @query
       $search?: string;

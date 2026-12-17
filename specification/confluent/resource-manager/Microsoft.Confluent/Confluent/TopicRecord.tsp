@@ -65,12 +65,14 @@ interface TopicRecords {
       /**
        * Pagination size
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing pageSize query parameter in the operation contract."
       @query("pageSize")
       pageSize?: int32;
 
       /**
        * An opaque pagination token to fetch the next set of records
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing pageToken query parameter in the operation contract."
       @query("pageToken")
       pageToken?: string;
     },

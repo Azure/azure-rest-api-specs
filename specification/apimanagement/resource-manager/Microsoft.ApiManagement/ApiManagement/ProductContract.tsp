@@ -267,6 +267,7 @@ interface ProductContracts {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -274,6 +275,7 @@ interface ProductContracts {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -281,12 +283,14 @@ interface ProductContracts {
       /**
        * When set to true, the response contains an array of groups that have visibility to the product. The default is false.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing expandGroups query parameter in the operation contract."
       @query("expandGroups")
       expandGroups?: boolean;
 
       /**
        * Products which are part of a specific tag.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing tags query parameter in the operation contract."
       @query("tags")
       tags?: string;
     },
@@ -313,6 +317,7 @@ interface ProductContracts {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -320,6 +325,7 @@ interface ProductContracts {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -395,6 +401,7 @@ interface ProductContracts {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -402,6 +409,7 @@ interface ProductContracts {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -476,6 +484,7 @@ interface ProductContracts {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -483,6 +492,7 @@ interface ProductContracts {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -649,6 +659,7 @@ interface WorkspaceProduct {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -656,6 +667,7 @@ interface WorkspaceProduct {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -663,12 +675,14 @@ interface WorkspaceProduct {
       /**
        * When set to true, the response contains an array of groups that have visibility to the product. The default is false.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing expandGroups query parameter in the operation contract."
       @query("expandGroups")
       expandGroups?: boolean;
 
       /**
        * Products which are part of a specific tag.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing tags query parameter in the operation contract."
       @query("tags")
       tags?: string;
     },

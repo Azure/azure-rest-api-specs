@@ -25,14 +25,17 @@ interface Publishers {
     {
       ...Azure.ResourceManager.Foundations.BaseParameters<Publisher>;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @doc("The number of result items to return.")
       @query("$top")
       top?: int32;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing skip query parameter in the operation contract."
       @doc("The number of result items to skip.")
       @query("skip")
       skip?: int32;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing maxpagesize query parameter in the operation contract."
       @doc("The maximum number of result items per page.")
       @query("maxpagesize")
       maxpagesize?: int32;
@@ -41,6 +44,7 @@ interface Publishers {
       @query("$filter")
       filter?: string;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skipToken query parameter in the operation contract."
       @doc("Skip over when retrieving results.")
       @query("$skipToken")
       skipToken?: string;

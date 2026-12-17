@@ -191,12 +191,14 @@ interface VirtualMachineScaleSetVMS {
       /**
        * The list parameters. Allowed values are 'instanceView', 'instanceView/statuses'.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
       @query("$select")
       $select?: string;
 
       /**
        * The expand expression to apply to the operation. Allowed values are 'instanceView'.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: string;
     },

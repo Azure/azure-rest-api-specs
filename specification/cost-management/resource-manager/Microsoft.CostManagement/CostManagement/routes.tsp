@@ -81,12 +81,14 @@ interface BenefitRecommendationsOperationGroup {
     /**
      * May be used to order the recommendations by: properties/armSkuName. For the savings plan, the results are in order by default. There is no need to use this clause.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
     @query("$orderby")
     $orderby?: string,
 
     /**
      * May be used to expand the properties by: properties/usage, properties/allRecommendationDetails
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
     @query("$expand")
     $expand?: string,
 
@@ -137,12 +139,14 @@ interface BenefitUtilizationSummariesOperationGroup {
     /**
      * Grain.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing grainParameter query parameter in the operation contract."
     @query("grainParameter")
     grainParameter?: GrainParameter,
 
     /**
      * Supports filtering by properties/benefitId, properties/benefitOrderId and properties/usageDate.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing filter query parameter in the operation contract."
     @query("filter")
     filter?: string,
   ): ArmResponse<BenefitUtilizationSummariesListResult> | ErrorResponse;
@@ -189,12 +193,14 @@ interface BenefitUtilizationSummariesOperationGroup {
     /**
      * Grain.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing grainParameter query parameter in the operation contract."
     @query("grainParameter")
     grainParameter?: GrainParameter,
 
     /**
      * Supports filtering by properties/benefitId, properties/benefitOrderId and properties/usageDate.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing filter query parameter in the operation contract."
     @query("filter")
     filter?: string,
   ): ArmResponse<BenefitUtilizationSummariesListResult> | ErrorResponse;
@@ -225,6 +231,7 @@ interface BenefitUtilizationSummariesOperationGroup {
     /**
      * Grain.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing grainParameter query parameter in the operation contract."
     @query("grainParameter")
     grainParameter?: GrainParameter,
 
@@ -269,6 +276,7 @@ interface BenefitUtilizationSummariesOperationGroup {
     /**
      * Grain.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing grainParameter query parameter in the operation contract."
     @query("grainParameter")
     grainParameter?: GrainParameter,
 
@@ -758,18 +766,21 @@ interface DimensionsOperationGroup {
     /**
      * May be used to expand the properties/data within a dimension category. By default, data is not included when listing dimensions.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
     @query("$expand")
     $expand?: string,
 
     /**
      * Skiptoken is only used if a previous operation returned a partial result. If a previous response contains a nextLink element, the value of the nextLink element will include a skiptoken parameter that specifies a starting point to use for subsequent calls.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
     @query("$skiptoken")
     $skiptoken?: string,
 
     /**
      * May be used to limit the number of results to the most recent N dimension data.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
     @maxValue(1000)
     @minValue(1)
     @query("$top")
@@ -811,18 +822,21 @@ interface DimensionsOperationGroup {
       /**
        * May be used to expand the properties/data within a dimension category. By default, data is not included when listing dimensions.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: string;
 
       /**
        * Skiptoken is only used if a previous operation returned a partial result. If a previous response contains a nextLink element, the value of the nextLink element will include a skiptoken parameter that specifies a starting point to use for subsequent calls.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
       @query("$skiptoken")
       $skiptoken?: string;
 
       /**
        * May be used to limit the number of results to the most recent N dimension data.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @maxValue(1000)
       @minValue(1)
       @query("$top")

@@ -25,6 +25,7 @@ alias ProxyApiVersion = {
    * Api version used by proxy call
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProxyApiVersion.proxy-api-version retains the proxy-api-version query parameter for DELETE and PUT operations; preserve wire compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing proxy-api-version query parameter in the operation contract."
   @query("proxy-api-version")
   `proxy-api-version`?: string;
 };

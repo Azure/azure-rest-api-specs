@@ -37,6 +37,7 @@ interface AlertTemplates {
       /**
        * The provider type for filtering alert templates.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing providerType query parameter in the operation contract."
       @minLength(1)
       @query("providerType")
       providerType?: string;

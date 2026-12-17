@@ -103,16 +103,19 @@ interface Workspaces {
       /**
        * Kind of workspace.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing kind query parameter in the operation contract."
       @query("kind")
       kind?: string;
 
       /**
        * Continuation token for pagination.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @query("$skip")
       $skip?: string;
 
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "Documentation not available in original swagger"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing aiCapabilities query parameter in the operation contract."
       @query("aiCapabilities")
       aiCapabilities?: string;
     }
@@ -128,16 +131,19 @@ interface Workspaces {
       /**
        * Kind of workspace.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing kind query parameter in the operation contract."
       @query("kind")
       kind?: string;
 
       /**
        * Continuation token for pagination.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @query("$skip")
       $skip?: string;
 
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "Documentation not available in original swagger"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing aiCapabilities query parameter in the operation contract."
       @query("aiCapabilities")
       aiCapabilities?: string;
     }
@@ -288,12 +294,14 @@ interface Workspaces {
       /**
        * Endpoint type filter
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing endpointType query parameter in the operation contract."
       @query("endpointType")
       endpointType?: EndpointType;
 
       /**
        * Continuation token for pagination.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @query("$skip")
       $skip?: string;
     }

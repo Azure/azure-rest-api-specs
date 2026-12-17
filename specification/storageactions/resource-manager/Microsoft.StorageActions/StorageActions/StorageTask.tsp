@@ -116,6 +116,7 @@ interface StorageTasks {
       /**
        * Optional, specifies the maximum number of Storage Task Assignment Resource IDs to be included in the list response.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $maxpagesize query parameter in the operation contract."
       @query("$maxpagesize")
       $maxpagesize?: int32;
 
@@ -142,6 +143,7 @@ interface StorageTasks {
       /**
        * Optional, specifies the maximum number of Storage Task Assignment Resource IDs to be included in the list response.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $maxpagesize query parameter in the operation contract."
       @query("$maxpagesize")
       $maxpagesize?: int32;
     }

@@ -52,6 +52,7 @@ model RaiRegoListParameters {
   /**
    * The maximum number of reusable Rego artifacts to return. Defaults to 10.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
   @query("$top")
   @minValue(1)
   $top?: int32 = 10;

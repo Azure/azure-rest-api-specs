@@ -93,6 +93,7 @@ interface JoinRequests {
       /**
        * Include denied
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing includeDenied query parameter in the operation contract."
       @query("includeDenied")
       includeDenied?: boolean;
     },

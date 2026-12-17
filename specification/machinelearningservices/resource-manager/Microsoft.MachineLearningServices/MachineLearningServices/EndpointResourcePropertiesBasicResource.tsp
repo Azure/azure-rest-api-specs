@@ -18,30 +18,36 @@ alias EndpointResourceListParameters = {
   /**
    * Endpoint type filter
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing endpointType query parameter in the operation contract."
   @query("endpointType")
   endpointType?: EndpointType;
 
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "Documentation not available in original swagger"
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing includeOnlineEndpoints query parameter in the operation contract."
   @query("includeOnlineEndpoints")
   includeOnlineEndpoints?: boolean = false;
 
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "Documentation not available in original swagger"
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing includeServerlessEndpoints query parameter in the operation contract."
   @query("includeServerlessEndpoints")
   includeServerlessEndpoints?: boolean = false;
 
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "Documentation not available in original swagger"
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing includeConnections query parameter in the operation contract."
   @query("includeConnections")
   includeConnections?: boolean = false;
 
   /**
    * Continuation token for pagination.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
   @query("$skip")
   $skip?: string;
 
   /**
    * Whether the endpoint resource will be expand to include deployment information, e.g. $expand=deployments
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
   @query("$expand")
   $expand?: string;
 };

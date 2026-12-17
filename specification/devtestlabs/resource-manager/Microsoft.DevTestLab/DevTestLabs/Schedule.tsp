@@ -102,6 +102,7 @@ interface GlobalSchedules {
       /**
        * Specify the $expand query. Example: 'properties($select=status)'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: string;
 
@@ -114,12 +115,14 @@ interface GlobalSchedules {
       /**
        * The maximum number of resources to return from the operation. Example: '$top=10'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
 
       /**
        * The ordering expression for the results, using OData notation. Example: '$orderby=name desc'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
       @query("$orderby")
       $orderby?: string;
     },
@@ -136,6 +139,7 @@ interface GlobalSchedules {
       /**
        * Specify the $expand query. Example: 'properties($select=status)'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: string;
 
@@ -148,12 +152,14 @@ interface GlobalSchedules {
       /**
        * The maximum number of resources to return from the operation. Example: '$top=10'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
 
       /**
        * The ordering expression for the results, using OData notation. Example: '$orderby=name desc'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
       @query("$orderby")
       $orderby?: string;
     },
@@ -259,6 +265,7 @@ interface Schedules {
       /**
        * Specify the $expand query. Example: 'properties($select=status)'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: string;
 
@@ -271,12 +278,14 @@ interface Schedules {
       /**
        * The maximum number of resources to return from the operation. Example: '$top=10'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
 
       /**
        * The ordering expression for the results, using OData notation. Example: '$orderby=name desc'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
       @query("$orderby")
       $orderby?: string;
     },
@@ -378,6 +387,7 @@ interface ServiceFabricSchedules {
       /**
        * Specify the $expand query. Example: 'properties($select=status)'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: string;
 
@@ -390,12 +400,14 @@ interface ServiceFabricSchedules {
       /**
        * The maximum number of resources to return from the operation. Example: '$top=10'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
 
       /**
        * The ordering expression for the results, using OData notation. Example: '$orderby=name desc'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
       @query("$orderby")
       $orderby?: string;
     },
@@ -484,6 +496,7 @@ interface VirtualMachineSchedules {
       /**
        * Specify the $expand query. Example: 'properties($select=status)'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: string;
 
@@ -496,12 +509,14 @@ interface VirtualMachineSchedules {
       /**
        * The maximum number of resources to return from the operation. Example: '$top=10'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
 
       /**
        * The ordering expression for the results, using OData notation. Example: '$orderby=name desc'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
       @query("$orderby")
       $orderby?: string;
     },

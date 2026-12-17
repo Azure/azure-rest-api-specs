@@ -43,6 +43,7 @@ model IncludeExtendedLocationsParameter {
   /**
    * To Include Extended Locations information or not in the response.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing includeExtendedLocations query parameter in the operation contract."
   @query("includeExtendedLocations")
   includeExtendedLocations?: string;
 }

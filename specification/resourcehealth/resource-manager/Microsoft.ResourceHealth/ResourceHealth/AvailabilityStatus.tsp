@@ -77,6 +77,7 @@ interface AvailabilityStatuses {
     /**
      * Setting $expand=recommendedactions in url query expands the recommendedactions in the response.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
     @query("$expand")
     $expand?: string,
   ): availabilityStatusListResult | ErrorResponse;
@@ -106,6 +107,7 @@ interface AvailabilityStatuses {
     /**
      * Setting $expand=recommendedactions in url query expands the recommendedactions in the response.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
     @query("$expand")
     $expand?: string,
   ): availabilityStatusListResult | ErrorResponse;
@@ -133,6 +135,7 @@ interface AvailabilityStatuses {
     /**
      * Setting $expand=recommendedactions in url query expands the recommendedactions in the response.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
     @query("$expand")
     $expand?: string,
   ): availabilityStatusListResult | ErrorResponse;
@@ -195,6 +198,7 @@ interface ChildAvailabilityStatuses {
     /**
      * Setting $expand=recommendedactions in url query expands the recommendedactions in the response.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
     @query("$expand")
     $expand?: string,
   ): availabilityStatusListResult | ErrorResponse;

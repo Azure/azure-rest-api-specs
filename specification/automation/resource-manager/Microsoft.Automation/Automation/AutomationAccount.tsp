@@ -388,12 +388,14 @@ interface AutomationAccounts {
       /**
        * number of entries you skip before returning results
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @query("$skip")
       $skip?: string;
 
       /**
        * Maximum number of entries returned in the results collection
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: string;
     }
@@ -448,12 +450,14 @@ interface AutomationAccounts {
       /**
        * Number of entries you skip before returning results
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @query("$skip")
       $skip?: string;
 
       /**
        * Maximum number of entries returned in the results collection
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: string;
     }

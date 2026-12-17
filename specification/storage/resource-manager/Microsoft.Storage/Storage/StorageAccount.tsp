@@ -340,6 +340,7 @@ interface StorageAccounts {
       /**
        * Optional, specifies the maximum number of storage task assignment instances to be included in the list response.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $maxpagesize query parameter in the operation contract."
       @query("$maxpagesize")
       $maxpagesize?: int32;
 

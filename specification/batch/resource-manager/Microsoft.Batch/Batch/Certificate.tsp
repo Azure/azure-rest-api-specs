@@ -135,12 +135,14 @@ interface Certificates {
       /**
        * The maximum number of items to return in the response.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing maxresults query parameter in the operation contract."
       @query("maxresults")
       maxresults?: int32;
 
       /**
        * Comma separated list of properties that should be returned. e.g. "properties/provisioningState". Only top level properties under properties/ are valid for selection.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
       @query("$select")
       $select?: string;
 

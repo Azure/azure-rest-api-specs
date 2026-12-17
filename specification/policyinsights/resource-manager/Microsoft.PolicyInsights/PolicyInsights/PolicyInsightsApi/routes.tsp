@@ -45,6 +45,7 @@ interface RemediationsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listDeploymentsAtManagementGroup POST contract uses $top in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
     @query("$top")
     @minValue(0)
     Top?: int32,
@@ -125,6 +126,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForManagementGroup POST contract uses $top in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
     @query("$top")
     @minValue(0)
     Top?: int32,
@@ -134,6 +136,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForManagementGroup POST contract uses $orderby in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
     @query("$orderby")
     OrderBy?: string,
 
@@ -142,6 +145,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForManagementGroup POST contract uses $select in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
     @query("$select")
     Select?: string,
 
@@ -150,6 +154,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForManagementGroup POST contract uses $from in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $from query parameter in the operation contract."
     @query("$from")
     From?: utcDateTime,
 
@@ -158,6 +163,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForManagementGroup POST contract uses $to in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $to query parameter in the operation contract."
     @query("$to")
     To?: utcDateTime,
 
@@ -174,6 +180,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForManagementGroup POST contract uses $apply in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $apply query parameter in the operation contract."
     @query("$apply")
     Apply?: string,
 
@@ -182,6 +189,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForManagementGroup POST contract uses $skiptoken in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
     @query("$skiptoken")
     SkipToken?: string,
   ): PolicyEventsQueryResults | QueryFailure;
@@ -209,6 +217,7 @@ interface PolicyEventsOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscription POST contract uses $top in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       @minValue(0)
       Top?: int32;
@@ -218,6 +227,7 @@ interface PolicyEventsOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscription POST contract uses $orderby in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
       @query("$orderby")
       OrderBy?: string;
 
@@ -226,6 +236,7 @@ interface PolicyEventsOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscription POST contract uses $select in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
       @query("$select")
       Select?: string;
 
@@ -234,6 +245,7 @@ interface PolicyEventsOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscription POST contract uses $from in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $from query parameter in the operation contract."
       @query("$from")
       From?: utcDateTime;
 
@@ -242,6 +254,7 @@ interface PolicyEventsOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscription POST contract uses $to in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $to query parameter in the operation contract."
       @query("$to")
       To?: utcDateTime;
 
@@ -258,6 +271,7 @@ interface PolicyEventsOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscription POST contract uses $apply in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $apply query parameter in the operation contract."
       @query("$apply")
       Apply?: string;
 
@@ -266,6 +280,7 @@ interface PolicyEventsOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscription POST contract uses $skiptoken in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
       @query("$skiptoken")
       SkipToken?: string;
     }
@@ -294,6 +309,7 @@ interface PolicyEventsOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroup POST contract uses $top in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       @minValue(0)
       Top?: int32;
@@ -303,6 +319,7 @@ interface PolicyEventsOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroup POST contract uses $orderby in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
       @query("$orderby")
       OrderBy?: string;
 
@@ -311,6 +328,7 @@ interface PolicyEventsOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroup POST contract uses $select in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
       @query("$select")
       Select?: string;
 
@@ -319,6 +337,7 @@ interface PolicyEventsOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroup POST contract uses $from in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $from query parameter in the operation contract."
       @query("$from")
       From?: utcDateTime;
 
@@ -327,6 +346,7 @@ interface PolicyEventsOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroup POST contract uses $to in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $to query parameter in the operation contract."
       @query("$to")
       To?: utcDateTime;
 
@@ -343,6 +363,7 @@ interface PolicyEventsOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroup POST contract uses $apply in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $apply query parameter in the operation contract."
       @query("$apply")
       Apply?: string;
 
@@ -351,6 +372,7 @@ interface PolicyEventsOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroup POST contract uses $skiptoken in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
       @query("$skiptoken")
       SkipToken?: string;
     }
@@ -382,6 +404,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResource POST contract uses $top in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
     @query("$top")
     @minValue(0)
     Top?: int32,
@@ -391,6 +414,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResource POST contract uses $orderby in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
     @query("$orderby")
     OrderBy?: string,
 
@@ -399,6 +423,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResource POST contract uses $select in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
     @query("$select")
     Select?: string,
 
@@ -407,6 +432,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResource POST contract uses $from in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $from query parameter in the operation contract."
     @query("$from")
     From?: utcDateTime,
 
@@ -415,6 +441,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResource POST contract uses $to in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $to query parameter in the operation contract."
     @query("$to")
     To?: utcDateTime,
 
@@ -431,6 +458,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResource POST contract uses $apply in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $apply query parameter in the operation contract."
     @query("$apply")
     Apply?: string,
 
@@ -439,6 +467,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResource POST contract uses $expand in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
     @query("$expand")
     Expand?: string,
 
@@ -447,6 +476,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResource POST contract uses $skiptoken in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
     @query("$skiptoken")
     SkipToken?: string,
   ): PolicyEventsQueryResults | QueryFailure;
@@ -484,6 +514,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicySetDefinition POST contract uses $top in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
     @query("$top")
     @minValue(0)
     Top?: int32,
@@ -493,6 +524,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicySetDefinition POST contract uses $orderby in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
     @query("$orderby")
     OrderBy?: string,
 
@@ -501,6 +533,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicySetDefinition POST contract uses $select in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
     @query("$select")
     Select?: string,
 
@@ -509,6 +542,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicySetDefinition POST contract uses $from in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $from query parameter in the operation contract."
     @query("$from")
     From?: utcDateTime,
 
@@ -517,6 +551,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicySetDefinition POST contract uses $to in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $to query parameter in the operation contract."
     @query("$to")
     To?: utcDateTime,
 
@@ -533,6 +568,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicySetDefinition POST contract uses $apply in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $apply query parameter in the operation contract."
     @query("$apply")
     Apply?: string,
 
@@ -541,6 +577,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicySetDefinition POST contract uses $skiptoken in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
     @query("$skiptoken")
     SkipToken?: string,
   ): PolicyEventsQueryResults | QueryFailure;
@@ -578,6 +615,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicyDefinition POST contract uses $top in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
     @query("$top")
     @minValue(0)
     Top?: int32,
@@ -587,6 +625,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicyDefinition POST contract uses $orderby in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
     @query("$orderby")
     OrderBy?: string,
 
@@ -595,6 +634,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicyDefinition POST contract uses $select in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
     @query("$select")
     Select?: string,
 
@@ -603,6 +643,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicyDefinition POST contract uses $from in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $from query parameter in the operation contract."
     @query("$from")
     From?: utcDateTime,
 
@@ -611,6 +652,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicyDefinition POST contract uses $to in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $to query parameter in the operation contract."
     @query("$to")
     To?: utcDateTime,
 
@@ -627,6 +669,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicyDefinition POST contract uses $apply in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $apply query parameter in the operation contract."
     @query("$apply")
     Apply?: string,
 
@@ -635,6 +678,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicyDefinition POST contract uses $skiptoken in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
     @query("$skiptoken")
     SkipToken?: string,
   ): PolicyEventsQueryResults | QueryFailure;
@@ -672,6 +716,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscriptionLevelPolicyAssignment POST contract uses $top in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
     @query("$top")
     @minValue(0)
     Top?: int32,
@@ -681,6 +726,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscriptionLevelPolicyAssignment POST contract uses $orderby in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
     @query("$orderby")
     OrderBy?: string,
 
@@ -689,6 +735,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscriptionLevelPolicyAssignment POST contract uses $select in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
     @query("$select")
     Select?: string,
 
@@ -697,6 +744,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscriptionLevelPolicyAssignment POST contract uses $from in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $from query parameter in the operation contract."
     @query("$from")
     From?: utcDateTime,
 
@@ -705,6 +753,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscriptionLevelPolicyAssignment POST contract uses $to in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $to query parameter in the operation contract."
     @query("$to")
     To?: utcDateTime,
 
@@ -721,6 +770,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscriptionLevelPolicyAssignment POST contract uses $apply in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $apply query parameter in the operation contract."
     @query("$apply")
     Apply?: string,
 
@@ -729,6 +779,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscriptionLevelPolicyAssignment POST contract uses $skiptoken in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
     @query("$skiptoken")
     SkipToken?: string,
   ): PolicyEventsQueryResults | QueryFailure;
@@ -773,6 +824,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroupLevelPolicyAssignment POST contract uses $top in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
     @query("$top")
     @minValue(0)
     Top?: int32,
@@ -782,6 +834,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroupLevelPolicyAssignment POST contract uses $orderby in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
     @query("$orderby")
     OrderBy?: string,
 
@@ -790,6 +843,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroupLevelPolicyAssignment POST contract uses $select in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
     @query("$select")
     Select?: string,
 
@@ -798,6 +852,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroupLevelPolicyAssignment POST contract uses $from in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $from query parameter in the operation contract."
     @query("$from")
     From?: utcDateTime,
 
@@ -806,6 +861,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroupLevelPolicyAssignment POST contract uses $to in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $to query parameter in the operation contract."
     @query("$to")
     To?: utcDateTime,
 
@@ -822,6 +878,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroupLevelPolicyAssignment POST contract uses $apply in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $apply query parameter in the operation contract."
     @query("$apply")
     Apply?: string,
 
@@ -830,6 +887,7 @@ interface PolicyEventsOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroupLevelPolicyAssignment POST contract uses $skiptoken in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
     @query("$skiptoken")
     SkipToken?: string,
   ): PolicyEventsQueryResults | QueryFailure;
@@ -894,6 +952,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForManagementGroup POST contract uses $top in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
     @query("$top")
     @minValue(0)
     Top?: int32,
@@ -903,6 +962,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForManagementGroup POST contract uses $orderby in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
     @query("$orderby")
     OrderBy?: string,
 
@@ -911,6 +971,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForManagementGroup POST contract uses $select in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
     @query("$select")
     Select?: string,
 
@@ -919,6 +980,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForManagementGroup POST contract uses $from in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $from query parameter in the operation contract."
     @query("$from")
     From?: utcDateTime,
 
@@ -927,6 +989,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForManagementGroup POST contract uses $to in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $to query parameter in the operation contract."
     @query("$to")
     To?: utcDateTime,
 
@@ -943,6 +1006,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForManagementGroup POST contract uses $apply in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $apply query parameter in the operation contract."
     @query("$apply")
     Apply?: string,
 
@@ -951,6 +1015,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForManagementGroup POST contract uses $skiptoken in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
     @query("$skiptoken")
     SkipToken?: string,
   ): PolicyStatesQueryResults | QueryFailure;
@@ -1038,6 +1103,7 @@ interface PolicyStatesOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscription POST contract uses $top in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       @minValue(0)
       Top?: int32;
@@ -1047,6 +1113,7 @@ interface PolicyStatesOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscription POST contract uses $orderby in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
       @query("$orderby")
       OrderBy?: string;
 
@@ -1055,6 +1122,7 @@ interface PolicyStatesOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscription POST contract uses $select in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
       @query("$select")
       Select?: string;
 
@@ -1063,6 +1131,7 @@ interface PolicyStatesOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscription POST contract uses $from in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $from query parameter in the operation contract."
       @query("$from")
       From?: utcDateTime;
 
@@ -1071,6 +1140,7 @@ interface PolicyStatesOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscription POST contract uses $to in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $to query parameter in the operation contract."
       @query("$to")
       To?: utcDateTime;
 
@@ -1087,6 +1157,7 @@ interface PolicyStatesOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscription POST contract uses $apply in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $apply query parameter in the operation contract."
       @query("$apply")
       Apply?: string;
 
@@ -1095,6 +1166,7 @@ interface PolicyStatesOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscription POST contract uses $skiptoken in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
       @query("$skiptoken")
       SkipToken?: string;
     }
@@ -1175,6 +1247,7 @@ interface PolicyStatesOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroup POST contract uses $top in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       @minValue(0)
       Top?: int32;
@@ -1184,6 +1257,7 @@ interface PolicyStatesOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroup POST contract uses $orderby in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
       @query("$orderby")
       OrderBy?: string;
 
@@ -1192,6 +1266,7 @@ interface PolicyStatesOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroup POST contract uses $select in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
       @query("$select")
       Select?: string;
 
@@ -1200,6 +1275,7 @@ interface PolicyStatesOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroup POST contract uses $from in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $from query parameter in the operation contract."
       @query("$from")
       From?: utcDateTime;
 
@@ -1208,6 +1284,7 @@ interface PolicyStatesOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroup POST contract uses $to in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $to query parameter in the operation contract."
       @query("$to")
       To?: utcDateTime;
 
@@ -1224,6 +1301,7 @@ interface PolicyStatesOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroup POST contract uses $apply in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $apply query parameter in the operation contract."
       @query("$apply")
       Apply?: string;
 
@@ -1232,6 +1310,7 @@ interface PolicyStatesOperationGroup {
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroup POST contract uses $skiptoken in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
       @query("$skiptoken")
       SkipToken?: string;
     }
@@ -1315,6 +1394,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResource POST contract uses $top in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
     @query("$top")
     @minValue(0)
     Top?: int32,
@@ -1324,6 +1404,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResource POST contract uses $orderby in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
     @query("$orderby")
     OrderBy?: string,
 
@@ -1332,6 +1413,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResource POST contract uses $select in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
     @query("$select")
     Select?: string,
 
@@ -1340,6 +1422,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResource POST contract uses $from in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $from query parameter in the operation contract."
     @query("$from")
     From?: utcDateTime,
 
@@ -1348,6 +1431,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResource POST contract uses $to in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $to query parameter in the operation contract."
     @query("$to")
     To?: utcDateTime,
 
@@ -1364,6 +1448,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResource POST contract uses $apply in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $apply query parameter in the operation contract."
     @query("$apply")
     Apply?: string,
 
@@ -1372,6 +1457,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResource POST contract uses $expand in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
     @query("$expand")
     Expand?: string,
 
@@ -1380,6 +1466,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResource POST contract uses $skiptoken in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
     @query("$skiptoken")
     SkipToken?: string,
   ): PolicyStatesQueryResults | QueryFailure;
@@ -1531,6 +1618,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicySetDefinition POST contract uses $top in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
     @query("$top")
     @minValue(0)
     Top?: int32,
@@ -1540,6 +1628,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicySetDefinition POST contract uses $orderby in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
     @query("$orderby")
     OrderBy?: string,
 
@@ -1548,6 +1637,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicySetDefinition POST contract uses $select in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
     @query("$select")
     Select?: string,
 
@@ -1556,6 +1646,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicySetDefinition POST contract uses $from in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $from query parameter in the operation contract."
     @query("$from")
     From?: utcDateTime,
 
@@ -1564,6 +1655,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicySetDefinition POST contract uses $to in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $to query parameter in the operation contract."
     @query("$to")
     To?: utcDateTime,
 
@@ -1580,6 +1672,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicySetDefinition POST contract uses $apply in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $apply query parameter in the operation contract."
     @query("$apply")
     Apply?: string,
 
@@ -1588,6 +1681,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicySetDefinition POST contract uses $skiptoken in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
     @query("$skiptoken")
     SkipToken?: string,
   ): PolicyStatesQueryResults | QueryFailure;
@@ -1688,6 +1782,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicyDefinition POST contract uses $top in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
     @query("$top")
     @minValue(0)
     Top?: int32,
@@ -1697,6 +1792,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicyDefinition POST contract uses $orderby in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
     @query("$orderby")
     OrderBy?: string,
 
@@ -1705,6 +1801,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicyDefinition POST contract uses $select in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
     @query("$select")
     Select?: string,
 
@@ -1713,6 +1810,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicyDefinition POST contract uses $from in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $from query parameter in the operation contract."
     @query("$from")
     From?: utcDateTime,
 
@@ -1721,6 +1819,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicyDefinition POST contract uses $to in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $to query parameter in the operation contract."
     @query("$to")
     To?: utcDateTime,
 
@@ -1737,6 +1836,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicyDefinition POST contract uses $apply in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $apply query parameter in the operation contract."
     @query("$apply")
     Apply?: string,
 
@@ -1745,6 +1845,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForPolicyDefinition POST contract uses $skiptoken in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
     @query("$skiptoken")
     SkipToken?: string,
   ): PolicyStatesQueryResults | QueryFailure;
@@ -1845,6 +1946,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscriptionLevelPolicyAssignment POST contract uses $top in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
     @query("$top")
     @minValue(0)
     Top?: int32,
@@ -1854,6 +1956,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscriptionLevelPolicyAssignment POST contract uses $orderby in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
     @query("$orderby")
     OrderBy?: string,
 
@@ -1862,6 +1965,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscriptionLevelPolicyAssignment POST contract uses $select in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
     @query("$select")
     Select?: string,
 
@@ -1870,6 +1974,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscriptionLevelPolicyAssignment POST contract uses $from in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $from query parameter in the operation contract."
     @query("$from")
     From?: utcDateTime,
 
@@ -1878,6 +1983,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscriptionLevelPolicyAssignment POST contract uses $to in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $to query parameter in the operation contract."
     @query("$to")
     To?: utcDateTime,
 
@@ -1894,6 +2000,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscriptionLevelPolicyAssignment POST contract uses $apply in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $apply query parameter in the operation contract."
     @query("$apply")
     Apply?: string,
 
@@ -1902,6 +2009,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForSubscriptionLevelPolicyAssignment POST contract uses $skiptoken in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
     @query("$skiptoken")
     SkipToken?: string,
   ): PolicyStatesQueryResults | QueryFailure;
@@ -2009,6 +2117,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroupLevelPolicyAssignment POST contract uses $top in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
     @query("$top")
     @minValue(0)
     Top?: int32,
@@ -2018,6 +2127,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroupLevelPolicyAssignment POST contract uses $orderby in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
     @query("$orderby")
     OrderBy?: string,
 
@@ -2026,6 +2136,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroupLevelPolicyAssignment POST contract uses $select in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $select query parameter in the operation contract."
     @query("$select")
     Select?: string,
 
@@ -2034,6 +2145,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroupLevelPolicyAssignment POST contract uses $from in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $from query parameter in the operation contract."
     @query("$from")
     From?: utcDateTime,
 
@@ -2042,6 +2154,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroupLevelPolicyAssignment POST contract uses $to in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $to query parameter in the operation contract."
     @query("$to")
     To?: utcDateTime,
 
@@ -2058,6 +2171,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroupLevelPolicyAssignment POST contract uses $apply in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $apply query parameter in the operation contract."
     @query("$apply")
     Apply?: string,
 
@@ -2066,6 +2180,7 @@ interface PolicyStatesOperationGroup {
      */
     #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listQueryResultsForResourceGroupLevelPolicyAssignment POST contract uses $skiptoken in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
     @query("$skiptoken")
     SkipToken?: string,
   ): PolicyStatesQueryResults | QueryFailure;
@@ -2157,6 +2272,7 @@ interface PolicyMetadataNonResourceOperationGroup {
        * Maximum number of records to return.
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       @minValue(0)
       Top?: int32;

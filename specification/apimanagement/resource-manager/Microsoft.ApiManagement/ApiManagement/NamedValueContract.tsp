@@ -179,6 +179,7 @@ interface NamedValueContracts {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -186,6 +187,7 @@ interface NamedValueContracts {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -193,6 +195,7 @@ interface NamedValueContracts {
       /**
        * When set to true, the response contains only named value entities which failed refresh.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing isKeyVaultRefreshFailed query parameter in the operation contract."
       @query("isKeyVaultRefreshFailed")
       isKeyVaultRefreshFailed?: boolean;
     },
@@ -393,6 +396,7 @@ interface WorkspaceNamedValue {
       /**
        * Number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @minValue(1)
       @query("$top")
       $top?: int32;
@@ -400,6 +404,7 @@ interface WorkspaceNamedValue {
       /**
        * Number of records to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @minValue(0)
       @query("$skip")
       $skip?: int32;
@@ -407,6 +412,7 @@ interface WorkspaceNamedValue {
       /**
        * Query parameter to fetch named value entities based on refresh status.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing isKeyVaultRefreshFailed query parameter in the operation contract."
       @query("isKeyVaultRefreshFailed")
       isKeyVaultRefreshFailed?: KeyVaultRefreshState;
     },

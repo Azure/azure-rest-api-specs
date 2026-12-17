@@ -686,6 +686,7 @@ model NeuroShieldPaginationParameters {
   /**
    * The maximum number of items to return.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
   @added(Versions.v2026_10_01_preview)
   @query("$top")
   @minValue(1)
@@ -695,6 +696,7 @@ model NeuroShieldPaginationParameters {
   /**
    * The continuation token used to retrieve the next page.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skipToken query parameter in the operation contract."
   @query("$skipToken")
   skipToken?: string;
 }
@@ -707,6 +709,7 @@ model NeuroShieldSummaryListParameters {
   /**
    * The maximum number of items to return.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
   @query("$top")
   @minValue(1)
   @maxValue(50)

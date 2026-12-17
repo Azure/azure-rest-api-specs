@@ -19,18 +19,21 @@ alias WorkspaceConnectionListParameters = {
   /**
    * Target of the workspace connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing target query parameter in the operation contract."
   @query("target")
   target?: string;
 
   /**
    * Category of the workspace connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing category query parameter in the operation contract."
   @query("category")
   category?: string;
 
   /**
    * query parameter that indicates if get connection call should return both connections and datastores
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing includeAll query parameter in the operation contract."
   @query("includeAll")
   includeAll?: boolean = false;
 };

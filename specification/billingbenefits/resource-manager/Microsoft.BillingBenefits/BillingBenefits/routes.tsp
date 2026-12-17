@@ -35,30 +35,35 @@ interface SavingsPlanOperationGroup {
       /**
        * May be used to sort order by reservation properties.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderby query parameter in the operation contract."
       @query("$orderby")
       $orderby?: string;
 
       /**
        * To indicate whether to refresh the roll up counts of the savings plans group by provisioning states
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing refreshSummary query parameter in the operation contract."
       @query("refreshSummary")
       refreshSummary?: string;
 
       /**
        * The number of savings plans to skip from the list before returning results
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
       @query("$skiptoken")
       $skiptoken?: float32;
 
       /**
        * The selected provisioning state
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing selectedState query parameter in the operation contract."
       @query("selectedState")
       selectedState?: string;
 
       /**
        * To number of savings plans to return
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing take query parameter in the operation contract."
       @query("take")
       take?: float32;
     }

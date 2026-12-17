@@ -138,6 +138,7 @@ interface VirtualNetworkLinks {
       /**
        * The maximum number of virtual network links to return. If not specified, returns up to 100 virtual network links.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
     },

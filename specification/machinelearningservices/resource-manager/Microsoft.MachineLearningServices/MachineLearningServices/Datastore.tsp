@@ -40,42 +40,49 @@ alias DatastoresListParameters = {
   /**
    * Continuation token for pagination.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
   @query("$skip")
   $skip?: string;
 
   /**
    * Maximum number of results to return.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing count query parameter in the operation contract."
   @query("count")
   count?: int32 = 30;
 
   /**
    * Filter down to the workspace default datastore.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing isDefault query parameter in the operation contract."
   @query("isDefault")
   isDefault?: boolean;
 
   /**
    * Names of datastores to return.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing names query parameter in the operation contract."
   @query("names")
   names?: string[];
 
   /**
    * Text to search for in the datastore names.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing searchText query parameter in the operation contract."
   @query("searchText")
   searchText?: string;
 
   /**
    * Order by property (createdtime | modifiedtime | name).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing orderBy query parameter in the operation contract."
   @query("orderBy")
   orderBy?: string;
 
   /**
    * Order by property in ascending order.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing orderByAsc query parameter in the operation contract."
   @query("orderByAsc")
   orderByAsc?: boolean = false;
 };

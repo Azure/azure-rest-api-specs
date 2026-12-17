@@ -38,6 +38,7 @@ model ManagedTrafficConfigExpandParameter {
   /**
    * Set to `endpoints` to return the endpoint collection without projection, including both weight and priority for every endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
   @query("$expand")
   $expand?: string;
 }

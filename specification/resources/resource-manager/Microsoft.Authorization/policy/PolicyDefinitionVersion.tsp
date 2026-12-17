@@ -152,6 +152,7 @@ interface PolicyDefinitionVersions {
       /**
        * Maximum number of records to return. When the $top filter is not provided, it will return 500 records.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @maxValue(1000)
       @minValue(1)
       @query("$top")
@@ -173,6 +174,7 @@ interface PolicyDefinitionVersions {
       /**
        * Maximum number of records to return. When the $top filter is not provided, it will return 500 records.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @maxValue(1000)
       @minValue(1)
       @query("$top")
@@ -204,6 +206,7 @@ interface PolicyDefinitionVersions {
       /**
        * Maximum number of records to return. When the $top filter is not provided, it will return 500 records.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @maxValue(1000)
       @minValue(1)
       @query("$top")

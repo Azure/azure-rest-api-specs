@@ -85,30 +85,35 @@ alias ReachabilityAnalysisRunsListParameters = {
   /**
    * Optional skip token.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing skipToken query parameter in the operation contract."
   @query("skipToken")
   skipToken?: string;
 
   /**
    * Optional num entries to skip.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing skip query parameter in the operation contract."
   @query("skip")
   skip?: int32 = 0;
 
   /**
    * Optional num entries to show.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing top query parameter in the operation contract."
   @query("top")
   top?: int32 = 50;
 
   /**
    * Optional key by which to sort.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing sortKey query parameter in the operation contract."
   @query("sortKey")
   sortKey?: string;
 
   /**
    * Optional sort value for pagination.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing sortValue query parameter in the operation contract."
   @query("sortValue")
   sortValue?: string;
 };

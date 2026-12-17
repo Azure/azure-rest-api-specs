@@ -83,18 +83,21 @@ interface DscNodeConfigurations {
       /**
        * The number of rows to skip.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @query("$skip")
       $skip?: int32;
 
       /**
        * The number of rows to take.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
 
       /**
        * Return total rows.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $inlinecount query parameter in the operation contract."
       @query("$inlinecount")
       $inlinecount?: string;
     },

@@ -82,6 +82,7 @@ interface FileServices {
       /**
        * Optional. Specified maximum number of shares that can be included in the list.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $maxpagesize query parameter in the operation contract."
       @query("$maxpagesize")
       $maxpagesize?: string;
 
@@ -94,6 +95,7 @@ interface FileServices {
       /**
        * Optional, used to expand the properties within share's properties. Valid values are: deleted, snapshots. Should be passed as a string with delimiter ','
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: string;
     },

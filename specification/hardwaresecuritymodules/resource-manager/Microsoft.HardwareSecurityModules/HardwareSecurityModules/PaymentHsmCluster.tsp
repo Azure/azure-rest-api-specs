@@ -68,6 +68,7 @@ interface PaymentHsmClusters {
       /**
        * The page-continuation token to use with a paged version of this API
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
       @query("$skiptoken")
       $skiptoken?: string;
     }
@@ -82,6 +83,7 @@ interface PaymentHsmClusters {
       /**
        * The page-continuation token to use with a paged version of this API
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skiptoken query parameter in the operation contract."
       @query("$skiptoken")
       $skiptoken?: string;
     }

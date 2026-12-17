@@ -117,6 +117,7 @@ interface Exports {
       /**
        * May be used to expand the properties within an export. Currently only 'runHistory' is supported and will return information for the last run of each export.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $expand query parameter in the operation contract."
       @query("$expand")
       $expand?: string;
     },

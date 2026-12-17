@@ -186,6 +186,7 @@ interface AgentPools {
       /**
        * If true, only return operations that are currently active (not terminal).
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing activeOnly query parameter in the operation contract."
       @query
       activeOnly?: boolean;
     }

@@ -193,6 +193,7 @@ interface AppServicePlans {
        * Specify <code>true</code> to return all App Service plan properties. The default is <code>false</code>, which returns a subset of the properties.
        *  Retrieval of all properties may increase the API latency.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing detailed query parameter in the operation contract."
       @query("detailed")
       detailed?: boolean;
     },
@@ -294,6 +295,7 @@ interface AppServicePlans {
       /**
        * Skip to a web app in the list of webapps associated with app service plan. If specified, the resulting list will contain web apps starting from (including) the skipToken. Otherwise, the resulting list contains web apps from the start of the list
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skipToken query parameter in the operation contract."
       @query("$skipToken")
       $skipToken?: string;
 
@@ -306,6 +308,7 @@ interface AppServicePlans {
       /**
        * List page size. If specified, results are paged.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: string;
     },

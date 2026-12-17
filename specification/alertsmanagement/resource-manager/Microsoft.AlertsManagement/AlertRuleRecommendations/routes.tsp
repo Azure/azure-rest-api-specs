@@ -40,6 +40,7 @@ interface AlertRuleRecommendationsOperationGroup {
       /**
        * The recommendations target type.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing targetType query parameter in the operation contract."
       @query("targetType")
       targetType: string;
     }

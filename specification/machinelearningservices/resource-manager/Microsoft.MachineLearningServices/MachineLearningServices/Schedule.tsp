@@ -31,12 +31,14 @@ alias SchedulesListParameters = {
   /**
    * Continuation token for pagination.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
   @query("$skip")
   $skip?: string;
 
   /**
    * Status filter for schedule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing listViewType query parameter in the operation contract."
   @query("listViewType")
   listViewType?: ScheduleListViewType = ScheduleListViewType.EnabledOnly;
 };

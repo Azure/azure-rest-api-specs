@@ -336,6 +336,7 @@ interface TuningOptionsOperationGroup {
       /**
        * Recommendations list filter. Retrieves recommendations based on type.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing recommendationType query parameter in the operation contract."
       @query("recommendationType")
       recommendationType?: RecommendationTypeParameterEnum;
     }

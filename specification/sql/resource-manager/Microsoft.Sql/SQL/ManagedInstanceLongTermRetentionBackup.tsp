@@ -199,12 +199,14 @@ interface ManagedInstanceLongTermRetentionBackups {
       /**
        * Whether or not to only get the latest backup for each database.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing onlyLatestPerDatabase query parameter in the operation contract."
       @query("onlyLatestPerDatabase")
       onlyLatestPerDatabase?: boolean;
 
       /**
        * Whether to query against just live databases, just deleted databases, or all databases.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing databaseState query parameter in the operation contract."
       @query("databaseState")
       databaseState?: DatabaseState;
     }
@@ -369,12 +371,14 @@ interface LongTermRetentionManagedInstanceBackups {
       /**
        * Whether or not to only get the latest backup for each database.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing onlyLatestPerDatabase query parameter in the operation contract."
       @query("onlyLatestPerDatabase")
       onlyLatestPerDatabase?: boolean;
 
       /**
        * Whether to query against just live databases, just deleted databases, or all databases.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing databaseState query parameter in the operation contract."
       @query("databaseState")
       databaseState?: DatabaseState;
     }

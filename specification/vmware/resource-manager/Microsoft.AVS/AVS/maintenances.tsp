@@ -12,18 +12,22 @@ interface Maintenances {
   list is ArmResourceListByParent<
     Maintenance,
     Parameters = {
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing stateName query parameter in the operation contract."
       @query
       @doc("Filter maintenances based on state")
       stateName?: MaintenanceStateName;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing status query parameter in the operation contract."
       @query
       @doc("Filter active or inactive maintenances")
       status?: MaintenanceStatusFilter;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing from query parameter in the operation contract."
       @query
       @doc("date from which result should be returned. ie. scheduledStartTime >= from")
       from?: utcDateTime;
 
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing to query parameter in the operation contract."
       @query
       @doc("date till which result should be returned. i.e. scheduledStartTime <= to")
       to?: utcDateTime;

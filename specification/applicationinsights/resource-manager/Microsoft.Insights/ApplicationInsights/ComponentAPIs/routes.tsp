@@ -36,12 +36,14 @@ interface AnnotationsOperationGroup {
     /**
      * The start time to query from for annotations, cannot be older than 90 days from current date.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing start query parameter in the operation contract."
     @query("start")
     start: string,
 
     /**
      * The end time to query for annotations.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing end query parameter in the operation contract."
     @query("end")
     end: string,
   ): ArmResponse<AnnotationsListResult> | AnnotationError;

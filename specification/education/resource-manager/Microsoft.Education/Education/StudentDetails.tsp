@@ -110,6 +110,7 @@ interface Students {
       /**
        * May be used to show deleted items.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing includeDeleted query parameter in the operation contract."
       @query("includeDeleted")
       includeDeleted?: boolean;
     },

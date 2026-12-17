@@ -191,6 +191,7 @@ model LogCollectionHistoryParameters {
    * The downstream log collection service requires a history start time and supports no other filter criteria,
    * so this is a typed parameter rather than an OData $filter expression.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing logRangeStartTime query parameter in the operation contract."
   @query
   logRangeStartTime: utcDateTime;
 }

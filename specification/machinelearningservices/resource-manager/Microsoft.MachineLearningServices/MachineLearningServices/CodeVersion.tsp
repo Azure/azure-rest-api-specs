@@ -116,18 +116,21 @@ interface CodeVersions {
       /**
        * Ordering of list.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderBy query parameter in the operation contract."
       @query("$orderBy")
       $orderBy?: string;
 
       /**
        * Maximum number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
 
       /**
        * Continuation token for pagination.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @query("$skip")
       $skip?: string;
     },
@@ -208,30 +211,35 @@ interface CodeVersionOperationGroup {
       /**
        * Ordering of list.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $orderBy query parameter in the operation contract."
       @query("$orderBy")
       $orderBy?: string;
 
       /**
        * Maximum number of records to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
 
       /**
        * Continuation token for pagination.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @query("$skip")
       $skip?: string;
 
       /**
        * If specified, return CodeVersion assets with specified content hash value, regardless of name
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing hash query parameter in the operation contract."
       @query("hash")
       hash?: string;
 
       /**
        * Hash algorithm version when listing by hash
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing hashVersion query parameter in the operation contract."
       @query("hashVersion")
       hashVersion?: string;
     },

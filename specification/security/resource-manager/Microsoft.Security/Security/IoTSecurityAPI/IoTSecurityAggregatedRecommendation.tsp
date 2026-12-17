@@ -59,6 +59,7 @@ interface IoTSecurityAggregatedRecommendations {
       /**
        * Number of results to retrieve.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
     },

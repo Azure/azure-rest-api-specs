@@ -203,6 +203,7 @@ interface FetchSecondaryRecoveryPointsOperationGroup {
      * skipToken Filter.
      */
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing list POST contract uses $skipToken in the query; preserve wire compatibility."
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skipToken query parameter in the operation contract."
     @query("$skipToken")
     $skipToken?: string,
 

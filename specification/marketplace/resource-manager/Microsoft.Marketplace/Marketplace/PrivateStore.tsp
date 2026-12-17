@@ -72,6 +72,7 @@ interface PrivateStores {
        * Determines if to use cache or DB for serving this request
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing use-cache query parameter in the operation contract."
       @query("use-cache")
       `use-cache`?: string;
     },

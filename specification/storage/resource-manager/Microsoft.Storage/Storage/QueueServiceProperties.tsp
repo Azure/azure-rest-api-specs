@@ -74,6 +74,7 @@ interface QueueServices {
       /**
        * Optional, a maximum number of queues that should be included in a list queue response
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $maxpagesize query parameter in the operation contract."
       @query("$maxpagesize")
       $maxpagesize?: string;
 

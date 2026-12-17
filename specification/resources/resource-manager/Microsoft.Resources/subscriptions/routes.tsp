@@ -30,6 +30,7 @@ interface Subscriptions {
     /**
      * Whether to include extended locations.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing includeExtendedLocations query parameter in the operation contract."
     @query("includeExtendedLocations")
     includeExtendedLocations?: boolean,
   ): ArmResponse<LocationListResult> | CloudError;

@@ -87,18 +87,21 @@ interface RestorableDatabaseAccountGetResults {
       /**
        * The resource ID of the SQL database.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing restorableSqlDatabaseRid query parameter in the operation contract."
       @query("restorableSqlDatabaseRid")
       restorableSqlDatabaseRid?: string;
 
       /**
        * Restorable Sql containers event feed start time.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing startTime query parameter in the operation contract."
       @query("startTime")
       startTime?: string;
 
       /**
        * Restorable Sql containers event feed end time.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing endTime query parameter in the operation contract."
       @query("endTime")
       endTime?: string;
     },
@@ -199,18 +202,21 @@ interface RestorableDatabaseAccountGetResults {
       /**
        * The resource ID of the Gremlin database.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing restorableGremlinDatabaseRid query parameter in the operation contract."
       @query("restorableGremlinDatabaseRid")
       restorableGremlinDatabaseRid?: string;
 
       /**
        * Restorable Gremlin graphs event feed start time.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing startTime query parameter in the operation contract."
       @query("startTime")
       startTime?: string;
 
       /**
        * Restorable Gremlin graphs event feed end time.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing endTime query parameter in the operation contract."
       @query("endTime")
       endTime?: string;
     },
@@ -249,12 +255,14 @@ interface RestorableDatabaseAccountGetResults {
       /**
        * Restorable Tables event feed start time.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing startTime query parameter in the operation contract."
       @query("startTime")
       startTime?: string;
 
       /**
        * Restorable Tables event feed end time.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing endTime query parameter in the operation contract."
       @query("endTime")
       endTime?: string;
     },
@@ -282,18 +290,21 @@ alias RestorableMongodbCollectionsListParameters = {
   /**
    * The resource ID of the MongoDB database.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing restorableMongodbDatabaseRid query parameter in the operation contract."
   @query("restorableMongodbDatabaseRid")
   restorableMongodbDatabaseRid?: string;
 
   /**
    * Restorable MongoDB collections event feed start time.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing startTime query parameter in the operation contract."
   @query("startTime")
   startTime?: string;
 
   /**
    * Restorable MongoDB collections event feed end time.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing endTime query parameter in the operation contract."
   @query("endTime")
   endTime?: string;
 };
@@ -302,12 +313,14 @@ alias RestorableMongodbResourcesListParameters = {
   /**
    * The location where the restorable resources are located.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing restoreLocation query parameter in the operation contract."
   @query("restoreLocation")
   restoreLocation?: string;
 
   /**
    * The timestamp when the restorable resources existed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing restoreTimestampInUtc query parameter in the operation contract."
   @query("restoreTimestampInUtc")
   restoreTimestampInUtc?: string;
 };
@@ -316,12 +329,14 @@ alias RestorableSqlResourcesListParameters = {
   /**
    * The location where the restorable resources are located.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing restoreLocation query parameter in the operation contract."
   @query("restoreLocation")
   restoreLocation?: string;
 
   /**
    * The timestamp when the restorable resources existed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing restoreTimestampInUtc query parameter in the operation contract."
   @query("restoreTimestampInUtc")
   restoreTimestampInUtc?: string;
 };
@@ -330,12 +345,14 @@ alias RestorableGremlinResourcesListParameters = {
   /**
    * The location where the restorable resources are located.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing restoreLocation query parameter in the operation contract."
   @query("restoreLocation")
   restoreLocation?: string;
 
   /**
    * The timestamp when the restorable resources existed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing restoreTimestampInUtc query parameter in the operation contract."
   @query("restoreTimestampInUtc")
   restoreTimestampInUtc?: string;
 };
@@ -344,12 +361,14 @@ alias RestorableTableResourcesListParameters = {
   /**
    * The location where the restorable resources are located.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing restoreLocation query parameter in the operation contract."
   @query("restoreLocation")
   restoreLocation?: string;
 
   /**
    * The timestamp when the restorable resources existed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing restoreTimestampInUtc query parameter in the operation contract."
   @query("restoreTimestampInUtc")
   restoreTimestampInUtc?: string;
 };

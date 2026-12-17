@@ -100,6 +100,7 @@ interface Entities {
       /**
        * The Kind parameter for queries
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing kind query parameter in the operation contract."
       @query("kind")
       kind: EntityItemQueryKind;
     },

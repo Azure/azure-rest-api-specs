@@ -124,6 +124,7 @@ interface Deployments {
       /**
        * The number of results to get. If null is passed, returns all deployments.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
     },
@@ -223,6 +224,7 @@ interface Deployments {
       /**
        * The number of results to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
     },
@@ -402,6 +404,7 @@ interface DeploymentsExtendedTenant {
       /**
        * The number of results to get. If null is passed, returns all deployments.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
     },
@@ -426,6 +429,7 @@ interface DeploymentsExtendedTenant {
       /**
        * The number of results to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
     },
@@ -522,6 +526,7 @@ interface DeploymentExtendedManagementGroup {
       /**
        * The number of results to get. If null is passed, returns all deployments.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
     },
@@ -635,6 +640,7 @@ interface DeploymentExtendedManagementGroup {
       /**
        * The number of results to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
     },
@@ -725,6 +731,7 @@ interface DeploymentExtendedSubscriptionGroup {
       /**
        * The number of results to get. If null is passed, returns all deployments.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
     },
@@ -838,6 +845,7 @@ interface DeploymentExtendedSubscriptionGroup {
       /**
        * The number of results to return.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
     },
@@ -926,6 +934,7 @@ interface DeploymentExtendedOperationGroup {
       /**
        * The number of results to get. If null is passed, returns all deployments.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $top query parameter in the operation contract."
       @query("$top")
       $top?: int32;
     },

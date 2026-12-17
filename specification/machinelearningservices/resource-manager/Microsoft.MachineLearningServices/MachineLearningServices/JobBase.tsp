@@ -68,30 +68,35 @@ interface JobBases {
       /**
        * Continuation token for pagination.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing $skip query parameter in the operation contract."
       @query("$skip")
       $skip?: string;
 
       /**
        * Type of job to be returned.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing jobType query parameter in the operation contract."
       @query("jobType")
       jobType?: string;
 
       /**
        * Jobs returned will have this tag key.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing tag query parameter in the operation contract."
       @query("tag")
       tag?: string;
 
       /**
        * View type for including/excluding (for example) archived entities.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing listViewType query parameter in the operation contract."
       @query("listViewType")
       listViewType?: ListViewType = ListViewType.ActiveOnly;
 
       /**
        * Comma-separated list of user property names (and optionally values). Example: prop1,prop2=value2
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing properties query parameter in the operation contract."
       @query("properties")
       properties?: string;
     },

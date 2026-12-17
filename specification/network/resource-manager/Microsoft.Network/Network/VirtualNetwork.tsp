@@ -106,6 +106,7 @@ interface VirtualNetworks {
        * The private IP address to be verified.
        */
       #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing ipAddress query parameter in the operation contract."
       @query("ipAddress")
       ipAddress: string;
     },
@@ -141,6 +142,7 @@ interface VirtualNetworks {
        * The max number of ip addresses to return.
        */
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listDdosProtectionStatus POST contract uses top in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing top query parameter in the operation contract."
       @query("top")
       top?: int32;
 
@@ -148,6 +150,7 @@ interface VirtualNetworks {
        * The skipToken that is given with nextLink.
        */
       #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listDdosProtectionStatus POST contract uses skipToken in the query; preserve wire compatibility."
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing skipToken query parameter in the operation contract."
       @query("skipToken")
       skipToken?: string;
     },

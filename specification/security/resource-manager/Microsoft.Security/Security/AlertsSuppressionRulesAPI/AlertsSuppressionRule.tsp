@@ -74,6 +74,7 @@ interface AlertsSuppressionRules {
        * Type of the alert to get rules for
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing AlertType query parameter in the operation contract."
       @query("AlertType")
       AlertType?: string;
     },

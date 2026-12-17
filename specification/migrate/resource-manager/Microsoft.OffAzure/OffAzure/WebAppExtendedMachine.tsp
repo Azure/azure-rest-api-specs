@@ -42,24 +42,28 @@ interface WebAppExtendedMachines {
       /**
        * filter query
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing filter query parameter in the operation contract."
       @query("filter")
       filter?: string;
 
       /**
        * page size  query
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing top query parameter in the operation contract."
       @query("top")
       top?: string;
 
       /**
        * Optional parameter for continuation token.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing continuationToken query parameter in the operation contract."
       @query("continuationToken")
       continuationToken?: string;
 
       /**
        * Total count of machines in the given site.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-collection" "Back compat: Preserve the existing totalRecordCount query parameter in the operation contract."
       @query("totalRecordCount")
       totalRecordCount?: int32;
     }
