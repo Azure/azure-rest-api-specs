@@ -6531,6 +6531,7 @@ union ConfigReferenceSource {
   "AppServiceNetworkSecurityPerimeter",
   "csharp"
 );
+@@alternateType(NetworkSecurityPerimeter.id, armResourceIdentifier, "csharp");
 @@alternateType(NetworkSecurityPerimeter.perimeterGuid, uuid, "csharp");
 @@alternateType(NetworkSecurityPerimeter.location, azureLocation, "csharp");
 @@clientName(
@@ -6541,6 +6542,11 @@ union ConfigReferenceSource {
 @@clientName(
   NetworkSecurityPerimeterConfigurationProperties,
   "AppServiceNetworkSecurityPerimeterConfigurationProperties",
+  "csharp"
+);
+@@clientName(
+  NetworkSecurityPerimeterConfigurationProperties.resourceAssociations,
+  "ResourceAssociation",
   "csharp"
 );
 @@clientName(NspProfile, "AppServiceNetworkSecurityPerimeterProfile", "csharp");
@@ -7413,12 +7419,41 @@ model WebAppKeyInfoProperties {
   "csharp"
 );
 
-@@clientName(ApplicationStack.name, "StackName", "csharp");
 @@alternateType(
   Microsoft.Web.ExtendedLocation,
   Azure.ResourceManager.CommonTypes.ExtendedLocation,
   "csharp"
 );
+@@alternateType(ErrorEntity, Azure.Core.Foundations.Error, "csharp");
+@@alternateType(NspSubscription.id, armResourceIdentifier, "csharp");
+@@alternateType(
+  NspProvisioningIssueProperties.suggestedResourceIds,
+  armResourceIdentifier[],
+  "csharp"
+);
+@@clientName(AiGateway, "AIGateway", "csharp");
+@@clientName(AiGatewayProperties, "AIGatewayProperties", "csharp");
+@@clientName(AiGatewayProperties.aiGatewayId, "AIGatewayId", "csharp");
+@@clientName(Azure.Core.OrderByQueryParameter.orderby, "orderBy", "csharp");
+@@clientName(AiIntegration, "AIIntegration", "csharp");
+@@clientName(SiteProperties.aiIntegration, "AIIntegration", "csharp");
+@@clientName(
+  SitePatchResourceProperties.aiIntegration,
+  "AIIntegration",
+  "csharp"
+);
+@@clientName(SiteAuthInfo, "SiteAuthenticationConfiguration", "csharp");
+@@clientName(AiIntegration.apiSpecPath, "ApiSpecificationPath", "csharp");
+@@clientName(AiIntegration.siteAuth, "SiteAuthentication", "csharp");
+@@clientName(
+  SiteAuthInfo.wellKnownOpenIdConfiguration,
+  "WellKnownOpenIdConfigurationUri",
+  "csharp"
+);
+@@clientName(McpServerConfig, "McpServerConfiguration", "csharp");
+@@clientName(McpServerConfig.enabled, "IsEnabled", "csharp");
+@@clientName(McpServerConfig.endpoint, "EndpointPath", "csharp");
+@@clientName(McpServerConfig.toolList, "Tools", "csharp");
 @@alternateType(WorkflowEnvelope.location, azureLocation, "csharp");
 @@clientName(ConnectionStringType.DocDb, "DocDB", "csharp");
 @@clientName(
