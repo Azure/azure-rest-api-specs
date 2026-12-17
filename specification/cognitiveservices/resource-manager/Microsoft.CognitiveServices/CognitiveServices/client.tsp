@@ -1576,6 +1576,11 @@ op regenerateKeyCustom(
   "csharp"
 );
 @@alternateType(
+  AttachedAksClusterListProperties.projectLocation,
+  azureLocation,
+  "csharp"
+);
+@@alternateType(
   AttachedAksClusterProjectBinding.workloadIdentityClientId,
   uuid,
   "csharp"
