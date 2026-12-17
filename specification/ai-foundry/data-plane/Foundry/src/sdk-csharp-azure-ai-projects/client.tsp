@@ -317,8 +317,10 @@ namespace Azure.AI.Projects;
   #{ emitterScope: "@typespec/http-client-csharp", diagnosticId: "AAIP001" }
 );
 
-// Keep Knowledge models out of the root namespace so they don't collide (CS0104) with the
-// same-named Azure.Search.Documents models when both namespaces are imported.
+// Keep Knowledge clients and models together out of the root namespace, and avoid CS0104
+// collisions with same-named Azure.Search.Documents models when both namespaces are imported.
+@@clientNamespace(KnowledgeBases, "Azure.AI.Projects.Knowledge", "csharp");
+@@clientNamespace(KnowledgeSources, "Azure.AI.Projects.Knowledge", "csharp");
 @@clientNamespace(
   AzureBlobKnowledgeSource,
   "Azure.AI.Projects.Knowledge",
