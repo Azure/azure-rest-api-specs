@@ -48,13 +48,33 @@ model SaasBillingResource is ExtensionResource<SaasResourceProperties> {
   >;
 }
 
-/** Request payload for validating mutable billing-scoped SaaS properties without modifying the resource. */
-model SaasBillingValidationRequest is Azure.ResourceManager.Foundations.ResourceUpdateModel<
+/** The mutable properties of a billing-scoped SaaS resource, without location or tags. */
+model SaasBillingResourceUpdate is Azure.ResourceManager.Foundations.ResourceUpdateModel<
   SaasBillingResource,
   SaasResourceProperties
 >;
 
-/** Purchase and activation operations for SaaS resources at invoice-section scope. Callers must have the corresponding purchase, read, or token-generation permission on the billing scope. */
+/** Request payload for validating mutable billing-scoped SaaS properties without modifying the resource. */
+model SaasBillingValidationRequest is SaasBillingResourceUpdate;
+
+/** Proposed billing-scoped SaaS purchase properties, including the caller-chosen resource name. */
+model SaasBillingPurchaseValidationProperties {
+  ...SaasResourceProperties;
+
+  /** The proposed SaaS resource name within the invoice section. */
+  @pattern("^[a-zA-Z0-9-]{3,50}$")
+  @minLength(3)
+  @maxLength(50)
+  name: string;
+}
+
+/** Request payload for validating a billing-scoped SaaS purchase before creating the resource. */
+model SaasBillingPurchaseValidationRequest {
+  /** The proposed purchase properties and resource name. */
+  properties: SaasBillingPurchaseValidationProperties;
+}
+
+/** Purchase and lifecycle operations for SaaS resources at invoice-section scope. Callers must have the corresponding permission on the billing scope. */
 @armResourceOperations
 interface SaasBillingAccountLevel {
   /** Gets a billing-scoped SaaS resource by its caller-chosen name. */
@@ -68,6 +88,15 @@ interface SaasBillingAccountLevel {
   createOrUpdate is Extension.CreateOrReplaceAsync<
     SaasInvoiceSection,
     SaasBillingResource
+  >;
+
+  /** Updates mutable properties on an existing billing-scoped SaaS resource asynchronously. */
+  update is Extension.CustomPatchAsync<
+    SaasInvoiceSection,
+    SaasBillingResource,
+    SaasBillingResourceUpdate,
+    LroHeaders = ArmCombinedLroHeaders<FinalResult = SaasBillingResource> &
+      Azure.Core.Foundations.RetryAfterHeader
   >;
 
   /** Deletes a billing-scoped SaaS resource asynchronously. Repeating deletion of an absent resource succeeds. */
@@ -86,6 +115,16 @@ interface SaasBillingAccountLevel {
     AccessTokenResult
   >;
 
+  /** Unsubscribes from a billing-scoped SaaS subscription asynchronously, optionally providing a reason and feedback. The resource remains in Azure but the subscription is cancelled. */
+  unsubscribe is Extension.ActionAsync<
+    SaasInvoiceSection,
+    SaasBillingResource,
+    UnsubscribeOptions,
+    SaasBillingResource,
+    LroHeaders = ArmCombinedLroHeaders<FinalResult = SaasBillingResource> &
+      Azure.Core.Foundations.RetryAfterHeader
+  >;
+
   /** Validates a proposed update to an existing billing-scoped SaaS resource without modifying the resource. */
   @action("validate")
   validateUpdate is Extension.ActionSync<
@@ -94,4 +133,19 @@ interface SaasBillingAccountLevel {
     SaasBillingValidationRequest,
     ResourceValidationResult
   >;
+
+  /** Validates a proposed SaaS purchase at invoice-section scope without creating a resource. */
+  @autoRoute
+  @action("validate")
+  @armResourceCollectionAction
+  @post
+  validatePurchase(
+    ...Extension.ExtensionParentParameters<
+      SaasInvoiceSection,
+      SaasBillingResource
+    >,
+
+    /** The proposed purchase request to validate. */
+    @bodyRoot body: SaasBillingPurchaseValidationRequest,
+  ): ArmResponse<ResourceValidationResult> | ErrorResponse;
 }

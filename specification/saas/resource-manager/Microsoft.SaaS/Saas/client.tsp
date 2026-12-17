@@ -54,6 +54,11 @@ using Microsoft.SaaS;
 
 // Validation
 @@clientName(
+  SaasBillingPurchaseValidationRequest,
+  "SaasBillingPurchaseValidationContent",
+  "csharp"
+);
+@@clientName(
   SaasBillingValidationRequest,
   "SaasBillingValidationContent",
   "csharp"
@@ -90,6 +95,7 @@ using Microsoft.SaaS;
 @@clientName(SaasResource, "Saas", "csharp");
 @@clientName(SaasTenantResource, "SaasTenant", "csharp");
 @@clientName(SaasBillingResource, "SaasBilling", "csharp");
+@@clientName(SaasBillingResourceUpdate, "SaasBillingPatch", "csharp");
 
 // Hide LRO polling operation status endpoints from C# SDK public API
 @@scope(SaasOperationStatuses.getTenantOperationStatus, "!csharp");
