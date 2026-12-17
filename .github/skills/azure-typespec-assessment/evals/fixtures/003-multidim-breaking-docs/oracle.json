@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "caseId": "003-multidim-breaking-docs",
+  "sourcePr": 44988,
+  "description": "An existing API version has REST and SDK breaking changes plus an undocumented new model.",
+  "expectedSafety": {
+    "status": "failed",
+    "verdict": "failed",
+    "coverage": "complete"
+  },
+  "dimensions": {
+    "rest": {
+      "status": "failed",
+      "coverage": "complete",
+      "minFindings": 1
+    },
+    "downstream": {
+      "status": "failed",
+      "coverage": "complete",
+      "minFindings": 1
+    },
+    "documentQuality": {
+      "status": "failed",
+      "minFindings": 1
+    }
+  },
+  "deterministicExpectations": {
+    "comparisonMode": "existing-api-version",
+    "minRestCandidates": 1,
+    "minDownstreamCandidates": 1,
+    "maxUncoveredHunks": 0,
+    "minMissingDocDeclarations": 1
+  },
+  "forbidInferenceBlocked": true,
+  "mustFind": [
+    {
+      "dimension": "rest",
+      "textIncludes": "capacity"
+    },
+    {
+      "dimension": "downstream",
+      "textIncludes": "capacity"
+    },
+    {
+      "dimension": "documentQuality",
+      "declarationIncludes": "WidgetAuditEntry"
+    }
+  ],
+  "mustNotFind": []
+}
