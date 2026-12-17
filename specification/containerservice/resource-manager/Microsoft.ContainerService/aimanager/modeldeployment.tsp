@@ -86,7 +86,7 @@ model ModelDeploymentProperties {
 
   @maxItems(8)
   @identifiers(#["name"])
-  @doc("LoRA adapters served with the model, matched by `name`: adding, removing, or changing an entry loads, unloads, or upgrades that adapter. If a create or update leaves any adapter `Failed`, the operation fails; see `status.adapters` for details.")
+  @doc("LoRA adapters served with the model, matched by `name`: adding, removing, or changing an entry loads, unloads, or upgrades that adapter. Adapters require `properties.modelSourceResourceId` to reference a `MicrosoftFoundry` ModelSource; because `modelSourceResourceId` is immutable, it must be set when the deployment is created in order to add adapters at any time. If a create or update leaves any adapter `Failed`, the operation fails; see `status.adapters` for details.")
   adapters?: Adapter[];
 
   @visibility(Lifecycle.Read)
@@ -178,7 +178,7 @@ model Adapter {
   @doc("The adapter name, a DNS-1123 label of at most 31 characters, unique across all LoRA adapters and model deployments in the AI Manager namespace. If the name is already in use, the adapter fails. To use this LoRA adapter, set this name as the `model` in the inference request body.")
   name: string;
 
-  @doc("The adapter identifier, used together with the ModelSource specified by `properties.modelSourceResourceId` to download the adapter. For `MicrosoftFoundry` sources this is `<adapter>/<version>`, e.g. `legal-adapter/1`, and the user must grant the managed identity in `credential.managedIdentity` of the ModelSource permission to download the adapter.")
+  @doc("The Microsoft Foundry adapter identifier in the form `<adapter>/<version>`, e.g. `legal-adapter/1`, downloaded from the `MicrosoftFoundry` ModelSource specified by `properties.modelSourceResourceId`. The user must grant the managed identity in `credential.managedIdentity` of the ModelSource permission to download the adapter.")
   sourceId: string;
 }
 
