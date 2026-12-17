@@ -312,6 +312,10 @@ model VirtualEnclaveBaseModel {
   @doc("Whether subnets within the enclave can communicate with each other.")
   @visibility(Lifecycle.Read, Lifecycle.Create)
   allowSubnetCommunication?: boolean = false;
+
+  @added(Microsoft.Mission.Versions.v2026_11_01_preview)
+  @doc("Ordered list of custom IPv4 DNS server addresses. Empty means Azure-provided DNS.")
+  dnsServers?: string[];
 }
 
 @doc("Virtual Enclave Resource properties")
