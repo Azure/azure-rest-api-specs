@@ -245,6 +245,21 @@ using Microsoft.Mission;
 );
 @@clientName(CatalogServiceProperties.group, "ManifestGroup", "csharp");
 @@clientName(
+  ServiceCatalogProperties,
+  "VirtualEnclaveServiceCatalogProperties",
+  "csharp"
+);
+@@clientName(
+  ServiceCatalogPatchProperties,
+  "VirtualEnclaveServiceCatalogPatchProperties",
+  "csharp"
+);
+@@clientName(
+  CatalogServiceProperties,
+  "VirtualEnclaveCatalogServiceProperties",
+  "csharp"
+);
+@@clientName(
   CommunityEndpointDestinationRule,
   "VirtualEnclaveCommunityEndpointDestinationRule",
   "csharp"
