@@ -602,6 +602,12 @@ namespace JavaScriptToolCompatibility {
   "python"
 );
 @@clientName(VoiceAgentSystemTool.timeout_seconds, "timeout", "python");
+@@clientName(VoiceAgentLiveSystemTool.timeout_seconds, "timeout", "python");
+@@clientName(
+  VoiceAgentVoicemailLeaveMessageAction.message_timeout_seconds,
+  "message_timeout",
+  "python"
+);
 @@clientName(
   VoiceAgentTransferRouting.ring_timeout_seconds,
   "ring_timeout",

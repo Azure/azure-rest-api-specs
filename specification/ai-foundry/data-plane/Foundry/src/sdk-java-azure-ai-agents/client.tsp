@@ -236,6 +236,12 @@ using Azure.AI.Projects;
   "java"
 );
 @@clientName(VoiceAgentSystemTool.timeout_seconds, "timeout", "java");
+@@clientName(VoiceAgentLiveSystemTool.timeout_seconds, "timeout", "java");
+@@clientName(
+  VoiceAgentVoicemailLeaveMessageAction.message_timeout_seconds,
+  "messageTimeout",
+  "java"
+);
 @@clientName(
   VoiceAgentServerEventSystemToolArgumentsDelta,
   "VoiceAgentSystemToolArgumentsDeltaEvent",
@@ -244,6 +250,36 @@ using Azure.AI.Projects;
 @@clientName(
   VoiceAgentServerEventSystemToolArgumentsDone,
   "VoiceAgentSystemToolArgumentsDoneEvent",
+  "java"
+);
+@@clientName(
+  VoiceAgentServerEventSessionSystemToolsReady,
+  "VoiceAgentSessionSystemToolsReadyEvent",
+  "java"
+);
+@@clientName(
+  VoiceAgentServerEventSystemToolRequested,
+  "VoiceAgentSystemToolRequestedEvent",
+  "java"
+);
+@@clientName(
+  VoiceAgentClientEventSystemToolResult,
+  "VoiceAgentSystemToolResultEvent",
+  "java"
+);
+@@clientName(
+  VoiceAgentServerEventSystemToolResultAcknowledged,
+  "VoiceAgentSystemToolResultAcknowledgedEvent",
+  "java"
+);
+@@clientName(
+  VoiceAgentClientEventSystemToolCancel,
+  "VoiceAgentSystemToolCancelEvent",
+  "java"
+);
+@@clientName(
+  VoiceAgentServerEventSystemToolCancelled,
+  "VoiceAgentSystemToolCancelledEvent",
   "java"
 );
 @@clientName(

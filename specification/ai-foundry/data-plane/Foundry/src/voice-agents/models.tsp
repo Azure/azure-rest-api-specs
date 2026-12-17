@@ -979,6 +979,7 @@ namespace Azure.AI.Projects {
   }
 
   @doc("A provider-neutral lifecycle event name. Known values are stable; additional values may be added over time.")
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   union TelephonyCallLifecycleEventName {
     string,
 
@@ -1014,6 +1015,15 @@ namespace Azure.AI.Projects {
 
     @doc("The call disconnected.")
     call_disconnect: "telephony.call.disconnect",
+
+    @doc("One settled called-party turn from outbound answering-machine detection. In preview and requires `VoiceAgents=V1Preview`.")
+    amd_prediction: "amd_prediction",
+
+    @doc("An automated menu offered explicit keypad options on an outbound call. Option text requires access to the persisted conversation. In preview and requires `VoiceAgents=V1Preview`.")
+    amd_menu_observed: "amd_menu_observed",
+
+    @doc("One terminal outcome for outbound answering-machine detection. In preview and requires `VoiceAgents=V1Preview`.")
+    amd_completed: "amd_completed",
   }
 
   @doc("Known service-generated reasons for a telephony lifecycle event. An event reason does not necessarily describe the final outcome of the call. Additional string codes may be returned.")
@@ -1156,6 +1166,149 @@ namespace Azure.AI.Projects {
     @doc("The provider subcode associated with the event.")
     @minValue(0)
     provider_sub_code?: int32;
+
+    @doc("Answering-party observation, present when the event belongs to outbound answering-machine detection. In preview and requires `VoiceAgents=V1Preview`.")
+    @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+    amd?: TelephonyAmdEvent;
+  }
+
+  @doc("Answering-party classification emitted by outbound answering-machine detection. Additional string codes may be returned.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  union TelephonyAmdCategory {
+    string,
+
+    @doc("A live human answered the call.")
+    human: "human",
+
+    @doc("An automated call-screening prompt answered the call.")
+    machine_screening: "machine-screening",
+
+    @doc("An automated IVR menu answered the call.")
+    machine_ivr: "machine-ivr",
+
+    @doc("A voicemail greeting answered the call.")
+    machine_vm: "machine-vm",
+
+    @doc("The detector needs more audio before classifying.")
+    wait: "wait",
+
+    @doc("The detector could not classify the turn conclusively.")
+    uncertain: "uncertain",
+
+    @doc("The called party is unreachable or has an unavailable/unconfigured mailbox.")
+    machine_unavailable: "machine-unavailable",
+  }
+
+  @doc("Current machine stage established during outbound answering-machine detection.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  union TelephonyAmdStage {
+    string,
+
+    @doc("Automated call screening.")
+    machine_screening: "machine-screening",
+
+    @doc("Automated IVR menu.")
+    machine_ivr: "machine-ivr",
+
+    @doc("Voicemail greeting.")
+    machine_vm: "machine-vm",
+  }
+
+  @doc("Voicemail message playback outcome reported when outbound AMD completes.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  union TelephonyAmdVoicemailPlayout {
+    string,
+
+    @doc("No voicemail playback was attempted.")
+    not_attempted: "not_attempted",
+
+    @doc("Playback was attempted or requested but no message was played.")
+    not_played: "not_played",
+
+    @doc("A voicemail message was played.")
+    played: "played",
+
+    @doc("The playback outcome could not be confirmed.")
+    `unknown`: "unknown",
+  }
+
+  @doc("Content-free observation of a settled called-party utterance.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  model TelephonyAmdPrediction {
+    @doc("Monotonic called-party turn number.")
+    @minValue(1)
+    turn_id: int64;
+
+    @doc("Answering-party classification for this turn.")
+    category: TelephonyAmdCategory;
+
+    @doc("Current machine stage, if one has been established.")
+    stage: TelephonyAmdStage | null;
+
+    @doc("Why this prediction was emitted (for example `prediction`, `inference_timeout`, `inference_error`, or `reused`).")
+    reason: string;
+
+    @doc("Measured duration of the called-party audio in milliseconds, when available.")
+    @minValue(0)
+    speech_duration_ms: int64 | null;
+
+    @doc("Time between evidence arrival and classification in milliseconds, when available.")
+    @minValue(0)
+    delay_ms: int64 | null;
+
+    @doc("Time spent on inference in milliseconds, when available.")
+    @minValue(0)
+    inference_duration_ms: int64 | null;
+  }
+
+  @doc("A keypad option explicitly offered by a called-party menu.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  model TelephonyAmdMenuOption {
+    @doc("The option as described by the called party.")
+    label: string;
+
+    @doc("One telephone keypad digit.")
+    dtmf: string;
+  }
+
+  @doc("A menu observed on the current outbound call leg.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  model TelephonyAmdMenu {
+    @doc("Opaque identifier, stable for a repeat of this menu on this detection.")
+    menu_id: string;
+
+    @doc("Called-party turn that offered these options.")
+    @minValue(1)
+    turn_id: int64;
+
+    @doc("Offered choices, returned only when persisted (`store: true`) and authorized for this reader's voice-session access.")
+    options?: TelephonyAmdMenuOption[];
+  }
+
+  @doc("An answering-machine detection observation attached to an authorized telephony call record.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  model TelephonyAmdEvent {
+    @doc("Identifies one detector instance on this call.")
+    detection_id: string;
+
+    @doc("Monotonic sequence number within this detector.")
+    @minValue(1)
+    event_seq: int64;
+
+    @doc("Decisive classification on success, or null when detection ends without a decisive classification.")
+    category: TelephonyAmdCategory | null;
+
+    @doc("Why the event was reported (for example `prediction`, `menu_observed`, `finished`, `application_handoff`, `inference_timeout`, `max_uncertain_turns`, `idle_timeout`, `timeout`, `participant_disconnected`, or `internal_error`).")
+    reason: string;
+
+    @doc("This turn's observation, or the last reported turn when detection ends.")
+    prediction: TelephonyAmdPrediction | null;
+
+    @doc("Present on `amd_menu_observed` events.")
+    menu?: TelephonyAmdMenu;
+
+    @doc("Voicemail playback outcome on completion; observation mode never initiates playback.")
+    voicemail_playout: TelephonyAmdVoicemailPlayout | null;
   }
 
   @doc("Known service-generated reasons that one telephony call ended, rather than reasons for an overall outbound call job. Additional string codes may be returned.")
@@ -1438,7 +1591,7 @@ namespace Azure.AI.Projects {
     @doc("The Microsoft Teams address type.")
     type: TelephonyAddressType.teams;
 
-    @doc("Source: nonempty resource-account GUID. Transfer: user/resource-account GUID or 28:orgid:{guid}.")
+    @doc("Source: nonempty resource-account GUID. Transfer: bare user/resource-account GUID, `8:{orgid|dod|gcch}:{guid}` (Teams user), or `28:{orgid|dod|gcch}:{guid}` (Teams app or resource account).")
     @minLength(1)
     @maxLength(256)
     value: string;

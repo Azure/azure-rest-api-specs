@@ -103,6 +103,15 @@ interface VoiceAgentWebSocket {
       /** Selects a specific version of the voice agent for this session. */
       @query agent_version_override?: string;
 
+      /**
+       * Opts this direct WebSocket session into client-side execution of a supported declared system tool.
+       * Currently accepts only `transfer` and requires a WebSocket session without a handoff graph or managed
+       * prompt-agent delegation. In preview and requires `VoiceAgents=V1Preview`.
+       */
+      @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+      @query
+      client_system_tools?: VoiceAgentClientSystemTool;
+
       /** The requested WebSocket subprotocol. Omit this header or request exactly `realtime`. */
       @header("Sec-WebSocket-Protocol")
       websocket_subprotocol?: VoiceAgentWebSocketSubprotocol;
@@ -154,6 +163,15 @@ interface VoiceAgentLiveWebSocket {
 
       /** Overrides Foundry conversation and audio persistence for this session. */
       @query store?: boolean;
+
+      /**
+       * Opts this direct WebSocket session into client-side execution of a supported declared system tool.
+       * Currently accepts only `transfer` and requires a WebSocket session without managed prompt-agent
+       * delegation. In preview and requires `VoiceAgents=V1Preview`.
+       */
+      @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+      @query
+      client_system_tools?: VoiceAgentClientSystemTool;
     },
     VoiceAgentLiveWebSocketUpgradeResult
   >;
