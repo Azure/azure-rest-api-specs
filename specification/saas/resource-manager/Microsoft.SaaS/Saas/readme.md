@@ -26,16 +26,7 @@ These are the global settings for the saas.
 
 ```yaml
 openapi-type: arm
-tag: package-2026-12-01
-```
-
-### Tag: package-2026-12-01
-
-These settings apply only when `--tag=package-2026-12-01` is specified on the command line.
-
-```yaml $(tag) == 'package-2026-12-01'
-input-file:
-  - stable/2026-12-01/saas.json
+tag: package-2026-04-01
 ```
 
 ### Tag: package-2026-04-01
@@ -49,7 +40,7 @@ input-file:
 
 ### Suppression
 
-```yaml $(tag) == 'package-2026-12-01'
+```yaml $(tag) == 'package-2026-04-01'
 directive:
   - suppress: ParametersInPointGet
     from: saas.json

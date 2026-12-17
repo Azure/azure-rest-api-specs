@@ -1,12 +1,10 @@
 import "@typespec/rest";
 import "@typespec/http";
-import "@typespec/versioning";
 import "@azure-tools/typespec-azure-core";
 import "@azure-tools/typespec-azure-resource-manager";
 
 using TypeSpec.Rest;
 using TypeSpec.Http;
-using TypeSpec.Versioning;
 using Azure.Core;
 using Azure.ResourceManager;
 
@@ -41,7 +39,6 @@ alias SaasInvoiceSection = Extension.ExternalChildResource<
 >;
 
 /** A subscription-less SaaS purchase billed to a Microsoft Customer Agreement invoice section. Use properties.assetId to address the existing tenant-level management API after purchase. */
-@added(Versions.v2026_12_01)
 model SaasBillingResource is ExtensionResource<SaasResourceProperties> {
   ...ResourceNameParameter<
     Resource = SaasBillingResource,
@@ -51,8 +48,13 @@ model SaasBillingResource is ExtensionResource<SaasResourceProperties> {
   >;
 }
 
+/** Request payload for validating mutable billing-scoped SaaS properties without modifying the resource. */
+model SaasBillingValidationRequest is Azure.ResourceManager.Foundations.ResourceUpdateModel<
+  SaasBillingResource,
+  SaasResourceProperties
+>;
+
 /** Purchase and activation operations for SaaS resources at invoice-section scope. Callers must have the corresponding purchase, read, or token-generation permission on the billing scope. */
-@added(Versions.v2026_12_01)
 @armResourceOperations
 interface SaasBillingAccountLevel {
   /** Gets a billing-scoped SaaS resource by its caller-chosen name. */
@@ -82,5 +84,14 @@ interface SaasBillingAccountLevel {
     SaasBillingResource,
     void,
     AccessTokenResult
+  >;
+
+  /** Validates a proposed update to an existing billing-scoped SaaS resource without modifying the resource. */
+  @action("validate")
+  validateUpdate is Extension.ActionSync<
+    SaasInvoiceSection,
+    SaasBillingResource,
+    SaasBillingValidationRequest,
+    ResourceValidationResult
   >;
 }
