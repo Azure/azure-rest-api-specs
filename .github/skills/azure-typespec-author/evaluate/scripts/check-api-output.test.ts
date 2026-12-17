@@ -198,9 +198,7 @@ void test("all YAML modes have valid fixture mappings and share the same outcome
         specification.stimuli[2].graders,
         "Trigger, forced, and no-skill modes must grade the same actual outcome.",
       );
-      assert.ok(
-        graders.some((grader) => grader.config.command === "node check-api-output.ts"),
-      );
+      assert.ok(graders.some((grader) => grader.config.command === "node check-api-output.ts"));
       assert.equal(
         graders.some((grader) => grader.config.command === "tsp compile ."),
         fixture.mode === "edit",

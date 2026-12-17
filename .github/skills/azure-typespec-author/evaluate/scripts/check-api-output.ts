@@ -72,9 +72,7 @@ assert.ok(
   ["input", "expected"].includes(state),
   "Usage: node check-api-output.ts [input|expected]",
 );
-const contract = JSON.parse(
-  fs.readFileSync("discussion-contract.json", "utf8"),
-) as CaseContract;
+const contract = JSON.parse(fs.readFileSync("discussion-contract.json", "utf8")) as CaseContract;
 const stable = "stable/2021-11-01/widget.json";
 const preview = "preview/2024-10-01-preview/widget.json";
 const collection =
