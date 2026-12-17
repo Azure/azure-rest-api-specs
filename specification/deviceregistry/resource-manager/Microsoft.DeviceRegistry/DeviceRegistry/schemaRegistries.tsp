@@ -236,6 +236,7 @@ interface Schemas {
   @added(Versions.v2025_10_01)
   @sharedRoute
   delete is ArmResourceDeleteWithoutOkAsync<Schema>;
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Schemas.listBySchemaRegistry; renaming it would change the client API."
   listBySchemaRegistry is ArmResourceListByParent<Schema>;
 }
 

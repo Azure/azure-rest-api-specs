@@ -52,6 +52,7 @@ interface GenerateDetailedCostReportOperationStatus {
   /**
    * Get the status of the specified operation. This link is provided in the GenerateDetailedCostReport creation request response header.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is Extension.Read<
     Extension.ScopeParameter,
     GenerateDetailedCostReportOperationStatuses,

@@ -77,6 +77,7 @@ interface JoinRequests {
   /**
    * get student join requests
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   get is InvoiceSectionJoinRequestOps.Read<
     JoinRequestDetails,
     ErrorType = DefaultErrorResponse
@@ -85,6 +86,7 @@ interface JoinRequests {
   /**
    * get student join requests
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   list is InvoiceSectionJoinRequestOps.List<
     JoinRequestDetails,
     Parameters = {
@@ -101,6 +103,7 @@ interface JoinRequests {
   /**
    * Approve student joining the redeemable lab
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   @action("approve")
   approve is InvoiceSectionJoinRequestOps.ActionSync<
     JoinRequestDetails,
@@ -112,6 +115,7 @@ interface JoinRequests {
   /**
    * Deny student joining the redeemable lab
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   @action("deny")
   deny is InvoiceSectionJoinRequestOps.ActionSync<
     JoinRequestDetails,

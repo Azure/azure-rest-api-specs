@@ -44,6 +44,7 @@ interface NotificationChannels {
       /**
        * Specify the $expand query. Example: 'properties($select=webHookUrl)'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing NotificationChannels.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     }
