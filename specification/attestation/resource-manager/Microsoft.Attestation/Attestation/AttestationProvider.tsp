@@ -60,6 +60,7 @@ interface AttestationProviders {
   /**
    * Creates or updates an Attestation Provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published CloudError response."
   create is Azure.ResourceManager.Legacy.CreateOrUpdateSync<
     AttestationProvider,

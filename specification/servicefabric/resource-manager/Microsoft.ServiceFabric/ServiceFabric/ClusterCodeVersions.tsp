@@ -37,7 +37,7 @@ interface ClusterVersionsOperationGroup {
     @path
     @segment("clusterVersions")
     clusterVersion: string,
-  ): ArmResponse<ResourceListResult<ClusterCodeVersions>> | ErrorModel;
+  ): ArmResponse<ClusterCodeVersionsListResult> | ErrorModel;
 
   /**
    * Gets information about an available Service Fabric cluster code version by environment.
@@ -68,7 +68,7 @@ interface ClusterVersionsOperationGroup {
     @path
     @segment("clusterVersions")
     clusterVersion: string,
-  ): ArmResponse<ResourceListResult<ClusterCodeVersions>> | ErrorModel;
+  ): ArmResponse<ClusterCodeVersionsListResult> | ErrorModel;
 
   /**
    * Gets all available code versions for Service Fabric cluster resources by location.
@@ -80,7 +80,7 @@ interface ClusterVersionsOperationGroup {
   @get
   @action("clusterVersions")
   list is ArmProviderActionSync<
-    Response = ResourceListResult<ClusterCodeVersions>,
+    Response = ClusterCodeVersionsListResult,
     Scope = SubscriptionActionScope,
     Parameters = LocationParameter,
     Error = ErrorModel
@@ -95,7 +95,7 @@ interface ClusterVersionsOperationGroup {
   @get
   @action("clusterVersions")
   listByEnvironment is ArmProviderActionSync<
-    Response = ResourceListResult<ClusterCodeVersions>,
+    Response = ClusterCodeVersionsListResult,
     Scope = SubscriptionActionScope,
     Parameters = {
       ...LocationParameter;
@@ -110,6 +110,11 @@ interface ClusterVersionsOperationGroup {
     Error = ErrorModel
   >;
 }
+
+/**
+ * The response of a ClusterCodeVersions list operation.
+ */
+model ClusterCodeVersionsListResult is ResourceListResult<ClusterCodeVersions>;
 
 /**
  * The result of the Service Fabric runtime versions

@@ -47,66 +47,79 @@ union ArtifactArchitecture {
   /**
    * i386
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   I386: "386",
 
   /**
    * AMD64
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Amd64: "amd64",
 
   /**
    * ARM
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Arm: "arm",
 
   /**
    * ARM64
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Arm64: "arm64",
 
   /**
    * MIPS
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Mips: "mips",
 
   /**
    * MIPSLE
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   MipsLe: "mipsle",
 
   /**
    * MIPS64
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Mips64: "mips64",
 
   /**
    * MIPS64LE
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Mips64Le: "mips64le",
 
   /**
    * PPC64
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Ppc64: "ppc64",
 
   /**
    * PPC64LE
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Ppc64Le: "ppc64le",
 
   /**
    * RISCv64
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   RiscV64: "riscv64",
 
   /**
    * s390x
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   S390x: "s390x",
 
   /**
    * Wasm
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Wasm: "wasm",
 }
 
@@ -1170,6 +1183,7 @@ model V1Manifest extends Manifest {
 /**
  * Paths108HwamOauth2ExchangePostRequestbodyContentApplicationXWwwFormUrlencodedSchema
  */
+#suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "For backward compatibility"
 model Paths108HwamOauth2ExchangePostRequestbodyContentApplicationXWwwFormUrlencodedSchema {
   /**
