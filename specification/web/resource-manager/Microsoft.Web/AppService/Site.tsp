@@ -254,6 +254,7 @@ interface Sites {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateApplicationSettings retains the existing App Service PUT path sites/{name}/config/appsettings."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Replaces the application settings of an app.")
   @put
   @action("config/appsettings")
@@ -283,6 +284,7 @@ interface Sites {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateAuthSettings retains the existing App Service PUT path sites/{name}/config/authsettings."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Updates the Authentication / Authorization settings associated with web app.")
   @put
   @action("config/authsettings")
@@ -312,6 +314,7 @@ interface Sites {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateAzureStorageAccounts retains the existing App Service PUT path sites/{name}/config/azurestorageaccounts."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Updates the Azure storage account configurations of an app.")
   @put
   @action("config/azurestorageaccounts")
@@ -341,6 +344,7 @@ interface Sites {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateBackupConfiguration retains the existing App Service PUT path sites/{name}/config/backup."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Updates the backup configuration of an app.")
   @put
   @action("config/backup")
@@ -386,6 +390,7 @@ interface Sites {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateConnectionStrings retains the existing App Service PUT path sites/{name}/config/connectionstrings."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Replaces the connection strings of an app.")
   @put
   @action("config/connectionstrings")
@@ -415,6 +420,7 @@ interface Sites {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateMetadata retains the existing App Service PUT path sites/{name}/config/metadata."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Replaces the metadata of an app.")
   @put
   @action("config/metadata")
@@ -459,6 +465,7 @@ interface Sites {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateSitePushSettings retains the existing App Service PUT path sites/{name}/config/pushsettings."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Updates the Push settings associated with web app.")
   @put
   @action("config/pushsettings")
@@ -559,6 +566,7 @@ interface Sites {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOneDeployOperation retains the existing App Service PUT path sites/{name}/extensions/onedeploy."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Invoke the OneDeploy publish web app extension.")
   @put
   @action("extensions/onedeploy")
@@ -625,6 +633,7 @@ interface Sites {
   /**
    * Description for Add or update a host level secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateHostSecret retains the existing App Service PUT path sites/{name}/host/default/{keyType}/{keyName}."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Add or update a host level secret.")
@@ -766,6 +775,7 @@ interface Sites {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: web app storage migration uses its existing PUT action route."
   @summary("Restores a web app.")
   @put
@@ -1826,6 +1836,7 @@ interface WebApps {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateApplicationSettingsSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/appsettings."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Replaces the application settings of an app.")
   @put
   @action("config/appsettings")
@@ -1855,6 +1866,7 @@ interface WebApps {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateAuthSettingsSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/authsettings."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Updates the Authentication / Authorization settings associated with web app.")
   @put
   @action("config/authsettings")
@@ -1884,6 +1896,7 @@ interface WebApps {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateAzureStorageAccountsSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/azurestorageaccounts."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Updates the Azure storage account configurations of an app.")
   @put
   @action("config/azurestorageaccounts")
@@ -1913,6 +1926,7 @@ interface WebApps {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateBackupConfigurationSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/backup."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Updates the backup configuration of an app.")
   @put
   @action("config/backup")
@@ -1958,6 +1972,7 @@ interface WebApps {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateConnectionStringsSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/connectionstrings."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Replaces the connection strings of an app.")
   @put
   @action("config/connectionstrings")
@@ -1987,6 +2002,7 @@ interface WebApps {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateMetadataSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/metadata."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Replaces the metadata of an app.")
   @put
   @action("config/metadata")
@@ -2039,6 +2055,7 @@ interface WebApps {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateSitePushSettingsSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/pushsettings."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Updates the Push settings associated with web app.")
   @put
   @action("config/pushsettings")
@@ -2177,6 +2194,7 @@ interface WebApps {
   /**
    * Description for Add or update a host level secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateHostSecretSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/host/default/{keyType}/{keyName}."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Add or update a host level secret.")
