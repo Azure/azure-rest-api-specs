@@ -97,7 +97,12 @@ using Azure.ClientGenerator.Core;
   "csharp"
 );
 
-// Boolean and timestamp naming conventions for C#.
+// Boolean, timestamp, acronym, and casing naming conventions for C#.
+@@clientName(
+  Microsoft.GuestConfiguration.ApplicationProperties.installDate,
+  "InstalledOn",
+  "csharp"
+);
 @@clientName(
   Microsoft.GuestConfiguration.CertificateProperties.notBefore,
   "NotBeforeOn",
@@ -106,6 +111,21 @@ using Azure.ClientGenerator.Core;
 @@clientName(
   Microsoft.GuestConfiguration.CertificateProperties.notAfter,
   "NotAfterOn",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.CertificateProperties.eku,
+  "ExtendedKeyUsage",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.CertificateProperties.san,
+  "SubjectAlternativeNames",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.DeviceInfoProperties.biosReleaseDate,
+  "BiosReleasedOn",
   "csharp"
 );
 @@clientName(
@@ -121,6 +141,11 @@ using Azure.ClientGenerator.Core;
 @@clientName(
   Microsoft.GuestConfiguration.ServiceProperties.acceptStop,
   "CanStop",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.ServiceProperties.checkPoint,
+  "Checkpoint",
   "csharp"
 );
 @@clientName(
