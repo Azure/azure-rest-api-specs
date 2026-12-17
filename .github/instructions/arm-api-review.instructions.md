@@ -802,6 +802,7 @@ target repository and branch alongside the version's folder, because a version
 can be schema-correct and still be in the wrong place.
 
 - A `private preview` version **MUST NOT** appear in the public specs repo, on `main` or any other branch. ARM private previews belong on `RPSaaSMaster` in the private specs repo, gated by Azure Feature Exposure Control flags (APIVER-PRIVATE-IN-PUBLIC). A deliberate promotion to public preview is **not** a violation: that is how a private preview goes public. The fix path is [aka.ms/azsdk/move-pr](https://aka.ms/azsdk/move-pr).
+- Private or internal-only properties, operations, and models **MUST NOT** appear in the public specs repo either. Hiding them from SDKs does not fix it ([API-INTERNAL-IN-PUBLIC](../skills/azure-api-review/references/internal-api-surface.md)).
 - An `in development` version **MUST NOT** appear in public `main`. A public `release-*` branch is its correct home (APIVER-DEV-IN-MAIN).
 - A GA version **MUST** sit under a `stable` folder with no `-preview` suffix, and **MUST NOT** be feature-flag gated (APIVER-GA-FOLDER).
 - A public preview version **MUST** sit under a `preview` folder **and** carry a `-preview` suffix, and **MUST NOT** be feature-flag gated (APIVER-PREVIEW-FOLDER).
@@ -1312,6 +1313,7 @@ When reviewing ARM resource-manager swagger files, verify:
 - ✅ GA APIs: 36 months notice before retirement; Preview: 12 months max lifespan, 90 days notice
 - ✅ Deprecated versions/operations/properties marked with `"deprecated": true`; Azure Policy team consulted
 - ✅ Lifecycle stage matches placement: no private preview or in-development version in public `main`; GA under `stable` with no `-preview` suffix; public preview under `preview` with a `-preview` suffix; neither feature-flag gated (APIVER-\*)
+- ✅ No private or internal-only properties, operations, or models; hiding them from SDKs is not a fix (API-INTERNAL-IN-PUBLIC)
 
 ### Schema Evolution
 
