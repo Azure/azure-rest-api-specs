@@ -199,17 +199,6 @@ namespace Microsoft.Compute;
   "ResourceTypeName",
   "csharp"
 );
-@@clientName(
-  VirtualMachineReimageParameters,
-  "BulkActionsVirtualMachineReimageParametersContent",
-  "csharp"
-);
-@@clientName(
-  OSProfileProvisioningData,
-  "BulkActionsOsProfileProvisioningContent",
-  "csharp"
-);
-
 // =====================================================================
 // .NET naming convention fixes (C# only)
 // =====================================================================
@@ -287,27 +276,87 @@ namespace Microsoft.Compute;
   Azure.ResourceManager.Foundations.ManagedServiceIdentity,
   "csharp"
 );
-// Keep disk models local because Compute's disk serializers use closed caching and OS enums.
-@@clientName(
+// The shared disk models use Compute's closed caching and OS enums.
+@@alternateType(
   StorageProfile,
-  "BulkActionVirtualMachineStorageProfile",
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineStorageProfile",
+    package: "Azure.ResourceManager.Compute",
+  },
   "csharp"
 );
-@@clientName(OSDisk, "BulkActionVirtualMachineOSDisk", "csharp");
-@@clientName(DataDisk, "BulkActionVirtualMachineDataDisk", "csharp");
-@@clientName(CachingTypes, "BulkActionCachingType", "csharp");
-@@clientName(
-  OSDisk.writeAcceleratorEnabled,
-  "IsWriteAcceleratorEnabled",
+@@alternateType(
+  OSDisk,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineOSDisk",
+    package: "Azure.ResourceManager.Compute",
+  },
   "csharp"
 );
-@@clientName(
-  DataDisk.writeAcceleratorEnabled,
-  "IsWriteAcceleratorEnabled",
+@@alternateType(
+  DataDisk,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineDataDisk",
+    package: "Azure.ResourceManager.Compute",
+  },
   "csharp"
 );
-@@clientName(DataDisk.toBeDetached, "IsToBeDetached", "csharp");
-@@alternateType(VirtualHardDisk.uri, url, "csharp");
+@@alternateType(
+  BillingProfile,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.BillingProfile",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  DiagnosticsProfile,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.DiagnosticsProfile",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  ApplicationProfile,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.ApplicationProfile",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  OSProfile,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineOSProfile",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  CapacityReservationProfile,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.CapacityReservationProfile",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  VirtualMachineReimageParameters,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.VirtualMachineReimageContent",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
+@@alternateType(
+  OSProfileProvisioningData,
+  {
+    identity: "Azure.ResourceManager.Compute.Models.OSProfileProvisioningData",
+    package: "Azure.ResourceManager.Compute",
+  },
+  "csharp"
+);
 // Compute exposes UserAssignedIdentityResourceId as string.
 @@alternateType(
   SecurityProfile,
@@ -830,7 +879,6 @@ model ComputeHardwareProfileReference is HardwareProfile;
   "ShouldVerifyVmAgentHealth",
   "csharp"
 );
-@@clientName(VirtualMachineReimageParameters.tempDisk, "IsTempDisk", "csharp");
 @@clientName(
   BulkActionVmExtensionProperties.autoUpgradeMinorVersion,
   "IsAutoUpgradeMinorVersion",
@@ -839,11 +887,6 @@ model ComputeHardwareProfileReference is HardwareProfile;
 @@clientName(
   BulkActionVmExtensionProperties.suppressFailures,
   "IsSuppressFailures",
-  "csharp"
-);
-@@clientName(
-  OSProfile.requireGuestProvisionSignal,
-  "DoesRequireGuestProvisionSignal",
   "csharp"
 );
 
