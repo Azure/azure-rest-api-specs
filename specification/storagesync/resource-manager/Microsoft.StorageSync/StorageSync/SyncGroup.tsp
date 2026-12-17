@@ -29,6 +29,7 @@ interface SyncGroups {
   /**
    * Get a given SyncGroup.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   get is ArmResourceRead<
     SyncGroup,
     Response = SyncGroup & {
@@ -46,7 +47,9 @@ interface SyncGroups {
   /**
    * Create a new SyncGroup.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @put
   create is Legacy.CreateOrReplaceAsync<
     SyncGroup,
@@ -66,6 +69,7 @@ interface SyncGroups {
   /**
    * Delete a given SyncGroup.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   delete is ArmResourceDeleteSync<
     SyncGroup,
     Response =
@@ -85,6 +89,7 @@ interface SyncGroups {
   /**
    * Get a SyncGroup List.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   listByStorageSyncService is ArmResourceListByParent<
     SyncGroup,
     Response = ArmResponse<SyncGroupArray> & {

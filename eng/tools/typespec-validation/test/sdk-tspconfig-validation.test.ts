@@ -2,7 +2,7 @@ import { defaultLogger } from "@azure-tools/specs-shared/logger";
 /* oxlint-disable */
 // TODO: Enable oxlint, fix errors
 
-import { afterEach, beforeEach, describe, it, type MockInstance, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from "vitest";
 
 import { contosoTspConfig } from "@azure-tools/specs-shared/test/examples";
 import { strictEqual } from "node:assert";
@@ -1005,6 +1005,41 @@ describe("tspconfig", function () {
   afterEach(() => {
     fileExistsSpy.mockReset();
     readTspConfigSpy.mockReset();
+  });
+
+  it("reports an unused wildcard even when some matching validators are skipped", async () => {
+    readTspConfigSpy.mockResolvedValue(
+      createEmitterOptionExample("@azure-tools/typespec-go", {
+        key: "generate-fakes",
+        value: true,
+      }),
+    );
+    vi.spyOn(utils, "getSuppressions").mockResolvedValue([
+      {
+        tool: "TypeSpecValidation",
+        paths: ["tspconfig.yaml"],
+        rules: ["SdkTspConfigValidation"],
+        subRules: ["options.@azure-tools/typespec-go.*"],
+        reason: "Legacy settings",
+      },
+    ]);
+    // The data-plane Go validator is skipped for this management project.
+    const rule = new SdkTspConfigValidationRule(
+      [new TspConfigGoMgmtGenerateFakesTrueSubRule(), new TspConfigGoDpModuleMatchPatternSubRule()],
+      [],
+    );
+    const result = await rule.execute(managementTspconfigFolder, defaultLogger, {
+      checkUnusedSuppressions: true,
+    });
+    expect(result.success).toBe(false);
+    expect(result.diagnostics).toEqual([
+      expect.objectContaining({
+        code: "unused-suppression",
+        message: expect.stringContaining(
+          "SdkTspConfigValidation/options.@azure-tools/typespec-go.*",
+        ),
+      }),
+    ]);
   });
 
   const requiredTestCases = [

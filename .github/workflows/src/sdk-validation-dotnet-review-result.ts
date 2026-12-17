@@ -24,7 +24,7 @@ type ValidatedFinding = {
   description: string;
 };
 
-const MAX_SAFE_OUTPUT_BYTES = 64 * 1024;
+const MAX_COMBINED_SAFE_OUTPUT_BYTES = 64 * 1024;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -234,7 +234,10 @@ export function validateSdkReviewResult(contextValue: unknown, resultValue: unkn
  * outputs. Threat detection inspects this envelope before the trusted
  * validation job reads it.
  */
-export function parseSdkReviewSafeOutput(outputValue: unknown): unknown {
+export function parseSdkReviewSafeOutput(outputValue: unknown): {
+  result: unknown;
+  remediationResult: unknown;
+} {
   if (
     !isRecord(outputValue) ||
     !Array.isArray(outputValue.items) ||
@@ -248,18 +251,35 @@ export function parseSdkReviewSafeOutput(outputValue: unknown): unknown {
   const calls = outputValue.items.filter(
     (item) => isRecord(item) && item.type === "publish_sdk_review",
   );
-  if (calls.length !== 1 || !isRecord(calls[0]) || typeof calls[0].result !== "string") {
-    throw new Error("Expected exactly one SDK review safe output");
+  if (
+    calls.length !== 1 ||
+    !isRecord(calls[0]) ||
+    typeof calls[0].result !== "string" ||
+    typeof calls[0].remediation_result !== "string"
+  ) {
+    throw new Error("Expected exactly one complete SDK review safe output");
   }
 
   const resultText = calls[0].result;
-  if (new TextEncoder().encode(resultText).byteLength > MAX_SAFE_OUTPUT_BYTES) {
-    throw new Error(`SDK review safe output exceeds ${MAX_SAFE_OUTPUT_BYTES} bytes`);
+  const remediationResultText = calls[0].remediation_result;
+  const combinedBytes = new TextEncoder().encode(resultText + remediationResultText).byteLength;
+  if (combinedBytes > MAX_COMBINED_SAFE_OUTPUT_BYTES) {
+    throw new Error(
+      `Combined SDK review safe output exceeds ${MAX_COMBINED_SAFE_OUTPUT_BYTES} bytes`,
+    );
   }
 
+  let result: unknown;
+  let remediationResult: unknown;
   try {
-    return JSON.parse(resultText);
+    result = JSON.parse(resultText);
   } catch (error) {
     throw new Error("SDK review safe output result must be valid JSON", { cause: error });
   }
+  try {
+    remediationResult = JSON.parse(remediationResultText);
+  } catch (error) {
+    throw new Error("TypeSpec remediation safe output must be valid JSON", { cause: error });
+  }
+  return { result, remediationResult };
 }

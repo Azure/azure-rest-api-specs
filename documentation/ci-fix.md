@@ -114,6 +114,14 @@ that repository rather than editing the synchronized copies here.
 `.github/CODEOWNERS` and non-synchronized `.github/skills/` files are exempt from
 this check. Their normal code-owner review requirements still apply.
 
+## `Eng Common Sync`
+
+The check allows automated sync PRs and skips same-repository
+`merge-main-to-<target>` PRs opened by `azure-sdk-automation[bot]` against that
+target, since those merges can carry changes already synced to `main`. Make
+direct changes in [Azure/azure-sdk-tools](https://github.com/Azure/azure-sdk-tools/tree/main/eng/common)
+and let the sync process propagate them.
+
 ## `SDK Validation *` checks, like `SDK Validation - Go`
 
 > [!IMPORTANT]
@@ -366,7 +374,7 @@ by other validations in this repo):
 
 | Check name | Purpose |
 |------------|---------|
-| `TypeSpec Suppressions - Analyze Code` | Computes the impacted TypeSpec folders, runs the analyzer, writes the markdown summary + a JSON report artifact (`typespec-suppressions-report`), and emits inline `::warning` annotations anchored to each suppression on the PR diff. |
+| `TypeSpec Suppressions - Analyze Code` | Computes the impacted TypeSpec folders, runs the analyzer, writes the markdown summary + a JSON report artifact (`typespec-suppressions-report.json`), and emits inline `::warning` annotations anchored to each suppression on the PR diff. |
 | `Summarize Checks` | Reports the `TypeSpec Suppressions` check status and review comment; approval is granted by applying the `typespec-suppressions-approved` label. |
 | `TypeSpec Suppressions - Test` | Runs the analyzer tool's own test suite. |
 
@@ -377,7 +385,7 @@ by other validations in this repo):
   justification.
 - **Inline `::warning` annotations** appear on the PR diff at each suppression's
   source location.
-- The full structured report is uploaded as the `typespec-suppressions-report`
+- The full structured report is uploaded as the `typespec-suppressions-report.json`
   build artifact.
 
 ### What to do

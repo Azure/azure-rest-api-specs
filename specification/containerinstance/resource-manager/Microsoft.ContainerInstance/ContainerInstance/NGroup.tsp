@@ -44,6 +44,7 @@ interface NGroups {
   /**
    * Get the properties of the specified NGroups resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("NGroups GET REST API")
   get is ArmResourceRead<NGroup, Error = CloudError>;
 
@@ -109,6 +110,7 @@ interface NGroups {
   /**
    * Gets a list of all NGroups resources under a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("GET NGroups under a resource group REST API.")
   listByResourceGroup is ArmResourceListByParent<
     NGroup,
@@ -119,6 +121,7 @@ interface NGroups {
   /**
    * Gets a list of all NGroups resources under a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("List NGroups in a subscription.")
   list is ArmListBySubscription<
     NGroup,
@@ -144,6 +147,7 @@ interface NGroups {
   /**
    * Stops all container groups in the specified NGroups resource. Compute resources will be deallocated and billing will stop.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Stops all container groups in the specified NGroups resource.")
   stop is ArmResourceActionSync<
     NGroup,

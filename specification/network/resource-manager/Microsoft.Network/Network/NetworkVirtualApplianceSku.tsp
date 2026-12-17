@@ -38,6 +38,7 @@ interface NetworkVirtualApplianceSkus {
   /**
    * Retrieves a single available sku for network virtual appliance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualApplianceSkus")
   get is ArmResourceRead<
     NetworkVirtualApplianceSku,
@@ -48,6 +49,7 @@ interface NetworkVirtualApplianceSkus {
   /**
    * List all SKUs available for a virtual appliance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualApplianceSkus")
   list is ArmResourceListByParent<
     NetworkVirtualApplianceSku,

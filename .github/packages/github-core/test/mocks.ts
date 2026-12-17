@@ -14,6 +14,7 @@ export type MockGithub = ReturnType<typeof createMockGithub>;
 
 // Partial mock of `github` parameter passed into github-script actions
 function createMockGithubImpl() {
+  const request = Object.assign(vi.fn(), { endpoint: vi.fn() });
   return {
     hook: {
       after: vi.fn(),
@@ -60,10 +61,17 @@ function createMockGithubImpl() {
         updateComment: vi.fn(),
       },
       pulls: {
+        createReviewComment: vi.fn().mockResolvedValue({ data: { id: 1 } }),
+        deleteReviewComment: vi.fn(),
         get: vi.fn(),
         listFiles: vi.fn().mockResolvedValue({ data: [] }),
+        listReviewComments: vi.fn().mockResolvedValue({ data: [] }),
+        updateReviewComment: vi.fn(),
       },
       repos: {
+        compareCommitsWithBasehead: vi.fn().mockResolvedValue({
+          data: { files: [], merge_base_commit: { sha: "1".repeat(40) } },
+        }),
         createCommitStatus: vi.fn(),
         getContent: vi.fn(),
         getBranchRules: vi.fn().mockResolvedValue({ data: [] }),
@@ -79,9 +87,7 @@ function createMockGithubImpl() {
         issuesAndPullRequests: vi.fn(),
       },
     },
-    request: {
-      endpoint: vi.fn(),
-    },
+    request,
   };
 }
 
@@ -124,6 +130,8 @@ function createMockContextImpl() {
   return {
     eventName: "check_run",
     payload: {},
+    runAttempt: 1,
+    runId: 123,
     repo: {
       owner: "owner",
       repo: "repo",

@@ -709,12 +709,12 @@ describe("publishArmSemanticReviewStatus", () => {
     });
 
     it("does not mistake another CLI safe output from a real smoke run for the semantic result", async () => {
-      // Captured from github/gh-aw run 37866304925, with unrelated paths and body omitted.
+      // Captured from github/gh-aw run 37866304925; paths/body omitted and tool ID replaced.
       const actualEvents = [
         {
           type: "tool.execution_start",
           data: {
-            toolCallId: "toolu_01C8AxbwiPqrbTVZcP5gehW4",
+            toolCallId: "other-cli-output",
             toolName: "bash",
             arguments: {
               command:
@@ -725,7 +725,7 @@ describe("publishArmSemanticReviewStatus", () => {
         {
           type: "tool.execution_complete",
           data: {
-            toolCallId: "toolu_01C8AxbwiPqrbTVZcP5gehW4",
+            toolCallId: "other-cli-output",
             success: true,
             shellExecution: { exitCode: 0 },
             result: { content: '{"result":"success"}' },
@@ -745,7 +745,7 @@ describe("publishArmSemanticReviewStatus", () => {
     it.each([
       "wrong output",
       "shell expression",
-      "unseparated options",
+      "missing option separator",
       "failed shell",
       "record before Critic",
     ])("rejects CLI recording evidence with %s", async (kind) => {
@@ -754,7 +754,7 @@ describe("publishArmSemanticReviewStatus", () => {
       if (kind === "wrong output")
         command = command.replace("--blocking_count '0'", "--blocking_count '1'");
       if (kind === "shell expression") command = `echo ignored; ${command}`;
-      if (kind === "unseparated options") command = command.replace("' --scope", "'--scope");
+      if (kind === "missing option separator") command = command.replace("' --scope", "'--scope");
       const events = [
         { ...start, data: { ...start.data, arguments: { command } } },
         {
