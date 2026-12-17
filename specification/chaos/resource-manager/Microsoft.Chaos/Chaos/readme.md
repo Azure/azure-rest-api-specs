@@ -6,9 +6,37 @@ This is the AutoRest configuration file for chaos.
 
 ## API version 2027-01-01
 
-The 2027-01-01 stable version carries the complete 2026-11-01 contract forward
-and adds retained scenario-configuration validation reads, described below. The
-2026-11-01 sections below also apply to 2027-01-01.
+The `2027-01-01` stable version carries the `2026-11-01` contract forward with the scenario error changes and retained validation reads described below. The `2026-11-01` sections also apply unless noted otherwise.
+
+## Scenario error causes in 2027-01-01
+
+The `2027-01-01` contract uses a neutral resource-error code and adds optional, read-only authored-Action association to the errors used by validation results and scenario runs. The `2026-11-01` and earlier contracts retain their existing fields, descriptions, collection identifiers and error-code representations.
+
+### Resource-error codes
+
+`ResourceStateError.errorCode` remains a required, read-only string on the wire. This version returns `UnclassifiedResourceError` instead of the legacy `"-1"` sentinel or a provider-native code. Use `errorMessage` for available details about the failure. Clients must tolerate unknown future string values.
+
+The code is not a permission classification and does not establish authorization, successful execution, or cleanup. A resource error can have a complete Action association even when its cause is unclassified.
+
+### Authored-Action association
+
+`PermissionError.actionAssociation` and `ResourceStateError.actionAssociation` are optional and read-only. Read `status` first; it is authoritative. Only `Complete` makes `actions` meaningful: it carries the exact recorded contributor set for that error cause, and an empty set then means it is positively known that no authored Action contributed. The service omits `actions` for `Indeterminate` and `NotRecorded`. Some SDKs expose an absent collection as an empty list, so an empty or absent `actions` proves nothing unless `status` is `Complete`. The same applies to an unknown future status or an omitted association.
+
+Workspace discovery permission warnings omit `actionAssociation`. Discovery has no scenario-authored Action set; do not infer `Complete` or an empty `actions` list for those warnings.
+
+Each reference uses the exact authored `ScenarioAction.name` from the definition snapshot used for the result, not a provider fault/version `actionId`, a current mutable definition, or an assumed `actionUrn` equivalence. `Validated` identifies validation contribution, `Executed` an actual execution attempt rather than proof of fault effect, and `Requirement` an Action prerequisite without asserting dispatch. Unknown relation values do not prove execution. Association does not establish grant eligibility, successful execution or cleanup.
+
+The permission/resource arrays have no item identifier in this version. Distinct recorded causes can share `resourceId`; do not combine unrelated Action names with one retained explanation or treat these rows as independently addressable resources. No public error-row ID is introduced.
+
+### Examples and scope
+
+The January run GET and Action-association LIST examples use the readable scenario name `vm-safety-check`. Scenario names are not required to be GUIDs; the run ID's existing GUID constraint is separate. The GET and LIST examples carry the same terminal result and show both complete and unavailable association.
+
+The illustrative GET/LIST results use a frozen definition whose authored Action names include `restartSecondaryVm`, `shutdownPrimaryVm`, `restartPrimaryVm`, `shutdownMissingVm` and `shutdownEmptyScaleSet`. Do not validate a result's captured names by joining them to a different or current mutable definition, such as the independent Scenario CreateOrUpdate sample.
+
+The same error models apply to `ValidationProperties.validationErrors` and `ScenarioRunProperties.executionErrors`. This error change adds no route, operation, response status or polling pattern. Per-Action errors, warnings, failure suppression and all other existing features remain available.
+
+This section defines the versioned contract, not deployed implementation or release acceptance. Gateway projection, Action-association evidence, SDK and Portal consumption, and rollout require their own implementation and validation. Generating models does not by itself replace runtime `"-1"` values or prove complete association.
 
 ## Retained scenario-configuration validations in 2027-01-01
 

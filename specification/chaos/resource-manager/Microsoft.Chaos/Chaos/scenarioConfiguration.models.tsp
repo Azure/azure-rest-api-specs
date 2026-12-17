@@ -347,15 +347,35 @@ model ScenarioErrors {
   /**
    * Any permission errors associated with the scenario run.
    */
+  @removed(Versions.v2027_01_01)
+  @renamedFrom(Versions.v2027_01_01, "permission")
   @visibility(Lifecycle.Read)
   @identifiers(#["resourceId"])
+  permissionErrors: PermissionError[];
+
+  /**
+   * Recorded permission error causes for this result. Multiple items can refer to the same resource.
+   */
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
+  @identifiers(#[])
   permission: PermissionError[];
 
   /**
    * Any resource state errors associated with the scenario run.
    */
+  @removed(Versions.v2027_01_01)
+  @renamedFrom(Versions.v2027_01_01, "resource")
   @visibility(Lifecycle.Read)
   @identifiers(#["resourceId"])
+  resourceStateErrors: ResourceStateError[];
+
+  /**
+   * Recorded resource error causes for this result. Multiple items can refer to the same resource.
+   */
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
+  @identifiers(#[])
   resource: ResourceStateError[];
 }
 
@@ -401,6 +421,14 @@ model PermissionError {
   @added(Versions.v2026_08_01_preview)
   @visibility(Lifecycle.Read)
   errorMessage?: string;
+
+  /**
+   * Authored Actions associated with this specific error cause. Omitted when no association information is available.
+   * This property is omitted from workspace discovery permission warnings.
+   */
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
+  actionAssociation?: ScenarioErrorActionAssociation;
 }
 
 /**
@@ -433,7 +461,17 @@ model ResourceStateError {
   /**
    * The error code.
    */
+  @removed(Versions.v2027_01_01)
+  @renamedFrom(Versions.v2027_01_01, "errorCode")
   @typeChangedFrom(Versions.v2026_11_01, int32)
+  @visibility(Lifecycle.Read)
+  legacyErrorCode: string;
+
+  /**
+   * A Chaos-authored resource error code. This API version returns `UnclassifiedResourceError` instead of the legacy `"-1"` sentinel. Use `errorMessage` for available details about the failure.
+   * Clients must tolerate unknown future string values. This code is not a provider-native code or permission classification and does not establish authorization, successful execution, or cleanup.
+   */
+  @added(Versions.v2027_01_01)
   @visibility(Lifecycle.Read)
   errorCode: string;
 
@@ -448,6 +486,96 @@ model ResourceStateError {
    */
   @visibility(Lifecycle.Read)
   remediationUri: string;
+
+  /**
+   * Authored Actions associated with this specific error cause. Omitted when no association information is available.
+   */
+  @added(Versions.v2027_01_01)
+  @visibility(Lifecycle.Read)
+  actionAssociation?: ScenarioErrorActionAssociation;
+}
+
+/**
+ * Recorded attribution of one error cause to authored scenario Actions. Association does not authorize role assignments or establish successful fault execution or cleanup.
+ */
+@added(Versions.v2027_01_01)
+model ScenarioErrorActionAssociation {
+  /**
+   * Whether the complete contributor set is recorded. Check this first: only Complete makes actions meaningful. Any other value, including an unknown future value, establishes nothing about which authored Actions contributed, whether actions is absent or empty.
+   */
+  @visibility(Lifecycle.Read)
+  status: ScenarioErrorActionAssociationStatus;
+
+  /**
+   * The exact contributor set for this error cause. Interpret it only when status is Complete; an empty set then means it is positively known that no authored Action contributed. For any other status the service omits this property, so an absent or empty set carries no information. Some clients expose an absent collection as empty, so check status before reading this set.
+   */
+  @visibility(Lifecycle.Read)
+  @identifiers(#["actionName", "relation"])
+  actions?: ScenarioErrorActionReference[];
+}
+
+/**
+ * An authored Action that contributed to a specific error cause in this result.
+ */
+@added(Versions.v2027_01_01)
+model ScenarioErrorActionReference {
+  /**
+   * The exact ScenarioAction.name from the scenario definition snapshot used to produce this result, not the provider fault/version actionId or a name resolved from the current mutable scenario.
+   */
+  @visibility(Lifecycle.Read)
+  actionName: string;
+
+  /**
+   * How the Action contributed to this error cause. An unknown relation must not be interpreted as evidence that the Action executed.
+   */
+  @visibility(Lifecycle.Read)
+  relation: ScenarioErrorActionRelation;
+}
+
+/**
+ * Availability of the complete authored-Action contributor set for an error cause.
+ */
+@added(Versions.v2027_01_01)
+union ScenarioErrorActionAssociationStatus {
+  string,
+
+  /**
+   * The complete contributor set is recorded in actions. An empty set means it is positively known that no authored Action contributed.
+   */
+  Complete: "Complete",
+
+  /**
+   * The complete contributor set cannot be determined. The service omits actions; an absent or empty set carries no information.
+   */
+  Indeterminate: "Indeterminate",
+
+  /**
+   * Contributor evidence was not recorded for this result. The service omits actions; an absent or empty set carries no information.
+   */
+  NotRecorded: "NotRecorded",
+}
+
+/**
+ * The stage in which an authored Action contributed to an error cause.
+ */
+@added(Versions.v2027_01_01)
+union ScenarioErrorActionRelation {
+  string,
+
+  /**
+   * Validation of the Action contributed to the error. This does not imply that the Action executed.
+   */
+  Validated: "Validated",
+
+  /**
+   * An actual execution attempt of the Action contributed to the error. This does not imply that the fault took effect.
+   */
+  Executed: "Executed",
+
+  /**
+   * A prerequisite of the Action contributed to the error. This does not imply that the Action was dispatched.
+   */
+  Requirement: "Requirement",
 }
 
 /**
