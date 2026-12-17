@@ -74,6 +74,7 @@ interface SiteExtensionInfos {
   /**
    * Description for Install site extension on a web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing bodyless PUT contract for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 429 without an error response body."
   @summary("Install site extension on a web site, or a deployment slot.")
   installSiteExtension is SiteExtensionInfoOps.CreateOrUpdateAsync<
@@ -167,6 +168,7 @@ interface SiteExtensionInfoOperationGroup {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 429 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing bodyless PUT contract for backward compatibility."
   @summary("Install site extension on a web site, or a deployment slot.")
   installSiteExtensionSlot is SiteExtensionInfoOperationGroupOps.CreateOrUpdateAsync<
     SiteExtensionInfo,

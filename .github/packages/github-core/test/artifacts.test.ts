@@ -2,13 +2,14 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   downloadAzurePipelineArtifactArchive,
   downloadAzurePipelineArtifactFile,
+  downloadLatestRunArtifactText,
   fetchFailedArtifact,
   getAdoBuildInfoFromUrl,
   getAzurePipelineArtifact,
   resolveAzurePipelineArtifact,
   resolveAzurePipelineArtifactPair,
 } from "../src/artifacts.ts";
-import { createMockCore } from "./mocks.ts";
+import { createMockCore, createMockGithub } from "./mocks.ts";
 
 // Mock dependencies
 vi.mock("../src/context.ts", () => ({
@@ -1284,5 +1285,95 @@ describe("fetchFailedArtifact function", () => {
       resource: { downloadUrl: "https://example.com/download3" },
     });
     expect(mockFetch).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("downloadLatestRunArtifactText", () => {
+  const artifact = (id: number, overrides: Record<string, unknown> = {}) => ({
+    id,
+    name: "report",
+    expired: false,
+    size_in_bytes: 10,
+    created_at: "2026-01-01T00:00:00Z",
+    updated_at: "2026-01-01T00:00:00Z",
+    ...overrides,
+  });
+
+  function download(
+    artifacts: ReturnType<typeof artifact>[],
+    data: unknown = new TextEncoder().encode("{}"),
+    minCreatedAtMs?: number,
+  ) {
+    const github = createMockGithub();
+    github.rest.actions.downloadArtifact.mockResolvedValue({ data });
+    const listRunArtifacts = vi.fn(() => Promise.resolve(artifacts));
+    const result = downloadLatestRunArtifactText({
+      github,
+      core: mockCore,
+      owner: "o",
+      repo: "r",
+      runId: 1,
+      artifactName: "report",
+      maxBytes: 16,
+      listRunArtifacts,
+      minCreatedAtMs,
+    });
+    return { github, listRunArtifacts, result };
+  }
+
+  beforeEach(() => {
+    vi.resetAllMocks();
+  });
+
+  it("returns undefined without downloading when no matching artifact exists", async () => {
+    const { github, result } = download([
+      artifact(1, { name: "other" }),
+      artifact(2, { expired: true }),
+    ]);
+
+    await expect(result).resolves.toBeUndefined();
+    expect(github.rest.actions.downloadArtifact).not.toHaveBeenCalled();
+  });
+
+  it("downloads the most recent artifact created at or after minCreatedAtMs", async () => {
+    const { github, result } = download(
+      [
+        artifact(1, { created_at: "2025-12-31T00:00:00Z", updated_at: "2026-02-01T00:00:00Z" }),
+        artifact(2, { updated_at: "2026-01-02T00:00:00Z" }),
+        artifact(3),
+      ],
+      new TextEncoder().encode('{"ok":true}'),
+      Date.parse("2026-01-01T00:00:00Z"),
+    );
+
+    await expect(result).resolves.toBe('{"ok":true}');
+    expect(github.rest.actions.downloadArtifact).toHaveBeenCalledTimes(1);
+    expect(github.rest.actions.downloadArtifact).toHaveBeenCalledWith(
+      expect.objectContaining({ artifact_id: 2, request: { parseSuccessResponseBody: false } }),
+    );
+  });
+
+  it("rejects artifacts whose metadata or payload exceeds maxBytes", async () => {
+    const tooLargeMetadata = download([artifact(1, { size_in_bytes: 17 })]);
+    await expect(tooLargeMetadata.result).rejects.toThrow("exceeds maximum size of 16 bytes");
+    expect(tooLargeMetadata.github.rest.actions.downloadArtifact).not.toHaveBeenCalled();
+
+    await expect(download([artifact(1)], new Uint8Array(17)).result).rejects.toThrow(
+      "exceeds maximum size of 16 bytes",
+    );
+  });
+
+  it("reads streamed payloads within the limit", async () => {
+    const stream = (text: string) => new Response(text).body;
+
+    await expect(download([artifact(1)], stream("streamed")).result).resolves.toBe("streamed");
+    await expect(download([artifact(1)], stream("x".repeat(17))).result).rejects.toThrow();
+  });
+
+  it("rejects unexpected payload types and invalid UTF-8", async () => {
+    await expect(download([artifact(1)], "text").result).rejects.toThrow(
+      "Unexpected download payload",
+    );
+    await expect(download([artifact(1)], new Uint8Array([0xff])).result).rejects.toThrow();
   });
 });
