@@ -66553,6 +66553,64 @@ components:
           anyOf:
             - type: string
             - type: 'null'
+        allowed_tools:
+          anyOf:
+            - type: array
+              items:
+                type: string
+            - $ref: '#/components/schemas/OpenAI.LiveMCPToolFilterParam'
+            - type: 'null'
+        require_approval:
+          anyOf:
+            - $ref: '#/components/schemas/OpenAI.LiveMCPRequireApprovalFilterParam'
+            - $ref: '#/components/schemas/OpenAI.LiveMCPRequireApprovalApiEnum'
+            - type: 'null'
+        connector_id:
+          anyOf:
+            - type: string
+            - type: 'null'
+        tunnel_id:
+          anyOf:
+            - type: string
+            - type: 'null'
+        allowed_callers:
+          anyOf:
+            - type: array
+              items:
+                $ref: '#/components/schemas/OpenAI.LiveCallableToolAllowedCaller'
+            - type: 'null'
+        defer_loading:
+          anyOf:
+            - type: boolean
+            - type: 'null'
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    OpenAI.LiveMCPToolInputParamReadOrCreateOrUpdateOrDeleteOrQueryItem:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum:
+            - mcp
+          x-stainless-const: true
+          default: mcp
+        server_label:
+          type: string
+          maxLength: 128
+          pattern: ^[A-Za-z][A-Za-z0-9_-]*$
+          description: A label used to identify the MCP server.
+        server_url:
+          anyOf:
+            - type: string
+              format: uri
+            - type: 'null'
+        server_description:
+          anyOf:
+            - type: string
+            - type: 'null'
         authorization:
           anyOf:
             - type: string
@@ -66745,6 +66803,77 @@ components:
       x-ms-foundry-meta:
         required_previews:
           - VoiceAgents=V1Preview
+    OpenAI.LiveResponsesDelegationSettingsInputParamReadOrCreateOrUpdateOrDeleteOrQuery:
+      type: object
+      required:
+        - model
+      properties:
+        model:
+          type: string
+          description: The model used for server-owned Responses delegations.
+        instructions:
+          anyOf:
+            - type: string
+            - type: 'null'
+        max_output_tokens:
+          anyOf:
+            - $ref: '#/components/schemas/OpenAI.integer'
+            - type: 'null'
+        service_tier:
+          anyOf:
+            - $ref: '#/components/schemas/OpenAI.LiveResponsesServiceTier'
+            - type: 'null'
+        reasoning:
+          anyOf:
+            - $ref: '#/components/schemas/OpenAI.LiveDelegationReasoningInputParam'
+            - type: 'null'
+        text:
+          anyOf:
+            - $ref: '#/components/schemas/OpenAI.LiveDelegationTextInputParam'
+            - type: 'null'
+        tools:
+          type: array
+          items:
+            anyOf:
+              - $ref: '#/components/schemas/OpenAI.LiveFunctionToolInputParam'
+              - $ref: '#/components/schemas/OpenAI.LiveWebSearchToolInputParam'
+              - $ref: '#/components/schemas/OpenAI.LiveFileSearchToolInputParam'
+              - $ref: '#/components/schemas/OpenAI.LiveCodeInterpreterToolInputParam'
+              - $ref: '#/components/schemas/OpenAI.LiveHostedShellToolInputParam'
+              - $ref: '#/components/schemas/OpenAI.LiveImageGenerationToolInputParam'
+              - $ref: '#/components/schemas/OpenAI.LiveMCPToolInputParamReadOrCreateOrUpdateOrDeleteOrQueryItem'
+              - $ref: '#/components/schemas/OpenAI.LiveCustomToolInputParam'
+              - $ref: '#/components/schemas/OpenAI.LiveNamespaceToolInputParam'
+              - $ref: '#/components/schemas/OpenAI.LiveToolSearchToolInputParam'
+              - $ref: '#/components/schemas/OpenAI.LiveProgrammaticToolInputParam'
+              - $ref: '#/components/schemas/OpenAI.LiveComputerToolInputParam'
+              - $ref: '#/components/schemas/OpenAI.LiveApplyPatchToolInputParam'
+          description: Tools available to the Responses backend while it handles tasks delegated by the Live model.
+        tool_choice:
+          oneOf:
+            - $ref: '#/components/schemas/OpenAI.LiveToolChoiceEnum'
+            - $ref: '#/components/schemas/OpenAI.LiveFunctionToolChoiceParam'
+            - $ref: '#/components/schemas/OpenAI.LiveMCPToolChoiceParam'
+            - $ref: '#/components/schemas/OpenAI.LiveSpecificFileSearchParam'
+            - $ref: '#/components/schemas/OpenAI.LiveSpecificWebSearchParam'
+            - $ref: '#/components/schemas/OpenAI.LiveSpecificWebSearchPreviewParam'
+            - $ref: '#/components/schemas/OpenAI.LiveSpecificImageGenParam'
+            - $ref: '#/components/schemas/OpenAI.LiveSpecificComputerParam'
+            - $ref: '#/components/schemas/OpenAI.LiveSpecificCodeInterpreterParam'
+            - $ref: '#/components/schemas/OpenAI.LiveSpecificProgrammaticToolCallingParam'
+            - $ref: '#/components/schemas/OpenAI.LiveSpecificFunctionShellParam'
+            - $ref: '#/components/schemas/OpenAI.LiveSpecificCustomToolParam'
+            - $ref: '#/components/schemas/OpenAI.LiveSpecificApplyPatchParam'
+            - $ref: '#/components/schemas/OpenAI.LiveAllowedToolsChoiceParam'
+          description: Controls which tool the Responses backend uses when handling a task delegated by the Live model.
+        parallel_tool_calls:
+          anyOf:
+            - type: boolean
+            - type: 'null'
+      description: Model, prompt, and tool settings for tasks delegated by the Live session to a Responses backend.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     OpenAI.LiveResponsesDelegationSettingsUpdateInputParam:
       type: object
       properties:
@@ -66781,7 +66910,7 @@ components:
               - $ref: '#/components/schemas/OpenAI.LiveCodeInterpreterToolInputParam'
               - $ref: '#/components/schemas/OpenAI.LiveHostedShellToolInputParam'
               - $ref: '#/components/schemas/OpenAI.LiveImageGenerationToolInputParam'
-              - $ref: '#/components/schemas/OpenAI.LiveMCPToolInputParam'
+              - $ref: '#/components/schemas/OpenAI.LiveMCPToolInputParamReadOrCreateOrUpdateOrDeleteOrQueryItem'
               - $ref: '#/components/schemas/OpenAI.LiveCustomToolInputParam'
               - $ref: '#/components/schemas/OpenAI.LiveNamespaceToolInputParam'
               - $ref: '#/components/schemas/OpenAI.LiveToolSearchToolInputParam'
@@ -67926,7 +68055,7 @@ components:
           x-stainless-const: true
           default: responses
         responses:
-          $ref: '#/components/schemas/OpenAI.LiveResponsesDelegationSettingsInputParam'
+          $ref: '#/components/schemas/OpenAI.LiveResponsesDelegationSettingsInputParamReadOrCreateOrUpdateOrDeleteOrQuery'
           description: Backend model, prompt, and tools used when the Live session delegates a task to Responses.
       allOf:
         - $ref: '#/components/schemas/OpenAI.LiveSessionCreateParamsDelegation'
