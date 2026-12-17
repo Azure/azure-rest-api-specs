@@ -480,6 +480,24 @@ model MachineProperties {
    */
   @added(Versions.v2026_10_02_preview)
   capacityReservation?: CapacityReservation;
+
+  /**
+   * The effective FlexNode-only settings for this machine. Returned only for FlexNode machines.
+   */
+  @added(Versions.v2026_10_02_preview)
+  @visibility(Lifecycle.Read)
+  flexNodesProfile?: MachineFlexNodesProfile;
+}
+
+/**
+ * Effective FlexNode-only settings for a machine, set by AKS from its agent pool.
+ */
+@added(Versions.v2026_10_02_preview)
+model MachineFlexNodesProfile {
+  /**
+   * Disconnect-tolerance settings.
+   */
+  disconnectTolerance?: DisconnectToleranceProfile;
 }
 
 /**
