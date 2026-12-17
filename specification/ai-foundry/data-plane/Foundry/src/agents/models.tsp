@@ -72,6 +72,9 @@ namespace Azure.AI.Projects {
     @extension("x-ms-foundry-meta", AllConditionalAgentDefinitionPreviews)
     definition: AgentDefinition;
 
+    @doc("The full Azure resource ID of the Kubernetes extension on the target Arc-enabled cluster. Required for every edge_maf agent version and immutable for the agent. Omit for all other agents.")
+    extension_id?: ArcExtensionId;
+
     @doc("The blueprint reference for the agent.")
     blueprint_reference?: AgentBlueprintReference;
 
@@ -161,7 +164,7 @@ namespace Azure.AI.Projects {
   model UpdateAgentRequest {
     ...OmitProperties<
       CreateAgentVersionRequest,
-      "draft" | "digital_worker_type"
+      "draft" | "digital_worker_type" | "extension_id"
     >;
   }
 
@@ -198,11 +201,18 @@ namespace Azure.AI.Projects {
     agent_blueprint: "agent_blueprint",
   }
 
-  @doc("A reference to a registered edge target visible to the caller in this project.")
+  /** The Azure resource ID of a Kubernetes extension on an Arc-enabled cluster. */
+  alias ArcExtensionId = Azure.Core.armResourceIdentifier<[
+    {
+      type: "Microsoft.KubernetesConfiguration/extensions";
+    }
+  ]>;
+
+  @doc("A reference to the Azure Arc Kubernetes extension targeted by the agent.")
   model AgentTargetReference {
-    @doc("The stable identifier of the registered target. The identifier does not grant access to the target.")
+    @doc("The full Azure resource ID of the extension on the connected cluster. The ID does not grant access to the extension.")
     @visibility(Lifecycle.Read)
-    id: string;
+    id: ArcExtensionId;
   }
 
   model AgentObject {

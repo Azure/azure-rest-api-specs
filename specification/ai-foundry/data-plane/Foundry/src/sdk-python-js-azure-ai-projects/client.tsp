@@ -124,6 +124,7 @@ using Azure.AI.Projects;
 @@clientName(Agents.deleteAgent, "delete");
 @@clientName(Agents.listAgents, "list");
 @@clientName(Agents.createAgentVersion, "createVersion");
+@@clientName(CreateAgentVersionRequest.extension_id, "target", "python");
 @@clientName(Agents.getAgentVersion, "getVersion");
 @@clientName(Agents.deleteAgentVersion, "deleteVersion");
 @@clientName(Agents.listAgentVersions, "listVersions");

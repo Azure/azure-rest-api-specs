@@ -43974,9 +43974,10 @@ components:
       properties:
         id:
           type: string
-          description: The stable identifier of the registered target. The identifier does not grant access to the target.
+          format: arm-id
+          description: The full Azure resource ID of the extension on the connected cluster. The ID does not grant access to the extension.
           readOnly: true
-      description: A reference to a registered edge target visible to the caller in this project.
+      description: A reference to the Azure Arc Kubernetes extension targeted by the agent.
     AgentTaxonomyInput:
       type: object
       required:
@@ -46395,6 +46396,10 @@ components:
               - GitHubCopilot=V1Preview
               - Skills=V1Preview
               - MicrosoftCopilot=V1Preview
+        extension_id:
+          type: string
+          format: arm-id
+          description: The full Azure resource ID of the Kubernetes extension on the target Arc-enabled cluster. Required for every edge_maf agent version and immutable for the agent. Omit for all other agents.
         blueprint_reference:
           $ref: '#/components/schemas/AgentBlueprintReference'
           description: The blueprint reference for the agent.
@@ -46543,6 +46548,10 @@ components:
               - GitHubCopilot=V1Preview
               - Skills=V1Preview
               - MicrosoftCopilot=V1Preview
+        extension_id:
+          type: string
+          format: arm-id
+          description: The full Azure resource ID of the Kubernetes extension on the target Arc-enabled cluster. Required for every edge_maf agent version and immutable for the agent. Omit for all other agents.
         blueprint_reference:
           $ref: '#/components/schemas/AgentBlueprintReference'
           description: The blueprint reference for the agent.
