@@ -1156,6 +1156,10 @@ namespace Azure.AI.Projects {
     @doc("The provider subcode associated with the event.")
     @minValue(0)
     provider_sub_code?: int32;
+
+    @doc("The provider message associated with the event, such as the reason a call transfer failed.")
+    @maxLength(2048)
+    provider_message?: string;
   }
 
   @doc("Known service-generated reasons that one telephony call ended, rather than reasons for an overall outbound call job. Additional string codes may be returned.")
